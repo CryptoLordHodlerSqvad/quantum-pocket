@@ -32,6 +32,16 @@ test('no horizontal scroll at 320 px with text at 200%', async ({ page }) => {
   expectNoConsoleErrors(errors);
 });
 
+test('no horizontal scroll at 320 px with text at 200%, button hidden', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./');
+  await page.setViewportSize({ width: 320, height: 640 });
+  await setTextScale(page, 2);
+  await expect(page.locator('#main-action')).toBeHidden();
+  await expectNoHorizontalScroll(page);
+  expectNoConsoleErrors(errors);
+});
+
 test('focused element stays above the main button', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./');
@@ -69,8 +79,8 @@ test('the label fits in the button', async ({ page }) => {
       scrollWidth: button.scrollWidth,
       clientWidth: button.clientWidth,
     }));
-  expect(fit.scrollHeight).toBeLessThanOrEqual(fit.clientHeight + 1);
-  expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
+  expect(fit.scrollHeight).toBeLessThanOrEqual(fit.clientHeight);
+  expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth);
   expectNoConsoleErrors(errors);
 });
 
