@@ -76,3 +76,10 @@ test('accented Italian text in src/chapters is one violation', () => {
   ]);
   assert.equal(v.length, 1);
 });
+
+test('escaped quote inside a src/ui literal is still player text', () => {
+  const v = checkUiStrings([
+    { path: 'src/ui/a.js', text: "b.textContent = 'Don\\'t press the button';" },
+  ]);
+  assert.equal(v.length, 1);
+});

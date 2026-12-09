@@ -68,3 +68,25 @@ test('ui file using Math.random is outside the engine and not checked', () => {
   ]);
   assert.deepEqual(v, []);
 });
+
+test('multi-line engine import is reported on the specifier line', () => {
+  const v = checkEnginePurity([
+    { path: 'src/engine/m.js', text: "import {\n  x\n} from '../ui/y.js';" },
+  ]);
+  assert.equal(v.length, 1);
+  assert.match(v[0], /src\/engine\/m\.js:3:/);
+});
+
+test('dynamic import of render from engine is a violation', () => {
+  const v = checkEnginePurity([
+    { path: 'src/engine/m.js', text: "const m = await import('../render/r.js');" },
+  ]);
+  assert.equal(v.length, 1);
+});
+
+test('bare side-effect import of three from engine is a violation', () => {
+  const v = checkEnginePurity([
+    { path: 'src/engine/m.js', text: "import 'three';" },
+  ]);
+  assert.equal(v.length, 1);
+});

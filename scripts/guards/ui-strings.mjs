@@ -1,5 +1,6 @@
 const UI_PREFIXES = ['src/ui/', 'src/chapters/'];
-const LITERAL = /'([^'\\]*)'|"([^"\\]*)"|`([^`\\]*)`/g;
+const LITERAL = /'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g;
+const ESCAPED_QUOTE = /\\(['"`])/g;
 const WORD = /^\p{L}+[,.;:!?]?$/u;
 const NOT_TEXT = /[/#[>=]/;
 
@@ -15,7 +16,7 @@ function isPlayerText(literal) {
 function literalsOf(line) {
   return [...line.matchAll(LITERAL)]
     .filter((match) => match[3] === undefined || !match[3].includes('${'))
-    .map((match) => match[1] ?? match[2] ?? match[3]);
+    .map((match) => (match[1] ?? match[2] ?? match[3]).replace(ESCAPED_QUOTE, '$1'));
 }
 
 function lineViolations(line, allow) {
