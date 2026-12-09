@@ -147,8 +147,11 @@ layers:
         type: guard
         label: Test di fisica
         runtime: server
-        status: planned
-        description: "Test dei motori contro risultati noti, rossi = niente merge. Decisivi contro la fisica classica: CHSH > 2 (mai oltre 2√2) e anticorrelazione α<1, che un modello ingenuo deve fallire. Poi no-signaling, norma, misura ripetuta, energie e nodi dell'atomo, Planck, Rutherford. Seme e tolleranza in σ; valori in tests/physics/golden.json firmato da Ymir."
+        status: active
+        description: "Test dei motori contro risultati noti, rossi = niente merge. Decisivi: CHSH > 2 (mai oltre 2√2) e α<1, che un modello ingenuo deve fallire; poi no-signaling, norma, misura ripetuta, atomo, Planck, Rutherford. Seme, tolleranza in σ; valori in tests/physics/golden.json (#11: valore, unità e fonte; cresce motore per motore, ogni diff firmato dal revisore di fisica). tests/physics/ è nel check veloce."
+        files:
+          - { path: tests/physics/golden.json }
+          - { path: .github/CODEOWNERS }
       - id: lead
         type: agent
         label: Lead
