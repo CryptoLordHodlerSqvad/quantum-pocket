@@ -128,7 +128,12 @@ layers:
         label: Materia e luce
         runtime: telefono
         status: planned
-        description: "Idrogenoide esatto (Laguerre e Legendre, |ψ|², energie, spettri), dagli spunti di James. Più radiazione (Planck, fotoelettrico, Compton) e onde (diffrazione di elettroni, doppia fenditura). Capitoli e motori: docs/chapters.md."
+        description: "Idrogenoide esatto (#18): R_nl normalizzata, orbitali REALI dichiarati (m è l'indice dell'orbitale reale), energie e righe con massa ridotta, campionamento di r e degli angoli col caso a contatore. Soglia del visibile nei dati (#113). Poi radiazione (#13) e onde (#19). Capitoli e motori: docs/chapters.md."
+        files:
+          - { path: src/engine/constants.js, optional: true }
+          - { path: src/engine/special-functions.js, optional: true }
+          - { path: src/engine/hydrogen.js, optional: true }
+          - { path: data/physics/light.json, optional: true }
       - id: caso
         type: tool
         label: Caso con seme

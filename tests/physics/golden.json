@@ -222,6 +222,104 @@
         "absolute": 0.0001
       },
       "source": "lambda = 4 / R_H, R_H = 10967758.340 1/m (R_inf / (1 + m_e/m_p), CODATA 2022), vacuum"
+    },
+    "positronium_ground_energy": {
+      "value": -6.802846561495,
+      "unit": "eV",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "E_1 = -R_inf hc mu with mu = 1/2 (electron and positron of equal mass), Bohr model without relativistic and QED terms"
+    },
+    "length_scaling": {
+      "cases": [
+        {
+          "Z": 2,
+          "value": 26.4588605272
+        },
+        {
+          "Z": 3,
+          "value": 17.6392403515
+        }
+      ],
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "length unit a0 / Z for a hydrogen-like ion of charge Z (He+, Li2+), infinite nuclear mass, CODATA 2022 a0"
+    },
+    "radial_normalization": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-10
+      },
+      "source": "integral from 0 to infinity of R_nl(r)^2 r^2 dr = 1; tolerance for composite Simpson with step 0.0005"
+    }
+  },
+  "harmonics": {
+    "normalization": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-06
+      },
+      "source": "integral of Y_lm^2 over the sphere = 1; tolerance for Simpson on 400 cos(theta) intervals x midpoints on 800 phi cells"
+    },
+    "orthogonality": {
+      "value": 0,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-06
+      },
+      "source": "integral of Y_lm Y_lm' over the sphere = 0 for m != m'; same grid"
+    },
+    "unsold_sum": {
+      "cases": [
+        {
+          "l": 1,
+          "value": 0.238732414637843
+        },
+        {
+          "l": 2,
+          "value": 0.397887357729738
+        },
+        {
+          "l": 3,
+          "value": 0.557042300821634
+        },
+        {
+          "l": 4,
+          "value": 0.716197243913529
+        }
+      ],
+      "unit": "1/sr",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Unsold's theorem: sum over m of Y_lm^2 = (2l + 1)/(4 pi) in every direction (Unsold, Ann. Phys. 82, 355, 1927)"
+    }
+  },
+  "special_functions": {
+    "closed_forms": {
+      "value": 0,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "difference between the recurrences and the closed forms of L_1, L_2 and P_1^1, P_2^1, P_2^2, P_3^0, P_3^3 (Abramowitz and Stegun, 22.3.9 and 8.6), with Condon-Shortley phase"
+    }
+  },
+  "thresholds": {
+    "min_p_value": {
+      "value": 0.001,
+      "unit": "1",
+      "source": "goodness-of-fit tests (KS) of a sampler fail below this p-value: one false alarm in a thousand runs per test with fixed seeds"
+    },
+    "sigma_limit": {
+      "value": 4,
+      "unit": "sigma",
+      "source": "a sampled statistic must lie within this many standard deviations of the expected value"
     }
   }
 }
