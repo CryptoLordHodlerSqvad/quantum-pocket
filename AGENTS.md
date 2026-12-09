@@ -21,7 +21,12 @@ These rules apply to every contributor, human or model. The dev squad reads the 
   lives only in `i18n/` and is read through `t(key, { depth, params })`. The code contains no sentence for the
   player.
 - **i18n.** Italian and English, three depths (explorer, enthusiast, researcher). Every language and depth has the
-  same keys and placeholders; numbers through `Intl.NumberFormat`, text inserted with `textContent`.
+  same keys and placeholders; numbers through `Intl.NumberFormat`, lists through `Intl.ListFormat`, plurals
+  through `Intl.PluralRules` (keys `<key>.one` and `<key>.other`), text inserted with `textContent`. English
+  texts use British spelling (colours). `*term*` marks only a term with a definition on tap, never a variable
+  or emphasis. Button labels (`action.*`) have at most 3 words. A forbidden phrase quoted on purpose (a
+  negation, a historical metaphor taken apart) needs an entry in `data/forbidden-exemptions.json` signed by
+  the physics reviewer.
 - **No CDN, no build step beyond `scripts/build.mjs`.** three.js is vendored in `vendor/three-<version>/`; every
   path starts with `./` because the site lives under `/quantum-pocket/`.
 - Never rewrite or empty an existing test file: add new cases.

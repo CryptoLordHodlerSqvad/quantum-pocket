@@ -1,0 +1,14 @@
+{
+  "app.title": "quantum-pocket",
+  "action.next": "Next",
+  "action.back": "Back",
+  "depth.explorer": "Explorer",
+  "depth.enthusiast": "Enthusiast",
+  "depth.researcher": "Researcher",
+  "depth.change": "You can change it whenever you like",
+  "depth.sample": {
+    "explorer": "The hydrogen atom emits only certain precise colours.",
+    "enthusiast": "Hydrogen emits {count} visible lines, at {lines} nanometres.",
+    "researcher": "The visible lines follow Balmer's formula, with {count} values of n in the visible."
+  }
+}
