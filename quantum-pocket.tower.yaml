@@ -138,6 +138,14 @@ layers:
           - { path: src/engine/special-functions.js, optional: true }
           - { path: src/engine/hydrogen.js, optional: true }
           - { path: data/physics/light.json, optional: true }
+      - id: motore-radiazione
+        type: tool
+        label: Corpo nero
+        runtime: telefono
+        status: planned
+        description: "#13, parte del corpo nero (capitolo 1): densità spettrale u_ν di Planck, Wien (forma di Wien con le costanti di Planck) e Rayleigh-Jeans (forma di Jeans 1905), conversione in u_λ, picco di Wien b/T, segnale netto u(T) − u(293,15 K) e rapporto al riferimento di 1000 °C come nelle curve di Rubens e Kurlbaum. Fotoelettrico, Millikan, Poisson e Compton restano per i capitoli 2 e 6 (#129)."
+        files:
+          - { path: src/engine/radiation.js, optional: true }
       - id: caso
         type: tool
         label: Caso con seme
@@ -380,6 +388,8 @@ links:
   - { from: motori.disegno-3d, to: capitolo.esplora, label: oggetto 3D }
   - { from: motori.motore-quantistico, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: motori.motore-atomo, to: scienza.test-fisici, kind: data, label: provato da }
+  - { from: motori.motore-radiazione, to: scienza.test-fisici, kind: data, label: provato da }
+  - { from: capitolo.esito, to: motori.motore-radiazione, kind: call, label: "natura, capitolo 1" }
   - { from: scienza.test-fisici, to: sviluppo.check, label: fa parte del check }
   - { from: scienza.errore-fisica, to: sviluppo.squad, label: passo di correzione }
   - { from: scienza.chi-rivede, to: sviluppo.merge, label: "fisica ok" }

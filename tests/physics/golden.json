@@ -3,7 +3,8 @@
     "reviewer": "physics reviewer",
     "verdict": "approved",
     "date": "2026-12-09",
-    "scope": "hydrogen; the file grows issue by issue: each engine issue adds its own values (Compton shifts, Rubens-Kurlbaum ratios, CHSH 2*sqrt(2) and the rest) with the physics reviewer's verdict on that diff"
+    "scope": "hydrogen; the file grows issue by issue: each engine issue adds its own values (Compton shifts, Rubens-Kurlbaum ratios, CHSH 2*sqrt(2) and the rest) with the physics reviewer's verdict on that diff",
+    "scope_radiation": "radiation (#13): black body only, values pending the physics reviewer's verdict on this diff"
   },
   "constants": {
     "rydberg_energy": {
@@ -354,6 +355,104 @@
         "absolute": 1e-12
       },
       "source": "H on qubit 0, CNOT 0→1, CNOT 1→2 from |000⟩: (|000⟩ + |111⟩)/√2, P(000) = P(111) = 1/2 (Greenberger, Horne, Zeilinger 1989; Nielsen and Chuang, ch. 1)"
+    }
+  },
+  "radiation": {
+    "planck_constant": {
+      "value": 6.62607015e-34,
+      "unit": "J s",
+      "tolerance": {
+        "relative": 0
+      },
+      "source": "SI 2019, exact (CODATA 2022, NIST)"
+    },
+    "speed_of_light": {
+      "value": 299792458,
+      "unit": "m/s",
+      "tolerance": {
+        "relative": 0
+      },
+      "source": "SI, exact (CODATA 2022, NIST)"
+    },
+    "boltzmann_constant": {
+      "value": 1.380649e-23,
+      "unit": "J/K",
+      "tolerance": {
+        "relative": 0
+      },
+      "source": "SI 2019, exact (CODATA 2022, NIST)"
+    },
+    "wien_displacement": {
+      "value": 0.002897771955,
+      "unit": "m K",
+      "tolerance": {
+        "relative": 1e-06
+      },
+      "source": "CODATA 2022 (NIST): Wien wavelength displacement law constant b = hc/(k x), x = 4.965114231744276 the root of x = 5(1 - e^-x); the numerical maximum of Planck's u_lambda times T must match it"
+    },
+    "radiation_constant": {
+      "value": 7.56573325e-16,
+      "unit": "J m^-3 K^-4",
+      "tolerance": {
+        "relative": 1e-06
+      },
+      "source": "a = 8 pi^5 k^4 / (15 h^3 c^3) = 4 sigma / c (CODATA 2022 sigma = 5.670374419e-8 W m^-2 K^-4): the numerical integral of Planck's u_nu over all frequencies divided by T^4"
+    },
+    "rubens_kurlbaum_setup": {
+      "wavelength": {
+        "value": 5.12e-05,
+        "unit": "m"
+      },
+      "thermopile": {
+        "value": 293.15,
+        "unit": "K"
+      },
+      "reference": {
+        "value": 1273.15,
+        "unit": "K"
+      },
+      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335 (1901): residual rays of rock salt (51.2 um), thermopile at 20 C, curves normalised at 1000 C. Signal = u(T) - u(293.15 K); ratio = signal(T) / signal(1273.15 K)"
+    },
+    "rubens_kurlbaum_ratio": {
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "net-signal ratios of the setup above; Planck u_nu = 8 pi h nu^3/c^3 / (e^(h nu/kT) - 1), Wien u_nu = 8 pi h nu^3/c^3 e^(-h nu/kT) (Wien's form with Planck's constants), Rayleigh-Jeans in Jeans' 1905 form u_nu = 8 pi nu^2 k T / c^3. At 1500 C Wien saturates (1.12) while Planck grows almost like T (1.52): the decisive gap of October 1900",
+      "cases": [
+        {
+          "temperature": 773.15,
+          "planck": 0.4842736813011496,
+          "wien": 0.7451049342322095,
+          "rayleigh_jeans": 0.4897959183673469
+        },
+        {
+          "temperature": 1773.15,
+          "planck": 1.5176714912630558,
+          "wien": 1.1230530254073348,
+          "rayleigh_jeans": 1.5102040816326532
+        }
+      ]
+    },
+    "limits": {
+      "unit": "1",
+      "source": "Planck / Rayleigh-Jeans = x/(e^x - 1) and Planck / Wien = 1/(1 - e^-x) with x = h nu / kT",
+      "cases": [
+        {
+          "x": 0.001,
+          "planck_over_rayleigh_jeans": 0.999500083333332,
+          "tolerance": {
+            "relative": 1e-12
+          }
+        },
+        {
+          "x": 20,
+          "planck_over_wien": 1.0000000020611537,
+          "tolerance": {
+            "relative": 1e-12
+          }
+        }
+      ]
     }
   }
 }
