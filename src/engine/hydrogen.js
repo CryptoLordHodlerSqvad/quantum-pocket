@@ -52,6 +52,24 @@ export function wavelengthNm(nUpper, nLower, { Z = 1, mu = 1 } = {}) {
   return 1e9 / (RYDBERG_CONSTANT_PER_M * mu * Z * Z * inverse);
 }
 
+/**
+ * Lines of the series ending on nLower whose vacuum wavelength lies in [minNm, maxNm], sorted by n.
+ * @param {number} nLower lower level of the series
+ * @param {number} minNm lower edge of the range in nm
+ * @param {number} maxNm upper edge of the range in nm
+ * @param {{ Z?: number, mu?: number }} [options]
+ * @returns {{ n: number, nm: number }[]}
+ */
+export function linesInRange(nLower, minNm, maxNm, { Z = 1, mu = 1 } = {}) {
+  const lines = [];
+  for (let n = nLower + 1; ; n += 1) {
+    const nm = wavelengthNm(n, nLower, { Z, mu });
+    if (nm < minNm) break;
+    if (nm <= maxNm) lines.push({ n, nm });
+  }
+  return lines;
+}
+
 function assertQuantumNumbers(n, l) {
   if (!Number.isInteger(n) || n < 1) {
     throw new RangeError(`n must be an integer >= 1, got ${n}`);
