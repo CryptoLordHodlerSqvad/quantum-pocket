@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/JamesMoriartyDecripto/flow-tower/main/schema/flow-tower.schema.json
+version: 1
+name: quantum-pocket
+tags: [gioco, divulgazione, fisica, storia, web-statico, planned]
+description: >-
+  Progetto nuovo, torre dell'08-09/12/2026 scritta prima del codice. Videogioco per telefono, HTML
+  statico per Android e iOS, che ripercorre la storia della meccanica quantistica: ogni capitolo è
+  un momento storico da rivivere in prima persona (problema, ipotesi, suggerimenti e strumenti
+  dell'epoca, esperimento da scegliere e assemblare), poi l'oggetto in 3D con i parametri da
+  cambiare. Regola portante: la natura la calcolano sempre motori esatti e testati; le ipotesi
+  dell'epoca sono previsioni da mettere alla prova, mai la fisica del gioco.
+root: .
+
+runtimes:
+  telefono:
+    kind: local
+    label: Browser del telefono
+    description: "Safari su iOS e Chrome su Android. Nessuna installazione, nessun server applicativo."
+  server:
+    kind: server
+    label: Server di sviluppo
+    description: "Dove girano il lead e la Dev squad, nei worktree della repo del gioco."
+  github:
+    kind: saas
+    label: GitHub
+    description: "Repo pubblica sull'account CryptoLordHodlerSqvad: rami, PR, CI e pubblicazione su GitHub Pages."
+
+layers:
+  - id: capitolo
+    title: Un capitolo
+    description: "Il giro di gioco, uguale per ogni momento storico: capire il contesto, scegliere, costruire, vedere cosa dice la natura, esplorare."
+    nodes:
+      - id: mappa
+        type: entry
+        label: Linea del tempo
+        runtime: telefono
+        status: planned
+        description: "Il giocatore apre il link, sceglie il livello di approfondimento (esploratore, appassionato, ricercatore; si cambia quando vuole) e un capitolo sulla linea del tempo. Si riprende da dove si era; si gioca con un dito."
+      - id: intro
+        type: process
+        label: Introduzione
+        runtime: telefono
+        status: planned
+        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema."
+      - id: problema
+        type: process
+        label: Il problema
+        runtime: telefono
+        status: planned
+        description: "Il problema aperto dell'epoca, detto come lo vivevano allora (per esempio: perché il corpo nero non emette all'infinito nell'ultravioletto?)."
+      - id: contesto
+        type: process
+        label: Ipotesi e indizi
+        runtime: telefono
+        status: planned
+        description: "Le ipotesi in campo all'epoca, i suggerimenti e gli esperimenti mentali dei protagonisti, ciascuno con la fonte. Le ipotesi sbagliate si presentano come idee serie del tempo, non come errori ridicoli."
+      - id: scelta
+        type: process
+        label: Scegli e assembla
+        runtime: telefono
+        status: planned
+        description: "Il giocatore sceglie l'ipotesi da mettere alla prova e monta l'esperimento su un banco in 3D, trascinando e ruotando gli strumenti dell'epoca."
+      - id: prevedi
+        type: process
+        label: Prevedi
+        runtime: telefono
+        status: planned
+        description: "Con un tocco il giocatore dice cosa si aspetta; la previsione resta come fantasma sopra il risultato (Crouch e Mazur 2004, design in docs/design.md)."
+      - id: esito
+        type: decision
+        label: Cosa dice natura
+        runtime: telefono
+        status: planned
+        description: "L'esperimento gira sul motore esatto e si vede accadere in 3D, un evento alla volta. Ipotesi che non regge: si vede lo scarto con la sua previsione, l'ipotesi è scartata e arriva un indizio dell'epoca. Ne resta una: il gioco la propone. Strumenti inadatti: indizio. Aiuti a scala, mai un vicolo cieco: dopo due esiti inutili il suggerimento del protagonista, al terzo «Mostrami»."
+        decision: { output: choice, candidates: [regge, non-regge], fail: closed }
+      - id: esplora
+        type: process
+        label: Esplora in 3D
+        runtime: telefono
+        status: planned
+        description: "L'oggetto del capitolo in 3D (atomo, orbitale, fascio, spettro) con i parametri da cambiare, come negli spunti di James: al massimo tre cursori visibili, tre sfide facoltative."
+      - id: storia-vera
+        type: output
+        label: Com'è andata
+        runtime: telefono
+        status: planned
+        description: "Com'è andata davvero: chi, quando, l'articolo, cosa cambiò dopo. Più le chicche: dettagli curiosi su esperimenti e persone, sparsi anche lungo il capitolo. Ognuna con fonte; un aneddoto noto solo dal racconto del protagonista si dice così («racconta Stern»)."
+      - id: progressi
+        type: memory
+        label: Progressi
+        runtime: telefono
+        status: planned
+        description: "Capitoli completati, capitolo e passo correnti, profondità, chicche raccolte nel taccuino, previsioni fatte, sfide completate: localStorage, salvato a ogni schermata. Se manca o è bloccato il gioco funziona lo stesso, si riparte dal primo."
+    edges:
+      - mappa -> intro
+      - intro -> problema
+      - problema -> contesto
+      - contesto -> scelta
+      - scelta -> prevedi
+      - prevedi -> esito
+      - scelta -> progressi [data]
+      - prevedi -> progressi [data]
+      - "storia-vera -> mappa: problema aperto"
+      - "mappa -> esplora: capitolo già completato"
+      - "esito -> scelta: non regge [return]"
+      - "esito -> esplora: regge"
+      - esplora -> storia-vera
+      - storia-vera -> progressi [data]
+
+  - id: motori
+    title: Motori e disegno
+    description: "La fisica del gioco: motori esatti, uno per famiglia di fenomeni, più il disegno 3D. Nessuna regola di natura scritta a mano in un capitolo."
+    nodes:
+      - id: motore-classico
+        type: tool
+        label: Formule epoca
+        runtime: telefono
+        status: planned
+        description: "Le previsioni delle ipotesi storiche con le loro formule (Wien, Rayleigh-Jeans, Thomson, onda classica, orbite di Bohr), più la fisica classica che è anche natura: Coulomb e Rutherford, tracce in camera a nebbia."
+      - id: motore-quantistico
+        type: tool
+        label: Motore qubit
+        runtime: telefono
+        status: planned
+        description: "Fino a 2 qubit: ampiezze complesse, unitari, Born, misura in base qualsiasi con proiezione, matrice densità in sola lettura. Fotoni, spin, Mach-Zehnder, Bell. Caso con seme."
+      - id: motore-atomo
+        type: tool
+        label: Materia e luce
+        runtime: telefono
+        status: planned
+        description: "Idrogenoide esatto (Laguerre e Legendre, |ψ|², energie, spettri), dagli spunti di James. Più radiazione (Planck, fotoelettrico, Compton) e onde (diffrazione di elettroni, doppia fenditura). Capitoli e motori: docs/chapters.md."
+      - id: disegno-3d
+        type: process
+        label: Disegno 3D
+        runtime: telefono
+        status: planned
+        description: "WebGL in tutto il gioco: banco, esperimento che accade, oggetti da esplorare. Luminosità ∝ |ψ|², punti come misure su atomi diversi. Calcolo pesante fuori dal thread principale. three.js a versione fissa copiato nella repo, disegno solo quando cambia qualcosa, risoluzione massima 2x; il calcolo pesante in un worker."
+    edges:
+      - motore-quantistico -> disegno-3d [data]
+      - motore-atomo -> disegno-3d [data]
+
+  - id: scienza
+    title: Accuratezza
+    description: "Come si tiene la fisica giusta: il codice si prova contro risultati noti, i testi li rivede chi conosce la fisica."
+    nodes:
+      - id: test-fisici
+        type: guard
+        label: Test di fisica
+        runtime: server
+        status: planned
+        description: "Test dei motori contro risultati noti, rossi = niente merge. Decisivi contro la fisica classica: CHSH > 2 (mai oltre 2√2) e anticorrelazione α<1, che un modello ingenuo deve fallire. Poi no-signaling, norma, misura ripetuta, energie e nodi dell'atomo, Planck, Rutherford. Seme e tolleranza in σ; valori in tests/physics/golden.json firmato da Ymir."
+      - id: lead
+        type: agent
+        label: Lead
+        runtime: server
+        status: planned
+        description: "Il lead scrive i file dati dei capitoli dalle fonti primarie: testi, ipotesi, soluzione, fonti. I dati sono del lead, il codice della squad."
+      - id: testi
+        type: memory
+        label: Capitoli e testi
+        runtime: server
+        status: planned
+        description: "Un file dati per capitolo (testi, ipotesi, strumenti, soluzione, chicche con fonte). Tre profondità, giro uguale; cambiano testi, forma della previsione e unità dei cursori: esploratore (concetti, frasi corte), appassionato (dati), ricercatore (formule). Lunghezza massima per profondità; metafore vietate a tutte. Italiano e inglese; un test fallisce se manca una lingua o una profondità."
+      - id: chi-rivede
+        type: decision
+        label: Chi rivede fisica
+        status: planned
+        description: "APERTA: chi rivede testi e meccaniche di ogni livello oltre alla review della squad. Proposta: un revisore di fisica dedicato, a contesto pulito. Metafore vietate: misura come disturbo, entanglement che trasmette informazione, osservatore cosciente, onda o particella a scelta, spin come trottola, sovrapposizione come ignoranza."
+        decision: { output: choice, candidates: [revisore-dedicato, solo-squad, esperto-esterno], fail: closed }
+      - id: errore-fisica
+        type: output
+        label: Errore di fisica
+        status: planned
+        description: "Il revisore trova un'affermazione o una meccanica sbagliata: un errore di codice torna alla squad, un errore di testo al lead."
+    edges:
+      - lead -> testi
+      - testi -> chi-rivede
+      - "errore-fisica -> lead: errore di testo"
+      - "chi-rivede -> errore-fisica: errore trovato"
+
+  - id: sviluppo
+    title: Sviluppo e pubblicazione
+    description: "Torre prima, codice della squad, merge di James, pubblicazione statica."
+    nodes:
+      - id: base-james
+        type: entry
+        label: HTML di James
+        runtime: server
+        status: planned
+        description: "Spunti di James (atomo_1.html, 08/12/2026): orbitali, costruisci un atomo, nuclidi, radioattività, antimateria, storia. Da adattare, non da copiare: correzioni nell'issue del motore atomo (#18). Riusabili: idrogenoide esatto e mulberry32."
+      - id: squad
+        type: agent
+        label: Dev squad
+        runtime: server
+        status: planned
+        description: "Coder, reviewer e security di flow-tower, un passo per volta su un ramo. Il lead non scrive codice. Regole di James nel squad.json: DRY, KISS, YAGNI, file piccoli, funzioni che fanno una cosa, niente commenti inutili, codice in inglese."
+      - id: check
+        type: guard
+        label: Check
+        runtime: server
+        status: planned
+        description: "Script che blocca il merge: test di fisica; Playwright su WebKit e Chromium gioca ogni capitolo (via giusta, ipotesi sbagliate, ripresa a metà): niente scorrimento orizzontale, zero errori in console, comandi da almeno 44 px, gioco finibile con soli tocchi (WCAG 2.5.1, 2.5.7), nessun fotogramma a scena ferma, movimento ridotto."
+      - id: merge
+        type: human
+        label: Merge su dev
+        runtime: github
+        status: planned
+        description: "Il lead unisce la PR su dev solo con gate della squad READY e review di Ymir e Loki superate (autonomia data da James il 09/12 fino alla v1). main e Pages solo alla v1.0 senza bug, poi il link a James."
+        approval: { by: lead, via: GitHub, actions: [approve, reject] }
+      - id: pubblicato
+        type: output
+        label: Pubblicato
+        runtime: github
+        status: planned
+        description: "GitHub Pages della repo pubblica CryptoLordHodlerSqvad/quantum-pocket, dalla v1.0: il link che si manda alle persone (deciso da James l'08/12/2026)."
+    edges:
+      - base-james -> squad
+      - squad -> check
+      - "check -> squad: rosso [return]"
+      - "check -> merge: verde"
+      - "merge -> pubblicato: approvato"
+      - "merge -> squad: respinto [return]"
+
+links:
+  - { from: sviluppo.pubblicato, to: capitolo.mappa, label: link pubblico }
+  - { from: sviluppo.base-james, to: motori.motore-atomo, label: idrogenoide }
+  - { from: capitolo.esito, to: motori.motore-classico, kind: call, label: ipotesi scelta }
+  - { from: motori.motore-classico, to: scienza.test-fisici, kind: data, label: provato da }
+  - { from: capitolo.esito, to: motori.motore-quantistico, kind: call, label: natura }
+  - { from: capitolo.esito, to: motori.motore-atomo, kind: call, label: natura }
+  - { from: motori.disegno-3d, to: capitolo.esplora, label: oggetto 3D }
+  - { from: motori.motore-quantistico, to: scienza.test-fisici, kind: data, label: provato da }
+  - { from: motori.motore-atomo, to: scienza.test-fisici, kind: data, label: provato da }
+  - { from: scienza.test-fisici, to: sviluppo.check, label: fa parte del check }
+  - { from: scienza.errore-fisica, to: sviluppo.squad, label: passo di correzione }
+  - { from: scienza.chi-rivede, to: sviluppo.merge, label: "fisica ok" }
+  - { from: scienza.testi, to: capitolo.contesto, kind: data, label: testi e fonti }

@@ -1,0 +1,17 @@
+{
+  "project": "Example app (TypeScript, vitest)",
+  "commands": {
+    "check": "npm run check",
+    "typecheck": "npm run typecheck",
+    "test": "npx vitest run {file}"
+  },
+  "write": ["src", "tests"],
+  "review": ["src"],
+  "base": "origin/main",
+  "rules": [],
+  "models": {
+    "coder": "anthropic/claude-haiku-5.5",
+    "reviewer": "minimax/minimax-m3.1-flash",
+    "security": "minimax/minimax-m3.1-flash"
+  }
+}

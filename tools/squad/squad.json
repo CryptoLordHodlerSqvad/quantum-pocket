@@ -1,0 +1,78 @@
+{
+  "project": "quantum-pocket: static phone web game on the history of quantum mechanics; ES modules without bundler, three.js 0.187.0 vendored in vendor/, import map with ./ paths; pure engines in src/engine (Node-testable), three.js in src/render, DOM in src/ui, workers in src/workers; tests with node:test and Playwright WebKit/Chromium phone profiles; Italian and English i18n with three depths; GitHub Pages from v1.0.",
+  "commands": {
+    "check": "node --version"
+  },
+  "write": [
+    "src",
+    "data",
+    "i18n",
+    "tests",
+    "scripts",
+    "css",
+    "vendor",
+    ".github/workflows",
+    "index.html",
+    "sw.js",
+    "manifest.webmanifest",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.js",
+    ".nvmrc",
+    "docs/ci.md",
+    "docs/release.md",
+    "CHANGELOG.md"
+  ],
+  "review": [
+    "src",
+    "data",
+    "i18n",
+    "tests",
+    "scripts",
+    "css",
+    ".github/workflows",
+    "index.html",
+    "sw.js",
+    "manifest.webmanifest",
+    "package.json",
+    "playwright.config.js"
+  ],
+  "base": "dev",
+  "style": {
+    "language": "English",
+    "maxFileLines": 300
+  },
+  "skills": {
+    "coder": [
+      "web-game-code",
+      "web-game-tests"
+    ],
+    "reviewer": [
+      "web-game-code",
+      "web-game-tests"
+    ]
+  },
+  "rules": [
+    "DRY, KISS, YAGNI: one source of truth for every rule, constant and string; nothing the issue does not ask for.",
+    "Small files (at most 300 lines); each function does one thing.",
+    "No useless comments: only a platform constraint the code cannot show, or a link to an issue. Code, names, logs and commits in English.",
+    "Logic separate from drawing: src/engine is pure (no DOM, no three, no Math.random, Date.now or innerHTML; rng and time are injected), one module per engine; src/render owns three.js, src/ui the DOM, src/workers heavy computation; engine never imports render or ui.",
+    "Data and text out of the code: one data file per chapter in data/chapters/chNN.json; player text only in i18n/ through t(); every language and depth has the same keys and placeholders.",
+    "No CDN and no network calls besides the game's own relative files; every path starts with ./",
+    "Every visible state is readable through the read-only test hook window.__game (render_game_to_text, advanceTime).",
+    "Physics tests are mandatory for every engine change, against tests/physics/golden.json, which tests read and never rewrite.",
+    "Never rewrite or empty an existing test file: add new cases.",
+    "Branches and pull requests go to dev, one branch per issue (feat/<n>-<slug>, fix/<n>-<slug>)."
+  ],
+  "tower": "quantum-pocket squad",
+  "source": "dev-squad",
+  "models": {
+    "coder": "anthropic/claude-haiku-5.5",
+    "reviewer": "minimax/minimax-m3.1-flash",
+    "security": "minimax/minimax-m3.1-flash",
+    "architect": "openai/gpt-6.1-terra",
+    "researcher": "z-ai/glm-5.3-flash",
+    "verifier": "z-ai/glm-5.3-flash",
+    "lead-judge": "google/gemini-4-carbon"
+  }
+}

@@ -1,0 +1,342 @@
+# Game design
+
+Written on 9 December 2026. Durations are estimates to test with real people. Where a mechanic touches physics it
+is marked **[physics]**: the physics reviewer checks it before it becomes an issue. Chapter numbers follow the
+final list in [chapters.md](chapters.md).
+
+Three rules hold everything else:
+
+1. **The bottom third of the screen is touched, the top two thirds are watched.** The thumb reaches the bottom
+   without changing grip. The main button is always in the same place, bottom centre, 56 px tall.
+2. **Every gesture has a tap alternative.** Drag, rotate and pinch can be replaced by tap-and-tap, ± buttons and
+   zoom buttons. It also serves whoever plays one-handed on the bus.
+3. **You can stop anywhere.** No timed text, no countdown. The game saves at every screen change and every bench
+   change; reopened, it returns exactly there.
+
+## 1. The chapter loop
+
+First play of a chapter: 8-12 minutes, in **three stages** of 2-4 minutes. A stage fits between two bus stops. Each
+stage ends at a natural resume point: the screen says where you are ("Stage 2 of 3: the bench") and the main
+button offers the next stage.
+
+### Stage 1: understand the context (2-3 min)
+
+**Screen 0. Timeline** (5-10 s, vertical thumb scroll, tap on a chapter)
+- The timeline is vertical, from 1900 at the top to today at the bottom. Each chapter is a card with the year, a
+  photo or drawing of the place, and the chapter's question in one line ("How much light does an oven give off if
+  you heat it more?": not the "ultraviolet catastrophe", a name from 1911).
+- Fixed at the bottom: **Resume** with the precise point ("Rutherford, the bench"). All chapters can be opened; the
+  recommended next one is highlighted.
+- Finished chapters: tap to go back to "explore".
+
+**Screen 1. Introduction and problem** (30-45 s, reading and one tap)
+- At the top the image: the lab, the year, the place. Below, at most three sentences (explorer: 40 words in all;
+  enthusiast: 70; researcher: 120). At the bottom, large, the problem as a question.
+- Button: **What was known**.
+- Where it bores: the wall of text. Avoided by the word cap per depth and a single image that works: a detail of
+  the scene is tappable and becomes the first anecdote about the person (section 3).
+
+**Screen 2. Hypotheses and hints** (60-90 s, horizontal swipe between cards, tap to choose)
+- The hypotheses of the time are **person cards**: portrait, name, year, the idea in one sentence, and a real
+  sentence of the time with its source in small print. Under each card a small hand-drawn graph of **what that
+  hypothesis predicts** (for Thomson: many small deflections, almost none beyond 90°).
+- Hints and thought experiments are notes pinned to the card that suggested them; they open with a tap, one at a
+  time.
+- Wrong hypotheses have the same graphic dignity as the right one: they are serious ideas. No card is marked
+  "right".
+- Button under the visible card: **Put it to the test**.
+- Where it bores: reading four cards in a row. Avoided by showing the prediction graph first, readable without
+  reading, with the long text behind a tap.
+- Where it blocks: not knowing which to choose. There is no wrong choice: any hypothesis leads to the bench, and
+  the wrong ones are discarded by the player's own hands. One line says so: "Not sure? Start with the one that
+  convinces you most".
+
+### Stage 2: the bench and nature (3-4 min)
+
+**Screen 3. Choose and assemble** (60-120 s, tap to pick, drag or tap to place, one finger to rotate). Details in
+section 2.
+- At the top the 3D bench, at the bottom a drawer with the instruments of the time (4-6, some useless for that
+  experiment).
+- Button: **Ready** (active as soon as the bench has a source and a detector: an unsuitable setup can be tried too).
+- Where it blocks: not knowing what to mount. Aid ladder, never a dead end:
+  1. after 20 s without action, the free slots on the bench pulse gently;
+  2. after an unsuitable setup, nature answers with a hint of the time;
+  3. after two useless answers in a row, **Ask Geiger** (or the chapter's protagonist) appears: a first-person
+     suggestion, with the historical sentence where one exists;
+  4. at the third, **Show me**: the right instruments fly to their place. No penalty, no mark.
+
+**Screen 4. Predict** (10-30 s, one tap or one drag of a single mark)
+- The empty detector appears on the bench. The player states what they expect with **one gesture**:
+  - explorer: chooses among **three drawings** of the outcome (large thumbnails). They are the hypotheses of the
+    time; where there are two, the third drawing is "I don't know"; where there are three, "I don't know" is a
+    tappable line of text under the drawings;
+  - enthusiast and researcher: place **a mark on an axis with its unit written**. The drag has a tap alternative
+    with ±. Between the two depths the texts and the step size change, not the gesture.
+
+Prediction form chapter by chapter. All **[physics]**.
+
+| # | Explorer: three drawings | Enthusiast and researcher: axis and unit |
+|---|---|---|
+| 1 | Points rising in a straight line with temperature; points flattening (Wien); I don't know | Intensity at the new temperature, in multiples of that measured at a reference temperature. Reference high, 1000 °C, as in Rubens and Kurlbaum's graphs, which normalise all curves at 1000 °C; the signal is proportional to the difference between the black body and the thermopile at 20 °C, so near room temperature the ratio loses meaning. Rock salt, 51.2 μm: at 1500 °C Wien gives 1.12 times the value at 1000 °C, Planck 1.52 |
+| 2 | Energy growing with intensity and arriving late (wave); energy growing with frequency, nothing below a threshold (Einstein); I don't know | Maximum electron energy at a given frequency, in eV |
+| 3 | No alpha beyond 90° (Thomson); some come back (central charge); I don't know | Alphas beyond 90° per 10 000 |
+| 4 | Continuous rainbow (classical); separate lines (Bohr); I don't know | Position of the next line, in nm |
+| 5 | Continuous smear (classical); two traces (Bohr, m = 0 excluded); I don't know | Where atoms accumulate on the plate, in mm from the centre |
+| 6 | Peak in the same place (classical); shifted peak (bouncing quantum); I don't know | Scattered wavelength at the chosen angle, in pm |
+| 7 | Scattering without peaks (classical); a peak at a precise angle (wave); I don't know | Peak angle, in degrees |
+| 8 | Flat ring orbit (Bohr-Sommerfeld); spherical cloud (Schrödinger); I don't know | Out of 100 position measurements in the ground state, how many fall farther than 53 pm (the Bohr radius). Bohr: none, all on the ring; Schrödinger: 68 (1 − 5e⁻²) |
+| 9 | Electron coming down from above like cosmic rays; light positive particle going up; proton (three hypotheses, "I don't know" as text). In the photo of 2 August 1932 the track curves more in the upper half: the particle goes up | Track length above the plate, in cm. A proton with that curvature would have 0.3 MeV and about 0.5 cm range in air; the observed track exceeds 5 cm (Anderson, Phys. Rev. 43, 491) |
+| 10 | S below 2 (local); S above 2; I don't know | Value of S, from 0 to 4 (pure number: the axis says so) |
+| 11 | Full oscillation; reduced oscillation; vanished oscillation (at the chosen φ) | Oscillation contrast V at the chosen φ, from 0 to 1 |
+
+- Never a freehand curve: it is a path gesture, hard one-handed and excluded by WCAG 2.5.1 as the only way.
+- The prediction locks with a tap and becomes a **ghost** on the detector: it stays over the result. This is the
+  step that makes people learn (predict before you see).
+- "I don't know" is allowed and not punished: you just watch, and the game notes it without judgement.
+
+**Screen 5. Nature answers** (30-60 s, watching; tap to speed up)
+- The experiment runs on the exact engine and is seen one event at a time (section 2). The pace rises by itself:
+  the first 10 events slow, one at a time with sound; then 10 per second; then hundreds. A held touch speeds up,
+  **Pause** stops.
+- Beside it, the growing count (histogram, spectrum, counter) with the prediction ghost and the chosen
+  hypothesis's prediction over it.
+- Outcome:
+  - **does not hold**: the hypothesis card gets the "does not hold" stamp with the gap visible, and a hint
+    arrives; back to the bench with the setup intact;
+  - **holds**: a moment of silence (half a second without sound), then the chapter's moment of wonder and the move
+    to "explore".
+- Where it bores: waiting for counts. Avoided by automatic acceleration and the held touch; the statistics build
+  in 20-30 s, not minutes.
+- Where it blocks: not understanding why it does not hold. The gap is shown as the difference between two curves
+  with a label in words ("many more arrive than Thomson predicts, which here says practically zero"); the number
+  comes from the engine, never invented: for Rutherford beyond 90° the ratio to Thomson is astronomical.
+
+### Stage 3: explore and find out how it went (2-4 min)
+
+**Screen 6. Explore in 3D** (60-180 s, one finger to rotate the object, large sliders at the bottom)
+- The chapter's object fills the top two thirds; at the bottom 2-3 sliders (never more than three visible at once).
+- Against aimless wandering: **three short optional challenges** in a strip above the sliders ("Find an orbital
+  with two nodes", "Make the two detectors' counts flat", "Get S above 2.7"). Each is recognised by itself when the
+  player gets there.
+- Button: **How it went**, always visible; challenges do not block it.
+
+**Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
+- The true story in cards: who, when, the first page of the article in facsimile, what changed afterwards. The
+  player's predictions beside those of the time ("You predicted X; in 19xx those who held hypothesis Y expected
+  Z", with source; **every sentence from the chapter data file, none invented**).
+- The chapter's anecdotes: those found are notebook pages; those not found are silhouettes that open here with a
+  tap. None stays unreachable.
+- At the bottom: **the problem that remained open**, which is the next chapter's question. Button: **Forward in
+  time**.
+
+## 2. The 3D bench
+
+### Choose, place, rotate
+
+- **The bench is a rail with fixed slots**: source, sample or slit, detector, plus a slot for the accessory
+  (magnet, lead plate, filter). An instrument snaps to a slot, it is not placed anywhere. True 3D freedom would lead
+  to setups the engine cannot compute and to frustration with an imprecise finger.
+- **Pick**: tap on the instrument in the drawer. It lifts, a shadow below, a small click. Compatible slots on the
+  bench light up.
+- **Place**: drag to the slot (it snaps when within 40 px) **or** tap on the lit slot. Tap on a placed instrument:
+  it lifts again; dragged off the bench it returns to the drawer.
+- **Rotate an instrument**: only the degrees of freedom that matter. Around the selected instrument a ring with a
+  handle appears: one finger drags the handle along the ring. Audible and visible steps on sensible values (every
+  15°, or the values of the time: Geiger and Marsden's detector at fixed angles). Alternative: ‹ › buttons under
+  the instrument.
+- **Look at the bench**: one finger on empty space orbits the camera, with limits (never below the plane, never
+  beyond 70° sideways). Pinch to zoom, with + − buttons as alternative. Double tap: back to the starting view.
+- **Parameters** (energy, intensity, temperature, field): sliders in the bottom third, not on the objects. Each
+  slider has steps and the value written in real units, adapted to the depth ("stronger" for the explorer, "1.2 T"
+  for enthusiast and researcher, consistent with the prediction axis).
+- All controls at least 48 CSS px.
+
+### One event at a time
+
+Common rule: **an event is a point that appears where nature puts it, with a short flash and a short sound**. The
+point stays. The overall pattern is born from accumulation. Each point's position comes from the seeded engine,
+not from an animation. No effect moves or blurs the point: the datum is sharp.
+
+What "an event" is chapter by chapter, and the moment of wonder. All **[physics]**.
+
+| # | Chapter | An event is | Moment of wonder |
+|---|---|---|---|
+| 1 | Planck 1900 | A measurement point as Rubens and Kurlbaum took it: **fixed wavelength** (a residual-ray band in the far infrared), **changing temperature**. The player raises the temperature, a new point appears on the intensity-temperature graph. Each point carries its thermopile error bar read on the galvanometer (measurement noise, not photon counting). Residual rays of fluorite (24.0 and 31.6 μm) and rock salt (51.2 μm); from −188 °C to about 1500 °C (ApJ 14, 335). Never "one photon at a time": it would teach that Planck quantized light (it was Einstein, 1905). | The points line up on a straight line rising with temperature, right where Wien's curve flattens and stops growing. In "explore" the whole spectrum, with the cavity going from red to white as the peak slides; the Rayleigh-Jeans curve leaving the screen appears only there, labelled "as we would see it today" (Jeans' form 1905, the name "catastrophe" Ehrenfest 1911). If the spectrum is shown point by point, say it is closer to the measurements of Lummer and Pringsheim, Verh. DPG 1, 23 and 215 (1899) and 2, 163 (1900). |
+| 2 | Einstein 1905-1916 | An electron leaving the metal (or not) | Red light at full intensity: no electrons, however long you wait. Then a very faint violet light: electrons come out at once, few and at random instants, with no charging time; the first can arrive at the first instant. Metal with a work function between the red and violet energies, for example sodium. |
+| 3 | Rutherford 1909-1913 | An alpha particle: a thin track, the flash on the zinc sulphide screen | After thousands of almost straight tracks (deflected by a degree or two), one comes back towards the source: with a thin foil the bounce is rarer than one in a thousand, so acceleration is needed. The tracks are a graphic rendering: Geiger and Marsden saw only the flashes on the screen. The camera follows it. The shell-and-tissue-paper sentence comes afterwards, as "Rutherford recalls" (said years later). |
+| 4 | Bohr 1913-1914 | A photon reaching the spectroscope plate | The hydrogen spectrum is not a rainbow: in the visible four thin lines accumulate (656, 486, 434, 410 nm), exactly where the formula puts them; the plate records others in the near ultraviolet. Tap on a line: first the **level ladder** E_n = −13.6 eV/n² with the jump that produces it (values still right today, up to fine structure); only then, with a second tap, the circular orbits labelled "Bohr model, 1913". |
+| 5 | Stern and Gerlach 1922 | A silver atom landing on the plate | Every atom ends up above or below, never in between. The continuous smear predicted by classical physics does not form: two traces. No "discovery of spin". Non-playable 1925 epilogue: spin (Uhlenbeck and Goudsmit) and exclusion (Pauli) close the open problem. |
+| 6 | Compton 1923 | A measurement point as Compton took it: the detector at a fixed scattering angle, the crystal spectrometer on one wavelength, one intensity value. Molybdenum Kα X-rays (70.8 pm), graphite target, calcite crystal spectrometer selecting a wavelength at each reflection angle (Phys. Rev. 21, 483, fig. 4); ionization-chamber detector, to verify on Phys. Rev. 22, 409. In the May 1923 article the X-ray spectrum is measured only at 90° (70.8 → 73.0 pm; theory 73.2): 45°, 90° and 135° are in the November 1923 article, Phys. Rev. 22, 409 | The scattered X-ray peak is not where the incoming one was: it has shifted. The player rotates the detector and the shift grows with the angle, Δλ = (h/mc)(1 − cos θ), h/mc = 2.43 pm: 0.71 pm at 45°, 2.43 at 90°, 4.14 at 135°; change the target and the shifted peak stays put, while the weight of the unshifted line changes, higher for heavy targets. The shifted peak is also broader, and grows relative to the other towards large angles (Phys. Rev. 22, 409). The unshifted line in one sentence: "Some rays bounce off electrons tightly bound to their atom: then the whole atom recoils, tens of thousands of times heavier than an electron, and the shift becomes too small to see." That is today's explanation; Compton's 1923 explanation is to be read on the original. |
+| 7 | de Broglie, Davisson and Germer 1924-1927 | A scattered electron reaching the detector | Electrons fired one at a time, random positions; after a few hundred the peak appears at 50° with 54 V, as for a wave. The player changes the voltage and the peak moves; far from 54 V it weakens, because the crystal diffracts in three dimensions and not like a flat grating (trend with voltage to verify on the figures of Phys. Rev. 30, 705). Electrons one at a time are a modern rendering: Davisson and Germer measured a current. In "explore": the single slit; narrowing it, the pattern widens as a property of the state: first minimum at sin θ = λ/a. The link with σx·σp ≥ ħ/2 (Kennard 1927) holds as an idea, but for a sharp-edged slit the pattern's σp is infinite: if the product is shown in numbers at researcher depth, the slit must be Gaussian. No microscope, no "measurement that disturbs": Heisenberg's microscope appears only in "how it went", as his reasoning criticised by Bohr. |
+| 8 | Schrödinger and Born 1926 | A position measurement on a different atom | The orbital cloud builds point by point. Switching to 2s an empty shell appears inside the cloud: a small cloud near the nucleus, then a spherical surface at 106 pm (2 Bohr radii) where no point ever lands, then the outer cloud. Not a hollow ball: the centre is full. Point-by-point position measurement is a modern experiment, not one of 1926: say so. |
+| 9 | Anderson 1932 | A track in the cloud chamber | A track curving the "wrong" way and curving more after the lead plate: it goes that way and has positive charge; a proton with that curvature would stop after half a centimetre, the track goes more than five. In 1933 Anderson could say: mass less than twenty times the electron's; "equal" is today's knowledge. Dirac enters as a hypothesis in play from 1931, with his 1930 mistake (protons). |
+| 10 | EPR, Bell, Clauser, Aspect, 2015 | A photon pair: two flashes, one per side | Each side alone looks like a coin toss, always. The estimate of S instead, with its error bar, first swings widely and then settles above the line 2, the wall of every local hidden-variable theory, near 2.83 (2√2) in the ideal case. S does not "grow" with counts: it is an average that stabilises; real experiments stay below 2.83. Looking at one side only, nothing strange is seen: no message passes (no-signaling). |
+| 11 | One quantum at a time 1909-1989 | Light (Grangier, Roger, Aspect): a photon firing **one of the two detectors** of the Mach-Zehnder; no fringe screen, qubit engine. Electrons (Bologna, Tonomura): a point on the screen after the biprism, waves engine. | Photons one at a time, each in one detector only; changing the phase, the two detectors' counts oscillate. The player turns the **path marker** slider: a plate rotating the polarization in one arm only by an angle φ. The path is not touched. The oscillation shrinks continuously: V = \|cos φ\|, D = \|sin φ\| (V² + D² = 1); at 45° reduced to 0.71, at 90° gone. The sentence: "the which-path information is now written in the photon itself". No eyes, characters, sounds or "hit" graphics. For electrons, fringes forming point by point on the screen. |
+
+Physics risks applied above:
+- Chapter 11: the marker is a continuous polarization slider, not a switch and not an observer. Quantum eraser
+  (polarizer at 45° before the detectors) only at researcher depth, with the rule: the total stays without
+  oscillation, which returns only in subsets selected afterwards. Never "erasing the past".
+- Chapter 8: every point is a measurement on a different atom, never "the electron moving". No trail between one
+  point and the next.
+- Chapter 4: levels first, then orbits as the 1913 model; chapter 8 corrects them.
+- Chapter 1: the event is a measurement point, not a photon.
+- Still to read on the original: Compton, Phys. Rev. 22, 409 (detector and the 1923 explanation of the unshifted
+  line); Davisson and Germer, the peak's trend with voltage.
+
+## 3. Anecdotes, rewards, reasons to come back
+
+### Anecdotes without interrupting
+
+- **Never during reasoning.** No anecdotes on screens 4 and 5 (prediction and nature's answer), nor over the
+  hypothesis cards. Curious anecdotes placed early in an explanation hurt recall and understanding; placed at the
+  end they do not (seductive details).
+- **Where they are**: in the introduction if about the person (a tappable detail in the image); on the bench if
+  about the instrument (then they are relevant: how the zinc sulphide screen worked in the dark); in "how it went"
+  all the others.
+- **How they show**: a small notebook-page icon, top right of the scene, appearing with a light rustle and
+  staying. No window covering the game. Tap: the page rises from the bottom to half height, closes with a swipe
+  down or the button. Ignored, it goes into the notebook by itself.
+- **Fact rules**: source at the bottom of the page; what is known only from the protagonist's account starts with
+  "Stern recalls...". The legends in [chapters.md](chapters.md#legends-not-to-use) stay out, or enter as declared
+  legends ("It is often said that... In fact...").
+
+### Rewards
+
+No points, coins, stars or lives announced in advance: expected rewards tied to the task reduce the will to do the
+thing for itself. The drive comes from autonomy, competence and relatedness. Instead:
+
+- **The notebook**: collected anecdotes, ordered by person. It is content, not a counter.
+- **The library** (deferred): each finished chapter adds to the shelf the first page of the original article.
+- **The prediction log** (deferred as a screen; predictions are already saved): what you predicted, what the time
+  predicted, what happened. Unexpected, informative acknowledgements in one sentence: "You predicted the bounce
+  before seeing it: Geiger and Marsden had not". Never announced in advance.
+- **Hypotheses discarded by your own hands**: the stamped card stays in the chapter.
+
+### Reasons to come back
+
+- **The open problem.** Every "how it went" ends with what still did not fit, historically true. After Bohr: line
+  intensities and many-electron atoms (helium) the model does not explain; the ground-state angular momentum ħ,
+  which is zero (chapter 8), is a problem seen from today. After Stern and Gerlach: why the central beam allowed by
+  Bohr and Sommerfeld is missing (m = 0 excluded by hand), and the anomalous Zeeman effect; answered by spin,
+  1925 epilogue, read on silver only from 1927.
+- **Replay at another depth**: the chapter changes texts, hints and precision of the prediction.
+- **The open "explore" challenges**, visible on the chapter card in the timeline.
+- Excluded, because they are dark patterns: streaks, countdowns, notifications, expiring content, leaderboards,
+  invite-friends-to-unlock, recharging energy.
+
+## 4. The three depths in the UI
+
+- **Chosen at the start, by example rather than by label.** On first opening, three large cards, each with the
+  same sentence in the three versions:
+  - Explorer: "The hydrogen atom emits only certain precise colours."
+  - Enthusiast: "Hydrogen emits four visible lines, at 656, 486, 434 and 410 nanometres."
+  - Researcher: "1/λ = R(1/2² − 1/n²), n = 3, 4, 5, 6."
+  You pick the one you understand gladly. Below, small: "You can change it whenever you like".
+- **Change at any time**: top left, a fixed label with the depth's name. Tap: a panel from the bottom with the
+  three choices. The change applies at once, the position in the chapter stays.
+- **More on one point**: on **every paragraph** a "Tell me more" tap shows that paragraph at the next depth,
+  without changing the general choice. At researcher depth the tap opens the paragraph's source.
+- **What changes besides text**: the form of the prediction (three drawings for the explorer, a mark on an axis
+  with units for enthusiast and researcher) and the units of the sliders. The loop stays the same.
+
+## 5. Concrete details
+
+Each tied to a point. Sounds synthesised with Web Audio, very short, never necessary. With reduced motion the
+listed variants apply.
+
+1. **Timeline**: the chapter to play breathes (scale 1.00-1.03 every 3 s). Reduced motion: fixed lit border.
+2. **Timeline**: chapters not yet played show their question in grey; when the previous one ends, the question
+   colours with a wave from the top.
+3. **Introduction**: the year appears like a date stamp, with a soft thud.
+4. **Introduction**: a detail of the image (the pipe, the notebook, the plate) glints every 5 s: it is the first
+   anecdote.
+5. **Hypotheses**: swiping between cards has slight friction and a snap when the card centres.
+6. **Hypotheses**: the small prediction graph draws itself left to right in 0.6 s when the card reaches the centre.
+7. **Bench**: the picked instrument lifts 2 virtual cm, with a widening shadow; placed, it drops with a minimal
+   bounce and a metallic click (wood for wooden instruments).
+8. **Bench**: the rotation ring ticks at each step; at 0° and 90° a lower tick.
+9. **Bench**: an instrument placed in an incompatible slot slides away by itself with a dull sound, never with an
+   error message.
+10. **Bench**: when the setup is complete, the source lights up (filament, lamp, radium source with its period
+    symbol) and the **Ready** button colours.
+11. **Predict**: the locked prediction becomes a pencil drawing on the detector, like a note: the ghost.
+12. **Nature answers**: the first 10 events each have a sound, with a pitch depending on position (left low, right
+    high); then the sound becomes a rustle growing with the pace, like a Geiger counter.
+13. **Nature answers**: the numeric counter turns like a mechanical counter of the time.
+14. **Does not hold**: the stamp falls on the hypothesis card with a sharp knock; the card keeps the stamp, it does
+    not disappear.
+15. **Holds**: half a second of total silence, then the moment of wonder. The silence before the discovery is the
+    most important detail of the list.
+16. **Rutherford**: the particle that comes back leaves a thicker track that stays highlighted for the whole
+    chapter.
+17. **Stern and Gerlach**: the plate "develops" at the end, like a photographic plate, and the two traces darken.
+18. **Bell**: the line S = 2 is a drawn wall; when the counter passes it, the wall shows a thin crack.
+19. **Explore**: when a challenge completes by itself, a tick appears on the strip with a two-note tone. No fanfare.
+20. **How it went**: the first page of the article arrives with a paper rustle and the journal's name in period
+    type.
+21. **Notebook**: collected pages turn with the thumb, with a fold shadow.
+22. **Resume halfway**: on reopening, one line, "You were at Rutherford's bench", and the bench as it was.
+23. **Everywhere** (deferred): long press on a term (photon, spin, node) opens a one-line definition at the chosen
+    depth.
+24. **First opening**: no tutorial. The first chapter is the tutorial: the drawer has only two instruments, both
+    right.
+
+## 6. Phone constraints
+
+### Budget
+
+- **Reference**: a mid-range Android 3-4 years old and an iPhone 4-5 years old.
+- **Touch response**: something visible within 100 ms; input handling within 50 ms.
+- **Frames**: 60 per second while dragging or while the experiment happens, about 10 ms of code per frame.
+  Acceptable to drop to 30 in "explore" with 100 thousand points, never below.
+- **Scene**: at most 50 thousand triangles for the bench, one or two lights without real-time shadows (fake
+  shadows under instruments, as a blurred disc), textures at most 1024 px, simple materials. Events are **one
+  object with instances or points** (one draw call for thousands of events).
+- **Weight**: first interactive screen within 1 s on 4G; each chapter loads its models when opened, at most 1.5 MB.
+
+### Battery
+
+- **On-demand drawing**: the 3D redraws only when something changes (touch, animation, incoming events). Static
+  scene, zero frames.
+- Drawing stops when the page is not visible (app switch, screen off).
+- Canvas resolution capped at 2x.
+- A single WebGL context for the whole game, reused across screens; screens without 3D pause it. A closed
+  chapter's resources are freed (`dispose`).
+- Incoming events are capped at 60 drawn per second; when the count reaches hundreds, they are drawn in blocks per
+  frame.
+
+### 3D library: three.js vendored in the repository
+
+**three.js, a pinned version, copied into the repository** as an ES module (no CDN: works offline and depends on
+no third party), only the core plus the camera controls and raycaster needed.
+
+- Not a custom canvas: the bench needs touching objects in 3D (raycasting), cameras, instances for thousands of
+  points, materials and transparency. Redoing them costs more than the library weighs (about 150 KB compressed).
+  The prototype's renderer is exactly the one not to reuse: brightness not proportional to |ψ|².
+- The classic WebGL2 renderer, not WebGPU.
+- MIT licence: compatible with the public repository.
+
+### Off the main thread
+
+In a **Web Worker**, with typed arrays transferred without copy:
+- sampling |ψ|² for the clouds (150-400 thousand points);
+- generating an experiment's seeded event sequences, all computed before the animation: the drawing "replays"
+  them;
+- spectra, histograms, curves of the hypotheses of the time.
+
+On the main thread: input, drawing, the 2-qubit engine (a few complex numbers: microseconds).
+
+**Drawing does not go in the worker**: WebGL in OffscreenCanvas on Safari exists only from 17, with reports of
+broken cases. Not worth the risk.
+
+### Audio, vibration, accessibility
+
+- Web Audio started at the first tap; on iOS it respects the silent switch, which is right on the bus. No
+  information passes only through sound.
+- Vibration: Android only, as an extra. On iPhone a web page cannot vibrate.
+- Reduced motion: `prefers-reduced-motion` plus a switch in the menu; no camera flights, no shakes, events in
+  blocks.
+- Scalable text (relative units), contrast 4.5:1 even in sunlight (light backgrounds on reading screens).
+- Every outcome also has a text description for screen readers ("312 atoms above, 298 below, none in between").
+- Portrait screen. In landscape the game stays portrait in the centre.

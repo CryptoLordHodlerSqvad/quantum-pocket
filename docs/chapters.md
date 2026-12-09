@@ -1,0 +1,252 @@
+# Chapters: sources, hypotheses, engines
+
+Two verification passes on 9 December 2026. The second checked the metadata of every article on Crossref through
+its DOI, or on at least two agreeing catalogues when there is no DOI, and read the original text where noted.
+
+Legend next to every reference: **(verified)** = journal, volume, pages, year and authors checked; **(partial)** =
+it exists but one detail is not confirmed; **(not found)** = no match, do not use. Annalen der Physik is cited by
+series numbering (e.g. 4th series vol. 17), the usual citation; Crossref uses continuous numbering (vol. 322):
+same article.
+
+## Final list
+
+1. **1900, Planck**: the black body. Rubens and Kurlbaum, the formula of 19 October, the energy elements of
+   14 December.
+2. **1905-1916, Einstein and Millikan**: the photoelectric effect. Millikan's straight line as nature's answer.
+3. **1909-1913, Geiger, Marsden and Rutherford**: Thomson's atom or a central charge.
+4. **1913-1914, Bohr**: the hydrogen lines; Franck-Hertz as a confirming experiment, with their own wrong reading
+   stated.
+5. **1922, Stern and Gerlach**: two traces. 1925 epilogue: spin (Uhlenbeck and Goudsmit) and exclusion (Pauli).
+6. **1923, Compton**: the quantum that bounces.
+7. **1924-1927, de Broglie, Davisson and Germer, G. P. Thomson**: matter waves; in "explore" the single slit and
+   σx·σp ≥ ħ/2 (Kennard 1927).
+8. **1926, Schrödinger and Born**: orbitals in 3D and probability.
+9. **1932, Anderson**: antimatter; Dirac cited.
+10. **1935-2015, EPR, Bell, Clauser, Aspect, 2015**: entanglement.
+11. **1909-1989, one quantum at a time**: Taylor as the question, Grangier-Roger-Aspect as the answer for light;
+    Bologna and Tonomura for electrons; V² + D² ≤ 1.
+
+## Sources and hypotheses per chapter
+
+| # | Chapter | Original sources | Hypotheses and formula | The player predicts | Engine |
+|---|---|---|---|---|---|
+| 1 | Planck | Rubens-Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, 25 October (verified); Planck, Verh. DPG 2, 202-204, 19 October (verified) and 2, 237-245, 14 December (verified); Rayleigh, Phil. Mag. 49, 539 (1900) (verified); Jeans, Phil. Mag. 10, 91 (1905) (verified); Wien, Ann. Phys. 58, 662 (1896) (not found: DOI not resolved, recheck) | Wien u∝ν³e^(−βν/T); Rayleigh 1900 (ν²T with an exponential factor), the form u=8πν²kT/c³ only with Jeans 1905; Planck u=8πhν³/c³·1/(e^(hν/kT)−1) | Intensity at a new temperature | Radiation |
+| 2 | Einstein and Millikan | Einstein, Ann. Phys. 17, 132-148 (verified); Hertz, Ann. Phys. 31, 983-1000 (1887) (verified); Lenard, Ann. Phys. 8, 149-198 (1902) (verified); Millikan, Phys. Rev. 7, 355-388 (1916) (verified) | Classical wave (energy grows with intensity, delay) against K_max = hν − W | Maximum energy and current as frequency and intensity change | Radiation |
+| 3 | Rutherford | Thomson, Phil. Mag. 7, 237-265 (1904) (verified); Geiger-Marsden, Proc. R. Soc. A 82, 495-500 (1909) (verified); Rutherford, Phil. Mag. 21, 669-688 (1911) (verified); Geiger-Marsden confirmation, Phil. Mag. 25, 604-623 (1913) (verified) | Thomson: many small deflections, almost never beyond 90°; Rutherford dσ/dΩ ∝ 1/sin⁴(θ/2) | Counts per angle | Classical |
+| 4 | Bohr (with Franck-Hertz 1914) | Bohr, Phil. Mag. 26, 1-25, 476-502, 857-875 (verified); Balmer, Verh. Naturf. Ges. Basel 7, 548 and Ann. Phys. 25, 80 (1885) (verified); Rydberg **1890**, not 1888: K. Sv. Vet.-Akad. Handl. 23 no. 11 (verified); Ritz, Phys. Z. 9, 521 (1908) (partial: volume and page confirmed, title not; English version ApJ 28, 237 verified); Franck-Hertz, Verh. DPG 16, 457-467 and 512-517 (1914) (verified) | Classical: the electron radiates and spirals in; Bohr 1/λ = R(1/n₁² − 1/n₂²). Franck and Hertz read their 4.9 V as ionization, not as a confirmation of Bohr | The spectral lines | Atom plus classical |
+| 5 | Stern and Gerlach | Stern, Z. Phys. 7, 249-253 (1921) (verified, the proposal); Gerlach-Stern, Z. Phys. 9, 349-352 (verified) and 9, 353-355 (verified: a separate article, the magnetic moment of silver) | Classical: a continuous band; Bohr: two beams (m = 0 excluded). Right for the wrong reason: silver has zero orbital moment, the two beams come from spin (1925), read this way only from 1927 | Where the beams land | Qubit |
+| 6 | Compton | Compton, Phys. Rev. 21, 483-502 (1923) (verified); Compton-Simon, Phys. Rev. 26, 289 (1925) (verified); Bothe-Geiger, Z. Phys. 32, 639 (1925) (verified); Bohr-Kramers-Slater, Phil. Mag. 47, 785 (1924) (verified); Debye, Phys. Z. 24, 161 (1923) (not found, to search) | Δλ = (h/mc)(1 − cos θ) against Δλ = 0 | Scattered wavelength at the chosen angle | Radiation |
+| 7 | Matter waves | de Broglie, thesis 1924, Ann. de Phys. (10) 3, 22-128 (1925) (verified); Davisson-Germer, Nature 119, 558-560 (verified) and Phys. Rev. 30, 705-740 (1927) (verified); G. P. Thomson and A. Reid, Nature 119, 890 (1927) (verified); Heisenberg, Z. Phys. 43, 172-198 (1927) (verified); Kennard, Z. Phys. 44, 326-352 (1927) (verified) | Classical: scattering without peaks; λ = h/√(2mE), peak at 54 V and 50° | The peak angle | Waves |
+| 8 | Schrödinger and Born | Schrödinger, Ann. Phys. 79, 361 and 489; 80, 437; 81, 109 (1926) (verified); Born, Z. Phys. 37, 863-867 (1926) (verified; the proof note to be read on the original) | Bohr-Sommerfeld (flat orbits, L = ħ in the ground state) against L = 0 | Positions beyond the Bohr radius | Atom |
+| 9 | Anderson | Anderson, Science 76, 238-239 (1932) (verified) and Phys. Rev. 43, 491-494 (1933) (verified); Blackett-Occhialini, Proc. R. Soc. A 139, 699-726 (1933) (verified). Dirac cited: Proc. R. Soc. A 117, 610 (1928), 126, 360 (1930), 133, 60 (1931) (verified) | Proton or electron? Radius r = p/eB, lead plate, ionization | Track curvature in the cloud chamber | Classical |
+| 10 | Entanglement | EPR, Phys. Rev. 47, 777-780 (verified); Bell, Physics 1, 195-200 (verified); CHSH, PRL 23, 880-884 (verified); Freedman-Clauser, PRL 28, 938-941 (1972) (verified); Aspect-Dalibard-Roger, PRL 49, 1804-1807 (verified); Hensen et al., Nature 526, 682-686 (2015) (verified); Giustina et al. and Shalm et al., PRL 115, 250401 and 250402 (2015) (verified) | Local \|S\| ≤ 2 against quantum mechanics 2√2 | The value of S | Qubit |
+| 11 | One quantum at a time | Taylor, Proc. Camb. Phil. Soc. 15, 114-115 (1909) (verified; does not prove single photons, see below); Jönsson, Z. Phys. 161, 454-474 (1961) (verified); Merli-Missiroli-Pozzi, Am. J. Phys. 44, 306 (1976) (verified); Grangier-Roger-Aspect, Europhys. Lett. 1, 173-179 (1986) (verified); Tonomura et al., Am. J. Phys. 57, 117-120 (1989) (verified; biprism, not two slits); Englert, PRL 77, 2154 (1996) and Jaeger-Shimony-Vaidman, PRA 51, 54 (1995) (verified) | Visibility against which-path information, V² + D² ≤ 1 | Fringe contrast | Qubit (Mach-Zehnder); waves for the biprism |
+
+Other sources: Pauli, Z. Phys. 31, 765-783 (1925) (verified); Uhlenbeck-Goudsmit, Naturwiss. 13, 953-954 (1925)
+(verified); Ozawa, PRA 67, 042105 (2003) (verified); Erhart et al., Nat. Phys. 8, 185 (2012) (verified);
+Busch-Lahti-Werner, PRL 111, 160405 (2013) (verified); Ehrenfest, Ann. Phys. 36, 91-118 (1911) (verified).
+
+### Content corrections found during verification
+
+- Chapter 3: "one alpha in 8000 comes back" holds for the **platinum reflector** of 1909, not for the gold foil
+  beyond 90°.
+- Chapter 4: Rydberg published in 1890. Franck and Hertz titled their paper "ionization voltage": the reading as a
+  jump between levels came later.
+- Chapter 5: Stern 1921 (the proposal) added. The two articles in vol. 9 are distinct.
+- Chapter 9: Dirac's prediction of the anti-electron is from **1931**, not 1928; in 1930 Dirac thought the holes
+  were protons.
+- Chapter 11: Taylor used attenuated thermal light and **does not demonstrate** single-photon interference
+  (classical statistics): the true single photon is Grangier, Roger and Aspect 1986. Tonomura (and before him
+  Merli, Missiroli and Pozzi in Bologna) used an electrostatic biprism, not two slits; the single-electron first
+  belongs to Bologna.
+- K = hν − W is the **maximum** energy.
+
+### Decisions on the chapter list
+
+| Proposal | Verdict | Reason |
+|---|---|---|
+| Add Compton 1923 | **Yes, own chapter** | The moment the photon becomes credible: in 1916 Millikan confirmed the formula but called the hypothesis "reckless"; Bohr resisted until 1925 (BKS), refuted by the coincidences of Bothe-Geiger and Compton-Simon. An experiment to assemble (X-rays, target, angle) and a sharp prediction Δλ = (h/mc)(1 − cos θ) against Δλ = 0. Placed between Stern-Gerlach and de Broglie, in chronological order. |
+| Pauli 1925 with chapter 5 | **Yes, as an epilogue, not a chapter** | Exclusion and spin are theory, with no experiment to assemble. Spin closes the open problem of Stern-Gerlach; exclusion returns in the Schrödinger chapter, when orbitals fill. |
+| Heisenberg 1927 without the microscope as disturbance | **Yes, inside matter waves** | The microscope is a thought experiment whose "measurement disturbs" reading is forbidden here. Kennard's σx·σp ≥ ħ/2 is played as a property of the state: a narrower single slit, a wider pattern. The microscope appears only in "how it went" as Heisenberg's reasoning, criticised by Bohr in 1927 and reformulated by Ozawa 2003 (researcher depth). |
+| No quantum computers in chapter 11 | **Yes** | Not a discovery to relive with an experiment of the time. At most a non-playable "where we are today" epilogue page, outside the chapters. |
+| Anderson's chapter, Dirac cited | **Yes** | The experiment is Anderson's, who did not cite Dirac in 1932. Dirac enters as an anecdote and as a hypothesis in play from 1931 (anti-electron), with his 1930 mistake (protons). Blackett and Occhialini in the conclusion: pairs and the link with Dirac. |
+
+## Anecdotes per chapter
+
+Grade: **documented** (article, letter, notebook, minutes), **recalled** (by the protagonist or a witness, years
+later), **legend** (no traceable source). Recalled anecdotes are presented as such in the game ("Stern
+recalls...").
+
+### 1. Planck
+- Kurlbaum presented the far-infrared measurements to the German Physical Society on **19 October 1900**, in the
+  same session where Planck proposed his formula. Source: Verh. DPG 2 and catalogues of the Rubens-Kurlbaum memoir.
+  **Documented.**
+- On 7 October 1900 Rubens and his wife visit the Plancks; Rubens tells him that at long wavelengths intensity
+  grows with temperature; that evening Planck finds the formula and sends it to Rubens on a postcard. Source:
+  Pais, "Subtle is the Lord" (1982), based on Hettner, Naturwiss. 10, 1033 (1922), not read. Versions differ on
+  the detail (visit or dinner). **Recalled.**
+- Planck called his introduction of energy elements "an act of despair", but in a letter to R. W. Wood of
+  **7 October 1931**, thirty years later (AIP archives, cited by M. Klein). **Recalled** (by the protagonist,
+  dated document).
+
+### 2. Einstein and Millikan
+- Writing to his friend Habicht in May 1905, Einstein called the light-quanta paper "very revolutionary": the only
+  one of that year's papers he described this way (not relativity). Source: Collected Papers, via Stuewer, Acta
+  Phys. Pol. B 37 (2006). **Documented.**
+- Millikan confirmed Einstein's formula and in the same 1916 article called the quantum hypothesis "bold, not to
+  say reckless". In 1950, in his autobiography, he wrote that he had proved the photon. Source: Phys. Rev. 7, 355;
+  autobiography via Stuewer. 1916 **documented**, 1950 **recalled**: the contrast is the anecdote.
+- Einstein's Nobel is the 1921 prize, awarded in 1922, "especially for his discovery of the law of the
+  photoelectric effect": not for relativity. Source: official citation. **Documented.**
+
+### 3. Rutherford
+- The famous "one in 8000" does not come from the gold foil: it is a **platinum reflector** sending back about one
+  alpha particle in 8000 (Geiger and Marsden 1909). **Documented.**
+- "It was as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you." Rutherford
+  said it in a Cambridge lecture in 1936, published in 1938, twenty-seven years later; the words vary between
+  versions. **Recalled.**
+- Alpha particles were counted by eye: flashes on a zinc sulphide screen, through a microscope, in the dark
+  (Geiger and Marsden 1913, from 5° to 150°). Method **documented**; the details on dark adaptation of the eyes
+  are to verify.
+
+### 4. Bohr
+- Balmer found his formula at almost sixty, teaching at a girls' school in Basel, starting from four lines measured
+  by Ångström. Source: Dictionary of Scientific Biography. **Documented** (to reread on the DSB entry).
+- Stern and von Laue swore, shortly after Bohr's model came out in 1913: "If this nonsense of Bohr should prove to
+  be right, we will quit physics". Source: Friedrich and Herschbach, Physics Today 56(12), 53 (2003). **Recalled.**
+  In 1922 Gerlach's telegram will read "Bohr is right after all".
+- Franck and Hertz measured the 4.9 V jumps in mercury and called them "ionization voltage": they confirmed Bohr
+  without knowing it. Source: the article's title, Verh. DPG 16, 457. **Documented.**
+
+### 5. Stern and Gerlach
+- The cigar: the silver trace was invisible; Stern, who on an assistant's salary could afford only cheap cigars
+  rich in sulphur, breathed on it and the silver turned into black silver sulphide. Source: Stern's account
+  reported by Friedrich and Herschbach, who redid it in 2003 and it works. **Recalled** (reproduced
+  experimentally). Used as an account, not as a fact.
+- The experiment was saved by a cheque: Born wrote to Henry Goldman, one of the founders of Goldman Sachs, who sent
+  a few hundred dollars during the German inflation. Source: Born's autobiography, via Friedrich and Herschbach.
+  **Recalled.**
+- Stern and Gerlach had decided to stop; a railway strike kept Gerlach in the lab, he went over everything,
+  improved the alignment and got two traces. Telegram to Stern: "Bohr is right after all". Postcard to Bohr with
+  the photo: "We congratulate you on the confirmation of your theory". Source: Friedrich and Herschbach; the
+  postcard is preserved (AIP). Strike **recalled**, postcard **documented**.
+
+### 6. Compton
+- Classical theory and that of Bohr, Kramers and Slater (1924) gave up energy conservation event by event; the
+  coincidences of Bothe and Geiger and of Compton and Simon (1925) showed electron and scattered quantum at the
+  same instant, and BKS fell. Sources: Phil. Mag. 47, 785; Z. Phys. 32, 639; Phys. Rev. 26, 289. **Documented.**
+- Debye reached the same formula independently, in the same period. Source: Phys. Z. 24, 161 (1923), **to verify**
+  (not usable until verified).
+
+### 7. Matter waves
+- Davisson and Germer were not looking for waves: the tube broke, the nickel target oxidised, was annealed and
+  became a few large crystals. The lab notebook says **5 February 1925**, the article says April 1925. Source:
+  Gehrenbeck, Physics Today 31(1), 34 (1978), with the notebook page; Phys. Rev. 30, 705. **Documented** (with the
+  date discrepancy).
+- Summer 1926: Davisson goes to Oxford for a "second honeymoon" (letter to his wife) and at the meeting hears Born
+  cite **his own 1923 curves** as evidence of de Broglie's waves. He spends the return voyage studying
+  Schrödinger. Source: Gehrenbeck 1978, from Davisson's letters. **Documented.**
+- Father and son: J. J. Thomson won the 1906 Nobel for the electron as a particle, G. P. Thomson the 1937 Nobel for
+  the electron diffracting as a wave. Germer and Reid were left out; Reid died in a motorcycle accident soon after.
+  Nobels **documented**; Reid from Gehrenbeck.
+
+### 8. Schrödinger and Born
+- The probability rule, the most cited sentence of quantum mechanics, enters in a note added in proof to Born's
+  1926 article: in the text probability is proportional to the wave function, in the note to its square. Source:
+  Z. Phys. 37, 863. **Documented**, to be read on the original before quoting it word for word.
+- Schrödinger works on the equation during the 1925 Christmas holidays in Arosa; on 27 December he writes to Wien
+  that he is optimistic about the hydrogen atom, and wants more mathematics. Source: DSB and arXiv:2601.05337,
+  fragments. The letter's existence **documented**, its text **to verify**.
+- The 1935 cat is a criticism, not an illustration: Schrödinger invents it to show how absurd it is to extend
+  superposition to the macroscopic world, in the same article where he coins "Verschränkung", entanglement.
+  Source: Naturwiss. 23, 807 (1935). **Documented.** (Bridge to chapter 10.)
+
+### 9. Anderson
+- Dirac was wrong before he was right: in 1930 he thought the holes in his sea of electrons were protons; only in
+  1931 did he write of "a new kind of particle, unknown to experimental physics, having the same mass and opposite
+  charge to an electron. We may call such a particle an anti-electron". Sources: Proc. R. Soc. A 126, 360 and
+  133, 60 (passage read). **Documented.**
+- The photo of 2 August 1932: it enters at 63 million volts, crosses 6 mm of lead, exits at 23. After the plate it
+  curves more, so it was going that way and the charge is positive. Source: caption in Phys. Rev. 43, 491.
+  **Documented.**
+- The name: in the 1933 article "These particles will be called positrons", and for symmetry he proposes
+  "negatron" for the electron. The first stuck, the second did not. Source: Phys. Rev. 43, 491. **Documented.**
+
+### 10. Entanglement
+- The news came out before the article: the New York Times of 4 May 1935 ran "Einstein Attacks Quantum Theory";
+  the article appeared on 15 May. Einstein disapproved of the leak. Source: IAS, Stanford Encyclopedia.
+  **Documented.**
+- Einstein was not happy with the article: on 19 June 1935 he wrote to Schrödinger that Podolsky had written it
+  "for reasons of language" and that the essential point had been smothered by erudition. Source: letter, via Fine
+  and SEP. **Documented.**
+- Bell's article appeared in a journal that lived only a few years and got fewer than a dozen citations in its
+  first six years; fifty-eight years later, the 2022 Nobel to Aspect, Clauser and Zeilinger. Source: APS News 2022,
+  CERN. **Documented.**
+
+### 11. One quantum at a time
+- The 1909 experiment was J. J. Thomson's suggestion to the young Taylor: the shadow of a needle photographed with
+  a flame dimmed by smoked glass, with very long exposures (about three months according to various
+  reconstructions, 400 hours according to the Cambridge University Library caption). Source: Proc. Camb. Phil.
+  Soc. 15, 114. Experiment **documented**, duration **to verify**.
+- In Bologna in 1974 Merli, Missiroli and Pozzi sent electrons one at a time and filmed the pattern forming; the CNR
+  made it into a 14-minute film awarded in Brussels. Tonomura redid it in 1989 and got the fame. Source: Am. J.
+  Phys. 44, 306; CNR Bologna page. **Documented.**
+- Neither used two slits: they used a biprism, a charged wire that splits the electron's wave in two. Source: Am.
+  J. Phys. 57, 117. **Documented.**
+
+## Legends not to use
+
+- Davisson and Germer "to verify de Broglie": false. It was a 1925 accident. In Oxford in 1926 Davisson did not
+  meet de Broglie; he heard Born cite his curves as evidence of de Broglie's waves.
+- Planck "solving the ultraviolet catastrophe": he started from Rubens' data, and the name of the catastrophe is
+  Ehrenfest's (1911).
+- "Spooky action at a distance" as EPR: it is from 1947 (letter to Born of 3 March), not EPR. Date to check on the
+  edition of the correspondence.
+- Stern-Gerlach as "the discovery of spin": in 1922 there was no spin.
+- Aspect as the first test of Bell: Freedman and Clauser came first, in 1972.
+- Taylor 1909 as "single-photon interference": no, see above.
+- Dirac "predicting the positron in 1928": no, 1931.
+- Bell publishing in "Physics" because the journal paid authors, or similar: no source found.
+
+A legend may enter only as a declared legend ("It is often said that... In fact..."), which is itself an anecdote.
+
+## Physics risks in the design
+
+**Chapter 11, the path marker.** The marker is the photon's polarization, nobody looking. It is a plate rotating
+the polarization in one arm by an angle φ. The path is not touched: only an internal state changes.
+V = |cos φ|, D = |sin φ|, so V² + D² = 1 for pure states. A continuous slider, not a switch: at 45° visibility
+0.71, at 90° zero.
+- The right sentence: "the fringes vanish because the which-path information is now written in the photon
+  itself", not "because someone looks" and not "because the photon is hit". No eyes, no characters, no "hit" sound
+  or graphic.
+- A Mach-Zehnder gives no fringes on a screen: it gives counts in two detectors that change with the phase.
+  Fringes on a screen need the waves engine with an internal degree of freedom; otherwise the screen is a drawing,
+  not a computation.
+- Quantum eraser only at researcher depth, with the rule: the total pattern stays without fringes; fringes return
+  only in subsets selected afterwards. Never presented as "erasing the past".
+
+**Chapter 1, what an event is.** One event = one measurement point as Rubens and Kurlbaum took it. "One photon at
+a time" would be true but anachronistic and would teach that Planck quantized light (it was Einstein, 1905).
+- Rubens and Kurlbaum measured at a fixed wavelength (a residual-ray band in the far infrared) **changing the
+  temperature**: their natural graph is intensity against temperature, and the decisive datum is the straight line
+  (∝ T) where Wien predicts saturation. Each new temperature, a new point. The whole spectrum point by point is
+  closer to Lummer and Pringsheim (near infrared, 1899-1900): if used, say so.
+- Each point carries the thermopile error (measurement noise), not photon-counting noise. Rubens and Kurlbaum used
+  a thermopile with a galvanometer, not a bolometer; the signal is proportional to the difference between the black
+  body and the thermopile at 20 °C, and their graphs normalise the curves at 1000 °C (ApJ 14, 335, read).
+- The Rayleigh-Jeans curve rising to infinity is today's comparison: in 1900 Rayleigh had an exponential factor,
+  the divergent form is Jeans 1905 and the name "catastrophe" Ehrenfest 1911. In game: "as we would see it today",
+  not "as Planck saw it".
+
+**Chapter 4, the orbits.**
+- A tap on a line first shows the **level ladder** E_n = −13.6 eV/n²: these values and the line positions are
+  still right today (up to fine structure). Circular orbits come after, labelled "Bohr model, 1913".
+- The open problem at the end names what the model does not explain: line intensities, many-electron atoms. The
+  angular momentum ħ in the ground state, which is zero (chapter 8), is told "seen from today": in 1913 it was not
+  an open problem.
+- In the visible the Balmer lines are four (656, 486, 434, 410 nm); the photographic plate records others in the
+  near ultraviolet. Never "only four lines" without "in the visible".
+
+**The open problem after Stern-Gerlach**, with the eyes of 1922: why the central beam is missing (m = 0 excluded by
+hand) and why the Zeeman effect is anomalous. In 1922 silver was believed to have an orbital moment of one
+magneton: that it has none is information from 1925-1927.

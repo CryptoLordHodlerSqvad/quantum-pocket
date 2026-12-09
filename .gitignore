@@ -1,0 +1,12 @@
+node_modules/
+test-results/
+playwright-report/
+tools/squad/*.log
+tools/squad/tasks/*
+!tools/squad/tasks/TEMPLATE.md
+tools/squad/.cli
+tools/squad/dev-squad/logs/*.log
+!tools/squad/dev-squad/logs/hooks.log
+!tools/squad/dev-squad/logs/lead.log
+!tools/squad/dev-squad/logs/review-loop.log
+!tools/squad/dev-squad/logs/webhook.log

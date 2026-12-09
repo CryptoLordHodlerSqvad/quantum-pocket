@@ -1,0 +1,223 @@
+// Packs a review task file for --oneshot and --batch reviews (#169): those runs have no tools, so the file
+// must carry the role's instructions, the brief, the answer format, the diff and the files that matter.
+// node tools/squad/pack.mjs --role reviewer|security --issue <n> [--base origin/main] [--repo <path>] [--files a,b] [--paths a,b] [--brief <file>] [--max-kb 120]
+// Prints the task on stdout. A warning on stderr says when the output was trimmed to fit --max-kb.
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { argv, exit, stderr, stdout } from 'node:process';
+import { fileURLToPath } from 'node:url';
+import { loadConfig } from './config.mjs';
+import { realRelIfAllowed, relPosix } from './guard.mjs';
+
+const arg = (k, d) => { const i = argv.indexOf(`--${k}`); return i > 0 ? argv[i + 1] : d; };
+const USAGE = 'usage: node tools/squad/pack.mjs --role reviewer|security --issue <n> [--base origin/main] [--repo <path>] [--files a,b] [--paths a,b] [--brief <file>] [--max-kb 120]';
+if (argv.includes('--help')) { stdout.write(`${USAGE}\n`); exit(0); }
+
+const role = arg('role');
+const issue = arg('issue');
+// The issue goes into the title and the gh call: digits only, so nothing else can ride along (#169 review).
+if (!['reviewer', 'security'].includes(role) || !/^\d+$/.test(String(issue ?? ''))) { stderr.write(`${USAGE}\n`); exit(1); }
+const maxKb = Number(arg('max-kb', '120'));
+if (!Number.isFinite(maxKb) || maxKb <= 0) { stderr.write(`${USAGE}\n`); exit(1); }
+const REPO = resolve(arg('repo') ?? execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim());
+// The repo's own settings: the base to diff against and the folders to review come from its squad.json (#265).
+let config;
+try { config = loadConfig(REPO); } catch (e) { stderr.write(`${e.message}\n`); exit(1); }
+const base = arg('base', config.base);
+// A base is a revision, never an option: one starting with '-' would be read by git as a flag.
+if (String(base).startsWith('-')) { stderr.write(`base must be a revision, not an option: ${base}\n`); exit(1); }
+// The base must name a commit in this repo; --verify --quiet makes a bad one a plain failure, not a git error text.
+try {
+  execFileSync('git', ['rev-parse', '--verify', '--quiet', `${base}^{commit}`], { cwd: REPO, encoding: 'utf8', stdio: 'ignore' });
+} catch {
+  stderr.write(`base is not a commit: ${base}\n`);
+  exit(1);
+}
+
+// Same idea as run.mjs: never hand over env files, keys, npm/ssh config, git internals or the user's tower folder.
+const SECRET = /(^|\/)(\.env[^/]*|.*\.(key|pem|p12|pfx|crt)|id_rsa[^/]*|\.npmrc|\.git|node_modules|\.ssh|\.config\/flow-tower)(\/|$)/i;
+const inRepo = (p) => {
+  const abs = resolve(REPO, p);
+  const rel = relPosix(REPO, abs);
+  if (!rel || rel.startsWith('..') || SECRET.test(rel)) throw new Error(`path not allowed: ${p}`);
+  // readFileSync follows symlinks: a link inside the repo must not lead to a file outside it (guard.mjs).
+  const real = realRelIfAllowed({ repo: REPO, abs, secret: SECRET, writable: /^/ });
+  if (real === null) throw new Error(`path not allowed: ${p}`);
+  // Read the checked real path, not the name: a symlink swapped in after the check must not be followed (gate.mjs readInRepo).
+  return { abs: resolve(realpathSync(REPO), real), rel };
+};
+
+const FOCUS = {
+  reviewer: [
+    'Focus: correctness bugs, missed edge cases, races, behaviour that contradicts the brief,',
+    `files over ~${config.style.maxFileLines} lines, and unneeded complexity: code or checks the brief does not ask for,`,
+    'a second copy of an existing mechanism, a solution bigger than the task. Judge every comment the change adds or edits against the comment rule of the style rules: one outside the kinds it keeps is a finding (low, or medium when it explains our own code instead of reshaping it) that names the symbol to rename, extract or type. Any lint or type suppression the change adds is a medium finding. Do not comment on formatting.',
+    'Give a severity per finding (critical, high, medium, low): low for a note that should not block the merge.',
+  ],
+  security: [
+    'Focus: who can mint or use a credential; header spoofing; path traversal and symlinks;',
+    'secrets leaving the machine; one sender touching another\'s data; body and file-count DoS;',
+    'tokens in logs; CSRF. Give a severity per finding (critical, high, medium, low).',
+    'Before proposing a new check, name the existing guard that could cover the case; if one covers it, it is not a finding.',
+  ],
+};
+// The quote lets a script check each finding against the real file, so a line the model made up is caught.
+const FORMAT = [
+  'Answer with JSON only, no prose around it:',
+  // Every role gives a severity, so one gate rule (block on critical and high) covers both passes.
+  '{"verdict":"approve"|"changes","findings":[{"severity":"critical|high|medium|low", '
+    + '"file":"path:line","quote":"...","what":"...","why":"...","fix":"..."}]}',
+  'verdict is "changes" when at least one finding is critical or high, and "approve" otherwise, even when there are medium or low findings: the merge gate blocks on critical and high findings and refuses a "changes" verdict without one, and the lead reads every finding either way.',
+  'quote is the exact text of that line as shown in the diff or the files below, copied character by character, without the line number and without the leading + or - of a diff line. A finding whose quote is not at that line is listed as unverified, and an unverified critical, high or unknown-severity finding still blocks the merge, so never paraphrase it and never cite a line you were not shown.',
+];
+
+const git = (...a) => execFileSync('git', a, { cwd: REPO, encoding: 'utf8', maxBuffer: 50e6 });
+// Diff against the merge base, not the base tip: when the base moved on after the branch started, its later
+// changes would show as reverted by this PR (#452). merge-base exits 1 when the two share no commit.
+let mergeBase;
+try {
+  mergeBase = git('merge-base', base, 'HEAD').trim();
+} catch (e) {
+  // Both a missing common commit and a shallow clone or unfetched base exit 1; only git's stderr tells them apart.
+  const why = String(e.stderr ?? '').trim();
+  stderr.write(e.status === 1 && why === ''
+    ? `base has no common commit with HEAD: ${base}\n`
+    : `git merge-base ${base} HEAD failed: ${why}\n`);
+  exit(1);
+}
+
+// The brief is --brief text, else the issue body; a failed gh call is said out loud, not hidden.
+function brief() {
+  const file = arg('brief');
+  if (file) {
+    if (!existsSync(file)) { stderr.write(`brief not found: ${file}\n`); exit(1); }
+    return readFileSync(file, 'utf8').trim();
+  }
+  try {
+    const j = JSON.parse(execFileSync('gh', ['issue', 'view', issue, '--json', 'title,body'], { cwd: REPO, encoding: 'utf8' }));
+    return `${j.title}\n\n${j.body ?? ''}`.trim();
+  } catch {
+    return 'No brief was found (gh failed or is not logged in); the reviewer has only the diff and files below.';
+  }
+}
+
+// cat -n style: right-aligned line number, a tab, then the line.
+const numbered = (text) => text.replace(/\n$/, '').split('\n')
+  .map((l, i) => `${String(i + 1).padStart(6)}\t${l}`).join('\n');
+
+function fileBlocks(list) {
+  return list.map((p) => {
+    const { abs, rel } = inRepo(p);
+    const body = readFileSync(abs, 'utf8');
+    return `### ${rel}\n\n\`\`\`\n${numbered(body)}\n\`\`\`\n`;
+  });
+}
+
+// The commit this task was packed from: the merge gate compares it with the pull request head, so a rerun of an
+// old task after a new commit cannot pass as a fresh review of the new code (its output file is newer, its code is not).
+// The diff is taken from the working tree, so a dirty tree would be reviewed under a commit that does not hold its edits:
+// the Reviewed commit line is left out then, and the merge gate refuses a review that has no such line.
+const dirty = git('status', '--porcelain', '--untracked-files=no').trim() !== '';
+if (dirty) stderr.write('pack: uncommitted changes, so no Reviewed commit line (the merge gate will not accept this review)\n');
+// The merge base is always named, dirty or not: it says what the diff is taken against.
+const reviewedLines = [
+  ...(dirty ? [] : [`Reviewed commit: ${git('rev-parse', 'HEAD').trim()}`]),
+  `Merge base: ${mergeBase}`,
+  '',
+];
+
+const head = [
+  `# ${issue} ${role} review`,
+  '',
+  ...reviewedLines,
+  'Rules: read-only review. You have no tools; answer only from what follows. Do not invent files or lines that are not shown.',
+  '',
+  ...FOCUS[role],
+  '',
+  '## Brief',
+  '',
+  brief(),
+  '',
+  '## Answer format',
+  '',
+  ...FORMAT,
+  '',
+].join('\n');
+
+// Tests are left out on purpose: they are large, so the diff covers the review folders only (config.review).
+// --paths (#249) replaces those folders, so a change under examples/ can be reviewed too. Each path gets the same
+// inRepo check as --files; a leading '-' is refused before it reaches git, where it would read as an option.
+const pathsArg = argv.includes('--paths') ? arg('paths') : undefined;
+if (argv.includes('--paths') && pathsArg === undefined) { stderr.write(`${USAGE}\n`); exit(1); }
+const reviewPaths = pathsArg === undefined
+  ? config.review
+  : pathsArg.split(',').map((s) => s.trim()).filter(Boolean);
+if (pathsArg !== undefined && reviewPaths.length === 0) { stderr.write(`${USAGE}\n`); exit(1); }
+if (pathsArg !== undefined) {
+  for (const p of reviewPaths) {
+    if (p.startsWith('-')) { stderr.write(`path not allowed: ${p}\n`); exit(1); }
+    try { inRepo(p); } catch { stderr.write(`path not allowed: ${p}\n`); exit(1); }
+  }
+}
+// Paths were checked as written, so git must read them as written: --literal-pathspecs stops a glob or a magic
+// prefix from widening the diff. The file list comes first so SECRET files can be dropped before the diff is built,
+// since a folder in --paths or squad.json would otherwise pull a tracked key or env file into the task.
+// -z keeps names raw (no C-quoting that would hide a '.pem' suffix), and -M with --name-status lists a rename as
+// old + new, so both sides are checked: a key renamed to a plain name must not ride along under its new name.
+const entries = [];
+if (reviewPaths.length) {
+  const tokens = git('--literal-pathspecs', 'diff', '-z', '-M', '--name-status', mergeBase, '--', ...reviewPaths).split('\0');
+  for (let i = 0; i < tokens.length && tokens[i] !== ''; ) {
+    const n = /^[RC]/.test(tokens[i]) ? 2 : 1;
+    entries.push({ paths: tokens.slice(i + 1, i + 1 + n) });
+    i += 1 + n;
+  }
+}
+const kept = [];
+for (const { paths } of entries) {
+  if (paths.some((p) => SECRET.test(p))) {
+    for (const p of paths) stderr.write(`left out of the diff: ${p}\n`);
+    continue;
+  }
+  kept.push(...paths);
+}
+const diffRaw = kept.length ? git('--literal-pathspecs', 'diff', '--no-color', '--no-ext-diff', '--no-textconv', '--no-relative', '--src-prefix=a/', '--dst-prefix=b/', mergeBase, '--', ...kept) : '';
+// (the -- above keeps the paths from being read as options; mergeBase is a sha from git itself)
+const diffHead = '## Diff\n\nTests are not included (git diff '
+  + `${mergeBase.slice(0, 12)} (merge base of ${base} and HEAD) -- ${reviewPaths.join(' ')}).\n\n\`\`\`diff\n`;
+const diffTail = '\n```\n';
+
+const files = arg('files') ? arg('files').split(',').map((s) => s.trim()).filter(Boolean) : [];
+const fileSection = files.length
+  ? `## Files\n\n${fileBlocks(files).join('\n')}`
+  : '';
+
+const limit = Math.floor(maxKb * 1024);
+const bytes = (s) => Buffer.byteLength(s, 'utf8');
+const fixed = bytes(head) + bytes(diffHead) + bytes(diffTail);
+
+let out;
+let warned = false;
+const full = fixed + bytes(diffRaw) + bytes(fileSection);
+if (full <= limit) {
+  out = head + diffHead + diffRaw + diffTail + (fileSection ? `\n${fileSection}` : '');
+} else {
+  // Full files go first: the diff is what the reviewer must read; the files are context.
+  warned = true;
+  const withDiff = fixed + bytes(diffRaw);
+  const dropped = fileSection ? '\n## Files\n\n[full files left out to fit --max-kb; read the diff]\n' : '';
+  if (withDiff + bytes(dropped) <= limit) {
+    out = head + diffHead + diffRaw + diffTail + dropped;
+  } else {
+    // Cut the diff at the byte budget; the marker says how much was left out.
+    const budget = limit - fixed - bytes(`\n[… cut 999999 KB]\n`);
+    let kept = diffRaw;
+    while (bytes(kept) > budget && kept.length > 0) kept = kept.slice(0, Math.max(0, kept.length - Math.max(1, Math.ceil((bytes(kept) - budget) / 4))));
+    const cutKb = Math.ceil((bytes(diffRaw) - bytes(kept)) / 1024);
+    out = head + diffHead + kept + `\n[… cut ${cutKb} KB]\n` + diffTail;
+  }
+}
+
+if (warned) stderr.write(`pack: output over ${maxKb} KB; trimmed to fit (see the markers in the task)\n`);
+stdout.write(out);
