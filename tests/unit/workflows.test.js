@@ -85,3 +85,41 @@ test('every action in release-guard is pinned to a full commit SHA', () => {
     assert.match(line, /@[0-9a-f]{40}\b/);
   }
 });
+
+const deploy = await readFile(`${root}.github/workflows/deploy.yml`, 'utf8');
+
+test('deploy publishes dev pushes and release tags', () => {
+  assert.ok(deploy.includes('branches: [dev]'));
+  assert.ok(deploy.includes('v[0-9]+.[0-9]+.[0-9]+'));
+});
+
+test('deploy runs the full check, the build and the smoke tests', () => {
+  assert.ok(deploy.includes('bash scripts/check.sh --full'));
+  assert.ok(deploy.includes('node scripts/build.mjs dist'));
+  assert.ok(deploy.includes('scripts/smoke-deployed.sh'));
+});
+
+test('deploy grants Pages rights only to the deploy job', () => {
+  assert.ok(deploy.includes('pages: write'));
+  assert.ok(deploy.includes('id-token: write'));
+  assert.ok(deploy.includes('name: github-pages'));
+  assert.ok(deploy.includes('release-check.sh'));
+  assert.equal(deploy.match(/^permissions:/gm).length, 1);
+  assert.ok(deploy.includes('permissions:\n  contents: read\n'));
+});
+
+test('every action in deploy is pinned to a full commit SHA', () => {
+  const uses = deploy.split('\n').filter((line) => line.includes('uses:'));
+  assert.ok(uses.length > 0);
+  for (const line of uses) {
+    assert.match(line, /@[0-9a-f]{40}\b/);
+  }
+});
+
+test('deploy never interpolates the ref name or page url inside a run line', () => {
+  const runLines = deploy.split('\n').filter((line) => line.includes('run:'));
+  for (const line of runLines) {
+    assert.ok(!line.includes('${{ github.ref_name }}'));
+    assert.ok(!line.includes('${{ steps.deployment.outputs.page_url }}'));
+  }
+});
