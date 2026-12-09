@@ -86,3 +86,30 @@ test('2p fills 20000 measurements, draws on drag and on rotate, then stays still
   await expect.poll(async () => (await screen(page)).render.frame).toBeGreaterThan(beforeTurn);
   expectNoConsoleErrors(errors);
 });
+
+for (const [locale, word] of [
+  ['it-IT', 'misura'],
+  ['en-US', 'measurement'],
+]) {
+  test.describe(locale, () => {
+    test.use({ locale });
+
+    test('the explain text shows the engine numbers in the page language', async ({ page }) => {
+      const errors = trackConsoleErrors(page);
+      await page.goto('./');
+      await openLab(page);
+      const plusN = page.locator('.lab-row[data-key="n"] button').nth(1);
+      await plusN.tap();
+      await plusN.tap();
+      const state = await screen(page);
+      expect(state.nodes).toBe(2);
+      expect(Math.abs(state.energyEv - -1.5109)).toBeLessThan(1e-3);
+      const explain = page.locator('#lab-explain');
+      await expect(explain).not.toBeEmpty();
+      const text = await explain.textContent();
+      expect(text).not.toContain('{');
+      expect(text).toContain(word);
+      expectNoConsoleErrors(errors);
+    });
+  });
+}

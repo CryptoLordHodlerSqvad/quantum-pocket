@@ -5,7 +5,7 @@ import { registerServiceWorker } from './sw/register.js';
 import { applyLang, pickLanguage } from './i18n/lang.js';
 import { loadDictionaries, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
-import { createLab } from './ui/lab.js';
+import { createLab, explainValues } from './ui/lab.js';
 import { orbitalName } from './ui/orbital-state.js';
 import { ORBITAL_KIND } from './engine/hydrogen.js';
 import { createRenderer } from './render/renderer.js';
@@ -31,8 +31,11 @@ const worker = new Worker(new URL('./workers/orbital.worker.js', import.meta.url
   type: 'module',
 });
 let requestId = 0;
+let lab = null;
 worker.addEventListener('message', ({ data }) => {
-  if (data.id === requestId) cloud.append(data.positions, data.colors);
+  if (data.id !== requestId) return;
+  cloud.append(data.positions, data.colors);
+  lab?.setPoints(cloud.count());
 });
 
 function bindDrag(canvas, onRotate) {
@@ -67,6 +70,7 @@ function extentOf(n) {
 function sample({ n, l, m }) {
   requestId += 1;
   cloud.reset(extentOf(n));
+  lab?.setPoints(0);
   worker.postMessage({ id: requestId, n, l, m, seed, count: POINTS, batch: BATCH });
 }
 
@@ -75,7 +79,7 @@ async function start() {
   applyLang(document, lang);
   const [dictionaries, names] = await Promise.all([loadDictionaries(), loadOrbitalNames()]);
   const t = createTranslator({ dictionaries, lang });
-  const lab = createLab({
+  lab = createLab({
     doc: document,
     t,
     names,
@@ -108,10 +112,13 @@ async function start() {
     render_game_to_text() {
       if (!labOpen) return JSON.stringify({ screen: 'shell', three: REVISION, ...shell.state() });
       const state = lab.state();
+      const explain = explainValues(state);
       return JSON.stringify({
         screen: 'lab',
         three: REVISION,
         ...state,
+        nodes: explain.nodes,
+        energyEv: explain.energy,
         name: orbitalName(state, names),
         kind: ORBITAL_KIND,
         points: cloud.count(),

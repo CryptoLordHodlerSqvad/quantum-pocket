@@ -1,7 +1,16 @@
 import { INITIAL_STATE, orbitalName, step } from './orbital-state.js';
+import { energyEv, HYDROGEN, radialNodes } from '../engine/hydrogen.js';
 
 const KEYS = ['n', 'l', 'm'];
 const TURN_RAD = Math.PI / 6;
+const ENERGY_DECIMALS = 1000;
+
+export function explainValues({ n, l }) {
+  return {
+    nodes: radialNodes(n, l).length,
+    energy: Math.round(energyEv(n, HYDROGEN) * ENERGY_DECIMALS) / ENERGY_DECIMALS,
+  };
+}
 
 export function createLab({ doc, t, names, onChange, onRotate }) {
   const section = doc.createElement('section');
@@ -14,6 +23,8 @@ export function createLab({ doc, t, names, onChange, onRotate }) {
   title.id = 'lab-name';
   const explain = doc.createElement('p');
   explain.id = 'lab-explain';
+  const points = doc.createElement('p');
+  points.id = 'lab-points';
 
   let state = INITIAL_STATE;
   const rows = KEYS.map((key) => buildRow(key));
@@ -23,7 +34,7 @@ export function createLab({ doc, t, names, onChange, onRotate }) {
     actionButton('\u27F2', t('lab.rotateLeft'), () => onRotate(-TURN_RAD, 0)),
     actionButton('\u27F3', t('lab.rotateRight'), () => onRotate(TURN_RAD, 0)),
   );
-  section.append(heading, title, ...rows.map((row) => row.element), turns, explain);
+  section.append(heading, title, ...rows.map((row) => row.element), turns, explain, points);
   doc.getElementById('app').append(section);
 
   function buildRow(key) {
@@ -59,8 +70,16 @@ export function createLab({ doc, t, names, onChange, onRotate }) {
     onChange({ ...state });
   }
 
+  function showPoints(count) {
+    points.textContent = t('lab.points', { params: { count } });
+  }
+
   function render() {
     title.textContent = orbitalName(state, names);
+    explain.textContent = t('lab.explain', {
+      depth: 'explorer',
+      params: explainValues(state),
+    });
     for (const row of rows) {
       const { key } = row;
       row.value.textContent = String(state[key]);
@@ -77,6 +96,9 @@ export function createLab({ doc, t, names, onChange, onRotate }) {
     },
     close() {
       section.hidden = true;
+    },
+    setPoints(count) {
+      showPoints(count);
     },
     state() {
       return { ...state };
