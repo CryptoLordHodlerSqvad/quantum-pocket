@@ -1,7 +1,4 @@
-/**
- * Complex numbers as `{ re, im }` pairs, and single-qubit gates as 2x2 matrices
- * in the basis |0>, |1>, row-major: `{ re: [a, b, c, d], im: [a, b, c, d] }`.
- */
+// Gates are 2x2, row-major in the basis |0>, |1> (#15).
 
 export function complex(re, im = 0) {
   return { re, im };
