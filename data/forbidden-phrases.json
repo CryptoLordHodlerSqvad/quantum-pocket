@@ -1,0 +1,35 @@
+{
+  "status": "draft by the lead from the tower's list (scienza.chi-rivede); the physics reviewer signs it before #7 merges",
+  "concepts": [
+    {
+      "id": "measurement-as-disturbance",
+      "it": ["la misura disturba", "misurare disturba", "disturbo della misura", "l'osservazione disturba"],
+      "en": ["measurement disturbs", "measuring disturbs", "disturbance of the measurement", "observation disturbs"]
+    },
+    {
+      "id": "conscious-observer",
+      "it": ["osservatore cosciente", "coscienza dell'osservatore", "la coscienza fa collassare"],
+      "en": ["conscious observer", "consciousness of the observer", "consciousness collapses"]
+    },
+    {
+      "id": "wave-or-particle-at-will",
+      "it": ["a volte onda e a volte particella", "sceglie se essere onda", "decide se essere onda", "si comporta da onda o da particella a seconda"],
+      "en": ["sometimes a wave and sometimes a particle", "chooses to be a wave", "decides to be a wave", "behaves as a wave or a particle depending"]
+    },
+    {
+      "id": "spin-as-spinning-top",
+      "it": ["ruota su se stesso", "gira su se stesso", "come una trottola"],
+      "en": ["spins on its axis", "rotates on its axis", "like a spinning top"]
+    },
+    {
+      "id": "entanglement-sends-information",
+      "it": ["comunica istantaneamente", "trasmette informazione", "segnale istantaneo", "più veloce della luce"],
+      "en": ["communicates instantly", "transmits information", "instant signal", "faster than light"]
+    },
+    {
+      "id": "superposition-as-ignorance",
+      "it": ["in realtà è già in uno dei due", "non sappiamo in quale stato si trova", "è già in uno stato preciso"],
+      "en": ["is actually already in one of the two", "we just do not know which state it is in", "is already in a definite state"]
+    }
+  ]
+}
