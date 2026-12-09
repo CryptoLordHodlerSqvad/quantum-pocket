@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { validateChapter } from '../../src/chapters/schema.js';
+import { loadChapter } from '../../src/chapters/loader.js';
+import { SUPPORTED } from '../../src/i18n/lang.js';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const readJson = (rel) => JSON.parse(fs.readFileSync(`${ROOT}${rel}`, 'utf8'));
@@ -123,5 +125,58 @@ describe('chapter schema', () => {
       assert.equal(chapter.id, file.replace(/\.json$/, ''));
       assert.deepEqual(validateChapter(chapter, dictionariesForChapter), [], file);
     }
+  });
+});
+
+function fakeFetch(files) {
+  const requests = [];
+  const fetchFn = async (url) => {
+    const key = String(url).split('/').slice(-2).join('/');
+    requests.push(key);
+    if (!Object.hasOwn(files, key)) return { ok: false, status: 404 };
+    return { ok: true, status: 200, json: async () => structuredClone(files[key]) };
+  };
+  return { fetchFn, requests };
+}
+
+function chapterFiles(chapter = validChapter()) {
+  return {
+    'chapters/ch99.json': chapter,
+    'i18n/ch99.it.json': dicts.it,
+    'i18n/ch99.en.json': dicts.en,
+  };
+}
+
+describe('loadChapter', () => {
+  test('a valid chapter resolves to its data and texts', async () => {
+    const { fetchFn, requests } = fakeFetch(chapterFiles());
+    const loaded = await loadChapter('ch99', fetchFn);
+    assert.deepEqual(loaded.chapter, validChapter());
+    assert.deepEqual(loaded.dictionaries, dicts);
+    assert.equal(requests.length, 1 + SUPPORTED.length);
+  });
+
+  test('a chapter with an anecdote without source is refused', async () => {
+    const chapter = validChapter();
+    delete chapter.anecdotes[0].source;
+    const { fetchFn } = fakeFetch(chapterFiles(chapter));
+    await assert.rejects(loadChapter('ch99', fetchFn), (error) =>
+      error instanceof Error &&
+      error.message.includes('invalid chapter ch99') &&
+      error.message.includes('anecdotes[0].source'),
+    );
+  });
+
+  test('a missing en text file is reported with its status', async () => {
+    const files = chapterFiles();
+    delete files['i18n/ch99.en.json'];
+    const { fetchFn } = fakeFetch(files);
+    await assert.rejects(loadChapter('ch99', fetchFn), (error) => error.message.includes('404'));
+  });
+
+  test('an id outside chNN is refused before any request', async () => {
+    const { fetchFn, requests } = fakeFetch(chapterFiles());
+    await assert.rejects(loadChapter('../x', fetchFn), RangeError);
+    assert.equal(requests.length, 0);
   });
 });
