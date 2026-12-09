@@ -10,5 +10,18 @@
     "explorer": "L'atomo di idrogeno emette solo certi colori precisi.",
     "enthusiast": "L'idrogeno emette {count} righe visibili, a {lines} nanometri.",
     "researcher": "Le righe visibili seguono la formula di Balmer, con {count} valori di n nel visibile."
+  },
+  "action.lab": "Orbitali",
+  "lab.title": "Orbitali dell'idrogeno",
+  "lab.decrease": "Diminuisci {name}",
+  "lab.increase": "Aumenta {name}",
+  "lab.rotateLeft": "Ruota a sinistra",
+  "lab.rotateRight": "Ruota a destra",
+  "lab.points.one": "{count} misura",
+  "lab.points.other": "{count} misure",
+  "lab.explain": {
+    "explorer": "Ogni punto è una misura di posizione su un atomo diverso, tutti nello stesso stato. Dove i punti si addensano, l'elettrone si trova più spesso.",
+    "enthusiast": "Ogni punto è una misura di posizione su un atomo diverso, tutti nello stesso stato: la nuvola cresce misura dopo misura. I due colori sono il segno della funzione d'onda. Gusci sferici vuoti: {nodes}. Energia: {energy} eV.",
+    "researcher": "La densità dei punti segue |ψ|², campionata in modo esatto; ogni punto è una misura su un atomo diverso. Orbitali reali: m è l'indice dell'orbitale reale, non il valore della componente z del momento angolare. Nodi radiali: {nodes}. Energia con massa ridotta: {energy} eV."
   }
 }
