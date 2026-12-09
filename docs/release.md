@@ -20,6 +20,7 @@
 
 ## Preview on GitHub Pages
 
-- Until v1.0 the site is a preview of `dev`, published on every push to `dev` (#9).
-- Each build goes under `v/<sha>/`, and the root `index.html` points to the latest.
-- From v1.0 the site also follows release tags on `main`.
+- `deploy.yml` publishes the game at `https://cryptolordhodlersqvad.github.io/quantum-pocket/` on every push to `dev` (#9), so there is always a stable link to try the latest work.
+- From v1.0 it also publishes release tags `vX.Y.Z` on `main`.
+- Each deploy runs the full check, builds with `scripts/build.mjs`, smoke-tests the build locally, then smoke-tests the live site after the deploy.
+- Only the current build is published: older `v/<sha>/` folders disappear. Offline copies are the service worker's job (#10).
