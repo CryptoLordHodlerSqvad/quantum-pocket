@@ -54,3 +54,34 @@ test('every action in check is pinned to a full commit SHA', () => {
     assert.match(line, /@[0-9a-f]{40}\b/);
   }
 });
+
+const releaseGuard = await readFile(`${root}.github/workflows/release-guard.yml`, 'utf8');
+
+test('release-guard runs on every v* tag with read-only permissions', () => {
+  assert.ok(releaseGuard.includes("tags: ['v*']"));
+  assert.ok(releaseGuard.includes('contents: read'));
+});
+
+test('release-guard checks the tag with the release script against origin/main', () => {
+  assert.ok(releaseGuard.includes('fetch-depth: 0'));
+  assert.ok(releaseGuard.includes('scripts/release-check.sh "$TAG" origin/main'));
+});
+
+test('release-guard runs the script from dev, not from the tagged commit', () => {
+  assert.ok(releaseGuard.includes('ref: dev'));
+});
+
+test('release-guard never interpolates the ref name inside a run line', () => {
+  const runLines = releaseGuard.split('\n').filter((line) => line.includes('run:'));
+  for (const line of runLines) {
+    assert.ok(!line.includes('${{ github.ref_name }}'));
+  }
+});
+
+test('every action in release-guard is pinned to a full commit SHA', () => {
+  const uses = releaseGuard.split('\n').filter((line) => line.includes('uses:'));
+  assert.ok(uses.length > 0);
+  for (const line of uses) {
+    assert.match(line, /@[0-9a-f]{40}\b/);
+  }
+});
