@@ -1,0 +1,35 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const workflow = await readFile(`${root}.github/workflows/check-fast.yml`, 'utf8');
+
+test('check-fast runs on pull requests to dev', () => {
+  assert.ok(workflow.includes('pull_request'));
+  assert.ok(workflow.includes('branches: [dev]'));
+});
+
+test('check-fast has read-only permissions', () => {
+  assert.ok(workflow.includes('contents: read'));
+});
+
+test('check-fast runs the fast check with npm ci on the pinned Node', () => {
+  assert.ok(workflow.includes('bash scripts/check.sh --fast'));
+  assert.ok(workflow.includes('npm ci'));
+  assert.ok(workflow.includes('node-version-file: .nvmrc'));
+});
+
+test('every action is pinned to a full commit SHA', () => {
+  const uses = workflow.split('\n').filter((line) => line.includes('uses:'));
+  assert.ok(uses.length > 0);
+  for (const line of uses) {
+    assert.match(line, /@[0-9a-f]{40}\b/);
+  }
+});
+
+test('.nvmrc pins Node 22', async () => {
+  const nvmrc = await readFile(`${root}.nvmrc`, 'utf8');
+  assert.equal(nvmrc.trim(), '22');
+});
