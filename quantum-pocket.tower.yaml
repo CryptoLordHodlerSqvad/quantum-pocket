@@ -41,7 +41,9 @@ layers:
         label: Introduzione
         runtime: telefono
         status: planned
-        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema."
+        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json."
+        files:
+          - { path: src/ui/chapter-screen.js, optional: true }
       - id: problema
         type: process
         label: Il problema
@@ -53,7 +55,10 @@ layers:
         label: Ipotesi e indizi
         runtime: telefono
         status: planned
-        description: "Le ipotesi in campo all'epoca, i suggerimenti e gli esperimenti mentali dei protagonisti, ciascuno con la fonte. Le ipotesi sbagliate si presentano come idee serie del tempo, non come errori ridicoli."
+        description: "Le ipotesi in campo all'epoca, i suggerimenti e gli esperimenti mentali dei protagonisti, ciascuno con la fonte. Le ipotesi sbagliate si presentano come idee serie del tempo, non come errori ridicoli. #130: una carta per ipotesi con view then, grafichetto dal motore, «Mettila alla prova» sulla carta."
+        files:
+          - { path: src/ui/chapter-views.js, optional: true }
+          - { path: src/ui/chart.js, optional: true }
       - id: scelta
         type: process
         label: Scegli e assembla
@@ -71,7 +76,9 @@ layers:
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto e si vede accadere in 3D, un evento alla volta. Ipotesi che non regge: si vede lo scarto con la sua previsione, l'ipotesi è scartata e arriva un indizio dell'epoca. Ne resta una: il gioco la propone. Strumenti inadatti: indizio. Aiuti a scala, mai un vicolo cieco: dopo due esiti inutili il suggerimento del protagonista, al terzo «Mostrami»."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: un'ipotesi che non regge mostra lo scarto e un indizio e si torna alle ipotesi; se regge si va avanti. Aiuti a scala, mai un vicolo cieco. #130: punti dal motore del corpo nero (Planck più rumore della termopila dal seme), giudizio a 4σ sul punto peggiore."
+        files:
+          - { path: src/chapters/ch01.js, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
       - id: esplora
         type: process
@@ -201,7 +208,7 @@ layers:
         files:
           - { path: src/chapters/schema.js, optional: true }
           - { path: src/chapters/loader.js, optional: true }
-          - { path: data/chapters, optional: true }
+          - { path: data/chapters/ch01.json, optional: true }
       - id: chi-rivede
         type: decision
         label: Chi rivede fisica
