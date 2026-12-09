@@ -1,7 +1,7 @@
 const UI_PREFIXES = ['src/ui/', 'src/chapters/'];
 const LITERAL = /'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g;
 const ESCAPED_QUOTE = /\\(['"`])/g;
-const WORD = /^\p{L}+[,.;:!?]?$/u;
+const WORD = /^\p{L}+(?:['’-]\p{L}+)*[,.;:!?]?$/u;
 const NOT_TEXT = /[/#[>=]/;
 
 function isUiPath(path) {

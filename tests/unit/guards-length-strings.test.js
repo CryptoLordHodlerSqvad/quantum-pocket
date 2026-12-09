@@ -83,3 +83,17 @@ test('escaped quote inside a src/ui literal is still player text', () => {
   ]);
   assert.equal(v.length, 1);
 });
+
+test('elided Italian word with an apostrophe still counts toward player text', () => {
+  const v = checkUiStrings([
+    { path: 'src/ui/a.js', text: 'b.textContent = "L\'equazione di Schrödinger";' },
+  ]);
+  assert.equal(v.length, 1);
+});
+
+test('contracted English word with an apostrophe still counts toward player text', () => {
+  const v = checkUiStrings([
+    { path: 'src/ui/a.js', text: "b.textContent = 'Don\\'t forget it';" },
+  ]);
+  assert.equal(v.length, 1);
+});

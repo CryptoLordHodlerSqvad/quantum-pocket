@@ -80,6 +80,14 @@ describe('guards runner', () => {
     assert.equal(ok.stdout.trim(), 'guards: ok');
   });
 
+  test('walks a nested src/engine/tools directory and reports its violation', () => {
+    const root = makeRoot({
+      'src/engine/tools/a.js': RANDOM_LINE,
+      'scripts/guards/strings-allow.json': '[]\n',
+    });
+    assert.equal(runGuards(root).length, 1);
+  });
+
   test('the repo itself passes every guard', () => {
     assert.deepEqual(runGuards(REPO_ROOT), []);
   });

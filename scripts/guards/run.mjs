@@ -19,7 +19,7 @@ function walk(root, dir, out) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (!SKIPPED_DIRS.has(entry.name)) walk(root, full, out);
+      if (!SKIPPED_DIRS.has(path.relative(root, full))) walk(root, full, out);
     } else if (entry.isFile()) {
       out.push({
         path: path.relative(root, full).split(path.sep).join('/'),
