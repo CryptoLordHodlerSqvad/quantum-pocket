@@ -1,11 +1,15 @@
-import { Group } from 'three';
+import { Group, Quaternion, Vector3 } from 'three';
 import { createPointsObject, disposeObject } from './events-object.js';
 
 const HALF_PI = Math.PI / 2;
+const SCREEN_VERTICAL = new Vector3(0, 1, 0);
+const SCREEN_HORIZONTAL = new Vector3(1, 0, 0);
 
 export function createOrbitalCloud({ scene, requestRender, max }) {
   const group = new Group();
   group.rotation.x = -HALF_PI;
+  const yawTurn = new Quaternion();
+  const pitchTurn = new Quaternion();
   const cloud = createPointsObject(max);
   group.add(cloud.points);
 
@@ -33,9 +37,12 @@ export function createOrbitalCloud({ scene, requestRender, max }) {
       changed();
     },
     rotate(dyaw, dpitch) {
-      group.rotation.z += dyaw;
-      group.rotation.x = Math.max(-Math.PI, Math.min(0, group.rotation.x + dpitch));
+      group.quaternion.premultiply(yawTurn.setFromAxisAngle(SCREEN_VERTICAL, dyaw));
+      group.quaternion.premultiply(pitchTurn.setFromAxisAngle(SCREEN_HORIZONTAL, dpitch));
       changed();
+    },
+    orientation() {
+      return group.quaternion.toArray();
     },
     count: cloud.count,
     dispose() {

@@ -106,6 +106,7 @@ async function start() {
   function showShell() {
     labOpen = false;
     requestId += 1;
+    worker.postMessage({ id: requestId, stop: true });
     lab.close();
     cloud.hide();
     shell.setMainAction(t('action.lab'), openLab);
@@ -146,6 +147,7 @@ async function start() {
         name: orbitalName(state, names),
         kind: ORBITAL_KIND,
         points: cloud.count(),
+        orientation: cloud.orientation(),
         render: info(),
       });
     },
