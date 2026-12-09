@@ -1,0 +1,51 @@
+import { expect } from '@playwright/test';
+
+const TARGET_SELECTOR = 'button, a[href], input, select, [role="button"]';
+
+export function trackConsoleErrors(page) {
+  const errors = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  return errors;
+}
+
+export function expectNoConsoleErrors(errors) {
+  expect(errors).toEqual([]);
+}
+
+export async function expectTargetsAtLeast(page, min = 44) {
+  const targets = await page.locator(TARGET_SELECTOR).evaluateAll((elements) =>
+    elements
+      .filter((element) => element.getClientRects().length > 0)
+      .map((element) => {
+        const { width, height } = element.getBoundingClientRect();
+        return { html: element.outerHTML.slice(0, 80), width, height };
+      }),
+  );
+  const small = targets.filter(({ width, height }) => width < min || height < min);
+  expect(small.map(({ html }) => html)).toEqual([]);
+}
+
+export async function expectNoHorizontalScroll(page) {
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth);
+}
+
+export async function setTextScale(page, factor) {
+  await page.evaluate((percent) => {
+    document.documentElement.style.fontSize = percent;
+  }, `${factor * 100}%`);
+}
+
+export async function expectStaticFrame(page, ms = 1000) {
+  const readFrame = async () =>
+    page.evaluate(() => JSON.parse(window.__game.render_game_to_text()).render.frame);
+  const before = await readFrame();
+  await page.waitForTimeout(ms);
+  expect(await readFrame()).toBe(before);
+}
