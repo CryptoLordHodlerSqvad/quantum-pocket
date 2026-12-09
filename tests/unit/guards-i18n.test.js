@@ -99,3 +99,23 @@ for (const value of [3, null, [], true]) {
     assertOneViolation(dictionaries, 'a', 'invalid value type');
   });
 }
+
+test('a non-string depth value is reported as invalid value type', () => {
+  const dictionaries = {
+    it: { b: { explorer: 42, enthusiast: 'x', researcher: 'y' } },
+    en: { b: shape('x') },
+  };
+  assertOneViolation(dictionaries, 'explorer', 'invalid value type');
+});
+
+for (const text of ['{count lines', 'count} lines', '{count!} lines']) {
+  test(`the malformed placeholder in "${text}" is reported`, () => {
+    const dictionaries = { it: { a: text }, en: { a: 'one line' } };
+    assertOneViolation(dictionaries, 'a', 'malformed placeholder');
+  });
+}
+
+test('a well-formed placeholder is not reported as malformed', () => {
+  const dictionaries = { it: { a: '{count} lines' }, en: { a: '{count} lines' } };
+  assert.deepEqual(checkI18n('ui', dictionaries, options), []);
+});

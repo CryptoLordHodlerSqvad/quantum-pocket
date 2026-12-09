@@ -3,6 +3,7 @@ import { DEPTHS, PLACEHOLDER } from '../../src/i18n/t.js';
 const YEAR = /\b\d{4}\b/g;
 const DIGIT = /\d/;
 const MARKUP = /[<>_`]|\*\*/;
+const BRACE = /[{}]/;
 
 const isPlainObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 const isValue = (value) => typeof value === 'string' || isPlainObject(value);
@@ -26,6 +27,9 @@ function depthIssues(lang, key, value) {
   return [
     ...DEPTHS.filter((depth) => !Object.hasOwn(value, depth)).map((depth) =>
       issue(lang, key, `missing depth ${depth}`),
+    ),
+    ...DEPTHS.filter((depth) => Object.hasOwn(value, depth) && typeof value[depth] !== 'string').map(
+      (depth) => issue(lang, `${key}:${depth}`, 'invalid value type'),
     ),
     ...Object.keys(value)
       .filter((depth) => !DEPTHS.includes(depth))
@@ -66,6 +70,7 @@ function textReasons(text, cap, { caps, forbidden }, lang) {
       .filter(({ phrase }) => lower.includes(phrase.toLowerCase()))
       .map(({ id, phrase }) => `forbidden phrase "${phrase}" (${id})`),
     DIGIT.test(bare.replace(YEAR, '')) ? 'number outside placeholder' : null,
+    BRACE.test(bare) ? 'malformed placeholder' : null,
     (text.split('*').length - 1) % 2 === 1 ? 'unbalanced mark' : null,
     MARKUP.test(text) ? 'markup other than *term*' : null,
   ].filter(Boolean);
