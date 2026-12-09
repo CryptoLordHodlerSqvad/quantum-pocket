@@ -4,7 +4,7 @@
     "verdict": "approved",
     "date": "2026-12-09",
     "scope": "hydrogen; the file grows issue by issue: each engine issue adds its own values (Compton shifts, Rubens-Kurlbaum ratios, CHSH 2*sqrt(2) and the rest) with the physics reviewer's verdict on that diff",
-    "scope_radiation": "radiation (#13): black body only, values pending the physics reviewer's verdict on this diff"
+    "scope_radiation": "radiation (#13, black body): values approved by the physics reviewer on 2026-12-09 (recomputed by hand to 1e-8; wording of the Wien and reference sources corrected)"
   },
   "constants": {
     "rydberg_energy": {
@@ -419,7 +419,7 @@
       "tolerance": {
         "relative": 1e-09
       },
-      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335 (1901): residual rays of rock salt (wavelength 51.2e-6 m), thermopile at 20 C (293.15 K), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Planck u_nu = 8 pi h nu^3/c^3 / (e^(h nu/kT) - 1). At 1500 C it grows almost like T (1.52)"
+      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335-348 (1901): residual rays of rock salt (wavelength 51.2e-6 m), reference at 20 C (293.15 K, the water-cooled diaphragm the thermopile compares with), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Planck u_nu = 8 pi h nu^3/c^3 / (e^(h nu/kT) - 1). Near the top of their range (1474 C) it grows almost like T: at 1500 C it predicts 1.52"
     },
     "rubens_kurlbaum_wien": {
       "cases": [
@@ -442,7 +442,7 @@
       "tolerance": {
         "relative": 1e-09
       },
-      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335 (1901): residual rays of rock salt (wavelength 51.2e-6 m), thermopile at 20 C (293.15 K), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Wien u_nu = 8 pi h nu^3/c^3 e^(-h nu/kT) (Wien's form with Planck's constants). At 1500 C it saturates (1.12): the decisive gap of October 1900"
+      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335-348 (1901): residual rays of rock salt (wavelength 51.2e-6 m), reference at 20 C (293.15 K, the water-cooled diaphragm the thermopile compares with), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Wien's law A e^(-h nu/kT) with today's second radiation constant c2 = hc/k; only c2 matters in the ratio (1900 fits used a slightly different c2). Near the top of their range (1474 C) it saturates: at 1500 C it predicts 1.12, the decisive gap of October 1900"
     },
     "rubens_kurlbaum_rayleigh_jeans": {
       "cases": [
@@ -465,7 +465,7 @@
       "tolerance": {
         "relative": 1e-09
       },
-      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335 (1901): residual rays of rock salt (wavelength 51.2e-6 m), thermopile at 20 C (293.15 K), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Rayleigh-Jeans in Jeans' 1905 form u_nu = 8 pi nu^2 k T / c^3, shown only as today's comparison"
+      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335-348 (1901): residual rays of rock salt (wavelength 51.2e-6 m), reference at 20 C (293.15 K, the water-cooled diaphragm the thermopile compares with), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Rayleigh-Jeans in Jeans' 1905 form u_nu = 8 pi nu^2 k T / c^3, the 1905 form (Rayleigh, Jeans), shown only as today's comparison"
     },
     "planck_over_rayleigh_jeans": {
       "cases": [
