@@ -1,0 +1,75 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DEPTHS, createTranslator } from '../../src/i18n/t.js';
+
+const dictionaries = {
+  it: {
+    'plain': 'Testo',
+    'layered': { explorer: 'Esploratore', enthusiast: 'Appassionato', researcher: 'Ricercatore' },
+    'lines': 'Righe',
+    'onlyEnDepth': { explorer: 'Solo esploratore' },
+  },
+  en: {
+    'plain': 'Text',
+    'layered': { explorer: 'Explorer', enthusiast: 'Enthusiast', researcher: 'Researcher' },
+    'lines': '{count} lines',
+    'onlyEn': 'English only',
+    'onlyEnDepth': { explorer: 'Explorer only', enthusiast: 'Enthusiast only' },
+  },
+};
+
+function setup(lang) {
+  const missing = [];
+  const t = createTranslator({ dictionaries, lang, onMissing: (message) => missing.push(message) });
+  return { t, missing };
+}
+
+test('string value is used as is at every depth', () => {
+  const { t, missing } = setup('it');
+  assert.equal(t('plain'), 'Testo');
+  assert.equal(t('plain', { depth: 'researcher' }), 'Testo');
+  assert.deepEqual(missing, []);
+});
+
+test('object value uses the requested depth, explorer by default', () => {
+  const { t, missing } = setup('it');
+  assert.equal(t('layered', { depth: 'researcher' }), 'Ricercatore');
+  assert.equal(t('layered'), 'Esploratore');
+  assert.deepEqual(missing, []);
+});
+
+test('key missing in the language falls back to English and reports it', () => {
+  const { t, missing } = setup('it');
+  assert.equal(t('onlyEn'), 'English only');
+  assert.equal(missing.length, 1);
+  assert.ok(missing[0].includes('it:onlyEn'));
+});
+
+test('depth missing in the language falls back to English depth and reports it', () => {
+  const { t, missing } = setup('it');
+  assert.equal(t('onlyEnDepth', { depth: 'enthusiast' }), 'Enthusiast only');
+  assert.equal(missing.length, 1);
+  assert.ok(missing[0].includes('enthusiast'));
+});
+
+test('key missing everywhere returns the key and reports both gaps', () => {
+  const { t, missing } = setup('it');
+  assert.equal(t('nowhere'), 'nowhere');
+  assert.equal(missing.length, 2);
+});
+
+test('placeholder is filled from params', () => {
+  const { t, missing } = setup('en');
+  assert.equal(t('lines', { params: { count: 4 } }), '4 lines');
+  assert.deepEqual(missing, []);
+});
+
+test('placeholder without param stays and reports the gap', () => {
+  const { t, missing } = setup('en');
+  assert.equal(t('lines'), '{count} lines');
+  assert.equal(missing.length, 1);
+});
+
+test('DEPTHS lists the three depths in order', () => {
+  assert.deepEqual(DEPTHS, ['explorer', 'enthusiast', 'researcher']);
+});
