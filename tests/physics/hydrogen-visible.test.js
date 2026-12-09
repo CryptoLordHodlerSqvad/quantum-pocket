@@ -46,3 +46,16 @@ describe('visible Balmer lines', () => {
     assert.deepEqual(hydrogen.linesInRange(1, MIN_NM, MAX_NM, { mu: MU }), []);
   });
 });
+
+describe('linesInRange series limit guard', () => {
+  test('a cut at or below the Balmer limit (364.7 nm) throws RangeError', () => {
+    assert.throws(() => hydrogen.linesInRange(2, 300, 700, { mu: MU }), RangeError);
+    assert.throws(() => hydrogen.linesInRange(2, 364, 700, { mu: MU }), RangeError);
+  });
+
+  test('a cut just above the Balmer limit returns a finite list', () => {
+    const lines = hydrogen.linesInRange(2, 365, 700, { mu: MU });
+    assert.ok(lines.length > 0);
+    assert.ok(lines[lines.length - 1].n > 7);
+  });
+});
