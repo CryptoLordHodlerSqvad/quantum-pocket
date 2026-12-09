@@ -54,4 +54,28 @@ describe('golden.json', () => {
       assert.equal(value, n - l - 1, `radial_nodes n=${n} l=${l}`);
     }
   });
+
+  test('every golden entry declares one tolerance', () => {
+    const TOLERANCE_KEYS = ['relative', 'absolute', 'exact'];
+    for (const { id, entry } of entries) {
+      const { tolerance } = entry;
+      assert.ok(tolerance && typeof tolerance === 'object' && !Array.isArray(tolerance), `${id}: tolerance`);
+      const keys = Object.keys(tolerance);
+      assert.equal(keys.length, 1, `${id}: exactly one tolerance key`);
+      const [key] = keys;
+      assert.ok(TOLERANCE_KEYS.includes(key), `${id}: unknown tolerance key ${key}`);
+      if (key === 'exact') {
+        assert.equal(tolerance.exact, true, `${id}: exact must be true`);
+        const values = 'value' in entry ? [entry.value] : entry.cases.map((c) => c.value);
+        for (const v of values) {
+          assert.ok(Number.isInteger(v), `${id}: exact value ${v} is not an integer`);
+        }
+      } else {
+        assert.ok(isFiniteNumber(tolerance[key]) && tolerance[key] > 0, `${id}: ${key} must be a finite number > 0`);
+      }
+      if ('note' in entry) {
+        assert.ok(typeof entry.note === 'string' && entry.note.trim().length > 0, `${id}: note`);
+      }
+    }
+  });
 });
