@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>renderer fixture</title>
+    <style>
+      html, body { margin: 0; height: 100%; }
+      canvas { display: block; width: 100vw; height: 100svh; }
+    </style>
+    <script type="importmap">
+      {"imports":{"three":"../../../vendor/three-0.187.0/three.module.js"}}
+    </script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <script type="module">
+      import { createRenderer } from '../../../src/render/renderer.js';
+      import { createPointsObject } from '../../../src/render/events-object.js';
+
+      const { renderer, scene, camera, requestRender, info } = createRenderer(
+        document.getElementById('scene'),
+      );
+      camera.position.z = 3;
+
+      const COUNT = 1000;
+      const positions = new Float32Array(COUNT * 3);
+      const colors = new Float32Array(COUNT * 3);
+      for (let i = 0; i < COUNT; i += 1) {
+        positions[i * 3] = Math.cos(i * 0.1) * 0.8;
+        positions[i * 3 + 1] = Math.sin(i * 0.1) * 0.8;
+        positions[i * 3 + 2] = 0;
+        colors[i * 3] = 1;
+        colors[i * 3 + 1] = i / COUNT;
+        colors[i * 3 + 2] = 0.5;
+      }
+      const events = createPointsObject(COUNT);
+      events.append(positions, colors);
+      scene.add(events.points);
+
+      window.__r = {
+        info,
+        request: requestRender,
+        lose: () => renderer.forceContextLoss(),
+        restore: () => renderer.forceContextRestore(),
+        lost: () => renderer.getContext().isContextLost(),
+      };
+      requestRender();
+    </script>
+  </body>
+</html>
