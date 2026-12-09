@@ -58,4 +58,17 @@ describe('build', () => {
     assert.equal(fs.existsSync(path.join(out, 'v', SHA)), false);
     assert.equal(fs.existsSync(path.join(out, 'v', 'fff000fff000', 'src/main.js')), true);
   });
+
+  test('rejects a sha that is not lowercase hex of 7 to 40 characters', () => {
+    assert.throws(() => build({ root: REPO_ROOT, out, sha: '../x' }), /invalid sha/);
+    assert.throws(() => build({ root: REPO_ROOT, out, sha: 'ABC' }), /invalid sha/);
+  });
+
+  test('fails when index.html lacks a required marker', () => {
+    const root = path.join(tmp, 'no-head');
+    fs.mkdirSync(root);
+    const real = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+    fs.writeFileSync(path.join(root, 'index.html'), real.replace('</head>', ''));
+    assert.throws(() => build({ root, out, sha: SHA }), /missing/);
+  });
 });

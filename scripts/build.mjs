@@ -15,6 +15,11 @@ function jsFilesUnder(dir) {
 }
 
 export function build({ root, out, sha }) {
+  if (!/^[0-9a-f]{7,40}$/.test(sha)) throw new Error(`invalid sha: ${sha}`);
+  const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  for (const marker of ['<meta charset="utf-8">', '</head>', '"./src/']) {
+    if (!source.includes(marker)) throw new Error(`index.html: missing ${marker}`);
+  }
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
   const base = `./v/${sha}`;
@@ -26,8 +31,7 @@ export function build({ root, out, sha }) {
   const preloads = jsFilesUnder(path.join(root, 'src'))
     .map((rel) => `<link rel="modulepreload" href="${base}/src/${rel}">\n`)
     .join('');
-  const html = fs
-    .readFileSync(path.join(root, 'index.html'), 'utf8')
+  const html = source
     .replaceAll('"./src/', `"${base}/src/`)
     .replaceAll('"./css/', `"${base}/css/`)
     .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta name="build" content="${sha}">`)
