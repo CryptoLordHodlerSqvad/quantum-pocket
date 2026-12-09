@@ -36,7 +36,7 @@ export function createRenderer(canvas, { doc = document, win = window } = {}) {
   function info() {
     const { render, memory } = renderer.info;
     return {
-      frame: render.frame,
+      frame: onDemand.frames(),
       calls: render.calls,
       triangles: render.triangles,
       geometries: memory.geometries,
