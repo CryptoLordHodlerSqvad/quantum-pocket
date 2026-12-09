@@ -47,3 +47,31 @@ test('closing the lab stops the sampler and reopening starts again from zero', a
   expect((await screen(page)).points).toBeLessThan(20000);
   expectNoConsoleErrors(errors);
 });
+
+function zAxisScreenDirection(orientation) {
+  const [x, y, z, w] = orientation;
+  const sx = 2 * (x * z + w * y);
+  const sy = 2 * (y * z - w * x);
+  const length = Math.hypot(sx, sy);
+  return [sx / length, sy / length];
+}
+
+test('at 2p_z a horizontal drag changes where the orbital z axis points on screen', async ({
+  page,
+}) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./');
+  await openLab(page);
+  await expect
+    .poll(async () => (await screen(page)).points, { timeout: 30000 })
+    .toBe(20000);
+  const before = zAxisScreenDirection((await screen(page)).orientation);
+  const canvas = await page.locator('#scene').boundingBox();
+  await page.mouse.move(canvas.x + 20, canvas.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(canvas.x + 60, canvas.y + 20);
+  await page.mouse.up();
+  const after = zAxisScreenDirection((await screen(page)).orientation);
+  expect(Math.hypot(after[0] - before[0], after[1] - before[1])).toBeGreaterThan(0.05);
+  expectNoConsoleErrors(errors);
+});

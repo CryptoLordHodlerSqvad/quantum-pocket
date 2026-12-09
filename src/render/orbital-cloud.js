@@ -4,12 +4,17 @@ import { createPointsObject, disposeObject } from './events-object.js';
 const HALF_PI = Math.PI / 2;
 const SCREEN_VERTICAL = new Vector3(0, 1, 0);
 const SCREEN_HORIZONTAL = new Vector3(1, 0, 0);
+const WORLD_X = new Vector3(1, 0, 0);
+const WORLD_Z = new Vector3(0, 0, 1);
+const OPENING_TILT = 0.35;
 
 export function createOrbitalCloud({ scene, requestRender, max }) {
   const group = new Group();
   group.rotation.x = -HALF_PI;
   const yawTurn = new Quaternion();
   const pitchTurn = new Quaternion();
+  group.quaternion.premultiply(pitchTurn.setFromAxisAngle(WORLD_X, OPENING_TILT));
+  group.quaternion.premultiply(yawTurn.setFromAxisAngle(WORLD_Z, OPENING_TILT));
   const cloud = createPointsObject(max);
   group.add(cloud.points);
 
