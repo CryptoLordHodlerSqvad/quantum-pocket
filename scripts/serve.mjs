@@ -1,6 +1,6 @@
 import { createServer as createHttpServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { extname, isAbsolute, join, relative, resolve } from 'node:path';
+import { extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const PREFIX = '/quantum-pocket/';
@@ -34,6 +34,7 @@ function resolveFile(root, pathname) {
   const target = resolve(root, rest);
   const rel = relative(root, target);
   if (rel.startsWith('..') || isAbsolute(rel)) return 'forbidden';
+  if (rel.split(sep).some((segment) => segment.startsWith('.'))) return null;
   return target;
 }
 
@@ -72,7 +73,7 @@ export function createServer(root = ROOT) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.argv[2] ?? 4173);
-  createServer(ROOT).listen(port, () => {
+  createServer(ROOT).listen(port, '127.0.0.1', () => {
     console.log(`serving ${ROOT} at http://localhost:${port}${PREFIX}`);
   });
 }

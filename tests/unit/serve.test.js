@@ -40,3 +40,18 @@ test('answers 405 to methods other than GET and HEAD', async () => {
   const res = await fetch(`${base}/quantum-pocket/package.json`, { method: 'POST' });
   assert.equal(res.status, 405);
 });
+
+test('never serves dot-paths such as .git/HEAD', async () => {
+  const res = await fetch(`${base}/quantum-pocket/.git/HEAD`);
+  assert.equal(res.status, 404);
+});
+
+test('never serves encoded dot-paths such as %2egit/HEAD', async () => {
+  const res = await fetch(`${base}/quantum-pocket/%2egit/HEAD`);
+  assert.equal(res.status, 404);
+});
+
+test('never serves a nested dot-segment such as tests/.x/y.js', async () => {
+  const res = await fetch(`${base}/quantum-pocket/tests/.x/y.js`);
+  assert.equal(res.status, 404);
+});
