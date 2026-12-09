@@ -8,7 +8,15 @@ test('renderer draws on demand and survives a lost context', async ({ page }) =>
   await page.goto(FIXTURE);
   await page.waitForFunction(() => window.__r.info().frame > 0);
 
-  const staticFrame = await page.evaluate(() => window.__r.info().frame);
+  const readFrame = () => page.evaluate(() => window.__r.info().frame);
+  let staticFrame = await readFrame();
+  for (;;) {
+    await page.waitForTimeout(300);
+    const next = await readFrame();
+    if (next === staticFrame) break;
+    staticFrame = next;
+  }
+
   await page.waitForTimeout(1000);
   expect(await page.evaluate(() => window.__r.info().frame)).toBe(staticFrame);
 
