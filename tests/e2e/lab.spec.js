@@ -186,7 +186,8 @@ test('leaving the lab frees the cloud GPU memory and reopening draws again', asy
   await expect
     .poll(async () => (await screen(page)).points, { timeout: 30000 })
     .toBe(20000);
-  const drawn = (await screen(page)).render.frame;
-  await expect.poll(async () => (await screen(page)).render.frame).toBeGreaterThan(drawn);
+  await expect
+    .poll(async () => (await screen(page)).render.geometries)
+    .toBeGreaterThan(shellGeometries);
   expectNoConsoleErrors(errors);
 });
