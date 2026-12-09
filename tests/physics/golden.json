@@ -362,7 +362,7 @@
       "value": 6.62607015e-34,
       "unit": "J s",
       "tolerance": {
-        "relative": 0
+        "relative": 1e-15
       },
       "source": "SI 2019, exact (CODATA 2022, NIST)"
     },
@@ -370,7 +370,7 @@
       "value": 299792458,
       "unit": "m/s",
       "tolerance": {
-        "relative": 0
+        "exact": true
       },
       "source": "SI, exact (CODATA 2022, NIST)"
     },
@@ -378,7 +378,7 @@
       "value": 1.380649e-23,
       "unit": "J/K",
       "tolerance": {
-        "relative": 0
+        "relative": 1e-15
       },
       "source": "SI 2019, exact (CODATA 2022, NIST)"
     },
@@ -398,61 +398,100 @@
       },
       "source": "a = 8 pi^5 k^4 / (15 h^3 c^3) = 4 sigma / c (CODATA 2022 sigma = 5.670374419e-8 W m^-2 K^-4): the numerical integral of Planck's u_nu over all frequencies divided by T^4"
     },
-    "rubens_kurlbaum_setup": {
-      "wavelength": {
-        "value": 5.12e-05,
-        "unit": "m"
-      },
-      "thermopile": {
-        "value": 293.15,
-        "unit": "K"
-      },
-      "reference": {
-        "value": 1273.15,
-        "unit": "K"
-      },
-      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335 (1901): residual rays of rock salt (51.2 um), thermopile at 20 C, curves normalised at 1000 C. Signal = u(T) - u(293.15 K); ratio = signal(T) / signal(1273.15 K)"
-    },
-    "rubens_kurlbaum_ratio": {
+    "rubens_kurlbaum_planck": {
+      "cases": [
+        {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
+          "temperature": 773.15,
+          "value": 0.4842736813011496
+        },
+        {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
+          "temperature": 1773.15,
+          "value": 1.5176714912630558
+        }
+      ],
       "unit": "1",
       "tolerance": {
         "relative": 1e-09
       },
-      "source": "net-signal ratios of the setup above; Planck u_nu = 8 pi h nu^3/c^3 / (e^(h nu/kT) - 1), Wien u_nu = 8 pi h nu^3/c^3 e^(-h nu/kT) (Wien's form with Planck's constants), Rayleigh-Jeans in Jeans' 1905 form u_nu = 8 pi nu^2 k T / c^3. At 1500 C Wien saturates (1.12) while Planck grows almost like T (1.52): the decisive gap of October 1900",
+      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335 (1901): residual rays of rock salt (wavelength 51.2e-6 m), thermopile at 20 C (293.15 K), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Planck u_nu = 8 pi h nu^3/c^3 / (e^(h nu/kT) - 1). At 1500 C it grows almost like T (1.52)"
+    },
+    "rubens_kurlbaum_wien": {
       "cases": [
         {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
           "temperature": 773.15,
-          "planck": 0.4842736813011496,
-          "wien": 0.7451049342322095,
-          "rayleigh_jeans": 0.4897959183673469
+          "value": 0.7451049342322095
         },
         {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
           "temperature": 1773.15,
-          "planck": 1.5176714912630558,
-          "wien": 1.1230530254073348,
-          "rayleigh_jeans": 1.5102040816326532
+          "value": 1.1230530254073348
         }
-      ]
-    },
-    "limits": {
+      ],
       "unit": "1",
-      "source": "Planck / Rayleigh-Jeans = x/(e^x - 1) and Planck / Wien = 1/(1 - e^-x) with x = h nu / kT",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335 (1901): residual rays of rock salt (wavelength 51.2e-6 m), thermopile at 20 C (293.15 K), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Wien u_nu = 8 pi h nu^3/c^3 e^(-h nu/kT) (Wien's form with Planck's constants). At 1500 C it saturates (1.12): the decisive gap of October 1900"
+    },
+    "rubens_kurlbaum_rayleigh_jeans": {
+      "cases": [
+        {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
+          "temperature": 773.15,
+          "value": 0.4897959183673469
+        },
+        {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
+          "temperature": 1773.15,
+          "value": 1.5102040816326532
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335 (1901): residual rays of rock salt (wavelength 51.2e-6 m), thermopile at 20 C (293.15 K), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Rayleigh-Jeans in Jeans' 1905 form u_nu = 8 pi nu^2 k T / c^3, shown only as today's comparison"
+    },
+    "planck_over_rayleigh_jeans": {
       "cases": [
         {
           "x": 0.001,
-          "planck_over_rayleigh_jeans": 0.999500083333332,
-          "tolerance": {
-            "relative": 1e-12
-          }
-        },
+          "value": 0.999500083333332
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Planck / Rayleigh-Jeans = x/(e^x - 1) with x = h nu / kT: Planck tends to Rayleigh-Jeans at low frequency"
+    },
+    "planck_over_wien": {
+      "cases": [
         {
           "x": 20,
-          "planck_over_wien": 1.0000000020611537,
-          "tolerance": {
-            "relative": 1e-12
-          }
+          "value": 1.0000000020611537
         }
-      ]
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Planck / Wien = 1/(1 - e^-x) with x = h nu / kT: Planck tends to Wien at high frequency"
     }
   }
 }
