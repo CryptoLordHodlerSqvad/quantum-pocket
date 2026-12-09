@@ -105,6 +105,7 @@ async function start() {
 
   function showShell() {
     labOpen = false;
+    requestId += 1;
     lab.close();
     cloud.hide();
     shell.setMainAction(t('action.lab'), openLab);
@@ -125,7 +126,14 @@ async function start() {
 
   const hook = Object.freeze({
     render_game_to_text() {
-      if (!labOpen) return JSON.stringify({ screen: 'shell', three: REVISION, ...shell.state() });
+      if (!labOpen) {
+        return JSON.stringify({
+          screen: 'shell',
+          three: REVISION,
+          ...shell.state(),
+          render: info(),
+        });
+      }
       const state = lab.state();
       const explain = explainValues(state);
       return JSON.stringify({

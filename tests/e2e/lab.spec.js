@@ -168,3 +168,25 @@ test('the view width is a positive integer', async ({ page }) => {
   expect(viewWidth).toBeGreaterThan(0);
   expectNoConsoleErrors(errors);
 });
+
+test('leaving the lab frees the cloud GPU memory and reopening draws again', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./');
+  await expect(page.locator('#main-action')).toBeVisible();
+  const shellGeometries = (await screen(page)).render.geometries;
+  await openLab(page);
+  await expect
+    .poll(async () => (await screen(page)).points, { timeout: 30000 })
+    .toBe(20000);
+  await page.goBack();
+  await expect
+    .poll(async () => (await screen(page)).render.geometries)
+    .toBe(shellGeometries);
+  await openLab(page);
+  await expect
+    .poll(async () => (await screen(page)).points, { timeout: 30000 })
+    .toBe(20000);
+  const drawn = (await screen(page)).render.frame;
+  await expect.poll(async () => (await screen(page)).render.frame).toBeGreaterThan(drawn);
+  expectNoConsoleErrors(errors);
+});

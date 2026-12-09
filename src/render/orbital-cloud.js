@@ -20,6 +20,7 @@ export function createOrbitalCloud({ scene, requestRender, max }) {
     },
     hide() {
       scene.remove(group);
+      disposeObject(cloud.points);
       changed();
     },
     reset(extent) {
