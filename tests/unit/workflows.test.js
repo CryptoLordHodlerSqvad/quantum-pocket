@@ -123,3 +123,18 @@ test('deploy never interpolates the ref name or page url inside a run line', () 
     assert.ok(!line.includes('${{ steps.deployment.outputs.page_url }}'));
   }
 });
+
+const deployJob = deploy.slice(deploy.indexOf('\n  deploy:'), deploy.indexOf('\n  smoke-live:'));
+
+test('deploy job runs no repository code and checks out no source', () => {
+  assert.ok(!deployJob.includes('run:'));
+  assert.ok(!deployJob.includes('actions/checkout'));
+});
+
+test('smoke-live runs after deploy with read-only permissions', () => {
+  const smokeJob = deploy.slice(deploy.indexOf('\n  smoke-live:'));
+  assert.ok(smokeJob.includes('needs: deploy'));
+  assert.ok(smokeJob.includes('contents: read'));
+  assert.ok(!smokeJob.includes('pages: write'));
+  assert.ok(!smokeJob.includes('id-token: write'));
+});
