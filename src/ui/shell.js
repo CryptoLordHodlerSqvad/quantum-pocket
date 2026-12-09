@@ -1,6 +1,3 @@
-// Owns the page shell: the scene canvas and the fixed main action button.
-// The label is supplied by the caller; the shell holds no player text.
-
 export function createShell(doc) {
   const canvas = doc.getElementById('scene');
   const button = doc.getElementById('main-action');

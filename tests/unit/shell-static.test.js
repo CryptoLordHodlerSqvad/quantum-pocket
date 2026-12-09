@@ -48,3 +48,12 @@ test('vendored three.js VERSION is 0.187.0', async () => {
   const version = await readFile(new URL('vendor/three-0.187.0/VERSION', root), 'utf8');
   assert.equal(version.trim(), '0.187.0');
 });
+
+test('#scene height leaves room for the main action button', () => {
+  const sceneRule = css.match(/#scene\s*\{([^}]*)\}/);
+  assert.ok(sceneRule, '#scene rule not found');
+  const height = sceneRule[1].match(/height:\s*([^;]*);/);
+  assert.ok(height, '#scene height not found');
+  assert.ok(height[1].includes('100svh'));
+  assert.ok(height[1].includes('var(--main-action-h)'));
+});
