@@ -221,6 +221,101 @@ layers:
       - "merge -> pubblicato: approvato"
       - "merge -> squad: respinto [return]"
 
+  - id: fondamenta
+    title: Fondamenta (v0.1)
+    description: "Quello che regge ogni capitolo: la pagina, i testi, il check, la CI, il rilascio, la build e l'offline. Una issue per nodo, milestone v0.1."
+    nodes:
+      - id: guscio
+        type: process
+        label: Guscio pagina
+        runtime: telefono
+        status: planned
+        description: "#2. index.html con una sola import map, three.js 0.187.0 copiata in vendor con VERSION e sha256, contenitore 100svh, viewport-fit=cover, area sicura in basso, touch-action none solo sul canvas, bottone fisso che non copre il focus, gancio di test window.__game in sola lettura, percorsi tutti relativi."
+        files:
+          - { path: index.html, optional: true }
+          - { path: css/base.css, optional: true }
+          - { path: src/main.js, optional: true }
+          - { path: src/ui/shell.js, optional: true }
+      - id: i18n
+        type: tool
+        label: Testi i18n
+        runtime: telefono
+        status: planned
+        description: "#7. t(key, {depth, params}) su italiano e inglese e tre profondità; numeri con Intl; lingua da navigator.languages e <html lang>; chiave mancante = console.error e lingua di riserva. Test statico: lingue, profondità, segnaposto, tetto di parole, frasi vietate, numeri fuori dai segnaposto."
+        files:
+          - { path: src/i18n/t.js, optional: true }
+          - { path: src/i18n/format.js, optional: true }
+          - { path: data/forbidden-phrases.json, optional: true }
+      - id: check-veloce
+        type: guard
+        label: Check veloce
+        runtime: server
+        status: planned
+        description: "#3. scripts/check.sh --fast: node --test su tests/unit e le guardie (engine puro, file di codice oltre 200 righe, frasi fuori da i18n), ognuna con un test negativo. È il check della squad (commands.check). --full aggiunge Playwright."
+        files:
+          - { path: scripts/check.sh, optional: true }
+      - id: e2e
+        type: guard
+        label: E2E telefono
+        runtime: server
+        status: planned
+        description: "#5. Playwright su WebKit (iPhone) e Chromium (Pixel), tocco, it e en, server statico avviato e fermato dal check. Sentinella webgl2 non nulla su entrambi in Actions; aiuti axe wcag2aa, frame fermo, zero errori in console, comandi da 44 px, riflusso a 320 px, testo al 200%."
+        files:
+          - { path: playwright.config.js, optional: true }
+      - id: ci
+        type: guard
+        label: CI sulle PR
+        runtime: github
+        status: planned
+        description: "#4 check-fast.yml (check.sh --fast su ogni PR verso dev, Node 22, permessi in sola lettura); #6 check.yml (check.sh --full, cache di Playwright), check required sul ramo dev."
+        files:
+          - { path: .github/workflows/check-fast.yml, optional: true }
+          - { path: .github/workflows/check.yml, optional: true }
+      - id: rilascio
+        type: guard
+        label: Rilascio
+        runtime: github
+        status: planned
+        description: "#8. PR dev verso main con merge commit, CHANGELOG del lead, tag vX.Y.Z, Release. release-check.sh rifiuta un tag il cui commit non è su main; i tag rc su dev sono ammessi e non pubblicano."
+        files:
+          - { path: scripts/release-check.sh, optional: true }
+          - { path: .github/workflows/release-guard.yml, optional: true }
+      - id: build
+        type: process
+        label: Build v/<sha>
+        runtime: github
+        status: planned
+        description: "#9. scripts/build.mjs copia src in v/<sha>/, scrive lo sha in index.html e i modulepreload: a percorso fisso restano solo index.html e sw.js, così una pagina non mescola due versioni con la cache di Pages a 10 minuti."
+        files:
+          - { path: scripts/build.mjs, optional: true }
+      - id: deploy
+        type: process
+        label: Deploy Pages
+        runtime: github
+        status: planned
+        description: "#9. deploy.yml dopo il check, solo su un tag vX.Y.Z senza suffisso con il commit su main (più workflow_dispatch per prova interna). smoke-deployed.sh prova la build servita sotto /quantum-pocket/."
+        files:
+          - { path: .github/workflows/deploy.yml, optional: true }
+          - { path: scripts/smoke-deployed.sh, optional: true }
+      - id: offline
+        type: memory
+        label: Service worker
+        runtime: telefono
+        status: planned
+        description: "#10. sw.js con cache qg-<sha> precaricata: cache-first su v/<sha>/ e vendor, network-first con ripiego su index.html, niente skipWaiting, cache vecchie tolte in activate, reg.update() all'apertura e al ritorno visibile. Manifest con start_url ./"
+        files:
+          - { path: src/sw/register.js, optional: true }
+          - { path: manifest.webmanifest, optional: true }
+    edges:
+      - "guscio -> i18n: testi [call]"
+      - "guscio -> offline: registra"
+      - "check-veloce -> e2e: --full"
+      - "ci -> check-veloce: ogni PR"
+      - "ci -> e2e: check required"
+      - "rilascio -> build: tag su main"
+      - build -> deploy
+      - "deploy -> offline: sw.js e elenco del rilascio [data]"
+
 links:
   - { from: sviluppo.pubblicato, to: capitolo.mappa, label: link pubblico }
   - { from: sviluppo.base-james, to: motori.motore-atomo, label: idrogenoide }
@@ -235,3 +330,7 @@ links:
   - { from: scienza.errore-fisica, to: sviluppo.squad, label: passo di correzione }
   - { from: scienza.chi-rivede, to: sviluppo.merge, label: "fisica ok" }
   - { from: scienza.testi, to: capitolo.contesto, kind: data, label: testi e fonti }
+  - { from: fondamenta.guscio, to: capitolo.mappa, label: pagina del gioco }
+  - { from: fondamenta.ci, to: sviluppo.check, label: lo esegue su ogni PR }
+  - { from: fondamenta.deploy, to: sviluppo.pubblicato, label: "Pages dalla v1.0" }
+  - { from: fondamenta.i18n, to: scienza.testi, kind: data, label: legge i testi }
