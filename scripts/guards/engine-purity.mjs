@@ -19,11 +19,6 @@ function fileViolations({ path, text }) {
   );
 }
 
-/**
- * Returns one violation string per offending line of the engine files.
- * @param {{ path: string, text: string }[]} files
- * @returns {string[]}
- */
 export function checkEnginePurity(files) {
   return files
     .filter(({ path }) => path.startsWith(ENGINE_PREFIX))

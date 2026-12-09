@@ -30,11 +30,6 @@ function walk(root, dir, out) {
   return out;
 }
 
-/**
- * Lists every text file under `root` with its path relative to `root`.
- * @param {string} root
- * @returns {{ path: string, text: string }[]}
- */
 export function collectFiles(root) {
   const absolute = path.resolve(root);
   return walk(absolute, absolute, []);
@@ -44,11 +39,6 @@ function readAllowList(root) {
   return JSON.parse(readFileSync(path.join(root, ALLOW_FILE), 'utf8'));
 }
 
-/**
- * Applies every guard to the repo under `root` and returns all violations.
- * @param {string} root
- * @returns {string[]}
- */
 export function runGuards(root) {
   const files = collectFiles(root);
   return [

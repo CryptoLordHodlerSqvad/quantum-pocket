@@ -16,12 +16,6 @@ function isChecked(path) {
   return CHECKED.test(path) && !path.startsWith(SKIPPED_PREFIX) && path !== SKIPPED_PATH;
 }
 
-/**
- * Returns one violation string per code file longer than `max` lines.
- * @param {{ path: string, text: string }[]} files
- * @param {number} [max]
- * @returns {string[]}
- */
 export function checkFileLength(files, max = 200) {
   return files
     .filter(({ path }) => isChecked(path))

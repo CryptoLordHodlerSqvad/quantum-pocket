@@ -30,12 +30,6 @@ function fileViolations({ path, text }, allow) {
   );
 }
 
-/**
- * Returns one violation string per UI or chapter literal that reads as player text and is not allowlisted.
- * @param {{ path: string, text: string }[]} files
- * @param {string[]} [allow] literals allowed verbatim
- * @returns {string[]}
- */
 export function checkUiStrings(files, allow = []) {
   return files
     .filter(({ path }) => isUiPath(path))
