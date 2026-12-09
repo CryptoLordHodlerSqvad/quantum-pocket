@@ -1,10 +1,11 @@
-const DEPTHS = ['explorer', 'enthusiast', 'researcher'];
-const PLACEHOLDER = /\{(\w+)\}/g;
+import { DEPTHS, PLACEHOLDER } from '../../src/i18n/t.js';
+
 const YEAR = /\b\d{4}\b/g;
 const DIGIT = /\d/;
 const MARKUP = /[<>_`]|\*\*/;
 
-const isObject = (value) => typeof value === 'object' && value !== null;
+const isPlainObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
+const isValue = (value) => typeof value === 'string' || isPlainObject(value);
 const issue = (lang, label, reason) => ({ lang, label, reason });
 const wordCount = (text) => text.split(/\s+/).filter(Boolean).length;
 const placeholdersOf = (text) => [...new Set([...text.matchAll(PLACEHOLDER)].map((m) => m[1]))].sort();
@@ -13,6 +14,12 @@ function missingKeyIssues(key, dictionaries, langs) {
   return langs
     .filter((lang) => !Object.hasOwn(dictionaries[lang], key))
     .map((lang) => issue(lang, key, 'missing key'));
+}
+
+function typeIssues(key, dictionaries, langs) {
+  return langs
+    .filter((lang) => Object.hasOwn(dictionaries[lang], key) && !isValue(dictionaries[lang][key]))
+    .map((lang) => issue(lang, key, 'invalid value type'));
 }
 
 function depthIssues(lang, key, value) {
@@ -28,17 +35,17 @@ function depthIssues(lang, key, value) {
 
 function shapeIssues(key, dictionaries, langs) {
   const values = langs
-    .filter((lang) => Object.hasOwn(dictionaries[lang], key))
+    .filter((lang) => Object.hasOwn(dictionaries[lang], key) && isValue(dictionaries[lang][key]))
     .map((lang) => [lang, dictionaries[lang][key]]);
-  if (!values.some(([, value]) => isObject(value))) return [];
+  if (!values.some(([, value]) => isPlainObject(value))) return [];
   return values.flatMap(([lang, value]) =>
-    isObject(value) ? depthIssues(lang, key, value) : [issue(lang, key, 'shape differs')],
+    isPlainObject(value) ? depthIssues(lang, key, value) : [issue(lang, key, 'shape differs')],
   );
 }
 
 function textsOf(key, value) {
   if (typeof value === 'string') return [{ label: key, cap: 'label', text: value }];
-  if (!isObject(value)) return [];
+  if (!isPlainObject(value)) return [];
   return DEPTHS.filter((depth) => typeof value[depth] === 'string').map((depth) => ({
     label: `${key}:${depth}`,
     cap: depth,
@@ -93,6 +100,7 @@ export function checkI18n(family, dictionaries, { caps, forbidden }) {
   return keys
     .flatMap((key) => [
       ...missingKeyIssues(key, dictionaries, langs),
+      ...typeIssues(key, dictionaries, langs),
       ...shapeIssues(key, dictionaries, langs),
       ...valueIssues(key, dictionaries, langs, { caps, forbidden }),
     ])

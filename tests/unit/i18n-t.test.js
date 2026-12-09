@@ -73,3 +73,25 @@ test('placeholder without param stays and reports the gap', () => {
 test('DEPTHS lists the three depths in order', () => {
   assert.deepEqual(DEPTHS, ['explorer', 'enthusiast', 'researcher']);
 });
+
+test('without onMissing a gap goes to console.error once', (t) => {
+  const error = t.mock.method(console, 'error', () => {});
+  const translate = createTranslator({ dictionaries, lang: 'it' });
+  assert.equal(translate('nowhere'), 'nowhere');
+  assert.equal(error.mock.callCount(), 2);
+  assert.ok(error.mock.calls[0].arguments[0].includes('nowhere'));
+});
+
+test('a null value falls back like a missing one', () => {
+  const { t, missing } = setup('it');
+  const withNull = { it: { ...dictionaries.it, onlyEn: null }, en: dictionaries.en };
+  const translate = createTranslator({
+    dictionaries: withNull,
+    lang: 'it',
+    onMissing: (message) => missing.push(message),
+  });
+  assert.equal(translate('onlyEn'), 'English only');
+  assert.equal(missing.length, 1);
+  assert.ok(missing[0].includes('it:onlyEn'));
+  assert.equal(t('plain'), 'Testo');
+});

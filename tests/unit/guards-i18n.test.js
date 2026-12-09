@@ -92,3 +92,10 @@ test('markup other than *term* is reported', () => {
   const dictionaries = { it: { a: 'uno_due' }, en: { a: 'one two' } };
   assertOneViolation(dictionaries, 'a', 'markup other than *term*');
 });
+
+for (const value of [3, null, [], true]) {
+  test(`a value of type ${JSON.stringify(value)} is reported as invalid value type`, () => {
+    const dictionaries = { it: { a: value }, en: { a: 'Hi' } };
+    assertOneViolation(dictionaries, 'a', 'invalid value type');
+  });
+}

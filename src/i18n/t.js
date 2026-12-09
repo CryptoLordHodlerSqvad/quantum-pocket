@@ -1,11 +1,13 @@
 export const DEPTHS = ['explorer', 'enthusiast', 'researcher'];
 
-const PLACEHOLDER = /\{(\w+)\}/g;
+export const PLACEHOLDER = /\{(\w+)\}/g;
 
 function find(dictionary, lang, key, depth, onMissing) {
   const value = dictionary?.[key];
   if (typeof value === 'string') return value;
-  if (typeof value === 'object' && typeof value[depth] === 'string') return value[depth];
+  if (value !== null && typeof value === 'object' && typeof value[depth] === 'string') {
+    return value[depth];
+  }
   const suffix = value === undefined ? '' : `:${depth}`;
   onMissing(`missing i18n ${lang}:${key}${suffix}`);
   return undefined;
@@ -21,7 +23,12 @@ function fill(text, key, params, onMissing) {
   });
 }
 
-export function createTranslator({ dictionaries, lang, fallback = 'en', onMissing }) {
+export function createTranslator({
+  dictionaries,
+  lang,
+  fallback = 'en',
+  onMissing = (message) => console.error(message),
+}) {
   return function t(key, { depth = 'explorer', params = {} } = {}) {
     const text =
       find(dictionaries[lang], lang, key, depth, onMissing) ??
