@@ -16,6 +16,8 @@ export function reducedMassRatio(nucleusToElectronMass = PROTON_ELECTRON_MASS_RA
   return 1 / (1 + 1 / nucleusToElectronMass);
 }
 
+export const HYDROGEN = Object.freeze({ Z: 1, mu: reducedMassRatio(PROTON_ELECTRON_MASS_RATIO) });
+
 export function lengthUnitPm({ Z = 1, mu = 1 } = {}) {
   return BOHR_RADIUS_PM / (Z * mu);
 }

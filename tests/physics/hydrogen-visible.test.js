@@ -67,3 +67,29 @@ describe('linesInRange series limit guard', () => {
     assert.deepEqual(hydrogen.linesInRange(2, 400, 700, { mu: 0.5 }), []);
   });
 });
+
+describe('HYDROGEN preset', () => {
+  test('linesInRange with HYDROGEN gives n = 3..7 matching the reduced-mass golden values', () => {
+    const lines = hydrogen.linesInRange(2, 390, 700, hydrogen.HYDROGEN);
+    const { absolute } = H.balmer_vacuum_reduced_mass.tolerance;
+    assert.deepEqual(
+      lines.map((line) => line.n),
+      [3, 4, 5, 6, 7],
+    );
+    lines.forEach((line, i) => {
+      const expected = H.balmer_vacuum_reduced_mass.cases[i];
+      assert.equal(line.n, expected.n);
+      assert.ok(Math.abs(line.nm - expected.value) <= absolute, `${line.nm} vs ${expected.value}`);
+    });
+  });
+
+  test('HYDROGEN.mu is the reduced mass for the proton-electron mass ratio', () => {
+    const ratio = golden.constants.proton_electron_mass_ratio.value;
+    const expected = 1 / (1 + 1 / ratio);
+    assert.ok(Math.abs(hydrogen.HYDROGEN.mu - expected) <= 1e-15 * expected);
+  });
+
+  test('HYDROGEN is frozen', () => {
+    assert.ok(Object.isFrozen(hydrogen.HYDROGEN));
+  });
+});
