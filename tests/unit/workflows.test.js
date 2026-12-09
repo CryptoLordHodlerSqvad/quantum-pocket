@@ -67,6 +67,10 @@ test('release-guard checks the tag with the release script against origin/main',
   assert.ok(releaseGuard.includes('scripts/release-check.sh "$TAG" origin/main'));
 });
 
+test('release-guard runs the script from dev, not from the tagged commit', () => {
+  assert.ok(releaseGuard.includes('ref: dev'));
+});
+
 test('release-guard never interpolates the ref name inside a run line', () => {
   const runLines = releaseGuard.split('\n').filter((line) => line.includes('run:'));
   for (const line of runLines) {

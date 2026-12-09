@@ -70,3 +70,44 @@ describe('release-check', () => {
     assert.match(res.stderr, /usage: scripts\/release-check\.sh/);
   });
 });
+
+describe('release-check with a dev commit merged into main', () => {
+  let repo;
+
+  function run(cmd, ...args) {
+    const res = spawnSync(cmd, [...GIT, ...args], { cwd: repo, encoding: 'utf8', timeout: 10000 });
+    assert.equal(res.status, 0, res.stderr);
+  }
+
+  function checkRepo(...args) {
+    return spawnSync('bash', [SCRIPT, ...args], { cwd: repo, encoding: 'utf8', timeout: 10000 });
+  }
+
+  before(() => {
+    repo = fs.mkdtempSync(path.join(os.tmpdir(), 'qp-release-merge-'));
+    run('git', 'init', '-b', 'main');
+    run('git', 'commit', '--allow-empty', '-m', 'base');
+    run('git', 'checkout', '-b', 'dev');
+    run('git', 'commit', '--allow-empty', '-m', 'd1');
+    run('git', 'tag', 'v2.0.0');
+    run('git', 'checkout', 'main');
+    run('git', 'merge', '--no-ff', '-m', 'release', 'dev');
+    run('git', 'tag', 'v2.0.1');
+  });
+
+  after(() => {
+    if (repo) fs.rmSync(repo, { recursive: true, force: true });
+  });
+
+  test('a final tag on a dev commit merged into main is refused', () => {
+    const res = checkRepo('v2.0.0', 'main');
+    assert.equal(res.status, 1);
+    assert.match(res.stderr, /not on main/);
+  });
+
+  test('a final tag on the release merge commit deploys', () => {
+    const res = checkRepo('v2.0.1', 'main');
+    assert.equal(res.status, 0);
+    assert.equal(res.stdout.trim(), 'deploy');
+  });
+});

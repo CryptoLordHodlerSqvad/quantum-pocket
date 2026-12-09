@@ -16,6 +16,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+          ref: dev
+      - env:
+          TAG: ${{ github.ref_name }}
+        run: git fetch --no-tags origin "+refs/tags/$TAG:refs/tags/$TAG"
       - env:
           TAG: ${{ github.ref_name }}
         run: bash scripts/release-check.sh "$TAG" origin/main

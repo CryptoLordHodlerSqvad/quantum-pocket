@@ -21,7 +21,9 @@ if ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
 fi
 
 if [[ "$tag" =~ $final_re ]]; then
-  if git merge-base --is-ancestor "$tag^{commit}" "$main_ref"; then
+  tag_commit="$(git rev-parse "$tag^{commit}")"
+  main_commits="$(git rev-list --first-parent "$main_ref")"
+  if grep -qx "$tag_commit" <<<"$main_commits"; then
     echo "deploy"
     exit 0
   fi
