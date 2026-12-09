@@ -1,0 +1,10 @@
+{
+  "name": "quantum-pocket",
+  "short_name": "quantum-pocket",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "it"
+}

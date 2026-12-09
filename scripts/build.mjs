@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { writeServiceWorker } from './build-sw.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const VERSIONED = ['src', 'css', 'data', 'i18n'];
@@ -10,7 +11,7 @@ function jsFilesUnder(dir) {
   return fs
     .readdirSync(dir, { recursive: true })
     .map((rel) => rel.split(path.sep).join('/'))
-    .filter((rel) => rel.endsWith('.js') && !rel.startsWith('workers/'))
+    .filter((rel) => rel.endsWith('.js') && !rel.startsWith('workers/') && !rel.startsWith('sw/'))
     .sort();
 }
 
@@ -28,6 +29,9 @@ export function build({ root, out, sha }) {
     if (fs.existsSync(from)) fs.cpSync(from, path.join(out, 'v', sha, folder), { recursive: true });
   }
   fs.cpSync(path.join(root, 'vendor'), path.join(out, 'vendor'), { recursive: true });
+  if (fs.existsSync(path.join(root, 'manifest.webmanifest')))
+    fs.copyFileSync(path.join(root, 'manifest.webmanifest'), path.join(out, 'manifest.webmanifest'));
+  writeServiceWorker(out, sha, root);
   const preloads = jsFilesUnder(path.join(root, 'src'))
     .map((rel) => `<link rel="modulepreload" href="${base}/src/${rel}">\n`)
     .join('');
