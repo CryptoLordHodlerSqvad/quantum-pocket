@@ -1,8 +1,9 @@
 import { INITIAL_STATE, orbitalName, step } from './orbital-state.js';
 
 const KEYS = ['n', 'l', 'm'];
+const TURN_RAD = Math.PI / 6;
 
-export function createLab({ doc, t, names, onChange }) {
+export function createLab({ doc, t, names, onChange, onRotate }) {
   const section = doc.createElement('section');
   section.id = 'lab';
   section.hidden = true;
@@ -16,7 +17,13 @@ export function createLab({ doc, t, names, onChange }) {
 
   let state = INITIAL_STATE;
   const rows = KEYS.map((key) => buildRow(key));
-  section.append(heading, title, ...rows.map((row) => row.element), explain);
+  const turns = doc.createElement('div');
+  turns.className = 'lab-turns';
+  turns.append(
+    actionButton('\u27F2', t('lab.rotateLeft'), () => onRotate(-TURN_RAD, 0)),
+    actionButton('\u27F3', t('lab.rotateRight'), () => onRotate(TURN_RAD, 0)),
+  );
+  section.append(heading, title, ...rows.map((row) => row.element), turns, explain);
   doc.getElementById('app').append(section);
 
   function buildRow(key) {
@@ -25,20 +32,24 @@ export function createLab({ doc, t, names, onChange }) {
     element.dataset.key = key;
     const label = doc.createElement('span');
     label.textContent = key;
-    const minus = stepButton('\u2212', t('lab.decrease', { params: { name: key } }), key, -1);
+    const minus = actionButton('\u2212', t('lab.decrease', { params: { name: key } }), () =>
+      change(key, -1),
+    );
     const value = doc.createElement('span');
     value.className = 'lab-value';
-    const plus = stepButton('+', t('lab.increase', { params: { name: key } }), key, 1);
+    const plus = actionButton('+', t('lab.increase', { params: { name: key } }), () =>
+      change(key, 1),
+    );
     element.append(label, minus, value, plus);
     return { key, element, minus, value, plus };
   }
 
-  function stepButton(text, label, key, delta) {
+  function actionButton(text, label, onTap) {
     const button = doc.createElement('button');
     button.type = 'button';
     button.textContent = text;
     button.setAttribute('aria-label', label);
-    button.addEventListener('click', () => change(key, delta));
+    button.addEventListener('click', onTap);
     return button;
   }
 

@@ -8,21 +8,86 @@ import { createTranslator } from './i18n/t.js';
 import { createLab } from './ui/lab.js';
 import { orbitalName } from './ui/orbital-state.js';
 import { ORBITAL_KIND } from './engine/hydrogen.js';
+import { createRenderer } from './render/renderer.js';
+import { createOrbitalCloud } from './render/orbital-cloud.js';
+
+const POINTS = 20000;
+const BATCH = 2000;
+const CAMERA_DISTANCE = 3;
+const DEFAULT_SEED = 1;
+const MAX_SEED = 4294967295;
+const RAD_PER_PX = 0.01;
 
 const shell = createShell(document);
 trackButtonHeight(document.getElementById('main-action'), document.documentElement, ResizeObserver);
+
+const { scene, camera, requestRender, info } = createRenderer(shell.canvas);
+camera.position.z = CAMERA_DISTANCE;
+const cloud = createOrbitalCloud({ scene, requestRender, max: POINTS });
+bindDrag(shell.canvas, cloud.rotate);
+
+const seed = seedFrom(location.search);
+const worker = new Worker(new URL('./workers/orbital.worker.js', import.meta.url), {
+  type: 'module',
+});
+let requestId = 0;
+worker.addEventListener('message', ({ data }) => {
+  if (data.id === requestId) cloud.append(data.positions, data.colors);
+});
+
+function bindDrag(canvas, onRotate) {
+  let activePointer = null;
+  let last = null;
+  canvas.addEventListener('pointerdown', (event) => {
+    if (activePointer !== null) return;
+    activePointer = event.pointerId;
+    last = { x: event.clientX, y: event.clientY };
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    if (event.pointerId !== activePointer) return;
+    onRotate((event.clientX - last.x) * RAD_PER_PX, (event.clientY - last.y) * RAD_PER_PX);
+    last = { x: event.clientX, y: event.clientY };
+  });
+  const release = (event) => {
+    if (event.pointerId === activePointer) activePointer = null;
+  };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+}
+
+function seedFrom(search) {
+  const value = Number(new URLSearchParams(search).get('seed') ?? DEFAULT_SEED);
+  return Number.isInteger(value) && value >= 0 && value <= MAX_SEED ? value : DEFAULT_SEED;
+}
+
+function extentOf(n) {
+  return 4 * n * n + 6;
+}
+
+function sample({ n, l, m }) {
+  requestId += 1;
+  cloud.reset(extentOf(n));
+  worker.postMessage({ id: requestId, n, l, m, seed, count: POINTS, batch: BATCH });
+}
 
 async function start() {
   const lang = pickLanguage(navigator.languages);
   applyLang(document, lang);
   const [dictionaries, names] = await Promise.all([loadDictionaries(), loadOrbitalNames()]);
   const t = createTranslator({ dictionaries, lang });
-  const lab = createLab({ doc: document, t, names, onChange: () => {} });
+  const lab = createLab({
+    doc: document,
+    t,
+    names,
+    onChange: sample,
+    onRotate: cloud.rotate,
+  });
   let labOpen = false;
 
   function showShell() {
     labOpen = false;
     lab.close();
+    cloud.hide();
     shell.setMainAction(t('action.lab'), openLab);
   }
 
@@ -30,7 +95,9 @@ async function start() {
     history.pushState({ screen: 'lab' }, '');
     labOpen = true;
     lab.open();
+    cloud.show();
     shell.hideMainAction();
+    sample(lab.state());
   }
 
   window.addEventListener('popstate', () => {
@@ -47,6 +114,8 @@ async function start() {
         ...state,
         name: orbitalName(state, names),
         kind: ORBITAL_KIND,
+        points: cloud.count(),
+        render: info(),
       });
     },
     advanceTime() {

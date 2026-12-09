@@ -57,3 +57,32 @@ test('the open lab passes axe, the 44 px rule and fits 320 px', async ({ page })
   await expectNoHorizontalScroll(page);
   expectNoConsoleErrors(errors);
 });
+
+test('2p fills 20000 measurements, draws on drag and on rotate, then stays still', async ({
+  page,
+}) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./');
+  await openLab(page);
+  const plusN = page.locator('.lab-row[data-key="n"] button').nth(1);
+  const plusL = page.locator('.lab-row[data-key="l"] button').nth(1);
+  await plusN.tap();
+  await plusL.tap();
+  await expect
+    .poll(async () => (await screen(page)).points, { timeout: 30000 })
+    .toBe(20000);
+  const still = (await screen(page)).render.frame;
+  await page.waitForTimeout(1000);
+  expect((await screen(page)).render.frame).toBe(still);
+  const canvas = await page.locator('#scene').boundingBox();
+  const beforeDrag = (await screen(page)).render.frame;
+  await page.mouse.move(canvas.x + 20, canvas.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(canvas.x + 60, canvas.y + 40);
+  await page.mouse.up();
+  await expect.poll(async () => (await screen(page)).render.frame).toBeGreaterThan(beforeDrag);
+  const beforeTurn = (await screen(page)).render.frame;
+  await page.locator('#lab button[aria-label="Rotate left"]').tap();
+  await expect.poll(async () => (await screen(page)).render.frame).toBeGreaterThan(beforeTurn);
+  expectNoConsoleErrors(errors);
+});
