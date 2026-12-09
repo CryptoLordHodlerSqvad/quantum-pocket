@@ -1,0 +1,74 @@
+{
+  "ch01.title": "Berlin, 1900: the black body",
+  "ch01.intro": {
+    "explorer": "Heat a closed oven with a small hole: the light coming out of the hole depends only on the temperature, not on the material. It is the black body. In Berlin they measure it with unheard-of precision.",
+    "enthusiast": "Kirchhoff had shown it in 1860: the radiation of a closed hot cavity depends only on temperature and wavelength. Lummer and Kurlbaum had built an electrically heated cavity in 1898; in 1900 Rubens and Kurlbaum build two more and measure their light in the far infrared, at a fixed wavelength, while the temperature rises.",
+    "researcher": "For Kirchhoff (1860) the emission of a perfectly black body is a universal function of wavelength and temperature. In Berlin in 1900 it is measured with six black bodies, from liquid air to electric furnaces; the hottest is a ceramic tube wrapped in a platinum band. Rubens and Kurlbaum isolate a narrow band in the far infrared with the residual rays of rock salt, read it with a thermopile and a galvanometer, and follow how the signal grows between the temperature of liquid air and almost fifteen hundred degrees."
+  },
+  "ch01.problem": "How much light does an oven give if you heat it more?",
+  "ch01.instrument.cavity": "Electrically heated cavity",
+  "ch01.instrument.thermopile": "Thermopile behind the residual rays",
+  "ch01.hypothesis.wien": {
+    "explorer": "Wien: above a certain temperature, at that wavelength the light almost stops growing.",
+    "enthusiast": "Wien's law works very well where it had been measured, at short wavelengths. It predicts that at long wavelengths the signal grows more and more slowly with temperature, until it almost stops.",
+    "researcher": "Wien (1896): the spectral density grows as the cube of the frequency times an exponential decreasing in frequency over temperature. Confirmed by Paschen and by Lummer and Pringsheim at short wavelengths; at long wavelengths and high temperatures the exponential tends to one and the signal saturates."
+  },
+  "ch01.hypothesis.planck": {
+    "explorer": "Planck: at that wavelength the light grows almost in proportion to the temperature, without stopping.",
+    "enthusiast": "On {day} October Planck proposes a new formula, which gives Wien's law at short wavelengths. At long wavelengths it predicts instead that the signal grows almost in proportion to the temperature.",
+    "researcher": "Planck replaces Wien's exponential with one over the exponential minus one: at high frequencies he recovers Wien, at low frequencies the density becomes proportional to the temperature. On {day} October it is an interpolation formula; its physical meaning comes in December."
+  },
+  "ch01.hypothesis.rayleighJeans": {
+    "explorer": "As we would see it today: classical physics makes the light grow without limit at high frequencies.",
+    "enthusiast": "As we would see it today: counting the cavity's ways of vibrating with classical physics, the density grows as the square of the frequency without stopping. This form arrives in 1905, with Rayleigh and Jeans.",
+    "researcher": "As we would see it today: equipartition gives energy kT to every mode of the cavity, and the density grows as the square of the frequency. Rayleigh in 1900 had added an exponential factor; the divergent form arrives in 1905 (Rayleigh, Jeans and, by another route, Einstein), the name ultraviolet catastrophe is Ehrenfest's (1911)."
+  },
+  "ch01.choice.line": "The points rise in a straight line",
+  "ch01.choice.flat": "The points rise and then flatten",
+  "ch01.choice.unknown": "I don't know",
+  "ch01.anecdote.sameSession": {
+    "explorer": "On {day} October 1900 Kurlbaum presents the measurements to the German Physical Society. In the same session Planck proposes his formula.",
+    "enthusiast": "On {day} October 1900 Kurlbaum presents the measurements to the German Physical Society. In the same session Planck proposes his formula.",
+    "researcher": "On {day} October 1900 Kurlbaum presents the measurements to the German Physical Society. In the same session Planck proposes his formula."
+  },
+  "ch01.anecdote.postcard": {
+    "explorer": "Hettner tells it: on {day} October Rubens visits the Plancks and says that at long wavelengths the signal grows like the temperature. That same evening Planck finds the formula and sends it to him on a postcard.",
+    "enthusiast": "Hettner tells it: on {day} October Rubens visits the Plancks and says that at long wavelengths the signal grows like the temperature. That same evening Planck finds the formula and sends it to him on a postcard.",
+    "researcher": "Hettner tells it: on {day} October Rubens visits the Plancks and says that at long wavelengths the signal grows like the temperature. That same evening Planck finds the formula and sends it to him on a postcard."
+  },
+  "ch01.anecdote.despair": {
+    "explorer": "Planck will call his energy elements \"an act of despair\". But he writes it {years} years later, in a letter to Robert Wood.",
+    "enthusiast": "Planck will call his energy elements \"an act of despair\". But he writes it {years} years later, in a letter to Robert Wood.",
+    "researcher": "Planck will call his energy elements \"an act of despair\". But he writes it {years} years later, in a letter to Robert Wood."
+  },
+  "ch01.history.formula": {
+    "explorer": "On {day} October 1900 Planck presents the formula. A few days later Rubens and Kurlbaum write that it describes their measurements at all temperatures; Wien's does not.",
+    "enthusiast": "On {day} October 1900 Planck presents the formula. A few days later, in their memoir for the Academy of Sciences, Rubens and Kurlbaum write that it describes their measurements at all temperatures, while Wien's, Thiesen's and Rayleigh's do not. A formula by Lummer and Jahnke also fits, but they prefer Planck's because it is simpler.",
+    "researcher": "On {day} October 1900 Planck presents the formula. A few days later, in their memoir for the Academy of Sciences, Rubens and Kurlbaum write that it describes their measurements at all temperatures, while Wien's, Thiesen's and Rayleigh's do not. A formula by Lummer and Jahnke also fits, but they prefer Planck's because it is simpler."
+  },
+  "ch01.history.elements": {
+    "explorer": "On {day} December 1900 Planck derives the formula by assuming that the energy of the oscillators is divided into elements. That light itself comes in quanta is Einstein's proposal, in 1905.",
+    "enthusiast": "On {day} December 1900 Planck derives the formula by assuming that the energy of the oscillators is divided into elements. That light itself comes in quanta is Einstein's proposal, in 1905.",
+    "researcher": "On {day} December 1900 Planck derives the formula by assuming that the energy of the oscillators is divided into elements. That light itself comes in quanta is Einstein's proposal, in 1905."
+  },
+  "ch01.history.catastrophe": {
+    "explorer": "The classical curve rising without limit arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name ultraviolet catastrophe was coined by Ehrenfest in 1911.",
+    "enthusiast": "The classical curve rising without limit arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name ultraviolet catastrophe was coined by Ehrenfest in 1911.",
+    "researcher": "The classical curve rising without limit arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name ultraviolet catastrophe was coined by Ehrenfest in 1911."
+  },
+  "ch01.hint.wien": {
+    "explorer": "Look at the hottest points: they keep rising, where Wien stops.",
+    "enthusiast": "Look at the hottest points: they keep rising almost in a straight line, where Wien's law flattens.",
+    "researcher": "At the hottest points the gap with Wien is far larger than the error bar: at long wavelengths the signal grows almost like the temperature."
+  },
+  "ch01.wonder": {
+    "explorer": "The points follow Planck's formula. To understand why it works, Planck will have to split energy into little pieces: the beginning of quantum physics.",
+    "enthusiast": "The points follow Planck's formula, even where Wien stops. To derive it from physical principles, in December Planck will have to divide the oscillators' energy into elements: the beginning of quantum physics.",
+    "researcher": "Within the error bar the points follow Planck's formula at every temperature. To derive it, on the fourteenth of December Planck counts the ways of sharing energy elements proportional to frequency among the oscillators: the constant h enters physics."
+  },
+  "ch01.anecdote.infinity": {
+    "explorer": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law predicts at infinite temperature.",
+    "enthusiast": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law predicts at infinite temperature.",
+    "researcher": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law predicts at infinite temperature."
+  }
+}

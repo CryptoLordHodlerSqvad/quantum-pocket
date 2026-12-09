@@ -1,0 +1,176 @@
+{
+  "id": "ch01",
+  "year": 1900,
+  "engine": "radiation",
+  "title": {
+    "key": "ch01.title",
+    "source": "Planck, Verh. DPG 2, 202-204 (19 October 1900); Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch01.intro",
+    "source": "Kirchhoff, Ann. Phys. Chem. 109, 275-301 (1860), doi:10.1002/andp.18601850205; Lummer and Kurlbaum, Verh. Phys. Ges. Berlin 17, 106 (1898); Rubens and Kurlbaum, ApJ 14, 335-348 (1901)",
+    "grade": "documented",
+    "view": "then"
+  },
+  "problem": {
+    "key": "ch01.problem",
+    "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941; ApJ 14, 335-348 (1901)",
+    "grade": "documented",
+    "view": "then"
+  },
+  "instruments": [
+    {
+      "id": "cavity",
+      "key": "ch01.instrument.cavity",
+      "right": true,
+      "source": "Lummer and Kurlbaum, Verh. Phys. Ges. Berlin 17, 106 (1898); Rubens and Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented"
+    },
+    {
+      "id": "thermopile",
+      "key": "ch01.instrument.thermopile",
+      "right": true,
+      "source": "Rubens and Kurlbaum, ApJ 14, 335-348 (1901): residual rays of rock salt, thermopile and galvanometer",
+      "grade": "documented"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "wien",
+      "key": "ch01.hypothesis.wien",
+      "person": "Wilhelm Wien",
+      "year": 1896,
+      "formula": "wien",
+      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896)",
+      "grade": "documented",
+      "view": "then"
+    },
+    {
+      "id": "planck",
+      "key": "ch01.hypothesis.planck",
+      "person": "Max Planck",
+      "year": 1900,
+      "formula": "planck",
+      "source": "Planck, Verh. DPG 2, 202-204 (19 October 1900)",
+      "grade": "documented",
+      "view": "then"
+    },
+    {
+      "id": "rayleighJeans",
+      "key": "ch01.hypothesis.rayleighJeans",
+      "person": "Rayleigh, Jeans",
+      "year": 1905,
+      "formula": "rayleighJeans",
+      "source": "Rayleigh, Phil. Mag. 49, 539-540 (1900); Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132 (1905), sec. 1; Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
+      "grade": "documented",
+      "view": "today"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "line",
+        "key": "ch01.choice.line",
+        "hypothesis": "planck"
+      },
+      {
+        "id": "flat",
+        "key": "ch01.choice.flat",
+        "hypothesis": "wien"
+      },
+      {
+        "id": "unknown",
+        "key": "ch01.choice.unknown",
+        "hypothesis": null
+      }
+    ]
+  },
+  "experiment": {
+    "wavelength": 5.12e-05,
+    "thermopile": 293.15,
+    "reference": 1273.15,
+    "temperatures": [
+      473.15,
+      673.15,
+      873.15,
+      1073.15,
+      1273.15,
+      1473.15,
+      1673.15,
+      1747.15
+    ],
+    "noise": 0.02,
+    "source": "Rubens and Kurlbaum, ApJ 14, 335-348 (1901): rock salt residual rays at 51.2 um, black body from -188 C to 1474 C, reference at 20 C, curves normalised at 1000 C. The noise (2% of the 1000 C signal) is a game choice: in their Table II the gap between observed and Planck reaches about 3.2 in 132",
+    "grade": "documented"
+  },
+  "anecdotes": [
+    {
+      "id": "same-session",
+      "key": "ch01.anecdote.sameSession",
+      "params": {
+        "day": 19
+      },
+      "source": "Verh. DPG 2 (1900), session of 19 October; catalogues of the Rubens-Kurlbaum memoir",
+      "grade": "documented"
+    },
+    {
+      "id": "infinity",
+      "key": "ch01.anecdote.infinity",
+      "params": {
+        "temperature": 1474,
+        "deflection": 194
+      },
+      "source": "Rubens and Kurlbaum, ApJ 14, 335-348 (1901), pp. 347-348",
+      "grade": "documented"
+    },
+    {
+      "id": "postcard",
+      "key": "ch01.anecdote.postcard",
+      "params": {
+        "day": 7
+      },
+      "source": "Pais, Subtle is the Lord (1982), after Hettner, Naturwiss. 10, 1033 (1922), not read; versions differ on visit or dinner",
+      "grade": "told"
+    },
+    {
+      "id": "despair",
+      "key": "ch01.anecdote.despair",
+      "params": {
+        "years": 30
+      },
+      "source": "Planck, letter to R. W. Wood, 7 October 1931 (AIP archives), cited by M. Klein",
+      "grade": "told",
+      "translation": true
+    }
+  ],
+  "history": [
+    {
+      "id": "formula",
+      "key": "ch01.history.formula",
+      "params": {
+        "day": 19
+      },
+      "source": "Planck, Verh. DPG 2, 202-204 (19 October 1900); Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335-348 (1901), pp. 346-348",
+      "grade": "documented",
+      "view": "then"
+    },
+    {
+      "id": "elements",
+      "key": "ch01.history.elements",
+      "params": {
+        "day": 14
+      },
+      "source": "Planck, Verh. DPG 2, 237-245 (14 December 1900); Einstein, Ann. Phys. 17, 132-148 (1905)",
+      "grade": "documented",
+      "view": "then"
+    },
+    {
+      "id": "catastrophe",
+      "key": "ch01.history.catastrophe",
+      "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132 (1905), sec. 1; Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
+      "grade": "documented",
+      "view": "today"
+    }
+  ]
+}
