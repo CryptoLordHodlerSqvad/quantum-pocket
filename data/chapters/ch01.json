@@ -49,6 +49,9 @@
     {
       "id": "planck",
       "key": "ch01.hypothesis.planck",
+      "params": {
+        "day": 19
+      },
       "person": "Max Planck",
       "year": 1900,
       "formula": "planck",
