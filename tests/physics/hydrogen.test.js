@@ -63,12 +63,12 @@ describe('energies', () => {
 describe('Balmer lines with reduced mass', () => {
   for (const c of H.balmer_vacuum_reduced_mass.cases) {
     test(`H-alpha series n=${c.n} to 2`, () => {
-      expectGolden(hydrogen.wavelengthNm(c.n, 2, { mu: MU }), H.balmer_vacuum_reduced_mass, c.value);
+      expectGolden(hydrogen.vacuumWavelengthNm(c.n, 2, { mu: MU }), H.balmer_vacuum_reduced_mass, c.value);
     });
   }
 
   test('series limit', () => {
-    const limit = hydrogen.wavelengthNm(Infinity, 2, { mu: MU });
+    const limit = hydrogen.vacuumWavelengthNm(Infinity, 2, { mu: MU });
     expectGolden(limit, H.balmer_limit_vacuum_reduced_mass);
   });
 });

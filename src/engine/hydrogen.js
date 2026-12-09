@@ -24,13 +24,13 @@ export function energyEv(n, { Z = 1, mu = 1 } = {}) {
   return (-RYDBERG_ENERGY_EV * mu * Z * Z) / (n * n);
 }
 
-export function wavelengthNm(nUpper, nLower, { Z = 1, mu = 1 } = {}) {
+export function vacuumWavelengthNm(nUpper, nLower, { Z = 1, mu = 1 } = {}) {
   const inverse = 1 / (nLower * nLower) - 1 / (nUpper * nUpper);
   return 1e9 / (RYDBERG_CONSTANT_PER_M * mu * Z * Z * inverse);
 }
 
 export function linesInRange(nLower, minNm, maxNm, { Z = 1, mu = 1 } = {}) {
-  const limitNm = wavelengthNm(Infinity, nLower, { Z, mu });
+  const limitNm = vacuumWavelengthNm(Infinity, nLower, { Z, mu });
   if (maxNm <= limitNm) return [];
   if (minNm <= limitNm) {
     throw new RangeError(
@@ -39,7 +39,7 @@ export function linesInRange(nLower, minNm, maxNm, { Z = 1, mu = 1 } = {}) {
   }
   const lines = [];
   for (let n = nLower + 1; ; n += 1) {
-    const nm = wavelengthNm(n, nLower, { Z, mu });
+    const nm = vacuumWavelengthNm(n, nLower, { Z, mu });
     if (nm < minNm) break;
     if (nm <= maxNm) lines.push({ n, nm });
   }
