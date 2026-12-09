@@ -1,0 +1,147 @@
+export const GRADES = Object.freeze(['documented', 'told']);
+export const VIEWS = Object.freeze(['then', 'today']);
+
+const CHAPTER_ID = /^ch\d{2}$/;
+
+const at = (value) => (value !== null && typeof value === 'object' ? value : {});
+const isText = (value) => typeof value === 'string' && value.trim() !== '';
+const isBoolean = (value) => typeof value === 'boolean';
+const isGrade = (value) => GRADES.includes(value);
+const isView = (value) => VIEWS.includes(value);
+const isChapterId = (value) => isText(value) && CHAPTER_ID.test(value);
+
+function check(path, value, isValid) {
+  if (isValid(value)) return [];
+  const reason = value === undefined ? 'missing' : `invalid ${JSON.stringify(value)}`;
+  return [`${path}: ${reason}`];
+}
+
+function checkOptional(path, value, isValid) {
+  return value === undefined ? [] : check(path, value, isValid);
+}
+
+function checkItem(path, item) {
+  const node = at(item);
+  return [
+    ...check(`${path}.key`, node.key, isText),
+    ...check(`${path}.source`, node.source, isText),
+    ...check(`${path}.grade`, node.grade, isGrade),
+    ...checkOptional(`${path}.view`, node.view, isView),
+    ...checkOptional(`${path}.translation`, node.translation, isBoolean),
+  ];
+}
+
+function checkOptionalItem(path, item) {
+  return item === undefined ? [] : checkItem(path, item);
+}
+
+function checkDuplicateIds(name, list) {
+  const ids = list.map((entry) => at(entry).id).filter((id) => id !== undefined);
+  const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+  return [...new Set(duplicates)].map((id) => `${name}: duplicate id ${JSON.stringify(id)}`);
+}
+
+function checkList(name, value, checkEntry, min) {
+  if (!Array.isArray(value)) return [`${name}: missing`];
+  const tooFew = value.length < min ? [`${name}: needs at least ${min}`] : [];
+  const entries = value.flatMap((entry, index) => checkEntry(`${name}[${index}]`, entry));
+  return [...tooFew, ...checkDuplicateIds(name, value), ...entries];
+}
+
+function checkInstrument(path, instrument) {
+  return [
+    ...checkItem(path, instrument),
+    ...check(`${path}.right`, at(instrument).right, isBoolean),
+  ];
+}
+
+function checkHypothesis(path, hypothesis) {
+  const node = at(hypothesis);
+  return [
+    ...checkItem(path, node),
+    ...check(`${path}.person`, node.person, isText),
+    ...check(`${path}.year`, node.year, Number.isInteger),
+    ...check(`${path}.formula`, node.formula, isText),
+    ...checkOptionalItem(`${path}.quote`, node.quote),
+  ];
+}
+
+function checkChoice(hypothesisIds) {
+  return (path, choice) => [
+    ...check(`${path}.key`, at(choice).key, isText),
+    ...check(`${path}.hypothesis`, at(choice).hypothesis, (value) =>
+      value === null || hypothesisIds.includes(value),
+    ),
+  ];
+}
+
+function checkPrediction(prediction, hypothesisIds) {
+  return checkList(
+    'prediction.choices',
+    at(prediction).choices,
+    checkChoice(hypothesisIds),
+    2,
+  );
+}
+
+function checkExperiment(experiment) {
+  const node = at(experiment);
+  return [
+    ...check('experiment.source', node.source, isText),
+    ...check('experiment.grade', node.grade, isGrade),
+  ];
+}
+
+function listNodes(name, value) {
+  return Array.isArray(value) ? value.map((node, index) => [`${name}[${index}]`, node]) : [];
+}
+
+function keyedNodes(chapter) {
+  const hypotheses = listNodes('hypotheses', chapter.hypotheses);
+  const quotes = hypotheses.map(([path, hypothesis]) => [`${path}.quote`, at(hypothesis).quote]);
+  return [
+    ['title', chapter.title],
+    ['intro', chapter.intro],
+    ['problem', chapter.problem],
+    ...listNodes('instruments', chapter.instruments),
+    ...hypotheses,
+    ...quotes.filter(([, quote]) => quote !== undefined),
+    ...listNodes('anecdotes', chapter.anecdotes),
+    ...listNodes('history', chapter.history),
+    ...listNodes('prediction.choices', at(chapter.prediction).choices),
+  ];
+}
+
+function checkKeys(nodes, id, dictionaries) {
+  if (!isChapterId(id)) return [];
+  return nodes.flatMap(([path, node]) => {
+    const key = at(node).key;
+    if (!isText(key)) return [];
+    if (!key.startsWith(`${id}.`)) return [`${path}.key: ${key} must start with ${id}.`];
+    return Object.keys(dictionaries)
+      .filter((lang) => !Object.hasOwn(at(dictionaries[lang]), key))
+      .map((lang) => `${path}.key: ${key} missing in ${lang}`);
+  });
+}
+
+export function validateChapter(chapter, dictionaries) {
+  const node = at(chapter);
+  const hypothesisIds = (Array.isArray(node.hypotheses) ? node.hypotheses : []).map(
+    (hypothesis) => at(hypothesis).id,
+  );
+  return [
+    ...check('id', node.id, isChapterId),
+    ...check('year', node.year, Number.isInteger),
+    ...check('engine', node.engine, isText),
+    ...checkItem('title', node.title),
+    ...checkItem('intro', node.intro),
+    ...checkItem('problem', node.problem),
+    ...checkList('instruments', node.instruments, checkInstrument, 1),
+    ...checkList('hypotheses', node.hypotheses, checkHypothesis, 2),
+    ...checkPrediction(node.prediction, hypothesisIds),
+    ...checkExperiment(node.experiment),
+    ...checkList('anecdotes', node.anecdotes, checkItem, 0),
+    ...checkList('history', node.history, checkItem, 0),
+    ...checkKeys(keyedNodes(node), node.id, dictionaries),
+  ];
+}
