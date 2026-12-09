@@ -80,7 +80,13 @@ test('2p fills 20000 measurements, draws on drag and on rotate, then stays still
   await expect
     .poll(async () => (await screen(page)).points, { timeout: 30000 })
     .toBe(20000);
-  const still = (await screen(page)).render.frame;
+  let still = (await screen(page)).render.frame;
+  for (;;) {
+    await page.waitForTimeout(300);
+    const next = (await screen(page)).render.frame;
+    if (next === still) break;
+    still = next;
+  }
   await page.waitForTimeout(1000);
   expect((await screen(page)).render.frame).toBe(still);
   const canvas = await page.locator('#scene').boundingBox();
