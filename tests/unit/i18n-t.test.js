@@ -47,7 +47,7 @@ test('key missing in the language falls back to English and reports it', () => {
 
 test('depth missing in the language falls back to English depth and reports it', () => {
   const { t, missing } = setup('it');
-  assert.equal(t('onlyEnDepth', { depth: 'enthusiast' }), 'Enthusiast only');
+  assert.equal(t('onlyEnDepth', { depth: 'enthusiast' }), 'Solo esploratore');
   assert.equal(missing.length, 1);
   assert.ok(missing[0].includes('enthusiast'));
 });
@@ -92,6 +92,45 @@ test('without onMissing a gap goes to console.error once', (t) => {
   assert.equal(translate('nowhere'), 'nowhere');
   assert.equal(error.mock.callCount(), 2);
   assert.ok(error.mock.calls[0].arguments[0].includes('nowhere'));
+});
+
+test('lookup reports the language of the text it returns', () => {
+  const { t } = setup('it');
+  assert.deepEqual(t.lookup('onlyEn'), { text: 'English only', lang: 'en' });
+  assert.deepEqual(t.lookup('layered', { depth: 'enthusiast' }), {
+    text: 'Appassionato',
+    lang: 'it',
+  });
+});
+
+test('missing depth falls back to a lower depth in the same language first', () => {
+  const partial = {
+    it: { 'key': { explorer: 'IT esploratore', enthusiast: 'IT appassionato' } },
+    en: { 'key': { explorer: 'EN explorer', enthusiast: 'EN enthusiast', researcher: 'EN researcher' } },
+  };
+  const missing = [];
+  const translate = createTranslator({
+    dictionaries: partial,
+    lang: 'it',
+    onMissing: (message) => missing.push(message),
+  });
+  assert.deepEqual(translate.lookup('key', { depth: 'researcher' }), {
+    text: 'IT appassionato',
+    lang: 'it',
+  });
+  assert.equal(missing.length, 1);
+});
+
+test('every depth missing in the language uses the English text', () => {
+  const onlyEn = {
+    it: {},
+    en: { 'key': { explorer: 'EN explorer', enthusiast: 'EN enthusiast', researcher: 'EN researcher' } },
+  };
+  const translate = createTranslator({ dictionaries: onlyEn, lang: 'it', onMissing: () => {} });
+  assert.deepEqual(translate.lookup('key', { depth: 'researcher' }), {
+    text: 'EN researcher',
+    lang: 'en',
+  });
 });
 
 test('a null value falls back like a missing one', () => {

@@ -12,15 +12,23 @@ function resolveKey(dictionary, lang, key, count) {
   return isPlural ? pluralKey(lang, key, count) : key;
 }
 
+function depthChain(depth) {
+  const index = DEPTHS.indexOf(depth);
+  return [depth, ...DEPTHS.slice(0, Math.max(index, 0)).reverse()];
+}
+
 function find(dictionary, lang, key, depth, onMissing) {
   const value = dictionary?.[key];
-  if (typeof value === 'string') return value;
-  if (value !== null && typeof value === 'object' && typeof value[depth] === 'string') {
-    return value[depth];
+  if (typeof value === 'string') return { text: value, lang };
+  if (value === null || typeof value !== 'object') {
+    const suffix = value === undefined ? '' : `:${depth}`;
+    onMissing(`missing i18n ${lang}:${key}${suffix}`);
+    return undefined;
   }
-  const suffix = value === undefined ? '' : `:${depth}`;
-  onMissing(`missing i18n ${lang}:${key}${suffix}`);
-  return undefined;
+  const chain = depthChain(depth);
+  const found = chain.find((level) => typeof value[level] === 'string');
+  if (found !== depth) onMissing(`missing i18n ${lang}:${key}:${depth}`);
+  return found === undefined ? undefined : { text: value[found], lang };
 }
 
 function fill(text, key, params, onMissing) {
@@ -39,14 +47,18 @@ export function createTranslator({
   fallback = 'en',
   onMissing = (message) => console.error(message),
 }) {
-  return function t(key, { depth = 'explorer', params = {} } = {}) {
+  function lookup(key, { depth = 'explorer', params = {} } = {}) {
     const count = params.count;
     const langKey = resolveKey(dictionaries[lang], lang, key, count);
     const fallbackKey = resolveKey(dictionaries[fallback], fallback, key, count);
-    const text =
+    const hit =
       find(dictionaries[lang], lang, langKey, depth, onMissing) ??
       find(dictionaries[fallback], fallback, fallbackKey, depth, onMissing);
-    if (text === undefined) return key;
-    return fill(text, key, params, onMissing);
-  };
+    if (hit === undefined) return { text: key, lang };
+    return { text: fill(hit.text, key, params, onMissing), lang: hit.lang };
+  }
+
+  const t = (key, options) => lookup(key, options).text;
+  t.lookup = lookup;
+  return t;
 }
