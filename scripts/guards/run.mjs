@@ -9,6 +9,7 @@ const SKIPPED_DIRS = new Set([
   '.git',
   'node_modules',
   'vendor',
+  'dist',
   'tools',
   'test-results',
   'playwright-report',

@@ -23,6 +23,10 @@ sha="$(sed -E 's/.*content="([^"]+)".*/\1/' <<<"$meta")"
 mixed="$(grep -oE '\./v/[^/"]+/' <<<"$page" | grep -vxF "./v/$sha/" || true)"
 [ -z "$mixed" ] || fail "page mixes builds: expected $sha, found $mixed"
 
+sw="$(curl "${curl_opts[@]}" "$base"sw.js)" || fail "not served: sw.js"
+grep -qF "const BUILD = \"$sha\";" <<<"$sw" || fail "sw.js is not build $sha"
+curl "${curl_opts[@]}" -o /dev/null "${base}manifest.webmanifest" || fail "not served: manifest.webmanifest"
+
 refs="$(grep -oE '(src|href)="\./[^"]*"|"\./vendor/[^"]*"' <<<"$page" \
   | sed -E 's/^((src|href)=)?"\.\///; s/"$//' | sort -u || true)"
 while IFS= read -r ref; do

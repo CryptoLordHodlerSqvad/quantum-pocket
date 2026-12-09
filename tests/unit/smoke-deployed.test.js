@@ -59,6 +59,23 @@ describe('smoke-deployed.sh', () => {
     assert.match(res.stderr, /mixes/);
   });
 
+  test('fails when sw.js is not served', async () => {
+    build({ root: REPO_ROOT, out, sha: SHA });
+    fs.rmSync(path.join(out, 'sw.js'));
+    const res = await runSmoke([base]);
+    assert.equal(res.code, 1);
+    assert.match(res.stderr, /sw\.js/);
+  });
+
+  test('fails when sw.js carries another build sha', async () => {
+    build({ root: REPO_ROOT, out, sha: SHA });
+    const swPath = path.join(out, 'sw.js');
+    fs.writeFileSync(swPath, fs.readFileSync(swPath, 'utf8').replace(SHA, 'fff000fff000'));
+    const res = await runSmoke([base]);
+    assert.equal(res.code, 1);
+    assert.match(res.stderr, /sw\.js is not build/);
+  });
+
   test('exits 2 with usage when no base url is given', async () => {
     const res = await runSmoke([]);
     assert.equal(res.code, 2);

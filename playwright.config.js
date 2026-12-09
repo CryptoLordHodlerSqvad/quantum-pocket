@@ -15,12 +15,20 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4173/quantum-pocket/',
     trace: 'retain-on-failure',
   },
-  webServer: {
-    command: 'node scripts/serve.mjs 4173',
-    url: 'http://127.0.0.1:4173/quantum-pocket/package.json',
-    reuseExistingServer: false,
-    timeout: 30000,
-  },
+  webServer: [
+    {
+      command: 'node scripts/serve.mjs 4173',
+      url: 'http://127.0.0.1:4173/quantum-pocket/package.json',
+      reuseExistingServer: false,
+      timeout: 30000,
+    },
+    {
+      command: 'node scripts/serve.mjs 4174 dist',
+      url: 'http://127.0.0.1:4174/quantum-pocket/',
+      reuseExistingServer: false,
+      timeout: 30000,
+    },
+  ],
   projects: [
     {
       name: 'webkit-it',
