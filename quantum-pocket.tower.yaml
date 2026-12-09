@@ -129,6 +129,15 @@ layers:
         runtime: telefono
         status: planned
         description: "Idrogenoide esatto (Laguerre e Legendre, |ψ|², energie, spettri), dagli spunti di James. Più radiazione (Planck, fotoelettrico, Compton) e onde (diffrazione di elettroni, doppia fenditura). Capitoli e motori: docs/chapters.md."
+      - id: caso
+        type: tool
+        label: Caso con seme
+        runtime: telefono
+        status: active
+        description: "#12. Caso a contatore: l'evento i è una funzione pura di (seme, scopo, i), quindi un worker o un ordine diverso danno gli stessi eventi. Un flusso per scopo (fisica, effetti): un'animazione in più non cambia un risultato. Per i test, tolleranza in σ e test KS."
+        files:
+          - { path: src/engine/rng.js, optional: true }
+          - { path: tests/helpers/stats.js, optional: true }
       - id: disegno-3d
         type: process
         label: Disegno 3D
@@ -136,6 +145,9 @@ layers:
         status: planned
         description: "WebGL in tutto il gioco: banco, esperimento che accade, oggetti da esplorare. Luminosità ∝ |ψ|², punti come misure su atomi diversi. Calcolo pesante fuori dal thread principale. three.js a versione fissa copiato nella repo, disegno solo quando cambia qualcosa, risoluzione massima 2x; il calcolo pesante in un worker."
     edges:
+      - "caso -> motore-quantistico: esiti [data]"
+      - "caso -> motore-atomo: campioni [data]"
+      - "caso -> motore-classico: eventi [data]"
       - motore-quantistico -> disegno-3d [data]
       - motore-atomo -> disegno-3d [data]
 
