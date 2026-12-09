@@ -68,6 +68,7 @@ export function createLab({ doc, t, names, onChange, onRotate, onBack }) {
     element.dataset.key = key;
     const name = t(LABEL_KEYS[key]);
     const label = doc.createElement('span');
+    label.className = 'lab-label';
     label.textContent = name;
     const minus = actionButton('\u2212', t('lab.decrease', { params: { name } }), () =>
       change(key, -1),

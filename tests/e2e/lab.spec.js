@@ -133,6 +133,26 @@ test('the Back button returns to the shell', async ({ page }) => {
   expectNoConsoleErrors(errors);
 });
 
+test('at 320 px each row label fits and clears its minus button', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./');
+  await openLab(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const key of ['n', 'l', 'm']) {
+    const row = page.locator(`.lab-row[data-key="${key}"]`);
+    const label = row.locator('.lab-label');
+    const minus = row.locator('button').nth(0);
+    const fits = await label.evaluate((el) => el.scrollWidth <= el.clientWidth);
+    expect(fits).toBe(true);
+    const a = await label.boundingBox();
+    const b = await minus.boundingBox();
+    const overlaps =
+      a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+    expect(overlaps).toBe(false);
+  }
+  expectNoConsoleErrors(errors);
+});
+
 test('the view width is a positive integer', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./');

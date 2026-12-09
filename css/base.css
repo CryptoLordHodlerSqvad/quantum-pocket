@@ -96,10 +96,14 @@ button:disabled {
 
 .lab-row {
   display: grid;
-  grid-template-columns: 2rem 44px 1fr 44px;
+  grid-template-columns: 44px 1fr 44px;
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
+}
+
+.lab-row .lab-label {
+  grid-column: 1 / -1;
 }
 
 .lab-row button {

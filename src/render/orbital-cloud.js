@@ -5,6 +5,7 @@ const HALF_PI = Math.PI / 2;
 
 export function createOrbitalCloud({ scene, requestRender, max }) {
   const group = new Group();
+  group.rotation.x = -HALF_PI;
   const cloud = createPointsObject(max);
   group.add(cloud.points);
 
@@ -31,8 +32,8 @@ export function createOrbitalCloud({ scene, requestRender, max }) {
       changed();
     },
     rotate(dyaw, dpitch) {
-      group.rotation.y += dyaw;
-      group.rotation.x = Math.max(-HALF_PI, Math.min(HALF_PI, group.rotation.x + dpitch));
+      group.rotation.z += dyaw;
+      group.rotation.x = Math.max(-Math.PI, Math.min(0, group.rotation.x + dpitch));
       changed();
     },
     count: cloud.count,
