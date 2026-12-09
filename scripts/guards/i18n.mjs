@@ -50,6 +50,23 @@ function shapeIssues(key, dictionaries, langs) {
   );
 }
 
+const PLURAL_FORMS = { one: 'other', other: 'one' };
+
+function pluralPair(key) {
+  const form = Object.keys(PLURAL_FORMS).find((name) => key.endsWith(`.${name}`));
+  return form === undefined ? null : `${key.slice(0, -form.length)}${PLURAL_FORMS[form]}`;
+}
+
+function pluralPairIssues(dictionaries, langs) {
+  return langs.flatMap((lang) =>
+    Object.keys(dictionaries[lang]).flatMap((key) => {
+      const pair = pluralPair(key);
+      if (pair === null || Object.hasOwn(dictionaries[lang], pair)) return [];
+      return [issue(lang, key, `missing plural pair ${pair}`)];
+    }),
+  );
+}
+
 function textsOf(key, value) {
   if (typeof value === 'string') {
     return [{ label: key, cap: key.startsWith('action.') ? 'label' : 'text', text: value }];
@@ -127,8 +144,8 @@ export function checkI18n(family, dictionaries, { caps, forbidden, exemptions = 
   const langs = Object.keys(dictionaries);
   const keys = [...new Set(langs.flatMap((lang) => Object.keys(dictionaries[lang])))];
   const conceptIds = new Set(forbidden.map((concept) => concept.id));
-  const issues = keys
-    .flatMap((key) => [
+  const issues = [
+    ...keys.flatMap((key) => [
       ...missingKeyIssues(key, dictionaries, langs),
       ...typeIssues(key, dictionaries, langs),
       ...shapeIssues(key, dictionaries, langs),
@@ -137,7 +154,9 @@ export function checkI18n(family, dictionaries, { caps, forbidden, exemptions = 
         forbidden,
         waived: waivedFor(key, exemptions, conceptIds),
       }),
-    ])
+    ]),
+    ...pluralPairIssues(dictionaries, langs),
+  ]
     .map(({ lang, label, reason }) => `i18n/${family}.${lang}.json: ${label}: ${reason}`);
   return [...issues, ...exemptionIssues(exemptions, conceptIds)];
 }

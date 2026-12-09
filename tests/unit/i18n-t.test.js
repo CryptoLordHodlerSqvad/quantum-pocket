@@ -133,6 +133,17 @@ test('every depth missing in the language uses the English text', () => {
   });
 });
 
+test('a number param is formatted in the language of the text', () => {
+  const numeric = {
+    it: { 'dist': '{n} nm' },
+    en: { 'dist': '{n} nm', 'onlyEn': '{n} nm' },
+  };
+  const translate = (lang) => createTranslator({ dictionaries: numeric, lang, onMissing: () => {} });
+  assert.equal(translate('it')('dist', { params: { n: 1234.5 } }), '1234,5 nm');
+  assert.equal(translate('en')('dist', { params: { n: 1234.5 } }), '1,234.5 nm');
+  assert.equal(translate('it')('onlyEn', { params: { n: 1234.5 } }), '1,234.5 nm');
+});
+
 test('a null value falls back like a missing one', () => {
   const { t, missing } = setup('it');
   const withNull = { it: { ...dictionaries.it, onlyEn: null }, en: dictionaries.en };

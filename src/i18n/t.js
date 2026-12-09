@@ -1,6 +1,6 @@
 export const DEPTHS = ['explorer', 'enthusiast', 'researcher'];
 
-import { pluralKey } from './format.js';
+import { formatNumber, pluralKey } from './format.js';
 
 export const PLACEHOLDER = /\{(\w+)\}/g;
 
@@ -31,13 +31,17 @@ function find(dictionary, lang, key, depth, onMissing) {
   return found === undefined ? undefined : { text: value[found], lang };
 }
 
-function fill(text, key, params, onMissing) {
-  return text.replace(PLACEHOLDER, (match, name) => {
+function paramText(lang, value) {
+  return typeof value === 'number' ? formatNumber(lang, value) : String(value);
+}
+
+function fill(hit, key, params, onMissing) {
+  return hit.text.replace(PLACEHOLDER, (match, name) => {
     if (!Object.hasOwn(params, name)) {
       onMissing(`missing param ${name} in ${key}`);
       return match;
     }
-    return String(params[name]);
+    return paramText(hit.lang, params[name]);
   });
 }
 
@@ -55,7 +59,7 @@ export function createTranslator({
       find(dictionaries[lang], lang, langKey, depth, onMissing) ??
       find(dictionaries[fallback], fallback, fallbackKey, depth, onMissing);
     if (hit === undefined) return { text: key, lang };
-    return { text: fill(hit.text, key, params, onMissing), lang: hit.lang };
+    return { text: fill(hit, key, params, onMissing), lang: hit.lang };
   }
 
   const t = (key, options) => lookup(key, options).text;

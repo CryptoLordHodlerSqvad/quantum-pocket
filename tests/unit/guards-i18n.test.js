@@ -169,6 +169,24 @@ test('an exemption with an empty reason is itself a violation', () => {
   assert.ok(violations[0].includes('data/forbidden-exemptions.json: a: invalid exemption'));
 });
 
+test('a plural form without its pair is reported in each language', () => {
+  const dictionaries = {
+    it: { 'lines.one': '{count} riga' },
+    en: { 'lines.one': '{count} line' },
+  };
+  const violations = checkI18n('ui', dictionaries, options);
+  assert.equal(violations.length, 2, violations.join('\n'));
+  assert.ok(violations.every((v) => v.includes('missing plural pair lines.other')));
+});
+
+test('a complete plural pair in both languages has no violations', () => {
+  const dictionaries = {
+    it: { 'lines.one': '{count} riga', 'lines.other': '{count} righe' },
+    en: { 'lines.one': '{count} line', 'lines.other': '{count} lines' },
+  };
+  assert.deepEqual(checkI18n('ui', dictionaries, options), []);
+});
+
 test('an exemption naming an unknown concept is itself a violation', () => {
   const dictionaries = { it: { a: 'Ciao' }, en: { a: 'Hi' } };
   const exemptions = [{ key: 'a', concept: 'y', reason: 'negation' }];
