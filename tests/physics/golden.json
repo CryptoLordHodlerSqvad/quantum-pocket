@@ -3,83 +3,225 @@
     "reviewer": "physics reviewer",
     "verdict": "pending",
     "date": null,
-    "scope": "hydrogen"
+    "scope": "hydrogen; the file grows issue by issue: each engine issue adds its own values (Compton shifts, Rubens-Kurlbaum ratios, CHSH 2*sqrt(2) and the rest) with the physics reviewer's verdict on that diff"
   },
   "constants": {
     "rydberg_energy": {
-      "value": 13.605693122990,
+      "value": 13.60569312299,
       "unit": "eV",
+      "tolerance": {
+        "relative": 1e-11
+      },
       "source": "CODATA 2022 (NIST, physics.nist.gov/cuu/Constants): Rydberg constant times hc in eV"
     },
     "rydberg_constant": {
       "value": 10973731.568157,
       "unit": "1/m",
+      "tolerance": {
+        "relative": 1e-11
+      },
       "source": "CODATA 2022 (NIST): Rydberg constant R_inf"
     },
     "bohr_radius": {
       "value": 52.9177210544,
       "unit": "pm",
+      "tolerance": {
+        "relative": 1e-11
+      },
       "source": "CODATA 2022 (NIST): Bohr radius a0"
     },
     "proton_electron_mass_ratio": {
       "value": 1836.152673426,
       "unit": "1",
+      "tolerance": {
+        "relative": 1e-11
+      },
       "source": "CODATA 2022 (NIST): proton-electron mass ratio"
     }
   },
   "hydrogen": {
     "ground_energy_infinite_mass": {
-      "value": -13.605693122990,
+      "value": -13.60569312299,
       "unit": "eV",
+      "tolerance": {
+        "relative": 1e-11
+      },
       "source": "E_n = -R_inf hc Z^2 / n^2 with n = 1, Z = 1 (Bohr 1913; Schroedinger, Ann. Phys. 79, 361, 1926)"
     },
     "ground_energy_reduced_mass": {
       "value": -13.598287264283,
       "unit": "eV",
-      "source": "E_1 times mu/m_e = 1 / (1 + m_e/m_p), CODATA 2022 mass ratio"
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "E_1 times mu/m_e = 1 / (1 + m_e/m_p), CODATA 2022 mass ratio",
+      "note": "Bohr-Schroedinger model with reduced mass. The measured ionization energy of hydrogen (NIST ASD, about 13.598434 eV) differs by relativistic and QED effects the model leaves out: this value is the model's, not the measurement's, and must not be corrected to the measured one."
     },
     "energy_scaling": {
       "cases": [
-        { "Z": 1, "n": 2, "value": -3.401423280748 },
-        { "Z": 2, "n": 1, "value": -54.42277249196 },
-        { "Z": 3, "n": 3, "value": -13.605693122990 }
+        {
+          "Z": 1,
+          "n": 2,
+          "value": -3.401423280748
+        },
+        {
+          "Z": 2,
+          "n": 1,
+          "value": -54.42277249196
+        },
+        {
+          "Z": 3,
+          "n": 3,
+          "value": -13.60569312299
+        }
       ],
       "unit": "eV",
+      "tolerance": {
+        "relative": 1e-11
+      },
       "source": "E_n = -R_inf hc Z^2 / n^2, infinite nuclear mass"
     },
     "radial_nodes": {
       "cases": [
-        { "n": 1, "l": 0, "value": 0 },
-        { "n": 2, "l": 0, "value": 1 },
-        { "n": 2, "l": 1, "value": 0 },
-        { "n": 3, "l": 0, "value": 2 },
-        { "n": 3, "l": 1, "value": 1 },
-        { "n": 4, "l": 1, "value": 2 },
-        { "n": 5, "l": 2, "value": 2 }
+        {
+          "n": 1,
+          "l": 0,
+          "value": 0
+        },
+        {
+          "n": 2,
+          "l": 0,
+          "value": 1
+        },
+        {
+          "n": 2,
+          "l": 1,
+          "value": 0
+        },
+        {
+          "n": 3,
+          "l": 0,
+          "value": 2
+        },
+        {
+          "n": 3,
+          "l": 1,
+          "value": 1
+        },
+        {
+          "n": 4,
+          "l": 1,
+          "value": 2
+        },
+        {
+          "n": 5,
+          "l": 2,
+          "value": 2
+        }
       ],
       "unit": "1",
+      "tolerance": {
+        "exact": true
+      },
       "source": "n - l - 1 zeros of the associated Laguerre polynomial L^(2l+1)_(n-l-1) for r > 0 (e.g. Griffiths, Introduction to Quantum Mechanics, 2nd ed., sec. 4.2)"
     },
     "node_2s_infinite_mass": {
       "value": 105.8354421088,
       "unit": "pm",
+      "tolerance": {
+        "relative": 1e-11
+      },
       "source": "R_20 is proportional to (2 - r/a0): the node is at r = 2 a0"
+    },
+    "node_2s_reduced_mass": {
+      "value": 105.8931,
+      "unit": "pm",
+      "tolerance": {
+        "absolute": 0.0001
+      },
+      "source": "r = 2 a0 m_e/mu = 2 a0 (1 + m_e/m_p), CODATA 2022"
+    },
+    "mean_radius_infinite_mass": {
+      "cases": [
+        {
+          "n": 1,
+          "l": 0,
+          "value": 79.3765815816
+        },
+        {
+          "n": 2,
+          "l": 0,
+          "value": 317.5063263264
+        },
+        {
+          "n": 2,
+          "l": 1,
+          "value": 264.588605272
+        },
+        {
+          "n": 3,
+          "l": 2,
+          "value": 555.6360710712
+        }
+      ],
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "<r>_nl = (a0/2) [3 n^2 - l (l + 1)], so <r>_1s = 1.5 a0 (Bethe and Salpeter, Quantum Mechanics of One- and Two-Electron Atoms, 1957, eq. 3.25)"
+    },
+    "most_probable_radius_1s": {
+      "value": 52.9177210544,
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "maximum of r^2 |R_10|^2 = (4/a0^3) r^2 exp(-2r/a0) at r = a0"
     },
     "ground_probability_beyond_a0": {
       "value": 0.676676416183,
       "unit": "1",
+      "tolerance": {
+        "relative": 1e-11
+      },
       "source": "integral from a0 to infinity of (4/a0^3) r^2 exp(-2r/a0) dr = 5 exp(-2)"
     },
     "balmer_vacuum_reduced_mass": {
       "cases": [
-        { "n": 3, "value": 656.4696 },
-        { "n": 4, "value": 486.2738 },
-        { "n": 5, "value": 434.1730 },
-        { "n": 6, "value": 410.2935 },
-        { "n": 7, "value": 397.1236 }
+        {
+          "n": 3,
+          "value": 656.4696
+        },
+        {
+          "n": 4,
+          "value": 486.2738
+        },
+        {
+          "n": 5,
+          "value": 434.173
+        },
+        {
+          "n": 6,
+          "value": 410.2935
+        },
+        {
+          "n": 7,
+          "value": 397.1236
+        }
       ],
       "unit": "nm",
+      "tolerance": {
+        "absolute": 0.0001
+      },
       "source": "1/lambda = R_H (1/4 - 1/n^2), R_H = R_inf / (1 + m_e/m_p), CODATA 2022; vacuum wavelengths, no fine structure. Measured (NIST ASD, H I, air): 656.28, 486.13, 434.05, 410.17, 397.01 nm"
+    },
+    "balmer_limit_vacuum_reduced_mass": {
+      "value": 364.7053,
+      "unit": "nm",
+      "tolerance": {
+        "absolute": 0.0001
+      },
+      "source": "lambda = 4 / R_H, R_H = 10967758.340 1/m (R_inf / (1 + m_e/m_p), CODATA 2022), vacuum"
     }
   }
 }
