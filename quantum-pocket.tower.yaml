@@ -266,7 +266,7 @@ layers:
         label: Lab orbitali
         runtime: telefono
         status: planned
-        description: "#119. Schermata fuori dai capitoli: n, l, m con i pulsanti ±, nuvola di punti da |ψ|² esatto campionata nel worker (un punto = una misura su un atomo diverso), rotazione col dito e coi pulsanti, testo alle tre profondità con numeri dal motore. Indietro torna al guscio."
+        description: "#119. Schermata fuori dai capitoli: n, l, m con i pulsanti ±, nuvola di punti da |ψ|² esatto campionata nel worker (un punto = una misura su un atomo diverso), rotazione col dito attorno agli assi dello schermo (e coi pulsanti), worker fermato alla chiusura, testo alle tre profondità con numeri dal motore. Indietro torna al guscio."
         files:
           - { path: src/ui/lab.js, optional: true }
           - { path: src/render/orbital-cloud.js, optional: true }
