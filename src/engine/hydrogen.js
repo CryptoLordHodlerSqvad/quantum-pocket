@@ -5,6 +5,9 @@ import {
   RYDBERG_ENERGY_EV,
 } from './constants.js';
 import { factorial, laguerre } from './special-functions.js';
+import { ORBITAL_KIND, realHarmonic } from './harmonics.js';
+
+export { ORBITAL_KIND };
 
 const NODE_GRID_STEP = 0.01;
 const NODE_TOLERANCE = 1e-13;
@@ -70,6 +73,23 @@ export function radial(n, l, r) {
   const rho = (2 * r) / n;
   const norm = Math.sqrt(((2 / n) ** 3 * factorial(n - l - 1)) / (2 * n * factorial(n + l)));
   return norm * Math.exp(-rho / 2) * rho ** l * laguerre(n - l - 1, 2 * l + 1, rho);
+}
+
+/**
+ * Real hydrogenic orbital psi_nlm at (x, y, z), units of a; m indexes the real orbital.
+ * @param {number} n principal quantum number
+ * @param {number} l orbital quantum number
+ * @param {number} m integer, |m| <= l
+ * @param {number} x
+ * @param {number} y
+ * @param {number} z
+ * @returns {number}
+ */
+export function psi(n, l, m, x, y, z) {
+  const r = Math.sqrt(x * x + y * y + z * z);
+  const cosTheta = r === 0 ? 1 : z / r;
+  const phi = r === 0 ? 0 : Math.atan2(y, x);
+  return radial(n, l, r) * realHarmonic(l, m, cosTheta, phi);
 }
 
 function bisect(f, lo, hi) {
