@@ -8,11 +8,6 @@ import {
 
 const XYZ = 3;
 
-/**
- * One preallocated Points object whose drawn count grows as batches are appended.
- * @param {number} max maximum number of points
- * @returns {Readonly<{ points: Points, append: (positions: Float32Array, colors: Float32Array) => void, reset: () => void, count: () => number }>}
- */
 export function createPointsObject(max) {
   const positions = new BufferAttribute(new Float32Array(max * XYZ), XYZ);
   const colors = new BufferAttribute(new Float32Array(max * XYZ), XYZ);
@@ -51,10 +46,6 @@ export function createPointsObject(max) {
   return Object.freeze({ points, append, reset, count: () => count });
 }
 
-/**
- * Releases the GPU resources held by a three.js object.
- * @param {{ geometry: { dispose: () => void }, material: { dispose: () => void } }} object
- */
 export function disposeObject(object) {
   object.geometry.dispose();
   object.material.dispose();

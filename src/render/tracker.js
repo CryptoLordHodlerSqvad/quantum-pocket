@@ -1,7 +1,3 @@
-/**
- * Collects GPU resources created by one screen so they can be disposed together.
- * @returns {Readonly<{ track: <T extends { dispose: () => void }>(resource: T) => T, disposeAll: () => void }>}
- */
 export function createTracker() {
   let resources = [];
 

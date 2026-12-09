@@ -6,12 +6,6 @@ const FOV = 45;
 const NEAR = 0.1;
 const FAR = 1000;
 
-/**
- * Creates the single WebGL renderer of a 3D screen, drawn on demand.
- * @param {HTMLCanvasElement} canvas
- * @param {{ doc?: Document, win?: Window }} [env]
- * @returns {Readonly<{ renderer: WebGLRenderer, scene: Scene, camera: PerspectiveCamera, requestRender: () => void, info: () => object }>}
- */
 export function createRenderer(canvas, { doc = document, win = window } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: false });
   const scene = new Scene();

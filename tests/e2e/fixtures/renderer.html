@@ -38,12 +38,12 @@
       events.append(positions, colors);
       scene.add(events.points);
 
-      const loseExtension = () => renderer.getContext().getExtension('WEBGL_lose_context');
       window.__r = {
         info,
         request: requestRender,
-        lose: () => loseExtension().loseContext(),
-        restore: () => loseExtension().restoreContext(),
+        lose: () => renderer.forceContextLoss(),
+        restore: () => renderer.forceContextRestore(),
+        lost: () => renderer.getContext().isContextLost(),
       };
       requestRender();
     </script>

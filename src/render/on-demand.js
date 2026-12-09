@@ -1,8 +1,3 @@
-/**
- * Schedules at most one animation frame at a time and draws only when requested.
- * @param {{ draw: () => void, raf: (cb: () => void) => unknown, doc: Document }} deps
- * @returns {Readonly<{ requestRender: () => void, frames: () => number }>}
- */
 export function createOnDemand({ draw, raf, doc }) {
   let pending = false;
   let frameCount = 0;

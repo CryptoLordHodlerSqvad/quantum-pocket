@@ -13,6 +13,7 @@ test('renderer draws on demand and survives a lost context', async ({ page }) =>
   expect(await page.evaluate(() => window.__r.info().frame)).toBe(staticFrame);
 
   await page.evaluate(() => window.__r.lose());
+  await page.waitForFunction(() => window.__r.lost());
   await page.evaluate(() => window.__r.restore());
   await page.waitForFunction((before) => window.__r.info().frame > before, staticFrame);
 
