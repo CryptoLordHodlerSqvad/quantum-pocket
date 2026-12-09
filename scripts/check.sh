@@ -12,7 +12,7 @@ case "$mode" in
     ;;
 esac
 
-node --test "tests/unit/**/*.test.js"
+node --test "tests/unit/**/*.test.js" "tests/physics/**/*.test.js"
 node scripts/guards/run.mjs .
 
 if [ "$mode" = "--full" ]; then
