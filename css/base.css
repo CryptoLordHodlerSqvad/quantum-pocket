@@ -1,6 +1,7 @@
 :root {
   --main-action-h: 56px;
-  --bottom-chrome: calc(var(--main-action-h) + env(safe-area-inset-bottom) + 16px);
+  --top-chrome: env(safe-area-inset-top);
+  --bottom-chrome: calc(var(--main-action-h) + env(safe-area-inset-bottom) + 32px);
 }
 
 * {
@@ -14,21 +15,22 @@ html {
 html,
 body {
   margin: 0;
-  overflow-x: hidden;
   overscroll-behavior: none;
 }
 
 #app {
   min-height: 100svh;
+  padding-top: var(--top-chrome);
   padding-bottom: var(--bottom-chrome);
 }
 
 #scene {
   display: block;
   width: 100%;
-  height: calc(100svh - var(--bottom-chrome));
+  height: calc(100svh - var(--top-chrome) - var(--bottom-chrome));
   touch-action: none;
   -webkit-touch-callout: none;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -40,10 +42,14 @@ button {
 
 #main-action {
   position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: calc(env(safe-area-inset-bottom) + 8px);
-  height: var(--main-action-h);
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  min-height: var(--main-action-h);
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  padding: 8px 16px;
 }
 
 #main-action[hidden] {

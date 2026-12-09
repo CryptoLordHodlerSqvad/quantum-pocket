@@ -55,7 +55,25 @@ test('#scene height leaves room for the main action button', () => {
   const height = sceneRule[1].match(/height:\s*([^;]*);/);
   assert.ok(height, '#scene height not found');
   assert.ok(height[1].includes('100svh'));
+  assert.ok(height[1].includes('var(--top-chrome)'));
   assert.ok(height[1].includes('var(--bottom-chrome)'));
+});
+
+test('base.css never hides overflow on the x axis', () => {
+  assert.ok(!css.includes('overflow-x'));
+});
+
+test('#main-action grows with its text and keeps side safe areas', () => {
+  const actionRule = css.match(/#main-action\s*\{([^}]*)\}/);
+  assert.ok(actionRule, '#main-action rule not found');
+  assert.ok(actionRule[1].includes('min-height'));
+  assert.ok(!/(^|[\s;])height:/.test(actionRule[1]));
+  assert.ok(actionRule[1].includes('font: inherit'));
+  assert.ok(actionRule[1].includes('safe-area-inset-left'));
+});
+
+test('the canvas is hidden from assistive technology', () => {
+  assert.match(html, /<canvas id="scene"[^>]*aria-hidden="true"/);
 });
 
 test('--bottom-chrome is defined once in base.css', () => {
