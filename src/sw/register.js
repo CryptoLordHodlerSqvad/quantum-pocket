@@ -1,5 +1,5 @@
 export function registerServiceWorker(nav, doc) {
-  if (!('serviceWorker' in nav)) return null;
+  if (!('serviceWorker' in nav) || doc.querySelector('meta[name="build"]') === null) return null;
   return nav.serviceWorker
     .register('./sw.js', { scope: './' })
     .then((reg) => {

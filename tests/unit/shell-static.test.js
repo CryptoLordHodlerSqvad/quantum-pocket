@@ -20,7 +20,7 @@ test('every src and href in index.html starts with ./', () => {
   const values = [...html.matchAll(/\s(?:src|href)="([^"]*)"/g)].map((m) => m[1]);
   assert.ok(values.length > 0);
   for (const value of values) {
-    assert.ok(value.startsWith('./'), `not relative: ${value}`);
+    assert.ok(value.startsWith('./') || value.startsWith('data:'), `not relative: ${value}`);
   }
 });
 

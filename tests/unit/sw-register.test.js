@@ -2,10 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { registerServiceWorker } from '../../src/sw/register.js';
 
-function fakeDoc(visibilityState) {
+function fakeDoc(visibilityState, { build = true } = {}) {
   const listeners = [];
   return {
     visibilityState,
+    querySelector(selector) {
+      return build && selector === 'meta[name="build"]' ? {} : null;
+    },
     addEventListener(type, fn) {
       if (type === 'visibilitychange') listeners.push(fn);
     },
@@ -32,6 +35,12 @@ function fakeNav(register) {
 test('no serviceWorker support returns null and calls nothing', () => {
   const doc = fakeDoc('visible');
   assert.equal(registerServiceWorker({}, doc), null);
+});
+
+test('source page without build meta returns null and never registers', () => {
+  const nav = fakeNav(() => Promise.resolve({ update() {} }));
+  assert.equal(registerServiceWorker(nav, fakeDoc('visible', { build: false })), null);
+  assert.deepEqual(nav.calls, []);
 });
 
 test('registration resolves: registers ./sw.js, updates on open and on becoming visible', async () => {
