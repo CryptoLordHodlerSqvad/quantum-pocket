@@ -1,0 +1,14 @@
+{
+  "app.title": "quantum-pocket",
+  "action.next": "Avanti",
+  "action.back": "Indietro",
+  "depth.explorer": "Esploratore",
+  "depth.enthusiast": "Appassionato",
+  "depth.researcher": "Ricercatore",
+  "depth.change": "Si cambia quando vuoi",
+  "depth.sample": {
+    "explorer": "L'atomo di idrogeno emette solo certi colori precisi.",
+    "enthusiast": "L'idrogeno emette {count} righe visibili, a {lines} nanometri.",
+    "researcher": "Le righe visibili seguono la formula di Balmer, con {count} valori di n nel visibile."
+  }
+}

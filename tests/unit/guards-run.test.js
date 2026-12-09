@@ -88,6 +88,29 @@ describe('guards runner', () => {
     assert.equal(runGuards(root).length, 1);
   });
 
+  test('reports a missing language in an i18n family', () => {
+    const root = makeRoot({
+      'i18n/ui.it.json': '{"action.next": "Avanti"}\n',
+      'scripts/guards/strings-allow.json': '[]\n',
+      'data/word-caps.json': '{"label": 12, "explorer": 40, "enthusiast": 70, "researcher": 120}\n',
+      'data/forbidden-phrases.json': '{"concepts": []}\n',
+    });
+    const violations = runGuards(root);
+    assert.equal(violations.length, 1);
+    assert.match(violations[0], /i18n\/ui\.en\.json: missing language/);
+  });
+
+  test('a root without data/forbidden-exemptions.json still runs', () => {
+    const root = makeRoot({
+      'i18n/ui.it.json': '{"action.next": "Avanti"}\n',
+      'i18n/ui.en.json': '{"action.next": "Next"}\n',
+      'scripts/guards/strings-allow.json': '[]\n',
+      'data/word-caps.json': '{"label": 12, "explorer": 40, "enthusiast": 70, "researcher": 120}\n',
+      'data/forbidden-phrases.json': '{"concepts": []}\n',
+    });
+    assert.deepEqual(runGuards(root), []);
+  });
+
   test('the repo itself passes every guard', () => {
     assert.deepEqual(runGuards(REPO_ROOT), []);
   });
