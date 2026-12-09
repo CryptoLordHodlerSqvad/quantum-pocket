@@ -1,12 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatNumber, splitMarks } from '../../src/i18n/format.js';
+import { formatList, formatNumber, pluralKey, splitMarks } from '../../src/i18n/format.js';
 import { pickLanguage, applyLang } from '../../src/i18n/lang.js';
 
 test('formatNumber follows the language decimal and grouping separators', () => {
   assert.equal(formatNumber('it', 12345.5), '12.345,5');
   assert.equal(formatNumber('en', 12345.5), '12,345.5');
   assert.equal(formatNumber('it', 0.5, { maximumFractionDigits: 1 }), '0,5');
+});
+
+test('formatList joins with the language conjunction', () => {
+  assert.equal(formatList('it', ['656', '486', '434', '410']), '656, 486, 434 e 410');
+  assert.equal(formatList('en', ['a', 'b', 'c']), 'a, b, and c');
+});
+
+test('pluralKey picks the one form only for singular counts', () => {
+  assert.equal(pluralKey('it', 'lines', 1), 'lines.one');
+  assert.equal(pluralKey('it', 'lines', 4), 'lines.other');
+  assert.equal(pluralKey('en', 'lines', 0), 'lines.other');
 });
 
 test('splitMarks splits on *term* pairs in order', () => {

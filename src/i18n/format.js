@@ -2,6 +2,15 @@ export function formatNumber(lang, value, options = {}) {
   return new Intl.NumberFormat(lang, options).format(value);
 }
 
+export function formatList(lang, items) {
+  return new Intl.ListFormat(lang, { style: 'long', type: 'conjunction' }).format(items.map(String));
+}
+
+export function pluralKey(lang, key, count) {
+  const form = new Intl.PluralRules(lang).select(count) === 'one' ? 'one' : 'other';
+  return `${key}.${form}`;
+}
+
 const MARK = /\*([^*]+)\*/g;
 
 export function splitMarks(text) {

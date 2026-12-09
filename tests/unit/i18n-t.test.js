@@ -64,6 +64,18 @@ test('placeholder is filled from params', () => {
   assert.deepEqual(missing, []);
 });
 
+test('plural pair is chosen by count with Intl.PluralRules', () => {
+  const plural = {
+    it: { 'lines.one': '{count} riga', 'lines.other': '{count} righe' },
+    en: { 'lines.one': '{count} line', 'lines.other': '{count} lines' },
+  };
+  const translate = (lang) =>
+    createTranslator({ dictionaries: plural, lang, onMissing: () => {} });
+  assert.equal(translate('it')('lines', { params: { count: 1 } }), '1 riga');
+  assert.equal(translate('it')('lines', { params: { count: 4 } }), '4 righe');
+  assert.equal(translate('en')('lines', { params: { count: 1 } }), '1 line');
+});
+
 test('placeholder without param stays and reports the gap', () => {
   const { t, missing } = setup('en');
   assert.equal(t('lines'), '{count} lines');
