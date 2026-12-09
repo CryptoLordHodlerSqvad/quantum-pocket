@@ -6,6 +6,7 @@ import { applyLang, pickLanguage } from './i18n/lang.js';
 import { loadDictionaries, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
 import { createLabScreen } from './ui/lab-screen.js';
+import { createQubitScreen } from './ui/qubit-screen.js';
 import { createRenderer } from './render/renderer.js';
 
 const CAMERA_DISTANCE = 3;
@@ -41,12 +42,15 @@ async function start() {
       canvas: shell.canvas,
       seed,
     }),
+    qubit: createQubitScreen({ doc: document, t, seed }),
   };
+  const menu = createShellMenu();
   let current = null;
 
   function showShell() {
     for (const screen of Object.values(screens)) screen.close();
     current = null;
+    menu.hidden = false;
     shell.setMainAction(t('action.lab'), () => openScreen('lab'));
   }
 
@@ -54,7 +58,21 @@ async function start() {
     history.pushState({ screen: name }, '');
     current = name;
     screens[name].open();
+    menu.hidden = true;
     shell.hideMainAction();
+  }
+
+  function createShellMenu() {
+    const nav = document.createElement('nav');
+    nav.id = 'shell-menu';
+    const entry = document.createElement('button');
+    entry.id = 'qubit-entry';
+    entry.type = 'button';
+    entry.textContent = t('action.qubit');
+    entry.addEventListener('click', () => openScreen('qubit'));
+    nav.append(entry);
+    document.getElementById('app').append(nav);
+    return nav;
   }
 
   window.addEventListener('popstate', () => {
