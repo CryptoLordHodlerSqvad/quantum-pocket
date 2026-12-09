@@ -1,4 +1,4 @@
-import { abs2, add, complex, mul } from './complex.js';
+import { abs2, add, complex, conj, mul } from './complex.js';
 
 const MIN_QUBITS = 1;
 const MAX_QUBITS = 16;
@@ -77,4 +77,40 @@ export function probability(state, qubit, outcome) {
 
 export function norm(state) {
   return basisProbabilities(state).reduce((sum, p) => sum + p, 0);
+}
+
+export function measure(state, qubit, u) {
+  const p1 = probability(state, qubit, 1);
+  const outcome = u < p1 ? 1 : 0;
+  const scale = 1 / Math.sqrt(probability(state, qubit, outcome));
+  const { amps } = state;
+  const bit = 1 << qubit;
+  for (let i = 0; i < 2 ** state.n; i += 1) {
+    if (((i & bit) !== 0) !== (outcome === 1)) {
+      amps[2 * i] = 0;
+      amps[2 * i + 1] = 0;
+    } else {
+      amps[2 * i] *= scale;
+      amps[2 * i + 1] *= scale;
+    }
+  }
+  return outcome;
+}
+
+export function reducedDensityMatrix(state, qubit) {
+  assertQubit(state, qubit);
+  const re = [0, 0, 0, 0];
+  const im = [0, 0, 0, 0];
+  const bit = 1 << qubit;
+  for (let i = 0; i < 2 ** state.n; i += 1) {
+    if (i & bit) continue;
+    const a0 = readAmp(state.amps, i);
+    const a1 = readAmp(state.amps, i | bit);
+    const terms = [mul(a0, conj(a0)), mul(a0, conj(a1)), mul(a1, conj(a0)), mul(a1, conj(a1))];
+    terms.forEach((t, k) => {
+      re[k] += t.re;
+      im[k] += t.im;
+    });
+  }
+  return Object.freeze({ re: Object.freeze(re), im: Object.freeze(im) });
 }

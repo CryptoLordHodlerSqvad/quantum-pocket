@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import * as sv from '../../src/engine/statevector.js';
 import { H, X, Z, phase, rotationY } from '../../src/engine/complex.js';
 import { createStream } from '../../src/engine/rng.js';
+import { binomialSigma, expectWithinSigma } from '../helpers/stats.js';
 
 const GOLDEN_PATH = fileURLToPath(new URL('./golden.json', import.meta.url));
 const golden = JSON.parse(await readFile(GOLDEN_PATH, 'utf8'));
@@ -99,5 +100,67 @@ describe('input validation', () => {
 
   test('applyControlled rejects control equal to target', () => {
     assert.throws(() => sv.applyControlled(sv.createState(2), X, 1, 1), RangeError);
+  });
+});
+
+describe('projective measurement', () => {
+  const plusState = () => sv.applyGate(sv.createState(1), H, 0);
+  const ghzState = () => {
+    const s = sv.createState(3);
+    sv.applyGate(s, H, 0);
+    sv.applyControlled(s, X, 0, 1);
+    sv.applyControlled(s, X, 1, 2);
+    return s;
+  };
+  const physics = createStream(SEED, 'physics');
+
+  test('repeated measurement of H|0> keeps the first outcome and norm 1', () => {
+    const s = plusState();
+    const first = sv.measure(s, 0, physics.at(0));
+    assert.ok(Math.abs(sv.norm(s) - 1) <= TOLERANCE);
+    for (let k = 1; k <= 10; k += 1) {
+      assert.equal(sv.measure(s, 0, physics.at(k)), first);
+      assert.ok(Math.abs(sv.norm(s) - 1) <= TOLERANCE);
+    }
+  });
+
+  test('Born statistics: 20000 measurements of H|0> give 1 about half the time', () => {
+    const SAMPLES = 20000;
+    const bornStream = createStream(5, 'physics');
+    let ones = 0;
+    for (let i = 0; i < SAMPLES; i += 1) {
+      ones += sv.measure(plusState(), 0, bornStream.at(i));
+    }
+    const sigma = binomialSigma(SAMPLES, 0.5);
+    expectWithinSigma(ones, SAMPLES / 2, sigma, golden.thresholds.sigma_limit.value);
+  });
+
+  test('GHZ: measuring qubit 0 fixes the outcome of qubits 1 and 2', () => {
+    const s = ghzState();
+    const outcome = sv.measure(s, 0, physics.at(0));
+    assert.ok(Math.abs(sv.probability(s, 1, outcome) - 1) <= TOLERANCE);
+    assert.ok(Math.abs(sv.probability(s, 2, outcome) - 1) <= TOLERANCE);
+  });
+
+  test('reduced density matrix of H|0> is [[1/2, 1/2], [1/2, 1/2]]', () => {
+    const rho = sv.reducedDensityMatrix(plusState(), 0);
+    rho.re.forEach((v) => assert.ok(Math.abs(v - 0.5) <= TOLERANCE));
+    rho.im.forEach((v) => assert.ok(Math.abs(v) <= TOLERANCE));
+  });
+
+  test('reduced density matrix of qubit 1 in GHZ is diag(1/2, 1/2)', () => {
+    const rho = sv.reducedDensityMatrix(ghzState(), 1);
+    assert.ok(Math.abs(rho.re[0] - 0.5) <= TOLERANCE);
+    assert.ok(Math.abs(rho.re[3] - 0.5) <= TOLERANCE);
+    assert.ok(Math.abs(rho.re[1]) <= TOLERANCE);
+    assert.ok(Math.abs(rho.re[2]) <= TOLERANCE);
+    rho.im.forEach((v) => assert.ok(Math.abs(v) <= TOLERANCE));
+  });
+
+  test('returned density matrix arrays are frozen', () => {
+    const rho = sv.reducedDensityMatrix(plusState(), 0);
+    assert.ok(Object.isFrozen(rho));
+    assert.ok(Object.isFrozen(rho.re));
+    assert.ok(Object.isFrozen(rho.im));
   });
 });
