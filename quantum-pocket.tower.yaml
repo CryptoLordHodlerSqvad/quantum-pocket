@@ -261,6 +261,17 @@ layers:
           - { path: css/base.css, optional: true }
           - { path: src/main.js, optional: true }
           - { path: src/ui/shell.js, optional: true }
+      - id: laboratorio
+        type: process
+        label: Lab orbitali
+        runtime: telefono
+        status: planned
+        description: "#119. Schermata fuori dai capitoli: n, l, m con i pulsanti ±, nuvola di punti da |ψ|² esatto campionata nel worker (un punto = una misura su un atomo diverso), rotazione col dito e coi pulsanti, testo alle tre profondità con numeri dal motore. Indietro torna al guscio."
+        files:
+          - { path: src/ui/lab.js, optional: true }
+          - { path: src/render/orbital-cloud.js, optional: true }
+          - { path: src/workers/orbital.worker.js, optional: true }
+          - { path: data/physics/orbital-names.json, optional: true }
       - id: i18n
         type: tool
         label: Testi i18n
@@ -334,6 +345,8 @@ layers:
     edges:
       - "guscio -> i18n: testi [call]"
       - "guscio -> offline: registra"
+      - "guscio -> laboratorio: Orbitali"
+      - "laboratorio -> i18n: testi [call]"
       - "check-veloce -> e2e: --full"
       - "ci -> check-veloce: ogni PR"
       - "ci -> e2e: check required"
@@ -342,6 +355,8 @@ layers:
       - "deploy -> offline: sw.js e elenco del rilascio [data]"
 
 links:
+  - { from: motori.motore-atomo, to: fondamenta.laboratorio, kind: data, label: campioni nel worker }
+  - { from: motori.disegno-3d, to: fondamenta.laboratorio, label: nuvola di punti }
   - { from: sviluppo.pubblicato, to: capitolo.mappa, label: link pubblico }
   - { from: sviluppo.base-james, to: motori.motore-atomo, label: idrogenoide }
   - { from: capitolo.esito, to: motori.motore-classico, kind: call, label: ipotesi scelta }

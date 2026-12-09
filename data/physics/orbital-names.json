@@ -1,0 +1,27 @@
+{
+  "letters": [
+    "s",
+    "p",
+    "d",
+    "f"
+  ],
+  "subscripts": {
+    "0,0": "",
+    "1,0": "z",
+    "1,1": "x",
+    "1,-1": "y",
+    "2,0": "z²",
+    "2,1": "xz",
+    "2,-1": "yz",
+    "2,2": "x²−y²",
+    "2,-2": "xy",
+    "3,0": "z³",
+    "3,1": "xz²",
+    "3,-1": "yz²",
+    "3,2": "z(x²−y²)",
+    "3,-2": "xyz",
+    "3,3": "x(x²−3y²)",
+    "3,-3": "y(3x²−y²)"
+  },
+  "source": "Names of the real orbitals for the convention of src/engine/harmonics.js (m > 0 cosine, m < 0 sine, Condon-Shortley phase folded in): the angular part of m = 1 is proportional to x/r, m = -1 to y/r, m = 2 to (x²−y²)/r², m = -2 to xy/r². For l = 3 the usual short labels (xz² stands for x(5z²−r²), z³ for z(5z²−3r²), and so on)."
+}

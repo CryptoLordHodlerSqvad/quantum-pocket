@@ -10,5 +10,22 @@
     "explorer": "The hydrogen atom emits only certain precise colours.",
     "enthusiast": "Hydrogen emits {count} visible lines, at {lines} nanometres.",
     "researcher": "The visible lines follow Balmer's formula, with {count} values of n in the visible."
-  }
+  },
+  "action.lab": "Orbitals",
+  "lab.title": "Hydrogen orbitals",
+  "lab.decrease": "Decrease {name}",
+  "lab.increase": "Increase {name}",
+  "lab.rotateLeft": "Rotate left",
+  "lab.rotateRight": "Rotate right",
+  "lab.points.one": "{count} measurement",
+  "lab.points.other": "{count} measurements",
+  "lab.explain": {
+    "explorer": "Each dot is a position measurement on a different atom, all in the same state. Where the dots crowd, the electron is found more often. The two colours are the sign of the wave function.",
+    "enthusiast": "Each dot is a position measurement on a different atom, all in the same state: the cloud grows one measurement at a time. The two colours are the sign of the wave function. Empty spherical shells: {nodes}. Energy: {energy} eV.",
+    "researcher": "The density of dots follows |ψ|², sampled exactly; each dot is a measurement on a different atom. Real orbitals: m is the index of the real orbital, not the value of the z component of angular momentum. Radial nodes: {nodes}. Energy with reduced mass: {energy} eV."
+  },
+  "lab.labelN": "Level (n)",
+  "lab.labelL": "Shape (l)",
+  "lab.labelM": "Orientation (m)",
+  "lab.viewWidth": "View width: {width} Bohr radii"
 }

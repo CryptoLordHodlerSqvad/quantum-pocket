@@ -3,6 +3,7 @@
   --main-action-h: 56px;
   --top-chrome: env(safe-area-inset-top);
   --bottom-chrome: calc(var(--main-action-h) + env(safe-area-inset-bottom) + 32px);
+  --lab-h: 0px;
 }
 
 * {
@@ -41,6 +42,10 @@ button {
   min-width: 44px;
 }
 
+button:disabled {
+  opacity: 0.3;
+}
+
 #main-action {
   position: fixed;
   left: max(16px, env(safe-area-inset-left));
@@ -53,6 +58,79 @@ button {
   padding: 8px 16px;
 }
 
+.lab-open #scene {
+  height: calc(100svh - var(--top-chrome) - var(--lab-h));
+}
+
+.lab-open #app {
+  padding-bottom: var(--lab-h);
+}
+
 #main-action[hidden] {
   display: none;
+}
+
+#lab {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  max-height: 60svh;
+  overflow-y: auto;
+  padding: 12px max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 12px)
+    max(16px, env(safe-area-inset-left));
+  background: #fff;
+  color: #000;
+}
+
+#lab[hidden] {
+  display: none;
+}
+
+#lab h2,
+#lab p {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.lab-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.lab-row .lab-label {
+  grid-column: 1 / -1;
+}
+
+.lab-row button {
+  height: 44px;
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+.lab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lab-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lab-turns {
+  display: flex;
+  gap: 8px;
+}
+
+.lab-value {
+  text-align: center;
 }
