@@ -12,12 +12,12 @@ export default defineConfig({
   expect: { timeout: 10000 },
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: 'http://localhost:4173/quantum-pocket/',
+    baseURL: 'http://127.0.0.1:4173/quantum-pocket/',
     trace: 'retain-on-failure',
   },
   webServer: {
     command: 'node scripts/serve.mjs 4173',
-    url: 'http://localhost:4173/quantum-pocket/package.json',
+    url: 'http://127.0.0.1:4173/quantum-pocket/package.json',
     reuseExistingServer: false,
     timeout: 30000,
   },

@@ -1,6 +1,6 @@
 import { createServer as createHttpServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const PREFIX = '/quantum-pocket/';
@@ -74,6 +74,6 @@ export function createServer(root = ROOT) {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.argv[2] ?? 4173);
   createServer(ROOT).listen(port, '127.0.0.1', () => {
-    console.log(`serving ${ROOT} at http://localhost:${port}${PREFIX}`);
+    console.log(`serving ${ROOT} at http://127.0.0.1:${port}${PREFIX}`);
   });
 }
