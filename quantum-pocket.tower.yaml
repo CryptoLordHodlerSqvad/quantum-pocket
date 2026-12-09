@@ -229,7 +229,7 @@ layers:
         type: process
         label: Guscio pagina
         runtime: telefono
-        status: planned
+        status: active
         description: "#2. index.html con una sola import map, three.js 0.187.0 copiata in vendor con VERSION e sha256, contenitore 100svh, viewport-fit=cover, area sicura in basso, touch-action none solo sul canvas, bottone fisso che non copre il focus, gancio di test window.__game in sola lettura, percorsi tutti relativi."
         files:
           - { path: index.html, optional: true }
@@ -250,7 +250,7 @@ layers:
         type: guard
         label: Check veloce
         runtime: server
-        status: planned
+        status: active
         description: "#3. scripts/check.sh --fast: node --test su tests/unit e le guardie (engine puro, file di codice oltre 200 righe, frasi fuori da i18n), ognuna con un test negativo. È il check della squad (commands.check). --full aggiunge Playwright."
         files:
           - { path: scripts/check.sh, optional: true }
@@ -258,7 +258,7 @@ layers:
         type: guard
         label: E2E telefono
         runtime: server
-        status: planned
+        status: active
         description: "#5. Playwright su WebKit (iPhone) e Chromium (Pixel), tocco, it e en, server statico avviato e fermato dal check. Sentinella webgl2 non nulla su entrambi in Actions; aiuti axe wcag2aa, frame fermo, zero errori in console, comandi da 44 px, riflusso a 320 px, testo al 200%."
         files:
           - { path: playwright.config.js, optional: true }
@@ -266,7 +266,7 @@ layers:
         type: guard
         label: CI sulle PR
         runtime: github
-        status: planned
+        status: active
         description: "#4 check-fast.yml (check.sh --fast su ogni PR verso dev, Node 22, permessi in sola lettura); #6 check.yml (check.sh --full, cache di Playwright), check required sul ramo dev."
         files:
           - { path: .github/workflows/check-fast.yml, optional: true }
@@ -275,7 +275,7 @@ layers:
         type: guard
         label: Rilascio
         runtime: github
-        status: planned
+        status: active
         description: "#8. PR dev verso main con merge commit, CHANGELOG del lead, tag vX.Y.Z, Release. release-check.sh rifiuta un tag il cui commit non è su main; i tag rc su dev sono ammessi e non pubblicano."
         files:
           - { path: scripts/release-check.sh, optional: true }
@@ -284,7 +284,7 @@ layers:
         type: process
         label: Build v/<sha>
         runtime: github
-        status: planned
+        status: active
         description: "#9. scripts/build.mjs copia src in v/<sha>/, scrive lo sha in index.html e i modulepreload: a percorso fisso restano solo index.html e sw.js, così una pagina non mescola due versioni con la cache di Pages a 10 minuti."
         files:
           - { path: scripts/build.mjs, optional: true }
@@ -292,8 +292,8 @@ layers:
         type: process
         label: Deploy Pages
         runtime: github
-        status: planned
-        description: "#9. deploy.yml dopo il check, solo su un tag vX.Y.Z senza suffisso con il commit su main (più workflow_dispatch per prova interna). smoke-deployed.sh prova la build servita sotto /quantum-pocket/."
+        status: active
+        description: "#9. deploy.yml dopo il check completo: anteprima di dev a ogni push (decisione di James del 09/12/2026), poi i tag vX.Y.Z su main dalla v1.0. smoke-deployed.sh prova la build servita sotto /quantum-pocket/ e il sito vero dopo il deploy, in un job senza permessi Pages. https://cryptolordhodlersqvad.github.io/quantum-pocket/"
         files:
           - { path: .github/workflows/deploy.yml, optional: true }
           - { path: scripts/smoke-deployed.sh, optional: true }
@@ -301,8 +301,8 @@ layers:
         type: memory
         label: Service worker
         runtime: telefono
-        status: planned
-        description: "#10. sw.js con cache qg-<sha> precaricata: cache-first su v/<sha>/ e vendor, network-first con ripiego su index.html, niente skipWaiting, cache vecchie tolte in activate, reg.update() all'apertura e al ritorno visibile. Manifest con start_url ./"
+        status: active
+        description: "#10. sw.js con cache qg-quantum-pocket-<sha> precaricata: cache-first su v/<sha>/ e vendor, network-first con ripiego su index.html, niente skipWaiting, cache vecchie tolte in activate, reg.update() all'apertura e al ritorno visibile. Manifest con start_url ./"
         files:
           - { path: src/sw/register.js, optional: true }
           - { path: manifest.webmanifest, optional: true }
