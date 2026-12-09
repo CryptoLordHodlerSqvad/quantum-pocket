@@ -143,7 +143,12 @@ layers:
         label: Disegno 3D
         runtime: telefono
         status: planned
-        description: "WebGL in tutto il gioco: banco, esperimento che accade, oggetti da esplorare. Luminosità ∝ |ψ|², punti come misure su atomi diversi. Calcolo pesante fuori dal thread principale. three.js a versione fissa copiato nella repo, disegno solo quando cambia qualcosa, risoluzione massima 2x; il calcolo pesante in un worker."
+        description: "#27: un solo contesto WebGL, disegno su richiesta (flag e un requestAnimationFrame, fermo a pagina nascosta), tetto ai pixel calcolato a mano, un tracker di risorse per schermata, un oggetto Points preallocato con setDrawRange. Luminosità ∝ |ψ|² data dalla densità dei punti, punti come misure su atomi diversi. Calcolo pesante nei worker; contesto perso: si ridisegna dallo stato."
+        files:
+          - { path: src/render/renderer.js, optional: true }
+          - { path: src/render/on-demand.js, optional: true }
+          - { path: src/render/tracker.js, optional: true }
+          - { path: src/render/events-object.js, optional: true }
     edges:
       - "caso -> motore-quantistico: esiti [data]"
       - "caso -> motore-atomo: campioni [data]"
