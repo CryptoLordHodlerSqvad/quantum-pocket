@@ -1,6 +1,6 @@
 const MAX_N = 4;
 
-export const INITIAL_STATE = Object.freeze({ n: 1, l: 0, m: 0 });
+export const INITIAL_STATE = Object.freeze({ n: 2, l: 1, m: 0 });
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));

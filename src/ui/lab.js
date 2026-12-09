@@ -2,6 +2,7 @@ import { INITIAL_STATE, orbitalName, step } from './orbital-state.js';
 import { energyEv, HYDROGEN, radialNodes } from '../engine/hydrogen.js';
 
 const KEYS = ['n', 'l', 'm'];
+const LABEL_KEYS = { n: 'lab.labelN', l: 'lab.labelL', m: 'lab.labelM' };
 const TURN_RAD = Math.PI / 6;
 const ENERGY_DECIMALS = 1000;
 
@@ -12,19 +13,24 @@ export function explainValues({ n, l }) {
   };
 }
 
-export function createLab({ doc, t, names, onChange, onRotate }) {
+export function createLab({ doc, t, names, onChange, onRotate, onBack }) {
   const section = doc.createElement('section');
   section.id = 'lab';
   section.hidden = true;
 
+  const header = doc.createElement('div');
+  header.className = 'lab-header';
   const heading = doc.createElement('h2');
   heading.textContent = t('lab.title');
+  header.append(heading, actionButton(t('action.back'), t('action.back'), onBack));
   const nameRow = doc.createElement('div');
   nameRow.className = 'lab-name-row';
   const title = doc.createElement('p');
   title.id = 'lab-name';
   const explain = doc.createElement('p');
   explain.id = 'lab-explain';
+  const width = doc.createElement('p');
+  width.id = 'lab-width';
   const points = doc.createElement('p');
   points.id = 'lab-points';
 
@@ -32,30 +38,43 @@ export function createLab({ doc, t, names, onChange, onRotate }) {
   const rows = KEYS.map((key) => buildRow(key));
   const turns = doc.createElement('div');
   turns.className = 'lab-turns';
-  turns.append(
-    actionButton('\u27F2', t('lab.rotateLeft'), () => onRotate(-TURN_RAD, 0)),
-    actionButton('\u27F3', t('lab.rotateRight'), () => onRotate(TURN_RAD, 0)),
-  );
+  const left = actionButton('\u27F2', t('lab.rotateLeft'), () => onRotate(-TURN_RAD, 0));
+  left.dataset.turn = 'left';
+  const right = actionButton('\u27F3', t('lab.rotateRight'), () => onRotate(TURN_RAD, 0));
+  right.dataset.turn = 'right';
+  turns.append(left, right);
   nameRow.append(title, turns);
-  section.append(heading, nameRow, ...rows.map((row) => row.element), explain, points);
+  section.append(
+    header,
+    nameRow,
+    ...rows.map((row) => row.element),
+    explain,
+    width,
+    points,
+  );
   doc.getElementById('app').append(section);
   new ResizeObserver(() => {
+    requestAnimationFrame(writeHeight);
+  }).observe(section);
+
+  function writeHeight() {
     const h = Math.ceil(section.getBoundingClientRect().height);
     doc.documentElement.style.setProperty('--lab-h', `${h}px`);
-  }).observe(section);
+  }
 
   function buildRow(key) {
     const element = doc.createElement('div');
     element.className = 'lab-row';
     element.dataset.key = key;
+    const name = t(LABEL_KEYS[key]);
     const label = doc.createElement('span');
-    label.textContent = key;
-    const minus = actionButton('\u2212', t('lab.decrease', { params: { name: key } }), () =>
+    label.textContent = name;
+    const minus = actionButton('\u2212', t('lab.decrease', { params: { name } }), () =>
       change(key, -1),
     );
     const value = doc.createElement('span');
     value.className = 'lab-value';
-    const plus = actionButton('+', t('lab.increase', { params: { name: key } }), () =>
+    const plus = actionButton('+', t('lab.increase', { params: { name } }), () =>
       change(key, 1),
     );
     element.append(label, minus, value, plus);
@@ -108,6 +127,9 @@ export function createLab({ doc, t, names, onChange, onRotate }) {
     },
     setPoints(count) {
       showPoints(count);
+    },
+    setViewWidth(value) {
+      width.textContent = t('lab.viewWidth', { params: { width: value } });
     },
     state() {
       return { ...state };

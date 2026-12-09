@@ -42,6 +42,10 @@ button {
   min-width: 44px;
 }
 
+button:disabled {
+  opacity: 0.3;
+}
+
 #main-action {
   position: fixed;
   left: max(16px, env(safe-area-inset-left));
@@ -102,6 +106,13 @@ button {
   height: 44px;
   font: inherit;
   font-size: 1.25rem;
+}
+
+.lab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .lab-name-row {

@@ -36,8 +36,6 @@ test('the steppers move n, l and m and the name follows', async ({ page }) => {
   const plusL = page.locator('.lab-row[data-key="l"] button').nth(1);
   const minusM = page.locator('.lab-row[data-key="m"] button').nth(0);
   await plusN.tap();
-  await plusN.tap();
-  await plusL.tap();
   await plusL.tap();
   await minusM.tap();
   await minusM.tap();
@@ -79,10 +77,6 @@ test('2p fills 20000 measurements, draws on drag and on rotate, then stays still
   const errors = trackConsoleErrors(page);
   await page.goto('./');
   await openLab(page);
-  const plusN = page.locator('.lab-row[data-key="n"] button').nth(1);
-  const plusL = page.locator('.lab-row[data-key="l"] button').nth(1);
-  await plusN.tap();
-  await plusL.tap();
   await expect
     .poll(async () => (await screen(page)).points, { timeout: 30000 })
     .toBe(20000);
@@ -97,7 +91,7 @@ test('2p fills 20000 measurements, draws on drag and on rotate, then stays still
   await page.mouse.up();
   await expect.poll(async () => (await screen(page)).render.frame).toBeGreaterThan(beforeDrag);
   const beforeTurn = (await screen(page)).render.frame;
-  await page.locator('#lab button[aria-label="Rotate left"]').tap();
+  await page.locator('#lab button[data-turn="left"]').tap();
   await expect.poll(async () => (await screen(page)).render.frame).toBeGreaterThan(beforeTurn);
   expectNoConsoleErrors(errors);
 });
@@ -114,8 +108,9 @@ for (const [locale, word] of [
       await page.goto('./');
       await openLab(page);
       const plusN = page.locator('.lab-row[data-key="n"] button').nth(1);
+      const minusL = page.locator('.lab-row[data-key="l"] button').nth(0);
       await plusN.tap();
-      await plusN.tap();
+      await minusL.tap();
       const state = await screen(page);
       expect(state.nodes).toBe(2);
       expect(Math.abs(state.energyEv - -1.5109)).toBeLessThan(1e-3);
@@ -128,3 +123,22 @@ for (const [locale, word] of [
     });
   });
 }
+
+test('the Back button returns to the shell', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./');
+  await openLab(page);
+  await page.locator('#lab button', { hasText: /Back|Indietro/ }).tap();
+  await expect.poll(async () => (await screen(page)).screen).toBe('shell');
+  expectNoConsoleErrors(errors);
+});
+
+test('the view width is a positive integer', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./');
+  await openLab(page);
+  const { viewWidth } = await screen(page);
+  expect(Number.isInteger(viewWidth)).toBe(true);
+  expect(viewWidth).toBeGreaterThan(0);
+  expectNoConsoleErrors(errors);
+});

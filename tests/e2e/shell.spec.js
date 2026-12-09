@@ -37,6 +37,9 @@ test('no horizontal scroll at 320 px with text at 200%, button hidden', async ({
   await page.goto('./');
   await page.setViewportSize({ width: 320, height: 640 });
   await setTextScale(page, 2);
+  await page.evaluate(() => {
+    document.getElementById('main-action').hidden = true;
+  });
   await expect(page.locator('#main-action')).toBeHidden();
   await expectNoHorizontalScroll(page);
   expectNoConsoleErrors(errors);

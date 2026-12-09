@@ -6,7 +6,7 @@ import { applyLang, pickLanguage } from './i18n/lang.js';
 import { loadDictionaries, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
 import { createLab, explainValues } from './ui/lab.js';
-import { orbitalName } from './ui/orbital-state.js';
+import { INITIAL_STATE, orbitalName } from './ui/orbital-state.js';
 import { ORBITAL_KIND } from './engine/hydrogen.js';
 import { createRenderer } from './render/renderer.js';
 import { createOrbitalCloud } from './render/orbital-cloud.js';
@@ -25,6 +25,7 @@ const { scene, camera, requestRender, info } = createRenderer(shell.canvas);
 camera.position.z = CAMERA_DISTANCE;
 const cloud = createOrbitalCloud({ scene, requestRender, max: POINTS });
 bindDrag(shell.canvas, cloud.rotate);
+new ResizeObserver(() => lab?.setViewWidth(viewWidth())).observe(shell.canvas);
 
 const seed = seedFrom(location.search);
 const worker = new Worker(new URL('./workers/orbital.worker.js', import.meta.url), {
@@ -32,6 +33,7 @@ const worker = new Worker(new URL('./workers/orbital.worker.js', import.meta.url
 });
 let requestId = 0;
 let lab = null;
+let extent = extentOf(INITIAL_STATE.n);
 worker.addEventListener('message', ({ data }) => {
   if (data.id !== requestId) return;
   cloud.append(data.positions, data.colors);
@@ -67,10 +69,21 @@ function extentOf(n) {
   return 4 * n * n + 6;
 }
 
+function viewWidth() {
+  const halfHeight = camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
+  return Math.round(2 * halfHeight * camera.aspect * extent);
+}
+
+function updateViewWidth() {
+  lab?.setViewWidth(viewWidth());
+}
+
 function sample({ n, l, m }) {
   requestId += 1;
-  cloud.reset(extentOf(n));
+  extent = extentOf(n);
+  cloud.reset(extent);
   lab?.setPoints(0);
+  updateViewWidth();
   worker.postMessage({ id: requestId, n, l, m, seed, count: POINTS, batch: BATCH });
 }
 
@@ -85,7 +98,9 @@ async function start() {
     names,
     onChange: sample,
     onRotate: cloud.rotate,
+    onBack: () => history.back(),
   });
+  updateViewWidth();
   let labOpen = false;
 
   function showShell() {
@@ -119,6 +134,7 @@ async function start() {
         ...state,
         nodes: explain.nodes,
         energyEv: explain.energy,
+        viewWidth: viewWidth(),
         name: orbitalName(state, names),
         kind: ORBITAL_KIND,
         points: cloud.count(),
