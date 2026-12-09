@@ -58,6 +58,21 @@ test('the open lab passes axe, the 44 px rule and fits 320 px', async ({ page })
   expectNoConsoleErrors(errors);
 });
 
+test('the open lab leaves no drawing area under the panel', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./');
+  await openLab(page);
+  const drawingAboveLab = async () => {
+    const scene = await page.locator('#scene').boundingBox();
+    const lab = await page.locator('#lab').boundingBox();
+    return scene.y + scene.height <= lab.y + 1;
+  };
+  await expect.poll(drawingAboveLab).toBe(true);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expect.poll(drawingAboveLab).toBe(true);
+  expectNoConsoleErrors(errors);
+});
+
 test('2p fills 20000 measurements, draws on drag and on rotate, then stays still', async ({
   page,
 }) => {

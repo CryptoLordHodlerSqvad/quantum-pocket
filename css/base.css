@@ -3,6 +3,7 @@
   --main-action-h: 56px;
   --top-chrome: env(safe-area-inset-top);
   --bottom-chrome: calc(var(--main-action-h) + env(safe-area-inset-bottom) + 32px);
+  --lab-h: 0px;
 }
 
 * {
@@ -53,6 +54,14 @@ button {
   padding: 8px 16px;
 }
 
+.lab-open #scene {
+  height: calc(100svh - var(--top-chrome) - var(--lab-h));
+}
+
+.lab-open #app {
+  padding-bottom: var(--lab-h);
+}
+
 #main-action[hidden] {
   display: none;
 }
@@ -93,6 +102,18 @@ button {
   height: 44px;
   font: inherit;
   font-size: 1.25rem;
+}
+
+.lab-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lab-turns {
+  display: flex;
+  gap: 8px;
 }
 
 .lab-value {

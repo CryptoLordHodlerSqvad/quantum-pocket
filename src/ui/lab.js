@@ -19,6 +19,8 @@ export function createLab({ doc, t, names, onChange, onRotate }) {
 
   const heading = doc.createElement('h2');
   heading.textContent = t('lab.title');
+  const nameRow = doc.createElement('div');
+  nameRow.className = 'lab-name-row';
   const title = doc.createElement('p');
   title.id = 'lab-name';
   const explain = doc.createElement('p');
@@ -34,8 +36,13 @@ export function createLab({ doc, t, names, onChange, onRotate }) {
     actionButton('\u27F2', t('lab.rotateLeft'), () => onRotate(-TURN_RAD, 0)),
     actionButton('\u27F3', t('lab.rotateRight'), () => onRotate(TURN_RAD, 0)),
   );
-  section.append(heading, title, ...rows.map((row) => row.element), turns, explain, points);
+  nameRow.append(title, turns);
+  section.append(heading, nameRow, ...rows.map((row) => row.element), explain, points);
   doc.getElementById('app').append(section);
+  new ResizeObserver(() => {
+    const h = Math.ceil(section.getBoundingClientRect().height);
+    doc.documentElement.style.setProperty('--lab-h', `${h}px`);
+  }).observe(section);
 
   function buildRow(key) {
     const element = doc.createElement('div');
@@ -93,9 +100,11 @@ export function createLab({ doc, t, names, onChange, onRotate }) {
   return Object.freeze({
     open() {
       section.hidden = false;
+      doc.documentElement.classList.add('lab-open');
     },
     close() {
       section.hidden = true;
+      doc.documentElement.classList.remove('lab-open');
     },
     setPoints(count) {
       showPoints(count);
