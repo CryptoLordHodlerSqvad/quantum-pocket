@@ -1,8 +1,8 @@
 {
   "review": {
     "reviewer": "physics reviewer",
-    "verdict": "pending",
-    "date": null,
+    "verdict": "approved",
+    "date": "2026-12-09",
     "scope": "hydrogen; the file grows issue by issue: each engine issue adds its own values (Compton shifts, Rubens-Kurlbaum ratios, CHSH 2*sqrt(2) and the rest) with the physics reviewer's verdict on that diff"
   },
   "constants": {
