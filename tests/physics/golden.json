@@ -264,7 +264,7 @@
       "tolerance": {
         "absolute": 1e-06
       },
-      "source": "integral of Y_lm^2 over the sphere = 1; tolerance for a midpoint grid of 400 cos(theta) x 800 phi"
+      "source": "integral of Y_lm^2 over the sphere = 1; tolerance for Simpson on 400 cos(theta) intervals x midpoints on 800 phi cells"
     },
     "orthogonality": {
       "value": 0,
