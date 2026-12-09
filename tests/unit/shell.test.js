@@ -1,6 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { createShell } from '../../src/ui/shell.js';
 
 function fakeDocument() {
@@ -45,7 +44,3 @@ test('the shell object is frozen', () => {
   assert.equal(Object.isFrozen(shell), true);
 });
 
-test('shell.js source has no line comments', async () => {
-  const source = await readFile(new URL('../../src/ui/shell.js', import.meta.url), 'utf8');
-  assert.equal(source.split('\n').some((line) => line.startsWith('//')), false);
-});

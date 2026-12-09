@@ -1,5 +1,6 @@
 :root {
   --main-action-h: 56px;
+  --bottom-chrome: calc(var(--main-action-h) + env(safe-area-inset-bottom) + 16px);
 }
 
 * {
@@ -7,7 +8,7 @@
 }
 
 html {
-  scroll-padding-bottom: calc(var(--main-action-h) + env(safe-area-inset-bottom) + 16px);
+  scroll-padding-bottom: var(--bottom-chrome);
 }
 
 html,
@@ -19,13 +20,13 @@ body {
 
 #app {
   min-height: 100svh;
-  padding-bottom: calc(var(--main-action-h) + env(safe-area-inset-bottom) + 16px);
+  padding-bottom: var(--bottom-chrome);
 }
 
 #scene {
   display: block;
   width: 100%;
-  height: calc(100svh - var(--main-action-h) - env(safe-area-inset-bottom) - 16px);
+  height: calc(100svh - var(--bottom-chrome));
   touch-action: none;
   -webkit-touch-callout: none;
   user-select: none;

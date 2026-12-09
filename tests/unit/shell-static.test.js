@@ -55,5 +55,10 @@ test('#scene height leaves room for the main action button', () => {
   const height = sceneRule[1].match(/height:\s*([^;]*);/);
   assert.ok(height, '#scene height not found');
   assert.ok(height[1].includes('100svh'));
-  assert.ok(height[1].includes('var(--main-action-h)'));
+  assert.ok(height[1].includes('var(--bottom-chrome)'));
+});
+
+test('--bottom-chrome is defined once in base.css', () => {
+  const definitions = css.split('--bottom-chrome:').length - 1;
+  assert.equal(definitions, 1);
 });
