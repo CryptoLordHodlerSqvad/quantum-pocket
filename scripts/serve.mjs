@@ -73,7 +73,8 @@ export function createServer(root = ROOT) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.argv[2] ?? 4173);
-  createServer(ROOT).listen(port, '127.0.0.1', () => {
-    console.log(`serving ${ROOT} at http://127.0.0.1:${port}${PREFIX}`);
+  const root = process.argv[3] ? resolve(process.argv[3]) : ROOT;
+  createServer(root).listen(port, '127.0.0.1', () => {
+    console.log(`serving ${root} at http://127.0.0.1:${port}${PREFIX}`);
   });
 }
