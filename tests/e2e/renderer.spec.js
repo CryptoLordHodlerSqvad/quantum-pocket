@@ -1,0 +1,22 @@
+import { test, expect } from '@playwright/test';
+import { trackConsoleErrors, expectNoConsoleErrors } from './helpers/page-checks.js';
+
+const FIXTURE = 'tests/e2e/fixtures/renderer.html';
+
+test('renderer draws on demand and survives a lost context', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto(FIXTURE);
+  await page.waitForFunction(() => window.__r.info().frame > 0);
+
+  const staticFrame = await page.evaluate(() => window.__r.info().frame);
+  await page.waitForTimeout(1000);
+  expect(await page.evaluate(() => window.__r.info().frame)).toBe(staticFrame);
+
+  await page.evaluate(() => window.__r.lose());
+  await page.evaluate(() => window.__r.restore());
+  await page.waitForFunction((before) => window.__r.info().frame > before, staticFrame);
+
+  const info = await page.evaluate(() => window.__r.info());
+  expect(info.geometries).toBeGreaterThanOrEqual(1);
+  expectNoConsoleErrors(errors);
+});
