@@ -16,12 +16,24 @@ test('index.html has one import map resolving three to the vendored module', asy
   await access(new URL(map.imports.three.slice(2), root));
 });
 
+function urlValues() {
+  return [...html.matchAll(/\s(?:src|href)="([^"]*)"/g)].map((m) => m[1]);
+}
+
 test('every src and href in index.html starts with ./', () => {
-  const values = [...html.matchAll(/\s(?:src|href)="([^"]*)"/g)].map((m) => m[1]);
+  const icon = '<link rel="icon" href="data:,">';
+  assert.ok(html.includes(icon), 'empty icon link not found');
+  const values = urlValues();
+  values.splice(values.indexOf('data:,'), 1);
   assert.ok(values.length > 0);
   for (const value of values) {
     assert.ok(value.startsWith('./'), `not relative: ${value}`);
   }
+});
+
+test('the only data: URI in index.html is the empty icon', () => {
+  const dataUris = urlValues().filter((value) => value.startsWith('data:'));
+  assert.deepEqual(dataUris, ['data:,']);
 });
 
 test('viewport meta uses viewport-fit=cover', () => {
