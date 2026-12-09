@@ -81,7 +81,8 @@ export function norm(state) {
 
 export function measure(state, qubit, u) {
   const p1 = probability(state, qubit, 1);
-  const outcome = u < p1 ? 1 : 0;
+  let outcome = u < p1 ? 1 : 0;
+  if (!(probability(state, qubit, outcome) > 0)) outcome = 1 - outcome;
   const scale = 1 / Math.sqrt(probability(state, qubit, outcome));
   const { amps } = state;
   const bit = 1 << qubit;

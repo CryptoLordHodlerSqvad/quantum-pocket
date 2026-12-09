@@ -164,3 +164,19 @@ describe('projective measurement', () => {
     assert.ok(Object.isFrozen(rho.im));
   });
 });
+
+describe('measurement at certainty', () => {
+  test('X on |0> measured with u just below 1 returns 1 with finite amplitudes and norm 1', () => {
+    const s = sv.applyGate(sv.createState(1), X, 0);
+    assert.equal(sv.measure(s, 0, 0.9999999999999999), 1);
+    assert.ok(s.amps.every(Number.isFinite));
+    assert.ok(Math.abs(sv.norm(s) - 1) <= TOLERANCE);
+  });
+
+  test('|0> measured with u = 0 returns 0 with finite amplitudes and norm 1', () => {
+    const s = sv.createState(1);
+    assert.equal(sv.measure(s, 0, 0), 0);
+    assert.ok(s.amps.every(Number.isFinite));
+    assert.ok(Math.abs(sv.norm(s) - 1) <= TOLERANCE);
+  });
+});

@@ -1,7 +1,7 @@
 import { applyGate, measure, probability } from './statevector.js';
 import { rotationY } from './complex.js';
 
-// |0> = horizontal polarization or spin +z, |1> = vertical or -z; angles are polarizer axes (#15).
+// |0> = horizontal polarization or spin +z, |1> = vertical or -z; theta is a polarizer axis; for spin the magnet axis is at 2*theta (#15).
 export const AXIS = Object.freeze({ z: 0, x: Math.PI / 4 });
 
 export function basisRotation(theta) {
