@@ -197,7 +197,11 @@ layers:
         label: Capitoli e testi
         runtime: server
         status: planned
-        description: "Un file dati per capitolo (testi, ipotesi, strumenti, soluzione, chicche con fonte). Tre profondità, giro uguale; cambiano testi, forma della previsione e unità dei cursori: esploratore (concetti, frasi corte), appassionato (dati), ricercatore (formule). Lunghezza massima per profondità; metafore vietate a tutte. Italiano e inglese; un test fallisce se manca una lingua o una profondità."
+        description: "Un file dati per capitolo (data/chapters/chNN.json) e i suoi testi (i18n/chNN.<lingua>.json, tre profondità, due lingue). Ogni fatto ha fonte e grado (documentato o raccontato, mai «da verificare»), vista then|today e flag di traduzione: validateChapter rifiuta il file, loadChapter non lo carica (#20)."
+        files:
+          - { path: src/chapters/schema.js, optional: true }
+          - { path: src/chapters/loader.js, optional: true }
+          - { path: data/chapters, optional: true }
       - id: chi-rivede
         type: decision
         label: Chi rivede fisica
