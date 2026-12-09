@@ -37,5 +37,6 @@ async function run({ id, n, l, m, seed, count, batch }) {
 
 self.addEventListener('message', ({ data }) => {
   currentId = data.id;
+  if (data.stop) return;
   run(data);
 });
