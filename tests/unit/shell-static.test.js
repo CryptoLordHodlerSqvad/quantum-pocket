@@ -1,0 +1,50 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+
+const root = new URL('../../', import.meta.url);
+const html = await readFile(new URL('index.html', root), 'utf8');
+const css = await readFile(new URL('css/base.css', root), 'utf8');
+
+test('index.html has one import map resolving three to the vendored module', async () => {
+  const maps = html.match(/type="importmap"/g) ?? [];
+  assert.equal(maps.length, 1);
+  const block = html.match(/<script type="importmap">([\s\S]*?)<\/script>/);
+  assert.ok(block, 'import map block not found');
+  const map = JSON.parse(block[1]);
+  assert.equal(map.imports.three, './vendor/three-0.187.0/three.module.js');
+  await access(new URL(map.imports.three.slice(2), root));
+});
+
+test('every src and href in index.html starts with ./', () => {
+  const values = [...html.matchAll(/\s(?:src|href)="([^"]*)"/g)].map((m) => m[1]);
+  assert.ok(values.length > 0);
+  for (const value of values) {
+    assert.ok(value.startsWith('./'), `not relative: ${value}`);
+  }
+});
+
+test('viewport meta uses viewport-fit=cover', () => {
+  const meta = html.match(/<meta name="viewport" content="([^"]*)"/);
+  assert.ok(meta, 'viewport meta not found');
+  assert.match(meta[1], /viewport-fit=cover/);
+});
+
+test('base.css uses svh units, safe-area insets and scroll-padding-bottom', () => {
+  assert.ok(css.includes('100svh'));
+  assert.ok(css.includes('env(safe-area-inset-bottom)'));
+  assert.ok(css.includes('scroll-padding-bottom'));
+});
+
+test('touch-action: none appears once, inside the #scene rule', () => {
+  const occurrences = css.split('touch-action: none').length - 1;
+  assert.equal(occurrences, 1);
+  const sceneRule = css.match(/#scene\s*\{([^}]*)\}/);
+  assert.ok(sceneRule, '#scene rule not found');
+  assert.ok(sceneRule[1].includes('touch-action: none'));
+});
+
+test('vendored three.js VERSION is 0.187.0', async () => {
+  const version = await readFile(new URL('vendor/three-0.187.0/VERSION', root), 'utf8');
+  assert.equal(version.trim(), '0.187.0');
+});
