@@ -13,7 +13,8 @@ const H = golden.hydrogen;
 
 const SEED = 2026;
 const N = 20000;
-const KS_MIN_P = 0.001;
+const KS_MIN_P = golden.thresholds.min_p_value.value;
+const SIGMA_LIMIT = golden.thresholds.sigma_limit.value;
 const SIMPSON_CDF_STEP = 0.001;
 const COS2_MEAN = 3 / 5;
 const COS2_SIGMA = Math.sqrt(3 / 7 - (3 / 5) ** 2) / Math.sqrt(N);
@@ -76,7 +77,7 @@ describe('1s radii', () => {
   test('fraction beyond a0 matches the golden value', () => {
     const p = H.ground_probability_beyond_a0.value;
     const observed = radii.filter((r) => r > 1).length / N;
-    expectWithinSigma(observed, p, binomialSigma(N, p) / N);
+    expectWithinSigma(observed, p, binomialSigma(N, p) / N, SIGMA_LIMIT);
   });
 });
 
@@ -93,7 +94,7 @@ describe('2p angular moments', () => {
   test('2p_z: mean of z^2/r^2 near 3/5, sign follows z', () => {
     const points = draw(createOrbitalSampler(2, 1, 0), N);
     const mean = points.reduce((s, p) => s + (p.z * p.z) / (p.x * p.x + p.y * p.y + p.z * p.z), 0) / N;
-    expectWithinSigma(mean, COS2_MEAN, COS2_SIGMA);
+    expectWithinSigma(mean, COS2_MEAN, COS2_SIGMA, SIGMA_LIMIT);
     for (const p of points) {
       assert.equal(p.sign, p.z >= 0 ? 1 : -1);
     }
@@ -102,7 +103,7 @@ describe('2p angular moments', () => {
   test('2p_x: mean of x^2/r^2 near 3/5', () => {
     const points = draw(createOrbitalSampler(2, 1, 1), N);
     const mean = points.reduce((s, p) => s + (p.x * p.x) / (p.x * p.x + p.y * p.y + p.z * p.z), 0) / N;
-    expectWithinSigma(mean, COS2_MEAN, COS2_SIGMA);
+    expectWithinSigma(mean, COS2_MEAN, COS2_SIGMA, SIGMA_LIMIT);
   });
 });
 

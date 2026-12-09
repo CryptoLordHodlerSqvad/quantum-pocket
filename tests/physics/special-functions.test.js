@@ -13,8 +13,8 @@ import {
 const GOLDEN_PATH = fileURLToPath(new URL('./golden.json', import.meta.url));
 const golden = JSON.parse(await readFile(GOLDEN_PATH, 'utf8'));
 
-const REL = 1e-12;
-const ABS = 1e-14;
+const REL = 0;
+const ABS = golden.special_functions.closed_forms.tolerance.absolute;
 
 function assertClose(actual, expected, rel = REL, abs = ABS, label = '') {
   const bound = Math.max(rel * Math.abs(expected), abs);

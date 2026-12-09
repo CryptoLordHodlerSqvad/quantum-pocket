@@ -1,12 +1,16 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import * as hydrogen from '../../src/engine/hydrogen.js';
-import { ORBITAL_KIND, realHarmonic, harmonicBound } from '../../src/engine/harmonics.js';
+import { ORBITAL_KIND, realHarmonic } from '../../src/engine/harmonics.js';
+
+const GOLDEN_PATH = fileURLToPath(new URL('./golden.json', import.meta.url));
+const golden = JSON.parse(await readFile(GOLDEN_PATH, 'utf8'));
+const { normalization: NORMALIZATION, orthogonality: ORTHOGONALITY, unsold_sum: UNSOLD } = golden.harmonics;
 
 const COS_STEPS = 400;
 const PHI_STEPS = 800;
-const ORTHO_TOL = 1e-6;
-const UNSOLD_RELATIVE_TOL = 1e-12;
 
 /**
  * Integral of f(cosTheta, phi) over the unit sphere: Simpson weights on the 400 cosTheta
@@ -41,13 +45,12 @@ describe('Unsöld sum rule', () => {
     [-0.8, 4.0],
     [1, 0],
   ];
-  for (const l of [1, 2, 3, 4]) {
+  for (const { l, value: expected } of UNSOLD.cases) {
     for (const [c, phi] of DIRECTIONS) {
       test(`sum of squares l=${l} at (${c}, ${phi})`, () => {
         let sum = 0;
         for (let m = -l; m <= l; m += 1) sum += realHarmonic(l, m, c, phi) ** 2;
-        const expected = harmonicBound(l);
-        assert.ok(Math.abs(sum - expected) <= UNSOLD_RELATIVE_TOL * expected, `${sum} vs ${expected}`);
+        assert.ok(Math.abs(sum - expected) <= UNSOLD.tolerance.relative * expected, `${sum} vs ${expected}`);
       });
     }
   }
@@ -57,7 +60,7 @@ describe('harmonic normalization and orthogonality', () => {
   for (const [l, m] of [[1, 1], [1, -1], [2, -2], [2, 2], [3, 0], [3, 1]]) {
     test(`norm of Y_${l},${m}`, () => {
       const norm = integrateSphere((c, phi) => realHarmonic(l, m, c, phi) ** 2);
-      assert.ok(Math.abs(norm - 1) < ORTHO_TOL, `norm ${norm}`);
+      assert.ok(Math.abs(norm - NORMALIZATION.value) <= NORMALIZATION.tolerance.absolute, `norm ${norm}`);
     });
   }
 
@@ -68,7 +71,7 @@ describe('harmonic normalization and orthogonality', () => {
   ]) {
     test(`orthogonality of (${l},${m}) and (${l2},${m2})`, () => {
       const overlap = integrateSphere((c, phi) => realHarmonic(l, m, c, phi) * realHarmonic(l2, m2, c, phi));
-      assert.ok(Math.abs(overlap) < ORTHO_TOL, `overlap ${overlap}`);
+      assert.ok(Math.abs(overlap - ORTHOGONALITY.value) <= ORTHOGONALITY.tolerance.absolute, `overlap ${overlap}`);
     });
   }
 });

@@ -10,7 +10,6 @@ const golden = JSON.parse(await readFile(GOLDEN_PATH, 'utf8'));
 const H = golden.hydrogen;
 
 const SIMPSON_STEP = 0.0005;
-const NORMALIZATION_TOL = 1e-10;
 const MU = hydrogen.reducedMassRatio(PROTON_ELECTRON_MASS_RATIO);
 
 /**
@@ -103,7 +102,7 @@ describe('radial integrals', () => {
     test(`normalization n=${n} l=${l}`, () => {
       const length = 40 * n * n;
       const integral = simpson((r) => hydrogen.radial(n, l, r) ** 2 * r * r, 0, length, stepsFor(length));
-      assert.ok(Math.abs(integral - 1) <= NORMALIZATION_TOL, `integral ${integral}`);
+      expectGolden(integral, H.radial_normalization);
     });
   }
 
@@ -129,6 +128,18 @@ describe('radial integrals', () => {
     assert.ok(peak > density(0.9 * r0), 'below the peak at 0.9 r0');
     assert.ok(peak > density(1.1 * r0), 'below the peak at 1.1 r0');
   });
+});
+
+describe('positronium and charged ions', () => {
+  test('positronium ground energy, mu = 1/2', () => {
+    expectGolden(hydrogen.energyEv(1, { mu: 0.5 }), H.positronium_ground_energy);
+  });
+
+  for (const c of H.length_scaling.cases) {
+    test(`length unit Z=${c.Z}`, () => {
+      expectGolden(hydrogen.lengthUnitPm({ Z: c.Z }), H.length_scaling, c.value);
+    });
+  }
 });
 
 describe('input validation', () => {
