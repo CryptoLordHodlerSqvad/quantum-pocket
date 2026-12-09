@@ -129,3 +129,50 @@ test('a well-formed placeholder is not reported as malformed', () => {
   const dictionaries = { it: { a: '{count} lines' }, en: { a: '{count} lines' } };
   assert.deepEqual(checkI18n('ui', dictionaries, options), []);
 });
+
+const phraseOptions = {
+  caps,
+  forbidden: [{ id: 'x', it: ['trasmette informazione'], en: ['transmits information'] }],
+};
+
+test('marks and double spaces are normalised before matching', () => {
+  const dictionaries = { it: { a: 'Il segnale *trasmette*  informazione' }, en: { a: 'ok' } };
+  const violations = checkI18n('ui', dictionaries, phraseOptions);
+  assert.equal(violations.length, 1, violations.join('\n'));
+  assert.ok(violations[0].includes('forbidden phrase "trasmette informazione" (x)'));
+});
+
+test('a forbidden phrase in title case is reported', () => {
+  const dictionaries = { it: { a: 'Trasmette Informazione' }, en: { a: 'ok' } };
+  const violations = checkI18n('ui', dictionaries, phraseOptions);
+  assert.equal(violations.length, 1, violations.join('\n'));
+  assert.ok(violations[0].includes('forbidden phrase "trasmette informazione" (x)'));
+});
+
+test('a typographic apostrophe in the text matches the phrase', () => {
+  const dictionaries = { it: { a: 'L’osservazione disturba' }, en: { a: 'ok' } };
+  const forbiddenApostrophe = { caps, forbidden: [{ id: 'x', it: ["l'osservazione disturba"], en: [] }] };
+  assert.equal(checkI18n('ui', dictionaries, forbiddenApostrophe).length, 1);
+});
+
+test('an exemption for the key and concept waives the phrase', () => {
+  const dictionaries = { it: { a: 'Non trasmette informazione' }, en: { a: 'ok' } };
+  const exemptions = [{ key: 'a', concept: 'x', reason: 'negation' }];
+  assert.deepEqual(checkI18n('ui', dictionaries, { ...phraseOptions, exemptions }), []);
+});
+
+test('an exemption with an empty reason is itself a violation', () => {
+  const dictionaries = { it: { a: 'Ciao' }, en: { a: 'Hi' } };
+  const exemptions = [{ key: 'a', concept: 'x', reason: '  ' }];
+  const violations = checkI18n('ui', dictionaries, { ...phraseOptions, exemptions });
+  assert.equal(violations.length, 1, violations.join('\n'));
+  assert.ok(violations[0].includes('data/forbidden-exemptions.json: a: invalid exemption'));
+});
+
+test('an exemption naming an unknown concept is itself a violation', () => {
+  const dictionaries = { it: { a: 'Ciao' }, en: { a: 'Hi' } };
+  const exemptions = [{ key: 'a', concept: 'y', reason: 'negation' }];
+  const violations = checkI18n('ui', dictionaries, { ...phraseOptions, exemptions });
+  assert.equal(violations.length, 1, violations.join('\n'));
+  assert.ok(violations[0].includes('data/forbidden-exemptions.json: a: invalid exemption'));
+});

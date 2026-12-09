@@ -4,12 +4,15 @@ const YEAR = /\b\d{4}\b/g;
 const DIGIT = /\d/;
 const MARKUP = /[<>_`]|\*\*/;
 const BRACE = /[{}]/;
+const EXEMPTIONS_LABEL = 'data/forbidden-exemptions.json';
 
 const isPlainObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 const isValue = (value) => typeof value === 'string' || isPlainObject(value);
 const issue = (lang, label, reason) => ({ lang, label, reason });
 const wordCount = (text) => text.split(/\s+/).filter(Boolean).length;
 const placeholdersOf = (text) => [...new Set([...text.matchAll(PLACEHOLDER)].map((m) => m[1]))].sort();
+const normalize = (text) =>
+  text.replace(/\*/g, '').replace(/’/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
 
 function missingKeyIssues(key, dictionaries, langs) {
   return langs
@@ -59,17 +62,17 @@ function textsOf(key, value) {
   }));
 }
 
-function textReasons(text, cap, { caps, forbidden }, lang) {
+function textReasons(text, cap, { caps, forbidden, waived }, lang) {
   const words = wordCount(text);
   const bare = text.replace(PLACEHOLDER, '');
-  const lower = text.toLowerCase();
-  const phrases = forbidden.flatMap((concept) =>
-    (concept[lang] ?? []).map((phrase) => ({ id: concept.id, phrase })),
-  );
+  const lower = normalize(text);
+  const phrases = forbidden
+    .filter((concept) => !waived.has(concept.id))
+    .flatMap((concept) => (concept[lang] ?? []).map((phrase) => ({ id: concept.id, phrase })));
   return [
     words > caps[cap] ? `${words} words > ${caps[cap]}` : null,
     ...phrases
-      .filter(({ phrase }) => lower.includes(phrase.toLowerCase()))
+      .filter(({ phrase }) => lower.includes(normalize(phrase)))
       .map(({ id, phrase }) => `forbidden phrase "${phrase}" (${id})`),
     DIGIT.test(bare.replace(YEAR, '')) ? 'number outside placeholder' : null,
     BRACE.test(bare) ? 'malformed placeholder' : null,
@@ -101,15 +104,40 @@ function valueIssues(key, dictionaries, langs, options) {
   });
 }
 
-export function checkI18n(family, dictionaries, { caps, forbidden }) {
+const isValidExemption = (exemption, conceptIds) =>
+  conceptIds.has(exemption.concept) &&
+  typeof exemption.reason === 'string' &&
+  exemption.reason.trim() !== '';
+
+function exemptionIssues(exemptions, conceptIds) {
+  return exemptions
+    .filter((exemption) => !isValidExemption(exemption, conceptIds))
+    .map((exemption) => `${EXEMPTIONS_LABEL}: ${exemption.key}: invalid exemption`);
+}
+
+function waivedFor(key, exemptions, conceptIds) {
+  return new Set(
+    exemptions
+      .filter((exemption) => exemption.key === key && isValidExemption(exemption, conceptIds))
+      .map((exemption) => exemption.concept),
+  );
+}
+
+export function checkI18n(family, dictionaries, { caps, forbidden, exemptions = [] }) {
   const langs = Object.keys(dictionaries);
   const keys = [...new Set(langs.flatMap((lang) => Object.keys(dictionaries[lang])))];
-  return keys
+  const conceptIds = new Set(forbidden.map((concept) => concept.id));
+  const issues = keys
     .flatMap((key) => [
       ...missingKeyIssues(key, dictionaries, langs),
       ...typeIssues(key, dictionaries, langs),
       ...shapeIssues(key, dictionaries, langs),
-      ...valueIssues(key, dictionaries, langs, { caps, forbidden }),
+      ...valueIssues(key, dictionaries, langs, {
+        caps,
+        forbidden,
+        waived: waivedFor(key, exemptions, conceptIds),
+      }),
     ])
     .map(({ lang, label, reason }) => `i18n/${family}.${lang}.json: ${label}: ${reason}`);
+  return [...issues, ...exemptionIssues(exemptions, conceptIds)];
 }

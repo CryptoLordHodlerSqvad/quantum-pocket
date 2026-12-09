@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { SUPPORTED } from '../../src/i18n/lang.js';
@@ -19,6 +19,7 @@ const SKIPPED_DIRS = new Set([
 const ALLOW_FILE = 'scripts/guards/strings-allow.json';
 const CAPS_FILE = 'data/word-caps.json';
 const FORBIDDEN_FILE = 'data/forbidden-phrases.json';
+const EXEMPTIONS_FILE = 'data/forbidden-exemptions.json';
 const I18N_FILE = /^i18n\/([a-z0-9-]+)\.([a-z]{2})\.json$/;
 
 function walk(root, dir, out) {
@@ -61,13 +62,19 @@ function readJson(root, rel) {
   return JSON.parse(readFileSync(path.join(root, rel), 'utf8'));
 }
 
+function readExemptions(root) {
+  if (!existsSync(path.join(root, EXEMPTIONS_FILE))) return [];
+  return readJson(root, EXEMPTIONS_FILE).exemptions ?? [];
+}
+
 function checkI18nFamily(root, family, dictionaries) {
   const missing = SUPPORTED.filter((lang) => !Object.hasOwn(dictionaries, lang)).map(
     (lang) => `i18n/${family}.${lang}.json: missing language`,
   );
   const caps = readJson(root, CAPS_FILE);
   const forbidden = readJson(root, FORBIDDEN_FILE).concepts;
-  return [...missing, ...checkI18n(family, dictionaries, { caps, forbidden })];
+  const exemptions = readExemptions(root);
+  return [...missing, ...checkI18n(family, dictionaries, { caps, forbidden, exemptions })];
 }
 
 function checkAllI18n(root, files) {
