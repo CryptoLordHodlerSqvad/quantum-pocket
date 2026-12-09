@@ -33,3 +33,24 @@ test('.nvmrc pins Node 22', async () => {
   const nvmrc = await readFile(`${root}.nvmrc`, 'utf8');
   assert.equal(nvmrc.trim(), '22');
 });
+
+const fullWorkflow = await readFile(`${root}.github/workflows/check.yml`, 'utf8');
+
+test('check runs the full check on pull requests to dev with read-only permissions', () => {
+  assert.ok(fullWorkflow.includes('branches: [dev]'));
+  assert.ok(fullWorkflow.includes('contents: read'));
+  assert.ok(fullWorkflow.includes('bash scripts/check.sh --full'));
+});
+
+test('check caches the Playwright browsers and installs system libraries', () => {
+  assert.ok(fullWorkflow.includes('~/.cache/ms-playwright'));
+  assert.ok(fullWorkflow.includes('playwright install-deps'));
+});
+
+test('every action in check is pinned to a full commit SHA', () => {
+  const uses = fullWorkflow.split('\n').filter((line) => line.includes('uses:'));
+  assert.ok(uses.length > 0);
+  for (const line of uses) {
+    assert.match(line, /@[0-9a-f]{40}\b/);
+  }
+});

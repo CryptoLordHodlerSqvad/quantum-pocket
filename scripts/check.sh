@@ -16,5 +16,5 @@ node --test "tests/unit/**/*.test.js"
 node scripts/guards/run.mjs .
 
 if [ "$mode" = "--full" ]; then
-  npx playwright test
+  npx --no-install playwright test
 fi
