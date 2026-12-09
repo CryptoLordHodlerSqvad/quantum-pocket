@@ -1,5 +1,6 @@
 {
-  "status": "draft by the lead from the tower's list and the physics review of 09/12/2026; the physics reviewer signs it before #7 merges",
+  "status": "signed list of forbidden metaphors; any change needs the physics reviewer's approval",
+  "reviewed_by": "Ymir (physics), 2026-12-09",
   "concepts": [
     {
       "id": "measurement-as-disturbance",
@@ -25,7 +26,8 @@
         "coscienza dell'osservatore",
         "la coscienza fa collassare",
         "sa di essere osservato",
-        "collassa quando lo guardi"
+        "collassa quando lo guardi",
+        "collassa quando la guardi"
       ],
       "en": [
         "conscious observer",
@@ -49,22 +51,24 @@
         "chooses to be a wave",
         "decides to be a wave",
         "behaves as a wave or a particle depending",
-        "both a wave and a particle"
+        "both a wave and a particle",
+        "both wave and particle"
       ]
     },
     {
       "id": "spin-as-spinning-top",
       "it": [
-        "ruota su se stesso",
-        "gira su se stesso",
         "come una trottola",
-        "ruota su sé stesso",
-        "gira su sé stesso"
+        "gira su sé stess",
+        "ruota su sé stess",
+        "gira su se stess",
+        "ruota su se stess"
       ],
       "en": [
         "spins on its axis",
         "rotates on its axis",
-        "like a spinning top"
+        "like a spinning top",
+        "spinning on its axis"
       ]
     },
     {
@@ -101,11 +105,15 @@
       "id": "electron-as-planet",
       "it": [
         "come un pianeta",
-        "sistema solare in miniatura"
+        "sistema solare in miniatura",
+        "pianetino",
+        "piccolo pianeta"
       ],
       "en": [
         "like a planet",
-        "miniature solar system"
+        "miniature solar system",
+        "tiny planet",
+        "little planet"
       ]
     },
     {
@@ -125,13 +133,15 @@
       "id": "superposition-as-both",
       "it": [
         "sia zero che uno",
-        "in due stati contemporaneamente",
+        "due stati contemporaneamente",
+        "due stati allo stesso tempo",
         "in entrambi gli stati"
       ],
       "en": [
         "both zero and one",
-        "in two states at once",
-        "in both states"
+        "in both states",
+        "two states at once",
+        "two states at the same time"
       ]
     }
   ]
