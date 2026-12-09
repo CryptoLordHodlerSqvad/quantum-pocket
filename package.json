@@ -6,7 +6,7 @@
     "check": "bash scripts/check.sh --fast"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2"
+    "@playwright/test": "1.65.1"
   },
   "engines": {
     "node": ">=22"
