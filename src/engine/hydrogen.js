@@ -31,9 +31,10 @@ export function wavelengthNm(nUpper, nLower, { Z = 1, mu = 1 } = {}) {
 
 export function linesInRange(nLower, minNm, maxNm, { Z = 1, mu = 1 } = {}) {
   const limitNm = wavelengthNm(Infinity, nLower, { Z, mu });
+  if (maxNm <= limitNm) return [];
   if (minNm <= limitNm) {
     throw new RangeError(
-      `minNm must be above the series limit ${limitNm} nm, got ${minNm}: the series has infinitely many lines above that cut`,
+      `minNm must be above the series limit ${limitNm} nm, got ${minNm}: the series has infinitely many lines in the range`,
     );
   }
   const lines = [];

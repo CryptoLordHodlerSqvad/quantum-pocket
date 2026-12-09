@@ -11,6 +11,8 @@ const sections = Object.entries(golden).filter(([name]) => name !== 'review');
 const entries = sections.flatMap(([section, items]) =>
   Object.entries(items).map(([name, entry]) => ({ id: `${section}.${name}`, entry })),
 );
+const toleranced = entries.filter(({ id }) => !id.startsWith('thresholds.'));
+const thresholds = entries.filter(({ id }) => id.startsWith('thresholds.'));
 
 function isFiniteNumber(x) {
   return typeof x === 'number' && Number.isFinite(x);
@@ -55,9 +57,18 @@ describe('golden.json', () => {
     }
   });
 
+  test('thresholds have a positive value, a unit and a source', () => {
+    for (const { id, entry } of thresholds) {
+      assert.ok(isFiniteNumber(entry.value) && entry.value > 0, `${id}: value must be a finite number > 0`);
+      assert.ok(typeof entry.unit === 'string' && entry.unit.length > 0, `${id}: unit`);
+      assert.ok(typeof entry.source === 'string' && entry.source.length >= MIN_SOURCE_LENGTH, `${id}: source`);
+      assert.equal('tolerance' in entry, false, `${id}: thresholds carry no tolerance`);
+    }
+  });
+
   test('every golden entry declares one tolerance', () => {
     const TOLERANCE_KEYS = ['relative', 'absolute', 'exact'];
-    for (const { id, entry } of entries) {
+    for (const { id, entry } of toleranced) {
       const { tolerance } = entry;
       assert.ok(tolerance && typeof tolerance === 'object' && !Array.isArray(tolerance), `${id}: tolerance`);
       const keys = Object.keys(tolerance);

@@ -58,4 +58,12 @@ describe('linesInRange series limit guard', () => {
     assert.ok(lines.length > 0);
     assert.ok(lines[lines.length - 1].n > 7);
   });
+
+  test('a range entirely below the Paschen limit (820 nm) is empty', () => {
+    assert.deepEqual(hydrogen.linesInRange(3, 400, 700), []);
+  });
+
+  test('a range entirely below the positronium Balmer limit (729 nm) is empty', () => {
+    assert.deepEqual(hydrogen.linesInRange(2, 400, 700, { mu: 0.5 }), []);
+  });
 });
