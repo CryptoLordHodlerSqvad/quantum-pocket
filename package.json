@@ -1,0 +1,8 @@
+{
+  "name": "quantum-pocket",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "bash scripts/check.sh --fast"
+  }
+}
