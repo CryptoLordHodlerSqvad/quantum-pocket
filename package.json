@@ -4,5 +4,11 @@
   "type": "module",
   "scripts": {
     "check": "bash scripts/check.sh --fast"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
