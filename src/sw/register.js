@@ -3,9 +3,10 @@ export function registerServiceWorker(nav, doc) {
   return nav.serviceWorker
     .register('./sw.js', { scope: './' })
     .then((reg) => {
-      reg.update();
+      const check = () => Promise.resolve(reg.update()).catch(() => {});
+      check();
       doc.addEventListener('visibilitychange', () => {
-        if (doc.visibilityState === 'visible') reg.update();
+        if (doc.visibilityState === 'visible') check();
       });
     })
     .catch(() => {});
