@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { build } from '../../scripts/build.mjs';
 
@@ -70,5 +71,28 @@ describe('build', () => {
     const real = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
     fs.writeFileSync(path.join(root, 'index.html'), real.replace('</head>', ''));
     assert.throws(() => build({ root, out, sha: SHA }), /missing/);
+  });
+});
+
+describe('build output: service worker and manifest', () => {
+  test('generates sw.js with the build sha and a precache list', () => {
+    build({ root: REPO_ROOT, out, sha: SHA });
+    const text = fs.readFileSync(path.join(out, 'sw.js'), 'utf8');
+    assert.match(text, /^const BUILD = "abc123def456";$/m);
+    assert.equal(/^export /m.test(text), false);
+    assert.doesNotThrow(() => new vm.Script(text));
+    const precache = JSON.parse(text.split('\n')[1].replace(/^const PRECACHE = /, '').replace(/;$/, ''));
+    assert.ok(precache.includes('./v/abc123def456/src/main.js'));
+    assert.ok(precache.includes('./vendor/three-0.187.0/three.module.js'));
+  });
+
+  test('copies the manifest with start_url at the relative root', () => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(out, 'manifest.webmanifest'), 'utf8'));
+    assert.equal(manifest.start_url, './');
+  });
+
+  test('does not preload the service worker modules', () => {
+    const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+    assert.equal(html.includes('/src/sw/'), false);
   });
 });

@@ -1,6 +1,7 @@
 import { REVISION } from 'three';
 import { createShell } from './ui/shell.js';
 import { trackButtonHeight } from './ui/button-reserve.js';
+import { registerServiceWorker } from './sw/register.js';
 
 const shell = createShell(document);
 trackButtonHeight(document.getElementById('main-action'), document.documentElement, ResizeObserver);
@@ -20,3 +21,5 @@ Object.defineProperty(window, '__game', {
   configurable: false,
   enumerable: false,
 });
+
+registerServiceWorker(navigator, document);
