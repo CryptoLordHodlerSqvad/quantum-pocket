@@ -12,7 +12,7 @@ const issue = (lang, label, reason) => ({ lang, label, reason });
 const wordCount = (text) => text.split(/\s+/).filter(Boolean).length;
 const placeholdersOf = (text) => [...new Set([...text.matchAll(PLACEHOLDER)].map((m) => m[1]))].sort();
 const normalize = (text) =>
-  text.replace(/\*/g, '').replace(/’/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+  text.replace(/\*/g, '').replace(/[’‘ʼ]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
 
 function missingKeyIssues(key, dictionaries, langs) {
   return langs

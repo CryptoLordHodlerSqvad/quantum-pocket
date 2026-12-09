@@ -194,3 +194,7 @@ test('an exemption naming an unknown concept is itself a violation', () => {
   assert.equal(violations.length, 1, violations.join('\n'));
   assert.ok(violations[0].includes('data/forbidden-exemptions.json: a: invalid exemption'));
 });
+
+test("U+2018 and U+02BC apostrophes match the phrase l'osservazione", () => {
+  for (const text of ['L‘osservazione disturba', 'Lʼosservazione disturba']) assert.equal(checkI18n('ui', { it: { a: text }, en: { a: 'ok' } }, { caps, forbidden: [{ id: 'x', it: ["l'osservazione disturba"], en: [] }] }).length, 1);
+});
