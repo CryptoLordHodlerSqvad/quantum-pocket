@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkI18n } from '../../scripts/guards/i18n.mjs';
 
-const caps = { label: 3, explorer: 5, enthusiast: 8, researcher: 12 };
+const caps = { label: 3, text: 6, explorer: 5, enthusiast: 8, researcher: 12 };
 const forbidden = [
   { id: 'x', it: ['la misura disturba'], en: ['measurement disturbs'] },
 ];
@@ -61,8 +61,18 @@ test('differing placeholders are reported', () => {
 });
 
 test('a label above its word cap is reported', () => {
-  const dictionaries = { it: { a: 'uno due tre quattro' }, en: { a: 'one two' } };
-  assertOneViolation(dictionaries, 'a', '4 words > 3');
+  const dictionaries = { it: { 'action.a': 'uno due tre quattro' }, en: { 'action.a': 'one two' } };
+  assertOneViolation(dictionaries, 'action.a', '4 words > 3');
+});
+
+test('a plain string of four words passes the text cap', () => {
+  const dictionaries = { it: { 'hint.x': 'uno due tre quattro' }, en: { 'hint.x': 'one two' } };
+  assert.deepEqual(checkI18n('ui', dictionaries, options), []);
+});
+
+test('a plain string above the text cap is reported', () => {
+  const dictionaries = { it: { 'hint.x': 'uno due tre quattro cinque sei sette' }, en: { 'hint.x': 'one two' } };
+  assertOneViolation(dictionaries, 'hint.x', '7 words > 6');
 });
 
 test('a depth text above its word cap is reported', () => {

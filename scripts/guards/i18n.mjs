@@ -48,7 +48,9 @@ function shapeIssues(key, dictionaries, langs) {
 }
 
 function textsOf(key, value) {
-  if (typeof value === 'string') return [{ label: key, cap: 'label', text: value }];
+  if (typeof value === 'string') {
+    return [{ label: key, cap: key.startsWith('action.') ? 'label' : 'text', text: value }];
+  }
   if (!isPlainObject(value)) return [];
   return DEPTHS.filter((depth) => typeof value[depth] === 'string').map((depth) => ({
     label: `${key}:${depth}`,
