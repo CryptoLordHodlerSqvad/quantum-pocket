@@ -86,3 +86,7 @@ test('#main-action minimum does not read the measured --main-action-h', () => {
   assert.ok(actionRule, '#main-action rule not found');
   assert.ok(!actionRule[1].includes('var(--main-action-h)'));
 });
+
+test('index.html links the manifest with a ./ path', () => {
+  assert.match(html, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
+});
