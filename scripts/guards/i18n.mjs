@@ -1,0 +1,100 @@
+const DEPTHS = ['explorer', 'enthusiast', 'researcher'];
+const PLACEHOLDER = /\{(\w+)\}/g;
+const YEAR = /\b\d{4}\b/g;
+const DIGIT = /\d/;
+const MARKUP = /[<>_`]|\*\*/;
+
+const isObject = (value) => typeof value === 'object' && value !== null;
+const issue = (lang, label, reason) => ({ lang, label, reason });
+const wordCount = (text) => text.split(/\s+/).filter(Boolean).length;
+const placeholdersOf = (text) => [...new Set([...text.matchAll(PLACEHOLDER)].map((m) => m[1]))].sort();
+
+function missingKeyIssues(key, dictionaries, langs) {
+  return langs
+    .filter((lang) => !Object.hasOwn(dictionaries[lang], key))
+    .map((lang) => issue(lang, key, 'missing key'));
+}
+
+function depthIssues(lang, key, value) {
+  return [
+    ...DEPTHS.filter((depth) => !Object.hasOwn(value, depth)).map((depth) =>
+      issue(lang, key, `missing depth ${depth}`),
+    ),
+    ...Object.keys(value)
+      .filter((depth) => !DEPTHS.includes(depth))
+      .map((depth) => issue(lang, key, `unknown depth ${depth}`)),
+  ];
+}
+
+function shapeIssues(key, dictionaries, langs) {
+  const values = langs
+    .filter((lang) => Object.hasOwn(dictionaries[lang], key))
+    .map((lang) => [lang, dictionaries[lang][key]]);
+  if (!values.some(([, value]) => isObject(value))) return [];
+  return values.flatMap(([lang, value]) =>
+    isObject(value) ? depthIssues(lang, key, value) : [issue(lang, key, 'shape differs')],
+  );
+}
+
+function textsOf(key, value) {
+  if (typeof value === 'string') return [{ label: key, cap: 'label', text: value }];
+  if (!isObject(value)) return [];
+  return DEPTHS.filter((depth) => typeof value[depth] === 'string').map((depth) => ({
+    label: `${key}:${depth}`,
+    cap: depth,
+    text: value[depth],
+  }));
+}
+
+function textReasons(text, cap, { caps, forbidden }, lang) {
+  const words = wordCount(text);
+  const bare = text.replace(PLACEHOLDER, '');
+  const lower = text.toLowerCase();
+  const phrases = forbidden.flatMap((concept) =>
+    (concept[lang] ?? []).map((phrase) => ({ id: concept.id, phrase })),
+  );
+  return [
+    words > caps[cap] ? `${words} words > ${caps[cap]}` : null,
+    ...phrases
+      .filter(({ phrase }) => lower.includes(phrase.toLowerCase()))
+      .map(({ id, phrase }) => `forbidden phrase "${phrase}" (${id})`),
+    DIGIT.test(bare.replace(YEAR, '')) ? 'number outside placeholder' : null,
+    (text.split('*').length - 1) % 2 === 1 ? 'unbalanced mark' : null,
+    MARKUP.test(text) ? 'markup other than *term*' : null,
+  ].filter(Boolean);
+}
+
+function textIssues(lang, { label, cap, text }, options) {
+  return textReasons(text, cap, options, lang).map((reason) => issue(lang, label, reason));
+}
+
+function valueIssues(key, dictionaries, langs, options) {
+  const texts = Object.fromEntries(
+    langs.map((lang) => [lang, textsOf(key, dictionaries[lang][key])]),
+  );
+  const labels = [...new Set(Object.values(texts).flat().map((entry) => entry.label))];
+  return labels.flatMap((label) => {
+    const found = langs
+      .map((lang) => [lang, texts[lang].find((entry) => entry.label === label)])
+      .filter(([, entry]) => entry);
+    const reference = placeholdersOf(found[0][1].text).join();
+    return found.flatMap(([lang, entry]) => [
+      ...(placeholdersOf(entry.text).join() === reference
+        ? []
+        : [issue(lang, label, 'placeholders differ')]),
+      ...textIssues(lang, entry, options),
+    ]);
+  });
+}
+
+export function checkI18n(family, dictionaries, { caps, forbidden }) {
+  const langs = Object.keys(dictionaries);
+  const keys = [...new Set(langs.flatMap((lang) => Object.keys(dictionaries[lang])))];
+  return keys
+    .flatMap((key) => [
+      ...missingKeyIssues(key, dictionaries, langs),
+      ...shapeIssues(key, dictionaries, langs),
+      ...valueIssues(key, dictionaries, langs, { caps, forbidden }),
+    ])
+    .map(({ lang, label, reason }) => `i18n/${family}.${lang}.json: ${label}: ${reason}`);
+}

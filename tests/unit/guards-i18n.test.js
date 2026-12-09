@@ -1,0 +1,94 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { checkI18n } from '../../scripts/guards/i18n.mjs';
+
+const caps = { label: 3, explorer: 5, enthusiast: 8, researcher: 12 };
+const forbidden = [
+  { id: 'x', it: ['la misura disturba'], en: ['measurement disturbs'] },
+];
+const options = { caps, forbidden };
+const shape = (text) => ({ explorer: text, enthusiast: 'x', researcher: 'y' });
+
+function assertOneViolation(dictionaries, key, reason) {
+  const violations = checkI18n('ui', dictionaries, options);
+  assert.equal(violations.length, 1, violations.join('\n'));
+  assert.ok(violations[0].includes(key), violations[0]);
+  assert.ok(violations[0].includes(reason), violations[0]);
+}
+
+test('clean pair has no violations', () => {
+  const dictionaries = {
+    it: { a: 'Ciao', b: { explorer: 'Nel {year} *n*', enthusiast: 'x', researcher: 'y' } },
+    en: { a: 'Hi', b: { explorer: 'In {year} *n*', enthusiast: 'x', researcher: 'y' } },
+  };
+  assert.deepEqual(checkI18n('ui', dictionaries, options), []);
+});
+
+test('a four-digit year outside placeholders passes', () => {
+  const dictionaries = { it: { a: 'Nel 1900' }, en: { a: 'In 1900' } };
+  assert.deepEqual(checkI18n('ui', dictionaries, options), []);
+});
+
+test('a key missing in one language is reported', () => {
+  const dictionaries = { it: { a: 'Ciao' }, en: {} };
+  assertOneViolation(dictionaries, 'a', 'missing key');
+});
+
+test('a missing depth is reported', () => {
+  const dictionaries = {
+    it: { b: { explorer: 'x', enthusiast: 'x' } },
+    en: { b: shape('x') },
+  };
+  assertOneViolation(dictionaries, 'b', 'missing depth researcher');
+});
+
+test('an unknown depth is reported', () => {
+  const dictionaries = {
+    it: { b: { ...shape('x'), expert: 'x' } },
+    en: { b: shape('x') },
+  };
+  assertOneViolation(dictionaries, 'b', 'unknown depth expert');
+});
+
+test('a string in one language and an object in another is reported', () => {
+  const dictionaries = { it: { a: 'Ciao' }, en: { a: shape('Hi') } };
+  assertOneViolation(dictionaries, 'a', 'shape differs');
+});
+
+test('differing placeholders are reported', () => {
+  const dictionaries = { it: { a: 'Nel {year}' }, en: { a: 'In {when}' } };
+  assertOneViolation(dictionaries, 'a', 'placeholders differ');
+});
+
+test('a label above its word cap is reported', () => {
+  const dictionaries = { it: { a: 'uno due tre quattro' }, en: { a: 'one two' } };
+  assertOneViolation(dictionaries, 'a', '4 words > 3');
+});
+
+test('a depth text above its word cap is reported', () => {
+  const dictionaries = {
+    it: { b: { ...shape('x'), explorer: 'uno due tre quattro cinque sei' } },
+    en: { b: shape('x') },
+  };
+  assertOneViolation(dictionaries, 'b:explorer', '6 words > 5');
+});
+
+test('a forbidden phrase is reported case-insensitively', () => {
+  const dictionaries = { it: { a: 'La Misura DISTURBA' }, en: { a: 'ok' } };
+  assertOneViolation(dictionaries, 'a', 'forbidden phrase "la misura disturba" (x)');
+});
+
+test('a digit outside a placeholder is reported', () => {
+  const dictionaries = { it: { a: 'Ne arrivano 4' }, en: { a: 'Four arrive' } };
+  assertOneViolation(dictionaries, 'a', 'number outside placeholder');
+});
+
+test('an odd number of asterisks is reported', () => {
+  const dictionaries = { it: { a: 'un *due' }, en: { a: 'one two' } };
+  assertOneViolation(dictionaries, 'a', 'unbalanced mark');
+});
+
+test('markup other than *term* is reported', () => {
+  const dictionaries = { it: { a: 'uno_due' }, en: { a: 'one two' } };
+  assertOneViolation(dictionaries, 'a', 'markup other than *term*');
+});
