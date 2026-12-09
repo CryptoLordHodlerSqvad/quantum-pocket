@@ -1,0 +1,59 @@
+import { test, expect } from '@playwright/test';
+import { expectNoAxeViolations } from './helpers/a11y.js';
+import {
+  expectNoConsoleErrors,
+  expectNoHorizontalScroll,
+  expectTargetsAtLeast,
+  trackConsoleErrors,
+} from './helpers/page-checks.js';
+
+async function screen(page) {
+  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
+}
+
+async function openLab(page) {
+  await page.tap('#main-action');
+  await expect.poll(async () => (await screen(page)).screen).toBe('lab');
+}
+
+test('the lab opens from the main action and goes back to the shell', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./');
+  await expect(page.locator('#main-action')).toBeVisible();
+  await openLab(page);
+  await expect(page.locator('#main-action')).toBeHidden();
+  await page.goBack();
+  expect((await screen(page)).screen).toBe('shell');
+  await expect(page.locator('#main-action')).toBeVisible();
+  expectNoConsoleErrors(errors);
+});
+
+test('the steppers move n, l and m and the name follows', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./');
+  await openLab(page);
+  const plusN = page.locator('.lab-row[data-key="n"] button').nth(1);
+  const plusL = page.locator('.lab-row[data-key="l"] button').nth(1);
+  const minusM = page.locator('.lab-row[data-key="m"] button').nth(0);
+  await plusN.tap();
+  await plusN.tap();
+  await plusL.tap();
+  await plusL.tap();
+  await minusM.tap();
+  await minusM.tap();
+  const state = await screen(page);
+  expect({ n: state.n, l: state.l, m: state.m }).toEqual({ n: 3, l: 2, m: -2 });
+  await expect(page.locator('#lab-name')).toHaveText('3dxy');
+  expectNoConsoleErrors(errors);
+});
+
+test('the open lab passes axe, the 44 px rule and fits 320 px', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./');
+  await openLab(page);
+  await expectNoAxeViolations(page);
+  await expectTargetsAtLeast(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expectNoHorizontalScroll(page);
+  expectNoConsoleErrors(errors);
+});
