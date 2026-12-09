@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { cacheName, strategyFor, staleCaches, precacheList } from '../../src/sw/logic.js';
 
 test('cacheName prefixes the build sha', () => {
-  assert.equal(cacheName('abc'), 'qg-abc');
+  assert.equal(cacheName('abc'), 'qg-quantum-pocket-abc');
 });
 
 test('strategyFor picks cache-first for the current build and vendor', () => {
@@ -23,12 +23,19 @@ test('strategyFor sends other builds and other files to the network', () => {
 });
 
 test('staleCaches keeps only the current cache and leaves other caches alone', () => {
-  assert.deepEqual(staleCaches(['qg-old', 'qg-new', 'other'], 'new'), ['qg-old']);
+  assert.deepEqual(
+    staleCaches(['qg-quantum-pocket-old', 'qg-quantum-pocket-new', 'other'], 'new'),
+    ['qg-quantum-pocket-old'],
+  );
+});
+
+test('staleCaches never touches a cache of another game on the same origin', () => {
+  assert.deepEqual(staleCaches(['qg-other-game-x'], 'new'), []);
 });
 
 test('a previous worker keeps its cache and its build cache-first', () => {
-  const keys = ['qg-old', 'qg-new', 'other'];
-  assert.deepEqual(staleCaches(keys, 'old'), ['qg-new']);
+  const keys = ['qg-quantum-pocket-old', 'qg-quantum-pocket-new', 'other'];
+  assert.deepEqual(staleCaches(keys, 'old'), ['qg-quantum-pocket-new']);
   assert.equal(strategyFor('v/old/src/main.js', 'old'), 'cache-first');
 });
 

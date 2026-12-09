@@ -1,9 +1,9 @@
-const PREFIX = 'qg-';
+const CACHE_PREFIX = 'qg-quantum-pocket-';
 const NETWORK_FIRST = new Set(['', 'index.html', 'manifest.webmanifest']);
 const PRECACHE_ROOTS = ['./', './index.html', './manifest.webmanifest'];
 
 export function cacheName(sha) {
-  return `${PREFIX}${sha}`;
+  return `${CACHE_PREFIX}${sha}`;
 }
 
 export function strategyFor(path, sha) {
@@ -14,7 +14,7 @@ export function strategyFor(path, sha) {
 
 export function staleCaches(keys, sha) {
   const current = cacheName(sha);
-  return keys.filter((key) => key.startsWith(PREFIX) && key !== current);
+  return keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== current);
 }
 
 export function precacheList(files) {
