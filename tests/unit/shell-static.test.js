@@ -66,7 +66,7 @@ test('base.css never hides overflow on the x axis', () => {
 test('#main-action grows with its text and keeps side safe areas', () => {
   const actionRule = css.match(/#main-action\s*\{([^}]*)\}/);
   assert.ok(actionRule, '#main-action rule not found');
-  assert.ok(actionRule[1].includes('min-height'));
+  assert.ok(actionRule[1].includes('min-height: var(--main-action-min)'));
   assert.ok(!/(^|[\s;])height:/.test(actionRule[1]));
   assert.ok(actionRule[1].includes('font: inherit'));
   assert.ok(actionRule[1].includes('safe-area-inset-left'));
@@ -79,4 +79,10 @@ test('the canvas is hidden from assistive technology', () => {
 test('--bottom-chrome is defined once in base.css', () => {
   const definitions = css.split('--bottom-chrome:').length - 1;
   assert.equal(definitions, 1);
+});
+
+test('#main-action minimum does not read the measured --main-action-h', () => {
+  const actionRule = css.match(/#main-action\s*\{([^}]*)\}/);
+  assert.ok(actionRule, '#main-action rule not found');
+  assert.ok(!actionRule[1].includes('var(--main-action-h)'));
 });

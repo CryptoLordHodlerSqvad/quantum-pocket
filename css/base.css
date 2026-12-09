@@ -1,4 +1,5 @@
 :root {
+  --main-action-min: 56px;
   --main-action-h: 56px;
   --top-chrome: env(safe-area-inset-top);
   --bottom-chrome: calc(var(--main-action-h) + env(safe-area-inset-bottom) + 32px);
@@ -45,7 +46,7 @@ button {
   left: max(16px, env(safe-area-inset-left));
   right: max(16px, env(safe-area-inset-right));
   bottom: calc(env(safe-area-inset-bottom) + 16px);
-  min-height: var(--main-action-h);
+  min-height: var(--main-action-min);
   font: inherit;
   font-size: 1.125rem;
   line-height: 1.3;
