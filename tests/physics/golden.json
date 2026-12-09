@@ -321,5 +321,39 @@
       "unit": "sigma",
       "source": "a sampled statistic must lie within this many standard deviations of the expected value"
     }
+  },
+  "qubit": {
+    "malus_three_polarizers": {
+      "value": 0.25,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "light polarized at 0° through polarizers at 0°, 45°, 90°: cos²(0°)·cos²(45°)·cos²(45°) = 1/4 (Malus' law, 1809; photon by photon it is the Born probability)"
+    },
+    "malus_crossed": {
+      "value": 0,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "light polarized at 0° through a polarizer at 90°: cos²(90°) = 0"
+    },
+    "stern_gerlach_x_after_z": {
+      "value": 0.5,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "spin prepared +x, measured along z, then along x: P(-x) = 1/2, the first x result is not remembered (Feynman Lectures III, ch. 5; Sakurai, Modern Quantum Mechanics, sec. 1.1)"
+    },
+    "ghz_three_qubits": {
+      "value": 0.5,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "H on qubit 0, CNOT 0→1, CNOT 1→2 from |000⟩: (|000⟩ + |111⟩)/√2, P(000) = P(111) = 1/2 (Greenberger, Horne, Zeilinger 1989; Nielsen and Chuang, ch. 1)"
+    }
   }
 }
