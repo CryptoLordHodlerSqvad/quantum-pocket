@@ -27,5 +27,19 @@
   "lab.labelN": "Level (n)",
   "lab.labelL": "Shape (l)",
   "lab.labelM": "Orientation (m)",
-  "lab.viewWidth": "View width: {width} Bohr radii"
+  "lab.viewWidth": "View width: {width} Bohr radii",
+  "action.qubit": "Qubit",
+  "action.measure": "Measure",
+  "action.measureMany": "Measure a hundred",
+  "action.reset": "Reset",
+  "qubit.title": "One qubit",
+  "qubit.rotate": "Rotate by {angle}°",
+  "qubit.start": "It starts from {state}",
+  "qubit.probability": "Probability of {outcome}: {value}",
+  "qubit.count": "Measurements with result {outcome}: {count}",
+  "qubit.explain": {
+    "explorer": "Each measurement uses a new qubit, prepared the same way. A single result is random; counting many results, the frequencies approach the probabilities.",
+    "enthusiast": "Each measurement uses a new qubit, prepared the same way with the chosen gates. A single result is random; the frequencies tend to the probabilities given by the squared modulus of the amplitudes.",
+    "researcher": "Each measurement is made on a new qubit prepared with the same circuit. Born rule: P of zero and P of one are the squared moduli of the amplitudes; the frequencies converge to the probabilities with binomial fluctuations."
+  }
 }

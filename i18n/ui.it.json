@@ -27,5 +27,19 @@
   "lab.labelN": "Livello (n)",
   "lab.labelL": "Forma (l)",
   "lab.labelM": "Orientamento (m)",
-  "lab.viewWidth": "Larghezza della vista: {width} raggi di Bohr"
+  "lab.viewWidth": "Larghezza della vista: {width} raggi di Bohr",
+  "action.qubit": "Qubit",
+  "action.measure": "Misura",
+  "action.measureMany": "Misura cento",
+  "action.reset": "Azzera",
+  "qubit.title": "Un qubit",
+  "qubit.rotate": "Ruota di {angle}°",
+  "qubit.start": "Si parte da {state}",
+  "qubit.probability": "Probabilità di {outcome}: {value}",
+  "qubit.count": "Misure con esito {outcome}: {count}",
+  "qubit.explain": {
+    "explorer": "Ogni misura usa un qubit nuovo, preparato allo stesso modo. Il singolo esito è casuale; contando molti esiti, le frequenze si avvicinano alle probabilità.",
+    "enthusiast": "Ogni misura usa un qubit nuovo, preparato allo stesso modo con le porte scelte. Il singolo esito è casuale; le frequenze tendono alle probabilità date dal quadrato del modulo delle ampiezze.",
+    "researcher": "Ogni misura è fatta su un qubit nuovo preparato con lo stesso circuito. Regola di Born: P di zero e P di uno sono i moduli quadri delle ampiezze; le frequenze convergono alle probabilità con fluttuazioni binomiali."
+  }
 }

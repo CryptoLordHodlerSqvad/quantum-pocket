@@ -276,6 +276,14 @@ layers:
           - { path: src/render/orbital-cloud.js, optional: true }
           - { path: src/workers/orbital.worker.js, optional: true }
           - { path: data/physics/orbital-names.json, optional: true }
+      - id: schermata-qubit
+        type: process
+        label: Misura qubit
+        runtime: telefono
+        status: planned
+        description: "#125. Un qubit, porte H, X e rotazione di 60°, probabilità esatte dal motore, bottone Misura (e cento alla volta): ogni misura su un qubit nuovo preparato uguale, esito dal caso a contatore, istogramma che cresce; stesso seme, stessi risultati."
+        files:
+          - { path: src/ui/qubit-screen.js, optional: true }
       - id: i18n
         type: tool
         label: Testi i18n
@@ -350,6 +358,7 @@ layers:
       - "guscio -> i18n: testi [call]"
       - "guscio -> offline: registra"
       - "guscio -> laboratorio: Orbitali"
+      - "guscio -> schermata-qubit: Qubit"
       - "laboratorio -> i18n: testi [call]"
       - "check-veloce -> e2e: --full"
       - "ci -> check-veloce: ogni PR"
@@ -359,6 +368,7 @@ layers:
       - "deploy -> offline: sw.js e elenco del rilascio [data]"
 
 links:
+  - { from: motori.motore-quantistico, to: fondamenta.schermata-qubit, kind: data, label: probabilità e misure }
   - { from: motori.motore-atomo, to: fondamenta.laboratorio, kind: data, label: campioni nel worker }
   - { from: motori.disegno-3d, to: fondamenta.laboratorio, label: nuvola di punti }
   - { from: sviluppo.pubblicato, to: capitolo.mappa, label: link pubblico }
