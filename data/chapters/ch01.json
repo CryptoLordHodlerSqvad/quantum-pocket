@@ -246,5 +246,25 @@
     "key": "ch01.nextQuestion",
     "source": "Einstein, Ann. Phys. 17, 132-148 (1905), section 8; Lenard, Ann. Phys. 8, 149-198 (1902)",
     "grade": "documented"
-  }
+  },
+  "formulas": [
+    {
+      "id": "planck",
+      "text": "u(ν, T) = (8πhν³/c³) · 1/(e^(hν/kT) − 1)",
+      "source": "Planck, Verh. DPG 2, 202-204 and 237-245 (1900); written with today's h and k",
+      "grade": "documented"
+    },
+    {
+      "id": "wien",
+      "text": "u(ν, T) = (8πhν³/c³) · e^(−hν/kT)",
+      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896), written with today's constants (only c2 = hc/k matters at fixed wavelength)",
+      "grade": "documented"
+    },
+    {
+      "id": "rayleighJeans",
+      "text": "u(ν, T) = 8πν²kT/c³",
+      "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905)",
+      "grade": "documented"
+    }
+  ]
 }
