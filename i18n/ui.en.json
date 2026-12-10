@@ -64,5 +64,7 @@
   "chapter.source": "Source: {source}",
   "chapter.told": "A recollection, not a document",
   "chapter.translated": "Our translation",
-  "chapter.person": "{person}, {year}"
+  "chapter.person": "{person}, {year}",
+  "depth.choose": "How deep do you want to go?",
+  "action.more": "Tell me more"
 }
