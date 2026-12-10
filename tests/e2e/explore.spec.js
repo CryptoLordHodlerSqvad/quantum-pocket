@@ -146,3 +146,27 @@ test('explore legend and y label: Rayleigh-Jeans is dotted, the y label sits ins
   expect(top).toBeGreaterThanOrEqual(0);
   expectNoConsoleErrors(errors);
 });
+
+test('explore curve band: at 1000 K the Rayleigh-Jeans points stay in a small band', async ({
+  page,
+}) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await reachExplore(page);
+  await setTemperature(page, 1000);
+  const curve = page.locator('polyline[data-curve="rayleighJeans"]');
+  const ys = (await curve.getAttribute('points'))
+    .trim()
+    .split(/\s+/)
+    .map((pair) => Number(pair.split(',')[1]));
+  for (const y of ys) {
+    expect(y).toBeGreaterThanOrEqual(-300);
+    expect(y).toBeLessThanOrEqual(600);
+  }
+  await expect(page.locator('.legend-today')).toHaveCount(1);
+  const dotted = await page
+    .locator('.legend-today')
+    .evaluate((node) => getComputedStyle(node, '::before').borderTopStyle);
+  expect(dotted).toBe('dotted');
+  expectNoConsoleErrors(errors);
+});

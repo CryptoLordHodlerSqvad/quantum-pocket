@@ -143,7 +143,8 @@ export function createChart({
   }
 
   function scaled({ x, y }) {
-    return { x: toX(x), y: toY(y) };
+    const span = y1 - y0;
+    return { x: toX(x), y: toY(Math.min(y1 + span, Math.max(y0 - span, y))) };
   }
 
   function curveNode(id) {
