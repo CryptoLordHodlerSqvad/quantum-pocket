@@ -65,3 +65,17 @@ test('an old object without the sound key loads with sound on', () => {
   assert.equal(loaded.sound, true);
   assert.equal(loaded.depth, 'explorer');
 });
+
+test('sound survives when depth is not chosen yet', () => {
+  const raw = '{"version":1,"depth":null,"sound":false}';
+  const loaded = loadSettings(fakeStorage({ [SETTINGS_KEY]: raw }));
+  assert.equal(loaded.depth, null);
+  assert.equal(loaded.sound, false);
+});
+
+test('an unknown depth resets only depth and keeps sound', () => {
+  const raw = '{"version":1,"depth":"wizard","sound":false}';
+  const loaded = loadSettings(fakeStorage({ [SETTINGS_KEY]: raw }));
+  assert.equal(loaded.depth, null);
+  assert.equal(loaded.sound, false);
+});

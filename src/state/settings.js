@@ -12,15 +12,19 @@ function soundFrom(parsed) {
   return typeof parsed.sound === 'boolean' ? parsed.sound : DEFAULT_SETTINGS.sound;
 }
 
+function depthFrom(parsed) {
+  const chosen = parsed.depth === null || DEPTHS.includes(parsed.depth);
+  return chosen ? parsed.depth : DEFAULT_SETTINGS.depth;
+}
+
 function parseSettings(raw) {
   const parsed = JSON.parse(raw);
   const valid =
     parsed !== null &&
     typeof parsed === 'object' &&
-    parsed.version === SETTINGS_VERSION &&
-    DEPTHS.includes(parsed.depth);
+    parsed.version === SETTINGS_VERSION;
   return valid
-    ? { version: SETTINGS_VERSION, depth: parsed.depth, sound: soundFrom(parsed) }
+    ? { version: SETTINGS_VERSION, depth: depthFrom(parsed), sound: soundFrom(parsed) }
     : { ...DEFAULT_SETTINGS };
 }
 
