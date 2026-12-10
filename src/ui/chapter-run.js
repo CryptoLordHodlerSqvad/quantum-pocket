@@ -4,6 +4,7 @@ import { roundTo, pointsText } from './chapter-views.js';
 import { measurePoints, judge } from '../chapters/ch01.js';
 
 const POINT_INTERVAL = 700;
+const CHIME_DELAY = 500;
 
 function idleRun() {
   return {
@@ -19,7 +20,7 @@ function idleRun() {
   };
 }
 
-export function createRun({ doc, t, chapter, seed, isVisible, onDone, depth }) {
+export function createRun({ doc, t, chapter, seed, isVisible, onDone, depth, sound }) {
   const { experiment } = chapter;
   const total = experiment.temperatures.length;
   let run = idleRun();
@@ -53,6 +54,7 @@ export function createRun({ doc, t, chapter, seed, isVisible, onDone, depth }) {
   }
 
   function showPoint(point) {
+    sound.tick(run.shown / (total - 1));
     run.chart.addPoint({ x: point.temperature, y: point.value, sigma: point.sigma });
     run.measured.push(roundTo(point.value, 4));
     run.shown += 1;
@@ -62,7 +64,13 @@ export function createRun({ doc, t, chapter, seed, isVisible, onDone, depth }) {
   function finish() {
     const { holds, worst } = judge(run.points, run.chosen.formula, experiment);
     run.verdict = verdictState({ holds, worst });
+    playVerdict(holds);
     onDone(run.verdict);
+  }
+
+  function playVerdict(holds) {
+    if (holds) setTimeout(() => sound.chime(), CHIME_DELAY);
+    else sound.thud();
   }
 
   function advance(ms) {

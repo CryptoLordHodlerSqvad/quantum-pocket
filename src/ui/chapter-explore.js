@@ -12,7 +12,7 @@ function textNode(doc, tag, text, id = null, className = null) {
   return node;
 }
 
-export function createExplore({ doc, t, chapter, colours, onChange, depth }) {
+export function createExplore({ doc, t, chapter, colours, onChange, depth, sound }) {
   const { explore } = chapter;
   const done = new Set();
   const known = new Set(explore.challenges.map((c) => c.id));
@@ -53,9 +53,11 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth }) {
 
   function refresh() {
     const curve = spectrum(temperature);
-    for (const challenge of explore.challenges) {
-      if (challengeDone(challenge, temperature)) done.add(challenge.id);
-    }
+    const fresh = explore.challenges.filter(
+      (c) => !done.has(c.id) && challengeDone(c, temperature),
+    );
+    for (const challenge of fresh) done.add(challenge.id);
+    if (fresh.length) sound.twoNote();
     const valueText = t('explore.temperature', { params: { value: temperature } });
     nodes.range.value = String(temperature);
     nodes.range.setAttribute('aria-label', valueText);

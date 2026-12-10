@@ -7,8 +7,9 @@ import { createExplore } from './chapter-explore.js';
 import { resumeStage, stepOf } from '../state/progress.js';
 
 const STEP_TOTAL = 3;
+const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {} };
 
-export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, sound, chooseSound, visible, colours, onChange, push }) {
+export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, sound = SILENT, chooseSound, visible, colours, onChange, push }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
@@ -31,8 +32,8 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   let prediction = null;
   const tried = [];
   let pushed = 0;
-  const explore = createExplore({ doc, t, chapter, colours, onChange, depth });
-  const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth });
+  const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound });
+  const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
 
   const header = element(doc, 'header', null, 'chapter-header');
   const heading = element(doc, 'h1');
@@ -90,8 +91,8 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     goTo('nature');
   }
 
-  function enterVerdict(verdict) {
-    if (!verdict.holds) tried.push(hypothesis);
+  function enterVerdict({ holds }) {
+    if (!holds) tried.push(hypothesis);
     show('verdict');
   }
 
