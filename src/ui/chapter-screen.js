@@ -10,7 +10,7 @@ import { resumeStage, stepOf } from '../state/progress.js';
 const STEP_TOTAL = 3;
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {} };
 
-export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, sound = SILENT, soundOn, chooseSound, visible, colours, onChange, push }) {
+export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, sound = SILENT, soundOn, chooseSound, visible, colours, onChange, push, stage3d }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
@@ -35,7 +35,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   let pushed = 0;
   const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound });
   const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
-  const bench = createBenchView({ doc, t, chapter, sound, onChange: () => { updateMain(); onChange(); } });
+  const bench = createBenchView({ doc, t, chapter, sound, stage3d, onChange: () => { updateMain(); onChange(); } });
 
   const header = element(doc, 'header', null, 'chapter-header');
   const heading = element(doc, 'h1');
@@ -109,6 +109,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   }
 
   function render() {
+    if (stage !== 'bench') bench.leave();
     stageBox.replaceChildren(stageView());
     stepLine.textContent = stepText();
     updateMain();
@@ -160,6 +161,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     },
     close() {
       picker.close();
+      bench.leave();
       section.hidden = true;
     },
     refresh() {

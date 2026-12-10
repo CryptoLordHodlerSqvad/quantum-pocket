@@ -76,6 +76,7 @@ async function start() {
       visible,
       colours,
       onChange: save,
+      stage3d: gl && { canvas: shell.canvas, scene: gl.scene, camera: gl.camera, requestRender: gl.requestRender },
     }),
   };
   if (gl) {
