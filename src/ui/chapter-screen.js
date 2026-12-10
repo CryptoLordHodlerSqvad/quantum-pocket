@@ -171,6 +171,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
       section.hidden = false;
     },
     close() {
+      picker.close();
       section.hidden = true;
     },
     refresh() {

@@ -20,6 +20,8 @@ export function createDepthPicker({ doc, t, current, onChoose, visible }) {
 
   const label = element(doc, 'button', 'depth-label');
   label.type = 'button';
+  label.setAttribute('aria-haspopup', 'dialog');
+  label.setAttribute('aria-controls', 'depth-panel');
   label.addEventListener('click', () => open());
   const panel = element(doc, 'div', 'depth-panel');
   panel.setAttribute('role', 'dialog');
@@ -63,10 +65,13 @@ export function createDepthPicker({ doc, t, current, onChoose, visible }) {
   function open() {
     panel.replaceChildren(cards());
     panel.hidden = false;
+    panel.querySelector('[aria-pressed="true"]')?.focus();
   }
 
   function close() {
+    const wasOpen = !panel.hidden;
     panel.hidden = true;
+    if (wasOpen) label.focus();
   }
 
   panel.addEventListener('click', (event) => {
@@ -76,5 +81,5 @@ export function createDepthPicker({ doc, t, current, onChoose, visible }) {
     if (event.key === 'Escape' && !panel.hidden) close();
   });
 
-  return { cards, label: labelNode, panel };
+  return { cards, label: labelNode, panel, close };
 }

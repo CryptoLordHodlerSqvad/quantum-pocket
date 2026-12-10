@@ -71,3 +71,16 @@ test('changing the depth keeps the stage and applies at once', async ({ page }) 
   await expect(firstBody).toHaveText(texts.hypothesis.wien.enthusiast);
   expectNoConsoleErrors(errors);
 });
+
+test('going back with the depth panel open closes it with the chapter', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await openChapter(page);
+
+  await page.tap('#depth-label');
+  await expect(page.locator('#depth-panel')).toBeVisible();
+  await page.goBack();
+  await expect.poll(async () => (await screen(page)).screen).toBe('shell');
+  await expect(page.locator('#depth-panel')).toBeHidden();
+  expectNoConsoleErrors(errors);
+});
