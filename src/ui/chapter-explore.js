@@ -11,9 +11,10 @@ function textNode(doc, tag, text, id = null, className = null) {
   return node;
 }
 
-export function createExplore({ doc, t, chapter, colours }) {
+export function createExplore({ doc, t, chapter, colours, onChange }) {
   const { explore } = chapter;
   const done = new Set();
+  const known = new Set(explore.challenges.map((c) => c.id));
   let temperature = explore.start;
   let nodes = null;
 
@@ -48,6 +49,7 @@ export function createExplore({ doc, t, chapter, colours }) {
   function setTemperature(value) {
     temperature = Math.min(explore.max, Math.max(explore.min, value));
     refresh();
+    onChange();
   }
 
   function refresh() {
@@ -139,14 +141,31 @@ export function createExplore({ doc, t, chapter, colours }) {
     return root;
   }
 
+  function inRange(value) {
+    return typeof value === 'number' && value >= explore.min && value <= explore.max;
+  }
+
+  function restore({ temperature: saved, challenges }) {
+    if (inRange(saved)) temperature = saved;
+    for (const id of challenges.filter((c) => known.has(c))) done.add(id);
+  }
+
+  function doneIds() {
+    return explore.challenges.filter((c) => done.has(c.id)).map((c) => c.id);
+  }
+
   return {
     view,
+    restore,
+    snapshot() {
+      return { temperature, challenges: doneIds() };
+    },
     state() {
       return {
         temperature,
         peakMicrons: roundTo(peakMicrons(temperature), 4),
         factor: roundTo(peakFactor(temperature, explore.reference), 2),
-        challenges: explore.challenges.filter((c) => done.has(c.id)).map((c) => c.id),
+        challenges: doneIds(),
       };
     },
   };
