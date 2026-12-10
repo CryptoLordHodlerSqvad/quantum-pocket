@@ -9,7 +9,7 @@ import { resumeStage, stepOf } from '../state/progress.js';
 const STEP_TOTAL = 3;
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {} };
 
-export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, sound = SILENT, chooseSound, visible, colours, onChange, push }) {
+export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, sound = SILENT, soundOn, chooseSound, visible, colours, onChange, push }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
@@ -18,7 +18,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     t,
     current: depth,
     onChoose: chooseDepth,
-    sound,
+    soundOn: soundOn?.() ?? true,
     onSound: chooseSound,
     visible,
     sample: { key: `${chapter.id}.depthSample` },

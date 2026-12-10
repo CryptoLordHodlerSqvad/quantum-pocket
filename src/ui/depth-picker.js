@@ -18,7 +18,7 @@ export function createDepthPicker({
   t,
   current,
   onChoose,
-  sound,
+  soundOn: initialSoundOn = true,
   onSound,
   visible,
   sample = null,
@@ -28,7 +28,7 @@ export function createDepthPicker({
   const lang = doc.documentElement.lang;
   const params = sampleParams(lang, visible);
   const currentDepth = () => current() ?? DEPTHS[0];
-  let soundOn = sound;
+  let soundOn = initialSoundOn;
 
   function sampleText(depth) {
     if (sample) return t(sample.key, { depth, params: sample.params ?? {} });
