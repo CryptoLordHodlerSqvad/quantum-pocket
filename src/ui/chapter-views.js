@@ -22,6 +22,11 @@ export function text(t, item) {
   return t(item.key, { params: item.params ?? {} });
 }
 
+function formulaText(chapter, id) {
+  const formula = (chapter.formulas ?? []).find((entry) => entry.id === id);
+  return formula?.text ?? '';
+}
+
 export function roundTo(value, digits) {
   return Number(value.toFixed(digits));
 }
@@ -60,7 +65,9 @@ function hypothesisCard(context, hypothesis) {
     params: { person: hypothesis.person, year: String(hypothesis.year) },
   });
   const body = element(doc, 'p');
-  body.textContent = text(t, hypothesis);
+  body.textContent = t(hypothesis.key, {
+    params: { ...(hypothesis.params ?? {}), formula: formulaText(chapter, hypothesis.formula) },
+  });
   const source = element(doc, 'p', null, 'chapter-source');
   source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
   card.append(title, body, curveThumb(doc, chapter, hypothesis), source);
