@@ -7,6 +7,8 @@ import { loadDictionaries, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
 import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
+import { createChapterScreen } from './ui/chapter-screen.js';
+import { loadChapter } from './chapters/loader.js';
 import { createRenderer } from './render/renderer.js';
 
 const CAMERA_DISTANCE = 3;
@@ -29,7 +31,15 @@ function seedFrom(search) {
 async function start() {
   const lang = pickLanguage(navigator.languages);
   applyLang(document, lang);
-  const [dictionaries, names] = await Promise.all([loadDictionaries(), loadOrbitalNames()]);
+  const [ui, names, ch01] = await Promise.all([
+    loadDictionaries(),
+    loadOrbitalNames(),
+    loadChapter('ch01'),
+  ]);
+  const dictionaries = {
+    it: { ...ui.it, ...ch01.dictionaries.it },
+    en: { ...ui.en, ...ch01.dictionaries.en },
+  };
   const t = createTranslator({ dictionaries, lang });
   const screens = {
     lab: createLabScreen({
@@ -43,6 +53,7 @@ async function start() {
       seed,
     }),
     qubit: createQubitScreen({ doc: document, t, seed }),
+    chapter: createChapterScreen({ doc: document, t, chapter: ch01.chapter, seed }),
   };
   const menu = createShellMenu();
   let current = null;
@@ -65,14 +76,21 @@ async function start() {
   function createShellMenu() {
     const nav = document.createElement('nav');
     nav.id = 'shell-menu';
-    const entry = document.createElement('button');
-    entry.id = 'qubit-entry';
-    entry.type = 'button';
-    entry.textContent = t('action.qubit');
-    entry.addEventListener('click', () => openScreen('qubit'));
-    nav.append(entry);
+    nav.append(
+      menuButton('chapter-entry', t('ch01.title'), 'chapter'),
+      menuButton('qubit-entry', t('action.qubit'), 'qubit'),
+    );
     document.getElementById('app').append(nav);
     return nav;
+  }
+
+  function menuButton(id, label, screen) {
+    const entry = document.createElement('button');
+    entry.id = id;
+    entry.type = 'button';
+    entry.textContent = label;
+    entry.addEventListener('click', () => openScreen(screen));
+    return entry;
   }
 
   window.addEventListener('popstate', () => {
@@ -89,7 +107,8 @@ async function start() {
         render: info(),
       });
     },
-    advanceTime() {
+    advanceTime(ms) {
+      screens[current]?.advance?.(ms);
       return hook.render_game_to_text();
     },
   });
