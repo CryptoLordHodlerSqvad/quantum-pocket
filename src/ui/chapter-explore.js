@@ -29,10 +29,17 @@ export function createExplore({ doc, t, chapter, colours }) {
   }
 
   function peakText(T) {
+    const lang = doc.documentElement.lang;
+    const factor = peakFactor(T, explore.reference);
+    const factorDigits =
+      factor < 100 ? { maximumSignificantDigits: 2 } : { maximumFractionDigits: 0 };
     return t('explore.peak', {
       params: {
-        value: roundTo(peakMicrons(T), 2),
-        factor: Math.round(peakFactor(T, explore.reference)),
+        value: formatNumber(lang, peakMicrons(T), {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }),
+        factor: formatNumber(lang, factor, factorDigits),
         reference: explore.reference,
       },
     });

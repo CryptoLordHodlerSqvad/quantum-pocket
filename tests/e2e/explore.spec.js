@@ -102,3 +102,20 @@ test('explore chart: a curve above the range leaves through the plot edge', asyn
   expect(ys.some((y) => y < 8)).toBe(true);
   expectNoConsoleErrors(errors);
 });
+
+test('explore peak: two significant digits for the factor, two decimals for the wavelength', async ({
+  page,
+}) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await reachExplore(page);
+  const peak = page.locator('#explore-peak');
+
+  await setTemperature(page, 1100);
+  await expect(peak).toContainText(/1[.,]6\b/);
+
+  await setTemperature(page, 5800);
+  await expect(peak).toContainText(/0[.,]50\b/);
+  await expect(peak).toContainText(/6[.,\s\u00a0]?564\b/);
+  expectNoConsoleErrors(errors);
+});
