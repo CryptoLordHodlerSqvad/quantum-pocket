@@ -7,7 +7,7 @@
   },
   "ch01.problem": "How much light does an oven give if you heat it more?",
   "ch01.instrument.cavity": "Electrically heated cavity",
-  "ch01.instrument.thermopile": "Thermopile behind the residual rays",
+  "ch01.instrument.thermopile": "Thermopile on rock-salt residual rays",
   "ch01.hypothesis.wien": {
     "explorer": "Wien: above a certain temperature, at that wavelength the light almost stops growing.",
     "enthusiast": "Wien's law works very well where it had been measured, at short wavelengths. It predicts that at long wavelengths the signal grows more and more slowly with temperature, until it almost stops.",
