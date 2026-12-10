@@ -57,7 +57,7 @@
     "researcher": "The classical curve rising without limit arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name ultraviolet catastrophe was coined by Ehrenfest in 1911."
   },
   "ch01.hint.wien": {
-    "explorer": "Look at the hottest points: they keep rising, where Wien stops.",
+    "explorer": "Look at the hottest points: they keep rising, where Wien almost stops.",
     "enthusiast": "Look at the hottest points: they keep rising almost in a straight line, where Wien's law flattens.",
     "researcher": "At the hottest points the gap with Wien is far larger than the error bar: at long wavelengths the signal grows almost like the temperature."
   },
