@@ -63,8 +63,9 @@ export function createDepthPicker({ doc, t, current, onChoose, visible, sample =
   }
 
   function choose(depth) {
+    const wasOpen = !panel.hidden;
     onChoose(depth);
-    dismiss();
+    if (wasOpen) dismiss();
   }
 
   function dismiss() {

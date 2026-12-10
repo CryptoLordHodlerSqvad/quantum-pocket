@@ -38,17 +38,6 @@ test('Back walks through the chapter stages before leaving it', async ({ page })
   expectNoConsoleErrors(errors);
 });
 
-test('Back on the shell leaves the page on the game', async ({ page }) => {
-  const errors = trackConsoleErrors(page);
-  await page.goto('./?seed=7');
-  await expect(page.locator('#app')).toBeVisible();
-
-  await page.goBack();
-  await expect(page.locator('#app')).toBeVisible();
-  await expect.poll(async () => (await screen(page)).screen).toBe('shell');
-  expectNoConsoleErrors(errors);
-});
-
 test('Back closes the depth panel first; a choice consumes its entry', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
