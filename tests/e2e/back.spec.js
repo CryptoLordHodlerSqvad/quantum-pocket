@@ -38,6 +38,24 @@ test('Back walks through the chapter stages before leaving it', async ({ page })
   expectNoConsoleErrors(errors);
 });
 
+test('Forward into the chapter reopens it at the entry stage', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await openChapter(page);
+  await page.tap('#chapter-action');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await expectStage(page, 'predict');
+
+  await page.locator('.chapter-bar > button:last-child').tap();
+  await expect.poll(async () => (await screen(page)).screen).toBe('shell');
+  await page.goForward();
+  await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
+  await expectStage(page, 'read');
+  await page.goForward();
+  await expectStage(page, 'hypotheses');
+  expectNoConsoleErrors(errors);
+});
+
 test('Back closes the depth panel first; a choice consumes its entry', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
