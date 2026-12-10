@@ -1,6 +1,7 @@
 import { element, button, readView, hypothesesView, predictView, roundTo, pointsText } from './chapter-views.js';
 import { natureChart, natureView, verdictView, verdictState, historyView } from './chapter-result.js';
 import { createFrameLoop } from './chapter-clock.js';
+import { createDepthPicker } from './depth-picker.js';
 import { measurePoints, judge } from '../chapters/ch01.js';
 
 const POINT_INTERVAL = 700;
@@ -9,9 +10,10 @@ function idleRun() {
   return { points: [], clock: 0, shown: 0, measured: [], paused: false, verdict: null, chart: null };
 }
 
-export function createChapterScreen({ doc, t, chapter, seed }) {
+export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, visible }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
+  const picker = createDepthPicker({ doc, t, current: depth, onChoose: chooseDepth, visible });
   const { experiment } = chapter;
   const total = experiment.temperatures.length;
 
@@ -25,7 +27,7 @@ export function createChapterScreen({ doc, t, chapter, seed }) {
   const header = element(doc, 'div', null, 'lab-header');
   const heading = element(doc, 'h1');
   heading.textContent = t(chapter.title.key);
-  header.append(heading, button(doc, t('action.back'), () => history.back()));
+  header.append(heading, picker.label(), button(doc, t('action.back'), () => history.back()));
   const stageBox = element(doc, 'div', 'chapter-stage');
   let onMain = () => goTo('hypotheses');
   const mainAction = button(doc, '', () => onMain());
@@ -33,7 +35,7 @@ export function createChapterScreen({ doc, t, chapter, seed }) {
   section.append(header, stageBox, mainAction);
   doc.getElementById('app').append(section);
 
-  const context = { doc, t, chapter, tried, onTest, onPick };
+  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker };
 
   function goTo(next) {
     stage = next;
@@ -169,7 +171,12 @@ export function createChapterScreen({ doc, t, chapter, seed }) {
       section.hidden = false;
     },
     close() {
+      picker.close();
       section.hidden = true;
+    },
+    refresh() {
+      picker.label();
+      render();
     },
     state() {
       return {

@@ -3,8 +3,9 @@ import { createShell } from './ui/shell.js';
 import { trackButtonHeight } from './ui/button-reserve.js';
 import { registerServiceWorker } from './sw/register.js';
 import { applyLang, pickLanguage } from './i18n/lang.js';
-import { loadDictionaries, loadOrbitalNames } from './i18n/load.js';
+import { loadDictionaries, loadJson, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
+import { loadSettings, saveSettings } from './state/settings.js';
 import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
 import { createChapterScreen } from './ui/chapter-screen.js';
@@ -22,6 +23,16 @@ const { scene, camera, requestRender, info } = createRenderer(shell.canvas);
 camera.position.z = CAMERA_DISTANCE;
 
 const seed = seedFrom(location.search);
+const storage = safeStorage();
+const settings = loadSettings(storage);
+
+function safeStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
 
 function seedFrom(search) {
   const value = Number(new URLSearchParams(search).get('seed') ?? DEFAULT_SEED);
@@ -31,16 +42,21 @@ function seedFrom(search) {
 async function start() {
   const lang = pickLanguage(navigator.languages);
   applyLang(document, lang);
-  const [ui, names, ch01] = await Promise.all([
+  const [ui, names, ch01, light] = await Promise.all([
     loadDictionaries(),
     loadOrbitalNames(),
     loadChapter('ch01'),
+    loadJson(new URL('../data/physics/light.json', import.meta.url)),
   ]);
+  const visible = [light.visible_min_wavelength.value, light.visible_max_wavelength.value];
   const dictionaries = {
     it: { ...ui.it, ...ch01.dictionaries.it },
     en: { ...ui.en, ...ch01.dictionaries.en },
   };
-  const t = createTranslator({ dictionaries, lang });
+  const base = createTranslator({ dictionaries, lang });
+  const withDepth = (options = {}) => ({ depth: settings.depth ?? 'explorer', ...options });
+  const t = (key, options) => base(key, withDepth(options));
+  t.lookup = (key, options) => base.lookup(key, withDepth(options));
   const screens = {
     lab: createLabScreen({
       doc: document,
@@ -53,10 +69,24 @@ async function start() {
       seed,
     }),
     qubit: createQubitScreen({ doc: document, t, seed }),
-    chapter: createChapterScreen({ doc: document, t, chapter: ch01.chapter, seed }),
+    chapter: createChapterScreen({
+      doc: document,
+      t,
+      chapter: ch01.chapter,
+      seed,
+      depth: () => settings.depth,
+      chooseDepth,
+      visible,
+    }),
   };
   const menu = createShellMenu();
   let current = null;
+
+  function chooseDepth(depth) {
+    settings.depth = depth;
+    saveSettings(storage, settings);
+    screens[current]?.refresh?.();
+  }
 
   function showShell() {
     for (const screen of Object.values(screens)) screen.close();

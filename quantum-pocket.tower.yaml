@@ -35,7 +35,7 @@ layers:
         label: Linea del tempo
         runtime: telefono
         status: planned
-        description: "Il giocatore apre il link, sceglie il livello di approfondimento (esploratore, appassionato, ricercatore; si cambia quando vuole) e un capitolo sulla linea del tempo. Si riprende da dove si era; si gioca con un dito."
+        description: "Il giocatore apre il link, sceglie il livello di approfondimento (esploratore, appassionato, ricercatore; si cambia quando vuole) e un capitolo sulla linea del tempo. Si riprende da dove si era; si gioca con un dito. #25: tre carte alla prima apertura del capitolo, etichetta nell'intestazione per cambiarla (src/ui/depth-picker.js); il traduttore applica la profondità scelta."
       - id: intro
         type: process
         label: Introduzione
@@ -97,7 +97,9 @@ layers:
         label: Progressi
         runtime: telefono
         status: planned
-        description: "Capitoli completati, capitolo e passo correnti, profondità, chicche raccolte nel taccuino, previsioni fatte, sfide completate: localStorage, salvato a ogni schermata. Se manca o è bloccato il gioco funziona lo stesso, si riparte dal primo."
+        description: "Capitoli completati, capitolo e passo correnti, profondità, chicche raccolte nel taccuino, previsioni fatte, sfide completate: localStorage, salvato a ogni schermata. Se manca o è bloccato il gioco funziona lo stesso, si riparte dal primo. #25: la profondità scelta sta in src/state/settings.js (chiave quantum-pocket.settings, versione 1)."
+        files:
+          - { path: src/state/settings.js, optional: true }
     edges:
       - mappa -> intro
       - intro -> problema

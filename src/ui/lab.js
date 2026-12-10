@@ -104,7 +104,6 @@ export function createLab({ doc, t, names, onChange, onRotate, onBack }) {
   function render() {
     title.textContent = orbitalName(state, names);
     explain.textContent = t('lab.explain', {
-      depth: 'explorer',
       params: explainValues(state),
     });
     for (const row of rows) {
@@ -119,6 +118,7 @@ export function createLab({ doc, t, names, onChange, onRotate, onBack }) {
 
   return Object.freeze({
     open() {
+      render();
       section.hidden = false;
       doc.documentElement.classList.add('lab-open');
     },
