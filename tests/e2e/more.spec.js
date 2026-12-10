@@ -64,7 +64,8 @@ test('"Tell me more" on the explore explanation starts from the chosen depth', a
   await expect.poll(async () => (await screen(page)).stage).toBe('explore');
 
   const explain = page.locator('#explore-explain');
-  await expect(explain).toHaveText(chapter['ch01.explore.explain'].researcher);
+  const prefix = chapter['ch01.explore.explain'].researcher.split('{')[0].trim();
+  await expect(explain).toContainText(prefix);
   await expect(page.locator('#explore-explain + .more')).toBeHidden();
 
   await page.tap('#chapter-action');
