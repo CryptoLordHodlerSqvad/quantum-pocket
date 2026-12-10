@@ -2,6 +2,13 @@ const ATTACK_SECONDS = 0.005;
 const PEAK = 0.2;
 const SOFT_PEAK = 0.08;
 
+export function startSound(win, doc, enabled) {
+  const sound = createSound({ AudioContextClass: win.AudioContext ?? win.webkitAudioContext });
+  sound.setEnabled(enabled);
+  for (const type of ['pointerup', 'click']) doc.addEventListener(type, () => sound.unlock());
+  return sound;
+}
+
 export function createSound({ AudioContextClass }) {
   let context = null;
   let on = true;

@@ -13,10 +13,22 @@ function sampleParams(lang, [minNm, maxNm]) {
   };
 }
 
-export function createDepthPicker({ doc, t, current, onChoose, visible, sample = null, onOpen, onDismiss }) {
+export function createDepthPicker({
+  doc,
+  t,
+  current,
+  onChoose,
+  sound,
+  onSound,
+  visible,
+  sample = null,
+  onOpen,
+  onDismiss,
+}) {
   const lang = doc.documentElement.lang;
   const params = sampleParams(lang, visible);
   const currentDepth = () => current() ?? DEPTHS[0];
+  let soundOn = sound;
 
   function sampleText(depth) {
     if (sample) return t(sample.key, { depth, params: sample.params ?? {} });
@@ -45,8 +57,23 @@ export function createDepthPicker({ doc, t, current, onChoose, visible, sample =
     heading.textContent = t('depth.choose');
     const note = element(doc, 'p', null, 'depth-note');
     note.textContent = t('depth.change');
-    group.append(heading, ...DEPTHS.map((depth) => card(depth)), note);
+    group.append(heading, ...DEPTHS.map((depth) => card(depth)), note, soundToggle());
     return group;
+  }
+
+  function soundToggle() {
+    const key = soundOn ? 'settings.soundOn' : 'settings.soundOff';
+    const node = button(doc, t(key), toggleSound);
+    node.id = 'sound-toggle';
+    node.setAttribute('aria-pressed', String(soundOn));
+    return node;
+  }
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    onSound(soundOn);
+    panel.replaceChildren(cards());
+    panel.querySelector('#sound-toggle').focus();
   }
 
   function card(depth) {

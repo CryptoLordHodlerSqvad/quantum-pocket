@@ -7,6 +7,7 @@ import { registerServiceWorker } from './sw/register.js';
 import { applyLang, pickLanguage } from './i18n/lang.js';
 import { loadDictionaries, loadJson, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
+import { startSound } from './audio/sound.js';
 import { loadSettings, saveSettings } from './state/settings.js';
 import { loadProgress, resumeStage, saveProgress, stepOf } from './state/progress.js';
 import { requestPersistence, safeStorage } from './state/storage.js';
@@ -31,6 +32,7 @@ camera.position.z = CAMERA_DISTANCE;
 const seed = seedFrom(location.search);
 const storage = safeStorage();
 const settings = loadSettings(storage);
+const sound = startSound(window, document, settings.sound);
 let progress = loadProgress(storage);
 
 function seedFrom(search) {
@@ -76,6 +78,8 @@ async function start() {
       seed,
       depth: () => settings.depth,
       chooseDepth,
+      sound: settings.sound,
+      chooseSound,
       push: (state) => route.push(state),
       visible,
       colours,
@@ -97,6 +101,12 @@ async function start() {
     settings.depth = depth;
     saveSettings(storage, settings);
     screens[current]?.refresh?.();
+  }
+
+  function chooseSound(on) {
+    settings.sound = on;
+    saveSettings(storage, settings);
+    sound.setEnabled(on);
   }
 
   function showShell() {
