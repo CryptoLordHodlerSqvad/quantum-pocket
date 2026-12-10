@@ -138,3 +138,24 @@ test('the same seed gives the same measurements, another seed a different one', 
   const other = await measuredWith(8);
   expect(other[0]).not.toBe(first[0]);
 });
+
+test('hypothesis cards stay inside the phone viewport', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await openChapter(page);
+  await page.tap('#chapter-action');
+  await expectStage(page, 'hypotheses');
+
+  const viewport = page.viewportSize();
+  const targets = page.locator('.chapter-card, .chapter-card button');
+  const count = await targets.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i += 1) {
+    const target = targets.nth(i);
+    await target.scrollIntoViewIfNeeded();
+    const box = await target.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+  }
+  expectNoConsoleErrors(errors);
+});
