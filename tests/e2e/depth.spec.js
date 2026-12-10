@@ -47,12 +47,12 @@ test('first opening shows the depth cards; the choice persists after reload', as
   expect(cardsBeforeIntro).toBe(true);
   await page.tap('[data-depth="researcher"]');
   await expect(page.locator('.depth-card')).toHaveCount(0);
-  await expect(page.locator('#chapter-intro')).toHaveText(texts.intro.researcher);
+  await expect(page.locator('#chapter-intro')).toHaveText(texts['ch01.intro'].researcher);
 
   await page.reload();
   await openChapter(page);
   await expect(page.locator('.depth-card')).toHaveCount(0);
-  await expect(page.locator('#chapter-intro')).toHaveText(texts.intro.researcher);
+  await expect(page.locator('#chapter-intro')).toHaveText(texts['ch01.intro'].researcher);
   expectNoConsoleErrors(errors);
 });
 
@@ -73,7 +73,7 @@ test('changing the depth keeps the stage and applies at once', async ({ page }) 
   await expect(page.locator('#depth-panel')).toBeHidden();
   await expectStage(page, 'hypotheses');
   const firstBody = page.locator('.chapter-card').first().locator('p').first();
-  await expect(firstBody).toHaveText(texts.hypothesis.wien.enthusiast);
+  await expect(firstBody).toHaveText(texts['ch01.hypothesis.wien'].enthusiast);
   expectNoConsoleErrors(errors);
 });
 
@@ -103,6 +103,6 @@ test('the qubit screen follows the depth chosen in the chapter', async ({ page }
 
   await page.tap('#qubit-entry');
   await expect.poll(async () => (await screen(page)).screen).toBe('qubit');
-  await expect(page.locator('#qubit-explain')).toHaveText(ui.qubit.explain.researcher);
+  await expect(page.locator('#qubit-explain')).toHaveText(ui['qubit.explain'].researcher);
   expectNoConsoleErrors(errors);
 });
