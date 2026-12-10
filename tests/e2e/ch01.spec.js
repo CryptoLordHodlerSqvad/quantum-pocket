@@ -86,6 +86,8 @@ test('chapter 1 journey: wrong hypothesis is discarded, Planck holds, history op
   expect(state.verdict.holds).toBe(true);
 
   await page.tap('#chapter-action');
+  await expectStage(page, 'explore');
+  await page.tap('#chapter-action');
   await expectStage(page, 'history');
   await expect(page.locator('.chapter-history')).toHaveCount(3);
   await expect(page.locator('.chapter-anecdote')).toHaveCount(4);
