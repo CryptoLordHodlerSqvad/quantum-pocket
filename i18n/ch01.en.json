@@ -78,5 +78,10 @@
   },
   "ch01.challenge.micron": "Bring the peak below one micrometre.",
   "ch01.challenge.visible": "Bring the curve's peak into visible light.",
-  "ch01.challenge.sun": "Make the black body as hot as the Sun's surface."
+  "ch01.challenge.sun": "Make the black body as hot as the Sun's surface.",
+  "ch01.depthSample": {
+    "explorer": "The hotter a body, the more light it gives, and its colour goes from red to white.",
+    "enthusiast": "Heating a body shifts the peak of its spectrum: peak wavelength times temperature stays constant.",
+    "researcher": "The spectral density follows Planck's law: cube of the frequency over the exponential of hν/kT minus one."
+  }
 }
