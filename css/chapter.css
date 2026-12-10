@@ -57,8 +57,22 @@
   fill: none;
 }
 
+.chart-point circle {
+  fill: var(--text, #000);
+}
+
+.chart-point line {
+  stroke: var(--text, #000);
+  stroke-width: 1.5px;
+}
+
 .chapter-source {
   font-size: 0.75rem;
+}
+
+.chapter-note {
+  font-size: 0.75rem;
+  font-style: italic;
 }
 
 .chapter-stamp {
@@ -67,6 +81,10 @@
   border: 2px solid #000;
   padding: 2px 6px;
   transform: rotate(-3deg);
+}
+
+.chapter-stamp.holds {
+  border-color: var(--accent, #000);
 }
 
 .discarded {

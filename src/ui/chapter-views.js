@@ -22,6 +22,21 @@ export function text(t, item) {
   return t(item.key, { params: item.params ?? {} });
 }
 
+export function roundTo(value, digits) {
+  return Number(value.toFixed(digits));
+}
+
+export function pointsText(t, shown, total) {
+  return t('chapter.points', { params: { count: shown, total } });
+}
+
+export function curveData(experiment, lawName, temperatures) {
+  return lawCurve(lawName, experiment, temperatures).map(({ temperature, value }) => ({
+    x: temperature,
+    y: value,
+  }));
+}
+
 function curveThumb(doc, chapter, hypothesis) {
   const { experiment } = chapter;
   const temperatures = experiment.temperatures;
@@ -31,10 +46,7 @@ function curveThumb(doc, chapter, hypothesis) {
     ...THUMB,
     className: 'chart chart-thumb',
   });
-  const curve = lawCurve(hypothesis.formula, experiment, temperatures).map(
-    ({ temperature, value }) => ({ x: temperature, y: value }),
-  );
-  chart.setCurve(hypothesis.id, curve, 'curve-hypothesis');
+  chart.setCurve(hypothesis.id, curveData(experiment, hypothesis.formula, temperatures), 'curve-hypothesis');
   return chart.element;
 }
 
@@ -107,8 +119,4 @@ export function predictView(context) {
   prompt.textContent = t('chapter.predict');
   view.append(prompt, ...chapter.prediction.choices.map((choice) => choiceButton(context, choice)));
   return view;
-}
-
-export function natureView({ doc }) {
-  return element(doc, 'div', 'chapter-nature');
 }

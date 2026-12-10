@@ -1,20 +1,34 @@
-import { element, button, readView, hypothesesView, predictView, natureView } from './chapter-views.js';
+import { element, button, readView, hypothesesView, predictView, roundTo, pointsText } from './chapter-views.js';
+import { natureChart, natureView, verdictView, verdictState, historyView } from './chapter-result.js';
+import { createFrameLoop } from './chapter-clock.js';
+import { measurePoints, judge } from '../chapters/ch01.js';
 
-export function createChapterScreen({ doc, t, chapter }) {
+const POINT_INTERVAL = 700;
+
+function idleRun() {
+  return { points: [], clock: 0, shown: 0, measured: [], paused: false, verdict: null, chart: null };
+}
+
+export function createChapterScreen({ doc, t, chapter, seed }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
+  const { experiment } = chapter;
+  const total = experiment.temperatures.length;
 
   let stage = 'read';
   let hypothesis = null;
   let prediction = null;
+  let run = idleRun();
   const tried = [];
+  const loop = createFrameLoop({ step: advance, running });
 
   const header = element(doc, 'div', null, 'lab-header');
   const heading = element(doc, 'h1');
   heading.textContent = t(chapter.title.key);
   header.append(heading, button(doc, t('action.back'), () => history.back()));
   const stageBox = element(doc, 'div', 'chapter-stage');
-  const mainAction = button(doc, t('action.known'), () => goTo('hypotheses'));
+  let onMain = () => goTo('hypotheses');
+  const mainAction = button(doc, '', () => onMain());
   mainAction.id = 'chapter-action';
   section.append(header, stageBox, mainAction);
   doc.getElementById('app').append(section);
@@ -33,19 +47,116 @@ export function createChapterScreen({ doc, t, chapter }) {
 
   function onPick(id) {
     prediction = id;
-    goTo('nature');
+    enterNature();
+  }
+
+  function chosenHypothesis() {
+    return chapter.hypotheses.find((h) => h.id === hypothesis);
+  }
+
+  function ghostHypothesis() {
+    const choice = chapter.prediction.choices.find((c) => c.id === prediction);
+    return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
+  }
+
+  function enterNature() {
+    run = { ...idleRun(), points: measurePoints(experiment, seed) };
+    run.chart = natureChart({
+      doc,
+      t,
+      chapter,
+      chosen: chosenHypothesis(),
+      ghost: ghostHypothesis(),
+    });
+    stage = 'nature';
+    render();
+    loop.schedule();
+  }
+
+  function enterVerdict() {
+    const { holds, worst } = judge(run.points, chosenHypothesis().formula, experiment);
+    run.verdict = verdictState({ holds, worst });
+    if (!holds) tried.push(hypothesis);
+    goTo('verdict');
+  }
+
+  function retry() {
+    prediction = null;
+    goTo('hypotheses');
+  }
+
+  function togglePause() {
+    run.paused = !run.paused;
+    loop.reset();
+    updateMain();
+    loop.schedule();
   }
 
   function render() {
     stageBox.replaceChildren(stageView());
-    mainAction.hidden = stage !== 'read';
+    updateMain();
   }
 
   function stageView() {
     if (stage === 'read') return readView(context);
     if (stage === 'hypotheses') return hypothesesView(context);
     if (stage === 'predict') return predictView(context);
-    return natureView(context);
+    if (stage === 'nature') {
+      return natureView({
+        doc,
+        t,
+        chapter,
+        chart: run.chart,
+        chosen: chosenHypothesis(),
+        ghost: ghostHypothesis(),
+        shown: run.shown,
+      });
+    }
+    if (stage === 'verdict') {
+      return verdictView({
+        doc,
+        t,
+        chapter,
+        chart: run.chart,
+        chosen: chosenHypothesis(),
+        verdict: run.verdict,
+      });
+    }
+    return historyView({ doc, t, chapter });
+  }
+
+  function setMain(label, handler) {
+    mainAction.textContent = label;
+    onMain = handler;
+    mainAction.hidden = false;
+  }
+
+  function updateMain() {
+    if (stage === 'read') setMain(t('action.known'), () => goTo('hypotheses'));
+    else if (stage === 'nature') setMain(t(run.paused ? 'action.resume' : 'action.pause'), togglePause);
+    else if (stage === 'verdict' && run.verdict.holds) setMain(t('action.history'), () => goTo('history'));
+    else if (stage === 'verdict') setMain(t('action.retry'), retry);
+    else mainAction.hidden = true;
+  }
+
+  function running() {
+    return stage === 'nature' && !run.paused && !section.hidden;
+  }
+
+  function showPoint(point) {
+    run.chart.addPoint({ x: point.temperature, y: point.value, sigma: point.sigma });
+    run.measured.push(roundTo(point.value, 4));
+    run.shown += 1;
+    doc.getElementById('chapter-count').textContent = pointsText(t, run.shown, total);
+  }
+
+  function advance(ms) {
+    if (!running()) return;
+    run.clock += ms;
+    while (run.shown < total && run.clock >= (run.shown + 1) * POINT_INTERVAL) {
+      showPoint(run.points[run.shown]);
+    }
+    if (run.clock >= (total + 1) * POINT_INTERVAL) enterVerdict();
   }
 
   return Object.freeze({
@@ -53,6 +164,7 @@ export function createChapterScreen({ doc, t, chapter }) {
       stage = 'read';
       hypothesis = null;
       prediction = null;
+      run = idleRun();
       render();
       section.hidden = false;
     },
@@ -66,13 +178,13 @@ export function createChapterScreen({ doc, t, chapter }) {
         hypothesis,
         prediction,
         tried: [...tried],
-        points: 0,
-        total: chapter.experiment.temperatures.length,
-        paused: false,
-        measured: [],
-        verdict: null,
+        points: run.shown,
+        total,
+        paused: run.paused,
+        measured: [...run.measured],
+        verdict: run.verdict,
       };
     },
-    advance() {},
+    advance,
   });
 }
