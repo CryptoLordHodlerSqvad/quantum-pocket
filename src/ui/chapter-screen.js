@@ -11,7 +11,7 @@ const STEP_TOTAL = 3;
 export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, visible, colours, onChange }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
-  const picker = createDepthPicker({ doc, t, current: depth, onChoose: chooseDepth, visible });
+  const picker = createDepthPicker({ doc, t, current: depth, onChoose: chooseDepth, visible, sample: { key: `${chapter.id}.depthSample` } });
   const total = chapter.experiment.temperatures.length;
 
   let stage = 'read';

@@ -13,10 +13,15 @@ function sampleParams(lang, [minNm, maxNm]) {
   };
 }
 
-export function createDepthPicker({ doc, t, current, onChoose, visible }) {
+export function createDepthPicker({ doc, t, current, onChoose, visible, sample = null }) {
   const lang = doc.documentElement.lang;
   const params = sampleParams(lang, visible);
   const currentDepth = () => current() ?? DEPTHS[0];
+
+  function sampleText(depth) {
+    if (sample) return t(sample.key, { depth, params: sample.params ?? {} });
+    return t('depth.sample', { depth, params });
+  }
 
   const label = element(doc, 'button', 'depth-label');
   label.type = 'button';
@@ -51,9 +56,9 @@ export function createDepthPicker({ doc, t, current, onChoose, visible }) {
     node.setAttribute('aria-pressed', String(depth === currentDepth()));
     const name = element(doc, 'strong');
     name.textContent = t(`depth.${depth}`);
-    const sample = element(doc, 'span');
-    sample.textContent = t('depth.sample', { depth, params });
-    node.replaceChildren(name, sample);
+    const sampleNode = element(doc, 'span');
+    sampleNode.textContent = sampleText(depth);
+    node.replaceChildren(name, sampleNode);
     return node;
   }
 
