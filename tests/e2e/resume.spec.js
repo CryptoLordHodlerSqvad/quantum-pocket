@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
+import { assembleBench } from './helpers/bench.js';
 import {
   expectNoConsoleErrors,
   trackConsoleErrors,
@@ -31,7 +32,8 @@ async function reachExplore(page) {
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
   await page.tap('.chapter-card[data-hypothesis="planck"] button');
-  await expectStage(page, 'predict');
+  await expectStage(page, 'bench');
+  await assembleBench(page);
   await page.tap('[data-choice="line"]');
   await expectStage(page, 'nature');
   await advance(page, 20000);

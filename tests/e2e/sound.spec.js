@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { assembleBench } from './helpers/bench.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 
 async function screen(page) {
@@ -26,7 +27,8 @@ test('the sound switch in the depth panel persists after reload', async ({ page 
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
   await page.tap('.chapter-card[data-hypothesis="planck"] button');
-  await expectStage(page, 'predict');
+  await expectStage(page, 'bench');
+  await assembleBench(page);
   await page.tap('[data-choice="line"]');
   await expectStage(page, 'nature');
   await page.evaluate(() => window.__game.advanceTime(20000));

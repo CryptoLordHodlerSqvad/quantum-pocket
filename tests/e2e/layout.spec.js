@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { assembleBench } from './helpers/bench.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 
 const WIDTHS = [320, 412];
@@ -56,7 +57,8 @@ for (const width of WIDTHS) {
     await expectChapterFits(page, width);
 
     await page.tap('.chapter-card[data-hypothesis="wien"] button');
-    await expectStage(page, 'predict');
+    await expectStage(page, 'bench');
+  await assembleBench(page);
     await expectHeadingTwoLinesMax(page);
     await expectChapterFits(page, width);
 
