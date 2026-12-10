@@ -85,7 +85,7 @@ test('going back with the depth panel open closes it with the chapter', async ({
   await page.tap('#depth-label');
   await expect(page.locator('#depth-panel')).toBeVisible();
   await page.goBack();
-  await expect.poll(async () => (await screen(page)).screen).toBe('shell');
+  await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
   await expect(page.locator('#depth-panel')).toBeHidden();
   expectNoConsoleErrors(errors);
 });
