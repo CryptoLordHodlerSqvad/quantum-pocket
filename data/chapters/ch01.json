@@ -4,18 +4,19 @@
   "engine": "radiation",
   "title": {
     "key": "ch01.title",
-    "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941",
+    "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens & Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941",
     "grade": "documented"
   },
   "intro": {
     "key": "ch01.intro",
-    "source": "Kirchhoff, Ann. Phys. Chem. 109, 275-301 (1860), doi:10.1002/andp.18601850205; Lummer and Kurlbaum, Verh. Phys. Ges. Berlin 17, 106 (1898); Rubens and Kurlbaum, ApJ 14, 335-348 (1901)",
+    "source": "Kirchhoff, Ann. Phys. Chem. 109, 275-301 (1860); Lummer & Kurlbaum, Verh. Phys. Ges. Berlin 17, 106 (1898); Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
     "grade": "documented",
-    "view": "then"
+    "view": "then",
+    "note": "doi:10.1002/andp.18601850205"
   },
   "problem": {
     "key": "ch01.problem",
-    "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941; ApJ 14, 335-348 (1901)",
+    "source": "Rubens & Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941; Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
     "grade": "documented",
     "view": "then"
   },
@@ -24,15 +25,16 @@
       "id": "cavity",
       "key": "ch01.instrument.cavity",
       "right": true,
-      "source": "Lummer and Kurlbaum, Verh. Phys. Ges. Berlin 17, 106 (1898); Rubens and Kurlbaum, ApJ 14, 335-348 (1901)",
+      "source": "Lummer & Kurlbaum, Verh. Phys. Ges. Berlin 17, 106 (1898); Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
       "grade": "documented"
     },
     {
       "id": "thermopile",
       "key": "ch01.instrument.thermopile",
       "right": true,
-      "source": "Rubens and Kurlbaum, ApJ 14, 335-348 (1901): residual rays of rock salt, thermopile and galvanometer",
-      "grade": "documented"
+      "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented",
+      "note": "residual rays of rock salt, thermopile and galvanometer"
     }
   ],
   "hypotheses": [
@@ -65,9 +67,10 @@
       "person": "Rayleigh, Jeans",
       "year": 1905,
       "formula": "rayleighJeans",
-      "source": "Rayleigh, Phil. Mag. 49, 539-540 (1900); Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132 (1905), sec. 1; Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
+      "source": "Rayleigh, Phil. Mag. 49, 539-540 (1900); Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132-148 (1905); Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
       "grade": "documented",
-      "view": "today"
+      "view": "today",
+      "note": "Einstein sec. 1"
     }
   ],
   "prediction": {
@@ -104,8 +107,9 @@
       1747.15
     ],
     "noise": 0.02,
-    "source": "Rubens and Kurlbaum, ApJ 14, 335-348 (1901): rock salt residual rays at 51.2 um, black body from -188 C to 1474 C, reference at 20 C, curves normalised at 1000 C. The noise (2% of the 1000 C signal) is a game choice: in their Table II the gap between observed and Planck reaches about 3.2 in 132",
-    "grade": "documented"
+    "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+    "grade": "documented",
+    "note": "rock salt residual rays at 51.2 um, black body from -188 C to 1474 C, reference at 20 C, curves normalised at 1000 C. The noise (2% of the 1000 C signal) is a game choice: in their Table II the gap between observed and Planck reaches about 3.2 in 132"
   },
   "anecdotes": [
     {
@@ -114,8 +118,9 @@
       "params": {
         "day": 19
       },
-      "source": "Verh. DPG 2 (1900); catalogues of the Rubens-Kurlbaum memoir",
-      "grade": "documented"
+      "source": "Verh. DPG 2 (1900)",
+      "grade": "documented",
+      "note": "catalogues of the Rubens-Kurlbaum memoir"
     },
     {
       "id": "infinity",
@@ -125,8 +130,9 @@
         "deflection": 194,
         "reference": 1000
       },
-      "source": "Rubens and Kurlbaum, ApJ 14, 335-348 (1901), pp. 347-348",
-      "grade": "documented"
+      "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented",
+      "note": "pp. 347-348"
     },
     {
       "id": "postcard",
@@ -134,8 +140,9 @@
       "params": {
         "day": 7
       },
-      "source": "Pais, Subtle is the Lord (1982), after Hettner, Naturwiss. 10, 1033 (1922), not read; versions differ on visit or dinner",
-      "grade": "told"
+      "source": "Pais, Subtle is the Lord (1982); Hettner, Naturwiss. 10, 1033 (1922)",
+      "grade": "told",
+      "note": "Hettner not read; versions differ on visit or dinner"
     },
     {
       "id": "despair",
@@ -143,9 +150,10 @@
       "params": {
         "years": 30
       },
-      "source": "Planck, letter to R. W. Wood, 1931 (AIP archives), cited by M. Klein",
+      "source": "Planck → R. W. Wood, 1931, AIP",
       "grade": "told",
-      "translation": true
+      "translation": true,
+      "note": "cited by M. Klein"
     }
   ],
   "history": [
@@ -155,9 +163,10 @@
       "params": {
         "day": 19
       },
-      "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335-348 (1901), pp. 346-348",
+      "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens & Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941; Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
       "grade": "documented",
-      "view": "then"
+      "view": "then",
+      "note": "pp. 346-348"
     },
     {
       "id": "elements",
@@ -172,9 +181,10 @@
     {
       "id": "catastrophe",
       "key": "ch01.history.catastrophe",
-      "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132 (1905), sec. 1; Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
+      "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132-148 (1905); Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
       "grade": "documented",
-      "view": "today"
+      "view": "today",
+      "note": "Einstein sec. 1"
     }
   ],
   "explore": {
@@ -194,16 +204,18 @@
         "key": "ch01.challenge.micron",
         "type": "peakBelow",
         "wavelength": 1e-06,
-        "source": "Wien's displacement law, b = 2897.771955 um K (CODATA 2022): T >= 2900 K puts the peak below 1 um",
-        "grade": "documented"
+        "source": "CODATA 2022, Wien displacement constant b",
+        "grade": "documented",
+        "note": "b = 2897.771955 um K: T >= 2900 K puts the peak below 1 um"
       },
       {
         "id": "visible",
         "key": "ch01.challenge.visible",
         "type": "peakBelow",
         "wavelength": 7e-07,
-        "source": "Game convention 400-700 nm (data/physics/light.json); b / 700 nm = 4139.7 K",
-        "grade": "documented"
+        "source": "data/physics/light.json",
+        "grade": "documented",
+        "note": "game convention 400-700 nm; b / 700 nm = 4139.7 K"
       },
       {
         "id": "sun",
@@ -211,8 +223,9 @@
         "type": "near",
         "temperature": 5772,
         "within": 100,
-        "source": "IAU 2015 Resolution B3, nominal solar effective temperature 5772 K (Prsa et al. 2016, AJ 152, 41)",
-        "grade": "documented"
+        "source": "IAU 2015 Resolution B3; Prsa et al., AJ 152, 41 (2016)",
+        "grade": "documented",
+        "note": "nominal solar effective temperature 5772 K"
       }
     ]
   },
@@ -221,15 +234,17 @@
       "id": "wien",
       "key": "ch01.then.wien",
       "hypothesis": "wien",
-      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896); Rubens and Kurlbaum, ApJ 14, 335-348 (1901), Table II and pp. 347-348",
-      "grade": "documented"
+      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896); Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented",
+      "note": "Table II and pp. 347-348"
     },
     {
       "id": "planck",
       "key": "ch01.then.planck",
       "hypothesis": "planck",
-      "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens and Kurlbaum, ApJ 14, 335-348 (1901), Table II and p. 337",
-      "grade": "documented"
+      "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented",
+      "note": "Table II and p. 337"
     }
   ],
   "openProblem": {
@@ -237,34 +252,39 @@
     "params": {
       "day": 14
     },
-    "source": "Planck, Verh. DPG 2, 237-245 (1900), English translation by ter Haar, pp. 38-43; Einstein, Ann. Phys. 17, 132-148 (1905), doi:10.1002/andp.19053220607, introduction and sections 4, 7, 8, 9; Einstein to Habicht, May 1905, Collected Papers vol. 5, doc. 27; historiography: M. Klein (from 1962) and T. S. Kuhn, Black-Body Theory and the Quantum Discontinuity (1978)",
+    "source": "Planck, Verh. DPG 2, 237-245 (1900); Einstein, Ann. Phys. 17, 132-148 (1905); Einstein → Habicht, 1905, Collected Papers 5, 27; Kuhn, Black-Body Theory and the Quantum Discontinuity (1978)",
     "grade": "documented",
     "translation": true,
-    "view": "then"
+    "view": "then",
+    "note": "Planck read in the English translation by ter Haar, pp. 38-43; Einstein doi:10.1002/andp.19053220607, introduction and sections 4, 7, 8, 9; Habicht letter May 1905, doc. 27; historiography M. Klein (from 1962) and Kuhn"
   },
   "nextQuestion": {
     "key": "ch01.nextQuestion",
-    "source": "Einstein, Ann. Phys. 17, 132-148 (1905), section 8; Lenard, Ann. Phys. 8, 149-198 (1902)",
-    "grade": "documented"
+    "source": "Einstein, Ann. Phys. 17, 132-148 (1905); Lenard, Ann. Phys. 8, 149-198 (1902)",
+    "grade": "documented",
+    "note": "Einstein section 8"
   },
   "formulas": [
     {
       "id": "planck",
       "text": "u(ν, T) = (8πhν³/c³) · 1/(e^(hν/kT) − 1)",
-      "source": "Planck, Verh. DPG 2, 202-204 and 237-245 (1900); written with today's h and k",
-      "grade": "documented"
+      "source": "Planck, Verh. DPG 2, 202-204 & 237-245 (1900)",
+      "grade": "documented",
+      "note": "written with today's h and k"
     },
     {
       "id": "wien",
       "text": "u(ν, T) = (8πhν³/c³) · e^(−hν/kT)",
-      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896), in wavelength with two empirical constants; rewritten per unit frequency with today's h and k (c2 = hc/k)",
-      "grade": "documented"
+      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896)",
+      "grade": "documented",
+      "note": "in wavelength with two empirical constants; rewritten per unit frequency with today's h and k (c2 = hc/k)"
     },
     {
       "id": "rayleighJeans",
       "text": "u(ν, T) = 8πν²kT/c³",
-      "source": "Rayleigh, Nature 72, 54-55 (1905), coefficient corrected by Jeans, Nature 72, 101-102 (1905); Jeans, Phil. Mag. 10, 91-98 (1905)",
-      "grade": "documented"
+      "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Nature 72, 101-102 (1905); Jeans, Phil. Mag. 10, 91-98 (1905)",
+      "grade": "documented",
+      "note": "Rayleigh's coefficient corrected by Jeans in Nature 72, 101-102 (to verify on the original)"
     }
   ]
 }
