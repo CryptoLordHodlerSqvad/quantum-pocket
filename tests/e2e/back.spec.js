@@ -58,3 +58,24 @@ test('Back closes the depth panel first; a choice consumes its entry', async ({ 
   await expectStage(page, 'read');
   expectNoConsoleErrors(errors);
 });
+
+test('Back during the measurement stops the run; a resumed chapter keeps its stage', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await openChapter(page);
+  await page.tap('#chapter-action');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await expectStage(page, 'predict');
+  await page.tap('.chapter-choice[data-choice="flat"]');
+  await expectStage(page, 'nature');
+
+  await page.evaluate(() => window.__game.advanceTime(1500));
+  await page.goBack();
+  await expectStage(page, 'predict');
+
+  await page.evaluate(() => window.__game.advanceTime(20000));
+  const after = await screen(page);
+  expect(after.stage).toBe('predict');
+  expect(after.verdict).toBeNull();
+  expectNoConsoleErrors(errors);
+});

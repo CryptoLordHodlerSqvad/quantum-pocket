@@ -8,7 +8,7 @@ import { applyLang, pickLanguage } from './i18n/lang.js';
 import { loadDictionaries, loadJson, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
 import { loadSettings, saveSettings } from './state/settings.js';
-import { loadProgress, saveProgress, stepOf } from './state/progress.js';
+import { loadProgress, resumeStage, saveProgress, stepOf } from './state/progress.js';
 import { requestPersistence, safeStorage } from './state/storage.js';
 import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
@@ -108,7 +108,7 @@ async function start() {
   }
 
   function openScreen(name, snapshot = null, push = true) {
-    if (push) route.push({ screen: name });
+    if (push) route.push(snapshot ? { screen: name, stage: resumeStage(snapshot.stage) } : { screen: name });
     current = name;
     screens[name].open(snapshot);
     menu.hidden = true;

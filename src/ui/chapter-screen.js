@@ -160,6 +160,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     },
     navigate(state) {
       if (!state.panel) picker.close();
+      if (stage === 'nature' || stage === 'verdict') run.reset();
       pushed = Math.max(0, pushed - 1);
       show(resumeStage(state.stage ?? 'read'));
     },
