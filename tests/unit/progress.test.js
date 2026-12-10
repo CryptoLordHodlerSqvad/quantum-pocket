@@ -1,0 +1,85 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  PROGRESS_KEY,
+  loadProgress,
+  saveProgress,
+  resumeStage,
+  stepOf,
+} from '../../src/state/progress.js';
+
+function fakeStorage(initial = {}) {
+  const map = new Map(Object.entries(initial));
+  return {
+    getItem: (key) => (map.has(key) ? map.get(key) : null),
+    setItem: (key, value) => map.set(key, String(value)),
+  };
+}
+
+const throwingStorage = {
+  getItem: () => {
+    throw new Error('blocked');
+  },
+  setItem: () => {
+    throw new Error('full');
+  },
+};
+
+const snapshot = {
+  stage: 'explore',
+  hypothesis: 'quanta',
+  tried: ['slit-a'],
+  temperature: 0.5,
+  challenges: ['c1'],
+};
+
+test('saved progress survives a load with version 1', () => {
+  const storage = fakeStorage();
+  assert.equal(saveProgress(storage, 'ch01', snapshot), true);
+  const loaded = loadProgress(storage);
+  assert.equal(loaded.version, 1);
+  assert.equal(loaded.chapter, 'ch01');
+  assert.deepEqual(loaded.snapshot, snapshot);
+});
+
+test('empty, null and throwing storage give no save', () => {
+  for (const storage of [fakeStorage(), null, undefined, throwingStorage]) {
+    const loaded = loadProgress(storage);
+    assert.equal(loaded.chapter, null);
+    assert.equal(loaded.snapshot, null);
+  }
+  assert.equal(saveProgress(null, 'ch01', snapshot), false);
+  assert.equal(saveProgress(throwingStorage, 'ch01', snapshot), false);
+});
+
+test('invalid stored values give no save', () => {
+  const badSnapshot = { ...snapshot, tried: 'slit-a' };
+  const cases = [
+    'x',
+    JSON.stringify({ version: 2, chapter: 'ch01', snapshot }),
+    JSON.stringify({ version: 1, chapter: 'ch01', snapshot: { ...snapshot, stage: 'boss' } }),
+    JSON.stringify({ version: 1, chapter: 'ch01', snapshot: badSnapshot }),
+  ];
+  for (const raw of cases) {
+    const loaded = loadProgress(fakeStorage({ [PROGRESS_KEY]: raw }));
+    assert.equal(loaded.chapter, null, raw);
+    assert.equal(loaded.snapshot, null, raw);
+  }
+});
+
+test('nature and verdict resume at predict, other stages stay', () => {
+  assert.equal(resumeStage('nature'), 'predict');
+  assert.equal(resumeStage('verdict'), 'predict');
+  assert.equal(resumeStage('explore'), 'explore');
+  assert.equal(resumeStage('read'), 'read');
+});
+
+test('stepOf maps each stage to its chapter step', () => {
+  assert.equal(stepOf('read'), 1);
+  assert.equal(stepOf('hypotheses'), 1);
+  assert.equal(stepOf('predict'), 2);
+  assert.equal(stepOf('nature'), 2);
+  assert.equal(stepOf('verdict'), 2);
+  assert.equal(stepOf('explore'), 3);
+  assert.equal(stepOf('history'), 3);
+});
