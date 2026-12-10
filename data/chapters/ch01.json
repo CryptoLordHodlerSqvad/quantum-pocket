@@ -215,5 +215,36 @@
         "grade": "documented"
       }
     ]
+  },
+  "then": [
+    {
+      "id": "wien",
+      "key": "ch01.then.wien",
+      "hypothesis": "wien",
+      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896); Rubens and Kurlbaum, ApJ 14, 335-348 (1901), Table II and pp. 347-348",
+      "grade": "documented"
+    },
+    {
+      "id": "planck",
+      "key": "ch01.then.planck",
+      "hypothesis": "planck",
+      "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens and Kurlbaum, ApJ 14, 335-348 (1901), Table II and p. 337",
+      "grade": "documented"
+    }
+  ],
+  "openProblem": {
+    "key": "ch01.openProblem",
+    "params": {
+      "day": 14
+    },
+    "source": "Planck, Verh. DPG 2, 237-245 (1900), English translation by ter Haar, pp. 38-43; Einstein, Ann. Phys. 17, 132-148 (1905), doi:10.1002/andp.19053220607, introduction and sections 4, 7, 8, 9; Einstein to Habicht, May 1905, Collected Papers vol. 5, doc. 27; historiography: M. Klein (from 1962) and T. S. Kuhn, Black-Body Theory and the Quantum Discontinuity (1978)",
+    "grade": "documented",
+    "translation": true,
+    "view": "then"
+  },
+  "nextQuestion": {
+    "key": "ch01.nextQuestion",
+    "source": "Einstein, Ann. Phys. 17, 132-148 (1905), section 8; Lenard, Ann. Phys. 8, 149-198 (1902)",
+    "grade": "documented"
   }
 }

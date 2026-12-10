@@ -83,5 +83,13 @@
     "explorer": "Più scaldi un corpo, più luce emette, e il suo colore passa dal rosso al bianco.",
     "enthusiast": "Scaldando un corpo nero il picco del suo spettro si sposta verso lunghezze d'onda più corte: il prodotto tra lunghezza d'onda del picco e temperatura resta costante.",
     "researcher": "La densità spettrale è proporzionale, per la legge di Planck, al cubo della frequenza diviso per l'esponenziale di hν/kT diminuito di uno."
+  },
+  "ch01.then.wien": "Nel 1900 chi seguiva Wien si aspettava un segnale che si appiattisse.",
+  "ch01.then.planck": "Nel 1900 la formula di Planck dava una salita quasi rettilinea.",
+  "ch01.nextQuestion": "Cosa decide l'energia degli elettroni strappati dalla luce: intensità o frequenza?",
+  "ch01.openProblem": {
+    "explorer": "Planck ha diviso in pezzetti l'energia della materia che emette, non quella della luce: per lui la luce resta un'onda continua. Nel 1905 Einstein propone che anche la luce venga in quanti, porzioni che si assorbono solo intere.",
+    "enthusiast": "A dicembre Planck ricava la formula dividendo in elementi l'energia degli oscillatori, la materia che emette. La luce resta l'onda continua delle equazioni di Maxwell. Nel 1905 Einstein propone che anche la luce sia fatta di quanti, con energia proporzionale alla frequenza, assorbiti ed emessi solo interi. In una lettera chiama il lavoro «molto rivoluzionario». Fra le applicazioni: gli elettroni che la luce ultravioletta strappa ai corpi solidi.",
+    "researcher": "Il {day} dicembre 1900 Planck divide in elementi ε = hν l'energia dei risonatori, non quella della radiazione: il legame fra densità della radiazione ed energia del risonatore lo prende dalla teoria elettromagnetica. Se intendesse un vincolo fisico o un artificio di conteggio è ancora discusso (Klein contro Kuhn). Nel 1905 Einstein, dall'entropia della radiazione nel regime di Wien, conclude che la luce si comporta come un insieme di quanti indipendenti di energia proporzionale alla frequenza, assorbiti ed emessi solo interi. Lo applica alla regola di Stokes, agli elettroni emessi dai solidi illuminati e alla ionizzazione dei gas con luce ultravioletta. A Habicht scrive che il lavoro è «molto rivoluzionario»."
   }
 }
