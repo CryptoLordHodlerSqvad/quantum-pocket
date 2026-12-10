@@ -1,6 +1,6 @@
 import { createChart, niceTicks } from './chart.js';
 import { celsius } from '../chapters/ch01.js';
-import { element, text, roundTo, pointsText, curveData } from './chapter-views.js';
+import { element, roundTo, pointsText, curveData } from './chapter-views.js';
 import { formatNumber } from '../i18n/format.js';
 
 const NATURE_Y = [0, 1.8];
@@ -91,34 +91,3 @@ export function verdictView({ doc, t, chapter, chart, chosen, verdict }) {
   return view;
 }
 
-function entry(doc, t, tag, className, item) {
-  const node = element(doc, tag, null, className);
-  const body = element(doc, 'p');
-  body.textContent = text(t, item);
-  const source = element(doc, 'p', null, 'chapter-source');
-  source.textContent = t('chapter.source', { params: { source: item.source } });
-  node.append(body, source);
-  return node;
-}
-
-function anecdoteNode(doc, t, anecdote) {
-  const node = entry(doc, t, 'article', 'chapter-anecdote', anecdote);
-  if (anecdote.grade === 'told') node.append(note(doc, t('chapter.told')));
-  if (anecdote.translation) node.append(note(doc, t('chapter.translated')));
-  return node;
-}
-
-function note(doc, label) {
-  const node = element(doc, 'p', null, 'chapter-note');
-  node.textContent = label;
-  return node;
-}
-
-export function historyView({ doc, t, chapter }) {
-  const view = element(doc, 'div');
-  view.append(...chapter.history.map((item) => entry(doc, t, 'article', 'chapter-history', item)));
-  const heading = element(doc, 'h2');
-  heading.textContent = t('chapter.anecdotes');
-  view.append(heading, ...chapter.anecdotes.map((anecdote) => anecdoteNode(doc, t, anecdote)));
-  return view;
-}

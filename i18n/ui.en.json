@@ -84,5 +84,9 @@
   "chapter.step1": "the context",
   "chapter.step2": "the test",
   "chapter.step3": "explore",
-  "chapter.resume": "Resume: {title}, stage {n}"
+  "chapter.resume": "Resume: {title}, stage {n}",
+  "chapter.thenTitle": "The predictions",
+  "chapter.openProblem": "The open problem",
+  "action.forward": "Forward in time",
+  "chapter.comingSoon": "The next chapter is coming soon."
 }

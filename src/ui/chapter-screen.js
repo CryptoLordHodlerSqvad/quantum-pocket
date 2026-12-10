@@ -1,5 +1,5 @@
 import { element, button, readView, hypothesesView, predictView } from './chapter-views.js';
-import { historyView } from './chapter-result.js';
+import { historyView } from './chapter-history.js';
 import { createRun } from './chapter-run.js';
 import { createDepthPicker } from './depth-picker.js';
 import { mainActionFor } from './chapter-actions.js';
@@ -123,7 +123,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     if (stage === 'predict') return predictView(context);
     if (stage === 'nature' || stage === 'verdict') return run.view();
     if (stage === 'explore') return explore.view();
-    return historyView({ doc, t, chapter });
+    return historyView({ doc, t, chapter, prediction });
   }
 
   function updateMain() {
@@ -139,7 +139,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     open(snapshot = null) {
       stage = snapshot ? resumeStage(snapshot.stage) : 'read';
       hypothesis = snapshot?.hypothesis ?? null;
-      prediction = null;
+      prediction = stage === 'explore' || stage === 'history' ? (snapshot?.prediction ?? null) : null;
       pushed = 0;
       tried.splice(0, tried.length, ...(snapshot?.tried ?? []));
       run.reset();
@@ -148,7 +148,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
       section.hidden = false;
     },
     snapshot() {
-      return { stage, hypothesis, tried: [...tried], ...explore.snapshot() };
+      return { stage, hypothesis, prediction, tried: [...tried], ...explore.snapshot() };
     },
     close() {
       picker.close();
