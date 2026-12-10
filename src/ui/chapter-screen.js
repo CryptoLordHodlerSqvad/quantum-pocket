@@ -4,8 +4,11 @@ import { createRun } from './chapter-run.js';
 import { createDepthPicker } from './depth-picker.js';
 import { mainActionFor } from './chapter-actions.js';
 import { createExplore } from './chapter-explore.js';
+import { resumeStage, stepOf } from '../state/progress.js';
 
-export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, visible, colours }) {
+const STEP_TOTAL = 3;
+
+export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, visible, colours, onChange }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const picker = createDepthPicker({ doc, t, current: depth, onChoose: chooseDepth, visible });
@@ -15,13 +18,14 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   let hypothesis = null;
   let prediction = null;
   const tried = [];
-  const explore = createExplore({ doc, t, chapter, colours });
+  const explore = createExplore({ doc, t, chapter, colours, onChange });
   const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict });
 
   const header = element(doc, 'div', null, 'lab-header');
   const heading = element(doc, 'h1');
   heading.textContent = t(chapter.title.key);
-  header.append(heading, picker.label(), button(doc, t('action.back'), () => history.back()));
+  const stepLine = element(doc, 'p', 'chapter-step');
+  header.append(heading, stepLine, picker.label(), button(doc, t('action.back'), () => history.back()));
   const stageBox = element(doc, 'div', 'chapter-stage');
   let onMain = () => goTo('hypotheses');
   const mainAction = button(doc, '', () => onMain());
@@ -79,7 +83,16 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
 
   function render() {
     stageBox.replaceChildren(stageView());
+    stepLine.textContent = stepText();
     updateMain();
+    onChange();
+  }
+
+  function stepText() {
+    const n = stepOf(stage);
+    return t('chapter.stepOf', {
+      params: { n, total: STEP_TOTAL, name: t(`chapter.step${n}`) },
+    });
   }
 
   function stageView() {
@@ -101,13 +114,18 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   }
 
   return Object.freeze({
-    open() {
-      stage = 'read';
-      hypothesis = null;
+    open(snapshot = null) {
+      stage = snapshot ? resumeStage(snapshot.stage) : 'read';
+      hypothesis = snapshot?.hypothesis ?? null;
       prediction = null;
+      tried.splice(0, tried.length, ...(snapshot?.tried ?? []));
       run.reset();
+      if (snapshot) explore.restore(snapshot);
       render();
       section.hidden = false;
+    },
+    snapshot() {
+      return { stage, hypothesis, tried: [...tried], ...explore.snapshot() };
     },
     close() {
       picker.close();
