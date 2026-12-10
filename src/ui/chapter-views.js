@@ -1,0 +1,114 @@
+import { createChart } from './chart.js';
+import { lawCurve } from '../chapters/ch01.js';
+
+const THUMB = { width: 160, height: 100, y: [0, 1.8] };
+
+export function element(doc, tag, id, className) {
+  const node = doc.createElement(tag);
+  if (id) node.id = id;
+  if (className) node.className = className;
+  return node;
+}
+
+export function button(doc, label, onTap) {
+  const node = element(doc, 'button');
+  node.type = 'button';
+  node.textContent = label;
+  node.addEventListener('click', onTap);
+  return node;
+}
+
+export function text(t, item) {
+  return t(item.key, { params: item.params ?? {} });
+}
+
+function curveThumb(doc, chapter, hypothesis) {
+  const { experiment } = chapter;
+  const temperatures = experiment.temperatures;
+  const chart = createChart({
+    doc,
+    x: [temperatures[0], temperatures.at(-1)],
+    ...THUMB,
+    className: 'chart chart-thumb',
+  });
+  const curve = lawCurve(hypothesis.formula, experiment, temperatures).map(
+    ({ temperature, value }) => ({ x: temperature, y: value }),
+  );
+  chart.setCurve(hypothesis.id, curve, 'curve-hypothesis');
+  return chart.element;
+}
+
+function hypothesisCard(context, hypothesis) {
+  const { doc, t, chapter, tried, onTest } = context;
+  const discarded = tried.includes(hypothesis.id);
+  const card = element(doc, 'article', null, discarded ? 'chapter-card discarded' : 'chapter-card');
+  card.dataset.hypothesis = hypothesis.id;
+  const title = element(doc, 'h3');
+  title.textContent = t('chapter.person', {
+    params: { person: hypothesis.person, year: String(hypothesis.year) },
+  });
+  const body = element(doc, 'p');
+  body.textContent = text(t, hypothesis);
+  const source = element(doc, 'p', null, 'chapter-source');
+  source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
+  card.append(title, body, curveThumb(doc, chapter, hypothesis), source);
+  if (discarded) {
+    const stamp = element(doc, 'p', null, 'chapter-stamp');
+    stamp.textContent = t('chapter.notHolds');
+    card.append(stamp);
+  }
+  card.append(button(doc, t('action.test'), () => onTest(hypothesis.id)));
+  return card;
+}
+
+function choiceButton(context, choice) {
+  const { doc, t, chapter, onPick } = context;
+  const node = element(doc, 'button', null, 'chapter-choice');
+  node.type = 'button';
+  node.dataset.choice = choice.id;
+  const hypothesis = chapter.hypotheses.find((h) => h.id === choice.hypothesis);
+  if (hypothesis) node.append(curveThumb(doc, chapter, hypothesis));
+  const label = element(doc, 'span');
+  label.textContent = text(t, choice);
+  node.append(label);
+  node.addEventListener('click', () => onPick(choice.id));
+  return node;
+}
+
+export function readView({ doc, t, chapter }) {
+  const view = element(doc, 'div');
+  const intro = element(doc, 'p', 'chapter-intro');
+  intro.textContent = text(t, chapter.intro);
+  const problem = element(doc, 'h2', 'chapter-problem');
+  problem.textContent = text(t, chapter.problem);
+  view.append(intro, problem);
+  return view;
+}
+
+export function hypothesesView(context) {
+  const { doc, t, chapter } = context;
+  const view = element(doc, 'div');
+  const prompt = element(doc, 'p');
+  prompt.textContent = t('chapter.choose');
+  const cards = element(doc, 'div', 'chapter-cards');
+  cards.append(
+    ...chapter.hypotheses
+      .filter((hypothesis) => hypothesis.view === 'then')
+      .map((hypothesis) => hypothesisCard(context, hypothesis)),
+  );
+  view.append(prompt, cards);
+  return view;
+}
+
+export function predictView(context) {
+  const { doc, t, chapter } = context;
+  const view = element(doc, 'div');
+  const prompt = element(doc, 'p');
+  prompt.textContent = t('chapter.predict');
+  view.append(prompt, ...chapter.prediction.choices.map((choice) => choiceButton(context, choice)));
+  return view;
+}
+
+export function natureView({ doc }) {
+  return element(doc, 'div', 'chapter-nature');
+}
