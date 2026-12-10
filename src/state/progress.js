@@ -1,10 +1,11 @@
 export const PROGRESS_KEY = 'quantum-pocket.progress';
 export const PROGRESS_VERSION = 1;
-export const STAGES = Object.freeze(['read', 'hypotheses', 'predict', 'nature', 'verdict', 'explore', 'history']);
+export const STAGES = Object.freeze(['read', 'hypotheses', 'bench', 'predict', 'nature', 'verdict', 'explore', 'history']);
 
 const STEPS = Object.freeze({
   read: 1,
   hypotheses: 1,
+  bench: 2,
   predict: 2,
   nature: 2,
   verdict: 2,
@@ -16,6 +17,12 @@ const EMPTY = Object.freeze({ version: PROGRESS_VERSION, chapter: null, snapshot
 
 const isStrings = (value) => Array.isArray(value) && value.every((item) => typeof item === 'string');
 
+const isBench = (value) =>
+  value !== null &&
+  typeof value === 'object' &&
+  !Array.isArray(value) &&
+  Object.values(value).every((item) => typeof item === 'string');
+
 function isSnapshot(value) {
   return (
     value !== null &&
@@ -25,7 +32,8 @@ function isSnapshot(value) {
     (value.prediction === undefined || value.prediction === null || typeof value.prediction === 'string') &&
     isStrings(value.tried) &&
     (value.temperature === null || typeof value.temperature === 'number') &&
-    isStrings(value.challenges)
+    isStrings(value.challenges) &&
+    (value.bench === undefined || isBench(value.bench))
   );
 }
 
@@ -41,6 +49,7 @@ function parseProgress(raw) {
   const { stage, hypothesis, tried, temperature, challenges } = parsed.snapshot;
   const snapshot = { stage, hypothesis, tried, temperature, challenges };
   if ('prediction' in parsed.snapshot) snapshot.prediction = parsed.snapshot.prediction;
+  if ('bench' in parsed.snapshot) snapshot.bench = parsed.snapshot.bench;
   return { version: PROGRESS_VERSION, chapter: parsed.chapter, snapshot };
 }
 
