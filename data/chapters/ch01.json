@@ -257,13 +257,13 @@
     {
       "id": "wien",
       "text": "u(ν, T) = (8πhν³/c³) · e^(−hν/kT)",
-      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896), written with today's constants (only c2 = hc/k matters at fixed wavelength)",
+      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896), in wavelength with two empirical constants; rewritten per unit frequency with today's h and k (c2 = hc/k)",
       "grade": "documented"
     },
     {
       "id": "rayleighJeans",
       "text": "u(ν, T) = 8πν²kT/c³",
-      "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905)",
+      "source": "Rayleigh, Nature 72, 54-55 (1905), coefficient corrected by Jeans, Nature 72, 101-102 (1905); Jeans, Phil. Mag. 10, 91-98 (1905)",
       "grade": "documented"
     }
   ]

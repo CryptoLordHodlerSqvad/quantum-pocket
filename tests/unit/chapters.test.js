@@ -180,3 +180,36 @@ describe('loadChapter', () => {
     assert.equal(requests.length, 0);
   });
 });
+
+const withFormulas = () => {
+  const chapter = validChapter();
+  chapter.hypotheses.forEach((hypothesis) => { hypothesis.formula = 'e1'; });
+  chapter.formulas = [
+    { id: 'e1', text: 'E = h f', source: 'Planck, Verh. DPG 2 (1900)', grade: 'documented' },
+  ];
+  return chapter;
+};
+
+describe('chapter formulas', () => {
+  const formulaMutate = (change) => {
+    const chapter = withFormulas();
+    change(chapter);
+    return validateChapter(chapter, dicts);
+  };
+
+  test('a chapter with formulas referenced by its hypotheses has no problems', () => {
+    assert.deepEqual(validateChapter(withFormulas(), dicts), []);
+  });
+
+  test('a formula without source is reported on its path', () => {
+    const problems = formulaMutate((c) => { delete c.formulas[0].source; });
+    assert.equal(problems.length, 1);
+    assert.ok(problems[0].includes('formulas[0].source'));
+  });
+
+  test('a hypothesis citing an unknown formula is reported on its path', () => {
+    const problems = formulaMutate((c) => { c.hypotheses[0].formula = 'nope'; });
+    assert.equal(problems.length, 1);
+    assert.ok(problems[0].includes('unknown formula'));
+  });
+});

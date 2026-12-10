@@ -55,15 +55,33 @@ function checkInstrument(path, instrument) {
   ];
 }
 
-function checkHypothesis(path, hypothesis) {
-  const node = at(hypothesis);
+function checkFormula(path, formula) {
+  const node = at(formula);
   return [
-    ...checkItem(path, node),
-    ...check(`${path}.person`, node.person, isText),
-    ...check(`${path}.year`, node.year, Number.isInteger),
-    ...check(`${path}.formula`, node.formula, isText),
-    ...checkOptionalItem(`${path}.quote`, node.quote),
+    ...check(`${path}.id`, node.id, isText),
+    ...check(`${path}.text`, node.text, isText),
+    ...check(`${path}.source`, node.source, isText),
+    ...check(`${path}.grade`, node.grade, isGrade),
   ];
+}
+
+function checkFormulaRef(path, formula, formulaIds) {
+  if (formulaIds === null || formulaIds.includes(formula)) return [];
+  return [`${path}: unknown formula ${JSON.stringify(formula)}`];
+}
+
+function checkHypothesis(formulaIds) {
+  return (path, hypothesis) => {
+    const node = at(hypothesis);
+    return [
+      ...checkItem(path, node),
+      ...check(`${path}.person`, node.person, isText),
+      ...check(`${path}.year`, node.year, Number.isInteger),
+      ...check(`${path}.formula`, node.formula, isText),
+      ...checkFormulaRef(`${path}.formula`, node.formula, formulaIds),
+      ...checkOptionalItem(`${path}.quote`, node.quote),
+    ];
+  };
 }
 
 function checkChoice(hypothesisIds) {
@@ -129,6 +147,9 @@ export function validateChapter(chapter, dictionaries) {
   const hypothesisIds = (Array.isArray(node.hypotheses) ? node.hypotheses : []).map(
     (hypothesis) => at(hypothesis).id,
   );
+  const formulaIds = Array.isArray(node.formulas)
+    ? node.formulas.map((formula) => at(formula).id)
+    : null;
   return [
     ...check('id', node.id, isChapterId),
     ...check('year', node.year, Number.isInteger),
@@ -137,7 +158,8 @@ export function validateChapter(chapter, dictionaries) {
     ...checkItem('intro', node.intro),
     ...checkItem('problem', node.problem),
     ...checkList('instruments', node.instruments, checkInstrument, 1),
-    ...checkList('hypotheses', node.hypotheses, checkHypothesis, 2),
+    ...(node.formulas === undefined ? [] : checkList('formulas', node.formulas, checkFormula, 1)),
+    ...checkList('hypotheses', node.hypotheses, checkHypothesis(formulaIds), 2),
     ...checkPrediction(node.prediction, hypothesisIds),
     ...checkExperiment(node.experiment),
     ...checkList('anecdotes', node.anecdotes, checkItem, 0),
