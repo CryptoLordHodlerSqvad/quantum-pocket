@@ -10,6 +10,8 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
   let message = '';
   const status = element(doc, 'p', 'bench-status');
   status.setAttribute('aria-live', 'polite');
+  const body = element(doc, 'div', null, 'bench-body');
+  root.append(body, status);
 
   const byId = (id) => instruments.find((item) => item.id === id);
   const nameOf = (item) => t(item.key);
@@ -78,7 +80,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
     const drawerTitle = element(doc, 'h2', null, 'bench-drawer-title');
     drawerTitle.textContent = t('bench.drawer');
     if (status.textContent !== message) status.textContent = message;
-    root.replaceChildren(hint, rail(), drawerTitle, drawer(), status);
+    body.replaceChildren(hint, rail(), drawerTitle, drawer());
   }
 
   function update() {
