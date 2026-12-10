@@ -22,6 +22,7 @@ const CHAPTER = 'ch01';
 
 const shell = createShell(document);
 trackButtonHeight(document.getElementById('main-action'), document.documentElement, ResizeObserver);
+if (navigator.webdriver) useManualTime();
 
 const { scene, camera, requestRender, info } = createRenderer(shell.canvas);
 camera.position.z = CAMERA_DISTANCE;
