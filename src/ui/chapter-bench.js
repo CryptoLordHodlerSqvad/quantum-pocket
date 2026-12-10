@@ -8,6 +8,8 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
   let selected = null;
   let hinted = null;
   let message = '';
+  const status = element(doc, 'p', 'bench-status');
+  status.setAttribute('aria-live', 'polite');
 
   const byId = (id) => instruments.find((item) => item.id === id);
   const nameOf = (item) => t(item.key);
@@ -70,19 +72,13 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
     return node;
   }
 
-  function status() {
-    const node = element(doc, 'p', 'bench-status');
-    node.setAttribute('aria-live', 'polite');
-    node.textContent = message;
-    return node;
-  }
-
   function draw() {
     const hint = element(doc, 'p', null, 'bench-hint');
     hint.textContent = t('bench.hint');
     const drawerTitle = element(doc, 'h2', null, 'bench-drawer-title');
     drawerTitle.textContent = t('bench.drawer');
-    root.replaceChildren(hint, rail(), drawerTitle, drawer(), status());
+    if (status.textContent !== message) status.textContent = message;
+    root.replaceChildren(hint, rail(), drawerTitle, drawer(), status);
   }
 
   function update() {
