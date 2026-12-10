@@ -76,6 +76,7 @@ async function start() {
       seed,
       depth: () => settings.depth,
       chooseDepth,
+      push: (state) => route.push(state),
       visible,
       colours,
       onChange: save,
