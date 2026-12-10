@@ -3,7 +3,7 @@ import { createShell } from './ui/shell.js';
 import { trackButtonHeight } from './ui/button-reserve.js';
 import { registerServiceWorker } from './sw/register.js';
 import { applyLang, pickLanguage } from './i18n/lang.js';
-import { loadDictionaries, loadOrbitalNames } from './i18n/load.js';
+import { loadDictionaries, loadJson, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
 import { loadSettings, saveSettings } from './state/settings.js';
 import { createLabScreen } from './ui/lab-screen.js';
@@ -42,11 +42,13 @@ function seedFrom(search) {
 async function start() {
   const lang = pickLanguage(navigator.languages);
   applyLang(document, lang);
-  const [ui, names, ch01] = await Promise.all([
+  const [ui, names, ch01, light] = await Promise.all([
     loadDictionaries(),
     loadOrbitalNames(),
     loadChapter('ch01'),
+    loadJson(new URL('../data/physics/light.json', import.meta.url)),
   ]);
+  const visible = [light.visible_min_wavelength.value, light.visible_max_wavelength.value];
   const dictionaries = {
     it: { ...ui.it, ...ch01.dictionaries.it },
     en: { ...ui.en, ...ch01.dictionaries.en },
@@ -74,6 +76,7 @@ async function start() {
       seed,
       depth: () => settings.depth,
       chooseDepth,
+      visible,
     }),
   };
   const menu = createShellMenu();

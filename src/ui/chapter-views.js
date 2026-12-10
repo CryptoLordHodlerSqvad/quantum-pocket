@@ -87,13 +87,14 @@ function choiceButton(context, choice) {
   return node;
 }
 
-export function readView({ doc, t, chapter }) {
+export function readView({ doc, t, chapter, depth, picker }) {
   const view = element(doc, 'div');
   const intro = element(doc, 'p', 'chapter-intro');
   intro.textContent = text(t, chapter.intro);
   const problem = element(doc, 'h2', 'chapter-problem');
   problem.textContent = text(t, chapter.problem);
   view.append(intro, problem);
+  if (depth() === null) view.prepend(picker.cards());
   return view;
 }
 
