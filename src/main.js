@@ -1,5 +1,6 @@
 import { REVISION } from 'three';
 import { createShell } from './ui/shell.js';
+import { createShellMenu } from './ui/shell-menu.js';
 import { createNavigator } from './ui/navigation.js';
 import { useManualTime } from './ui/chapter-clock.js';
 import { trackButtonHeight } from './ui/button-reserve.js';
@@ -88,7 +89,10 @@ async function start() {
     }),
   };
   const savedChapter = () => (progress.chapter === CHAPTER ? progress.snapshot : null);
-  const menu = createShellMenu();
+  const menu = createShellMenu(document, [
+    { id: 'chapter-entry', label: t('ch01.title'), onClick: () => openScreen('chapter', savedChapter()) },
+    { id: 'qubit-entry', label: t('action.qubit'), onClick: () => openScreen('qubit') },
+  ]);
   let current = null;
 
   function save() {
@@ -130,26 +134,6 @@ async function start() {
     const snapshot = savedChapter();
     if (!snapshot) return t('ch01.title');
     return t('chapter.resume', { params: { title: t('ch01.title'), n: stepOf(snapshot.stage) } });
-  }
-
-  function createShellMenu() {
-    const nav = document.createElement('nav');
-    nav.id = 'shell-menu';
-    nav.append(
-      menuButton('chapter-entry', t('ch01.title'), () => openScreen('chapter', savedChapter())),
-      menuButton('qubit-entry', t('action.qubit'), () => openScreen('qubit')),
-    );
-    document.getElementById('app').append(nav);
-    return nav;
-  }
-
-  function menuButton(id, label, onClick) {
-    const entry = document.createElement('button');
-    entry.id = id;
-    entry.type = 'button';
-    entry.textContent = label;
-    entry.addEventListener('click', onClick);
-    return entry;
   }
 
   function onState(state) {
