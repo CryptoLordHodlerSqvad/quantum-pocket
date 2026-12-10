@@ -155,7 +155,8 @@ async function start() {
   function onState(state) {
     if (!screens[state.screen]) return showShell();
     if (state.screen === current) return screens[current].navigate?.(state);
-    openScreen(state.screen, null, false);
+    openScreen(state.screen, state.screen === 'chapter' ? savedChapter() : null, false);
+    if (state.screen === 'chapter') screens.chapter.navigate(state);
   }
   const route = createNavigator({ win: window, onState });
   route.start({ screen: 'shell' });
