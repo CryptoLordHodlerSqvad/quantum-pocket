@@ -22,6 +22,7 @@ function isSnapshot(value) {
     typeof value === 'object' &&
     STAGES.includes(value.stage) &&
     (value.hypothesis === null || typeof value.hypothesis === 'string') &&
+    (value.prediction === undefined || value.prediction === null || typeof value.prediction === 'string') &&
     isStrings(value.tried) &&
     (value.temperature === null || typeof value.temperature === 'number') &&
     isStrings(value.challenges)
@@ -38,11 +39,9 @@ function parseProgress(raw) {
     isSnapshot(parsed.snapshot);
   if (!valid) return { ...EMPTY };
   const { stage, hypothesis, tried, temperature, challenges } = parsed.snapshot;
-  return {
-    version: PROGRESS_VERSION,
-    chapter: parsed.chapter,
-    snapshot: { stage, hypothesis, tried, temperature, challenges },
-  };
+  const snapshot = { stage, hypothesis, tried, temperature, challenges };
+  if ('prediction' in parsed.snapshot) snapshot.prediction = parsed.snapshot.prediction;
+  return { version: PROGRESS_VERSION, chapter: parsed.chapter, snapshot };
 }
 
 export function loadProgress(storage) {

@@ -119,7 +119,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     open(snapshot = null) {
       stage = snapshot ? resumeStage(snapshot.stage) : 'read';
       hypothesis = snapshot?.hypothesis ?? null;
-      prediction = null;
+      prediction = stage === 'explore' || stage === 'history' ? (snapshot?.prediction ?? null) : null;
       tried.splice(0, tried.length, ...(snapshot?.tried ?? []));
       run.reset();
       if (snapshot) explore.restore(snapshot);
@@ -127,7 +127,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
       section.hidden = false;
     },
     snapshot() {
-      return { stage, hypothesis, tried: [...tried], ...explore.snapshot() };
+      return { stage, hypothesis, prediction, tried: [...tried], ...explore.snapshot() };
     },
     close() {
       picker.close();

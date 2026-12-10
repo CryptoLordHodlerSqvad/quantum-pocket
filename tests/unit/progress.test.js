@@ -74,6 +74,26 @@ test('nature and verdict resume at predict, other stages stay', () => {
   assert.equal(resumeStage('read'), 'read');
 });
 
+test('the prediction survives a round trip', () => {
+  const storage = fakeStorage();
+  saveProgress(storage, 'ch01', { ...snapshot, prediction: 'line' });
+  assert.equal(loadProgress(storage).snapshot.prediction, 'line');
+});
+
+test('a snapshot saved before the prediction key loads without a prediction key', () => {
+  const storage = fakeStorage({ [PROGRESS_KEY]: JSON.stringify({ version: 1, chapter: 'ch01', snapshot }) });
+  const loaded = loadProgress(storage);
+  assert.equal(loaded.chapter, 'ch01');
+  assert.equal('prediction' in loaded.snapshot, false);
+});
+
+test('a prediction that is not a string makes the snapshot invalid', () => {
+  const raw = JSON.stringify({ version: 1, chapter: 'ch01', snapshot: { ...snapshot, prediction: 7 } });
+  const loaded = loadProgress(fakeStorage({ [PROGRESS_KEY]: raw }));
+  assert.equal(loaded.chapter, null);
+  assert.equal(loaded.snapshot, null);
+});
+
 test('stepOf maps each stage to its chapter step', () => {
   assert.equal(stepOf('read'), 1);
   assert.equal(stepOf('hypotheses'), 1);

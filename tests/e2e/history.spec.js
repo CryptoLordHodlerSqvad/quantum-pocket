@@ -49,3 +49,28 @@ test('history shows the prediction, the open problem and the next question', asy
   await expectNoAxeViolations(page);
   expectNoConsoleErrors(errors);
 });
+
+test('history: the prediction survives a reload', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await page.tap('#chapter-entry');
+  await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
+
+  await page.tap('#chapter-action');
+  await page.tap('.chapter-card[data-hypothesis="planck"] button');
+  await expectStage(page, 'predict');
+  await page.tap('[data-choice="line"]');
+  await expectStage(page, 'nature');
+  await advance(page, 20000);
+  await expectStage(page, 'verdict');
+  await page.tap('#chapter-action');
+  await expectStage(page, 'explore');
+  await page.tap('#chapter-action');
+  await expectStage(page, 'history');
+
+  await page.reload();
+  await page.tap('#chapter-entry');
+  await expectStage(page, 'history');
+  await expect(page.locator('#chapter-your-prediction')).toBeVisible();
+  expectNoConsoleErrors(errors);
+});
