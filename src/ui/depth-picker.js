@@ -57,7 +57,13 @@ export function createDepthPicker({
     heading.textContent = t('depth.choose');
     const note = element(doc, 'p', null, 'depth-note');
     note.textContent = t('depth.change');
-    group.append(heading, ...DEPTHS.map((depth) => card(depth)), note, soundToggle());
+    group.append(heading, ...DEPTHS.map((depth) => card(depth)), note);
+    return group;
+  }
+
+  function panelContent() {
+    const group = cards();
+    group.append(soundToggle());
     return group;
   }
 
@@ -72,7 +78,7 @@ export function createDepthPicker({
   function toggleSound() {
     soundOn = !soundOn;
     onSound(soundOn);
-    panel.replaceChildren(cards());
+    panel.replaceChildren(panelContent());
     panel.querySelector('#sound-toggle').focus();
   }
 
@@ -101,7 +107,7 @@ export function createDepthPicker({
   }
 
   function open() {
-    panel.replaceChildren(cards());
+    panel.replaceChildren(panelContent());
     panel.hidden = false;
     onOpen?.();
     panel.querySelector('[aria-pressed="true"]')?.focus();
