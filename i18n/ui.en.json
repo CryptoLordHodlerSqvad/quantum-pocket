@@ -77,7 +77,7 @@
   "explore.wien": "Wien's law, 1896",
   "explore.today": "{name}: as we would see it today",
   "explore.offScale": "Rayleigh and Jeans: off scale, above the graph",
-  "explore.peak": "Peak at {value} μm, {factor} times as high as the one at {reference} K",
+  "explore.peak": "Peak at {value} μm, {factor} times higher than at {reference} K",
   "explore.colourNote": "Colour, not brightness",
   "explore.challenges": "Challenges"
 }
