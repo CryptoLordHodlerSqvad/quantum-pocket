@@ -13,7 +13,7 @@ function sampleParams(lang, [minNm, maxNm]) {
   };
 }
 
-export function createDepthPicker({ doc, t, current, onChoose, visible, sample = null }) {
+export function createDepthPicker({ doc, t, current, onChoose, visible, sample = null, onOpen, onDismiss }) {
   const lang = doc.documentElement.lang;
   const params = sampleParams(lang, visible);
   const currentDepth = () => current() ?? DEPTHS[0];
@@ -63,13 +63,20 @@ export function createDepthPicker({ doc, t, current, onChoose, visible, sample =
   }
 
   function choose(depth) {
+    const wasOpen = !panel.hidden;
     onChoose(depth);
-    close();
+    if (wasOpen) dismiss();
+  }
+
+  function dismiss() {
+    if (onDismiss) onDismiss();
+    else close();
   }
 
   function open() {
     panel.replaceChildren(cards());
     panel.hidden = false;
+    onOpen?.();
     panel.querySelector('[aria-pressed="true"]')?.focus();
   }
 
@@ -80,10 +87,10 @@ export function createDepthPicker({ doc, t, current, onChoose, visible, sample =
   }
 
   panel.addEventListener('click', (event) => {
-    if (event.target === panel) close();
+    if (event.target === panel) dismiss();
   });
   doc.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !panel.hidden) close();
+    if (event.key === 'Escape' && !panel.hidden) dismiss();
   });
 
   return { cards, label: labelNode, panel, close };

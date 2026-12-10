@@ -8,16 +8,27 @@ import { resumeStage, stepOf } from '../state/progress.js';
 
 const STEP_TOTAL = 3;
 
-export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, visible, colours, onChange }) {
+export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, visible, colours, onChange, push }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
-  const picker = createDepthPicker({ doc, t, current: depth, onChoose: chooseDepth, visible, sample: { key: `${chapter.id}.depthSample` } });
+  const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
+  const picker = createDepthPicker({
+    doc,
+    t,
+    current: depth,
+    onChoose: chooseDepth,
+    visible,
+    sample: { key: `${chapter.id}.depthSample` },
+    onOpen,
+    onDismiss: () => history.back(),
+  });
   const total = chapter.experiment.temperatures.length;
 
   let stage = 'read';
   let hypothesis = null;
   let prediction = null;
   const tried = [];
+  let pushed = 0;
   const explore = createExplore({ doc, t, chapter, colours, onChange });
   const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict });
 
@@ -26,7 +37,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   heading.textContent = t(chapter.title.key);
   const bar = element(doc, 'div', null, 'chapter-bar');
   const stepLine = element(doc, 'p', 'chapter-step');
-  bar.append(stepLine, picker.label(), button(doc, t('action.back'), () => history.back()));
+  bar.append(stepLine, picker.label(), button(doc, t('action.back'), () => history.go(-(pushed + 1))));
   header.append(heading, bar);
   const stageBox = element(doc, 'div', 'chapter-stage');
   let onMain = () => goTo('hypotheses');
@@ -38,9 +49,19 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker };
   const handlers = { toHypotheses: () => goTo('hypotheses'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry };
 
-  function goTo(next) {
+  function pushEntry(state) {
+    push(state);
+    pushed += 1;
+  }
+
+  function show(next) {
     stage = next;
     render();
+  }
+
+  function goTo(next) {
+    pushEntry({ screen: 'chapter', stage: next });
+    show(next);
   }
 
   function onTest(id) {
@@ -64,13 +85,12 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
 
   function enterNature() {
     run.start(chosenHypothesis(), ghostHypothesis());
-    stage = 'nature';
-    render();
+    goTo('nature');
   }
 
   function enterVerdict(verdict) {
     if (!verdict.holds) tried.push(hypothesis);
-    goTo('verdict');
+    show('verdict');
   }
 
   function togglePause() {
@@ -120,6 +140,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
       stage = snapshot ? resumeStage(snapshot.stage) : 'read';
       hypothesis = snapshot?.hypothesis ?? null;
       prediction = stage === 'explore' || stage === 'history' ? (snapshot?.prediction ?? null) : null;
+      pushed = 0;
       tried.splice(0, tried.length, ...(snapshot?.tried ?? []));
       run.reset();
       if (snapshot) explore.restore(snapshot);
@@ -136,6 +157,12 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     refresh() {
       picker.label();
       render();
+    },
+    navigate(state) {
+      if (!state.panel) picker.close();
+      if (stage === 'nature' || stage === 'verdict') run.reset();
+      pushed = Math.max(0, pushed - 1);
+      show(resumeStage(state.stage ?? 'read'));
     },
     state() {
       const { points, paused, measured, verdict } = run.state();

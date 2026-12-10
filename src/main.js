@@ -1,5 +1,6 @@
 import { REVISION } from 'three';
 import { createShell } from './ui/shell.js';
+import { createNavigator } from './ui/navigation.js';
 import { useManualTime } from './ui/chapter-clock.js';
 import { trackButtonHeight } from './ui/button-reserve.js';
 import { registerServiceWorker } from './sw/register.js';
@@ -7,7 +8,7 @@ import { applyLang, pickLanguage } from './i18n/lang.js';
 import { loadDictionaries, loadJson, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
 import { loadSettings, saveSettings } from './state/settings.js';
-import { loadProgress, saveProgress, stepOf } from './state/progress.js';
+import { loadProgress, resumeStage, saveProgress, stepOf } from './state/progress.js';
 import { requestPersistence, safeStorage } from './state/storage.js';
 import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
@@ -75,6 +76,7 @@ async function start() {
       seed,
       depth: () => settings.depth,
       chooseDepth,
+      push: (state) => route.push(state),
       visible,
       colours,
       onChange: save,
@@ -105,8 +107,8 @@ async function start() {
     shell.setMainAction(t('action.lab'), () => openScreen('lab'));
   }
 
-  function openScreen(name, snapshot = null) {
-    history.pushState({ screen: name }, '');
+  function openScreen(name, snapshot = null, push = true) {
+    if (push) route.push(snapshot ? { screen: name, stage: resumeStage(snapshot.stage) } : { screen: name });
     current = name;
     screens[name].open(snapshot);
     menu.hidden = true;
@@ -139,9 +141,13 @@ async function start() {
     return entry;
   }
 
-  window.addEventListener('popstate', () => {
-    if (current) showShell();
-  });
+  function onState(state) {
+    if (!screens[state.screen]) return showShell();
+    if (state.screen === current) return screens[current].navigate?.(state);
+    openScreen(state.screen, null, false);
+  }
+  const route = createNavigator({ win: window, onState });
+  route.start({ screen: 'shell' });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) save();
   });
