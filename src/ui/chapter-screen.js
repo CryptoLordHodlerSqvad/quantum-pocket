@@ -15,7 +15,7 @@ function idleRun() {
 export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, visible, colours }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
-  const picker = createDepthPicker({ doc, t, current: depth, onChoose: chooseDepth, visible });
+  const picker = createDepthPicker({ doc, t, current: depth, onChoose: chooseDepth, visible, sample: { key: `${chapter.id}.depthSample` } });
   const { experiment } = chapter;
   const total = experiment.temperatures.length;
 
