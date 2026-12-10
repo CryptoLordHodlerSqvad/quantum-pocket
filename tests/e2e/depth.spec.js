@@ -106,3 +106,15 @@ test('the qubit screen follows the depth chosen in the chapter', async ({ page }
   await expect(page.locator('#qubit-explain')).toHaveText(ui['qubit.explain'].researcher);
   expectNoConsoleErrors(errors);
 });
+
+test('the depth cards of chapter 1 show its own sample sentences', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  const lang = await openChapter(page);
+  const texts = chapterTexts(lang);
+
+  await expect(page.locator('.depth-card')).toHaveCount(3);
+  await expect(page.locator('.depth-card').first()).toContainText(texts['ch01.depthSample'].explorer);
+  await expect(page.locator('.depth-card').nth(2)).toContainText(texts['ch01.depthSample'].researcher);
+  expectNoConsoleErrors(errors);
+});
