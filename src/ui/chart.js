@@ -1,9 +1,16 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const MARGIN = { left: 32, bottom: 32, top: 8, right: 8 };
+const MARGIN = { left: 48, bottom: 44, top: 8, right: 8 };
 const POINT_RADIUS = 4;
+const TICK_LENGTH = 4;
 
 export function scale([d0, d1], [r0, r1]) {
   return (v) => r0 + ((v - d0) * (r1 - r0)) / (d1 - d0);
+}
+
+export function niceTicks(min, max, step) {
+  const ticks = [];
+  for (let k = Math.ceil(min / step); k * step <= max; k += 1) ticks.push(k * step);
+  return ticks;
 }
 
 function clamp(value, [min, max]) {
@@ -22,6 +29,36 @@ function labelText(doc, text, attributes) {
   return node;
 }
 
+function xTick(doc, x, bottom, label) {
+  const group = svgElement(doc, 'g');
+  group.append(
+    svgElement(doc, 'line', {
+      x1: x,
+      y1: bottom,
+      x2: x,
+      y2: bottom + TICK_LENGTH,
+      class: 'chart-axis',
+    }),
+    labelText(doc, label, { x, y: bottom + 14, 'text-anchor': 'middle', class: 'chart-tick' }),
+  );
+  return group;
+}
+
+function yTick(doc, left, y, label) {
+  const group = svgElement(doc, 'g');
+  group.append(
+    svgElement(doc, 'line', {
+      x1: left - TICK_LENGTH,
+      y1: y,
+      x2: left,
+      y2: y,
+      class: 'chart-axis',
+    }),
+    labelText(doc, label, { x: left - 6, y: y + 4, 'text-anchor': 'end', class: 'chart-tick' }),
+  );
+  return group;
+}
+
 export function createChart({
   doc,
   x: [x0, x1],
@@ -29,6 +66,8 @@ export function createChart({
   width = 320,
   height = 200,
   labels = null,
+  ticks = { x: [], y: [] },
+  reference = null,
   className = 'chart',
 }) {
   const plot = {
@@ -68,11 +107,26 @@ export function createChart({
       class: 'chart-axis',
     }),
   );
+  element.append(
+    ...ticks.x.map(({ value, label }) => xTick(doc, toX(value), plot.bottom, label)),
+    ...ticks.y.map(({ value, label }) => yTick(doc, plot.left, toY(value), label)),
+  );
+  if (reference !== null) {
+    element.append(
+      svgElement(doc, 'line', {
+        x1: plot.left,
+        y1: toY(reference),
+        x2: plot.right,
+        y2: toY(reference),
+        class: 'chart-reference',
+      }),
+    );
+  }
   if (labels) {
     element.append(
       labelText(doc, labels.x, {
         x: (plot.left + plot.right) / 2,
-        y: height - 8,
+        y: height - 4,
         'text-anchor': 'middle',
       }),
       labelText(doc, labels.y, {
