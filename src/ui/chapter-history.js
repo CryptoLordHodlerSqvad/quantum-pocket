@@ -1,0 +1,70 @@
+import { element, text } from './chapter-views.js';
+
+export function historyView({ doc, t, chapter, prediction }) {
+  const view = element(doc, 'div');
+  view.append(thenSection(doc, t, chapter, prediction));
+  view.append(...chapter.history.map((item) => entry(doc, t, 'article', 'chapter-history', item)));
+  const heading = element(doc, 'h2');
+  heading.textContent = t('chapter.anecdotes');
+  view.append(heading, ...chapter.anecdotes.map((anecdote) => anecdoteNode(doc, t, anecdote)));
+  view.append(openSection(doc, t, chapter));
+  return view;
+}
+
+function entry(doc, t, tag, className, item) {
+  const node = element(doc, tag, null, className);
+  const body = element(doc, 'p');
+  body.textContent = text(t, item);
+  const source = element(doc, 'p', null, 'chapter-source');
+  source.textContent = t('chapter.source', { params: { source: item.source } });
+  node.append(body, source);
+  return node;
+}
+
+function anecdoteNode(doc, t, anecdote) {
+  const node = entry(doc, t, 'article', 'chapter-anecdote', anecdote);
+  if (anecdote.grade === 'told') node.append(note(doc, t('chapter.told')));
+  if (anecdote.translation) node.append(note(doc, t('chapter.translated')));
+  return node;
+}
+
+function note(doc, label) {
+  const node = element(doc, 'p', null, 'chapter-note');
+  node.textContent = label;
+  return node;
+}
+
+function thenSection(doc, t, chapter, prediction) {
+  const section = element(doc, 'section', null, 'chapter-then');
+  const heading = element(doc, 'h2');
+  heading.textContent = t('chapter.thenTitle');
+  section.append(heading);
+  const choice = chapter.prediction.choices.find((c) => c.id === prediction);
+  if (choice) section.append(predictionNote(doc, t, choice));
+  section.append(...chapter.then.map((item) => entry(doc, t, 'article', 'chapter-then-item', item)));
+  return section;
+}
+
+function predictionNote(doc, t, choice) {
+  const node = element(doc, 'p', 'chapter-your-prediction');
+  node.textContent = t('chapter.prediction', { params: { choice: t(choice.key) } });
+  return node;
+}
+
+function openSection(doc, t, chapter) {
+  const section = element(doc, 'section', null, 'chapter-open');
+  const heading = element(doc, 'h2');
+  heading.textContent = t('chapter.openProblem');
+  const item = entry(doc, t, 'article', 'chapter-open-item', chapter.openProblem);
+  if (chapter.openProblem.translation) item.append(note(doc, t('chapter.translated')));
+  const next = element(doc, 'h3', 'chapter-next');
+  next.textContent = t(chapter.nextQuestion.key);
+  const forward = element(doc, 'button', 'chapter-forward');
+  forward.type = 'button';
+  forward.disabled = true;
+  forward.textContent = t('action.forward');
+  const soon = element(doc, 'p');
+  soon.textContent = t('chapter.comingSoon');
+  section.append(heading, item, next, forward, soon);
+  return section;
+}

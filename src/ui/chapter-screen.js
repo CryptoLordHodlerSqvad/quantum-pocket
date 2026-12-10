@@ -1,5 +1,5 @@
 import { element, button, readView, hypothesesView, predictView } from './chapter-views.js';
-import { historyView } from './chapter-result.js';
+import { historyView } from './chapter-history.js';
 import { createRun } from './chapter-run.js';
 import { createDepthPicker } from './depth-picker.js';
 import { mainActionFor } from './chapter-actions.js';
@@ -103,7 +103,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     if (stage === 'predict') return predictView(context);
     if (stage === 'nature' || stage === 'verdict') return run.view();
     if (stage === 'explore') return explore.view();
-    return historyView({ doc, t, chapter });
+    return historyView({ doc, t, chapter, prediction });
   }
 
   function updateMain() {
