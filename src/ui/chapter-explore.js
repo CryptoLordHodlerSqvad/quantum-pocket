@@ -151,7 +151,7 @@ export function createExplore({ doc, t, chapter, colours, onChange }) {
     return typeof value === 'number' && value >= explore.min && value <= explore.max;
   }
 
-  function restore({ temperature: saved, challenges }) {
+  function restore({ temperature: saved, challenges = [] }) {
     if (inRange(saved)) temperature = saved;
     for (const id of challenges.filter((c) => known.has(c))) done.add(id);
   }

@@ -141,10 +141,17 @@ async function start() {
     return entry;
   }
 
+  function chapterSnapshot(state) {
+    const saved = savedChapter();
+    const stage = resumeStage(state.stage ?? 'read');
+    return saved ? { ...saved, stage } : state.stage ? { stage } : null;
+  }
+
   function onState(state) {
     if (!screens[state.screen]) return showShell();
     if (state.screen === current) return screens[current].navigate?.(state);
-    openScreen(state.screen, null, false);
+    const snapshot = state.screen === 'chapter' ? chapterSnapshot(state) : null;
+    openScreen(state.screen, snapshot, false);
   }
   const route = createNavigator({ win: window, onState });
   route.start({ screen: 'shell' });

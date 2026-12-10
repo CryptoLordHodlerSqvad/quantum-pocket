@@ -7,3 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 major when an old save no longer loads.
 
 ## [Unreleased]
+
+### Fixed
+
+- Browser Forward into a closed chapter opens at the entry's stage with saved progress (#157).
