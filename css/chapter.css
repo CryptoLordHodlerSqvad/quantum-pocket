@@ -24,14 +24,14 @@
 
 #chapter-cards {
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .chapter-card {
-  flex: 0 0 85%;
-  scroll-snap-align: center;
+  border: 1px solid #000;
+  border-radius: 8px;
+  padding: 12px;
 }
 
 .chart {
