@@ -119,3 +119,30 @@ test('explore peak: two significant digits for the factor, two decimals for the 
   await expect(peak).toContainText(/6[.,\s\u00a0]?564\b/);
   expectNoConsoleErrors(errors);
 });
+
+test('explore legend and y label: Rayleigh-Jeans is dotted, the y label sits inside the chart', async ({
+  page,
+}) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await reachExplore(page);
+
+  const curve = page.locator('polyline[data-curve="rayleighJeans"]');
+  const dash = await curve.evaluate((node) => getComputedStyle(node).strokeDasharray);
+  expect(dash).not.toBe('none');
+
+  const legendTop = await page
+    .locator('.legend-today')
+    .evaluate((node) => getComputedStyle(node, '::before').borderTopStyle);
+  expect(legendTop).toBe('dotted');
+
+  const yLabel = page.locator('#chapter-explore svg text[x="0"][y="14"]');
+  await expect(yLabel).toHaveCount(1);
+  expect(await yLabel.getAttribute('transform')).toBeNull();
+  const top = await yLabel.evaluate((node) => {
+    const svg = node.ownerSVGElement.getBoundingClientRect();
+    return node.getBoundingClientRect().top - svg.top;
+  });
+  expect(top).toBeGreaterThanOrEqual(0);
+  expectNoConsoleErrors(errors);
+});

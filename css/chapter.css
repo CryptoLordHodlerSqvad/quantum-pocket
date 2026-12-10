@@ -79,13 +79,6 @@
   fill: none;
 }
 
-.curve-today {
-  stroke: #c05000;
-  stroke-width: 2;
-  stroke-dasharray: 2 2;
-  fill: none;
-}
-
 #explore-colour {
   height: 64px;
   width: 100%;
