@@ -6,7 +6,7 @@ export function experimentSpec(bench, chapter) {
   const placedInstruments = placed.map((id) => chapter.instruments.find((item) => item.id === id));
   return {
     ready,
-    suitable: ready && placedInstruments.every((instrument) => instrument.right === true),
+    suitable: ready && placedInstruments.every((instrument) => instrument?.right === true),
     instruments: placed,
     experiment: ready ? chapter.experiment : null,
   };

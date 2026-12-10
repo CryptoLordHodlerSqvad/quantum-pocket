@@ -20,6 +20,7 @@
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
+  padding-top: 16px;
 }
 
 #chapter h1,
@@ -182,4 +183,10 @@
   margin-bottom: 8px;
   font: inherit;
   text-align: left;
+}
+
+.chapter-choice .chart-thumb {
+  max-width: none;
+  width: 100%;
+  align-self: center;
 }
