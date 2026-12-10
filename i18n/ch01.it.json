@@ -81,7 +81,7 @@
   "ch01.challenge.sun": "Scalda il corpo nero quanto la superficie del Sole.",
   "ch01.depthSample": {
     "explorer": "Più scaldi un corpo, più luce emette, e il suo colore passa dal rosso al bianco.",
-    "enthusiast": "Scaldando un corpo il picco del suo spettro si sposta: lunghezza d'onda del picco per temperatura resta costante.",
-    "researcher": "La densità spettrale segue la legge di Planck: cubo della frequenza diviso per l'esponenziale di hν/kT meno uno."
+    "enthusiast": "Scaldando un corpo nero il picco del suo spettro si sposta verso lunghezze d'onda più corte: il prodotto tra lunghezza d'onda del picco e temperatura resta costante.",
+    "researcher": "La densità spettrale è proporzionale, per la legge di Planck, al cubo della frequenza diviso per l'esponenziale di hν/kT diminuito di uno."
   }
 }
