@@ -68,18 +68,9 @@ function hypothesisCard(context, hypothesis) {
   const body = element(doc, 'p');
   const params = { ...(hypothesis.params ?? {}), formula: formulaText(chapter, hypothesis.formula) };
   body.textContent = t(hypothesis.key, { params });
-  const more = moreButton({
-    doc,
-    t,
-    paragraph: body,
-    key: hypothesis.key,
-    params,
-    depth: context.depth(),
-    source: hypothesis.source,
-  });
   const source = element(doc, 'p', null, 'chapter-source');
   source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
-  card.append(title, body, more, curveThumb(doc, chapter, hypothesis), source);
+  card.append(title, body, curveThumb(doc, chapter, hypothesis), source);
   if (discarded) {
     const stamp = element(doc, 'p', null, 'chapter-stamp');
     stamp.textContent = t('chapter.notHolds');
