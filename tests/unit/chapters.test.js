@@ -23,7 +23,7 @@ const validChapter = () => ({
   title: item('ch99.title'),
   intro: item('ch99.intro'),
   problem: item('ch99.problem'),
-  instruments: [{ ...item('ch99.instrument'), id: 'i1', right: true }],
+  instruments: [{ ...item('ch99.instrument'), id: 'i1', slot: 'source', right: true }],
   hypotheses: [
     { ...item('ch99.h1'), id: 'h1', person: 'A', year: 1900, formula: 'E = h f' },
     { ...item('ch99.h2'), id: 'h2', person: 'B', year: 1901, formula: 'E = 0' },
@@ -179,4 +179,12 @@ describe('loadChapter', () => {
     await assert.rejects(loadChapter('../x', fetchFn), RangeError);
     assert.equal(requests.length, 0);
   });
+});
+
+test('an unknown slot and a missing slot are both reported', () => {
+  const problems = mutate((c) => {
+    c.instruments[0].slot = 'roof';
+    c.instruments.push({ ...c.instruments[0], id: 'i2', slot: undefined });
+  });
+  assert.deepEqual(problems, ['instruments[0].slot: invalid "roof"', 'instruments[1].slot: missing']);
 });

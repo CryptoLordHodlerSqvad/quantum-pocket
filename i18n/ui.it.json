@@ -90,5 +90,13 @@
   "action.forward": "Avanti nel tempo",
   "chapter.comingSoon": "Il prossimo capitolo arriva presto.",
   "settings.soundOn": "Suono acceso",
-  "settings.soundOff": "Suono spento"
+  "settings.soundOff": "Suono spento",
+  "action.ready": "Pronto",
+  "bench.notReady": "Monta sorgente e rivelatore",
+  "bench.hint": "Tocca uno strumento, poi il posto illuminato sul banco.",
+  "bench.drawer": "Strumenti dell'epoca",
+  "bench.slot.source": "Sorgente",
+  "bench.slot.detector": "Rivelatore",
+  "bench.placed": "Sul banco, {slot}: {instrument}.",
+  "bench.removed": "Tornato nel cassetto: {instrument}."
 }

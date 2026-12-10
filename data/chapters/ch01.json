@@ -23,6 +23,7 @@
   "instruments": [
     {
       "id": "cavity",
+      "slot": "source",
       "key": "ch01.instrument.cavity",
       "right": true,
       "source": "Lummer & Kurlbaum, Verh. Phys. Ges. Berlin 17, 106 (1898); Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
@@ -30,6 +31,7 @@
     },
     {
       "id": "thermopile",
+      "slot": "detector",
       "key": "ch01.instrument.thermopile",
       "right": true,
       "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",

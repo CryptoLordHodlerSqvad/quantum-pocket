@@ -64,7 +64,11 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore sceglie l'ipotesi da mettere alla prova e monta l'esperimento su un banco in 3D, trascinando e ruotando gli strumenti dell'epoca."
+        description: "Il giocatore sceglie l'ipotesi da mettere alla prova e monta l'esperimento su un banco in 3D, trascinando e ruotando gli strumenti dell'epoca. #28 prima fetta: tappa bench fra hypotheses e predict, a tocchi in DOM; modello puro src/game/bench.js (posti fissi, campo slot, serializzabile) e src/game/experiment-spec.js. 3D, rotazioni e strumenti inutili: #29 e issue del resto."
+        files:
+          - { path: src/game/bench.js, optional: true }
+          - { path: src/game/experiment-spec.js, optional: true }
+          - { path: src/ui/chapter-bench.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
@@ -101,7 +105,7 @@ layers:
         label: Progressi
         runtime: telefono
         status: planned
-        description: "Profondità (src/state/settings.js, #25) e avanzamento (src/state/progress.js, #22) in localStorage con versione: salvati a ogni tappa, su visibilitychange e pagehide; «Riprendi» dal guscio; una prova a metà riparte da «prevedi». Se lo storage manca o è bloccato il gioco funziona lo stesso e riparte dal primo."
+        description: "Profondità (src/state/settings.js, #25) e avanzamento (src/state/progress.js, #22) in localStorage con versione: salvati a ogni tappa, su visibilitychange e pagehide; #28: il banco montato sta nello snapshot (campo bench); «Riprendi» dal guscio; una prova a metà riparte da «prevedi». Se lo storage manca o è bloccato il gioco funziona lo stesso e riparte dal primo."
         files:
           - { path: src/state/settings.js, optional: true }
           - { path: src/state/progress.js, optional: true }

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { assembleBench } from './helpers/bench.js';
 import {
   expectNoConsoleErrors,
   trackConsoleErrors,
@@ -26,8 +27,11 @@ test('Back walks through the chapter stages before leaving it', async ({ page })
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
   await page.tap('.chapter-card[data-hypothesis="wien"] button');
-  await expectStage(page, 'predict');
+  await expectStage(page, 'bench');
+  await assembleBench(page);
 
+  await page.goBack();
+  await expectStage(page, 'bench');
   await page.goBack();
   await expectStage(page, 'hypotheses');
   await page.goBack();
@@ -44,7 +48,8 @@ test('Forward into the chapter reopens it at the entry stage', async ({ page }) 
   await openChapter(page);
   await page.tap('#chapter-action');
   await page.tap('.chapter-card[data-hypothesis="wien"] button');
-  await expectStage(page, 'predict');
+  await expectStage(page, 'bench');
+  await assembleBench(page);
 
   await page.locator('.chapter-bar > button:last-child').tap();
   await expect.poll(async () => (await screen(page)).screen).toBe('shell');
@@ -83,7 +88,8 @@ test('Back during the measurement stops the run; a resumed chapter keeps its sta
   await openChapter(page);
   await page.tap('#chapter-action');
   await page.tap('.chapter-card[data-hypothesis="wien"] button');
-  await expectStage(page, 'predict');
+  await expectStage(page, 'bench');
+  await assembleBench(page);
   await page.tap('.chapter-choice[data-choice="flat"]');
   await expectStage(page, 'nature');
 

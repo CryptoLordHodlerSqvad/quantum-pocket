@@ -1,5 +1,8 @@
-export function mainActionFor(stage, run, handlers) {
+export function mainActionFor(stage, run, handlers, benchReady = false) {
   if (stage === 'read') return { key: 'action.known', handler: handlers.toHypotheses };
+  if (stage === 'bench') {
+    return { key: benchReady ? 'action.ready' : 'bench.notReady', handler: handlers.toPredict, disabled: !benchReady };
+  }
   if (stage === 'nature') {
     return { key: run.paused ? 'action.resume' : 'action.pause', handler: handlers.togglePause };
   }

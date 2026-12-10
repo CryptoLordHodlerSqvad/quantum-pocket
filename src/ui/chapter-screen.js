@@ -4,6 +4,7 @@ import { createRun } from './chapter-run.js';
 import { createDepthPicker } from './depth-picker.js';
 import { mainActionFor } from './chapter-actions.js';
 import { createExplore } from './chapter-explore.js';
+import { createBenchView } from './chapter-bench.js';
 import { resumeStage, stepOf } from '../state/progress.js';
 
 const STEP_TOTAL = 3;
@@ -34,6 +35,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   let pushed = 0;
   const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound });
   const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
+  const bench = createBenchView({ doc, t, chapter, sound, onChange: () => { updateMain(); onChange(); } });
 
   const header = element(doc, 'header', null, 'chapter-header');
   const heading = element(doc, 'h1');
@@ -50,7 +52,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   doc.getElementById('app').append(section);
 
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker };
-  const handlers = { toHypotheses: () => goTo('hypotheses'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry };
+  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry };
 
   function pushEntry(state) {
     push(state);
@@ -69,7 +71,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
 
   function onTest(id) {
     hypothesis = id;
-    goTo('predict');
+    goTo('bench');
   }
 
   function onPick(id) {
@@ -123,6 +125,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   function stageView() {
     if (stage === 'read') return readView(context);
     if (stage === 'hypotheses') return hypothesesView(context);
+    if (stage === 'bench') return bench.view();
     if (stage === 'predict') return predictView(context);
     if (stage === 'nature' || stage === 'verdict') return run.view();
     if (stage === 'explore') return explore.view();
@@ -130,10 +133,11 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   }
 
   function updateMain() {
-    const action = mainActionFor(stage, run.state(), handlers);
+    const action = mainActionFor(stage, run.state(), handlers, bench.ready());
     mainAction.hidden = !action;
     if (action) {
       mainAction.textContent = t(action.key);
+      mainAction.disabled = Boolean(action.disabled);
       onMain = action.handler;
     }
   }
@@ -147,11 +151,12 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
       tried.splice(0, tried.length, ...(snapshot?.tried ?? []));
       run.reset();
       if (snapshot) explore.restore(snapshot);
+      bench.restore(snapshot);
       render();
       section.hidden = false;
     },
     snapshot() {
-      return { stage, hypothesis, prediction, tried: [...tried], ...explore.snapshot() };
+      return { stage, hypothesis, prediction, tried: [...tried], ...explore.snapshot(), ...bench.snapshot() };
     },
     close() {
       picker.close();
@@ -181,6 +186,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
         measured,
         verdict,
         explore: explore.state(),
+        bench: bench.state(),
       };
     },
     advance: run.advance,

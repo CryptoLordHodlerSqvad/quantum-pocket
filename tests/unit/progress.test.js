@@ -103,3 +103,32 @@ test('stepOf maps each stage to its chapter step', () => {
   assert.equal(stepOf('explore'), 3);
   assert.equal(stepOf('history'), 3);
 });
+
+test('stepOf and resumeStage know the bench stage', () => {
+  assert.equal(stepOf('bench'), 2);
+  assert.equal(resumeStage('bench'), 'bench');
+});
+
+test('the bench survives a round trip', () => {
+  const storage = fakeStorage();
+  const benched = { ...snapshot, stage: 'bench', bench: { source: 'cavity' } };
+  saveProgress(storage, 'ch01', benched);
+  assert.deepEqual(loadProgress(storage).snapshot, benched);
+});
+
+test('a snapshot saved before the bench key loads without a bench key', () => {
+  const storage = fakeStorage({ [PROGRESS_KEY]: JSON.stringify({ version: 1, chapter: 'ch01', snapshot }) });
+  const loaded = loadProgress(storage);
+  assert.equal(loaded.chapter, 'ch01');
+  assert.equal('bench' in loaded.snapshot, false);
+});
+
+test('a bench that is not an object of strings makes the snapshot invalid', () => {
+  const cases = ['x', null, ['a'], { source: 3 }];
+  for (const bench of cases) {
+    const raw = JSON.stringify({ version: 1, chapter: 'ch01', snapshot: { ...snapshot, bench } });
+    const loaded = loadProgress(fakeStorage({ [PROGRESS_KEY]: raw }));
+    assert.equal(loaded.chapter, null, JSON.stringify(bench));
+    assert.equal(loaded.snapshot, null, JSON.stringify(bench));
+  }
+});

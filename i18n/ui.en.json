@@ -90,5 +90,13 @@
   "action.forward": "Forward in time",
   "chapter.comingSoon": "The next chapter is coming soon.",
   "settings.soundOn": "Sound on",
-  "settings.soundOff": "Sound off"
+  "settings.soundOff": "Sound off",
+  "action.ready": "Ready",
+  "bench.notReady": "Mount a source and a detector",
+  "bench.hint": "Tap an instrument, then the lit place on the bench.",
+  "bench.drawer": "Instruments of the time",
+  "bench.slot.source": "Source",
+  "bench.slot.detector": "Detector",
+  "bench.placed": "On the bench, {slot}: {instrument}.",
+  "bench.removed": "Back in the drawer: {instrument}."
 }

@@ -1,0 +1,135 @@
+import { element } from './chapter-views.js';
+import { railSlots, canPlace, place, removeInstrument, slotOf, isReady, restoreBench } from '../game/bench.js';
+
+export function createBenchView({ doc, t, chapter, sound, onChange }) {
+  const { instruments } = chapter;
+  const root = element(doc, 'div', null, 'chapter-bench');
+  let bench = {};
+  let selected = null;
+  let hinted = null;
+  let message = '';
+
+  const byId = (id) => instruments.find((item) => item.id === id);
+  const nameOf = (item) => t(item.key);
+  const slotName = (slot) => t(`bench.slot.${slot}`);
+
+  function slotButton(slot) {
+    const mounted = byId(bench[slot]);
+    const picked = byId(selected);
+    const node = element(doc, 'button', null, 'bench-slot');
+    node.type = 'button';
+    node.dataset.slot = slot;
+    node.classList.toggle('lit', Boolean(picked && canPlace(picked, slot)));
+    node.classList.toggle('disabled', Boolean(picked && !canPlace(picked, slot)));
+    const name = element(doc, 'span', null, 'bench-slot-name');
+    name.textContent = mounted ? nameOf(mounted) : '';
+    const label = element(doc, 'span', null, 'bench-slot-label');
+    label.textContent = slotName(slot);
+    node.append(name, label);
+    node.addEventListener('click', () => tapSlot(slot));
+    return node;
+  }
+
+  function rail() {
+    const list = element(doc, 'ol', 'bench-rail');
+    list.append(
+      ...railSlots(instruments).map((slot) => {
+        const item = element(doc, 'li');
+        item.append(slotButton(slot));
+        return item;
+      }),
+    );
+    return list;
+  }
+
+  function toolButton(item) {
+    const node = element(doc, 'button', null, 'bench-tool');
+    node.type = 'button';
+    node.dataset.instrument = item.id;
+    node.setAttribute('aria-pressed', String(selected === item.id));
+    node.classList.toggle('hint', hinted === item.id);
+    node.textContent = nameOf(item);
+    node.addEventListener('click', () => tapTool(item.id));
+    return node;
+  }
+
+  function drawer() {
+    const node = element(doc, 'div', 'bench-drawer');
+    node.append(
+      ...instruments.map((item) =>
+        slotOf(bench, item.id) ? element(doc, 'span', null, 'bench-tool-gap') : toolButton(item),
+      ),
+    );
+    return node;
+  }
+
+  function status() {
+    const node = element(doc, 'p', 'bench-status');
+    node.setAttribute('aria-live', 'polite');
+    node.textContent = message;
+    return node;
+  }
+
+  function draw() {
+    const hint = element(doc, 'p', null, 'bench-hint');
+    hint.textContent = t('bench.hint');
+    const drawerTitle = element(doc, 'h2', null, 'bench-drawer-title');
+    drawerTitle.textContent = t('bench.drawer');
+    root.replaceChildren(hint, rail(), drawerTitle, drawer(), status());
+  }
+
+  function update() {
+    draw();
+    onChange();
+  }
+
+  function tapTool(id) {
+    selected = selected === id ? null : id;
+    hinted = null;
+    update();
+  }
+
+  function tapSlot(slot) {
+    const picked = byId(selected);
+    if (picked) placeSelected(picked, slot);
+    else if (byId(bench[slot])) takeOut(slot);
+    else hinted = instruments.find((item) => item.slot === slot)?.id ?? null;
+    update();
+  }
+
+  function placeSelected(picked, slot) {
+    if (!canPlace(picked, slot)) return;
+    bench = place(bench, picked, slot);
+    selected = null;
+    sound.tick(0.5);
+    message = t('bench.placed', { params: { slot: slotName(slot), instrument: nameOf(picked) } });
+  }
+
+  function takeOut(slot) {
+    const item = byId(bench[slot]);
+    bench = removeInstrument(bench, item.id);
+    message = t('bench.removed', { params: { instrument: nameOf(item) } });
+  }
+
+  return Object.freeze({
+    view() {
+      draw();
+      return root;
+    },
+    ready() {
+      return isReady(bench);
+    },
+    state() {
+      return { slots: { ...bench }, selected, ready: isReady(bench) };
+    },
+    snapshot() {
+      return { bench: { ...bench } };
+    },
+    restore(snapshot) {
+      bench = restoreBench(snapshot?.bench, instruments);
+      selected = null;
+      hinted = null;
+      message = '';
+    },
+  });
+}

@@ -1,3 +1,5 @@
+import { SLOTS } from '../game/bench.js';
+
 export const GRADES = Object.freeze(['documented', 'told']);
 export const VIEWS = Object.freeze(['then', 'today']);
 
@@ -9,6 +11,7 @@ const isBoolean = (value) => typeof value === 'boolean';
 const isGrade = (value) => GRADES.includes(value);
 const isView = (value) => VIEWS.includes(value);
 const isChapterId = (value) => isText(value) && CHAPTER_ID.test(value);
+const isSlot = (value) => SLOTS.includes(value);
 
 function check(path, value, isValid) {
   if (isValid(value)) return [];
@@ -52,6 +55,7 @@ function checkInstrument(path, instrument) {
   return [
     ...checkItem(path, instrument),
     ...check(`${path}.right`, at(instrument).right, isBoolean),
+    ...check(`${path}.slot`, at(instrument).slot, isSlot),
   ];
 }
 

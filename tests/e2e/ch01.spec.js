@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { assembleBench } from './helpers/bench.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import {
   expectNoConsoleErrors,
@@ -27,7 +28,8 @@ async function openChapter(page) {
 
 async function testHypothesis(page, id) {
   await page.tap(`.chapter-card[data-hypothesis="${id}"] button`);
-  await expectStage(page, 'predict');
+  await expectStage(page, 'bench');
+  await assembleBench(page);
 }
 
 async function pickChoice(page, id) {

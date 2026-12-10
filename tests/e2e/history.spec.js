@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
+import { assembleBench } from './helpers/bench.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 
@@ -30,7 +31,8 @@ test('history shows the prediction, the open problem and the next question', asy
 
   await page.tap('#chapter-action');
   await page.tap('.chapter-card[data-hypothesis="planck"] button');
-  await expectStage(page, 'predict');
+  await expectStage(page, 'bench');
+  await assembleBench(page);
   await page.tap('[data-choice="line"]');
   await expectStage(page, 'nature');
   await advance(page, 20000);
@@ -58,7 +60,8 @@ test('history: the prediction survives a reload', async ({ page }) => {
 
   await page.tap('#chapter-action');
   await page.tap('.chapter-card[data-hypothesis="planck"] button');
-  await expectStage(page, 'predict');
+  await expectStage(page, 'bench');
+  await assembleBench(page);
   await page.tap('[data-choice="line"]');
   await expectStage(page, 'nature');
   await advance(page, 20000);

@@ -16,7 +16,7 @@ const validChapter = () => ({
   title: item('ch99.title'),
   intro: item('ch99.intro'),
   problem: item('ch99.problem'),
-  instruments: [{ ...item('ch99.instrument'), id: 'i1', right: true }],
+  instruments: [{ ...item('ch99.instrument'), id: 'i1', slot: 'source', right: true }],
   hypotheses: [
     { ...item('ch99.h1'), id: 'h1', person: 'A', year: 1900, formula: 'e1' },
     { ...item('ch99.h2'), id: 'h2', person: 'B', year: 1901, formula: 'e1' },
