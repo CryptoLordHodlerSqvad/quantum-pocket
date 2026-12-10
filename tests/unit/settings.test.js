@@ -52,3 +52,30 @@ test('throwing storage never throws and reports failure', () => {
   assert.equal(loadSettings(throwingStorage).depth, null);
   assert.equal(saveSettings(throwingStorage, { depth: 'explorer' }), false);
 });
+
+test('sound false survives a round trip', () => {
+  const storage = fakeStorage();
+  assert.equal(saveSettings(storage, { depth: 'explorer', sound: false }), true);
+  assert.equal(loadSettings(storage).sound, false);
+});
+
+test('an old object without the sound key loads with sound on', () => {
+  const raw = '{"version":1,"depth":"explorer"}';
+  const loaded = loadSettings(fakeStorage({ [SETTINGS_KEY]: raw }));
+  assert.equal(loaded.sound, true);
+  assert.equal(loaded.depth, 'explorer');
+});
+
+test('sound survives when depth is not chosen yet', () => {
+  const raw = '{"version":1,"depth":null,"sound":false}';
+  const loaded = loadSettings(fakeStorage({ [SETTINGS_KEY]: raw }));
+  assert.equal(loaded.depth, null);
+  assert.equal(loaded.sound, false);
+});
+
+test('an unknown depth resets only depth and keeps sound', () => {
+  const raw = '{"version":1,"depth":"wizard","sound":false}';
+  const loaded = loadSettings(fakeStorage({ [SETTINGS_KEY]: raw }));
+  assert.equal(loaded.depth, null);
+  assert.equal(loaded.sound, false);
+});

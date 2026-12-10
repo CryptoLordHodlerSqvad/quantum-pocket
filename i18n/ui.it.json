@@ -88,5 +88,7 @@
   "chapter.thenTitle": "Le previsioni",
   "chapter.openProblem": "Il problema aperto",
   "action.forward": "Avanti nel tempo",
-  "chapter.comingSoon": "Il prossimo capitolo arriva presto."
+  "chapter.comingSoon": "Il prossimo capitolo arriva presto.",
+  "settings.soundOn": "Suono acceso",
+  "settings.soundOff": "Suono spento"
 }

@@ -13,10 +13,22 @@ function sampleParams(lang, [minNm, maxNm]) {
   };
 }
 
-export function createDepthPicker({ doc, t, current, onChoose, visible, sample = null, onOpen, onDismiss }) {
+export function createDepthPicker({
+  doc,
+  t,
+  current,
+  onChoose,
+  soundOn: initialSoundOn = true,
+  onSound,
+  visible,
+  sample = null,
+  onOpen,
+  onDismiss,
+}) {
   const lang = doc.documentElement.lang;
   const params = sampleParams(lang, visible);
   const currentDepth = () => current() ?? DEPTHS[0];
+  let soundOn = initialSoundOn;
 
   function sampleText(depth) {
     if (sample) return t(sample.key, { depth, params: sample.params ?? {} });
@@ -49,6 +61,27 @@ export function createDepthPicker({ doc, t, current, onChoose, visible, sample =
     return group;
   }
 
+  function panelContent() {
+    const group = cards();
+    group.append(soundToggle());
+    return group;
+  }
+
+  function soundToggle() {
+    const key = soundOn ? 'settings.soundOn' : 'settings.soundOff';
+    const node = button(doc, t(key), toggleSound);
+    node.id = 'sound-toggle';
+    node.setAttribute('aria-pressed', String(soundOn));
+    return node;
+  }
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    onSound(soundOn);
+    panel.replaceChildren(panelContent());
+    panel.querySelector('#sound-toggle').focus();
+  }
+
   function card(depth) {
     const node = button(doc, '', () => choose(depth));
     node.className = 'depth-card';
@@ -74,7 +107,7 @@ export function createDepthPicker({ doc, t, current, onChoose, visible, sample =
   }
 
   function open() {
-    panel.replaceChildren(cards());
+    panel.replaceChildren(panelContent());
     panel.hidden = false;
     onOpen?.();
     panel.querySelector('[aria-pressed="true"]')?.focus();
