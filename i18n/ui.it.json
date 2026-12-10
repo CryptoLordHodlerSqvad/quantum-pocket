@@ -77,7 +77,7 @@
   "explore.wien": "Legge di Wien, 1896",
   "explore.today": "{name}: come la vedremmo oggi",
   "explore.offScale": "Rayleigh e Jeans: fuori scala, sopra il grafico",
-  "explore.peak": "Picco a {value} μm, {factor} volte quello a {reference} K",
+  "explore.peak": "Picco a {value} μm, alto {factor} volte quello a {reference} K",
   "explore.colourNote": "Colore, non luminosità",
   "explore.challenges": "Sfide"
 }
