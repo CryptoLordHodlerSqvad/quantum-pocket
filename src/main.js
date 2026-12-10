@@ -1,5 +1,6 @@
 import { REVISION } from 'three';
 import { createShell } from './ui/shell.js';
+import { createNavigator } from './ui/navigation.js';
 import { useManualTime } from './ui/chapter-clock.js';
 import { trackButtonHeight } from './ui/button-reserve.js';
 import { registerServiceWorker } from './sw/register.js';
@@ -105,8 +106,8 @@ async function start() {
     shell.setMainAction(t('action.lab'), () => openScreen('lab'));
   }
 
-  function openScreen(name, snapshot = null) {
-    history.pushState({ screen: name }, '');
+  function openScreen(name, snapshot = null, push = true) {
+    if (push) route.push({ screen: name });
     current = name;
     screens[name].open(snapshot);
     menu.hidden = true;
@@ -139,9 +140,13 @@ async function start() {
     return entry;
   }
 
-  window.addEventListener('popstate', () => {
-    if (current) showShell();
-  });
+  function onState(state) {
+    if (!screens[state.screen]) return showShell();
+    if (state.screen === current) return screens[current].navigate?.(state);
+    openScreen(state.screen, null, false);
+  }
+  const route = createNavigator({ win: window, onState });
+  route.start({ screen: 'shell' });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) save();
   });
