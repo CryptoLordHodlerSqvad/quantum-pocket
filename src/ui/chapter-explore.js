@@ -1,0 +1,153 @@
+import { spectrum, peakMicrons, peakFactor, challengeDone, colourAt } from '../chapters/spectrum.js';
+import { peakWavelength } from '../engine/radiation.js';
+import { WIEN_DISPLACEMENT_X } from '../engine/constants.js';
+import { formatNumber } from '../i18n/format.js';
+import { element, button, roundTo } from './chapter-views.js';
+import { createExploreChart, Y_MAX } from './explore-chart.js';
+
+function textNode(doc, tag, text, id = null, className = null) {
+  const node = element(doc, tag, id, className);
+  node.textContent = text;
+  return node;
+}
+
+export function createExplore({ doc, t, chapter, colours }) {
+  const { explore } = chapter;
+  const done = new Set();
+  let temperature = explore.start;
+  let nodes = null;
+
+  function explainText() {
+    return t('ch01.explore.explain', {
+      params: {
+        wienB: `${formatNumber(doc.documentElement.lang, Math.round(peakWavelength(1) * 1e6))} μm·K`,
+        xPeak: Math.round(WIEN_DISPLACEMENT_X * 1000) / 1000,
+        freqRatio: explore.params.freqRatio,
+        whitePoint: explore.params.whitePoint,
+      },
+    });
+  }
+
+  function peakText(T) {
+    const lang = doc.documentElement.lang;
+    const factor = peakFactor(T, explore.reference);
+    const factorDigits =
+      factor < 100 ? { maximumSignificantDigits: 2 } : { maximumFractionDigits: 0 };
+    return t('explore.peak', {
+      params: {
+        value: formatNumber(lang, peakMicrons(T), {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }),
+        factor: formatNumber(lang, factor, factorDigits),
+        reference: explore.reference,
+      },
+    });
+  }
+
+  function setTemperature(value) {
+    temperature = Math.min(explore.max, Math.max(explore.min, value));
+    refresh();
+  }
+
+  function refresh() {
+    const curve = spectrum(temperature);
+    for (const challenge of explore.challenges) {
+      if (challengeDone(challenge, temperature)) done.add(challenge.id);
+    }
+    const valueText = t('explore.temperature', { params: { value: temperature } });
+    nodes.range.value = String(temperature);
+    nodes.range.setAttribute('aria-label', valueText);
+    nodes.value.textContent = valueText;
+    nodes.chart.update(curve);
+    nodes.offScale.hidden = !curve.rayleighJeans.every((v) => v > Y_MAX);
+    nodes.peak.textContent = peakText(temperature);
+    nodes.colour.style.background = colourAt(temperature, colours);
+    for (const [id, item] of nodes.challenges) item.classList.toggle('done', done.has(id));
+  }
+
+  function rangeInput() {
+    const range = element(doc, 'input', 'explore-temperature');
+    range.type = 'range';
+    range.min = String(explore.min);
+    range.max = String(explore.max);
+    range.step = String(explore.step);
+    range.addEventListener('input', () => setTemperature(Number(range.value)));
+    return range;
+  }
+
+  function controlRow(range) {
+    const colder = button(doc, t('explore.colder'), () => setTemperature(temperature - explore.step));
+    colder.id = 'explore-colder';
+    const hotter = button(doc, t('explore.hotter'), () => setTemperature(temperature + explore.step));
+    hotter.id = 'explore-hotter';
+    const row = element(doc, 'div', null, 'explore-row');
+    row.append(colder, range, hotter);
+    return row;
+  }
+
+  function challengeList() {
+    const list = element(doc, 'ul', 'explore-challenges');
+    const items = new Map();
+    for (const challenge of explore.challenges) {
+      const item = textNode(doc, 'li', t(challenge.key));
+      item.dataset.challenge = challenge.id;
+      items.set(challenge.id, item);
+    }
+    list.append(...items.values());
+    return { list, items };
+  }
+
+  function legend() {
+    return [
+      textNode(doc, 'p', t('explore.planck')),
+      textNode(doc, 'p', t('explore.wien')),
+      textNode(doc, 'p', t('explore.today', { params: { name: 'Rayleigh, Jeans' } })),
+    ];
+  }
+
+  function view() {
+    const range = rangeInput();
+    const chart = createExploreChart({ doc, t, lang: doc.documentElement.lang });
+    const offScale = textNode(doc, 'p', t('explore.offScale'), 'explore-offscale');
+    const colour = element(doc, 'div', 'explore-colour');
+    const { list, items } = challengeList();
+    nodes = {
+      range,
+      chart,
+      offScale,
+      colour,
+      challenges: items,
+      value: element(doc, 'p', 'explore-value'),
+      peak: element(doc, 'p', 'explore-peak'),
+    };
+    const root = element(doc, 'div', 'chapter-explore');
+    root.append(
+      textNode(doc, 'p', explainText(), 'explore-explain'),
+      controlRow(range),
+      nodes.value,
+      chart.element,
+      ...legend(),
+      offScale,
+      nodes.peak,
+      colour,
+      textNode(doc, 'p', t('explore.colourNote'), null, 'explore-colour-note'),
+      textNode(doc, 'h3', t('explore.challenges')),
+      list,
+    );
+    refresh();
+    return root;
+  }
+
+  return {
+    view,
+    state() {
+      return {
+        temperature,
+        peakMicrons: roundTo(peakMicrons(temperature), 4),
+        factor: roundTo(peakFactor(temperature, explore.reference), 2),
+        challenges: explore.challenges.filter((c) => done.has(c.id)).map((c) => c.id),
+      };
+    },
+  };
+}

@@ -85,7 +85,11 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo in 3D (atomo, orbitale, fascio, spettro) con i parametri da cambiare, come negli spunti di James: al massimo tre cursori visibili, tre sfide facoltative."
+        description: "L'oggetto del capitolo in 3D (atomo, orbitale, fascio, spettro) con i parametri da cambiare, come negli spunti di James: al massimo tre cursori visibili, tre sfide facoltative. #143 (cap. 1, SVG): spettro u_λ riscalato sul picco di Planck con il fattore (T/1000)⁵, Wien tratteggiata, Rayleigh-Jeans «come la vedremmo oggi», colore del corpo nero dalla tabella di Charity, tre sfide."
+        files:
+          - { path: src/chapters/spectrum.js, optional: true }
+          - { path: src/ui/chapter-explore.js, optional: true }
+          - { path: data/physics/blackbody-colors.json, optional: true }
       - id: storia-vera
         type: output
         label: Com'è andata

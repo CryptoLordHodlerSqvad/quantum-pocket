@@ -42,11 +42,12 @@ function seedFrom(search) {
 async function start() {
   const lang = pickLanguage(navigator.languages);
   applyLang(document, lang);
-  const [ui, names, ch01, light] = await Promise.all([
+  const [ui, names, ch01, light, { rows: colours }] = await Promise.all([
     loadDictionaries(),
     loadOrbitalNames(),
     loadChapter('ch01'),
     loadJson(new URL('../data/physics/light.json', import.meta.url)),
+    loadJson(new URL('../data/physics/blackbody-colors.json', import.meta.url)),
   ]);
   const visible = [light.visible_min_wavelength.value, light.visible_max_wavelength.value];
   const dictionaries = {
@@ -77,6 +78,7 @@ async function start() {
       depth: () => settings.depth,
       chooseDepth,
       visible,
+      colours,
     }),
   };
   const menu = createShellMenu();
