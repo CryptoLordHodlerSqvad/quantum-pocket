@@ -16,7 +16,7 @@ import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
 import { createChapterScreen } from './ui/chapter-screen.js';
 import { loadChapter } from './chapters/loader.js';
-import { createRenderer } from './render/renderer.js';
+import { tryCreateRenderer } from './render/renderer.js';
 
 const CAMERA_DISTANCE = 3;
 const DEFAULT_SEED = 1;
@@ -27,8 +27,8 @@ const shell = createShell(document);
 trackButtonHeight(document.getElementById('main-action'), document.documentElement, ResizeObserver);
 if (navigator.webdriver) useManualTime();
 
-const { scene, camera, requestRender, info } = createRenderer(shell.canvas);
-camera.position.z = CAMERA_DISTANCE;
+const gl = tryCreateRenderer(shell.canvas);
+if (gl) gl.camera.position.z = CAMERA_DISTANCE;
 
 const seed = seedFrom(location.search);
 const storage = safeStorage();
@@ -61,16 +61,6 @@ async function start() {
   const t = (key, options) => base(key, withDepth(options));
   t.lookup = (key, options) => base.lookup(key, withDepth(options));
   const screens = {
-    lab: createLabScreen({
-      doc: document,
-      t,
-      names,
-      scene,
-      camera,
-      requestRender,
-      canvas: shell.canvas,
-      seed,
-    }),
     qubit: createQubitScreen({ doc: document, t, seed }),
     chapter: createChapterScreen({
       doc: document,
@@ -88,6 +78,18 @@ async function start() {
       onChange: save,
     }),
   };
+  if (gl) {
+    screens.lab = createLabScreen({
+      doc: document,
+      t,
+      names,
+      scene: gl.scene,
+      camera: gl.camera,
+      requestRender: gl.requestRender,
+      canvas: shell.canvas,
+      seed,
+    });
+  }
   const savedChapter = () => (progress.chapter === CHAPTER ? progress.snapshot : null);
   const menu = createShellMenu(document, [
     { id: 'chapter-entry', label: t('ch01.title'), onClick: () => openScreen('chapter', savedChapter()) },
@@ -119,7 +121,8 @@ async function start() {
     current = null;
     menu.hidden = false;
     menu.querySelector('#chapter-entry').textContent = chapterLabel();
-    shell.setMainAction(t('action.lab'), () => openScreen('lab'));
+    if (screens.lab) shell.setMainAction(t('action.lab'), () => openScreen('lab'));
+    else shell.hideMainAction();
   }
 
   function openScreen(name, snapshot = null, push = true) {
@@ -157,7 +160,7 @@ async function start() {
         screen: current ?? 'shell',
         three: REVISION,
         ...view,
-        render: info(),
+        render: gl ? gl.info() : null,
       });
     },
     advanceTime(ms) {
