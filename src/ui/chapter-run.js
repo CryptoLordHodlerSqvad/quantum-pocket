@@ -19,7 +19,7 @@ function idleRun() {
   };
 }
 
-export function createRun({ doc, t, chapter, seed, isVisible, onDone }) {
+export function createRun({ doc, t, chapter, seed, isVisible, onDone, depth }) {
   const { experiment } = chapter;
   const total = experiment.temperatures.length;
   let run = idleRun();
@@ -47,7 +47,7 @@ export function createRun({ doc, t, chapter, seed, isVisible, onDone }) {
 
   function view() {
     if (run.verdict) {
-      return verdictView({ doc, t, chapter, chart: run.chart, chosen: run.chosen, verdict: run.verdict });
+      return verdictView({ doc, t, chapter, chart: run.chart, chosen: run.chosen, verdict: run.verdict, depth });
     }
     return natureView({ doc, t, chapter, chart: run.chart, chosen: run.chosen, ghost: run.ghost, shown: run.shown });
   }

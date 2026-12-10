@@ -1,5 +1,6 @@
 import { createChart } from './chart.js';
 import { lawCurve } from '../chapters/ch01.js';
+import { moreButton } from './more.js';
 
 const THUMB = { width: 160, height: 100, y: [0, 1.8] };
 
@@ -65,9 +66,8 @@ function hypothesisCard(context, hypothesis) {
     params: { person: hypothesis.person, year: String(hypothesis.year) },
   });
   const body = element(doc, 'p');
-  body.textContent = t(hypothesis.key, {
-    params: { ...(hypothesis.params ?? {}), formula: formulaText(chapter, hypothesis.formula) },
-  });
+  const params = { ...(hypothesis.params ?? {}), formula: formulaText(chapter, hypothesis.formula) };
+  body.textContent = t(hypothesis.key, { params });
   const source = element(doc, 'p', null, 'chapter-source');
   source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
   card.append(title, body, curveThumb(doc, chapter, hypothesis), source);
@@ -98,9 +98,18 @@ export function readView({ doc, t, chapter, depth, picker }) {
   const view = element(doc, 'div');
   const intro = element(doc, 'p', 'chapter-intro');
   intro.textContent = text(t, chapter.intro);
+  const more = moreButton({
+    doc,
+    t,
+    paragraph: intro,
+    key: chapter.intro.key,
+    params: chapter.intro.params,
+    depth: depth(),
+    source: chapter.intro.source,
+  });
   const problem = element(doc, 'h2', 'chapter-problem');
   problem.textContent = text(t, chapter.problem);
-  view.append(intro, problem);
+  view.append(intro, more, problem);
   if (depth() === null) view.prepend(picker.cards());
   return view;
 }
