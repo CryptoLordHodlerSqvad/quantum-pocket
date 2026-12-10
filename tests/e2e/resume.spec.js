@@ -5,8 +5,6 @@ import {
   trackConsoleErrors,
 } from './helpers/page-checks.js';
 
-const ui = JSON.parse(readFileSync(new URL('../../i18n/ui.en.json', import.meta.url), 'utf8'));
-
 async function screen(page) {
   return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
 }
@@ -52,6 +50,8 @@ test('resume: a reload reopens the chapter at the saved hypotheses stage', async
   await page.reload();
   await page.tap('#chapter-entry');
   await expectStage(page, 'hypotheses');
+  const lang = await page.evaluate(() => document.documentElement.lang);
+  const ui = JSON.parse(readFileSync(new URL(`../../i18n/ui.${lang}.json`, import.meta.url), 'utf8'));
   await expect(page.locator('#chapter-step')).toContainText(ui['chapter.step1']);
   expectNoConsoleErrors(errors);
 });
