@@ -12,6 +12,11 @@ function chapterTexts(lang) {
   return JSON.parse(readFileSync(url, 'utf8'));
 }
 
+function uiTexts(lang) {
+  const url = new URL(`../../i18n/ui.${lang}.json`, import.meta.url);
+  return JSON.parse(readFileSync(url, 'utf8'));
+}
+
 async function screen(page) {
   return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
 }
@@ -82,5 +87,22 @@ test('going back with the depth panel open closes it with the chapter', async ({
   await page.goBack();
   await expect.poll(async () => (await screen(page)).screen).toBe('shell');
   await expect(page.locator('#depth-panel')).toBeHidden();
+  expectNoConsoleErrors(errors);
+});
+
+test('the qubit screen follows the depth chosen in the chapter', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  const lang = await openChapter(page);
+  const ui = uiTexts(lang);
+
+  await page.tap('[data-depth="researcher"]');
+  await expect(page.locator('.depth-card')).toHaveCount(0);
+  await page.goBack();
+  await expect.poll(async () => (await screen(page)).screen).toBe('shell');
+
+  await page.tap('#qubit-entry');
+  await expect.poll(async () => (await screen(page)).screen).toBe('qubit');
+  await expect(page.locator('#qubit-explain')).toHaveText(ui.qubit.explain.researcher);
   expectNoConsoleErrors(errors);
 });

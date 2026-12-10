@@ -118,6 +118,7 @@ export function createLab({ doc, t, names, onChange, onRotate, onBack }) {
 
   return Object.freeze({
     open() {
+      render();
       section.hidden = false;
       doc.documentElement.classList.add('lab-open');
     },

@@ -80,7 +80,10 @@ export function createQubitScreen({ doc, t, seed }) {
     button(doc, t('action.measureMany'), () => measureRuns(HUNDRED)),
   );
   const explain = element(doc, 'p', 'qubit-explain');
-  explain.textContent = t('qubit.explain');
+  function renderExplain() {
+    explain.textContent = t('qubit.explain');
+  }
+  renderExplain();
 
   section.append(
     header,
@@ -145,6 +148,7 @@ export function createQubitScreen({ doc, t, seed }) {
 
   return Object.freeze({
     open() {
+      renderExplain();
       section.hidden = false;
     },
     close() {
