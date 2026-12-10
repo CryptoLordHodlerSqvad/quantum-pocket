@@ -64,11 +64,12 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore sceglie l'ipotesi da mettere alla prova e monta l'esperimento su un banco in 3D, trascinando e ruotando gli strumenti dell'epoca. #28 prima fetta: tappa bench fra hypotheses e predict, a tocchi in DOM; modello puro src/game/bench.js (posti fissi, campo slot, serializzabile) e src/game/experiment-spec.js. 3D, rotazioni e strumenti inutili: #29 e issue del resto."
+        description: "Il giocatore sceglie l'ipotesi e monta l'esperimento sul banco. #28: tappa bench fra hypotheses e predict, a tocchi in DOM; modello puro src/game/bench.js (posti fissi, campo slot) e src/game/experiment-spec.js. #167: banco in basso, posti di altezza fissa, cassetto senza buchi, aiuto anche a movimento ridotto. 3D e strumenti inutili: #29."
         files:
           - { path: src/game/bench.js, optional: true }
           - { path: src/game/experiment-spec.js, optional: true }
           - { path: src/ui/chapter-bench.js, optional: true }
+          - { path: css/bench.css, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
