@@ -1,5 +1,6 @@
 import { REVISION } from 'three';
 import { createShell } from './ui/shell.js';
+import { useManualTime } from './ui/chapter-clock.js';
 import { trackButtonHeight } from './ui/button-reserve.js';
 import { registerServiceWorker } from './sw/register.js';
 import { applyLang, pickLanguage } from './i18n/lang.js';
@@ -21,6 +22,7 @@ const CHAPTER = 'ch01';
 
 const shell = createShell(document);
 trackButtonHeight(document.getElementById('main-action'), document.documentElement, ResizeObserver);
+if (navigator.webdriver) useManualTime();
 
 const { scene, camera, requestRender, info } = createRenderer(shell.canvas);
 camera.position.z = CAMERA_DISTANCE;
@@ -157,6 +159,7 @@ async function start() {
       });
     },
     advanceTime(ms) {
+      useManualTime();
       screens[current]?.advance?.(ms);
       return hook.render_game_to_text();
     },
