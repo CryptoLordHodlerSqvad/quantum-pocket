@@ -1,5 +1,5 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const MARGIN = { left: 48, bottom: 44, top: 8, right: 8 };
+const MARGIN = { left: 48, bottom: 44, top: 24, right: 8 };
 const POINT_RADIUS = 4;
 const TICK_LENGTH = 4;
 
@@ -138,17 +138,13 @@ export function createChart({
         y: height - 4,
         'text-anchor': 'middle',
       }),
-      labelText(doc, labels.y, {
-        x: 12,
-        y: (plot.top + plot.bottom) / 2,
-        transform: `rotate(-90 12 ${(plot.top + plot.bottom) / 2})`,
-        'text-anchor': 'middle',
-      }),
+      labelText(doc, labels.y, { x: 0, y: 14, 'text-anchor': 'start' }),
     );
   }
 
   function scaled({ x, y }) {
-    return { x: toX(x), y: toY(y) };
+    const span = y1 - y0;
+    return { x: toX(x), y: toY(Math.min(y1 + span, Math.max(y0 - span, y))) };
   }
 
   function curveNode(id) {

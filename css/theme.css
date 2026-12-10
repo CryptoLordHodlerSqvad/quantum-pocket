@@ -114,14 +114,11 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
 .chart-reference { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 3; }
 .curve-hypothesis { stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; fill: none; }
 .curve-ghost { stroke: var(--text-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
-.curve-today { stroke: var(--text); stroke-width: 3; stroke-dasharray: 0 6; stroke-linecap: round; fill: none; }
+.curve-today { stroke: var(--text); stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; fill: none; }
 .chart-point circle { fill: var(--text); }
 .chart-point line { stroke: var(--text); stroke-width: 1.5; }
 
-.legend-hypothesis::before, .legend-ghost::before,
-#chapter-explore > .chart + p::before,
-#chapter-explore > .chart + p + p::before,
-#chapter-explore > .chart + p + p + p::before {
+.legend-hypothesis::before, .legend-planck::before, .legend-wien::before, .legend-today::before {
   content: '';
   display: inline-block;
   width: 28px;
@@ -129,8 +126,8 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
   vertical-align: middle;
   border-top: 3px solid var(--accent);
 }
-.legend-ghost::before, #chapter-explore > .chart + p + p::before { border-top: 3px dashed var(--text-2); }
-#chapter-explore > .chart + p + p + p::before { border-top: 3px dotted var(--text); }
+.legend-ghost::before, .legend-wien::before { border-top: 3px dashed var(--text-2); }
+.legend-today::before { border-top: 3px dotted var(--text); }
 
 #explore-colour { border: 1px solid var(--line); border-radius: var(--radius); }
 

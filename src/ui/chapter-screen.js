@@ -21,11 +21,13 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   const explore = createExplore({ doc, t, chapter, colours, onChange });
   const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict });
 
-  const header = element(doc, 'div', null, 'lab-header');
+  const header = element(doc, 'header', null, 'chapter-header');
   const heading = element(doc, 'h1');
   heading.textContent = t(chapter.title.key);
+  const bar = element(doc, 'div', null, 'chapter-bar');
   const stepLine = element(doc, 'p', 'chapter-step');
-  header.append(heading, stepLine, picker.label(), button(doc, t('action.back'), () => history.back()));
+  bar.append(stepLine, picker.label(), button(doc, t('action.back'), () => history.back()));
+  header.append(heading, bar);
   const stageBox = element(doc, 'div', 'chapter-stage');
   let onMain = () => goTo('hypotheses');
   const mainAction = button(doc, '', () => onMain());

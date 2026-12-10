@@ -102,9 +102,15 @@ export function createExplore({ doc, t, chapter, colours, onChange }) {
 
   function legend() {
     return [
-      textNode(doc, 'p', t('explore.planck')),
-      textNode(doc, 'p', t('explore.wien')),
-      textNode(doc, 'p', t('explore.today', { params: { name: 'Rayleigh, Jeans' } })),
+      textNode(doc, 'p', t('explore.planck'), null, 'legend-planck'),
+      textNode(doc, 'p', t('explore.wien'), null, 'legend-wien'),
+      textNode(
+        doc,
+        'p',
+        t('explore.today', { params: { name: 'Rayleigh, Jeans' } }),
+        null,
+        'legend-today',
+      ),
     ];
   }
 
