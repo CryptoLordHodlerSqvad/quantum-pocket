@@ -80,7 +80,7 @@ export function createQubitScreen({ doc, t, seed }) {
     button(doc, t('action.measureMany'), () => measureRuns(HUNDRED)),
   );
   const explain = element(doc, 'p', 'qubit-explain');
-  explain.textContent = t('qubit.explain', { depth: 'explorer' });
+  explain.textContent = t('qubit.explain');
 
   section.append(
     header,

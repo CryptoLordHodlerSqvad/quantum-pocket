@@ -1,0 +1,80 @@
+import { DEPTHS } from '../i18n/t.js';
+import { formatNumber } from '../i18n/format.js';
+import { linesInRange, HYDROGEN } from '../engine/hydrogen.js';
+import { element, button } from './chapter-views.js';
+
+const SERIES_LOWER_LEVEL = 2;
+
+function sampleParams(lang, [minNm, maxNm]) {
+  const lines = linesInRange(SERIES_LOWER_LEVEL, minNm, maxNm, HYDROGEN);
+  return {
+    count: lines.length,
+    lines: lines.map(({ nm }) => formatNumber(lang, Math.round(nm))).join(', '),
+  };
+}
+
+export function createDepthPicker({ doc, t, current, onChoose, visible }) {
+  const lang = doc.documentElement.lang;
+  const params = sampleParams(lang, visible);
+  const currentDepth = () => current() ?? DEPTHS[0];
+
+  const label = element(doc, 'button', 'depth-label');
+  label.type = 'button';
+  label.addEventListener('click', () => open());
+  const panel = element(doc, 'div', 'depth-panel');
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-modal', 'true');
+  panel.hidden = true;
+  doc.getElementById('app').append(panel);
+
+  function labelNode() {
+    label.textContent = t(`depth.${currentDepth()}`);
+    return label;
+  }
+
+  function cards() {
+    const group = element(doc, 'div', null, 'depth-cards');
+    const heading = element(doc, 'h2');
+    heading.textContent = t('depth.choose');
+    const note = element(doc, 'p', null, 'depth-note');
+    note.textContent = t('depth.change');
+    group.append(heading, ...DEPTHS.map((depth) => card(depth)), note);
+    return group;
+  }
+
+  function card(depth) {
+    const node = button(doc, '', () => choose(depth));
+    node.className = 'depth-card';
+    node.dataset.depth = depth;
+    node.setAttribute('aria-pressed', String(depth === currentDepth()));
+    const name = element(doc, 'strong');
+    name.textContent = t(`depth.${depth}`);
+    const sample = element(doc, 'span');
+    sample.textContent = t('depth.sample', { depth, params });
+    node.replaceChildren(name, sample);
+    return node;
+  }
+
+  function choose(depth) {
+    onChoose(depth);
+    close();
+  }
+
+  function open() {
+    panel.replaceChildren(cards());
+    panel.hidden = false;
+  }
+
+  function close() {
+    panel.hidden = true;
+  }
+
+  panel.addEventListener('click', (event) => {
+    if (event.target === panel) close();
+  });
+  doc.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) close();
+  });
+
+  return { cards, label: labelNode, panel };
+}
