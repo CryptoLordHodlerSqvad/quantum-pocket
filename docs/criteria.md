@@ -40,6 +40,8 @@ A chapter content issue is done when:
       anecdote, hypothesis and history card**;
 - [ ] "recalled" items are written as such ("Stern recalls...");
 - [ ] no item has the grade "to verify" (it fails the check);
+- [ ] sources are bibliographic strings shown as they are in every language: journal, volume, pages and year,
+      no month or day names (the day of an event belongs in the translated text, as a placeholder);
 - [ ] `view: then|today` and `translation` fields are present where needed;
 - [ ] none of the legends listed in [chapters.md](chapters.md#legends-not-to-use) appears;
 - [ ] the forbidden-phrase lint (#7) is green in Italian and English;
