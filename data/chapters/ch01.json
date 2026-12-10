@@ -122,7 +122,8 @@
       "key": "ch01.anecdote.infinity",
       "params": {
         "temperature": 1474,
-        "deflection": 194
+        "deflection": 194,
+        "reference": 1000
       },
       "source": "Rubens and Kurlbaum, ApJ 14, 335-348 (1901), pp. 347-348",
       "grade": "documented"

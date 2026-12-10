@@ -62,13 +62,13 @@
     "researcher": "Ai punti più caldi lo scarto con Wien supera di molto la barra d'errore: a grandi lunghezze d'onda il segnale cresce quasi come la temperatura."
   },
   "ch01.wonder": {
-    "explorer": "I punti seguono la formula di Planck. Per capire perché funziona, Planck dovrà dividere l'energia in pezzetti: è l'inizio della fisica dei quanti.",
+    "explorer": "I punti seguono la formula di Planck. Per capire perché funziona, Planck dovrà dividere in pezzetti l'energia della materia che emette: è l'inizio della fisica dei quanti.",
     "enthusiast": "I punti seguono la formula di Planck, anche dove Wien si ferma. Per ricavarla da principi fisici, a dicembre Planck dovrà dividere l'energia degli oscillatori in elementi: è l'inizio della fisica dei quanti.",
-    "researcher": "Entro la barra d'errore i punti seguono la formula di Planck a tutte le temperature. Per ricavarla, il quattordici dicembre Planck conta i modi di distribuire elementi di energia proporzionali alla frequenza fra gli oscillatori: la costante h entra nella fisica."
+    "researcher": "Entro la barra d'errore i punti seguono la formula di Planck a tutte le temperature. Per ricavarla, il quattordici dicembre Planck conta i modi di distribuire fra gli oscillatori elementi di energia ε = hν, proporzionali alla frequenza."
   },
   "ch01.anecdote.infinity": {
-    "explorer": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien prevede a temperatura infinita.",
-    "enthusiast": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien prevede a temperatura infinita.",
-    "researcher": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien prevede a temperatura infinita."
+    "explorer": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien prevede solo a temperatura infinita.",
+    "enthusiast": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita.",
+    "researcher": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita."
   }
 }

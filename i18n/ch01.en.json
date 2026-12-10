@@ -62,13 +62,13 @@
     "researcher": "At the hottest points the gap with Wien is far larger than the error bar: at long wavelengths the signal grows almost like the temperature."
   },
   "ch01.wonder": {
-    "explorer": "The points follow Planck's formula. To understand why it works, Planck will have to split energy into little pieces: the beginning of quantum physics.",
+    "explorer": "The points follow Planck's formula. To understand why it works, Planck will have to split the energy of the emitting matter into little pieces: the beginning of quantum physics.",
     "enthusiast": "The points follow Planck's formula, even where Wien stops. To derive it from physical principles, in December Planck will have to divide the oscillators' energy into elements: the beginning of quantum physics.",
-    "researcher": "Within the error bar the points follow Planck's formula at every temperature. To derive it, on the fourteenth of December Planck counts the ways of sharing energy elements proportional to frequency among the oscillators: the constant h enters physics."
+    "researcher": "Within the error bar the points follow Planck's formula at every temperature. To derive it, on the fourteenth of December Planck counts the ways of sharing energy elements ε = hν, proportional to frequency, among the oscillators."
   },
   "ch01.anecdote.infinity": {
-    "explorer": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law predicts at infinite temperature.",
-    "enthusiast": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law predicts at infinite temperature.",
-    "researcher": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law predicts at infinite temperature."
+    "explorer": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law predicts only at infinite temperature.",
+    "enthusiast": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law, calibrated on the {reference} °C measurement, would reach only at infinite temperature.",
+    "researcher": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law, calibrated on the {reference} °C measurement, would reach only at infinite temperature."
   }
 }
