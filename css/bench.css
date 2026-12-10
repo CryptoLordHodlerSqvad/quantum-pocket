@@ -1,5 +1,10 @@
 .chapter-bench { display: flex; flex-direction: column; gap: 12px; margin-top: auto; padding-top: 16px; }
+.bench-body { display: flex; flex-direction: column; gap: 12px; }
 .bench-hint, .bench-status { font-size: var(--fs-s); color: var(--text-2); margin: 0; }
+#bench-status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap; margin: 0;
+}
 .bench-drawer-title { margin: 0; }
 
 #bench-rail {
@@ -10,7 +15,7 @@
 
 .bench-slot {
   position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  min-height: 48px; text-align: center; overflow-wrap: anywhere; gap: 2px;
+  min-height: 112px; text-align: center; overflow-wrap: anywhere; gap: 2px;
   color: var(--text); border-color: var(--line); font-weight: 400;
 }
 .bench-slot-name { font-weight: 600; }
@@ -22,18 +27,21 @@
 .bench-slot.disabled { opacity: 0.6; }
 
 #bench-drawer { display: flex; flex-wrap: wrap; gap: 8px; }
-.bench-tool, .bench-tool-gap { flex: 1 1 140px; min-height: 48px; }
-.bench-tool { color: var(--text); border-color: var(--line); font-weight: 400; overflow-wrap: anywhere; }
+.bench-tool {
+  flex: 1 1 140px; min-height: 112px; color: var(--text); border-color: var(--line); font-weight: 400; overflow-wrap: anywhere;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
 .bench-tool[aria-pressed='true'] {
   color: var(--accent); border-color: var(--accent);
   box-shadow: 0 4px 10px rgb(0 0 0 / 0.18); transform: translateY(-2px);
 }
 .bench-tool.hint { animation: bench-pulse 900ms ease-in-out 2; }
-.bench-tool-gap { border: 2px dashed var(--line); border-radius: var(--radius); box-sizing: border-box; }
+.bench-tool.mounted { border-style: solid; border-color: var(--line); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.bench-tool-mounted { font-size: var(--fs-s); color: var(--text-2); }
 @keyframes bench-pulse {
   50% { box-shadow: 0 0 0 6px var(--accent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bench-tool.hint { animation: none; }
+  .bench-tool.hint { animation: none; border: 3px solid var(--accent); }
 }

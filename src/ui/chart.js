@@ -67,12 +67,13 @@ export function createChart({
   ticks = { x: [], y: [] },
   reference = null,
   className = 'chart',
+  margin = MARGIN,
 }) {
   const plot = {
-    left: MARGIN.left,
-    right: width - MARGIN.right,
-    top: MARGIN.top,
-    bottom: height - MARGIN.bottom,
+    left: margin.left,
+    right: width - margin.right,
+    top: margin.top,
+    bottom: height - margin.bottom,
   };
   const toX = scale([x0, x1], [plot.left, plot.right]);
   const toY = scale([y0, y1], [plot.bottom, plot.top]);

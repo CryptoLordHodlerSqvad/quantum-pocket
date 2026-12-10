@@ -7,3 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 major when an old save no longer loads.
 
 ## [Unreleased]
+
+### Changed
+
+- Chapter 1 bench: sits low on the screen, places keep their height, a mounted instrument stays in the drawer marked on the bench, hint visible with reduced motion; predict charts fill the card (#167).

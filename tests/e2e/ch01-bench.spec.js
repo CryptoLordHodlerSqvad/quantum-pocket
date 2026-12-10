@@ -44,7 +44,7 @@ test('bench: the chapter action waits for the cavity, the source, the thermopile
   await page.tap('[data-slot="source"]');
   let state = await screen(page);
   expect(state.bench.slots.source).toBe('cavity');
-  await expect(page.locator('#chapter .bench-tool-gap')).toHaveCount(1);
+  await expect(page.locator('[data-instrument="cavity"].mounted')).toHaveCount(1);
   await expect(page.locator('#bench-status')).not.toBeEmpty();
 
   await page.tap('[data-instrument="thermopile"]');
@@ -72,7 +72,7 @@ test('bench: tapping a mounted source slot returns the cavity to the drawer', as
 
   await page.tap('[data-instrument="cavity"]');
   await page.tap('[data-slot="source"]');
-  await expect(page.locator('#chapter .bench-tool-gap')).toHaveCount(1);
+  await expect(page.locator('[data-instrument="cavity"].mounted')).toHaveCount(1);
 
   await page.tap('[data-slot="source"]');
   await expect(page.locator('[data-instrument="cavity"]')).toHaveCount(1);

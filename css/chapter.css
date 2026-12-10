@@ -6,12 +6,21 @@
   position: fixed;
   inset: 0;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
   overflow-x: hidden;
   overflow-y: auto;
   padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
     calc(env(safe-area-inset-bottom) + 12px) max(16px, env(safe-area-inset-left));
   background: #fff;
   color: #000;
+}
+
+#chapter-stage {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
 }
 
 #chapter h1,
@@ -174,4 +183,10 @@
   margin-bottom: 8px;
   font: inherit;
   text-align: left;
+}
+
+.chapter-choice .chart-thumb {
+  max-width: none;
+  width: 100%;
+  align-self: center;
 }

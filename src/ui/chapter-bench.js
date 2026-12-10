@@ -8,6 +8,10 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
   let selected = null;
   let hinted = null;
   let message = '';
+  const status = element(doc, 'p', 'bench-status');
+  status.setAttribute('aria-live', 'polite');
+  const body = element(doc, 'div', null, 'bench-body');
+  root.append(body, status);
 
   const byId = (id) => instruments.find((item) => item.id === id);
   const nameOf = (item) => t(item.key);
@@ -48,7 +52,16 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
     node.dataset.instrument = item.id;
     node.setAttribute('aria-pressed', String(selected === item.id));
     node.classList.toggle('hint', hinted === item.id);
-    node.textContent = nameOf(item);
+    const mounted = slotOf(bench, item.id) !== null;
+    node.classList.toggle('mounted', mounted);
+    const name = element(doc, 'span', null, 'bench-tool-name');
+    name.textContent = nameOf(item);
+    node.append(name);
+    if (mounted) {
+      const badge = element(doc, 'span', null, 'bench-tool-mounted');
+      badge.textContent = t('bench.mounted');
+      node.append(badge);
+    }
     node.addEventListener('click', () => tapTool(item.id));
     return node;
   }
@@ -56,17 +69,8 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
   function drawer() {
     const node = element(doc, 'div', 'bench-drawer');
     node.append(
-      ...instruments.map((item) =>
-        slotOf(bench, item.id) ? element(doc, 'span', null, 'bench-tool-gap') : toolButton(item),
-      ),
+      ...instruments.map((item) => toolButton(item)),
     );
-    return node;
-  }
-
-  function status() {
-    const node = element(doc, 'p', 'bench-status');
-    node.setAttribute('aria-live', 'polite');
-    node.textContent = message;
     return node;
   }
 
@@ -75,7 +79,8 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
     hint.textContent = t('bench.hint');
     const drawerTitle = element(doc, 'h2', null, 'bench-drawer-title');
     drawerTitle.textContent = t('bench.drawer');
-    root.replaceChildren(hint, rail(), drawerTitle, drawer(), status());
+    if (status.textContent !== message) status.textContent = message;
+    body.replaceChildren(hint, rail(), drawerTitle, drawer());
   }
 
   function update() {
@@ -84,8 +89,15 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
   }
 
   function tapTool(id) {
-    selected = selected === id ? null : id;
-    hinted = null;
+    const slot = slotOf(bench, id);
+    if (slot !== null) {
+      selected = null;
+      hinted = null;
+      takeOut(slot);
+    } else {
+      selected = selected === id ? null : id;
+      hinted = null;
+    }
     update();
   }
 
@@ -93,8 +105,14 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
     const picked = byId(selected);
     if (picked) placeSelected(picked, slot);
     else if (byId(bench[slot])) takeOut(slot);
-    else hinted = instruments.find((item) => item.slot === slot)?.id ?? null;
+    else hintFor(slot);
     update();
+  }
+
+  function hintFor(slot) {
+    const item = instruments.find((candidate) => candidate.slot === slot);
+    hinted = item?.id ?? null;
+    if (item) message = t('bench.firstTap', { params: { instrument: nameOf(item) } });
   }
 
   function placeSelected(picked, slot) {
