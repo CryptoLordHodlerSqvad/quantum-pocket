@@ -79,5 +79,10 @@
   "explore.offScale": "Rayleigh and Jeans: off scale, above the graph",
   "explore.peak": "Peak at {value} μm, {factor} times higher than at {reference} K",
   "explore.colourNote": "Colour, not brightness",
-  "explore.challenges": "Challenges"
+  "explore.challenges": "Challenges",
+  "chapter.stepOf": "Stage {n} of {total}: {name}",
+  "chapter.step1": "the context",
+  "chapter.step2": "the test",
+  "chapter.step3": "explore",
+  "chapter.resume": "Resume: {title}, stage {n}"
 }

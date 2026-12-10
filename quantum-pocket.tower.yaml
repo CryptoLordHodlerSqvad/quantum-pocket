@@ -101,9 +101,10 @@ layers:
         label: Progressi
         runtime: telefono
         status: planned
-        description: "Capitoli completati, capitolo e passo correnti, profondità, chicche raccolte nel taccuino, previsioni fatte, sfide completate: localStorage, salvato a ogni schermata. Se manca o è bloccato il gioco funziona lo stesso, si riparte dal primo. #25: la profondità scelta sta in src/state/settings.js (chiave quantum-pocket.settings, versione 1)."
+        description: "Profondità (src/state/settings.js, #25) e avanzamento (src/state/progress.js, #22) in localStorage con versione: salvati a ogni tappa, su visibilitychange e pagehide; «Riprendi» dal guscio; una prova a metà riparte da «prevedi». Se lo storage manca o è bloccato il gioco funziona lo stesso e riparte dal primo."
         files:
           - { path: src/state/settings.js, optional: true }
+          - { path: src/state/progress.js, optional: true }
     edges:
       - mappa -> intro
       - intro -> problema

@@ -79,5 +79,10 @@
   "explore.offScale": "Rayleigh e Jeans: fuori scala, sopra il grafico",
   "explore.peak": "Picco a {value} μm, alto {factor} volte quello a {reference} K",
   "explore.colourNote": "Colore, non luminosità",
-  "explore.challenges": "Sfide"
+  "explore.challenges": "Sfide",
+  "chapter.stepOf": "Tappa {n} di {total}: {name}",
+  "chapter.step1": "il contesto",
+  "chapter.step2": "la prova",
+  "chapter.step3": "esplora",
+  "chapter.resume": "Riprendi: {title}, tappa {n}"
 }
