@@ -12,7 +12,7 @@ function textNode(doc, tag, text, id = null, className = null) {
   return node;
 }
 
-export function createExplore({ doc, t, chapter, colours, onChange }) {
+export function createExplore({ doc, t, chapter, colours, onChange, depth }) {
   const { explore } = chapter;
   const done = new Set();
   const known = new Set(explore.challenges.map((c) => c.id));
@@ -131,7 +131,7 @@ export function createExplore({ doc, t, chapter, colours, onChange }) {
     const root = element(doc, 'div', 'chapter-explore');
     const params = explainParams();
     const explain = textNode(doc, 'p', t('ch01.explore.explain', { params }), 'explore-explain');
-    const more = moreButton({ doc, t, paragraph: explain, key: 'ch01.explore.explain', params });
+    const more = moreButton({ doc, t, paragraph: explain, key: 'ch01.explore.explain', params, depth: depth() });
     root.append(
       explain,
       more,

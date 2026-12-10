@@ -64,7 +64,7 @@ export function natureView({ doc, t, chapter, chart, chosen, ghost, shown }) {
   return view;
 }
 
-export function verdictView({ doc, t, chapter, chart, chosen, verdict }) {
+export function verdictView({ doc, t, chapter, chart, chosen, verdict, depth }) {
   const view = element(doc, 'div');
   view.append(chart.element);
   if (verdict.holds) {
@@ -72,7 +72,7 @@ export function verdictView({ doc, t, chapter, chart, chosen, verdict }) {
     stamp.textContent = t('chapter.holds');
     const wonder = element(doc, 'p');
     wonder.textContent = t(`${chapter.id}.wonder`);
-    const more = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder` });
+    const more = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder`, depth: depth() });
     view.append(stamp, wonder, more);
     return view;
   }
