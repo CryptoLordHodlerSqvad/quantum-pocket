@@ -13,9 +13,7 @@ export function niceTicks(min, max, step) {
   return ticks;
 }
 
-function clamp(value, [min, max]) {
-  return Math.min(max, Math.max(min, value));
-}
+let clipCount = 0;
 
 function svgElement(doc, tag, attributes = {}) {
   const node = doc.createElementNS(SVG_NS, tag);
@@ -80,6 +78,7 @@ export function createChart({
   const toY = scale([y0, y1], [plot.bottom, plot.top]);
   const curves = new Map();
   let points = 0;
+  const clipId = `chart-clip-${++clipCount}`;
 
   const element = svgElement(doc, 'svg', {
     viewBox: `0 0 ${width} ${height}`,
@@ -91,6 +90,16 @@ export function createChart({
   } else {
     element.setAttribute('aria-hidden', 'true');
   }
+  const clip = svgElement(doc, 'clipPath', { id: clipId });
+  clip.append(
+    svgElement(doc, 'rect', {
+      x: plot.left,
+      y: plot.top,
+      width: plot.right - plot.left,
+      height: plot.bottom - plot.top,
+    }),
+  );
+  element.append(clip);
   element.append(
     svgElement(doc, 'line', {
       x1: plot.left,
@@ -139,12 +148,15 @@ export function createChart({
   }
 
   function scaled({ x, y }) {
-    return { x: toX(x), y: toY(clamp(y, [y0, y1])) };
+    return { x: toX(x), y: toY(y) };
   }
 
   function curveNode(id) {
     if (!curves.has(id)) {
-      const polyline = svgElement(doc, 'polyline', { 'data-curve': id });
+      const polyline = svgElement(doc, 'polyline', {
+        'data-curve': id,
+        'clip-path': `url(#${clipId})`,
+      });
       curves.set(id, polyline);
       element.append(polyline);
     }

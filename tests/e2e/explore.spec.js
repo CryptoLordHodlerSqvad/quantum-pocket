@@ -87,3 +87,18 @@ test('explore stage: colder shows off-scale, challenges stay done, history follo
   await expectStage(page, 'history');
   expectNoConsoleErrors(errors);
 });
+
+test('explore chart: a curve above the range leaves through the plot edge', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await reachExplore(page);
+  await setTemperature(page, 1500);
+  const curve = page.locator('polyline[data-curve="rayleighJeans"]');
+  await expect(curve).toHaveAttribute('clip-path', /url\(#chart-clip-\d+\)/);
+  const ys = (await curve.getAttribute('points'))
+    .trim()
+    .split(/\s+/)
+    .map((pair) => Number(pair.split(',')[1]));
+  expect(ys.some((y) => y < 8)).toBe(true);
+  expectNoConsoleErrors(errors);
+});
