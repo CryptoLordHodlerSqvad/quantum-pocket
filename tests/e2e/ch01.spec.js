@@ -139,6 +139,22 @@ test('the same seed gives the same measurements, another seed a different one', 
   expect(other[0]).not.toBe(first[0]);
 });
 
+test('the nature chart shows tick values and the reference line', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await openChapter(page);
+  await page.tap('#chapter-action');
+  await testHypothesis(page, 'wien');
+  await pickChoice(page, 'flat');
+  await advance(page, 20000);
+
+  const ticks = await page.locator('#chapter svg .chart-tick').allTextContents();
+  expect(ticks.some((label) => /^1[.,]?200$/.test(label))).toBe(true);
+  expect(ticks).toContain('1');
+  await expect(page.locator('#chapter svg .chart-reference')).toHaveCount(1);
+  expectNoConsoleErrors(errors);
+});
+
 test('hypothesis cards stay inside the phone viewport', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');

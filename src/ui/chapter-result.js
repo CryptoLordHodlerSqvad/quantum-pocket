@@ -1,8 +1,12 @@
-import { createChart } from './chart.js';
+import { createChart, niceTicks } from './chart.js';
 import { celsius } from '../chapters/ch01.js';
 import { element, text, roundTo, pointsText, curveData } from './chapter-views.js';
+import { formatNumber } from '../i18n/format.js';
 
 const NATURE_Y = [0, 1.8];
+const NATURE_Y_TICKS = [0, 0.5, 1, 1.5];
+const NATURE_X_STEP = 400;
+const KELVIN = 273.15;
 
 export function verdictState({ holds, worst }) {
   return {
@@ -17,6 +21,8 @@ export function verdictState({ holds, worst }) {
 export function natureChart({ doc, t, chapter, chosen, ghost }) {
   const { experiment } = chapter;
   const temperatures = experiment.temperatures;
+  const lang = doc.documentElement.lang;
+  const label = (value) => formatNumber(lang, value);
   const chart = createChart({
     doc,
     x: [temperatures[0], temperatures.at(-1)],
@@ -25,6 +31,13 @@ export function natureChart({ doc, t, chapter, chosen, ghost }) {
       x: t('chapter.axisX'),
       y: t('chapter.axisY', { params: { reference: Math.round(celsius(experiment.reference)) } }),
     },
+    ticks: {
+      x: niceTicks(celsius(temperatures[0]), celsius(temperatures.at(-1)), NATURE_X_STEP).map(
+        (c) => ({ value: c + KELVIN, label: label(c) }),
+      ),
+      y: NATURE_Y_TICKS.map((value) => ({ value, label: label(value) })),
+    },
+    reference: 1,
   });
   chart.setCurve('hypothesis', curveData(experiment, chosen.formula, temperatures), 'curve-hypothesis');
   if (ghost) {
