@@ -29,8 +29,8 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   let prediction = null;
   const tried = [];
   let pushed = 0;
-  const explore = createExplore({ doc, t, chapter, colours, onChange });
-  const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict });
+  const explore = createExplore({ doc, t, chapter, colours, onChange, depth });
+  const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth });
 
   const header = element(doc, 'header', null, 'chapter-header');
   const heading = element(doc, 'h1');
@@ -123,7 +123,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     if (stage === 'predict') return predictView(context);
     if (stage === 'nature' || stage === 'verdict') return run.view();
     if (stage === 'explore') return explore.view();
-    return historyView({ doc, t, chapter, prediction });
+    return historyView({ doc, t, chapter, prediction, depth });
   }
 
   function updateMain() {

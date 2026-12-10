@@ -3,6 +3,7 @@ import { peakWavelength } from '../engine/radiation.js';
 import { WIEN_DISPLACEMENT_X } from '../engine/constants.js';
 import { formatNumber } from '../i18n/format.js';
 import { element, button, roundTo } from './chapter-views.js';
+import { moreButton } from './more.js';
 import { createExploreChart, Y_MAX } from './explore-chart.js';
 
 function textNode(doc, tag, text, id = null, className = null) {
@@ -11,22 +12,20 @@ function textNode(doc, tag, text, id = null, className = null) {
   return node;
 }
 
-export function createExplore({ doc, t, chapter, colours, onChange }) {
+export function createExplore({ doc, t, chapter, colours, onChange, depth }) {
   const { explore } = chapter;
   const done = new Set();
   const known = new Set(explore.challenges.map((c) => c.id));
   let temperature = explore.start;
   let nodes = null;
 
-  function explainText() {
-    return t('ch01.explore.explain', {
-      params: {
-        wienB: `${formatNumber(doc.documentElement.lang, Math.round(peakWavelength(1) * 1e6))} μm·K`,
-        xPeak: Math.round(WIEN_DISPLACEMENT_X * 1000) / 1000,
-        freqRatio: explore.params.freqRatio,
-        whitePoint: explore.params.whitePoint,
-      },
-    });
+  function explainParams() {
+    return {
+      wienB: `${formatNumber(doc.documentElement.lang, Math.round(peakWavelength(1) * 1e6))} μm·K`,
+      xPeak: Math.round(WIEN_DISPLACEMENT_X * 1000) / 1000,
+      freqRatio: explore.params.freqRatio,
+      whitePoint: explore.params.whitePoint,
+    };
   }
 
   function peakText(T) {
@@ -130,8 +129,12 @@ export function createExplore({ doc, t, chapter, colours, onChange }) {
       peak: element(doc, 'p', 'explore-peak'),
     };
     const root = element(doc, 'div', 'chapter-explore');
+    const params = explainParams();
+    const explain = textNode(doc, 'p', t('ch01.explore.explain', { params }), 'explore-explain');
+    const more = moreButton({ doc, t, paragraph: explain, key: 'ch01.explore.explain', params, depth: depth() });
     root.append(
-      textNode(doc, 'p', explainText(), 'explore-explain'),
+      explain,
+      more,
       controlRow(range),
       nodes.value,
       chart.element,

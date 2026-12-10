@@ -1,13 +1,14 @@
 import { element, text } from './chapter-views.js';
+import { moreButton } from './more.js';
 
-export function historyView({ doc, t, chapter, prediction }) {
+export function historyView({ doc, t, chapter, prediction, depth }) {
   const view = element(doc, 'div');
   view.append(thenSection(doc, t, chapter, prediction));
   view.append(...chapter.history.map((item) => entry(doc, t, 'article', 'chapter-history', item)));
   const heading = element(doc, 'h2');
   heading.textContent = t('chapter.anecdotes');
   view.append(heading, ...chapter.anecdotes.map((anecdote) => anecdoteNode(doc, t, anecdote)));
-  view.append(openSection(doc, t, chapter));
+  view.append(openSection(doc, t, chapter, depth));
   return view;
 }
 
@@ -51,11 +52,14 @@ function predictionNote(doc, t, choice) {
   return node;
 }
 
-function openSection(doc, t, chapter) {
+function openSection(doc, t, chapter, depth) {
   const section = element(doc, 'section', null, 'chapter-open');
   const heading = element(doc, 'h2');
   heading.textContent = t('chapter.openProblem');
   const item = entry(doc, t, 'article', 'chapter-open-item', chapter.openProblem);
+  const { key, params, source } = chapter.openProblem;
+  const [body] = item.children;
+  body.after(moreButton({ doc, t, paragraph: body, key, params, source, depth: depth() }));
   if (chapter.openProblem.translation) item.append(note(doc, t('chapter.translated')));
   const next = element(doc, 'h3', 'chapter-next');
   next.textContent = t(chapter.nextQuestion.key);
