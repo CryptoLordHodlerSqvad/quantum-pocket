@@ -1,4 +1,5 @@
 import { element, text } from './chapter-views.js';
+import { moreButton } from './more.js';
 
 export function historyView({ doc, t, chapter, prediction }) {
   const view = element(doc, 'div');
@@ -56,6 +57,9 @@ function openSection(doc, t, chapter) {
   const heading = element(doc, 'h2');
   heading.textContent = t('chapter.openProblem');
   const item = entry(doc, t, 'article', 'chapter-open-item', chapter.openProblem);
+  const { key, params, source } = chapter.openProblem;
+  const [body] = item.children;
+  body.after(moreButton({ doc, t, paragraph: body, key, params, source }));
   if (chapter.openProblem.translation) item.append(note(doc, t('chapter.translated')));
   const next = element(doc, 'h3', 'chapter-next');
   next.textContent = t(chapter.nextQuestion.key);

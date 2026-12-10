@@ -2,6 +2,7 @@ import { createChart, niceTicks } from './chart.js';
 import { celsius } from '../chapters/ch01.js';
 import { element, roundTo, pointsText, curveData } from './chapter-views.js';
 import { formatNumber } from '../i18n/format.js';
+import { moreButton } from './more.js';
 
 const NATURE_Y = [0, 1.8];
 const NATURE_Y_TICKS = [0, 0.5, 1, 1.5];
@@ -71,7 +72,8 @@ export function verdictView({ doc, t, chapter, chart, chosen, verdict }) {
     stamp.textContent = t('chapter.holds');
     const wonder = element(doc, 'p');
     wonder.textContent = t(`${chapter.id}.wonder`);
-    view.append(stamp, wonder);
+    const more = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder` });
+    view.append(stamp, wonder, more);
     return view;
   }
   const stamp = element(doc, 'p', null, 'chapter-stamp');

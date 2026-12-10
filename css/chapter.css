@@ -153,6 +153,18 @@
   opacity: 0.5;
 }
 
+.more {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent, #000);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  touch-action: manipulation;
+}
+
 .chapter-choice {
   display: flex;
   flex-direction: column;
