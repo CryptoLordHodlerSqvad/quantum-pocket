@@ -66,5 +66,18 @@
   "chapter.translated": "Our translation",
   "chapter.person": "{person}, {year}",
   "depth.choose": "How deep do you want to go?",
-  "action.more": "Tell me more"
+  "action.more": "Tell me more",
+  "action.explore": "Explore",
+  "explore.colder": "Colder",
+  "explore.hotter": "Hotter",
+  "explore.temperature": "Black body at {value} K",
+  "explore.axisX": "Wavelength in μm",
+  "explore.axisY": "Relative to the peak",
+  "explore.planck": "Planck",
+  "explore.wien": "Wien's law, 1896",
+  "explore.today": "{name}: as we would see it today",
+  "explore.offScale": "Rayleigh and Jeans: off scale, above the graph",
+  "explore.peak": "Peak at {value} μm, {factor} times the one at {reference} K",
+  "explore.colourNote": "Colour, not brightness",
+  "explore.challenges": "Challenges"
 }

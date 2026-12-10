@@ -70,5 +70,13 @@
     "explorer": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law predicts only at infinite temperature.",
     "enthusiast": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law, calibrated on the {reference} °C measurement, would reach only at infinite temperature.",
     "researcher": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law, calibrated on the {reference} °C measurement, would reach only at infinite temperature."
-  }
+  },
+  "ch01.explore.explain": {
+    "explorer": "Heat the black body: the peak slides towards shorter wavelengths and the colour goes from red to white. Only on the graph does the peak keep the same height: the hotter, the more light it gives at every wavelength.",
+    "enthusiast": "The mark on the peak follows Wien's displacement law: peak wavelength times temperature is always {wienB}. The dashed curve is Wien's law: here it almost matches Planck's, because it fails only at long wavelengths. The curve leaving the graph is the classical one of Rayleigh and Jeans. Each curve is rescaled to its own peak, which grows as the fifth power of the temperature.",
+    "researcher": "The graph shows spectral energy density per unit wavelength, rescaled to its own peak, which grows as the fifth power of temperature; total energy grows as the fourth (Stefan-Boltzmann). The maximum falls where hc/λkT equals {xPeak}, hence λT equals {wienB}. Per unit frequency the same spectrum peaks at a wavelength {freqRatio} times longer: \"the peak in the visible\" depends on the variable chosen. Dashed: Wien's law (1896), read today as Planck's limit for large hc/λkT; the diverging one is Rayleigh-Jeans, from 1905. The colour is the chromaticity from the CIE 1964 ten-degree functions, in sRGB with {whitePoint} white, brightness excluded; that white is not exactly on the Planckian locus."
+  },
+  "ch01.challenge.micron": "Bring the peak below one micrometre.",
+  "ch01.challenge.visible": "Bring the curve's peak into visible light.",
+  "ch01.challenge.sun": "Make the black body as hot as the Sun's surface."
 }

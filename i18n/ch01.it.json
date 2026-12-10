@@ -70,5 +70,13 @@
     "explorer": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien prevede solo a temperatura infinita.",
     "enthusiast": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita.",
     "researcher": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita."
-  }
+  },
+  "ch01.explore.explain": {
+    "explorer": "Scalda il corpo nero: il picco scivola verso lunghezze d'onda più corte e il colore passa dal rosso al bianco. Il picco ha sempre la stessa altezza solo nel grafico: più è caldo, più luce emette a ogni lunghezza d'onda.",
+    "enthusiast": "Il segno sul picco segue la legge dello spostamento di Wien: lunghezza d'onda del picco per temperatura fa sempre {wienB}. La tratteggiata è la legge di Wien: qui quasi coincide con Planck, perché sbaglia solo a grandi lunghezze d'onda. La curva che esce dal grafico è quella classica di Rayleigh e Jeans. Ogni curva è riscalata sul suo picco, che cresce come la quinta potenza della temperatura.",
+    "researcher": "Il grafico mostra la densità spettrale per unità di lunghezza d'onda, riscalata sul proprio picco, che cresce come la quinta potenza della temperatura; l'energia totale come la quarta (Stefan-Boltzmann). Il massimo cade dove hc/λkT vale {xPeak}, da cui λT vale {wienB}. Per unità di frequenza lo spettro ha il massimo a una lunghezza d'onda {freqRatio} volte maggiore: «il picco nel visibile» dipende dalla variabile scelta. La tratteggiata è la legge di Wien (1896), oggi letta come limite di Planck per hc/λkT grande; la divergente è Rayleigh-Jeans, del 1905. Il colore è la cromaticità calcolata con le funzioni CIE 1964 a dieci gradi, in sRGB con bianco {whitePoint}, luminosità esclusa; quel bianco non sta esattamente sul luogo planckiano."
+  },
+  "ch01.challenge.micron": "Porta il picco sotto un micrometro.",
+  "ch01.challenge.visible": "Porta il picco della curva nella luce visibile.",
+  "ch01.challenge.sun": "Scalda il corpo nero quanto la superficie del Sole."
 }

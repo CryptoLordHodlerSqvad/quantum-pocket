@@ -176,5 +176,44 @@
       "grade": "documented",
       "view": "today"
     }
-  ]
+  ],
+  "explore": {
+    "start": 1500,
+    "min": 1000,
+    "max": 6000,
+    "step": 100,
+    "reference": 1000,
+    "params": {
+      "xPeak": 4.965,
+      "freqRatio": 1.76,
+      "whitePoint": "D65"
+    },
+    "challenges": [
+      {
+        "id": "micron",
+        "key": "ch01.challenge.micron",
+        "type": "peakBelow",
+        "wavelength": 1e-06,
+        "source": "Wien's displacement law, b = 2897.771955 um K (CODATA 2022): T >= 2900 K puts the peak below 1 um",
+        "grade": "documented"
+      },
+      {
+        "id": "visible",
+        "key": "ch01.challenge.visible",
+        "type": "peakBelow",
+        "wavelength": 7e-07,
+        "source": "Game convention 400-700 nm (data/physics/light.json); b / 700 nm = 4139.7 K",
+        "grade": "documented"
+      },
+      {
+        "id": "sun",
+        "key": "ch01.challenge.sun",
+        "type": "near",
+        "temperature": 5772,
+        "within": 100,
+        "source": "IAU 2015 Resolution B3, nominal solar effective temperature 5772 K (Prsa et al. 2016, AJ 152, 41)",
+        "grade": "documented"
+      }
+    ]
+  }
 }

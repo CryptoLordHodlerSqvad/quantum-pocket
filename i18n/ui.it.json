@@ -66,5 +66,18 @@
   "chapter.translated": "Traduzione nostra",
   "chapter.person": "{person}, {year}",
   "depth.choose": "Quanto vuoi andare a fondo?",
-  "action.more": "Dimmi di più"
+  "action.more": "Dimmi di più",
+  "action.explore": "Esplora",
+  "explore.colder": "Più freddo",
+  "explore.hotter": "Più caldo",
+  "explore.temperature": "Corpo nero a {value} K",
+  "explore.axisX": "Lunghezza d'onda in μm",
+  "explore.axisY": "Rispetto al picco",
+  "explore.planck": "Planck",
+  "explore.wien": "Legge di Wien, 1896",
+  "explore.today": "{name}: come la vedremmo oggi",
+  "explore.offScale": "Rayleigh e Jeans: fuori scala, sopra il grafico",
+  "explore.peak": "Picco a {value} μm, {factor} volte quello a {reference} K",
+  "explore.colourNote": "Colore, non luminosità",
+  "explore.challenges": "Sfide"
 }
