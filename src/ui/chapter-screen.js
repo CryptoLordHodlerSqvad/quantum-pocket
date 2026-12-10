@@ -3,6 +3,7 @@ import { natureChart, natureView, verdictView, verdictState, historyView } from 
 import { createFrameLoop } from './chapter-clock.js';
 import { createDepthPicker } from './depth-picker.js';
 import { mainActionFor } from './chapter-actions.js';
+import { createExplore } from './chapter-explore.js';
 import { measurePoints, judge } from '../chapters/ch01.js';
 
 const POINT_INTERVAL = 700;
@@ -11,7 +12,7 @@ function idleRun() {
   return { points: [], clock: 0, shown: 0, measured: [], paused: false, verdict: null, chart: null };
 }
 
-export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, visible }) {
+export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, visible, colours }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const picker = createDepthPicker({ doc, t, current: depth, onChoose: chooseDepth, visible });
@@ -23,6 +24,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   let prediction = null;
   let run = idleRun();
   const tried = [];
+  const explore = createExplore({ doc, t, chapter, colours });
   const loop = createFrameLoop({ step: advance, running });
 
   const header = element(doc, 'div', null, 'lab-header');
@@ -37,7 +39,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   doc.getElementById('app').append(section);
 
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker };
-  const handlers = { toHypotheses: () => goTo('hypotheses'), togglePause, toHistory: () => goTo('history'), retry };
+  const handlers = { toHypotheses: () => goTo('hypotheses'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry };
 
   function goTo(next) {
     stage = next;
@@ -120,6 +122,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
         verdict: run.verdict,
       });
     }
+    if (stage === 'explore') return explore.view();
     return historyView({ doc, t, chapter });
   }
 
@@ -181,6 +184,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
         paused: run.paused,
         measured: [...run.measured],
         verdict: run.verdict,
+        explore: explore.state(),
       };
     },
     advance,

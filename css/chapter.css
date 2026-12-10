@@ -57,6 +57,41 @@
   fill: none;
 }
 
+.curve-today {
+  stroke: #c05000;
+  stroke-width: 2;
+  stroke-dasharray: 2 2;
+  fill: none;
+}
+
+#explore-colour {
+  height: 64px;
+  width: 100%;
+  border: 1px solid #000;
+  border-radius: 8px;
+}
+
+.explore-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#explore-temperature {
+  flex: 1;
+  width: 100%;
+}
+
+#explore-colder,
+#explore-hotter {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#explore-challenges li.done::before {
+  content: '✓ ';
+}
+
 .chart-tick {
   font-size: 10px;
   fill: var(--text, #000);
