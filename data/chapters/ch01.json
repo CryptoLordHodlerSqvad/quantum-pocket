@@ -4,7 +4,7 @@
   "engine": "radiation",
   "title": {
     "key": "ch01.title",
-    "source": "Planck, Verh. DPG 2, 202-204 (19 October 1900); Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941",
+    "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941",
     "grade": "documented"
   },
   "intro": {
@@ -55,7 +55,7 @@
       "person": "Max Planck",
       "year": 1900,
       "formula": "planck",
-      "source": "Planck, Verh. DPG 2, 202-204 (19 October 1900)",
+      "source": "Planck, Verh. DPG 2, 202-204 (1900)",
       "grade": "documented",
       "view": "then"
     },
@@ -114,7 +114,7 @@
       "params": {
         "day": 19
       },
-      "source": "Verh. DPG 2 (1900), session of 19 October; catalogues of the Rubens-Kurlbaum memoir",
+      "source": "Verh. DPG 2 (1900); catalogues of the Rubens-Kurlbaum memoir",
       "grade": "documented"
     },
     {
@@ -143,7 +143,7 @@
       "params": {
         "years": 30
       },
-      "source": "Planck, letter to R. W. Wood, 7 October 1931 (AIP archives), cited by M. Klein",
+      "source": "Planck, letter to R. W. Wood, 1931 (AIP archives), cited by M. Klein",
       "grade": "told",
       "translation": true
     }
@@ -155,7 +155,7 @@
       "params": {
         "day": 19
       },
-      "source": "Planck, Verh. DPG 2, 202-204 (19 October 1900); Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335-348 (1901), pp. 346-348",
+      "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335-348 (1901), pp. 346-348",
       "grade": "documented",
       "view": "then"
     },
@@ -165,7 +165,7 @@
       "params": {
         "day": 14
       },
-      "source": "Planck, Verh. DPG 2, 237-245 (14 December 1900); Einstein, Ann. Phys. 17, 132-148 (1905)",
+      "source": "Planck, Verh. DPG 2, 237-245 (1900); Einstein, Ann. Phys. 17, 132-148 (1905)",
       "grade": "documented",
       "view": "then"
     },
