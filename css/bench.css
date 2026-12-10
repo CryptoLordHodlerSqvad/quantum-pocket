@@ -32,8 +32,9 @@
   box-shadow: 0 4px 10px rgb(0 0 0 / 0.18); transform: translateY(-2px);
 }
 .bench-tool.hint { animation: bench-pulse 900ms ease-in-out 2; }
-.bench-tool-gap { flex: 1 1 140px; min-height: 48px; }
-.bench-tool-gap { border: 2px dashed var(--line); border-radius: var(--radius); box-sizing: border-box; }
+.bench-tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.bench-tool.mounted { border-style: solid; border-color: var(--line); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.bench-tool-mounted { font-size: var(--fs-s); color: var(--text-2); }
 @keyframes bench-pulse {
   50% { box-shadow: 0 0 0 6px var(--accent); }
 }

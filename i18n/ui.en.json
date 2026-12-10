@@ -98,5 +98,9 @@
   "bench.slot.source": "Source",
   "bench.slot.detector": "Detector",
   "bench.placed": "On the bench, {slot}: {instrument}.",
-  "bench.removed": "Back in the drawer: {instrument}."
+  "bench.removed": "Back in the drawer: {instrument}.",
+  "bench.mounted": "✓ On the bench",
+  "bench.firstTap": "First tap: {instrument}.",
+  "bench.slot.sample": "Sample",
+  "bench.slot.accessory": "Accessory"
 }
