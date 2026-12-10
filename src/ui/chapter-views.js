@@ -2,7 +2,13 @@ import { createChart } from './chart.js';
 import { lawCurve } from '../chapters/ch01.js';
 import { moreButton } from './more.js';
 
-const THUMB = { width: 160, height: 100, y: [0, 1.8] };
+const THUMB = {
+  width: 160,
+  height: 100,
+  y: [0, 1.8],
+  margin: { left: 4, right: 4, top: 8, bottom: 4 },
+};
+const CHOICE_THUMB = { ...THUMB, width: 320, height: 120 };
 
 export function element(doc, tag, id, className) {
   const node = doc.createElement(tag);
@@ -43,13 +49,13 @@ export function curveData(experiment, lawName, temperatures) {
   }));
 }
 
-function curveThumb(doc, chapter, hypothesis) {
+function curveThumb(doc, chapter, hypothesis, size = THUMB) {
   const { experiment } = chapter;
   const temperatures = experiment.temperatures;
   const chart = createChart({
     doc,
     x: [temperatures[0], temperatures.at(-1)],
-    ...THUMB,
+    ...size,
     className: 'chart chart-thumb',
   });
   chart.setCurve(hypothesis.id, curveData(experiment, hypothesis.formula, temperatures), 'curve-hypothesis');
@@ -86,7 +92,7 @@ function choiceButton(context, choice) {
   node.type = 'button';
   node.dataset.choice = choice.id;
   const hypothesis = chapter.hypotheses.find((h) => h.id === choice.hypothesis);
-  if (hypothesis) node.append(curveThumb(doc, chapter, hypothesis));
+  if (hypothesis) node.append(curveThumb(doc, chapter, hypothesis, CHOICE_THUMB));
   const label = element(doc, 'span');
   label.textContent = text(t, choice);
   node.append(label);
