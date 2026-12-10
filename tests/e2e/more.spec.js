@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
+import { assembleBench } from './helpers/bench.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 
 function readJson(path) {
@@ -57,6 +58,8 @@ test('"Tell me more" on the explore explanation starts from the chosen depth', a
   await page.tap('#chapter-action');
   await expect.poll(async () => (await screen(page)).stage).toBe('hypotheses');
   await page.tap('.chapter-card[data-hypothesis="planck"] button');
+  await expect.poll(async () => (await screen(page)).stage).toBe('bench');
+  await assembleBench(page);
   await page.tap('[data-choice="line"]');
   await page.evaluate(() => window.__game.advanceTime(20000));
   await expect.poll(async () => (await screen(page)).stage).toBe('verdict');
