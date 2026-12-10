@@ -2,6 +2,7 @@ import { element, button, readView, hypothesesView, predictView, roundTo, points
 import { natureChart, natureView, verdictView, verdictState, historyView } from './chapter-result.js';
 import { createFrameLoop } from './chapter-clock.js';
 import { createDepthPicker } from './depth-picker.js';
+import { mainActionFor } from './chapter-actions.js';
 import { measurePoints, judge } from '../chapters/ch01.js';
 
 const POINT_INTERVAL = 700;
@@ -36,6 +37,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   doc.getElementById('app').append(section);
 
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker };
+  const handlers = { toHypotheses: () => goTo('hypotheses'), togglePause, toHistory: () => goTo('history'), retry };
 
   function goTo(next) {
     stage = next;
@@ -63,13 +65,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
 
   function enterNature() {
     run = { ...idleRun(), points: measurePoints(experiment, seed) };
-    run.chart = natureChart({
-      doc,
-      t,
-      chapter,
-      chosen: chosenHypothesis(),
-      ghost: ghostHypothesis(),
-    });
+    run.chart = natureChart({ doc, t, chapter, chosen: chosenHypothesis(), ghost: ghostHypothesis() });
     stage = 'nature';
     render();
     loop.schedule();
@@ -127,18 +123,13 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     return historyView({ doc, t, chapter });
   }
 
-  function setMain(label, handler) {
-    mainAction.textContent = label;
-    onMain = handler;
-    mainAction.hidden = false;
-  }
-
   function updateMain() {
-    if (stage === 'read') setMain(t('action.known'), () => goTo('hypotheses'));
-    else if (stage === 'nature') setMain(t(run.paused ? 'action.resume' : 'action.pause'), togglePause);
-    else if (stage === 'verdict' && run.verdict.holds) setMain(t('action.history'), () => goTo('history'));
-    else if (stage === 'verdict') setMain(t('action.retry'), retry);
-    else mainAction.hidden = true;
+    const action = mainActionFor(stage, run, handlers);
+    mainAction.hidden = !action;
+    if (action) {
+      mainAction.textContent = t(action.key);
+      onMain = action.handler;
+    }
   }
 
   function running() {
