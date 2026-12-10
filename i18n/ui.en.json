@@ -88,5 +88,7 @@
   "chapter.thenTitle": "The predictions",
   "chapter.openProblem": "The open problem",
   "action.forward": "Forward in time",
-  "chapter.comingSoon": "The next chapter is coming soon."
+  "chapter.comingSoon": "The next chapter is coming soon.",
+  "settings.soundOn": "Sound on",
+  "settings.soundOff": "Sound off"
 }
