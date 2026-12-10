@@ -48,11 +48,11 @@ test('base.css uses svh units, safe-area insets and scroll-padding-bottom', () =
   assert.ok(css.includes('scroll-padding-bottom'));
 });
 
-test('touch-action: none appears once, inside the #scene rule', () => {
+test('touch-action: none appears once, inside the .lab-open #scene rule', () => {
   const occurrences = css.split('touch-action: none').length - 1;
   assert.equal(occurrences, 1);
-  const sceneRule = css.match(/#scene\s*\{([^}]*)\}/);
-  assert.ok(sceneRule, '#scene rule not found');
+  const sceneRule = css.match(/\.lab-open #scene\s*\{([^}]*)\}/);
+  assert.ok(sceneRule, '.lab-open #scene rule not found');
   assert.ok(sceneRule[1].includes('touch-action: none'));
 });
 

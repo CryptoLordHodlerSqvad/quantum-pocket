@@ -30,7 +30,6 @@ body {
   display: block;
   width: 100%;
   height: calc(100svh - var(--top-chrome) - var(--bottom-chrome));
-  touch-action: none;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
@@ -60,6 +59,7 @@ button:disabled {
 
 .lab-open #scene {
   height: calc(100svh - var(--top-chrome) - var(--lab-h));
+  touch-action: none;
 }
 
 .lab-open #app {
