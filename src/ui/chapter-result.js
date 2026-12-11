@@ -3,6 +3,9 @@ import { celsius } from '../chapters/ch01.js';
 import { element, roundTo, pointsText, curveData } from './chapter-views.js';
 import { formatNumber } from '../i18n/format.js';
 import { moreButton } from './more.js';
+import { formatTimes } from './predict-axis.js';
+
+const MARK_HALF_SPAN = 50;
 
 const NATURE_Y = [0, 1.8];
 const NATURE_Y_TICKS = [0, 0.5, 1, 1.5];
@@ -53,7 +56,17 @@ export function natureChart({ doc, t, chapter, chosen, ghost }) {
     height: natureHeight(doc.defaultView?.innerHeight ?? 0),
   });
   chart.setCurve('hypothesis', curveData(experiment, chosen.formula, temperatures), 'curve-hypothesis');
-  if (ghost && !sameCurve(chosen, ghost)) {
+  if (ghost?.mark) {
+    const { temperature, value } = ghost.mark;
+    chart.setCurve(
+      'ghost',
+      [
+        { x: temperature - MARK_HALF_SPAN, y: value },
+        { x: temperature + MARK_HALF_SPAN, y: value },
+      ],
+      'curve-ghost',
+    );
+  } else if (ghost && !sameCurve(chosen, ghost)) {
     chart.setCurve('ghost', curveData(experiment, ghost.formula, temperatures), 'curve-ghost');
   }
   return chart;
@@ -69,7 +82,11 @@ export function legendsView({ doc, t, chosen, ghost }) {
   legend.textContent = t('chapter.curve', { params: { name: chosen.person } });
   if (!ghost) return [legend];
   const ghostLegend = element(doc, 'p', null, 'legend-ghost');
-  ghostLegend.textContent = t('chapter.ghost');
+  ghostLegend.textContent = ghost.mark
+    ? t('chapter.ghostMark', {
+        params: { value: formatTimes(doc.documentElement.lang, ghost.mark.value, 2) },
+      })
+    : t('chapter.ghost');
   return [legend, ghostLegend];
 }
 

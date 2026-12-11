@@ -1,5 +1,7 @@
 import { element, text } from './chapter-views.js';
 import { moreButton } from './more.js';
+import { celsius } from '../chapters/ch01.js';
+import { formatTimes } from './predict-axis.js';
 
 export function historyView({ doc, t, chapter, prediction, depth }) {
   const view = element(doc, 'div');
@@ -32,6 +34,7 @@ function thenSection(doc, t, chapter, prediction) {
   section.append(heading);
   const choice = chapter.prediction.choices.find((c) => c.id === prediction);
   if (choice) section.append(predictionNote(doc, t, choice));
+  if (typeof prediction === 'number') section.append(predictionMarkNote(doc, t, chapter, prediction));
   section.append(...chapter.then.map((item) => entry(doc, t, 'article', 'chapter-then-item', item)));
   return section;
 }
@@ -39,6 +42,18 @@ function thenSection(doc, t, chapter, prediction) {
 function predictionNote(doc, t, choice) {
   const node = element(doc, 'p', 'chapter-your-prediction');
   node.textContent = t('chapter.prediction', { params: { choice: t(choice.key) } });
+  return node;
+}
+
+function predictionMarkNote(doc, t, chapter, prediction) {
+  const node = element(doc, 'p', 'chapter-your-prediction');
+  node.textContent = t('chapter.predictionMark', {
+    params: {
+      temperature: Math.round(celsius(chapter.prediction.axis.temperature)),
+      value: formatTimes(doc.documentElement.lang, prediction, 2),
+      reference: Math.round(celsius(chapter.experiment.reference)),
+    },
+  });
   return node;
 }
 

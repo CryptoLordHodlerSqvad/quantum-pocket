@@ -54,6 +54,9 @@ export function hypothesisOf(chapter, id) {
 }
 
 export function ghostOf(chapter, prediction) {
+  if (typeof prediction === 'number' && chapter.prediction.axis) {
+    return { mark: { temperature: chapter.prediction.axis.temperature, value: prediction } };
+  }
   const choice = chapter.prediction.choices.find((c) => c.id === prediction);
   return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
 }
