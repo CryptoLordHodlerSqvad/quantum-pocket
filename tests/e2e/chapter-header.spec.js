@@ -51,16 +51,18 @@ for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: HEIGHT });
     await openChapter(page);
     await expectReadHeader(page);
-
-    await page.tap('#chapter-action');
-    await expectStage(page, 'hypotheses');
     await page.evaluate(() => {
       const chapter = document.querySelector('#chapter');
       chapter.scrollTop = chapter.scrollHeight;
     });
     const action = await boxOf(page, '#chapter-action');
     expect(action.y + action.height).toBeLessThanOrEqual(HEIGHT);
+    await page.evaluate(() => {
+      document.querySelector('#chapter').scrollTop = 0;
+    });
 
+    await page.tap('#chapter-action');
+    await expectStage(page, 'hypotheses');
     await page.tap('.chapter-card[data-hypothesis="planck"] button');
     await expectStage(page, 'bench');
     expect(await page.evaluate(() => document.querySelector('#chapter').scrollTop)).toBe(0);

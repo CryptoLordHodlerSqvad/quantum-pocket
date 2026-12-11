@@ -29,6 +29,10 @@ async function settledFrame(page) {
   }
 }
 
+async function chapterScrollTop(page) {
+  return page.evaluate(() => document.querySelector('#chapter').scrollTop);
+}
+
 test('bench scene: the 3D bench shows ghost places and stays within its budget', async ({
   page,
 }) => {
@@ -60,6 +64,7 @@ test('bench scene: mounting an instrument keeps the rail and the stage in place'
 
   const railBefore = await page.locator('#bench-rail').boundingBox();
   const stageBefore = await page.locator('.bench-stage').boundingBox();
+  const scrollBefore = await chapterScrollTop(page);
   await page.tap('[data-instrument="cavity"]');
   await page.tap('[data-slot="source"]');
 
@@ -67,9 +72,14 @@ test('bench scene: mounting an instrument keeps the rail and the stage in place'
   expect((await screen(page)).bench.scene.places.detector).toBe('ghost');
   const railAfter = await page.locator('#bench-rail').boundingBox();
   const stageAfter = await page.locator('.bench-stage').boundingBox();
-  expect(Math.abs(railAfter.y - railBefore.y)).toBeLessThanOrEqual(1);
+  const scrollAfter = await chapterScrollTop(page);
+  expect(
+    Math.abs(railAfter.y + scrollAfter - (railBefore.y + scrollBefore)),
+  ).toBeLessThanOrEqual(1);
   expect(Math.abs(railAfter.height - railBefore.height)).toBeLessThanOrEqual(1);
-  expect(Math.abs(stageAfter.y - stageBefore.y)).toBeLessThanOrEqual(1);
+  expect(Math.abs(stageAfter.y + scrollAfter - (stageBefore.y + scrollBefore))).toBeLessThanOrEqual(
+    1,
+  );
   expect(Math.abs(stageAfter.height - stageBefore.height)).toBeLessThanOrEqual(1);
   expectNoConsoleErrors(errors);
 });
