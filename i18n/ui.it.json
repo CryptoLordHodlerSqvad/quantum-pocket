@@ -129,10 +129,10 @@
   "chapter.showMe": "Ecco le tue misure sovrapposte a ogni previsione.",
   "predict.times": "{value} volte",
   "predict.lock": "Blocca la previsione",
-  "predict.at": "a {temperature} °C",
+  "predict.at": "a {temperature} °C",
   "predict.less": "Meno",
   "predict.more": "Di più",
-  "predict.valueText": "{value} volte il segnale a {reference} °C",
+  "predict.valueText": "{value} volte il segnale a {reference} °C",
   "chapter.ghostMark": "La tua previsione: {value} volte",
-  "chapter.predictionMark": "A {temperature} °C hai previsto {value} volte il segnale a {reference} °C"
+  "chapter.predictionMark": "A {temperature} °C hai previsto {value} volte il segnale a {reference} °C"
 }

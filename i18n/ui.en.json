@@ -129,10 +129,10 @@
   "chapter.showMe": "Here are your measurements drawn on each prediction.",
   "predict.times": "{value} times",
   "predict.lock": "Lock my prediction",
-  "predict.at": "at {temperature} °C",
+  "predict.at": "at {temperature} °C",
   "predict.less": "Less",
   "predict.more": "More",
-  "predict.valueText": "{value} times the signal at {reference} °C",
+  "predict.valueText": "{value} times the signal at {reference} °C",
   "chapter.ghostMark": "Your prediction: {value} times",
-  "chapter.predictionMark": "At {temperature} °C you predicted {value} times the signal at {reference} °C"
+  "chapter.predictionMark": "At {temperature} °C you predicted {value} times the signal at {reference} °C"
 }
