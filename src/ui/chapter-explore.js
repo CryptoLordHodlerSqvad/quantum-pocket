@@ -8,6 +8,8 @@ import { createExploreChart, Y_MAX } from './explore-chart.js';
 import { textNode, rangeInput, controlRow, challengeList, legend } from './explore-parts.js';
 import { createExploreStage } from './explore-stage.js';
 import { createExploreStrip } from './explore-strip.js';
+import { createExploreMarks } from './explore-marks.js';
+import { nearMark } from '../chapters/marks.js';
 
 export function createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d = null }) {
   const { explore } = chapter;
@@ -15,6 +17,7 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
   const known = new Set(explore.challenges.map((c) => c.id));
   const stage = stage3d ? createExploreStage({ doc, ...stage3d }) : null;
   const strip = createExploreStrip({ doc, t, challenges: explore.challenges });
+  const marks = createExploreMarks({ doc, explore });
   let temperature = explore.start;
   let nodes = null;
 
@@ -59,7 +62,11 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
     if (fresh.length) sound.twoNote();
     const valueText = t('explore.temperature', { params: { value: temperature } });
     nodes.range.value = String(temperature);
-    nodes.range.setAttribute('aria-label', valueText);
+    const near = nearMark(explore.marks, temperature, done);
+    nodes.range.setAttribute(
+      'aria-valuetext',
+      near ? t('explore.atMark', { params: { value: valueText, mark: t(near.key) } }) : valueText,
+    );
     nodes.value.textContent = valueText;
     nodes.chart.update(curve);
     nodes.offScale.hidden = !curve.rayleighJeans.every((v) => v > Y_MAX);
@@ -68,11 +75,13 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
     if (stage) stage.show(colour);
     else nodes.colour.style.background = colour;
     strip.update(done, fresh.map((c) => c.id));
+    marks.update(temperature, done);
     for (const [id, item] of nodes.challenges) item.classList.toggle('done', done.has(id));
   }
 
   function view() {
     const range = rangeInput(doc, explore, setTemperature);
+    range.setAttribute('aria-label', t('explore.slider'));
     const chart = createExploreChart({ doc, t, lang: doc.documentElement.lang });
     const offScale = textNode(doc, 'p', t('explore.offScale'), 'explore-offscale');
     const colour = element(doc, 'div', 'explore-colour');
@@ -94,10 +103,11 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
     const params = explainParams();
     const explain = textNode(doc, 'p', t('ch01.explore.explain', { params }), 'explore-explain');
     const more = moreButton({ doc, t, paragraph: explain, key: 'ch01.explore.explain', params, depth: depth() });
-    const colourNote = `${t('explore.colourLimit')} ${t('ch01.explore.measured', { params: { tmax: explore.measured.tmax } })}`;
+    const colourNote = `${t('explore.colourLimit')} ${t('ch01.explore.measured', { params: { tmax: explore.measured.tmax } })} ${t('ch01.explore.markNote')}`;
     root.append(
       box,
       strip.element,
+      marks.element,
       controlRow(doc, t, range, (dir) => setTemperature(temperature + dir * explore.step)),
       nodes.peak,
       chart.element,
@@ -142,6 +152,7 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
         colour: colourAt(temperature, colours),
         scene: stage ? stage.state() : null,
         strip: strip.state(),
+        marks: marks.state(),
       };
     },
   };
