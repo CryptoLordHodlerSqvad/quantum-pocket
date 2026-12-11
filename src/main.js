@@ -4,6 +4,7 @@ import { createShellMenu } from './ui/shell-menu.js';
 import { createNavigator } from './ui/navigation.js';
 import { useManualTime } from './ui/chapter-clock.js';
 import { trackButtonHeight } from './ui/button-reserve.js';
+import { installGameHook } from './ui/game-hook.js';
 import { registerServiceWorker } from './sw/register.js';
 import { applyLang, pickLanguage } from './i18n/lang.js';
 import { loadDictionaries, loadJson, loadOrbitalNames } from './i18n/load.js';
@@ -156,29 +157,7 @@ async function start() {
   window.addEventListener('pagehide', save);
   requestPersistence(navigator);
 
-  const hook = Object.freeze({
-    render_game_to_text() {
-      const view = current ? screens[current].state() : shell.state();
-      return JSON.stringify({
-        screen: current ?? 'shell',
-        three: REVISION,
-        ...view,
-        render: gl ? gl.info() : null,
-      });
-    },
-    advanceTime(ms) {
-      useManualTime();
-      screens[current]?.advance?.(ms);
-      return hook.render_game_to_text();
-    },
-  });
-
-  Object.defineProperty(window, '__game', {
-    value: hook,
-    writable: false,
-    configurable: false,
-    enumerable: false,
-  });
+  installGameHook({ win: window, revision: REVISION, shell, screens, current: () => current, gl, useManualTime });
 
   showShell();
 }
