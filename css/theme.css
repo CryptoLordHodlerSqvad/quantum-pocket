@@ -132,8 +132,6 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
 #chapter .legend-hypothesis, #chapter .legend-ghost { font-size: var(--fs-s); margin: 0 0 4px; }
 #chapter .legend-hypothesis { margin-top: 8px; }
 
-#explore-colour { border: 1px solid var(--line); border-radius: var(--radius); }
-
 #explore-challenges { list-style: none; margin: 0 0 16px; padding: 0; }
 #explore-challenges li { position: relative; margin-bottom: 8px; padding: 10px 12px 10px 44px; border: 1px solid var(--line); border-radius: var(--radius); }
 #explore-challenges li::before {

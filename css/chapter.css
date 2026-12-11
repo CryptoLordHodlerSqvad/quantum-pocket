@@ -59,13 +59,6 @@
   fill: none;
 }
 
-#explore-colour {
-  height: 64px;
-  width: 100%;
-  border: 1px solid #000;
-  border-radius: 8px;
-}
-
 .explore-row {
   display: flex;
   align-items: center;
@@ -80,8 +73,8 @@
 
 #explore-colder,
 #explore-hotter {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 48px;
+  min-height: 48px;
 }
 
 #explore-challenges li.done::before {
