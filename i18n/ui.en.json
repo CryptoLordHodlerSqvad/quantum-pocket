@@ -57,6 +57,7 @@
   "chapter.axisY": "Signal relative to {reference} °C",
   "chapter.ghost": "Your prediction",
   "chapter.curve": "{name}'s prediction",
+  "chapter.curveMine": "{name}'s prediction, same as yours",
   "chapter.notHolds": "Does not hold",
   "chapter.holds": "Holds",
   "chapter.gap": "At {temperature} °C measured {measured}, {name} predicts {predicted}.",
