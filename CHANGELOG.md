@@ -18,6 +18,7 @@ major when an old save no longer loads.
 ### Changed
 
 - Chapter 1 bench: sits low on the screen, places keep their height, a mounted instrument stays in the drawer marked on the bench, hint visible with reduced motion; predict charts fill the card (#167).
+- Chapter 1 bench: the hint under the 3D view follows the player (pick, lit place, drag after the first tap, removed, all set); the drag ghost stays on one light line inside the screen; lighter detector case in the dark theme; hypothesis curves fill their card (#179, #177, #175, #170).
 
 ### Fixed
 
