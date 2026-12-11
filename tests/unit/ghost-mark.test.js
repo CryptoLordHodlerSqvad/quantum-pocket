@@ -1,0 +1,40 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { ghostOf } from '../../src/ui/chapter-views.js';
+import { sameCurve, legendsView } from '../../src/ui/chapter-result.js';
+
+const ch01 = JSON.parse(readFileSync('data/chapters/ch01.json', 'utf8'));
+
+function fakeDoc() {
+  return {
+    documentElement: { lang: 'it' },
+    createElement: () => ({ id: '', className: '', textContent: '' }),
+  };
+}
+
+test('ghostOf turns a numeric prediction into a mark on the axis', () => {
+  assert.deepEqual(ghostOf(ch01, 1.4), { mark: { temperature: 1673.15, value: 1.4 } });
+});
+
+test('ghostOf keeps the hypothesis for choice ids and undefined for unknown ids', () => {
+  assert.equal(ghostOf(ch01, 'line').id, 'planck');
+  assert.equal(ghostOf(ch01, 'unknown'), undefined);
+});
+
+test('a mark ghost is never the same curve as the chosen hypothesis', () => {
+  assert.equal(sameCurve({ formula: 'planck' }, { mark: { temperature: 1673.15, value: 1.4 } }), false);
+});
+
+test('legendsView shows the mark legend with two decimals', () => {
+  const t = (key, { params }) => `${key} ${JSON.stringify(params)}`;
+  const nodes = legendsView({
+    doc: fakeDoc(),
+    t,
+    chosen: { formula: 'planck', person: 'Planck' },
+    ghost: { mark: { temperature: 1673.15, value: 1.4 } },
+  });
+  assert.equal(nodes.length, 2);
+  assert.equal(nodes[1].className, 'legend-ghost');
+  assert.match(nodes[1].textContent, /"value":"1,40"/);
+});

@@ -87,8 +87,8 @@ test('a snapshot saved before the prediction key loads without a prediction key'
   assert.equal('prediction' in loaded.snapshot, false);
 });
 
-test('a prediction that is not a string makes the snapshot invalid', () => {
-  const raw = JSON.stringify({ version: 1, chapter: 'ch01', snapshot: { ...snapshot, prediction: 7 } });
+test('a prediction that is neither a string nor a number makes the snapshot invalid', () => {
+  const raw = JSON.stringify({ version: 1, chapter: 'ch01', snapshot: { ...snapshot, prediction: true } });
   const loaded = loadProgress(fakeStorage({ [PROGRESS_KEY]: raw }));
   assert.equal(loaded.chapter, null);
   assert.equal(loaded.snapshot, null);

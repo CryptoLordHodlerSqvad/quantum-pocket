@@ -59,13 +59,6 @@
   fill: none;
 }
 
-.curve-ghost {
-  stroke: #000;
-  stroke-width: 2;
-  stroke-dasharray: 6 4;
-  fill: none;
-}
-
 #explore-colour {
   height: 64px;
   width: 100%;

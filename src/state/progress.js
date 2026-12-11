@@ -29,7 +29,10 @@ function isSnapshot(value) {
     typeof value === 'object' &&
     STAGES.includes(value.stage) &&
     (value.hypothesis === null || typeof value.hypothesis === 'string') &&
-    (value.prediction === undefined || value.prediction === null || typeof value.prediction === 'string') &&
+    (value.prediction === undefined ||
+      value.prediction === null ||
+      typeof value.prediction === 'string' ||
+      Number.isFinite(value.prediction)) &&
     isStrings(value.tried) &&
     (value.temperature === null || typeof value.temperature === 'number') &&
     isStrings(value.challenges) &&

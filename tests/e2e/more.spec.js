@@ -60,7 +60,7 @@ test('"Tell me more" on the explore explanation starts from the chosen depth', a
   await page.tap('.chapter-card[data-hypothesis="planck"] button');
   await expect.poll(async () => (await screen(page)).stage).toBe('bench');
   await assembleBench(page);
-  await page.tap('[data-choice="line"]');
+  await page.tap('#predict-lock');
   await page.evaluate(() => window.__game.advanceTime(20000));
   await expect.poll(async () => (await screen(page)).stage).toBe('verdict');
   await page.tap('#chapter-action');

@@ -92,7 +92,19 @@
         "key": "ch01.choice.unknown",
         "hypothesis": null
       }
-    ]
+    ],
+    "axis": {
+      "key": "ch01.predict.axis",
+      "temperature": 1673.15,
+      "min": 0,
+      "max": 1.7,
+      "start": 1,
+      "steps": {
+        "enthusiast": 0.1,
+        "researcher": 0.05
+      },
+      "source": "Rubens and Kurlbaum, ApJ 14, 335 (1901): curves normalised at 1000 C; 1400 C is a measured temperature. Engine: Wien 1.104, Planck 1.414 (Ymir, 11/12/2026)"
+    }
   },
   "experiment": {
     "wavelength": 5.12e-05,

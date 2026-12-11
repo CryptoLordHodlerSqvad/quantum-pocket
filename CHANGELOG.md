@@ -17,6 +17,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Chapter 1 prediction, enthusiast and researcher: a mark on an axis with − and + (signal at 1400 °C in multiples of the signal at 1000 °C, step 0.1 or 0.05), shown as a dashed mark on the result and recalled in "How it went"; the explorer keeps the drawings (#30).
 - Chapter 1 bench: buttons to turn (↶ ↷, 15° a tap) and zoom (− +, up to 2.5×) the 3D bench without gestures, usable by keyboard; at a limit the button stays focusable and shows it is off; reset sits at the bottom centre (#211).
 - Chapter 1 bench: turn the 3D bench with a horizontal finger (within ±70°), pinch to zoom up to 2.5×, double tap on empty space or "Reset view" to go back; a vertical finger still scrolls the page, a turn or a second finger is never a tap, the return is instant with reduced motion (#171).
 - Chapter 1 idle aids: after 20 s without action the free places on the bench pulse (a solid border with reduced motion), and on the hypotheses screen the line points to the drawings under the cards; nothing is saved, the count stops off the stage, with the page hidden or a panel open (#201).
