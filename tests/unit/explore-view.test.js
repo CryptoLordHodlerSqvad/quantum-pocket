@@ -32,7 +32,7 @@ test('an invalid view gives scale 1', () => {
   assert.equal(exploreScale({ aspect: 0, halfHeight: 1, distance: 3 }), 1);
 });
 
-test('the explore offset lowers the model by a tenth of the frame height', () => {
-  assert.ok(Math.abs(exploreOffsetY(1.2426) - -0.24852) < 1e-9);
-  assert.ok(Math.abs(exploreOffsetY(2) - -0.4) < 1e-9);
+test('the explore offset lowers the model by 0.13 of the frame half-height', () => {
+  assert.ok(Math.abs(exploreOffsetY(1.2426) - -0.161538) < 1e-9);
+  assert.ok(Math.abs(exploreOffsetY(2) - -0.26) < 1e-9);
 });

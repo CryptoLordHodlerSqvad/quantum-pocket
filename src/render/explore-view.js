@@ -4,9 +4,9 @@ import { fitToView } from './bench-layout.js';
 export const CAVITY = Object.freeze({ radius: 0.7, length: 1, hole: 0.27, rim: 0.06 });
 export const EXPLORE_YAW = (18 * Math.PI) / 180;
 export const EXPLORE_PITCH = (10 * Math.PI) / 180;
-export const EXPLORE_DROP = 0.2;
+export const EXPLORE_DROP = 0.13;
 
-/** Vertical offset that lowers the model by a tenth of the frame height. */
+/** Vertical offset that lowers the model by 0.13 of the frame half-height. */
 export function exploreOffsetY(halfHeight) {
   return -EXPLORE_DROP * halfHeight;
 }
