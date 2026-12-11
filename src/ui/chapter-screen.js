@@ -148,6 +148,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       hypothesis = snapshot?.hypothesis ?? null;
       prediction = stage === 'explore' || stage === 'history' ? (snapshot?.prediction ?? null) : null;
       pushed = 0;
+      restarting = false;
       tried.splice(0, tried.length, ...(snapshot?.tried ?? []));
       aid.reset();
       run.reset();
