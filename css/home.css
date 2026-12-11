@@ -1,0 +1,30 @@
+#home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  margin: 0 0 16px;
+}
+
+.home-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+#lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--accent);
+  border-radius: 22px;
+  font-weight: 600;
+}
+
+#lang-toggle .globe {
+  flex: none;
+}

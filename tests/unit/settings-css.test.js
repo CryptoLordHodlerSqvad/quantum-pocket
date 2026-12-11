@@ -17,9 +17,3 @@ test('a pressed switch is filled with the accent, not only outlined', () => {
   assert.ok(body.includes('background: var(--accent)'));
   assert.ok(body.includes('color: var(--bg)'));
 });
-
-test('#shell-lang is fixed at the top, below the safe area', () => {
-  const body = ruleBody(settingsCss, '#shell-lang');
-  assert.ok(body.includes('position: fixed'));
-  assert.ok(body.includes('top: calc(env(safe-area-inset-top) + 16px)'));
-});
