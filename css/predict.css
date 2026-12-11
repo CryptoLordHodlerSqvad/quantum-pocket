@@ -1,5 +1,5 @@
 #predict-axis { display: flex; flex-direction: column; gap: 8px; }
-#predict-question { margin: 0; }
+#chapter #predict-question { margin: 0; }
 .predict-bars { display: flex; justify-content: center; gap: 40px; }
 .predict-bar { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 4px; width: 88px; height: 92px; }
 .curve-ghost.mark { stroke-width: 3; }
