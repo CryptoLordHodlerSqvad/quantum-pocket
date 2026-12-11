@@ -146,6 +146,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       run.reset();
       if (snapshot) explore.restore(snapshot);
       bench.restore(snapshot);
+      if (snapshot) notes.restore(snapshot);
       render();
       section.hidden = false;
     },
