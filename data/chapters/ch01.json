@@ -292,7 +292,13 @@
         "grade": "documented",
         "note": "nominal solar effective temperature 5772 K"
       }
-    ]
+    ],
+    "measured": {
+      "tmax": 1747,
+      "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented",
+      "note": "highest temperature measured: 1474 °C + 273.15 = 1747 K"
+    }
   },
   "then": [
     {

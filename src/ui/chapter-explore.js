@@ -2,20 +2,19 @@ import { spectrum, peakMicrons, peakFactor, challengeDone, colourAt } from '../c
 import { peakWavelength } from '../engine/radiation.js';
 import { WIEN_DISPLACEMENT_X } from '../engine/constants.js';
 import { formatNumber } from '../i18n/format.js';
-import { element, button, roundTo } from './chapter-views.js';
+import { element, roundTo } from './chapter-views.js';
 import { moreButton } from './more.js';
 import { createExploreChart, Y_MAX } from './explore-chart.js';
+import { textNode, rangeInput, controlRow, challengeList, legend } from './explore-parts.js';
+import { createExploreStage } from './explore-stage.js';
+import { createExploreStrip } from './explore-strip.js';
 
-function textNode(doc, tag, text, id = null, className = null) {
-  const node = element(doc, tag, id, className);
-  node.textContent = text;
-  return node;
-}
-
-export function createExplore({ doc, t, chapter, colours, onChange, depth, sound }) {
+export function createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d = null }) {
   const { explore } = chapter;
   const done = new Set();
   const known = new Set(explore.challenges.map((c) => c.id));
+  const stage = stage3d ? createExploreStage({ doc, ...stage3d }) : null;
+  const strip = createExploreStrip({ doc, t, challenges: explore.challenges });
   let temperature = explore.start;
   let nodes = null;
 
@@ -65,62 +64,19 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
     nodes.chart.update(curve);
     nodes.offScale.hidden = !curve.rayleighJeans.every((v) => v > Y_MAX);
     nodes.peak.textContent = peakText(temperature);
-    nodes.colour.style.background = colourAt(temperature, colours);
+    const colour = colourAt(temperature, colours);
+    if (stage) stage.show(colour);
+    else nodes.colour.style.background = colour;
+    strip.update(done, fresh.map((c) => c.id));
     for (const [id, item] of nodes.challenges) item.classList.toggle('done', done.has(id));
   }
 
-  function rangeInput() {
-    const range = element(doc, 'input', 'explore-temperature');
-    range.type = 'range';
-    range.min = String(explore.min);
-    range.max = String(explore.max);
-    range.step = String(explore.step);
-    range.addEventListener('input', () => setTemperature(Number(range.value)));
-    return range;
-  }
-
-  function controlRow(range) {
-    const colder = button(doc, t('explore.colder'), () => setTemperature(temperature - explore.step));
-    colder.id = 'explore-colder';
-    const hotter = button(doc, t('explore.hotter'), () => setTemperature(temperature + explore.step));
-    hotter.id = 'explore-hotter';
-    const row = element(doc, 'div', null, 'explore-row');
-    row.append(colder, range, hotter);
-    return row;
-  }
-
-  function challengeList() {
-    const list = element(doc, 'ul', 'explore-challenges');
-    const items = new Map();
-    for (const challenge of explore.challenges) {
-      const item = textNode(doc, 'li', t(challenge.key));
-      item.dataset.challenge = challenge.id;
-      items.set(challenge.id, item);
-    }
-    list.append(...items.values());
-    return { list, items };
-  }
-
-  function legend() {
-    return [
-      textNode(doc, 'p', t('explore.planck'), null, 'legend-planck'),
-      textNode(doc, 'p', t('explore.wien'), null, 'legend-wien'),
-      textNode(
-        doc,
-        'p',
-        t('explore.today', { params: { name: 'Rayleigh, Jeans' } }),
-        null,
-        'legend-today',
-      ),
-    ];
-  }
-
   function view() {
-    const range = rangeInput();
+    const range = rangeInput(doc, explore, setTemperature);
     const chart = createExploreChart({ doc, t, lang: doc.documentElement.lang });
     const offScale = textNode(doc, 'p', t('explore.offScale'), 'explore-offscale');
     const colour = element(doc, 'div', 'explore-colour');
-    const { list, items } = challengeList();
+    const { list, items } = challengeList(doc, t, explore.challenges);
     nodes = {
       range,
       chart,
@@ -130,21 +86,26 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
       value: element(doc, 'p', 'explore-value'),
       peak: element(doc, 'p', 'explore-peak'),
     };
+    const box = element(doc, 'div', 'explore-box');
+    const label = element(doc, 'div', null, 'explore-label');
+    label.append(nodes.value, textNode(doc, 'p', t('explore.colourNote'), null, 'explore-note'));
+    box.append(stage ? stage.element : colour, label);
     const root = element(doc, 'div', 'chapter-explore');
     const params = explainParams();
     const explain = textNode(doc, 'p', t('ch01.explore.explain', { params }), 'explore-explain');
     const more = moreButton({ doc, t, paragraph: explain, key: 'ch01.explore.explain', params, depth: depth() });
+    const colourNote = `${t('explore.colourLimit')} ${t('ch01.explore.measured', { params: { tmax: explore.measured.tmax } })}`;
     root.append(
+      box,
+      strip.element,
+      controlRow(doc, t, range, (dir) => setTemperature(temperature + dir * explore.step)),
+      nodes.peak,
+      chart.element,
+      ...legend(doc, t),
+      offScale,
+      textNode(doc, 'p', colourNote, null, 'explore-colour-note'),
       explain,
       more,
-      controlRow(range),
-      nodes.value,
-      chart.element,
-      ...legend(),
-      offScale,
-      nodes.peak,
-      colour,
-      textNode(doc, 'p', t('explore.colourNote'), null, 'explore-colour-note'),
       textNode(doc, 'h3', t('explore.challenges')),
       list,
     );
@@ -167,6 +128,7 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
 
   return {
     view,
+    leave: () => stage?.hide(),
     restore,
     snapshot() {
       return { temperature, challenges: doneIds() };
@@ -177,6 +139,9 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
         peakMicrons: roundTo(peakMicrons(temperature), 4),
         factor: roundTo(peakFactor(temperature, explore.reference), 2),
         challenges: doneIds(),
+        colour: colourAt(temperature, colours),
+        scene: stage ? stage.state() : null,
+        strip: strip.state(),
       };
     },
   };

@@ -70,7 +70,7 @@
   "action.explore": "Esplora",
   "explore.colder": "Più freddo",
   "explore.hotter": "Più caldo",
-  "explore.temperature": "Corpo nero a {value} K",
+  "explore.temperature": "Corpo nero ideale a {value} K",
   "explore.axisX": "Lunghezza d'onda in μm",
   "explore.axisY": "Rispetto al picco",
   "explore.planck": "Planck",
@@ -134,5 +134,9 @@
   "predict.more": "Di più",
   "predict.valueText": "{value} volte il segnale a {reference} °C",
   "chapter.ghostMark": "La tua previsione: {value} volte",
-  "chapter.predictionMark": "A {temperature} °C hai previsto {value} volte il segnale a {reference} °C"
+  "chapter.predictionMark": "A {temperature} °C hai previsto {value} volte il segnale a {reference} °C",
+  "explore.colourLimit": "Corpo nero ideale: colore calcolato, approssimato per lo schermo.",
+  "explore.challengeOf": "Sfida {n} di {total}: {text}",
+  "explore.challengeDone": "Fatta: {text}",
+  "explore.challengesAll": "Tutte e tre le sfide fatte"
 }
