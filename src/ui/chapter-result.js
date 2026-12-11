@@ -8,6 +8,17 @@ const NATURE_Y = [0, 1.8];
 const NATURE_Y_TICKS = [0, 0.5, 1, 1.5];
 const NATURE_X_STEP = 400;
 const KELVIN = 273.15;
+const NATURE_HEIGHT = 240;
+const NATURE_HEIGHT_TALL = 300;
+const TALL_VIEWPORT = 760;
+
+export function sameCurve(chosen, ghost) {
+  return Boolean(ghost) && ghost.formula === chosen.formula;
+}
+
+export function natureHeight(viewportHeight) {
+  return viewportHeight >= TALL_VIEWPORT ? NATURE_HEIGHT_TALL : NATURE_HEIGHT;
+}
 
 export function verdictState({ holds, worst }) {
   return {
@@ -39,34 +50,41 @@ export function natureChart({ doc, t, chapter, chosen, ghost }) {
       y: NATURE_Y_TICKS.map((value) => ({ value, label: label(value) })),
     },
     reference: 1,
+    height: natureHeight(doc.defaultView?.innerHeight ?? 0),
   });
   chart.setCurve('hypothesis', curveData(experiment, chosen.formula, temperatures), 'curve-hypothesis');
-  if (ghost) {
+  if (ghost && !sameCurve(chosen, ghost)) {
     chart.setCurve('ghost', curveData(experiment, ghost.formula, temperatures), 'curve-ghost');
   }
   return chart;
 }
 
-export function natureView({ doc, t, chapter, chart, chosen, ghost, shown }) {
-  const view = element(doc, 'div', 'chapter-nature');
+export function legendsView({ doc, t, chosen, ghost }) {
+  if (sameCurve(chosen, ghost)) {
+    const mine = element(doc, 'p', null, 'legend-hypothesis');
+    mine.textContent = t('chapter.curveMine', { params: { name: chosen.person } });
+    return [mine];
+  }
   const legend = element(doc, 'p', null, 'legend-hypothesis');
   legend.textContent = t('chapter.curve', { params: { name: chosen.person } });
+  if (!ghost) return [legend];
+  const ghostLegend = element(doc, 'p', null, 'legend-ghost');
+  ghostLegend.textContent = t('chapter.ghost');
+  return [legend, ghostLegend];
+}
+
+export function natureView({ doc, t, chapter, chart, chosen, ghost, shown }) {
+  const view = element(doc, 'div', 'chapter-nature');
   const count = element(doc, 'p', 'chapter-count');
   count.setAttribute('aria-live', 'polite');
   count.textContent = pointsText(t, shown, chapter.experiment.temperatures.length);
-  view.append(chart.element, legend);
-  if (ghost) {
-    const ghostLegend = element(doc, 'p', null, 'legend-ghost');
-    ghostLegend.textContent = t('chapter.ghost');
-    view.append(ghostLegend);
-  }
-  view.append(count);
+  view.append(chart.element, ...legendsView({ doc, t, chosen, ghost }), count);
   return view;
 }
 
-export function verdictView({ doc, t, chapter, chart, chosen, verdict, depth }) {
+export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth }) {
   const view = element(doc, 'div');
-  view.append(chart.element);
+  view.append(chart.element, ...legendsView({ doc, t, chosen, ghost }));
   if (verdict.holds) {
     const stamp = element(doc, 'p', null, 'chapter-stamp holds');
     stamp.textContent = t('chapter.holds');
