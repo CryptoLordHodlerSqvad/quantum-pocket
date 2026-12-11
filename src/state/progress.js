@@ -23,7 +23,7 @@ const isBench = (value) =>
   !Array.isArray(value) &&
   Object.values(value).every((item) => typeof item === 'string');
 
-function isSnapshot(value) {
+export function isSnapshot(value) {
   return (
     value !== null &&
     typeof value === 'object' &&
@@ -53,10 +53,14 @@ function parseProgress(raw) {
     typeof parsed.chapter === 'string' &&
     isSnapshot(parsed.snapshot);
   if (!valid) return { ...EMPTY };
+  return cleanProgress(parsed);
+}
+
+export function cleanProgress(parsed) {
   const { stage, hypothesis, tried, temperature, challenges } = parsed.snapshot;
-  const snapshot = { stage, hypothesis, tried, temperature, challenges };
+  const snapshot = { stage, hypothesis, tried: [...tried], temperature, challenges: [...challenges] };
   if ('prediction' in parsed.snapshot) snapshot.prediction = parsed.snapshot.prediction;
-  if ('bench' in parsed.snapshot) snapshot.bench = parsed.snapshot.bench;
+  if ('bench' in parsed.snapshot) snapshot.bench = { ...parsed.snapshot.bench };
   if ('finished' in parsed.snapshot) snapshot.finished = parsed.snapshot.finished;
   const progress = { version: PROGRESS_VERSION, chapter: parsed.chapter, snapshot };
   if (isNotebook(parsed.notebook)) {
