@@ -1,3 +1,10 @@
+export function actionBand(doc, action) {
+  const band = doc.createElement('div');
+  band.className = 'chapter-band';
+  band.append(action);
+  return band;
+}
+
 export function mainActionFor(stage, run, handlers, benchReady = false) {
   if (stage === 'read') return { key: 'action.known', handler: handlers.toHypotheses };
   if (stage === 'bench') {

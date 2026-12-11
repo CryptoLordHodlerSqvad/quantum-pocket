@@ -3,6 +3,28 @@
   overflow-wrap: anywhere;
 }
 
+#chapter {
+  scroll-padding-bottom: 120px;
+}
+
+.chapter-band {
+  position: sticky;
+  bottom: calc(-12px - env(safe-area-inset-bottom));
+  z-index: 1;
+  margin: 16px calc(-1 * max(16px, env(safe-area-inset-right))) calc(-12px - env(safe-area-inset-bottom)) calc(-1 * max(16px, env(safe-area-inset-left)));
+  padding: 12px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.chapter-band:has(> [hidden]) {
+  display: none;
+}
+
+.chapter-band #chapter-action {
+  margin-top: 0;
+}
+
 .chapter-nav {
   display: flex;
   align-items: center;

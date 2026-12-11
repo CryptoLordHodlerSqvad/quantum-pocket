@@ -3,7 +3,7 @@ import { createChapterHeader } from './chapter-header.js';
 import { historyView } from './chapter-history.js';
 import { createRun } from './chapter-run.js';
 import { createDepthPicker } from './depth-picker.js';
-import { mainActionFor } from './chapter-actions.js';
+import { mainActionFor, actionBand } from './chapter-actions.js';
 import { createExplore } from './chapter-explore.js';
 import { createBenchView } from './chapter-bench.js';
 import { resumeStage } from '../state/progress.js';
@@ -47,7 +47,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   let onMain = () => goTo('hypotheses');
   const mainAction = button(doc, '', () => onMain());
   mainAction.id = 'chapter-action';
-  section.append(chapterHeader.element, stageBox, mainAction, notes.live);
+  section.append(chapterHeader.element, stageBox, actionBand(doc, mainAction), notes.live);
   doc.getElementById('app').append(section);
 
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker };
@@ -60,6 +60,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
 
   function show(next) {
     stage = next;
+    section.scrollTop = 0;
     render();
   }
 
