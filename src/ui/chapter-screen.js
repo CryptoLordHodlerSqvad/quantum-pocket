@@ -163,12 +163,14 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       render();
     },
     navigate(state) {
+      pushed = Math.max(0, pushed - 1);
+      const panelOpen = !picker.panel.hidden || notes.state().open;
       if (!state.panel) {
         picker.close();
         notes.close();
       }
+      if (!state.panel && panelOpen) return;
       if (stage === 'nature' || stage === 'verdict') run.reset();
-      pushed = Math.max(0, pushed - 1);
       show(resumeStage(state.stage ?? 'read'));
     },
     state() {
