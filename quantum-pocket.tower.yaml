@@ -188,6 +188,7 @@ layers:
         description: "#24. Nelle Impostazioni due tasti: salva scarica un .json col salvataggio del capitolo e il nome del gioco; carica sceglie un file del telefono, lo controlla, chiede conferma, scrive il salvataggio e ricarica come il cambio lingua, alla tappa del file. Niente server, account o cifratura; testi con textContent."
         files:
           - { path: src/ui/progress-transfer.js, optional: true }
+          - { path: src/ui/depth-picker.js, optional: true }
           - { path: src/main.js, optional: true }
           - { path: css/settings.css, optional: true }
       - id: file-valido
