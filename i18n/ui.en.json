@@ -106,6 +106,7 @@
   "bench.slot.source": "Source",
   "bench.slot.detector": "Detector",
   "bench.placed": "On the bench, {slot}: {instrument}.",
+  "bench.resetView": "Reset view",
   "bench.removed": "Back in the drawer: {instrument}.",
   "bench.mounted": "✓ On the bench",
   "bench.firstTap": "First tap: {instrument}.",

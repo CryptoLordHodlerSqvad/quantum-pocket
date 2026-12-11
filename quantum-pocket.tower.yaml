@@ -66,7 +66,7 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore monta l'esperimento sulla rotaia in DOM (bench-parts.js), col tocco o trascinando dal cassetto (#171): i listener del trascinamento vivono solo mentre il banco è aperto (#188). Sopra, la scena 3D aria-hidden si tocca come la rotaia (#29, #177); senza WebGL niente riquadro. La guida cambia a fasi (bench-hint.js, #179). #197: a 360×640 tutto sopra la banda."
+        description: "Il giocatore monta l'esperimento sulla rotaia DOM col tocco o trascinando dal cassetto (#171, #188); sopra, la scena 3D si tocca come la rotaia (#29, #177) e si guarda: dito orizzontale gira, due dita zoomano, doppio tocco o «Rimetti la vista» torna all'inizio (#171, docs/design.md §2). Guida a fasi (#179); senza WebGL niente riquadro."
         files:
           - { path: src/game/bench.js, optional: true }
           - { path: src/game/bench-hint.js, optional: true }
@@ -76,6 +76,8 @@ layers:
           - { path: css/bench.css, optional: true }
           - { path: src/ui/bench-stage.js, optional: true }
           - { path: src/ui/bench-tap.js, optional: true }
+          - { path: src/ui/bench-orbit.js, optional: true }
+          - { path: src/ui/bench-view.js, optional: true }
           - { path: src/ui/bench-drag.js, optional: true }
           - { path: src/ui/bench-drag-view.js, optional: true }
           - { path: src/ui/bench-ghost.js, optional: true }
@@ -231,7 +233,7 @@ layers:
         label: Disegno 3D
         runtime: telefono
         status: planned
-        description: "Un contesto WebGL, disegno su richiesta, tetto ai pixel, un tracker per schermata, Points preallocati (#27); calcolo nei worker. Banco (#29, #171): stessa camera, creato all'ingresso e smaltito all'uscita, inquadrato sugli angoli veri e centrato (frameView), scatole di tocco per posto (bench-pick.js, almeno 48 px). Senza WebGL tryCreateRenderer dà null: niente lab né riquadro."
+        description: "Un contesto WebGL, disegno su richiesta, tetto ai pixel, un tracker per schermata, calcolo nei worker (#27). Banco (#29, #171): creato all'ingresso e smaltito all'uscita, inquadrato sugli angoli allo yaw corrente (bench-bounds.js), zoom come ritaglio della camera tolto all'uscita, scatole di tocco ≥48 px. Senza WebGL niente lab né riquadro."
         files:
           - { path: src/render/renderer.js, optional: true }
           - { path: src/render/on-demand.js, optional: true }
@@ -241,6 +243,7 @@ layers:
           - { path: src/render/bench-models.js, optional: true }
           - { path: src/render/bench-layout.js, optional: true }
           - { path: src/render/bench-pick.js, optional: true }
+          - { path: src/render/bench-bounds.js, optional: true }
     edges:
       - "caso -> motore-quantistico: esiti [data]"
       - "caso -> motore-atomo: campioni [data]"
