@@ -151,7 +151,7 @@ async function start() {
   }
 
   function reopenChapter() { reopening = true; screens.chapter.exit(); }
-  function replaceProgress(next) { if (held || !saveProgress(storage, next.chapter, next.snapshot, next.notebook)) return; held = true; reopenChapter(); }
+  function replaceProgress(next) { if (held || !saveProgress(storage, next.chapter, next.snapshot, next.notebook)) return false; held = true; reopenChapter(); return true; }
 
   function showShell() {
     for (const screen of Object.values(screens)) screen.close();

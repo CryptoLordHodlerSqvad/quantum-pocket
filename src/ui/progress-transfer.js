@@ -95,7 +95,11 @@ export function progressSection({ doc, t, transfer, download = saveFile }) {
   cancel.id = 'progress-cancel';
   const replace = button(doc, t('progress.replace'), () => {
     clearMessages();
-    if (pending !== null) transfer.replace(pending);
+    if (pending === null) return;
+    if (transfer.replace(pending)) return;
+    pending = null;
+    showConfirm(false);
+    fail(t('progress.failed'));
   });
   replace.id = 'progress-replace';
   const choice = element(doc, 'div', null, 'progress-pair');
