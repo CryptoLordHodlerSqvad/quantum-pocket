@@ -6,7 +6,7 @@ import { createChapterPicker } from './chapter-picker.js';
 import { mainActionFor, actionBand } from './chapter-actions.js';
 import { createExplore } from './chapter-explore.js';
 import { createBenchView } from './chapter-bench.js';
-import { resumeStage } from '../state/progress.js';
+import { isFinished, resumeStage } from '../state/progress.js';
 import { createNotebook } from '../game/notebook.js';
 import { createNotebookView } from './notebook.js';
 import { createAid } from './aid-view.js';
@@ -140,7 +140,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   return Object.freeze({
     open(snapshot = null) {
       stage = snapshot ? resumeStage(snapshot.stage) : 'read';
-      finished = snapshot?.finished === true || snapshot?.stage === 'history';
+      finished = snapshot !== null && isFinished(snapshot);
       hypothesis = snapshot?.hypothesis ?? null;
       prediction = stage === 'explore' || stage === 'history' ? (snapshot?.prediction ?? null) : null;
       pushed = 0;

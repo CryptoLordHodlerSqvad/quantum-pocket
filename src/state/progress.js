@@ -94,7 +94,7 @@ export function stepOf(stage) {
   return STEPS[stage];
 }
 
-const isFinished = (snapshot) => snapshot.finished === true || snapshot.stage === 'history';
+export const isFinished = (snapshot) => snapshot.finished === true || snapshot.stage === 'history';
 
 export function chapterStatus(snapshot) {
   if (snapshot === null) return 'new';
