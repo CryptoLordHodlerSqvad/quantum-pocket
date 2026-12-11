@@ -92,9 +92,10 @@ layers:
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto, un evento alla volta: un'ipotesi che non regge mostra lo scarto e un indizio e si torna alle ipotesi; se regge si va avanti. Aiuti a scala, mai un vicolo cieco. #130: punti dal motore del corpo nero (Planck più rumore della termopila dal seme), giudizio a 4σ sul punto peggiore."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: un'ipotesi che non regge mostra lo scarto e un indizio e si torna alle ipotesi; se regge si va avanti. Aiuti a scala, mai un vicolo cieco. #130: punti dal motore del corpo nero (Planck più rumore della termopila dal seme), giudizio a 4σ sul punto peggiore. #31: 8 punti ogni 700 ms e Pausa; ritmo, tocco prolungato e worker in #220."
         files:
           - { path: src/chapters/ch01.js, optional: true }
+          - { path: src/ui/chapter-run.js, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
       - id: aiuti
         type: process
