@@ -48,7 +48,7 @@ export function createRun({ doc, t, chapter, seed, isVisible, onDone, depth, sou
 
   function view() {
     if (run.verdict) {
-      return verdictView({ doc, t, chapter, chart: run.chart, chosen: run.chosen, verdict: run.verdict, depth });
+      return verdictView({ doc, t, chapter, chart: run.chart, chosen: run.chosen, ghost: run.ghost, verdict: run.verdict, depth });
     }
     return natureView({ doc, t, chapter, chart: run.chart, chosen: run.chosen, ghost: run.ghost, shown: run.shown });
   }

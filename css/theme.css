@@ -118,7 +118,7 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
 .chart-point circle { fill: var(--text); }
 .chart-point line { stroke: var(--text); stroke-width: 1.5; }
 
-.legend-hypothesis::before, .legend-planck::before, .legend-wien::before, .legend-today::before {
+.legend-hypothesis::before, .legend-planck::before, .legend-wien::before, .legend-today::before, .legend-ghost::before {
   content: '';
   display: inline-block;
   width: 28px;
@@ -126,8 +126,10 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
   vertical-align: middle;
   border-top: 3px solid var(--accent);
 }
-.legend-ghost::before, .legend-wien::before { border-top: 3px dashed var(--text-2); }
+.legend-wien::before { border-top: 3px dashed var(--text-2); }
+.legend-ghost::before { border-top: 0; width: 26px; height: 2px; background: repeating-linear-gradient(90deg, var(--text-2) 0 6px, transparent 6px 10px); }
 .legend-today::before { border-top: 3px dotted var(--text); }
+#chapter .legend-hypothesis, #chapter .legend-ghost { font-size: var(--fs-s); margin: 0 0 4px; }
 
 #explore-colour { border: 1px solid var(--line); border-radius: var(--radius); }
 
