@@ -83,3 +83,10 @@
 #explore-temperature {
   min-height: 48px;
 }
+
+.explore-marks { position: relative; height: 18px; margin: -6px 56px -10px; pointer-events: none; color: var(--text-2); }
+.explore-mark { position: absolute; top: 0; left: calc(8px + (100% - 16px) * var(--f)); width: 18px; height: 18px; transform: translateX(-50%); z-index: 1; }
+.explore-mark[hidden] { display: none; }
+.explore-mark svg { display: block; }
+.explore-tick { position: absolute; left: 8px; top: 20px; width: 2px; height: 6px; background: currentColor; }
+.explore-mark.near { color: var(--accent); }

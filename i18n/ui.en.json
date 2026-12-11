@@ -140,6 +140,8 @@
   "explore.challengeOf": "Challenge {n} of {total}: {text}",
   "explore.challengeDone": "Done: {text}",
   "explore.challengesAll": "All three challenges done",
+  "explore.slider": "Temperature",
+  "explore.atMark": "{value}. Reference: {mark}",
   "timeline.new": "{total} stages",
   "timeline.done": "Finished",
   "timeline.at": "Stage {n} of {total}: {name}",

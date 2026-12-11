@@ -293,6 +293,33 @@
         "note": "nominal solar effective temperature 5772 K"
       }
     ],
+    "marks": [
+      {
+        "id": "candle",
+        "key": "ch01.explore.mark.candle",
+        "temperature": 1900,
+        "source": "Forsythe, JOSA 16, 307-328 (1928), Table 5",
+        "grade": "documented",
+        "note": "colour temperature, not true temperature: candles 1875-1930 K, Hefner lamp 1880 K; approximate"
+      },
+      {
+        "id": "bulb",
+        "key": "ch01.explore.mark.bulb",
+        "temperature": 2800,
+        "source": "Forsythe, JOSA 16, 307-328 (1928), Table 4; CIE standard illuminant A (ISO/CIE 11664-2)",
+        "grade": "documented",
+        "note": "60-100 W tungsten filament 2695-2755 K true temperature; illuminant A about 2856 K; approximate"
+      },
+      {
+        "id": "sun",
+        "key": "ch01.explore.mark.sun",
+        "temperature": 5772,
+        "challenge": "sun",
+        "source": "IAU 2015 Resolution B3; Prsa et al., AJ 152, 41 (2016)",
+        "grade": "documented",
+        "note": "nominal effective temperature (from luminosity), not a colour temperature; shown after the sun challenge"
+      }
+    ],
     "measured": {
       "tmax": 1747,
       "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
