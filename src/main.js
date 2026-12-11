@@ -14,14 +14,13 @@ import { startSound } from './audio/sound.js';
 import { loadSettings, saveSettings } from './state/settings.js';
 import { loadProgress, resumeStage, saveProgress } from './state/progress.js';
 import { requestPersistence, safeStorage } from './state/storage.js';
+import { seedFrom } from './state/seed.js';
 import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
 import { createChapterScreen } from './ui/chapter-screen.js';
 import { loadChapter } from './chapters/loader.js';
 import { tryCreateRenderer } from './render/renderer.js';
 
-const DEFAULT_SEED = 1;
-const MAX_SEED = 4294967295;
 const CHAPTER = 'ch01';
 
 const shell = createShell(document);
@@ -36,11 +35,6 @@ const settings = loadSettings(storage);
 const motion = createMotion({ doc: document, win: window, forced: settings.motion });
 const sound = startSound(window, document, settings.sound);
 let progress = loadProgress(storage);
-
-function seedFrom(search) {
-  const value = Number(new URLSearchParams(search).get('seed') ?? DEFAULT_SEED);
-  return Number.isInteger(value) && value >= 0 && value <= MAX_SEED ? value : DEFAULT_SEED;
-}
 
 async function start() {
   const lang = settings.lang ?? pickLanguage(navigator.languages);
