@@ -1,6 +1,7 @@
 import { createChart } from './chart.js';
 import { lawCurve } from '../chapters/ch01.js';
 import { moreButton } from './more.js';
+import { stepFor, createAxisPredict } from './predict-axis.js';
 
 const THUMB = {
   width: 320,
@@ -147,6 +148,10 @@ export function hypothesesView(context) {
 
 export function predictView(context) {
   const { doc, t, chapter } = context;
+  const depth = context.depth();
+  if (stepFor(chapter.prediction.axis, depth) !== null) {
+    return createAxisPredict({ doc, t, chapter, depth, onPick: context.onPick }).element;
+  }
   const view = element(doc, 'div');
   const prompt = element(doc, 'p');
   prompt.textContent = t('chapter.predict');
