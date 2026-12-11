@@ -16,3 +16,9 @@ test('explore tube has lighter Lambert end faces and keeps its side colour', () 
 test('explore yaw is 18 degrees', () => {
   assert.ok(exploreView.includes('(18 * Math.PI) / 180'));
 });
+
+test('the rim is a thin edge: hole plus rim under 0.42 of the radius', async () => {
+  const { CAVITY } = await import('../../src/render/explore-view.js');
+  assert.ok(CAVITY.rim <= 0.02);
+  assert.ok((CAVITY.hole + CAVITY.rim) / CAVITY.radius < 0.42);
+});
