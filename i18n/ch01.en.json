@@ -14,8 +14,8 @@
     "researcher": "Wien (1896): the spectral density grows as the cube of the frequency times an exponential decreasing in frequency over temperature. Confirmed by Paschen and by Lummer and Pringsheim at short wavelengths; at long wavelengths and high temperatures the exponential tends to one and the signal saturates. As a formula: {formula}."
   },
   "ch01.hypothesis.planck": {
-    "explorer": "Planck: at that wavelength the light grows almost in proportion to the temperature, without stopping.",
-    "enthusiast": "On {day} October Planck proposes a new formula, which gives Wien's law at short wavelengths. At long wavelengths it predicts instead that the signal grows almost in proportion to the temperature.",
+    "explorer": "Planck: at that wavelength the light grows almost in a straight line with the temperature, without stopping.",
+    "enthusiast": "On {day} October Planck proposes a new formula, which gives Wien's law at short wavelengths. At long wavelengths it predicts instead that the signal grows almost in a straight line with the temperature.",
     "researcher": "Planck replaces Wien's exponential with one over the exponential minus one: at high frequencies he recovers Wien, at low frequencies the density becomes proportional to the temperature. On {day} October it is an interpolation formula; its physical meaning comes in December. As a formula: {formula}."
   },
   "ch01.hypothesis.rayleighJeans": {
@@ -104,8 +104,8 @@
   },
   "ch01.anecdote.rubensVisit": {
     "explorer": "Hettner tells it in 1922: on {day} October 1900 Rubens tells Planck that for the longest waves he has measured, the law recently proposed by Lord Rayleigh holds. That same evening Planck finds his formula.",
-    "enthusiast": "Hettner tells it in 1922: on {day} October 1900 Rubens tells Planck that for the longest waves he has measured, the law recently proposed by Lord Rayleigh holds, that is, there the signal grows in proportion to temperature. That same evening Planck finds his formula.",
-    "researcher": "Hettner tells it in 1922: on {day} October 1900 Rubens tells Planck that for the longest waves he has measured, the law recently proposed by Lord Rayleigh holds, that is, there the signal grows in proportion to temperature. That same evening Planck finds his formula. A day or two later Rubens confirms that the formula fits the measurements."
+    "enthusiast": "Hettner tells it in 1922: on {day} October 1900 Rubens tells Planck that for the longest waves he has measured, the law recently proposed by Lord Rayleigh holds, that is, there the signal grows in a straight line with temperature. That same evening Planck finds his formula.",
+    "researcher": "Hettner tells it in 1922: on {day} October 1900 Rubens tells Planck that for the longest waves he has measured, the law recently proposed by Lord Rayleigh holds, that is, there the signal grows in a straight line with temperature. That same evening Planck finds his formula. A day or two later Rubens confirms that the formula fits the measurements."
   },
   "ch01.anecdote.electronCharge": {
     "explorer": "From the constants of his formula Planck also gets the charge of the electron: about {planck} per cent below today's value. Two years earlier J. J. Thomson's measurement was {thomson} per cent above.",
