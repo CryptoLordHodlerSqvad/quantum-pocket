@@ -44,7 +44,10 @@ test('the first page is found on entering', async ({ page }) => {
   await expect(page.locator('#notebook-panel')).toBeVisible();
   const found = page.locator('.notebook-page:not(.notebook-silhouette)');
   await expect(found).toHaveCount(1);
-  await expect(found).toContainText(texts['ch01.anecdote.beckmann'].explorer);
+  const chapter = JSON.parse(readFileSync(new URL('../../data/chapters/ch01.json', import.meta.url), 'utf8'));
+  const { params } = chapter.anecdotes.find((item) => item.id === 'beckmann');
+  const expected = texts['ch01.anecdote.beckmann'].explorer.replace(/\{(\w+)\}/g, (_, name) => String(params[name]));
+  await expect(found).toContainText(expected);
   await expect(page.locator('.notebook-silhouette')).toHaveCount(4);
   const opened = (await screen(page)).notebook;
   expect(opened.open).toBe(true);
@@ -74,7 +77,6 @@ test('hidden while the player reasons', async ({ page }) => {
   expect((await screen(page)).notebook.found).toContain('ch01/rock-salt-plate');
 
   await assembleBench(page);
-  await page.tap('[data-choice]');
   await expectStage(page, 'predict');
   await expect(page.locator('#notebook-open')).toBeHidden();
   expectNoConsoleErrors(errors);
@@ -99,11 +101,8 @@ test('a verdict unlocks its page and it survives a reload', async ({ page }) => 
   await page.reload();
   await page.tap('#chapter-entry');
   await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
-  expect((await screen(page)).notebook.found).toContain('ch01/infinity');
-
-  await page.tap('#notebook-open');
-  await expect(page.locator('.notebook-page:not(.notebook-silhouette)')).toHaveCount(2);
-  await expect(page.locator('.notebook-silhouette')).toHaveCount(3);
+  expect((await screen(page)).notebook.found).toEqual(['ch01/beckmann', 'ch01/rock-salt-plate', 'ch01/infinity']);
+  await expect(page.locator('#notebook-open')).toBeHidden();
   expectNoConsoleErrors(errors);
 });
 
