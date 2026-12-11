@@ -1,0 +1,84 @@
+#notebook-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  max-height: 50svh;
+  overflow-y: auto;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  border-radius: 16px 16px 0 0;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 0.18);
+}
+
+#notebook-panel[hidden] {
+  display: none;
+}
+
+.notebook-page {
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.notebook-silhouette {
+  border: 2px dashed var(--text-2);
+  color: var(--text-2);
+}
+
+.notebook-silhouette::before {
+  content: '?';
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+#notebook-open {
+  min-width: 48px;
+  min-height: 48px;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  touch-action: manipulation;
+}
+
+.notebook-icon {
+  width: 14px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+}
+
+.notebook-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.notebook-dot[hidden] {
+  display: none;
+}
+
+#notebook-close {
+  min-height: 48px;
+  width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
