@@ -23,8 +23,12 @@ function isPassed(anecdote, snapshot) {
   const current = STAGES.indexOf(resumeStage(snapshot.stage));
   const verdict = STAGES.indexOf('verdict');
   const tried = snapshot.tried ?? [];
+  const bench = STAGES.indexOf('bench');
   const moment = STAGES.indexOf(momentOf(anecdote));
-  if (moment !== verdict) return moment < current || (tried.length > 0 && moment < verdict);
+  if (moment !== verdict) {
+    const benchChosen = typeof snapshot.hypothesis === 'string' && current < bench && moment <= bench;
+    return moment < current || (tried.length > 0 && moment < verdict) || benchChosen;
+  }
   return tried.includes(anecdote.hypothesis) || (current > verdict && anecdote.hypothesis === snapshot.hypothesis);
 }
 

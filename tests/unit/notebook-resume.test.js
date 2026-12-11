@@ -39,6 +39,11 @@ test('passedBy accepts a snapshot without tried', () => {
   assert.deepEqual(passedBy(chapter, { stage: 'bench', hypothesis: 'wien' }), ['ch99/r']);
 });
 
+test('a chosen hypothesis before the bench passes the read and bench pages', () => {
+  assert.deepEqual(passedBy(chapter, snapshot('hypotheses', 'planck', [])), ['ch99/r', 'ch99/b']);
+  assert.deepEqual(passedBy(chapter, snapshot('hypotheses', null, [])), ['ch99/r']);
+});
+
 test('restored pages count as new and only missing ids unlock', () => {
   const notebook = createNotebook();
   notebook.unlock(passedBy(chapter, snapshot('history', 'planck', [])));
