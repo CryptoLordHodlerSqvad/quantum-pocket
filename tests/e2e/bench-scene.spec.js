@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';
 
 async function screen(page) {
   return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
@@ -17,16 +17,6 @@ async function reachBench(page) {
   await expectStage(page, 'hypotheses');
   await page.tap('.chapter-card[data-hypothesis="wien"] button');
   await expectStage(page, 'bench');
-}
-
-async function settledFrame(page) {
-  let previous = (await screen(page)).render.frame;
-  for (;;) {
-    await page.waitForTimeout(300);
-    const next = (await screen(page)).render.frame;
-    if (next === previous) return next;
-    previous = next;
-  }
 }
 
 async function chapterScrollTop(page) {

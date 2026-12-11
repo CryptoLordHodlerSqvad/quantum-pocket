@@ -43,10 +43,31 @@ export async function setTextScale(page, factor) {
   }, `${factor * 100}%`);
 }
 
+async function readFrame(page) {
+  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()).render.frame);
+}
+
 export async function expectStaticFrame(page, ms = 1000) {
-  const readFrame = async () =>
-    page.evaluate(() => JSON.parse(window.__game.render_game_to_text()).render.frame);
-  const before = await readFrame();
+  const before = await readFrame(page);
   await page.waitForTimeout(ms);
-  expect(await readFrame()).toBe(before);
+  expect(await readFrame(page)).toBe(before);
+}
+
+export async function settledFrame(page) {
+  let previous = await readFrame(page);
+  for (;;) {
+    await page.waitForTimeout(300);
+    await page.evaluate(() => new Promise((resolve) => {
+      let left = 3;
+      const next = () => {
+        left -= 1;
+        if (left === 0) resolve();
+        else requestAnimationFrame(next);
+      };
+      requestAnimationFrame(next);
+    }));
+    const next = await readFrame(page);
+    if (next === previous) return next;
+    previous = next;
+  }
 }
