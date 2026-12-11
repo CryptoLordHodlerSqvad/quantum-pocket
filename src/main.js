@@ -1,6 +1,7 @@
 import { REVISION } from 'three';
 import { createShell } from './ui/shell.js';
 import { createShellMenu } from './ui/shell-menu.js';
+import { createTimeline } from './ui/timeline.js';
 import { createNavigator } from './ui/navigation.js';
 import { useManualTime } from './ui/chapter-clock.js';
 import { trackButtonHeight } from './ui/button-reserve.js';
@@ -13,7 +14,7 @@ import { createMotion } from './ui/motion.js';
 import { startSound } from './audio/sound.js';
 import { loadSettings, saveSettings } from './state/settings.js';
 import { languagePair } from './ui/settings-controls.js';
-import { loadProgress, resumeStage, saveProgress, stepOf } from './state/progress.js';
+import { loadProgress, resumeStage, saveProgress } from './state/progress.js';
 import { requestPersistence, safeStorage } from './state/storage.js';
 import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
@@ -107,10 +108,11 @@ async function start() {
   }
   const savedChapter = () => (progress.chapter === CHAPTER ? progress.snapshot : null);
   const menu = createShellMenu(document, [
-    { id: 'chapter-entry', label: t('ch01.title'), onClick: () => openScreen('chapter', savedChapter()) },
     { id: 'qubit-entry', label: t('action.qubit'), onClick: () => openScreen('qubit') },
   ]);
+  const timeline = createTimeline({ doc: document, t, chapter: ch01.chapter, onOpen: () => openScreen('chapter', savedChapter()) });
   let current = null, leavingForLang = false;
+  menu.prepend(timeline.element);
   menu.prepend(Object.assign(languagePair({ doc: document, t, current: () => lang, onChoose: chooseLang }), { id: 'shell-lang' }));
   function save() {
     if (current !== 'chapter') return;
@@ -151,7 +153,7 @@ async function start() {
     for (const screen of Object.values(screens)) screen.close();
     current = null;
     menu.hidden = false;
-    menu.querySelector('#chapter-entry').textContent = chapterLabel();
+    timeline.update(savedChapter());
     if (screens.lab) shell.setMainAction(t('action.lab'), () => openScreen('lab'));
     else shell.hideMainAction();
   }
@@ -162,12 +164,6 @@ async function start() {
     screens[name].open(snapshot);
     menu.hidden = true;
     shell.hideMainAction();
-  }
-
-  function chapterLabel() {
-    const snapshot = savedChapter();
-    if (!snapshot) return t('ch01.title');
-    return t('chapter.resume', { params: { title: t('ch01.title'), n: stepOf(snapshot.stage) } });
   }
 
   function onState(state) {

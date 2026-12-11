@@ -84,7 +84,6 @@
   "chapter.step1": "il contesto",
   "chapter.step2": "la prova",
   "chapter.step3": "esplora",
-  "chapter.resume": "Riprendi: {title}, tappa {n}",
   "chapter.thenTitle": "Le previsioni",
   "chapter.openProblem": "Il problema aperto",
   "action.forward": "Avanti nel tempo",
@@ -138,5 +137,8 @@
   "explore.colourLimit": "Corpo nero ideale: colore calcolato, approssimato per lo schermo.",
   "explore.challengeOf": "Sfida {n} di {total}: {text}",
   "explore.challengeDone": "Fatta: {text}",
-  "explore.challengesAll": "Tutte e tre le sfide fatte"
+  "explore.challengesAll": "Tutte e tre le sfide fatte",
+  "timeline.new": "{total} tappe",
+  "timeline.resume": "Riprendi dalla tappa {n} di {total}: {name}",
+  "timeline.done": "Finito"
 }

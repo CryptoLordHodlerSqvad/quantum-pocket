@@ -84,7 +84,6 @@
   "chapter.step1": "the context",
   "chapter.step2": "the test",
   "chapter.step3": "explore",
-  "chapter.resume": "Resume: {title}, stage {n}",
   "chapter.thenTitle": "The predictions",
   "chapter.openProblem": "The open problem",
   "action.forward": "Forward in time",
@@ -138,5 +137,8 @@
   "explore.colourLimit": "Ideal black body: calculated colour, approximated for the screen.",
   "explore.challengeOf": "Challenge {n} of {total}: {text}",
   "explore.challengeDone": "Done: {text}",
-  "explore.challengesAll": "All three challenges done"
+  "explore.challengesAll": "All three challenges done",
+  "timeline.new": "{total} stages",
+  "timeline.resume": "Resume at stage {n} of {total}: {name}",
+  "timeline.done": "Finished"
 }

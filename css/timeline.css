@@ -1,0 +1,20 @@
+html:not(.lab-open) #app > #scene { visibility: hidden; }
+
+#timeline { position: relative; padding-left: 40px; margin: 0 0 8px; }
+#timeline::before { content: ''; position: absolute; left: 19px; top: 6px; bottom: 0; border-left: 2px dashed var(--line); }
+
+.timeline-year { position: relative; margin: 0 0 8px; font-size: 0.875rem; font-weight: 700; line-height: 20px; }
+.timeline-year::before { content: ''; position: absolute; left: -26px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+
+#timeline .timeline-card { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; min-height: 176px; padding: 16px; text-align: left; border: 2px solid var(--accent); border-radius: 16px; }
+
+.timeline-title { font-size: 1.125rem; font-weight: 700; line-height: 24px; }
+.timeline-question { font-size: 1rem; font-weight: 400; line-height: 22px; color: var(--text); }
+.timeline-status { font-size: 0.875rem; font-weight: 600; line-height: 20px; color: var(--accent); }
+
+.timeline-steps { display: flex; gap: 8px; margin-top: auto; }
+.timeline-step { flex: 1 1 0; height: 4px; border-radius: 2px; background: var(--line); }
+.timeline-step.done, .timeline-step.current { background: var(--accent); }
+.timeline-step.current { opacity: 0.5; }
+
+.timeline-next { margin: 8px 0 0; font-size: 0.875rem; line-height: 20px; color: var(--text-2); }
