@@ -9,8 +9,8 @@ const [main, css, html] = await Promise.all([
 ]);
 
 test('main.js wires the timeline into the shell', () => {
-  assert.match(main, /import \{ createTimeline \} from '\.\/ui\/timeline\.js';/);
-  assert.match(main, /timeline\.update\(savedChapter\(\)\)/);
+  assert.match(main, /import \{ createHome \} from '\.\/ui\/home\.js';/);
+  assert.match(main, /home\.show\(savedChapter\(\)\)/);
   assert.ok(!main.includes('chapterLabel'));
   assert.ok(!main.includes("'chapter.resume'"));
   assert.ok(main.split('\n').length <= 200);
