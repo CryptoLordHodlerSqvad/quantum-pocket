@@ -60,10 +60,9 @@ test('explore stage: colder shows off-scale, challenges stay done, history follo
   }
   expect((await screen(page)).explore.temperature).toBe(1000);
   await expect(page.locator('#explore-offscale')).toBeVisible();
-  await expect(page.locator('#explore-colour')).toHaveCSS(
-    'background-color',
-    'rgb(255, 56, 0)',
-  );
+  const cold = (await screen(page)).explore;
+  expect(cold.colour).toBe('#ff3800');
+  expect(cold.scene.colour).toBe('#ff3800');
 
   await setTemperature(page, 2900);
   expect((await screen(page)).explore.challenges).toContain('micron');
