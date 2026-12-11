@@ -1,6 +1,5 @@
 import { element, button } from './chapter-views.js';
-
-const LANGS = ['it', 'en'];
+import { SUPPORTED } from '../i18n/lang.js';
 
 function langButton(doc, t, current, onChoose, code) {
   const node = button(doc, t(`settings.lang.${code}`), () => {
@@ -16,7 +15,7 @@ export function languagePair({ doc, t, current, onChoose }) {
   const group = element(doc, 'div', null, 'lang-pair');
   group.setAttribute('role', 'group');
   group.setAttribute('aria-label', t('settings.language'));
-  group.append(...LANGS.map((code) => langButton(doc, t, current, onChoose, code)));
+  group.append(...SUPPORTED.map((code) => langButton(doc, t, current, onChoose, code)));
   return group;
 }
 
