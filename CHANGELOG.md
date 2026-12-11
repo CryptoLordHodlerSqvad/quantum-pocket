@@ -16,6 +16,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- E2E: the still-bench check waits for three browser frames before it trusts a frame count, so a slow first frame under load no longer fails it (#36).
 - After "Play again" the phone's Back from the first stage returns to the home, instead of walking back through the run just finished (#256).
 - Axis prediction: on a 360×640 phone "I don't know" is visible without scrolling (gaps, bars and reading a little more compact) (#237).
 - Home: at 360 px in English the language button stays on the title row (#253).
@@ -27,6 +28,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- E2E: chapter 1 played end to end at the three depths on WebKit and Chromium, in Italian and English, with a reload halfway, Play again and the progress file; the gap sentence is compared with the engine output (#36).
 - Settings: "Your progress" saves the chapter progress to a .json file and loads it on another phone or browser; before replacing it shows where the file is and where you are, and asks; a broken file, one from another game or chapter, one over 16 KB or with unknown values, and one from a newer version are refused with a message and change nothing (#24).
 - Home: a finished chapter stays "Finished" after a visit to explore; "Play again" at the end of "How it went" replays it from the first stage and keeps it finished, with the explore challenges and the notebook (#251).
 - Home: a timeline with the chapter card (year, title, the chapter's question, its state and three stage marks); after closing the page the card says where to resume ("Resume at stage 2 of 3: the test") and one tap goes back to that point; the black 3D canvas no longer shows behind the home (#22).
