@@ -1,7 +1,7 @@
 import { element, button } from './chapter-views.js';
 import { stepOf } from '../state/progress.js';
 
-const STEP_TOTAL = 3;
+export const STEP_TOTAL = 3;
 
 export function createChapterHeader({ doc, t, chapter, picker, onBack }) {
   const header = element(doc, 'header', null, 'chapter-header');
