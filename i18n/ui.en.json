@@ -96,7 +96,7 @@
   "settings.lang.it": "Italiano",
   "settings.lang.en": "English",
   "action.ready": "Ready",
-  "bench.notReady": "Mount a source and a detector",
+  "bench.notReady": "Mount both instruments",
   "bench.hint": "Pick an instrument below.",
   "bench.hintPlace": "Now tap the glowing place.",
   "bench.hintDrag": "Next: press and hold, then drag.",
