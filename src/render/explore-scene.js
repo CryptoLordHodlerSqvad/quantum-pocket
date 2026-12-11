@@ -7,6 +7,7 @@ import {
   HemisphereLight,
   Mesh,
   MeshBasicMaterial,
+  MeshLambertMaterial,
   RingGeometry,
   Vector3,
 } from 'three';
@@ -16,6 +17,7 @@ import { ndcToScreen, rectOf } from './bench-pick.js';
 import { CAVITY, EXPLORE_PITCH, EXPLORE_YAW, exploreOffsetY, exploreScale } from './explore-view.js';
 
 const TUBE_COLOUR = 0x4a4d52;
+const FACE_COLOUR = 0x6a6e75;
 const RIM_COLOUR = 0x1a1b1d;
 const RIM_LIFT = 0.001;
 const HOLE_LIFT = 0.002;
@@ -29,6 +31,8 @@ function build(scene) {
   const tubeGeometry = new CylinderGeometry(CAVITY.radius, CAVITY.radius, CAVITY.length, 32);
   tubeGeometry.rotateX(Math.PI / 2);
   const tube = part(tracker.track, tubeGeometry, TUBE_COLOUR);
+  const face = tracker.track(new MeshLambertMaterial({ color: FACE_COLOUR }));
+  tube.material = [tube.material, face, face];
 
   const rim = part(tracker.track, new RingGeometry(CAVITY.hole, CAVITY.hole + CAVITY.rim, 48), RIM_COLOUR);
   rim.position.z = CAVITY.length / 2 + RIM_LIFT;
