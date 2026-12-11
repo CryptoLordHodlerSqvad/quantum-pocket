@@ -132,6 +132,6 @@
   "ch01.predict.axis": {
     "explorer": "Heat the black body from {reference} to {temperature} °C. Call the thermopile signal at {reference} °C one: what will it be at {temperature} °C?",
     "enthusiast": "Heat the black body from {reference} to {temperature} °C. Call the thermopile signal at {reference} °C one: what will it be at {temperature} °C?",
-    "researcher": "Heat the black body from {reference} to {temperature} °C. In the rock-salt residual-ray band, the galvanometer deflection follows the difference between the radiation of the black body and that of the water-cooled diaphragm at {room} °C. As in Rubens and Kurlbaum's figures, it is one at {reference} °C: what will it be at {temperature} °C?"
+    "researcher": "As in Rubens and Kurlbaum, the deflection is one at {reference} °C: black-body radiation minus that of the diaphragm at {room} °C. What will it be at {temperature} °C?"
   }
 }

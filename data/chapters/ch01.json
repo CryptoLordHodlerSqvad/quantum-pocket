@@ -97,7 +97,7 @@
       "key": "ch01.predict.axis",
       "temperature": 1673.15,
       "min": 0,
-      "max": 1.8,
+      "max": 1.7,
       "start": 1,
       "steps": {
         "enthusiast": 0.1,
