@@ -35,7 +35,11 @@ layers:
         label: Linea del tempo
         runtime: telefono
         status: planned
-        description: "Il giocatore apre il link, sceglie il livello di approfondimento (esploratore, appassionato, ricercatore; si cambia quando vuole) e un capitolo sulla linea del tempo. Si riprende da dove si era; si gioca con un dito. #25: tre carte alla prima apertura del capitolo, etichetta nell'intestazione per cambiarla (src/ui/depth-picker.js); il traduttore applica la profondità scelta."
+        description: "Il giocatore apre il link, sceglie il livello di approfondimento (esploratore, appassionato, ricercatore; si cambia quando vuole) e un capitolo sulla linea del tempo. Si riprende da dove si era; si gioca con un dito. #25: tre carte alla prima apertura del capitolo, etichetta nell'intestazione per cambiarla (src/ui/depth-picker.js); il traduttore applica la profondità scelta. #22: il guscio è la linea del tempo (src/ui/timeline.js): l'anno sopra la carta del capitolo (button#chapter-entry) con titolo, domanda, stato (nuovo, «Riprendi dalla tappa N di 3: nome», finito) e tre segmenti; linea verticale e «Il prossimo capitolo arriva presto» sotto; il canvas fuori dal lab è nascosto. Un capitolo solo: il registro dei capitoli arriva col secondo."
+        files:
+          - { path: src/ui/timeline.js, optional: true }
+          - { path: css/timeline.css, optional: true }
+          - { path: src/main.js, optional: true }
       - id: intro
         type: process
         label: Introduzione

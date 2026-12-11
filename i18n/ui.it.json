@@ -138,5 +138,8 @@
   "explore.colourLimit": "Corpo nero ideale: colore calcolato, approssimato per lo schermo.",
   "explore.challengeOf": "Sfida {n} di {total}: {text}",
   "explore.challengeDone": "Fatta: {text}",
-  "explore.challengesAll": "Tutte e tre le sfide fatte"
+  "explore.challengesAll": "Tutte e tre le sfide fatte",
+  "timeline.new": "{total} tappe",
+  "timeline.resume": "Riprendi dalla tappa {n} di {total}: {name}",
+  "timeline.done": "Finito"
 }
