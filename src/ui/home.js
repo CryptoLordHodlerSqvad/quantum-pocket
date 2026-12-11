@@ -37,19 +37,42 @@ function createHeader({ doc, t, lang, chooseLang }) {
   return header;
 }
 
+export function mainActionKey(snapshot) {
+  if (snapshot === null) return 'action.start';
+  return snapshot.stage === 'history' ? 'action.explore' : 'action.resume';
+}
+
+function createLabs({ doc, t, hasLab, openQubit, openLab }) {
+  const section = element(doc, 'section', 'home-labs');
+  const label = element(doc, 'p', 'home-labs-label', 'home-labs-label');
+  label.textContent = t('home.labs');
+  section.setAttribute('aria-labelledby', 'home-labs-label');
+  const row = element(doc, 'div', null, 'home-labs-row');
+  if (hasLab) row.append(labButton(doc, t('action.lab'), openLab, 'lab-entry'));
+  row.append(labButton(doc, t('action.qubit'), openQubit, 'qubit-entry'));
+  section.append(label, row);
+  return section;
+}
+
+function labButton(doc, label, onTap, id) {
+  const node = button(doc, label, onTap);
+  node.id = id;
+  return node;
+}
+
 export function createHome({ doc, t, chapter, lang, chooseLang, shell, hasLab, openChapter, openQubit, openLab }) {
-  const menu = createShellMenu(doc, [
-    { id: 'qubit-entry', label: t('action.qubit'), onClick: openQubit },
-  ]);
+  const menu = createShellMenu(doc, []);
   const timeline = createTimeline({ doc, t, chapter, onOpen: openChapter });
-  menu.prepend(timeline.element);
-  menu.prepend(createHeader({ doc, t, lang, chooseLang }));
+  menu.append(
+    createHeader({ doc, t, lang, chooseLang }),
+    timeline.element,
+    createLabs({ doc, t, hasLab, openQubit, openLab }),
+  );
 
   function show(snapshot) {
     menu.hidden = false;
     timeline.update(snapshot);
-    if (hasLab) shell.setMainAction(t('action.lab'), openLab);
-    else shell.hideMainAction();
+    shell.setMainAction(t(mainActionKey(snapshot)), openChapter);
   }
 
   function hide() {

@@ -28,3 +28,37 @@
 #lang-toggle .globe {
   flex: none;
 }
+
+#shell-menu {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--top-chrome) - var(--bottom-chrome));
+  padding: 16px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+}
+
+#home-labs {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.home-labs-label {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.home-labs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.home-labs-row button {
+  min-height: 44px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}

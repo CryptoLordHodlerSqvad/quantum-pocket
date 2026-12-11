@@ -113,7 +113,10 @@ async function start() {
     chooseLang,
     shell,
     hasLab: Boolean(screens.lab),
-    openChapter: () => openScreen('chapter', savedChapter()),
+    openChapter: () => {
+      const saved = savedChapter();
+      openScreen('chapter', saved?.stage === 'history' ? { ...saved, stage: 'explore' } : saved);
+    },
     openQubit: () => openScreen('qubit'),
     openLab: () => openScreen('lab'),
   });

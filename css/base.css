@@ -136,14 +136,6 @@ button:disabled {
   text-align: center;
 }
 
-#shell-menu {
-  position: fixed;
-  left: max(16px, env(safe-area-inset-left));
-  right: max(16px, env(safe-area-inset-right));
-  bottom: calc(env(safe-area-inset-bottom) + 16px + var(--main-action-h) + 8px);
-  z-index: 1;
-}
-
 #shell-menu[hidden],
 #qubit[hidden] {
   display: none;
