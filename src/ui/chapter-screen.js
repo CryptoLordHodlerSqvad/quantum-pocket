@@ -15,7 +15,7 @@ import { createChapterIdle } from './chapter-idle.js';
 
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {} };
 
-export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, stage3d }) {
+export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
@@ -28,6 +28,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   let finished = false;
   const tried = [];
   let pushed = 0;
+  let restarting = false;
   const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d });
   const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
   const bench = createBenchView({ doc, t, chapter, sound, stage3d, onChange: () => { updateMain(); onChange(); } });
@@ -103,8 +104,11 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
     run.reset();
     aid.reset();
     bench.restore(null);
-    goTo('read');
+    restarting = true;
+    if (pushed > 0) history.go(-pushed); else restart();
   }
+
+  function restart() { restarting = false; pushed = 0; replace({ screen: 'chapter', stage: 'read' }); show('read'); }
 
   function render() {
     if (stage !== 'bench') bench.leave();
@@ -169,6 +173,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       render();
     },
     navigate(state) {
+      if (restarting) return restart();
       pushed = Math.max(0, pushed - 1);
       const panelOpen = !picker.panel.hidden || notes.state().open;
       if (!state.panel) {
