@@ -117,6 +117,11 @@
     "enthusiast": "Every prediction equals one at a thousand degrees, because that is where they are normalised: what tells them apart is the shape. Did your points rise almost in a straight line, or bend over? Find the drawing with the same shape.",
     "researcher": "The predictions are normalised at a thousand degrees, as in Rubens and Kurlbaum's figures: there they agree by construction, and only the shape matters. A curve that bends where the points rise straight sits above the cold points and below the hot ones. Compare the curvature of each drawing with your points."
   },
+  "ch01.ladder.idle": {
+    "explorer": "Look at the drawings under the cards: which curve do you expect?",
+    "enthusiast": "One drawing rises almost straight, the other levels off: which do you expect?",
+    "researcher": "Wien saturates, Planck rises almost straight: which curvature do you expect?"
+  },
   "ch01.ladder.askName": "Rubens",
   "ch01.ladder.ask": {
     "explorer": "At the longest waves I measure, each equal rise in temperature lifts the signal by the same amount. It shows no sign of stopping.",

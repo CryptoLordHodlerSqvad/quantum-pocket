@@ -117,6 +117,11 @@
     "enthusiast": "Le previsioni valgono tutte uno a mille gradi, perché sono normalizzate lì: a distinguerle è la forma. I tuoi punti salivano quasi in linea retta o si piegavano? Cerca il disegno con la stessa forma.",
     "researcher": "Le previsioni sono normalizzate a mille gradi, come nelle figure di Rubens e Kurlbaum: lì coincidono per costruzione e conta solo la forma. Una curva che si piega dove i punti salgono dritti resta sopra i punti freddi e sotto quelli caldi. Confronta la curvatura di ogni disegno con i tuoi punti."
   },
+  "ch01.ladder.idle": {
+    "explorer": "Guarda i disegni sotto le carte: quale curva ti aspetti?",
+    "enthusiast": "Un disegno sale quasi dritto, l'altro si appiattisce: quale ti aspetti?",
+    "researcher": "Wien satura, Planck sale quasi dritto: quale curvatura ti aspetti?"
+  },
   "ch01.ladder.askName": "Rubens",
   "ch01.ladder.ask": {
     "explorer": "Alle onde più lunghe che misuro, se alzo la temperatura sempre dello stesso salto, il segnale sale sempre della stessa quantità. Non accenna a fermarsi.",
