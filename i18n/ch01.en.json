@@ -93,8 +93,23 @@
     "researcher": "As early as 1898 Beckmann, a doctoral student in Tübingen, had found that with fluorite rays Wien's law fitted only if one of its constants was nearly doubled. But he stopped at about {tmax} °C: too little to decide."
   },
   "ch01.anecdote.rockSaltPlate": {
-    "explorer": "At {temperature} °C almost {impurity} per cent of the rock-salt signal is heat at other wavelengths. They measure it with a rock-salt plate, which blocks the right band and lets that heat through.",
-    "enthusiast": "At {temperature} °C almost {impurity} per cent of the rock-salt signal is heat at other wavelengths. They measure it with a rock-salt plate, which blocks the right band and lets that heat through.",
-    "researcher": "At {temperature} °C almost {impurity} per cent of the rock-salt signal is heat at other wavelengths. They measure it with a rock-salt plate, which blocks the right band and lets that heat through."
+    "explorer": "Rock salt sends the detector only one infrared band, but other heat gets through: at {temperature} °C almost {impurity} per cent of the signal. To remove it they use a rock-salt plate: it stops the band, passes the rest.",
+    "enthusiast": "The residual rays of rock salt, at {wavelength} micrometres, are not pure: heat at other wavelengths remains, growing with temperature much faster than the signal. At {temperature} °C it is almost {impurity} per cent. They measure it with a rock-salt plate in front of the detector, which absorbs all the residual rays and passes {transmitted} per cent of the impurity.",
+    "researcher": "The heat at other wavelengths that survives the reflections grows as the fourth power of temperature, the signal at {wavelength} micrometres as the temperature: the relative share goes as the cube and at {temperature} °C reaches almost {impurity} per cent. Rubens and Kurlbaum measure it with a rock-salt plate in front of the thermopile, which fully absorbs the residual rays and transmits {transmitted} per cent of the impurity. The same crystal that reflects them will not let them through."
+  },
+  "ch01.anecdote.wienNecessary": {
+    "explorer": "On {day} October 1900, presenting his new formula, Planck at once makes an admission: before that very Society he had held that Wien's law \"must be necessarily true\".",
+    "enthusiast": "On {day} October 1900, presenting his new formula, Planck at once makes an admission: before that very Society he had held that Wien's law \"must be necessarily true\".",
+    "researcher": "On {day} October 1900, presenting his new formula, Planck at once makes an admission: before that very Society he had held that Wien's law \"must be necessarily true\". In 1899 he himself had derived it, from the electromagnetic theory of resonators and his own definition of entropy."
+  },
+  "ch01.anecdote.rubensVisit": {
+    "explorer": "Hettner tells it in 1922: on {day} October 1900 Rubens tells Planck that for the longest waves he has measured, the law recently proposed by Lord Rayleigh holds. That same evening Planck finds his formula.",
+    "enthusiast": "Hettner tells it in 1922: on {day} October 1900 Rubens tells Planck that for the longest waves he has measured, the law recently proposed by Lord Rayleigh holds, that is, there the signal grows in proportion to temperature. That same evening Planck finds his formula.",
+    "researcher": "Hettner tells it in 1922: on {day} October 1900 Rubens tells Planck that for the longest waves he has measured, the law recently proposed by Lord Rayleigh holds, that is, there the signal grows in proportion to temperature. That same evening Planck finds his formula. A day or two later Rubens confirms that the formula fits the measurements."
+  },
+  "ch01.anecdote.electronCharge": {
+    "explorer": "From the constants of his formula Planck also gets the charge of the electron: about {planck} per cent below today's value. Two years earlier J. J. Thomson's measurement was {thomson} per cent above.",
+    "enthusiast": "From the constants of his formula Planck also gets the charge of the electron: about {planck} per cent below today's value. Two years earlier J. J. Thomson's measurement was {thomson} per cent above. He also gets Avogadro's number, how many atoms there are in a mole. According to the historian Martin Klein hardly anyone noticed: handbooks went on printing cruder estimates.",
+    "researcher": "From Boltzmann's constant, with the gas constant and Faraday's constant, Planck gets Avogadro's number and the elementary charge, about {planck} per cent below today's value. The direct measurements he quotes range from {richarz} per cent below (Richarz) to {thomson} per cent above (J. J. Thomson, 1898). According to Klein his contemporaries took no notice: the first experimenter to quote Planck's value seems to be Rutherford, in 1908, who with Geiger gets almost the same number from the charge of alpha particles."
   }
 }
