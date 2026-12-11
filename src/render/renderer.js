@@ -1,15 +1,16 @@
 import { PerspectiveCamera, Scene, WebGLRenderer } from 'three';
 import { drawingSize } from './drawing-size.js';
 import { createOnDemand } from './on-demand.js';
+import { CAMERA_DISTANCE, CAMERA_FOV } from './camera-view.js';
 
-const FOV = 45;
 const NEAR = 0.1;
 const FAR = 1000;
 
 export function createRenderer(canvas, { doc = document, win = window } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: false });
   const scene = new Scene();
-  const camera = new PerspectiveCamera(FOV, 1, NEAR, FAR);
+  const camera = new PerspectiveCamera(CAMERA_FOV, 1, NEAR, FAR);
+  camera.position.z = CAMERA_DISTANCE;
   const onDemand = createOnDemand({
     draw: () => renderer.render(scene, camera),
     raf: (callback) => win.requestAnimationFrame(callback),
