@@ -55,6 +55,10 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   panel.setAttribute('aria-labelledby', 'notebook-title');
   panel.hidden = true;
   const title = element(doc, 'h2', 'notebook-title');
+  title.tabIndex = -1;
+  const count = element(doc, 'p', 'notebook-count');
+  const head = element(doc, 'div', null, 'notebook-head');
+  head.append(title, count);
   const closeButton = element(doc, 'button', 'notebook-close');
   closeButton.type = 'button';
   closeButton.textContent = t('action.close');
@@ -69,13 +73,20 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   }
 
   function open() {
+    const list = pages(chapter, notebook);
+    const seen = new Set(notebook.data().seen);
+    const fresh = list.findIndex((page) => page.found && !seen.has(page.id));
     title.textContent = t('notebook.open');
-    const items = pages(chapter, notebook).map((page) => pageNode(doc, t, page));
-    panel.replaceChildren(title, ...items, closeButton);
+    count.textContent = t('notebook.count', {
+      params: { found: list.filter((page) => page.found).length, total: list.length },
+    });
+    const items = list.map((page) => pageNode(doc, t, page));
+    panel.replaceChildren(head, ...items, closeButton);
     panel.hidden = false;
     notebook.markSeen();
     refresh();
-    closeButton.focus();
+    title.focus({ preventScroll: true });
+    panel.scrollTop = fresh < 0 ? 0 : items[fresh].offsetTop - head.offsetHeight;
     onOpen();
   }
 
