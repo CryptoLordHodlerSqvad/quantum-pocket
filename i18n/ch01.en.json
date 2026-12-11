@@ -74,6 +74,10 @@
   "ch01.challenge.micron": "Bring the peak below one micrometre.",
   "ch01.challenge.visible": "Bring the curve's peak into visible light.",
   "ch01.challenge.sun": "Make the black body as hot as the Sun's surface.",
+  "ch01.explore.mark.candle": "Candle flame",
+  "ch01.explore.mark.bulb": "Incandescent bulb",
+  "ch01.explore.mark.sun": "Sun's surface",
+  "ch01.explore.markNote": "Approximate references: none of these sources is a black body.",
   "ch01.depthSample": {
     "explorer": "The hotter a body, the more light it gives, and its colour goes from red to white.",
     "enthusiast": "Heating a black body shifts the peak of its spectrum to shorter wavelengths: peak wavelength times temperature stays constant.",

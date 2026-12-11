@@ -129,12 +129,13 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo in 3D con al massimo tre cursori e tre sfide facoltative. Cap. 1 (#33, #239, #246): forno cilindrico ideale e stilizzato (raggio 0,7, lunghezza 2,0, 96 segmenti, imbardata 18°, luce da sinistra) col foro del colore colourAt(T) ≥56 px, sullo stesso canvas del banco; sotto, sfida e riga − cursore +. Senza WebGL un disco CSS. Dettagli in docs/design.md, Screen 6."
+        description: "L'oggetto del capitolo in 3D con al massimo tre cursori e tre sfide facoltative. Cap. 1 (#33, #239, #246): forno cilindrico ideale (raggio 0,7, lunghezza 2,0) col foro del colore colourAt(T) ≥56 px, sullo stesso canvas del banco; sotto, sfida e riga − cursore +. Senza WebGL un disco CSS. #240: tacche a icona sopra la pista (explore.marks). Dettagli in docs/design.md, Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
           - { path: src/ui/explore-stage.js, optional: true }
           - { path: src/ui/explore-strip.js, optional: true }
+          - { path: src/ui/explore-marks.js, optional: true }
           - { path: src/render/explore-scene.js, optional: true }
           - { path: src/render/explore-view.js, optional: true }
           - { path: css/explore.css, optional: true }

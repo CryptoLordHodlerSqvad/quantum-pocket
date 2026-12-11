@@ -74,6 +74,10 @@
   "ch01.challenge.micron": "Porta il picco sotto un micrometro.",
   "ch01.challenge.visible": "Porta il picco della curva nella luce visibile.",
   "ch01.challenge.sun": "Scalda il corpo nero quanto la superficie del Sole.",
+  "ch01.explore.mark.candle": "Fiamma di candela",
+  "ch01.explore.mark.bulb": "Lampadina a incandescenza",
+  "ch01.explore.mark.sun": "Superficie del Sole",
+  "ch01.explore.markNote": "Riferimenti approssimati: nessuna di queste sorgenti è un corpo nero.",
   "ch01.depthSample": {
     "explorer": "Più scaldi un corpo, più luce emette, e il suo colore passa dal rosso al bianco.",
     "enthusiast": "Scaldando un corpo nero il picco del suo spettro si sposta verso lunghezze d'onda più corte: il prodotto tra lunghezza d'onda del picco e temperatura resta costante.",

@@ -133,6 +133,13 @@ Prediction form chapter by chapter. All **[physics]**.
   ("Challenge 1 of 3: ..."; on success "Done: ..." with a green border until the next change), then the − slider +
   row with 48 px buttons. Spectrum graph, the note on the calculated colour and Rubens and Kurlbaum's limit (1747 K),
   the explanation and the challenge list stay below the fold. Without WebGL the box holds a CSS disc in the colour.
+- Marks (#240, physics reviewer and designer): above the slider track, a decorative row (aria-hidden, 18 px) of three
+  18 px SVG icons in `--text-2` with a 2×7 px tick: candle flame 1900 K, incandescent bulb 2800 K, Sun's surface 5772 K
+  (values, sources and grades in `explore.marks` of the chapter file). Not targets: the slider and − + stay the only
+  controls. Within 50 K of a mark, icon and tick turn `--accent`. The Sun mark appears only after the «sun» challenge,
+  so it does not give the answer away. The slider's `aria-label` is "Temperature"; its `aria-valuetext` is the value
+  text, plus "Reference: <mark>" near a mark. The colour note below the fold adds that the references are approximate:
+  none of these sources is a black body.
 
 **Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
 - The true story in cards: who, when, the first page of the article in facsimile, what changed afterwards. The
