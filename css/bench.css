@@ -50,6 +50,7 @@
   box-shadow: 0 4px 10px rgb(0 0 0 / 0.18); transform: translateY(-2px);
 }
 .bench-tool.hint { animation: bench-pulse 900ms ease-in-out 2; }
+.bench-slot.idle-hint { animation: bench-pulse 900ms ease-in-out 2; }
 .bench-tool.mounted { border-style: solid; border-color: var(--line); background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .bench-tool-mounted { font-size: var(--fs-s); color: var(--text-2); }
 @keyframes bench-pulse {
@@ -57,3 +58,4 @@
 }
 
 :root[data-motion='reduce'] .bench-tool.hint { animation: none; border: 3px solid var(--accent); }
+:root[data-motion='reduce'] .bench-slot.idle-hint { animation: none; border: 3px solid var(--accent); }
