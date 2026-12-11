@@ -12,6 +12,7 @@ major when an old save no longer loads.
 
 - Chapter 1 bench: the bench shows in 3D above the places, ghost until each instrument is mounted (#29, #169).
 - Chapter 1 bench: tap an object in the 3D view to use its place, the place for the picked instrument lights up, and the bench fills its box (#171, #175).
+- Chapter 1 bench: press a tool in the drawer for a moment and drag it onto its place; with a tool picked, its lit place wins the tap on the 3D view (#171, #177).
 
 ### Changed
 

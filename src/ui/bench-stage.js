@@ -15,9 +15,11 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
   let observer = null;
   let media = null;
   let stopTaps = null;
+  let litPlaces = [];
 
   function tapAt(x, y) {
-    const place = pickPlace(benchScene.tapRects(element.getBoundingClientRect()), x, y);
+    const rects = benchScene.tapRects(element.getBoundingClientRect());
+    const place = pickPlace(rects, x, y, litPlaces);
     if (place) onPick(place);
   }
 
@@ -65,6 +67,7 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
   }
 
   function show(slots, lit = []) {
+    litPlaces = lit;
     if (!shown) {
       shown = true;
       element.append(canvas);
@@ -87,6 +90,7 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
   function hide() {
     if (!shown) return;
     shown = false;
+    litPlaces = [];
     benchScene.hide();
     stopObserving();
     doc.getElementById('app').prepend(canvas);

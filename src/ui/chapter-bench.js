@@ -1,6 +1,7 @@
 import { element } from './chapter-views.js';
 import { railSlots, canPlace, place, removeInstrument, slotOf, isReady, restoreBench } from '../game/bench.js';
 import { createBenchStage } from './bench-stage.js';
+import { attachDrawerDrag } from './bench-drag-view.js';
 
 export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = null }) {
   const { instruments } = chapter;
@@ -20,14 +21,18 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   const nameOf = (item) => t(item.key);
   const slotName = (slot) => t(`bench.slot.${slot}`);
 
+  function markSlot(node, slot) {
+    const picked = byId(selected);
+    node.classList.toggle('lit', Boolean(picked && canPlace(picked, slot)));
+    node.classList.toggle('disabled', Boolean(picked && !canPlace(picked, slot)));
+  }
+
   function slotButton(slot) {
     const mounted = byId(bench[slot]);
-    const picked = byId(selected);
     const node = element(doc, 'button', null, 'bench-slot');
     node.type = 'button';
     node.dataset.slot = slot;
-    node.classList.toggle('lit', Boolean(picked && canPlace(picked, slot)));
-    node.classList.toggle('disabled', Boolean(picked && !canPlace(picked, slot)));
+    markSlot(node, slot);
     const name = element(doc, 'span', null, 'bench-slot-name');
     name.textContent = mounted ? nameOf(mounted) : '';
     const label = element(doc, 'span', null, 'bench-slot-label');
@@ -98,6 +103,20 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     onChange();
   }
 
+  function mark() {
+    for (const node of root.querySelectorAll('.bench-tool')) {
+      node.setAttribute('aria-pressed', String(node.dataset.instrument === selected));
+    }
+    for (const node of root.querySelectorAll('.bench-slot')) markSlot(node, node.dataset.slot);
+    stage?.show(bench, litPlaces());
+  }
+
+  function pickForDrag(id) {
+    selected = id;
+    hinted = null;
+    mark();
+  }
+
   function tapTool(id) {
     const slot = slotOf(bench, id);
     if (slot !== null) {
@@ -139,6 +158,17 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     message = t('bench.removed', { params: { instrument: nameOf(item) } });
   }
 
+  const cancelDrag = attachDrawerDrag({
+    doc,
+    root,
+    canDrag: (id) => slotOf(bench, id) === null,
+    nameOf: (id) => nameOf(byId(id)),
+    onPick: pickForDrag,
+    onDrop: (slot) => {
+      if (slot) tapSlot(slot);
+    },
+  });
+
   return Object.freeze({
     view() {
       draw();
@@ -148,6 +178,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       return isReady(bench);
     },
     leave() {
+      cancelDrag();
       stage?.hide();
     },
     state() {

@@ -64,7 +64,7 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore sceglie l'ipotesi e monta l'esperimento sul banco a tocchi in DOM (#28, #167; src/game/bench.js). Sopra, la scena 3D rispecchia i posti: sagoma, pieno, o tinta d'accento se compatibile con lo strumento scelto (#29, #171; rivelatore da Rubens e Kurlbaum 1901). Toccare un oggetto 3D = toccare il suo posto. Il 3D è aria-hidden: la rotaia è l'alternativa. Senza WebGL niente riquadro."
+        description: "Il giocatore sceglie l'ipotesi e monta l'esperimento sulla rotaia dei posti in DOM (#28, #167), col tocco o con pressione lunga e trascinamento dal cassetto (#171). Sopra, la scena 3D aria-hidden rispecchia i posti e si tocca come la rotaia (#29, #171, #177). Senza WebGL niente riquadro."
         files:
           - { path: src/game/bench.js, optional: true }
           - { path: src/game/experiment-spec.js, optional: true }
@@ -72,6 +72,9 @@ layers:
           - { path: css/bench.css, optional: true }
           - { path: src/ui/bench-stage.js, optional: true }
           - { path: src/ui/bench-tap.js, optional: true }
+          - { path: src/ui/bench-drag.js, optional: true }
+          - { path: src/ui/bench-drag-view.js, optional: true }
+          - { path: src/ui/bench-ghost.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi

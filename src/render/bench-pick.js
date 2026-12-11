@@ -38,11 +38,10 @@ function distanceToCentre(rect, x, y) {
   return Math.hypot(x - cx, y - cy);
 }
 
-export function pickPlace(rects, x, y) {
+function nearest(entries, x, y) {
   let best = null;
   let bestDistance = Infinity;
-  for (const [place, rect] of Object.entries(rects)) {
-    if (!contains(rect, x, y)) continue;
+  for (const [place, rect] of entries) {
     const distance = distanceToCentre(rect, x, y);
     if (distance < bestDistance) {
       best = place;
@@ -50,4 +49,10 @@ export function pickPlace(rects, x, y) {
     }
   }
   return best;
+}
+
+export function pickPlace(rects, x, y, preferred = []) {
+  const hits = Object.entries(rects).filter(([, rect]) => contains(rect, x, y));
+  const preferredHits = hits.filter(([place]) => preferred.includes(place));
+  return nearest(preferredHits.length > 0 ? preferredHits : hits, x, y);
 }
