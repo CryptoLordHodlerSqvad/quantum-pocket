@@ -46,6 +46,7 @@
   "action.test": "Mettila alla prova",
   "action.pause": "Pausa",
   "action.resume": "Riprendi",
+  "action.start": "Inizia",
   "action.retry": "Torna alle ipotesi",
   "action.history": "Com'è andata",
   "chapter.choose": "Non sai quale? Parti da quella che ti convince di più.",
@@ -139,6 +140,7 @@
   "explore.challengeDone": "Fatta: {text}",
   "explore.challengesAll": "Tutte e tre le sfide fatte",
   "timeline.new": "{total} tappe",
-  "timeline.resume": "Riprendi dalla tappa {n} di {total}: {name}",
-  "timeline.done": "Finito"
+  "timeline.done": "Finito",
+  "timeline.at": "Tappa {n} di {total}: {name}",
+  "home.labs": "Laboratori"
 }

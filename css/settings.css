@@ -64,19 +64,6 @@
   min-height: 44px;
 }
 
-#shell-lang {
-  position: fixed;
-  top: calc(env(safe-area-inset-top) + 16px);
-  left: max(16px, env(safe-area-inset-left));
-  right: max(16px, env(safe-area-inset-right));
-  margin: 0;
-}
-
-#shell-lang button {
-  flex: 1;
-  min-height: 44px;
-}
-
 .lang-pair [aria-pressed='true'] {
   color: var(--bg);
   background: var(--accent);

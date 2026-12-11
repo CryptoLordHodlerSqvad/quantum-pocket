@@ -6,7 +6,7 @@ async function screen(page) {
 }
 
 async function openLab(page) {
-  await page.tap('#main-action');
+  await page.tap('#lab-entry');
   await expect.poll(async () => (await screen(page)).screen).toBe('lab');
 }
 

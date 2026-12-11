@@ -95,7 +95,7 @@ test('changing language in the middle of the chapter keeps the stage', async ({ 
   await reloadGame(page);
   await expectScreen(page, 'shell');
   await expect(page.locator('html')).toHaveAttribute('lang', other);
-  await expect(page.locator(`#shell-lang [data-lang="${other}"]`)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#lang-toggle')).toHaveAttribute('lang', lang);
   await expect(page.locator('#chapter-entry')).toContainText(readI18n('ch01', other)['ch01.title']);
   expectNoConsoleErrors(errors);
 });
@@ -103,21 +103,17 @@ test('changing language in the middle of the chapter keeps the stage', async ({ 
 test('changing language from the shell stays on the shell', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
-  await expect(page.locator('#shell-lang')).toBeVisible();
+  await expect(page.locator('#lang-toggle')).toBeVisible();
   const lang = await currentLang(page);
   const other = lang === 'it' ? 'en' : 'it';
+  await expect(page.locator('#lang-toggle')).toHaveAttribute('lang', other);
 
-  await page.tap(`#shell-lang [data-lang="${other}"]`);
+  await page.tap('#lang-toggle');
   await waitForLang(page, other);
   await expectScreen(page, 'shell');
   await expect(page.locator('html')).toHaveAttribute('lang', other);
-
-  await page.evaluate(() => {
-    window.__mark = 1;
-  });
-  await page.tap(`#shell-lang [data-lang="${other}"]`);
-  await expectScreen(page, 'shell');
-  await expect.poll(() => page.evaluate(() => window.__mark)).toBe(1);
+  await expect(page.locator('#lang-toggle')).toHaveAttribute('lang', lang);
+  await expect(page.locator('#main-action')).toHaveText(readI18n('ui', other)['action.start']);
   expectNoConsoleErrors(errors);
 });
 

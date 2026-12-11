@@ -83,7 +83,7 @@ test('a stage marks the earlier steps done and the current one', () => {
   assert.equal(card.dataset.status, 'resume');
   assert.equal(
     card.children[2].textContent,
-    `timeline.resume{"n":2,"total":3,"name":"chapter.step2{}"}`,
+    `timeline.at{"n":2,"total":3,"name":"chapter.step2{}"}`,
   );
   assert.deepEqual(
     segmentsOf(element).map((segment) => segment.className),

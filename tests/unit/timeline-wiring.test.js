@@ -9,8 +9,8 @@ const [main, css, html] = await Promise.all([
 ]);
 
 test('main.js wires the timeline into the shell', () => {
-  assert.match(main, /import \{ createTimeline \} from '\.\/ui\/timeline\.js';/);
-  assert.match(main, /timeline\.update\(savedChapter\(\)\)/);
+  assert.match(main, /import \{ createHome \} from '\.\/ui\/home\.js';/);
+  assert.match(main, /home\.show\(savedChapter\(\)\)/);
   assert.ok(!main.includes('chapterLabel'));
   assert.ok(!main.includes("'chapter.resume'"));
   assert.ok(main.split('\n').length <= 200);
@@ -18,7 +18,7 @@ test('main.js wires the timeline into the shell', () => {
 
 test('timeline.css hides the canvas outside the lab and styles the card', () => {
   assert.ok(css.includes('html:not(.lab-open) #app > #scene'));
-  assert.match(css, /html:not\(\.lab-open\) #app > #scene \{ visibility: hidden; \}/);
+  assert.match(css, /html:not\(\.lab-open\) #app > #scene \{ display: none; \}/);
   assert.ok(css.includes('#timeline .timeline-card'));
 });
 

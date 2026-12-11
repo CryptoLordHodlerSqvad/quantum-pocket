@@ -46,6 +46,7 @@
   "action.test": "Test it",
   "action.pause": "Pause",
   "action.resume": "Resume",
+  "action.start": "Start",
   "action.retry": "Back to hypotheses",
   "action.history": "How it went",
   "chapter.choose": "Not sure? Start with the one that convinces you most.",
@@ -139,6 +140,7 @@
   "explore.challengeDone": "Done: {text}",
   "explore.challengesAll": "All three challenges done",
   "timeline.new": "{total} stages",
-  "timeline.resume": "Resume at stage {n} of {total}: {name}",
-  "timeline.done": "Finished"
+  "timeline.done": "Finished",
+  "timeline.at": "Stage {n} of {total}: {name}",
+  "home.labs": "Labs"
 }
