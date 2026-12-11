@@ -62,7 +62,7 @@
   "chapter.gap": "At {temperature} °C measured {measured}, {name} predicts {predicted}.",
   "chapter.source": "Source: {source}",
   "chapter.told": "A recollection, not a document",
-  "chapter.translated": "Our translation",
+  "chapter.translated": "Translated quotation",
   "chapter.person": "{person}, {year}",
   "depth.choose": "How deep do you want to go?",
   "action.more": "Tell me more",
@@ -106,5 +106,6 @@
   "notebook.openNew": "Notebook, new page",
   "notebook.newPage": "New page in the notebook",
   "notebook.hidden": "Found at stage {n}",
-  "action.close": "Close"
+  "action.close": "Close",
+  "notebook.count": "{found} of {total}"
 }

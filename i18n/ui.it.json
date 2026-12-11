@@ -106,5 +106,6 @@
   "notebook.openNew": "Taccuino, pagina nuova",
   "notebook.newPage": "Nuova pagina nel taccuino",
   "notebook.hidden": "Si trova nella tappa {n}",
-  "action.close": "Chiudi"
+  "action.close": "Chiudi",
+  "notebook.count": "{found} di {total}"
 }

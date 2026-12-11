@@ -32,9 +32,9 @@
     "researcher": "Il {day} ottobre 1900 Kurlbaum presenta le misure alla Società tedesca di fisica. Nella stessa seduta Planck propone la sua formula."
   },
   "ch01.anecdote.despair": {
-    "explorer": "Nel 1931, in una lettera a Robert Wood, Planck chiama il suo passo del 1900 «un atto di disperazione»: una spiegazione teorica andava trovata «a qualunque costo».",
-    "enthusiast": "Nel 1931, in una lettera a Robert Wood, Planck chiama il suo passo del 1900 «un atto di disperazione»: una spiegazione teorica andava trovata «a qualunque costo».",
-    "researcher": "Nel 1931, in una lettera a Robert Wood, Planck chiama il suo passo del 1900 «un atto di disperazione»: una spiegazione teorica andava trovata «a qualunque costo»."
+    "explorer": "Nel 1931, in una lettera a Robert Wood, Planck chiama il suo passo del 1900 «un atto di disperazione»: un'interpretazione teorica andava trovata «a qualunque costo».",
+    "enthusiast": "Nel 1931, in una lettera a Robert Wood, Planck chiama il suo passo del 1900 «un atto di disperazione»: un'interpretazione teorica andava trovata «a qualunque costo».",
+    "researcher": "Nel 1931, in una lettera a Robert Wood, Planck chiama il suo passo del 1900 «un atto di disperazione»: un'interpretazione teorica andava trovata «a qualunque costo»."
   },
   "ch01.history.formula": {
     "explorer": "Il {day} ottobre 1900 Planck presenta la formula. Pochi giorni dopo Rubens e Kurlbaum scrivono che descrive le loro misure a tutte le temperature; quella di Wien no.",
@@ -89,8 +89,8 @@
   },
   "ch01.anecdote.beckmann": {
     "explorer": "Già nel 1898 Beckmann, dottorando a Tubinga, aveva visto la legge di Wien sbagliare con i raggi della fluorite. Ma si fermava a circa {tmax} °C: troppo poco per decidere.",
-    "enthusiast": "Già nel 1898 Beckmann, dottorando a Tubinga, aveva visto la legge di Wien sbagliare con i raggi della fluorite. Ma si fermava a circa {tmax} °C: troppo poco per decidere.",
-    "researcher": "Già nel 1898 Beckmann, dottorando a Tubinga, aveva visto la legge di Wien sbagliare con i raggi della fluorite. Ma si fermava a circa {tmax} °C: troppo poco per decidere."
+    "enthusiast": "Già nel 1898 Beckmann, dottorando a Tubinga, aveva visto che con i raggi della fluorite la legge di Wien tornava solo quasi raddoppiandone una costante. Ma si fermava a circa {tmax} °C: troppo poco per decidere.",
+    "researcher": "Già nel 1898 Beckmann, dottorando a Tubinga, aveva visto che con i raggi della fluorite la legge di Wien tornava solo quasi raddoppiandone una costante. Ma si fermava a circa {tmax} °C: troppo poco per decidere."
   },
   "ch01.anecdote.rockSaltPlate": {
     "explorer": "A {temperature} °C quasi {impurity} parti su cento del segnale del salgemma sono calore di altre lunghezze d'onda. Lo misurano con una lastra di salgemma, che blocca la banda giusta e lascia passare quel calore.",

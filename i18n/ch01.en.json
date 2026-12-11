@@ -32,9 +32,9 @@
     "researcher": "On {day} October 1900 Kurlbaum presents the measurements to the German Physical Society. In the same session Planck proposes his formula."
   },
   "ch01.anecdote.despair": {
-    "explorer": "In 1931, in a letter to Robert Wood, Planck called his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\".",
-    "enthusiast": "In 1931, in a letter to Robert Wood, Planck called his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\".",
-    "researcher": "In 1931, in a letter to Robert Wood, Planck called his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\"."
+    "explorer": "In 1931, in a letter to Robert Wood, Planck calls his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\".",
+    "enthusiast": "In 1931, in a letter to Robert Wood, Planck calls his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\".",
+    "researcher": "In 1931, in a letter to Robert Wood, Planck calls his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\"."
   },
   "ch01.history.formula": {
     "explorer": "On {day} October 1900 Planck presents the formula. A few days later Rubens and Kurlbaum write that it describes their measurements at all temperatures; Wien's does not.",
@@ -89,8 +89,8 @@
   },
   "ch01.anecdote.beckmann": {
     "explorer": "As early as 1898 Beckmann, a doctoral student in Tübingen, had seen Wien's law fail with fluorite rays. But he stopped at about {tmax} °C: too little to decide.",
-    "enthusiast": "As early as 1898 Beckmann, a doctoral student in Tübingen, had seen Wien's law fail with fluorite rays. But he stopped at about {tmax} °C: too little to decide.",
-    "researcher": "As early as 1898 Beckmann, a doctoral student in Tübingen, had seen Wien's law fail with fluorite rays. But he stopped at about {tmax} °C: too little to decide."
+    "enthusiast": "As early as 1898 Beckmann, a doctoral student in Tübingen, had found that with fluorite rays Wien's law fitted only if one of its constants was nearly doubled. But he stopped at about {tmax} °C: too little to decide.",
+    "researcher": "As early as 1898 Beckmann, a doctoral student in Tübingen, had found that with fluorite rays Wien's law fitted only if one of its constants was nearly doubled. But he stopped at about {tmax} °C: too little to decide."
   },
   "ch01.anecdote.rockSaltPlate": {
     "explorer": "At {temperature} °C almost {impurity} per cent of the rock-salt signal is heat at other wavelengths. They measure it with a rock-salt plate, which blocks the right band and lets that heat through.",
