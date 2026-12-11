@@ -65,7 +65,11 @@
 }
 
 #shell-lang {
-  margin-bottom: 16px;
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 16px);
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  margin: 0;
 }
 
 #shell-lang button {
@@ -75,7 +79,9 @@
 
 .lang-pair [aria-pressed='true'],
 #motion-toggle[aria-pressed='true'] {
-  border: 2px solid var(--accent);
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 #motion-toggle[aria-disabled='true'] {
