@@ -106,6 +106,7 @@
   "bench.slot.source": "Sorgente",
   "bench.slot.detector": "Rivelatore",
   "bench.placed": "Sul banco, {slot}: {instrument}.",
+  "bench.resetView": "Rimetti la vista",
   "bench.removed": "Tornato nel cassetto: {instrument}.",
   "bench.mounted": "✓ Sul banco",
   "bench.firstTap": "Prima tocca: {instrument}.",

@@ -147,8 +147,13 @@ Prediction form chapter by chapter. All **[physics]**.
   handle appears: one finger drags the handle along the ring. Audible and visible steps on sensible values (every
   15°, or the values of the time: Geiger and Marsden's detector at fixed angles). Alternative: ‹ › buttons under
   the instrument.
-- **Look at the bench**: one finger on empty space orbits the camera, with limits (never below the plane, never
-  beyond 70° sideways). Pinch to zoom, with + − buttons as alternative. Double tap: back to the starting view.
+- **Look at the bench** (#171, Loki 11/12/2026): the 3D box has `touch-action: pan-y`, so a vertical finger still
+  scrolls the page. A horizontal finger past 10 px turns the bench (yaw only, 0.4° per px, finger right = bench
+  right, absolute limits −70° to +70°, start −34.4°, no inertia); at 1× the bench is reframed at the current yaw.
+  Two fingers zoom from 1× to 2.5× around their midpoint, the view never leaves the frame. Double tap on empty space
+  (40-300 ms apart, at most 48 px) or the **Reset view** button (bottom right, 48 px, only when yaw moved ≥ 2° or
+  zoom ≥ 1.05) goes back to the start view: 250 ms ease-out, instant with reduced motion. A turn or a second finger
+  is never a tap. Pitch, + − and ‹ › view buttons come later (WCAG 2.5.1 and 2.5.7 before v1).
 - **Parameters** (energy, intensity, temperature, field): sliders in the bottom third, not on the objects. Each
   slider has steps and the value written in real units, adapted to the depth ("stronger" for the explorer, "1.2 T"
   for enthusiast and researcher, consistent with the prediction axis).
