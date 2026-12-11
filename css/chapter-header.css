@@ -1,0 +1,35 @@
+#chapter .chapter-header h1 {
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.chapter-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.chapter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapter-bar #chapter-step {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.chapter-nav > button,
+.chapter-bar > button {
+  flex: 0 0 auto;
+}
+
+#chapter-back::before {
+  content: '‹';
+  content: '‹' / '';
+  margin-right: 6px;
+}
