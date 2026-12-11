@@ -39,7 +39,7 @@ test('wake turns the hypotheses line into the level-1 line in place', () => {
   const line = aid.view().children[0];
   assert.equal(line.textContent, 'chapter.choose');
   assert.equal(aid.wake(), true);
-  assert.equal(line.textContent, 'ch01.ladder.point');
+  assert.equal(line.textContent, 'ch01.ladder.idle');
   assert.equal(line.getAttribute('role'), 'status');
   assert.equal(aid.wake(), false);
 });
@@ -48,7 +48,7 @@ test('a new view after wake shows the level-1 line, after sleep the choose line'
   const aid = createAid({ doc, t, chapter, tried: [] });
   aid.view();
   aid.wake();
-  assert.equal(aid.view().children[0].textContent, 'ch01.ladder.point');
+  assert.equal(aid.view().children[0].textContent, 'ch01.ladder.idle');
   aid.sleep();
   assert.equal(aid.view().children[0].textContent, 'chapter.choose');
 });

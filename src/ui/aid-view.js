@@ -8,10 +8,11 @@ export function createAid({ doc, t, chapter, tried, seed, refresh }) {
   let woken = false;
   let lineNode = null;
 
-  function line(level) {
+  function line(level, isWoken) {
     const node = element(doc, 'p', 'chapter-aid-line');
     node.setAttribute('role', 'status');
-    node.textContent = level === 0 ? t('chapter.choose') : t(`${chapter.id}.ladder.point`);
+    if (level > 0) node.textContent = t(`${chapter.id}.ladder.point`);
+    else node.textContent = isWoken ? t(`${chapter.id}.ladder.idle`) : t('chapter.choose');
     lineNode = node;
     return node;
   }
@@ -69,7 +70,7 @@ export function createAid({ doc, t, chapter, tried, seed, refresh }) {
     wake() {
       if (aidLevel(tried) > 0 || woken) return false;
       woken = true;
-      if (lineNode) lineNode.textContent = t(`${chapter.id}.ladder.point`);
+      if (lineNode) lineNode.textContent = t(`${chapter.id}.ladder.idle`);
       return true;
     },
     sleep() {
@@ -84,7 +85,7 @@ export function createAid({ doc, t, chapter, tried, seed, refresh }) {
     view() {
       const level = aidLevel(tried);
       const node = element(doc, 'div', 'chapter-aid');
-      node.append(line(level === 0 && woken ? 1 : level));
+      node.append(line(level, woken));
       if (level >= 2) node.append(...askControls());
       if (level >= 3) node.append(...showControls());
       return node;

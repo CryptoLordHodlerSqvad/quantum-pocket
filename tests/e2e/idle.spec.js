@@ -64,7 +64,7 @@ test('bench pulses after 21 s of idle, stops on a tap, and only lights the free 
   expect((await screen(page)).bench.idle).toBe(true);
   expect(await idleHintCount(page)).toBe(2);
   const animation = await page.locator('[data-slot="source"]').evaluate((node) => getComputedStyle(node).animationName);
-  expect(animation).toBe('bench-pulse');
+  expect(animation).toBe('slot-pulse');
 
   await page.tap('[data-instrument="cavity"]');
   expect((await screen(page)).idle).toBe(false);
@@ -119,7 +119,7 @@ test('hypotheses: the idle line offers a ladder hint and keeps focus and scroll'
 
   const ui = await readLocaleFile(page, 'ui');
   const ladder = await readLocaleFile(page, 'ch01');
-  const hints = Object.values(ladder['ch01.ladder.point']);
+  const hints = Object.values(ladder['ch01.ladder.idle']);
 
   await advance(page, 19000);
   await expect(page.locator('#chapter-aid-line')).toHaveText(ui['chapter.choose']);
