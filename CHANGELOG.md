@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Chapter 1 bench: turn the 3D bench with a horizontal finger (within ±70°), pinch to zoom up to 2.5×, double tap on empty space or "Reset view" to go back; a vertical finger still scrolls the page, a turn or a second finger is never a tap, the return is instant with reduced motion (#171).
 - Chapter 1 idle aids: after 20 s without action the free places on the bench pulse (a solid border with reduced motion), and on the hypotheses screen the line points to the drawings under the cards; nothing is saved, the count stops off the stage, with the page hidden or a panel open (#201).
 - Chapter 1 aid ladder: after a hypothesis that does not hold the hypotheses screen says where to look; after two, "Ask Rubens" opens his account; after three, "Show me" puts the measurements over every card. Nothing is marked, nothing is lost (#32).
 - Chapter 1 bench: places and instruments fit above the action band on a 360 px phone (shorter 3D view, compact places and tools); the not-ready label fits one line; the reduce-motion switch follows a phone setting changed while the panel is open (#197, #192).
