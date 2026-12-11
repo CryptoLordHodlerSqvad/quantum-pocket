@@ -1,0 +1,19 @@
+export function screenState({ chapter, stage, hypothesis, prediction, tried, total, run, explore, bench, aid, notes }) {
+  const { points, paused, measured, verdict } = run.state();
+  return {
+    chapter: chapter.id,
+    stage,
+    hypothesis,
+    prediction,
+    tried: [...tried],
+    points,
+    total,
+    paused,
+    measured,
+    verdict,
+    explore: explore.state(),
+    bench: bench.state(),
+    aid: aid.state(),
+    notebook: notes.state(),
+  };
+}

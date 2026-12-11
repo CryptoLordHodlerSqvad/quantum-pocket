@@ -10,6 +10,7 @@ import { resumeStage } from '../state/progress.js';
 import { createNotebook } from '../game/notebook.js';
 import { createNotebookView } from './notebook.js';
 import { createAid } from './aid-view.js';
+import { screenState } from './chapter-state.js';
 
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {} };
 
@@ -170,23 +171,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       show(resumeStage(state.stage ?? 'read'));
     },
     state() {
-      const { points, paused, measured, verdict } = run.state();
-      return {
-        chapter: chapter.id,
-        stage,
-        hypothesis,
-        prediction,
-        tried: [...tried],
-        points,
-        total,
-        paused,
-        measured,
-        verdict,
-        explore: explore.state(),
-        bench: bench.state(),
-        aid: aid.state(),
-        notebook: notes.state(),
-      };
+      return screenState({ chapter, stage, hypothesis, prediction, tried, total, run, explore, bench, aid, notes });
     },
     notebook: () => notebook.data(),
     advance: run.advance, exit,
