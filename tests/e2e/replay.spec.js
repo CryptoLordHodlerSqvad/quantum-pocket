@@ -2,10 +2,9 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectStage } from './helpers/explore.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import { PROGRESS_KEY } from '../../src/state/progress.js';
 
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
-
-const PROGRESS_KEY = 'quantum-pocket.progress';
 
 const DONE = { stage: 'history', hypothesis: 'planck', prediction: null, tried: ['planck'], temperature: 1500, challenges: [] };
 
