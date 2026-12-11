@@ -98,6 +98,8 @@ Prediction form chapter by chapter. All **[physics]**.
 - The experiment runs on the exact engine and is seen one event at a time (section 2). The pace rises by itself:
   the first 10 events slow, one at a time with sound; then 10 per second; then hundreds. A held touch speeds up,
   **Pause** stops.
+  Chapter 1 measures 8 points, not events: one every 700 ms with its tick, verdict at 6.3 s, only **Pause**. The
+  rising pace, the held touch and the worker start with the first chapter of many events (#31, #220).
 - Beside it, the growing count (histogram, spectrum, counter) with the prediction ghost and the chosen
   hypothesis's prediction over it.
 - Outcome:
