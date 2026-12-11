@@ -100,11 +100,11 @@ export function frameView(corners, view) {
   return { scale, offset };
 }
 
-export function placeLooks(slots, places) {
-  return Object.fromEntries(
-    places.map((place) => [
-      place,
-      typeof slots[place] === 'string' && slots[place] !== '' ? 'mounted' : 'ghost',
-    ]),
-  );
+function placeLook(slots, lit, place) {
+  if (typeof slots[place] === 'string' && slots[place] !== '') return 'mounted';
+  return lit.includes(place) ? 'lit' : 'ghost';
+}
+
+export function placeLooks(slots, places, lit = []) {
+  return Object.fromEntries(places.map((place) => [place, placeLook(slots, lit, place)]));
 }

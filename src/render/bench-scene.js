@@ -61,6 +61,7 @@ function build(scene) {
     centre,
     corners,
     ghost: tracker.track(new MeshLambertMaterial({ color: GHOST_COLOUR })),
+    lit: tracker.track(new MeshLambertMaterial()),
     targets: { source: cavity, detector },
     previousBackground: scene.background,
   };
@@ -70,14 +71,15 @@ export function createBenchScene({ scene, requestRender }) {
   let session = null;
   let slots = {};
   let places = [];
+  let lit = [];
 
   function applySlots() {
     if (!session) return false;
-    const looks = placeLooks(slots, places);
+    const looks = placeLooks(slots, places, lit);
     let changed = false;
     for (const [place, instrument] of Object.entries(session.targets)) {
       forEachMesh(instrument, (mesh) => {
-        const next = looks[place] === 'mounted' ? mesh.userData.solid : session.ghost;
+        const next = looks[place] === 'mounted' ? mesh.userData.solid : session[looks[place]];
         if (mesh.material === next) return;
         mesh.material = next;
         changed = true;
@@ -86,14 +88,21 @@ export function createBenchScene({ scene, requestRender }) {
     return changed;
   }
 
-  function setSlots(next) {
+  function setSlots(next, nextLit = []) {
     slots = next;
+    lit = nextLit;
     if (applySlots()) requestRender();
   }
 
   function setBackground(background) {
     if (!session || typeof background !== 'string' || background === '') return;
     scene.background = new Color(background);
+    requestRender();
+  }
+
+  function setAccent(accent) {
+    if (!session || typeof accent !== 'string' || accent === '') return;
+    session.lit.color = new Color(accent);
     requestRender();
   }
 
@@ -106,14 +115,15 @@ export function createBenchScene({ scene, requestRender }) {
     requestRender();
   }
 
-  function show({ slots: nextSlots, places: nextPlaces, background, aspect, halfHeight, distance }) {
+  function show({ slots: nextSlots, places: nextPlaces, lit: nextLit, background, accent, aspect, halfHeight, distance }) {
     places = nextPlaces;
     if (!session) {
       session = build(scene);
       scene.add(session.group);
       setBackground(background);
+      setAccent(accent);
     }
-    setSlots(nextSlots);
+    setSlots(nextSlots, nextLit);
     fit(aspect, halfHeight, distance);
     requestRender();
   }
@@ -132,10 +142,10 @@ export function createBenchScene({ scene, requestRender }) {
     if (session) forEachMesh(session.group, () => (meshes += 1));
     return {
       shown: session !== null,
-      places: session ? placeLooks(slots, places) : {},
+      places: session ? placeLooks(slots, places, lit) : {},
       meshes,
     };
   }
 
-  return Object.freeze({ show, setSlots, fit, setBackground, hide, state });
+  return Object.freeze({ show, setSlots, fit, setBackground, setAccent, hide, state });
 }

@@ -17,6 +17,10 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
     return view.getComputedStyle(element).backgroundColor;
   }
 
+  function accent() {
+    return view.getComputedStyle(element).getPropertyValue('--accent').trim();
+  }
+
   function aspect() {
     const { width, height } = element.getBoundingClientRect();
     return height === 0 ? 1 : width / height;
@@ -28,12 +32,14 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
 
   function onColourSchemeChange() {
     benchScene.setBackground(background());
+    benchScene.setAccent(accent());
   }
 
   function startObserving() {
     observer = new ResizeObserver(() => {
       benchScene.fit(aspect(), halfHeight(), camera.position.z);
       benchScene.setBackground(background());
+      benchScene.setAccent(accent());
     });
     observer.observe(element);
     media = view.matchMedia(DARK_QUERY);
@@ -47,14 +53,16 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
     media = null;
   }
 
-  function show(slots) {
+  function show(slots, lit = []) {
     if (!shown) {
       shown = true;
       element.append(canvas);
       benchScene.show({
         slots,
         places,
+        lit,
         background: background(),
+        accent: accent(),
         aspect: aspect(),
         halfHeight: halfHeight(),
         distance: camera.position.z,
@@ -62,7 +70,7 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
       startObserving();
       return;
     }
-    benchScene.setSlots(slots);
+    benchScene.setSlots(slots, lit);
   }
 
   function hide() {
