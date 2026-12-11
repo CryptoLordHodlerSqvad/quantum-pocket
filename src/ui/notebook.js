@@ -60,6 +60,8 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   const head = element(doc, 'div', null, 'notebook-head');
   head.append(title, count);
   const list = element(doc, 'div', null, 'notebook-list');
+  list.tabIndex = 0;
+  list.setAttribute('aria-labelledby', 'notebook-title');
   const foot = element(doc, 'div', null, 'notebook-foot');
   const closeButton = element(doc, 'button', 'notebook-close');
   closeButton.type = 'button';
