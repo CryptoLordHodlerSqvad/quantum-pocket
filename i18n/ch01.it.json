@@ -16,7 +16,7 @@
   "ch01.hypothesis.planck": {
     "explorer": "Planck: a quella lunghezza d'onda la luce cresce quasi in linea retta con la temperatura, senza fermarsi.",
     "enthusiast": "Il {day} ottobre Planck propone una formula nuova, che a lunghezze d'onda corte dà la legge di Wien. A grandi lunghezze d'onda prevede invece che il segnale cresca quasi in linea retta con la temperatura.",
-    "researcher": "Planck sostituisce l'esponenziale di Wien con uno su esponenziale meno uno: per alte frequenze ritrova Wien, per basse frequenze la densità diventa proporzionale alla temperatura. Il {day} ottobre è una formula di interpolazione; il suo significato fisico arriva a dicembre. In formula: {formula}."
+    "researcher": "Planck sostituisce l'esponenziale di Wien con uno su esponenziale meno uno: per alte frequenze ritrova Wien, per basse frequenze la densità diventa proporzionale alla temperatura assoluta. Il {day} ottobre è una formula di interpolazione; il suo significato fisico arriva a dicembre. In formula: {formula}."
   },
   "ch01.hypothesis.rayleighJeans": {
     "explorer": "Come la vedremmo oggi: la fisica classica fa crescere la luce senza limiti alle frequenze alte.",

@@ -16,7 +16,7 @@
   "ch01.hypothesis.planck": {
     "explorer": "Planck: at that wavelength the light grows almost in a straight line with the temperature, without stopping.",
     "enthusiast": "On {day} October Planck proposes a new formula, which gives Wien's law at short wavelengths. At long wavelengths it predicts instead that the signal grows almost in a straight line with the temperature.",
-    "researcher": "Planck replaces Wien's exponential with one over the exponential minus one: at high frequencies he recovers Wien, at low frequencies the density becomes proportional to the temperature. On {day} October it is an interpolation formula; its physical meaning comes in December. As a formula: {formula}."
+    "researcher": "Planck replaces Wien's exponential with one over the exponential minus one: at high frequencies he recovers Wien, at low frequencies the density becomes proportional to the absolute temperature. On {day} October it is an interpolation formula; its physical meaning comes in December. As a formula: {formula}."
   },
   "ch01.hypothesis.rayleighJeans": {
     "explorer": "As we would see it today: classical physics makes the light grow without limit at high frequencies.",
