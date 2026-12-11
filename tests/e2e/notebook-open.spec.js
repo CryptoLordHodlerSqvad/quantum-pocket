@@ -28,10 +28,10 @@ test('opening shows the head and focuses the title', async ({ page }) => {
   await expect(page.locator('#notebook-panel')).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.activeElement.id)).toBe('notebook-title');
   await expect(page.locator('#notebook-count')).toContainText('1');
-  await expect(page.locator('#notebook-count')).toContainText('5');
+  await expect(page.locator('#notebook-count')).toContainText('8');
   expect(await page.locator('#notebook-panel .notebook-list').evaluate((list) => list.scrollTop)).toBe(0);
   const silhouettes = page.locator('.notebook-silhouette');
-  await expect(silhouettes).toHaveCount(4);
+  await expect(silhouettes).toHaveCount(7);
   for (const box of await silhouettes.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height))) {
     expect(box).toBeLessThanOrEqual(64);
   }
