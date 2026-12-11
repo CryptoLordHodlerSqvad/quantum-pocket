@@ -10,7 +10,7 @@ major when an old save no longer loads.
 
 ### Changed
 
-- Explore: three reference marks above the temperature slider, candle flame (about 1900 K), incandescent bulb (about 2800 K) and the Sun's surface (5772 K, shown once its challenge is done); the mark near the current temperature lights up and the slider's spoken value names it; a note says the references are approximate, since none of these sources is a black body (#240).
+- Explore: three reference marks above the temperature slider, candle flame and incandescent bulb (colour temperatures about 1900 K and 2800 K) and the Sun's surface (effective temperature 5772 K, shown once its challenge is done); the mark near the current temperature lights up and the slider's spoken value names it; a note says the references are approximate, since none of these sources is a black body (#240).
 - Explore: the black body is a smooth cylindrical furnace (longer, 96 segments, lit from the left so its side reads on the dark theme), with less perspective from one camera for the whole game (FOV 30 at distance 4.64, same framing) and a balanced margin under it; the hole stays at least 56 px (#246).
 - Home: the bottom button starts, resumes or explores the chapter (it was the orbital lab); Orbitals and Qubit sit in a Labs row above it; the title and one button for the other language replace the Italiano/English pair; no more empty third of the screen; the card fits its content and the current stage is visible on the light theme (#248, #247).
 
