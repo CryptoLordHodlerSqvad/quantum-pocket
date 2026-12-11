@@ -9,6 +9,7 @@ import { createBenchView } from './chapter-bench.js';
 import { resumeStage } from '../state/progress.js';
 import { createNotebook } from '../game/notebook.js';
 import { createNotebookView } from './notebook.js';
+import { createAid } from './aid-view.js';
 
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {} };
 
@@ -50,7 +51,8 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   section.append(chapterHeader.element, stageBox, actionBand(doc, mainAction), notes.live);
   doc.getElementById('app').append(section);
 
-  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker };
+  const aid = createAid({ doc, t, chapter, tried });
+  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid };
   const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry };
 
   function pushEntry(state) {
@@ -135,6 +137,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       prediction = stage === 'explore' || stage === 'history' ? (snapshot?.prediction ?? null) : null;
       pushed = 0;
       tried.splice(0, tried.length, ...(snapshot?.tried ?? []));
+      aid.reset();
       run.reset();
       if (snapshot) explore.restore(snapshot);
       bench.restore(snapshot);
@@ -181,6 +184,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
         verdict,
         explore: explore.state(),
         bench: bench.state(),
+        aid: aid.state(),
         notebook: notes.state(),
       };
     },

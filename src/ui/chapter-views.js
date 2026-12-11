@@ -129,17 +129,15 @@ export function readView({ doc, t, chapter, depth, picker }) {
 }
 
 export function hypothesesView(context) {
-  const { doc, t, chapter } = context;
+  const { doc, chapter } = context;
   const view = element(doc, 'div');
-  const prompt = element(doc, 'p');
-  prompt.textContent = t('chapter.choose');
   const cards = element(doc, 'div', 'chapter-cards');
   cards.append(
     ...chapter.hypotheses
       .filter((hypothesis) => hypothesis.view === 'then')
       .map((hypothesis) => hypothesisCard(context, hypothesis)),
   );
-  view.append(prompt, cards);
+  view.append(context.aid.view(), cards);
   return view;
 }
 
