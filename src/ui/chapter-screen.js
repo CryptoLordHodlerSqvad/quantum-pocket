@@ -1,16 +1,18 @@
 import { element, button, readView, hypothesesView, predictView } from './chapter-views.js';
+import { createChapterHeader } from './chapter-header.js';
 import { historyView } from './chapter-history.js';
 import { createRun } from './chapter-run.js';
 import { createDepthPicker } from './depth-picker.js';
 import { mainActionFor } from './chapter-actions.js';
 import { createExplore } from './chapter-explore.js';
 import { createBenchView } from './chapter-bench.js';
-import { resumeStage, stepOf } from '../state/progress.js';
+import { resumeStage } from '../state/progress.js';
+import { createNotebook } from '../game/notebook.js';
+import { createNotebookView } from './notebook.js';
 
-const STEP_TOTAL = 3;
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {} };
 
-export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth, sound = SILENT, soundOn, chooseSound, visible, colours, onChange, push, stage3d }) {
+export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, soundOn, chooseSound, visible, colours, onChange, push, stage3d }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
@@ -37,18 +39,15 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
   const bench = createBenchView({ doc, t, chapter, sound, stage3d, onChange: () => { updateMain(); onChange(); } });
 
-  const header = element(doc, 'header', null, 'chapter-header');
-  const heading = element(doc, 'h1');
-  heading.textContent = t(chapter.title.key);
-  const bar = element(doc, 'div', null, 'chapter-bar');
-  const stepLine = element(doc, 'p', 'chapter-step');
-  bar.append(stepLine, picker.label(), button(doc, t('action.back'), () => history.go(-(pushed + 1))));
-  header.append(heading, bar);
+  const chapterHeader = createChapterHeader({ doc, t, chapter, picker, onBack: () => history.go(-(pushed + 1)) });
+  const notebook = createNotebook(saved);
+  const notes = createNotebookView({ doc, t, chapter, notebook, onOpen: () => { pushEntry({ screen: 'chapter', stage, panel: 'notebook' }); onChange(); }, onDismiss: () => history.back() });
+  chapterHeader.bar.append(notes.button);
   const stageBox = element(doc, 'div', 'chapter-stage');
   let onMain = () => goTo('hypotheses');
   const mainAction = button(doc, '', () => onMain());
   mainAction.id = 'chapter-action';
-  section.append(header, stageBox, mainAction);
+  section.append(chapterHeader.element, stageBox, mainAction, notes.live);
   doc.getElementById('app').append(section);
 
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker };
@@ -111,16 +110,10 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
   function render() {
     if (stage !== 'bench') bench.leave();
     stageBox.replaceChildren(stageView());
-    stepLine.textContent = stepText();
+    chapterHeader.update(stage);
     updateMain();
+    notes.sync(stage, hypothesis);
     onChange();
-  }
-
-  function stepText() {
-    const n = stepOf(stage);
-    return t('chapter.stepOf', {
-      params: { n, total: STEP_TOTAL, name: t(`chapter.step${n}`) },
-    });
   }
 
   function stageView() {
@@ -161,6 +154,7 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
     },
     close() {
       picker.close();
+      notes.close();
       bench.leave();
       section.hidden = true;
     },
@@ -169,9 +163,14 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
       render();
     },
     navigate(state) {
-      if (!state.panel) picker.close();
-      if (stage === 'nature' || stage === 'verdict') run.reset();
       pushed = Math.max(0, pushed - 1);
+      const panelOpen = !picker.panel.hidden || notes.state().open;
+      if (!state.panel) {
+        picker.close();
+        notes.close();
+      }
+      if (!state.panel && panelOpen) return;
+      if (stage === 'nature' || stage === 'verdict') run.reset();
       show(resumeStage(state.stage ?? 'read'));
     },
     state() {
@@ -189,8 +188,10 @@ export function createChapterScreen({ doc, t, chapter, seed, depth, chooseDepth,
         verdict,
         explore: explore.state(),
         bench: bench.state(),
+        notebook: notes.state(),
       };
     },
+    notebook: () => notebook.data(),
     advance: run.advance,
   });
 }

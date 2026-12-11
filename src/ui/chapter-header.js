@@ -1,0 +1,27 @@
+import { element, button } from './chapter-views.js';
+import { stepOf } from '../state/progress.js';
+
+const STEP_TOTAL = 3;
+
+export function createChapterHeader({ doc, t, chapter, picker, onBack }) {
+  const header = element(doc, 'header', null, 'chapter-header');
+  const heading = element(doc, 'h1');
+  heading.textContent = t(chapter.title.key);
+  const bar = element(doc, 'div', null, 'chapter-bar');
+  const stepLine = element(doc, 'p', 'chapter-step');
+  const back = button(doc, t('action.back'), onBack);
+  back.id = 'chapter-back';
+  bar.append(stepLine, picker.label(), back);
+  header.append(heading, bar);
+
+  return {
+    element: header,
+    bar,
+    update(stage) {
+      const n = stepOf(stage);
+      stepLine.textContent = t('chapter.stepOf', {
+        params: { n, total: STEP_TOTAL, name: t(`chapter.step${n}`) },
+      });
+    },
+  };
+}

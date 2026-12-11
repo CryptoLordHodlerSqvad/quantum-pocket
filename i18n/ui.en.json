@@ -60,10 +60,9 @@
   "chapter.notHolds": "Does not hold",
   "chapter.holds": "Holds",
   "chapter.gap": "At {temperature} °C measured {measured}, {name} predicts {predicted}.",
-  "chapter.anecdotes": "Curiosities",
   "chapter.source": "Source: {source}",
   "chapter.told": "A recollection, not a document",
-  "chapter.translated": "Our translation",
+  "chapter.translated": "Translated quotation",
   "chapter.person": "{person}, {year}",
   "depth.choose": "How deep do you want to go?",
   "action.more": "Tell me more",
@@ -102,5 +101,11 @@
   "bench.mounted": "✓ On the bench",
   "bench.firstTap": "First tap: {instrument}.",
   "bench.slot.sample": "Sample",
-  "bench.slot.accessory": "Accessory"
+  "bench.slot.accessory": "Accessory",
+  "notebook.open": "Notebook",
+  "notebook.openNew": "Notebook, new page",
+  "notebook.newPage": "New page in the notebook",
+  "notebook.hidden": "Found at stage {n}",
+  "action.close": "Close",
+  "notebook.count": "{found} of {total}"
 }

@@ -51,7 +51,7 @@ test('Forward into the chapter reopens it at the entry stage', async ({ page }) 
   await expectStage(page, 'bench');
   await assembleBench(page);
 
-  await page.locator('.chapter-bar > button:last-child').tap();
+  await page.locator('#chapter-back').tap();
   await expect.poll(async () => (await screen(page)).screen).toBe('shell');
   await page.goForward();
   await expect.poll(async () => (await screen(page)).screen).toBe('chapter');

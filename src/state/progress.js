@@ -37,6 +37,9 @@ function isSnapshot(value) {
   );
 }
 
+const isNotebook = (value) =>
+  value !== null && typeof value === 'object' && isStrings(value.found) && isStrings(value.seen);
+
 function parseProgress(raw) {
   const parsed = JSON.parse(raw);
   const valid =
@@ -50,7 +53,11 @@ function parseProgress(raw) {
   const snapshot = { stage, hypothesis, tried, temperature, challenges };
   if ('prediction' in parsed.snapshot) snapshot.prediction = parsed.snapshot.prediction;
   if ('bench' in parsed.snapshot) snapshot.bench = parsed.snapshot.bench;
-  return { version: PROGRESS_VERSION, chapter: parsed.chapter, snapshot };
+  const progress = { version: PROGRESS_VERSION, chapter: parsed.chapter, snapshot };
+  if (isNotebook(parsed.notebook)) {
+    progress.notebook = { found: [...parsed.notebook.found], seen: [...parsed.notebook.seen] };
+  }
+  return progress;
 }
 
 export function loadProgress(storage) {
@@ -62,9 +69,11 @@ export function loadProgress(storage) {
   }
 }
 
-export function saveProgress(storage, chapter, snapshot) {
+export function saveProgress(storage, chapter, snapshot, notebook) {
   try {
-    const data = JSON.stringify({ version: PROGRESS_VERSION, chapter, snapshot });
+    const payload = { version: PROGRESS_VERSION, chapter, snapshot };
+    if (notebook !== undefined) payload.notebook = notebook;
+    const data = JSON.stringify(payload);
     storage.setItem(PROGRESS_KEY, data);
     return true;
   } catch {

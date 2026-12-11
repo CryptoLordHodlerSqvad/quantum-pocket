@@ -2,6 +2,7 @@ import { SLOTS } from '../game/bench.js';
 
 export const GRADES = Object.freeze(['documented', 'told']);
 export const VIEWS = Object.freeze(['then', 'today']);
+export const ANECDOTE_MOMENTS = Object.freeze(['read', 'bench', 'verdict', 'explore', 'history']);
 
 const CHAPTER_ID = /^ch\d{2}$/;
 
@@ -12,6 +13,7 @@ const isGrade = (value) => GRADES.includes(value);
 const isView = (value) => VIEWS.includes(value);
 const isChapterId = (value) => isText(value) && CHAPTER_ID.test(value);
 const isSlot = (value) => SLOTS.includes(value);
+const isMoment = (value) => ANECDOTE_MOMENTS.includes(value);
 
 function check(path, value, isValid) {
   if (isValid(value)) return [];
@@ -32,6 +34,21 @@ function checkItem(path, item) {
     ...checkOptional(`${path}.view`, node.view, isView),
     ...checkOptional(`${path}.translation`, node.translation, isBoolean),
   ];
+}
+
+function checkAnecdote(hypothesisIds) {
+  return (path, item) => {
+    const node = at(item);
+    const verdict = node.at === 'verdict';
+    const hypothesisProblems = verdict
+      ? check(`${path}.hypothesis`, node.hypothesis, (value) => hypothesisIds.includes(value))
+      : node.hypothesis === undefined ? [] : [`${path}.hypothesis: only with at "verdict"`];
+    return [
+      ...checkItem(path, item),
+      ...checkOptional(`${path}.at`, node.at, isMoment),
+      ...hypothesisProblems,
+    ];
+  };
 }
 
 function checkOptionalItem(path, item) {
@@ -166,7 +183,7 @@ export function validateChapter(chapter, dictionaries) {
     ...checkList('hypotheses', node.hypotheses, checkHypothesis(formulaIds), 2),
     ...checkPrediction(node.prediction, hypothesisIds),
     ...checkExperiment(node.experiment),
-    ...checkList('anecdotes', node.anecdotes, checkItem, 0),
+    ...checkList('anecdotes', node.anecdotes, checkAnecdote(hypothesisIds), 0),
     ...checkList('history', node.history, checkItem, 0),
     ...checkKeys(keyedNodes(node), node.id, dictionaries),
   ];

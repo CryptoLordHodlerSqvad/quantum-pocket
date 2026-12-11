@@ -5,9 +5,6 @@ export function historyView({ doc, t, chapter, prediction, depth }) {
   const view = element(doc, 'div');
   view.append(thenSection(doc, t, chapter, prediction));
   view.append(...chapter.history.map((item) => entry(doc, t, 'article', 'chapter-history', item)));
-  const heading = element(doc, 'h2');
-  heading.textContent = t('chapter.anecdotes');
-  view.append(heading, ...chapter.anecdotes.map((anecdote) => anecdoteNode(doc, t, anecdote)));
   view.append(openSection(doc, t, chapter, depth));
   return view;
 }
@@ -19,13 +16,6 @@ function entry(doc, t, tag, className, item) {
   const source = element(doc, 'p', null, 'chapter-source');
   source.textContent = t('chapter.source', { params: { source: item.source } });
   node.append(body, source);
-  return node;
-}
-
-function anecdoteNode(doc, t, anecdote) {
-  const node = entry(doc, t, 'article', 'chapter-anecdote', anecdote);
-  if (anecdote.grade === 'told') node.append(note(doc, t('chapter.told')));
-  if (anecdote.translation) node.append(note(doc, t('chapter.translated')));
   return node;
 }
 

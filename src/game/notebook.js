@@ -1,0 +1,63 @@
+import { stepOf } from '../state/progress.js';
+
+export function momentOf(anecdote) {
+  return anecdote.at ?? 'history';
+}
+
+export function pageId(chapterId, anecdote) {
+  return `${chapterId}/${anecdote.id}`;
+}
+
+function isUnlockedAt(anecdote, stage, hypothesis) {
+  if (momentOf(anecdote) !== stage) return false;
+  return stage !== 'verdict' || anecdote.hypothesis === hypothesis;
+}
+
+export function unlockedBy(chapter, stage, hypothesis) {
+  return chapter.anecdotes
+    .filter((anecdote) => isUnlockedAt(anecdote, stage, hypothesis))
+    .map((anecdote) => pageId(chapter.id, anecdote));
+}
+
+export function createNotebook(saved) {
+  const found = [...(saved?.found ?? [])];
+  let seen = [...(saved?.seen ?? [])];
+
+  function unlock(ids) {
+    const added = [];
+    for (const id of ids) {
+      if (found.includes(id)) continue;
+      found.push(id);
+      added.push(id);
+    }
+    return added;
+  }
+
+  function markSeen() {
+    seen = [...found];
+  }
+
+  function hasNew() {
+    return found.some((id) => !seen.includes(id));
+  }
+
+  return Object.freeze({
+    unlock,
+    markSeen,
+    has: (id) => found.includes(id),
+    hasNew,
+    data: () => ({ found: [...found], seen: [...seen] }),
+  });
+}
+
+export function pages(chapter, notebook) {
+  return chapter.anecdotes.map((anecdote) => {
+    const id = pageId(chapter.id, anecdote);
+    return {
+      id,
+      found: notebook.has(id),
+      anecdote,
+      step: stepOf(momentOf(anecdote)),
+    };
+  });
+}

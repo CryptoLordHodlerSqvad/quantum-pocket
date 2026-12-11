@@ -105,7 +105,17 @@ layers:
         label: Com'è andata
         runtime: telefono
         status: planned
-        description: "Com'è andata davvero: chi, quando, l'articolo, cosa cambiò dopo. Più le chicche: dettagli curiosi su esperimenti e persone, sparsi anche lungo il capitolo. Ognuna con fonte; un aneddoto noto solo dal racconto del protagonista si dice così («racconta Stern»)."
+        description: "Com'è andata davvero: chi, quando, l'articolo, cosa cambiò dopo. Le chicche, dettagli curiosi su esperimenti e persone, non stanno più qui ma nel taccuino (#34), sbloccate lungo il capitolo. Ognuna con fonte; un aneddoto noto solo dal racconto del protagonista si dice così («racconta Stern»)."
+      - id: taccuino
+        type: memory
+        label: Taccuino
+        runtime: telefono
+        status: planned
+        description: "#34: gli aneddoti del capitolo si sbloccano giocando (entrando in una tappa o al verdetto di un'ipotesi, campo at in data/chapters/ch01.json) e si leggono in un foglio a metà altezza aperto dal bottone «Taccuino»: sbloccati con fonte, silhouette dei mancanti con la tappa. Sbloccati e visti nel campo notebook del salvataggio, fuori dallo snapshot."
+        files:
+          - { path: src/game/notebook.js, optional: true }
+          - { path: src/ui/notebook.js, optional: true }
+          - { path: css/notebook.css, optional: true }
       - id: progressi
         type: memory
         label: Progressi
@@ -130,6 +140,11 @@ layers:
       - "esito -> esplora: regge"
       - esplora -> storia-vera
       - storia-vera -> progressi [data]
+      - "intro -> taccuino: sblocca"
+      - "scelta -> taccuino: sblocca"
+      - "esito -> taccuino: sblocca al verdetto"
+      - "storia-vera -> taccuino: sblocca"
+      - "taccuino -> progressi: campo notebook [data]"
 
   - id: motori
     title: Motori e disegno
@@ -427,6 +442,7 @@ links:
   - { from: scienza.errore-fisica, to: sviluppo.squad, label: passo di correzione }
   - { from: scienza.chi-rivede, to: sviluppo.merge, label: "fisica ok" }
   - { from: scienza.testi, to: capitolo.contesto, kind: data, label: testi e fonti }
+  - { from: scienza.testi, to: capitolo.taccuino, kind: data, label: aneddoti e fonti }
   - { from: fondamenta.guscio, to: capitolo.mappa, label: pagina del gioco }
   - { from: fondamenta.ci, to: sviluppo.check, label: lo esegue su ogni PR }
   - { from: fondamenta.deploy, to: sviluppo.pubblicato, label: "Pages dalla v1.0" }

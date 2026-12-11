@@ -31,15 +31,10 @@
     "enthusiast": "On {day} October 1900 Kurlbaum presents the measurements to the German Physical Society. In the same session Planck proposes his formula.",
     "researcher": "On {day} October 1900 Kurlbaum presents the measurements to the German Physical Society. In the same session Planck proposes his formula."
   },
-  "ch01.anecdote.postcard": {
-    "explorer": "Hettner tells it: on {day} October Rubens visits the Plancks and says that at long wavelengths the signal grows like the temperature. That same evening Planck finds the formula and sends it to him on a postcard.",
-    "enthusiast": "Hettner tells it: on {day} October Rubens visits the Plancks and says that at long wavelengths the signal grows like the temperature. That same evening Planck finds the formula and sends it to him on a postcard.",
-    "researcher": "Hettner tells it: on {day} October Rubens visits the Plancks and says that at long wavelengths the signal grows like the temperature. That same evening Planck finds the formula and sends it to him on a postcard."
-  },
   "ch01.anecdote.despair": {
-    "explorer": "Planck will call his energy elements \"an act of despair\". But he writes it {years} years later, in a letter to Robert Wood.",
-    "enthusiast": "Planck will call his energy elements \"an act of despair\". But he writes it {years} years later, in a letter to Robert Wood.",
-    "researcher": "Planck will call his energy elements \"an act of despair\". But he writes it {years} years later, in a letter to Robert Wood."
+    "explorer": "In 1931, in a letter to Robert Wood, Planck calls his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\".",
+    "enthusiast": "In 1931, in a letter to Robert Wood, Planck calls his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\".",
+    "researcher": "In 1931, in a letter to Robert Wood, Planck calls his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\"."
   },
   "ch01.history.formula": {
     "explorer": "On {day} October 1900 Planck presents the formula. A few days later Rubens and Kurlbaum write that it describes their measurements at all temperatures; Wien's does not.",
@@ -67,9 +62,9 @@
     "researcher": "Within the error bar the points follow Planck's formula at every temperature. To derive it, on the fourteenth of December Planck counts the ways of sharing energy elements ε = hν, proportional to frequency, among the oscillators."
   },
   "ch01.anecdote.infinity": {
-    "explorer": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law predicts only at infinite temperature.",
-    "enthusiast": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law, calibrated on the {reference} °C measurement, would reach only at infinite temperature.",
-    "researcher": "At {temperature} °C the galvanometer deflects by {deflection} millimetres: the value Wien's law, calibrated on the {reference} °C measurement, would reach only at infinite temperature."
+    "explorer": "At {temperature} °C the galvanometer deflects by about {deflection} millimetres: the value Wien's law predicts only at infinite temperature.",
+    "enthusiast": "At {temperature} °C the galvanometer deflects by about {deflection} millimetres: the value Wien's law, calibrated on the {reference} °C measurement, would reach only at infinite temperature.",
+    "researcher": "At {temperature} °C the galvanometer deflects by about {deflection} millimetres: the value Wien's law, calibrated on the {reference} °C measurement, would reach only at infinite temperature."
   },
   "ch01.explore.explain": {
     "explorer": "Heat the black body: the peak slides towards shorter wavelengths and the colour goes from red to white. Only on the graph does the peak keep the same height: the hotter, the more light it gives at every wavelength.",
@@ -91,5 +86,15 @@
     "explorer": "Planck split into small pieces the energy of the matter that emits, not that of light: for him light stays a continuous wave. In 1905 Einstein proposes that light too comes in quanta, portions absorbed only whole.",
     "enthusiast": "In December Planck derives the formula by dividing into elements the energy of the oscillators, the matter that emits. Light stays the continuous wave of Maxwell's equations. In 1905 Einstein proposes that light too is made of quanta, with energy proportional to frequency, absorbed and emitted only whole. In a letter he calls the paper \"very revolutionary\". Among its applications: electrons that ultraviolet light knocks out of solids.",
     "researcher": "On {day} December 1900 Planck divides into elements ε = hν the energy of the resonators, not of the radiation: the link between radiation density and resonator energy he takes from electromagnetic theory. Whether he meant a physical restriction or a counting device is still debated (Klein against Kuhn). In 1905 Einstein, from the entropy of radiation in the Wien regime, concludes that light behaves like a set of independent quanta with energy proportional to frequency, absorbed and emitted only whole. He applies this to Stokes's rule, to electrons emitted by illuminated solids and to the ionisation of gases by ultraviolet light. To Habicht he writes that the paper is \"very revolutionary\"."
+  },
+  "ch01.anecdote.beckmann": {
+    "explorer": "As early as 1898 Beckmann, a doctoral student in Tübingen, had seen Wien's law fail with fluorite rays. But he stopped at about {tmax} °C: too little to decide.",
+    "enthusiast": "As early as 1898 Beckmann, a doctoral student in Tübingen, had found that with fluorite rays Wien's law fitted only if one of its constants was nearly doubled. But he stopped at about {tmax} °C: too little to decide.",
+    "researcher": "As early as 1898 Beckmann, a doctoral student in Tübingen, had found that with fluorite rays Wien's law fitted only if one of its constants was nearly doubled. But he stopped at about {tmax} °C: too little to decide."
+  },
+  "ch01.anecdote.rockSaltPlate": {
+    "explorer": "At {temperature} °C almost {impurity} per cent of the rock-salt signal is heat at other wavelengths. They measure it with a rock-salt plate, which blocks the right band and lets that heat through.",
+    "enthusiast": "At {temperature} °C almost {impurity} per cent of the rock-salt signal is heat at other wavelengths. They measure it with a rock-salt plate, which blocks the right band and lets that heat through.",
+    "researcher": "At {temperature} °C almost {impurity} per cent of the rock-salt signal is heat at other wavelengths. They measure it with a rock-salt plate, which blocks the right band and lets that heat through."
   }
 }

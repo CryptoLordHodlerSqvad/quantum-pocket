@@ -66,6 +66,7 @@ async function start() {
       doc: document,
       t,
       chapter: ch01.chapter,
+      notebook: progress.notebook,
       seed,
       depth: () => settings.depth,
       chooseDepth,
@@ -101,8 +102,9 @@ async function start() {
   function save() {
     if (current !== 'chapter') return;
     const snapshot = screens.chapter.snapshot();
-    progress = { chapter: CHAPTER, snapshot };
-    saveProgress(storage, CHAPTER, snapshot);
+    const notebook = screens.chapter.notebook();
+    progress = { chapter: CHAPTER, snapshot, notebook };
+    saveProgress(storage, CHAPTER, snapshot, notebook);
   }
 
   function chooseDepth(depth) {

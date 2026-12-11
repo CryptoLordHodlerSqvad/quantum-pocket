@@ -60,7 +60,6 @@
   "chapter.notHolds": "Non regge",
   "chapter.holds": "Regge",
   "chapter.gap": "A {temperature} °C misurato {measured}, {name} prevede {predicted}.",
-  "chapter.anecdotes": "Chicche",
   "chapter.source": "Fonte: {source}",
   "chapter.told": "Racconto, non documento",
   "chapter.translated": "Traduzione nostra",
@@ -102,5 +101,11 @@
   "bench.mounted": "✓ Sul banco",
   "bench.firstTap": "Prima tocca: {instrument}.",
   "bench.slot.sample": "Campione",
-  "bench.slot.accessory": "Accessorio"
+  "bench.slot.accessory": "Accessorio",
+  "notebook.open": "Taccuino",
+  "notebook.openNew": "Taccuino, pagina nuova",
+  "notebook.newPage": "Nuova pagina nel taccuino",
+  "notebook.hidden": "Si trova nella tappa {n}",
+  "action.close": "Chiudi",
+  "notebook.count": "{found} di {total}"
 }

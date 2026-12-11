@@ -31,15 +31,10 @@
     "enthusiast": "Il {day} ottobre 1900 Kurlbaum presenta le misure alla Società tedesca di fisica. Nella stessa seduta Planck propone la sua formula.",
     "researcher": "Il {day} ottobre 1900 Kurlbaum presenta le misure alla Società tedesca di fisica. Nella stessa seduta Planck propone la sua formula."
   },
-  "ch01.anecdote.postcard": {
-    "explorer": "Racconta Hettner: il {day} ottobre Rubens va dai Planck e dice che a grandi lunghezze d'onda il segnale cresce come la temperatura. La sera stessa Planck trova la formula e gliela manda su una cartolina.",
-    "enthusiast": "Racconta Hettner: il {day} ottobre Rubens va dai Planck e dice che a grandi lunghezze d'onda il segnale cresce come la temperatura. La sera stessa Planck trova la formula e gliela manda su una cartolina.",
-    "researcher": "Racconta Hettner: il {day} ottobre Rubens va dai Planck e dice che a grandi lunghezze d'onda il segnale cresce come la temperatura. La sera stessa Planck trova la formula e gliela manda su una cartolina."
-  },
   "ch01.anecdote.despair": {
-    "explorer": "Planck chiamerà i suoi elementi di energia «un atto di disperazione». Lo scrive però {years} anni dopo, in una lettera a Robert Wood.",
-    "enthusiast": "Planck chiamerà i suoi elementi di energia «un atto di disperazione». Lo scrive però {years} anni dopo, in una lettera a Robert Wood.",
-    "researcher": "Planck chiamerà i suoi elementi di energia «un atto di disperazione». Lo scrive però {years} anni dopo, in una lettera a Robert Wood."
+    "explorer": "Nel 1931, in una lettera a Robert Wood, Planck chiama il suo passo del 1900 «un atto di disperazione»: un'interpretazione teorica andava trovata «a qualunque costo».",
+    "enthusiast": "Nel 1931, in una lettera a Robert Wood, Planck chiama il suo passo del 1900 «un atto di disperazione»: un'interpretazione teorica andava trovata «a qualunque costo».",
+    "researcher": "Nel 1931, in una lettera a Robert Wood, Planck chiama il suo passo del 1900 «un atto di disperazione»: un'interpretazione teorica andava trovata «a qualunque costo»."
   },
   "ch01.history.formula": {
     "explorer": "Il {day} ottobre 1900 Planck presenta la formula. Pochi giorni dopo Rubens e Kurlbaum scrivono che descrive le loro misure a tutte le temperature; quella di Wien no.",
@@ -67,9 +62,9 @@
     "researcher": "Entro la barra d'errore i punti seguono la formula di Planck a tutte le temperature. Per ricavarla, il quattordici dicembre Planck conta i modi di distribuire fra gli oscillatori elementi di energia ε = hν, proporzionali alla frequenza."
   },
   "ch01.anecdote.infinity": {
-    "explorer": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien prevede solo a temperatura infinita.",
-    "enthusiast": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita.",
-    "researcher": "A {temperature} °C il galvanometro devia di {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita."
+    "explorer": "A {temperature} °C il galvanometro devia di circa {deflection} millimetri: è il valore che la legge di Wien prevede solo a temperatura infinita.",
+    "enthusiast": "A {temperature} °C il galvanometro devia di circa {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita.",
+    "researcher": "A {temperature} °C il galvanometro devia di circa {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita."
   },
   "ch01.explore.explain": {
     "explorer": "Scalda il corpo nero: il picco scivola verso lunghezze d'onda più corte e il colore passa dal rosso al bianco. Il picco ha sempre la stessa altezza solo nel grafico: più è caldo, più luce emette a ogni lunghezza d'onda.",
@@ -91,5 +86,15 @@
     "explorer": "Planck ha diviso in pezzetti l'energia della materia che emette, non quella della luce: per lui la luce resta un'onda continua. Nel 1905 Einstein propone che anche la luce venga in quanti, porzioni che si assorbono solo intere.",
     "enthusiast": "A dicembre Planck ricava la formula dividendo in elementi l'energia degli oscillatori, la materia che emette. La luce resta l'onda continua delle equazioni di Maxwell. Nel 1905 Einstein propone che anche la luce sia fatta di quanti, con energia proporzionale alla frequenza, assorbiti ed emessi solo interi. In una lettera chiama il lavoro «molto rivoluzionario». Fra le applicazioni: gli elettroni che la luce ultravioletta strappa ai corpi solidi.",
     "researcher": "Il {day} dicembre 1900 Planck divide in elementi ε = hν l'energia dei risonatori, non quella della radiazione: il legame fra densità della radiazione ed energia del risonatore lo prende dalla teoria elettromagnetica. Se intendesse un vincolo fisico o un artificio di conteggio è ancora discusso (Klein contro Kuhn). Nel 1905 Einstein, dall'entropia della radiazione nel regime di Wien, conclude che la luce si comporta come un insieme di quanti indipendenti di energia proporzionale alla frequenza, assorbiti ed emessi solo interi. Lo applica alla regola di Stokes, agli elettroni emessi dai solidi illuminati e alla ionizzazione dei gas con luce ultravioletta. A Habicht scrive che il lavoro è «molto rivoluzionario»."
+  },
+  "ch01.anecdote.beckmann": {
+    "explorer": "Già nel 1898 Beckmann, dottorando a Tubinga, aveva visto la legge di Wien sbagliare con i raggi della fluorite. Ma si fermava a circa {tmax} °C: troppo poco per decidere.",
+    "enthusiast": "Già nel 1898 Beckmann, dottorando a Tubinga, aveva visto che con i raggi della fluorite la legge di Wien tornava solo quasi raddoppiandone una costante. Ma si fermava a circa {tmax} °C: troppo poco per decidere.",
+    "researcher": "Già nel 1898 Beckmann, dottorando a Tubinga, aveva visto che con i raggi della fluorite la legge di Wien tornava solo quasi raddoppiandone una costante. Ma si fermava a circa {tmax} °C: troppo poco per decidere."
+  },
+  "ch01.anecdote.rockSaltPlate": {
+    "explorer": "A {temperature} °C quasi {impurity} parti su cento del segnale del salgemma sono calore di altre lunghezze d'onda. Lo misurano con una lastra di salgemma, che blocca la banda giusta e lascia passare quel calore.",
+    "enthusiast": "A {temperature} °C quasi {impurity} parti su cento del segnale del salgemma sono calore di altre lunghezze d'onda. Lo misurano con una lastra di salgemma, che blocca la banda giusta e lascia passare quel calore.",
+    "researcher": "A {temperature} °C quasi {impurity} parti su cento del segnale del salgemma sono calore di altre lunghezze d'onda. Lo misurano con una lastra di salgemma, che blocca la banda giusta e lascia passare quel calore."
   }
 }
