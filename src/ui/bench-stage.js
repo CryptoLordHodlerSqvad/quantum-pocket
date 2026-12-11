@@ -3,6 +3,7 @@ import { pickPlace } from '../render/bench-pick.js';
 import { listenForTaps } from './bench-tap.js';
 import { listenForOrbit } from './bench-orbit.js';
 import { createStageView } from './bench-stage-view.js';
+import { createViewButtons } from './bench-view-buttons.js';
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
@@ -15,21 +16,15 @@ export function createBenchStage({
   places,
   onPick,
   reducedMotion = () => false,
-  resetLabel = '',
+  viewLabels,
 }) {
   const element = doc.createElement('div');
   element.className = 'bench-stage';
-  const reset = doc.createElement('button');
-  reset.type = 'button';
-  reset.className = 'bench-reset';
-  reset.textContent = resetLabel;
-  reset.hidden = true;
-  reset.addEventListener('click', () => stageView.goHome());
-  element.append(reset);
-
   const benchScene = createBenchScene({ scene, camera, requestRender });
   const win = doc.defaultView;
-  const stageView = createStageView({ win, element, benchScene, reducedMotion, reset });
+  const buttons = createViewButtons(doc, viewLabels, (kind) => (kind === 'reset' ? stageView.goHome() : stageView.nudge(kind)));
+  element.append(buttons.element);
+  const stageView = createStageView({ win, element, benchScene, reducedMotion, buttons });
   let shown = false;
   let observer = null;
   let media = null;
@@ -38,7 +33,7 @@ export function createBenchStage({
   let litPlaces = [];
 
   function tapAt(x, y, time) {
-    if (doc.elementFromPoint(x, y)?.closest('.bench-reset')) return;
+    if (doc.elementFromPoint(x, y)?.closest('.bench-view')) return;
     const rects = benchScene.tapRects(element.getBoundingClientRect());
     const place = pickPlace(rects, x, y, litPlaces);
     if (place) {

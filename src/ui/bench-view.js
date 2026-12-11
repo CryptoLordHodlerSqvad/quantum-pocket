@@ -7,6 +7,9 @@ export const ZOOM_MIN = 1;
 export const ZOOM_MAX = 2.5;
 export const HOME_YAW = (VIEW_YAW * 180) / Math.PI;
 export const RESET_MS = 250;
+export const TURN_STEP = 15;
+export const ZOOM_STEP = 0.5;
+export const NUDGE_MS = 150;
 
 const CHANGED_YAW = 2;
 const CHANGED_ZOOM = 1.05;
@@ -40,6 +43,27 @@ export function pinch(view, ratio, u, v) {
     zoom,
     x: clamp(view.x + u / view.zoom - u / zoom, 0, maxOffset(zoom)),
     y: clamp(view.y + v / view.zoom - v / zoom, 0, maxOffset(zoom)),
+  };
+}
+
+/** Turn the bench one step: dir -1 turns left, 1 turns right. */
+export function turnStep(view, dir) {
+  return { ...view, yaw: clamp(view.yaw + dir * TURN_STEP, YAW_MIN, YAW_MAX) };
+}
+
+/** Zoom one step around the centre of the frame: dir -1 zooms out, 1 zooms in. */
+export function zoomStep(view, dir) {
+  const zoom = clamp(view.zoom + dir * ZOOM_STEP, ZOOM_MIN, ZOOM_MAX);
+  return pinch(view, zoom / view.zoom, 0.5, 0.5);
+}
+
+/** Which further steps are blocked: left and right by yaw, out and in by zoom. */
+export function viewLimits(view) {
+  return {
+    left: view.yaw <= YAW_MIN,
+    right: view.yaw >= YAW_MAX,
+    out: view.zoom <= ZOOM_MIN,
+    in: view.zoom >= ZOOM_MAX,
   };
 }
 

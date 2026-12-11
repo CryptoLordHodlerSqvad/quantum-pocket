@@ -1,25 +1,33 @@
-import { RESET_MS, blend, easeOut, homeView, isChanged, pinch, turn, viewState } from './bench-view.js';
+import { NUDGE_MS, RESET_MS, blend, easeOut, homeView, isChanged, pinch, turn, turnStep, viewState, zoomStep } from './bench-view.js';
 
 const DOUBLE_TAP_MIN_MS = 40;
 const DOUBLE_TAP_MAX_MS = 300;
 const DOUBLE_TAP_SLOP_PX = 48;
+const STEP = {
+  left: (v) => turnStep(v, -1),
+  right: (v) => turnStep(v, 1),
+  out: (v) => zoomStep(v, -1),
+  in: (v) => zoomStep(v, 1),
+};
 
 const unit = (value) => Math.min(1, Math.max(0, value));
 
-export function createStageView({ win, element, benchScene, reducedMotion, reset }) {
+export function createStageView({ win, element, benchScene, reducedMotion, buttons }) {
   let view = homeView();
   let frameId = null;
   let lastEmpty = null;
+  let goal = null;
 
   function apply() {
     const { width, height } = element.getBoundingClientRect();
     benchScene.setView({ ...view, width, height });
-    reset.hidden = !isChanged(view);
+    buttons.update(goal ?? view);
   }
 
   function stopAnimation() {
     if (frameId !== null) win.cancelAnimationFrame(frameId);
     frameId = null;
+    goal = null;
   }
 
   function setHome() {
@@ -27,19 +35,20 @@ export function createStageView({ win, element, benchScene, reducedMotion, reset
     apply();
   }
 
-  function animateHome() {
+  function animateTo(target, ms) {
     const from = view;
-    const home = homeView();
     let start = null;
+    goal = target;
     const step = (now) => {
       start ??= now;
-      const progress = (now - start) / RESET_MS;
+      const progress = (now - start) / ms;
       if (progress >= 1) {
         frameId = null;
-        view = home;
+        view = target;
+        goal = null;
       } else {
         frameId = win.requestAnimationFrame(step);
-        view = blend(from, home, easeOut(progress));
+        view = blend(from, target, easeOut(progress));
       }
       apply();
     };
@@ -49,7 +58,18 @@ export function createStageView({ win, element, benchScene, reducedMotion, reset
   function goHome() {
     stopAnimation();
     if (reducedMotion() || !isChanged(view)) setHome();
-    else animateHome();
+    else animateTo(homeView(), RESET_MS);
+  }
+
+  function nudge(kind) {
+    const target = STEP[kind](goal ?? view);
+    stopAnimation();
+    if (reducedMotion()) {
+      view = target;
+      apply();
+    } else {
+      animateTo(target, NUDGE_MS);
+    }
   }
 
   function onTurn(dx) {
@@ -94,6 +114,7 @@ export function createStageView({ win, element, benchScene, reducedMotion, reset
   return Object.freeze({
     apply,
     goHome,
+    nudge,
     setHome,
     onTurn,
     onPinch,
