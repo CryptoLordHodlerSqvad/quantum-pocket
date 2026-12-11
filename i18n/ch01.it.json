@@ -133,5 +133,6 @@
     "explorer": "Scaldi il corpo nero da {reference} a {temperature} °C. Il segnale della termopila a {reference} °C vale uno: quanto varrà a {temperature} °C?",
     "enthusiast": "Scaldi il corpo nero da {reference} a {temperature} °C. Il segnale della termopila a {reference} °C vale uno: quanto varrà a {temperature} °C?",
     "researcher": "Come in Rubens e Kurlbaum, la deflessione vale uno a {reference} °C: radiazione del corpo nero meno quella del diaframma a {room} °C. Quanto varrà a {temperature} °C?"
-  }
+  },
+  "ch01.explore.measured": "Rubens e Kurlbaum misuravano fino a {tmax} K."
 }

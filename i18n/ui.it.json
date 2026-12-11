@@ -136,7 +136,6 @@
   "chapter.ghostMark": "La tua previsione: {value} volte",
   "chapter.predictionMark": "A {temperature} °C hai previsto {value} volte il segnale a {reference} °C",
   "explore.colourLimit": "Corpo nero ideale: colore calcolato, approssimato per lo schermo.",
-  "explore.measured": "Rubens e Kurlbaum misuravano fino a {tmax} K.",
   "explore.challengeOf": "Sfida {n} di {total}: {text}",
   "explore.challengeDone": "Fatta: {text}",
   "explore.challengesAll": "Tutte e tre le sfide fatte"

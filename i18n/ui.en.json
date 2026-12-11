@@ -136,7 +136,6 @@
   "chapter.ghostMark": "Your prediction: {value} times",
   "chapter.predictionMark": "At {temperature} °C you predicted {value} times the signal at {reference} °C",
   "explore.colourLimit": "Ideal black body: calculated colour, approximated for the screen.",
-  "explore.measured": "Rubens and Kurlbaum measured up to {tmax} K.",
   "explore.challengeOf": "Challenge {n} of {total}: {text}",
   "explore.challengeDone": "Done: {text}",
   "explore.challengesAll": "All three challenges done"
