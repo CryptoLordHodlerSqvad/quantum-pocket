@@ -86,6 +86,32 @@ test('a second primary pointerdown during a drag cancels it once and never drops
   assert.equal(calls.drop, 0);
 });
 
+test('a second primary pointerdown that starts nothing ends the drag, with no timer left', () => {
+  const ids = ['cavity', null];
+  const target = new EventTarget();
+  const timers = fakeTimers();
+  const calls = { drop: 0, cancel: 0 };
+  listenForDrag(target, {
+    canStart: () => ids.shift(),
+    onStart: () => {},
+    onMove: () => {},
+    onDrop: () => {
+      calls.drop += 1;
+    },
+    onCancel: () => {
+      calls.cancel += 1;
+    },
+    setTimer: timers.setTimer,
+    clearTimer: timers.clearTimer,
+  });
+  target.dispatchEvent(pointer('pointerdown'));
+  timers.fire();
+  target.dispatchEvent(pointer('pointerdown', { pointerId: 2 }));
+  assert.equal(calls.cancel, 1);
+  assert.equal(calls.drop, 0);
+  assert.equal(timers.pending(), false);
+});
+
 test('a second pointerdown with only a pending press calls onCancel zero times', () => {
   const { target, timers, calls } = setup();
   target.dispatchEvent(pointer('pointerdown'));

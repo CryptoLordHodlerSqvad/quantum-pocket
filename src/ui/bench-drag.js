@@ -41,9 +41,9 @@ export function listenForDrag(target, {
     if (!event.isPrimary) return;
     suppressClick = false;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
+    abort();
     const id = canStart(event.target);
     if (id === null || id === undefined) return;
-    abort();
     press = {
       pointerId: event.pointerId,
       id,
