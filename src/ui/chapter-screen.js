@@ -12,7 +12,7 @@ import { createNotebookView } from './notebook.js';
 
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {} };
 
-export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, soundOn, chooseSound, visible, colours, onChange, push, stage3d }) {
+export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, stage3d }) {
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
@@ -21,8 +21,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
     t,
     current: depth,
     onChoose: chooseDepth,
-    soundOn: soundOn?.() ?? true,
-    onSound: chooseSound,
+    settings,
     visible,
     sample: { key: `${chapter.id}.depthSample` },
     onOpen,

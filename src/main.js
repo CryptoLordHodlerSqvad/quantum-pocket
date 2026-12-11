@@ -9,6 +9,7 @@ import { registerServiceWorker } from './sw/register.js';
 import { applyLang, pickLanguage } from './i18n/lang.js';
 import { loadDictionaries, loadJson, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
+import { createMotion } from './ui/motion.js';
 import { startSound } from './audio/sound.js';
 import { loadSettings, saveSettings } from './state/settings.js';
 import { loadProgress, resumeStage, saveProgress, stepOf } from './state/progress.js';
@@ -34,6 +35,7 @@ if (gl) gl.camera.position.z = CAMERA_DISTANCE;
 const seed = seedFrom(location.search);
 const storage = safeStorage();
 const settings = loadSettings(storage);
+const motion = createMotion({ doc: document, win: window, forced: settings.motion });
 const sound = startSound(window, document, settings.sound);
 let progress = loadProgress(storage);
 
@@ -43,7 +45,7 @@ function seedFrom(search) {
 }
 
 async function start() {
-  const lang = pickLanguage(navigator.languages);
+  const lang = settings.lang ?? pickLanguage(navigator.languages);
   applyLang(document, lang);
   const [ui, names, ch01, light, { rows: colours }] = await Promise.all([
     loadDictionaries(),
@@ -61,6 +63,15 @@ async function start() {
   const withDepth = (options = {}) => ({ depth: settings.depth ?? 'explorer', ...options });
   const t = (key, options) => base(key, withDepth(options));
   t.lookup = (key, options) => base.lookup(key, withDepth(options));
+  const prefs = {
+    soundOn: () => settings.sound,
+    chooseSound,
+    motionReduced: () => motion.reduced(),
+    motionSystem: () => motion.system(),
+    chooseMotion,
+    lang: () => lang,
+    chooseLang,
+  };
   const screens = {
     qubit: createQubitScreen({ doc: document, t, seed }),
     chapter: createChapterScreen({
@@ -72,8 +83,7 @@ async function start() {
       depth: () => settings.depth,
       chooseDepth,
       sound,
-      soundOn: () => settings.sound,
-      chooseSound,
+      settings: prefs,
       push: (state) => route.push(state),
       visible,
       colours,
@@ -118,6 +128,18 @@ async function start() {
     settings.sound = on;
     saveSettings(storage, settings);
     sound.setEnabled(on);
+  }
+
+  function chooseMotion(next) {
+    settings.motion = next;
+    saveSettings(storage, settings);
+    motion.set(next);
+  }
+
+  function chooseLang(next) {
+    settings.lang = next;
+    saveSettings(storage, settings);
+    location.reload();
   }
 
   function showShell() {
