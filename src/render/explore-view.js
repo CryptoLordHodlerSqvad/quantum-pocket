@@ -1,7 +1,7 @@
 import { boxCorners, rotateCorner } from './bench-bounds.js';
 import { fitToView } from './bench-layout.js';
 
-export const CAVITY = Object.freeze({ radius: 0.35, length: 0.5, hole: 0.1575, rim: 0.03 });
+export const CAVITY = Object.freeze({ radius: 0.7, length: 1, hole: 0.315, rim: 0.06 });
 export const EXPLORE_YAW = (25 * Math.PI) / 180;
 export const EXPLORE_PITCH = (10 * Math.PI) / 180;
 

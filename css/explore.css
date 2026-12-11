@@ -28,16 +28,19 @@
   left: 8px;
   z-index: 1;
   pointer-events: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
 }
 
-#explore-value {
+#explore-box #explore-value {
   margin: 0;
   font-size: 15px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-.explore-note {
+#explore-box .explore-note {
   margin: 0;
   font-size: 14px;
   color: var(--text-2);
@@ -75,6 +78,9 @@
 #explore-hotter {
   min-width: 48px;
   min-height: 48px;
+  font-size: 26px;
+  line-height: 1;
+  padding: 0;
 }
 
 #explore-temperature {

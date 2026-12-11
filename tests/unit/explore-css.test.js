@@ -40,3 +40,8 @@ test('the object is static: no blur, filter or animation', () => {
   assert.ok(!exploreCss.includes('filter:'));
   assert.ok(!exploreCss.includes('animation'));
 });
+
+test('explore label margins beat #chapter p', () => {
+  assert.ok(exploreCss.includes('#explore-box #explore-value'));
+  assert.ok(exploreCss.includes('#explore-box .explore-note'));
+});

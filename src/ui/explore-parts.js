@@ -17,10 +17,12 @@ export function rangeInput(doc, explore, onValue) {
 }
 
 export function controlRow(doc, t, range, onStep) {
-  const colder = button(doc, t('explore.colder'), () => onStep(-1));
+  const colder = button(doc, '−', () => onStep(-1));
   colder.id = 'explore-colder';
-  const hotter = button(doc, t('explore.hotter'), () => onStep(1));
+  colder.setAttribute('aria-label', t('explore.colder'));
+  const hotter = button(doc, '+', () => onStep(1));
   hotter.id = 'explore-hotter';
+  hotter.setAttribute('aria-label', t('explore.hotter'));
   const row = element(doc, 'div', null, 'explore-row');
   row.append(colder, range, hotter);
   return row;
