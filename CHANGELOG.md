@@ -10,7 +10,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
-- Chapter 1 hypotheses: the formulas on the Wien and Planck cards are written as their authors did, in wavelength with the constants C and c (no h and k before December 1900); Rayleigh and Jeans in today's notation per unit wavelength (#206).
+- Chapter 1 hypotheses: Planck's card shows the formula as he wrote it on 19 October, in wavelength with the constants C and c (no h and k before December 1900); Wien's card uses the same symbols; Rayleigh and Jeans in today's notation per unit wavelength (#206).
 
 ### Added
 
