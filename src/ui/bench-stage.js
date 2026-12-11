@@ -31,7 +31,10 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
   }
 
   function startObserving() {
-    observer = new ResizeObserver(() => benchScene.fit(aspect(), halfHeight()));
+    observer = new ResizeObserver(() => {
+      benchScene.fit(aspect(), halfHeight(), camera.position.z);
+      benchScene.setBackground(background());
+    });
     observer.observe(element);
     media = view.matchMedia(DARK_QUERY);
     media.addEventListener('change', onColourSchemeChange);
@@ -54,6 +57,7 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
         background: background(),
         aspect: aspect(),
         halfHeight: halfHeight(),
+        distance: camera.position.z,
       });
       startObserving();
       return;

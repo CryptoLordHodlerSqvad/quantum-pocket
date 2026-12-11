@@ -1,13 +1,15 @@
 import {
+  Box3,
   Color,
   DirectionalLight,
   Group,
   HemisphereLight,
   MeshLambertMaterial,
+  Vector3,
 } from 'three';
 import { buildCavity, buildTable } from './bench-models.js';
 import { buildDetector } from './bench-detector.js';
-import { VIEW_PITCH, VIEW_YAW, fitScale, placeLooks } from './bench-layout.js';
+import { VIEW_PITCH, VIEW_YAW, fitToView, placeLooks } from './bench-layout.js';
 import { createTracker } from './tracker.js';
 
 const GHOST_COLOUR = 0x9a9a9a;
@@ -16,6 +18,21 @@ function forEachMesh(object, callback) {
   object.traverse((node) => {
     if (node.isMesh) callback(node);
   });
+}
+
+function benchBounds(group) {
+  group.updateMatrixWorld(true);
+  const box = new Box3().setFromObject(group);
+  const centre = box.getCenter(new Vector3());
+  const corners = [];
+  for (const x of [box.min.x, box.max.x]) {
+    for (const y of [box.min.y, box.max.y]) {
+      for (const z of [box.min.z, box.max.z]) {
+        corners.push([x - centre.x, y - centre.y, z - centre.z]);
+      }
+    }
+  }
+  return { centre, corners };
 }
 
 function build(scene) {
@@ -29,9 +46,12 @@ function build(scene) {
   const sun = new DirectionalLight(0xffffff, 1.5);
   sun.position.set(2, 3, 4);
   group.add(buildTable(tracker.track), cavity, detector, hemisphere, sun);
+  const { centre, corners } = benchBounds(group);
   return {
     tracker,
     group,
+    centre,
+    corners,
     ghost: tracker.track(new MeshLambertMaterial({ color: GHOST_COLOUR })),
     targets: { source: cavity, detector },
     previousBackground: scene.background,
@@ -64,26 +84,28 @@ export function createBenchScene({ scene, requestRender }) {
   }
 
   function setBackground(background) {
-    if (!session) return;
+    if (!session || typeof background !== 'string' || background === '') return;
     scene.background = new Color(background);
     requestRender();
   }
 
-  function fit(aspect, halfHeight) {
+  function fit(aspect, halfHeight, distance) {
     if (!session) return;
-    session.group.scale.setScalar(fitScale(aspect, halfHeight));
+    const s = fitToView(session.corners, { aspect, halfHeight, distance });
+    session.group.scale.setScalar(s);
+    session.group.position.copy(session.centre).multiplyScalar(-s);
     requestRender();
   }
 
-  function show({ slots: nextSlots, places: nextPlaces, background, aspect, halfHeight }) {
+  function show({ slots: nextSlots, places: nextPlaces, background, aspect, halfHeight, distance }) {
     places = nextPlaces;
     if (!session) {
       session = build(scene);
       scene.add(session.group);
-      if (typeof background === 'string') setBackground(background);
+      setBackground(background);
     }
     setSlots(nextSlots);
-    fit(aspect, halfHeight);
+    fit(aspect, halfHeight, distance);
     requestRender();
   }
 
