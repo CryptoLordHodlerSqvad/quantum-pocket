@@ -48,6 +48,15 @@ export function curveData(experiment, lawName, temperatures) {
   }));
 }
 
+export function hypothesisOf(chapter, id) {
+  return chapter.hypotheses.find((h) => h.id === id);
+}
+
+export function ghostOf(chapter, prediction) {
+  const choice = chapter.prediction.choices.find((c) => c.id === prediction);
+  return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
+}
+
 function curveThumb(doc, chapter, hypothesis, size) {
   const { experiment } = chapter;
   const temperatures = experiment.temperatures;

@@ -1,4 +1,4 @@
-import { element, button, readView, hypothesesView, predictView } from './chapter-views.js';
+import { element, button, readView, hypothesesView, predictView, hypothesisOf, ghostOf } from './chapter-views.js';
 import { createChapterHeader } from './chapter-header.js';
 import { historyView } from './chapter-history.js';
 import { createRun } from './chapter-run.js';
@@ -79,17 +79,8 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
     enterNature();
   }
 
-  function chosenHypothesis() {
-    return chapter.hypotheses.find((h) => h.id === hypothesis);
-  }
-
-  function ghostHypothesis() {
-    const choice = chapter.prediction.choices.find((c) => c.id === prediction);
-    return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
-  }
-
   function enterNature() {
-    run.start(chosenHypothesis(), ghostHypothesis());
+    run.start(hypothesisOf(chapter, hypothesis), ghostOf(chapter, prediction));
     goTo('nature');
   }
 
