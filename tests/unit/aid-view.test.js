@@ -43,7 +43,7 @@ test('with no useless outcome the aid shows only the first line', () => {
   assert.equal(view.children[0].tag, 'p');
   assert.equal(view.children[0].id, 'chapter-aid-line');
   assert.equal(view.children[0].textContent, t('chapter.choose'));
-  assert.deepEqual(aid.state(), { level: 0, asked: false });
+  assert.deepEqual(aid.state(), { level: 0, asked: false, shown: false });
 });
 
 test('one useless outcome points to the next step without the ask button', () => {

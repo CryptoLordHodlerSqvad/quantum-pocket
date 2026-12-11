@@ -51,7 +51,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   section.append(chapterHeader.element, stageBox, actionBand(doc, mainAction), notes.live);
   doc.getElementById('app').append(section);
 
-  const aid = createAid({ doc, t, chapter, tried });
+  const aid = createAid({ doc, t, chapter, tried, seed, refresh: render });
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid };
   const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry };
 

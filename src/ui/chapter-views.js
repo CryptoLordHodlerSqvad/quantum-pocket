@@ -57,7 +57,7 @@ export function ghostOf(chapter, prediction) {
   return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
 }
 
-function curveThumb(doc, chapter, hypothesis, size) {
+function curveThumb(doc, chapter, hypothesis, size, points = []) {
   const { experiment } = chapter;
   const temperatures = experiment.temperatures;
   const chart = createChart({
@@ -67,10 +67,13 @@ function curveThumb(doc, chapter, hypothesis, size) {
     className: 'chart chart-thumb',
   });
   chart.setCurve(hypothesis.id, curveData(experiment, hypothesis.formula, temperatures), 'curve-hypothesis');
+  for (const point of points) {
+    chart.addPoint({ x: point.temperature, y: point.value, sigma: point.sigma });
+  }
   return chart.element;
 }
 
-function hypothesisCard(context, hypothesis) {
+function hypothesisCard(context, hypothesis, points) {
   const { doc, t, chapter, tried, onTest } = context;
   const discarded = tried.includes(hypothesis.id);
   const card = element(doc, 'article', null, discarded ? 'chapter-card discarded' : 'chapter-card');
@@ -84,7 +87,7 @@ function hypothesisCard(context, hypothesis) {
   body.textContent = t(hypothesis.key, { params });
   const source = element(doc, 'p', null, 'chapter-source');
   source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
-  card.append(title, body, curveThumb(doc, chapter, hypothesis, THUMB), source);
+  card.append(title, body, curveThumb(doc, chapter, hypothesis, THUMB, points), source);
   if (discarded) {
     const stamp = element(doc, 'p', null, 'chapter-stamp');
     stamp.textContent = t('chapter.notHolds');
@@ -130,12 +133,13 @@ export function readView({ doc, t, chapter, depth, picker }) {
 
 export function hypothesesView(context) {
   const { doc, chapter } = context;
+  const points = context.aid.points();
   const view = element(doc, 'div');
   const cards = element(doc, 'div', 'chapter-cards');
   cards.append(
     ...chapter.hypotheses
       .filter((hypothesis) => hypothesis.view === 'then')
-      .map((hypothesis) => hypothesisCard(context, hypothesis)),
+      .map((hypothesis) => hypothesisCard(context, hypothesis, points)),
   );
   view.append(context.aid.view(), cards);
   return view;

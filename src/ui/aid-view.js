@@ -1,8 +1,10 @@
 import { element, button } from './chapter-views.js';
 import { aidLevel } from '../game/aid-ladder.js';
+import { measurePoints } from '../chapters/ch01.js';
 
-export function createAid({ doc, t, chapter, tried }) {
+export function createAid({ doc, t, chapter, tried, seed, refresh }) {
   let asked = false;
+  let shown = false;
 
   function line(level) {
     const node = element(doc, 'p', 'chapter-aid-line');
@@ -36,18 +38,41 @@ export function createAid({ doc, t, chapter, tried }) {
     return [ask, body];
   }
 
+  function showMe() {
+    shown = true;
+    refresh();
+    doc.getElementById('aid-shown')?.focus({ preventScroll: true });
+  }
+
+  function showControls() {
+    if (shown) {
+      const note = element(doc, 'p', 'aid-shown');
+      note.textContent = t('chapter.showMe');
+      note.setAttribute('tabindex', '-1');
+      return [note];
+    }
+    const show = button(doc, t('action.showMe'), showMe);
+    show.id = 'aid-show';
+    return [show];
+  }
+
   return Object.freeze({
     reset() {
       asked = false;
+      shown = false;
     },
     state() {
-      return { level: aidLevel(tried), asked };
+      return { level: aidLevel(tried), asked, shown };
+    },
+    points() {
+      return shown ? measurePoints(chapter.experiment, seed) : [];
     },
     view() {
       const level = aidLevel(tried);
       const node = element(doc, 'div', 'chapter-aid');
       node.append(line(level));
       if (level >= 2) node.append(...askControls());
+      if (level >= 3) node.append(...showControls());
       return node;
     },
   });
