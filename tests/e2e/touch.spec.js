@@ -12,7 +12,7 @@ test('the canvas area scrolls on reading screens and blocks touch only in the la
   await page.goto('./');
   await expect(page.locator('#main-action')).toBeVisible();
   expect(await sceneTouchAction(page)).not.toBe('none');
-  await page.tap('#main-action');
+  await page.tap('#lab-entry');
   await expect.poll(() => sceneTouchAction(page)).toBe('none');
   await page.goBack();
   await expect(page.locator('#main-action')).toBeVisible();

@@ -15,7 +15,7 @@ async function boxOf(page, selector) {
 }
 
 async function sceneVisibility(page) {
-  return page.locator('#app > #scene').evaluate((element) => getComputedStyle(element).visibility);
+  return page.locator('#app > #scene').evaluate((element) => getComputedStyle(element).display);
 }
 
 test('timeline: the home shows the chapter card with year, question and a new status', async ({ page }) => {
@@ -37,11 +37,11 @@ test('timeline: the home shows the chapter card with year, question and a new st
 test('timeline: the canvas is hidden on the home and visible in the lab', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
-  expect(await sceneVisibility(page)).toBe('hidden');
+  expect(await sceneVisibility(page)).toBe('none');
 
-  test.skip(await page.locator('#main-action').isHidden(), 'no orbital lab entry on this build');
-  await page.tap('#main-action');
-  await expect.poll(() => sceneVisibility(page)).toBe('visible');
+  test.skip((await page.locator('#lab-entry').count()) === 0, 'no orbital lab entry on this build');
+  await page.tap('#lab-entry');
+  await expect.poll(() => sceneVisibility(page)).not.toBe('none');
   expectNoConsoleErrors(errors);
 });
 

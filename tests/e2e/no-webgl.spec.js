@@ -23,7 +23,8 @@ test('no WebGL: the game starts and the chapter works without the lab', async ({
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await expect(page.locator('#chapter-entry')).toBeVisible();
-  await expect(page.locator('#main-action')).toBeHidden();
+  await expect(page.locator('#lab-entry')).toHaveCount(0);
+  await expect(page.locator('#main-action')).toBeVisible();
   expect((await screen(page)).render).toBeNull();
 
   await page.tap('#chapter-entry');
