@@ -134,7 +134,7 @@ test.describe('the switch forces reduced motion', () => {
 
     await page.tap('#depth-label');
     await page.tap('#motion-toggle');
-    await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-checked', 'true');
     await expect(page.locator('#motion-toggle')).not.toHaveAttribute('aria-disabled');
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduce');
     expect(await stampAnimation()).toBe('none');
@@ -145,7 +145,7 @@ test.describe('the switch forces reduced motion', () => {
     await openChapter(page);
     await page.tap('#depth-label');
     await page.tap('#motion-toggle');
-    await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-checked', 'false');
     expect(await motionMode(page)).toBeUndefined();
     expectNoConsoleErrors(errors);
   });
@@ -163,14 +163,14 @@ test.describe('reduced motion follows the phone', () => {
     await openChapter(page);
     await page.tap('#depth-label');
     const toggle = page.locator('#motion-toggle');
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
     await expect(toggle).toHaveAttribute('aria-disabled', 'true');
     await expect(toggle).toHaveAttribute('aria-describedby', 'motion-note');
     await expect(page.locator('#motion-note')).toBeVisible();
     await expect(page.locator('#motion-note')).toHaveText(readI18n('ui', lang)['settings.motionSystem']);
 
     await page.locator('#motion-toggle').tap({ force: true });
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduce');
     expectNoConsoleErrors(errors);
   });
