@@ -75,14 +75,14 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   }
 
   function open() {
-    const list = pages(chapter, notebook);
+    const entries = pages(chapter, notebook);
     const seen = new Set(notebook.data().seen);
-    const fresh = list.findIndex((page) => page.found && !seen.has(page.id));
+    const fresh = entries.findIndex((page) => page.found && !seen.has(page.id));
     title.textContent = t('notebook.open');
     count.textContent = t('notebook.count', {
-      params: { found: list.filter((page) => page.found).length, total: list.length },
+      params: { found: entries.filter((page) => page.found).length, total: entries.length },
     });
-    const items = list.map((page) => pageNode(doc, t, page));
+    const items = entries.map((page) => pageNode(doc, t, page));
     list.replaceChildren(...items);
     foot.replaceChildren(closeButton);
     panel.replaceChildren(head, list, foot);
