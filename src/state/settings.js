@@ -1,4 +1,5 @@
 import { DEPTHS } from '../i18n/t.js';
+import { SUPPORTED } from '../i18n/lang.js';
 
 export const SETTINGS_KEY = 'quantum-pocket.settings';
 export const SETTINGS_VERSION = 1;
@@ -6,6 +7,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   version: SETTINGS_VERSION,
   depth: null,
   sound: true,
+  lang: null,
+  motion: null,
 });
 
 function soundFrom(parsed) {
@@ -17,6 +20,14 @@ function depthFrom(parsed) {
   return chosen ? parsed.depth : DEFAULT_SETTINGS.depth;
 }
 
+function langFrom(parsed) {
+  return SUPPORTED.includes(parsed.lang) ? parsed.lang : DEFAULT_SETTINGS.lang;
+}
+
+function motionFrom(parsed) {
+  return parsed.motion === 'reduce' ? parsed.motion : DEFAULT_SETTINGS.motion;
+}
+
 function parseSettings(raw) {
   const parsed = JSON.parse(raw);
   const valid =
@@ -24,7 +35,13 @@ function parseSettings(raw) {
     typeof parsed === 'object' &&
     parsed.version === SETTINGS_VERSION;
   return valid
-    ? { version: SETTINGS_VERSION, depth: depthFrom(parsed), sound: soundFrom(parsed) }
+    ? {
+        version: SETTINGS_VERSION,
+        depth: depthFrom(parsed),
+        sound: soundFrom(parsed),
+        lang: langFrom(parsed),
+        motion: motionFrom(parsed),
+      }
     : { ...DEFAULT_SETTINGS };
 }
 
@@ -43,6 +60,8 @@ export function saveSettings(storage, settings) {
       version: SETTINGS_VERSION,
       depth: settings.depth,
       sound: settings.sound,
+      lang: settings.lang ?? null,
+      motion: settings.motion ?? null,
     });
     storage.setItem(SETTINGS_KEY, data);
     return true;

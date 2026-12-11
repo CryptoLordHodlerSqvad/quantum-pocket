@@ -23,9 +23,8 @@ test('.bench-slot and .bench-tool have a fixed 112px minimum height', () => {
 });
 
 test('reduced motion keeps the hint visible as a solid border', () => {
-  const block = benchCss.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*)\}/);
-  assert.ok(block, 'reduced-motion block not found');
-  assert.ok(block[1].includes('border: 3px solid var(--accent)'));
+  const body = ruleBody(benchCss, ":root[data-motion='reduce'] .bench-tool.hint");
+  assert.ok(body.includes('border: 3px solid var(--accent)'));
 });
 
 test('#bench-status is visually hidden with clip-path but kept for screen readers', () => {
