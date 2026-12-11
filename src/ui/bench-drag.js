@@ -31,11 +31,11 @@ export function listenForDrag(target, {
 
   function handleDown(event) {
     if (!event.isPrimary) return;
+    suppressClick = false;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     const id = canStart(event.target);
     if (id === null || id === undefined) return;
     forget();
-    suppressClick = false;
     press = {
       pointerId: event.pointerId,
       id,

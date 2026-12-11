@@ -135,6 +135,22 @@ test('bench drag: a held drag shows the ghost over the lit source place until re
   expectNoConsoleErrors(errors);
 });
 
+test('bench drag: a tap on the source place after a drop takes the cavity out', async ({
+  page,
+  browserName,
+}) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await reachBench(page);
+
+  const cavity = await centre(page, '[data-instrument="cavity"]');
+  await drag(page, browserName, cavity, await centre(page, '[data-slot="source"]'), 450);
+  await expect.poll(async () => (await screen(page)).bench.slots.source).toBe('cavity');
+  await page.tap('[data-slot="source"]');
+  await expect.poll(async () => (await screen(page)).bench.slots.source).toBeUndefined();
+  expectNoConsoleErrors(errors);
+});
+
 test.describe('bench drag without WebGL', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
