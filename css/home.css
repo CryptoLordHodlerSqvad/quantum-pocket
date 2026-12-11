@@ -11,7 +11,7 @@
 .home-title {
   margin: 0;
   font-size: 1.25rem;
-  line-height: 28px;
+  line-height: 1.4;
   font-weight: 700;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -48,7 +48,7 @@
 .home-labs-label {
   margin: 0 0 8px;
   font-size: 0.875rem;
-  line-height: 20px;
+  line-height: 1.43;
   font-weight: 600;
   color: var(--text-2);
 }

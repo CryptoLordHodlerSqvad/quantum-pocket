@@ -22,3 +22,7 @@ test('language button stays on the right when the header wraps', () => {
 test('timeline line-heights are unitless so they scale with the font', () => {
   assert.equal(/line-height:\s*\d+px/.test(timeline), false);
 });
+
+test('home line-heights are unitless so they scale with the font', () => {
+  assert.equal(/line-height:\s*\d+px/.test(home), false);
+});
