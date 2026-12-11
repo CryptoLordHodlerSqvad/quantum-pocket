@@ -1,6 +1,6 @@
 .chapter-bench { display: flex; flex-direction: column; gap: 12px; flex: 1 0 auto; padding-top: 16px; }
 .bench-body { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
-.bench-stage { position: relative; flex: 1 0 auto; min-height: max(160px, 24svh); overflow: hidden; background: var(--bg); }
+.bench-stage { position: relative; flex: 1 0 auto; min-height: max(240px, 26svh); overflow: hidden; background: var(--bg); }
 .bench-stage #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bench-hint, .bench-status { font-size: var(--fs-s); color: var(--text-2); margin: 0; }
 #bench-status {

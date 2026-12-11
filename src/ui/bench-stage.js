@@ -1,20 +1,32 @@
 import { createBenchScene } from '../render/bench-scene.js';
+import { pickPlace } from '../render/bench-pick.js';
+import { listenForTaps } from './bench-tap.js';
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
-export function createBenchStage({ doc, canvas, scene, camera, requestRender, places }) {
+export function createBenchStage({ doc, canvas, scene, camera, requestRender, places, onPick }) {
   const element = doc.createElement('div');
   element.className = 'bench-stage';
   element.setAttribute('aria-hidden', 'true');
 
-  const benchScene = createBenchScene({ scene, requestRender });
+  const benchScene = createBenchScene({ scene, camera, requestRender });
   const view = doc.defaultView;
   let shown = false;
   let observer = null;
   let media = null;
+  let stopTaps = null;
+
+  function tapAt(x, y) {
+    const place = pickPlace(benchScene.tapRects(element.getBoundingClientRect()), x, y);
+    if (place) onPick(place);
+  }
 
   function background() {
     return view.getComputedStyle(element).backgroundColor;
+  }
+
+  function accent() {
+    return view.getComputedStyle(element).getPropertyValue('--accent').trim();
   }
 
   function aspect() {
@@ -28,33 +40,40 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
 
   function onColourSchemeChange() {
     benchScene.setBackground(background());
+    benchScene.setAccent(accent());
   }
 
   function startObserving() {
     observer = new ResizeObserver(() => {
       benchScene.fit(aspect(), halfHeight(), camera.position.z);
       benchScene.setBackground(background());
+      benchScene.setAccent(accent());
     });
     observer.observe(element);
     media = view.matchMedia(DARK_QUERY);
     media.addEventListener('change', onColourSchemeChange);
+    stopTaps = listenForTaps(element, tapAt);
   }
 
   function stopObserving() {
     observer.disconnect();
     media.removeEventListener('change', onColourSchemeChange);
+    stopTaps();
     observer = null;
     media = null;
+    stopTaps = null;
   }
 
-  function show(slots) {
+  function show(slots, lit = []) {
     if (!shown) {
       shown = true;
       element.append(canvas);
       benchScene.show({
         slots,
         places,
+        lit,
         background: background(),
+        accent: accent(),
         aspect: aspect(),
         halfHeight: halfHeight(),
         distance: camera.position.z,
@@ -62,7 +81,7 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
       startObserving();
       return;
     }
-    benchScene.setSlots(slots);
+    benchScene.setSlots(slots, lit);
   }
 
   function hide() {
@@ -77,6 +96,9 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
     element,
     show,
     hide,
-    state: () => benchScene.state(),
+    state: () => ({
+      ...benchScene.state(),
+      taps: shown ? benchScene.tapRects(element.getBoundingClientRect()) : {},
+    }),
   });
 }

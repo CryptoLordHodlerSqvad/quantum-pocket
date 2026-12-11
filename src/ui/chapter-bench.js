@@ -13,7 +13,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   status.setAttribute('aria-live', 'polite');
   const body = element(doc, 'div', null, 'bench-body');
   root.append(body, status);
-  const stage = stage3d ? createBenchStage({ doc, ...stage3d, places: railSlots(instruments) }) : null;
+  const stage = stage3d ? createBenchStage({ doc, ...stage3d, places: railSlots(instruments), onPick: (slot) => tapSlot(slot) }) : null;
   if (stage) root.prepend(stage.element);
 
   const byId = (id) => instruments.find((item) => item.id === id);
@@ -77,6 +77,12 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     return node;
   }
 
+  function litPlaces() {
+    const picked = byId(selected);
+    if (!picked) return [];
+    return railSlots(instruments).filter((slot) => canPlace(picked, slot) && !bench[slot]);
+  }
+
   function draw() {
     const hint = element(doc, 'p', null, 'bench-hint');
     hint.textContent = t('bench.hint');
@@ -84,7 +90,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     drawerTitle.textContent = t('bench.drawer');
     if (status.textContent !== message) status.textContent = message;
     body.replaceChildren(hint, rail(), drawerTitle, drawer());
-    stage?.show(bench);
+    stage?.show(bench, litPlaces());
   }
 
   function update() {
