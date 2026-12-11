@@ -64,13 +64,14 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore sceglie l'ipotesi e monta l'esperimento sul banco, a tocchi in DOM (#28, #167; modello puro in src/game/bench.js). #29 prima fetta, con #169: sopra il banco la scena 3D rispecchia i posti (vuoto = sagoma, montato = pieno); rivelatore = cassa aperta in alto con lastre a zigzag, specchio concavo e termopila fuori asse (Rubens e Kurlbaum 1901, Fig. 1). Senza WebGL niente riquadro."
+        description: "Il giocatore sceglie l'ipotesi e monta l'esperimento sul banco a tocchi in DOM (#28, #167; src/game/bench.js). Sopra, la scena 3D rispecchia i posti: sagoma, pieno, o tinta d'accento se compatibile con lo strumento scelto (#29, #171; rivelatore da Rubens e Kurlbaum 1901). Toccare un oggetto 3D = toccare il suo posto. Il 3D è aria-hidden: la rotaia è l'alternativa. Senza WebGL niente riquadro."
         files:
           - { path: src/game/bench.js, optional: true }
           - { path: src/game/experiment-spec.js, optional: true }
           - { path: src/ui/chapter-bench.js, optional: true }
           - { path: css/bench.css, optional: true }
           - { path: src/ui/bench-stage.js, optional: true }
+          - { path: src/ui/bench-tap.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
@@ -180,7 +181,7 @@ layers:
         label: Disegno 3D
         runtime: telefono
         status: planned
-        description: "Un solo contesto WebGL, disegno su richiesta, tetto ai pixel, un tracker per schermata, Points preallocati (#27); |ψ|² dalla densità dei punti, calcolo nei worker. #29: scena del banco nello stesso contesto e camera, creata all'ingresso e smaltita all'uscita, sagoma o pieno solo con visible. Senza WebGL tryCreateRenderer dà null: niente lab orbitali né riquadro 3D."
+        description: "Un contesto WebGL, disegno su richiesta, tetto ai pixel, un tracker per schermata, Points preallocati (#27); calcolo nei worker. Banco (#29, #171): stessa camera, creato all'ingresso e smaltito all'uscita, inquadrato sugli angoli veri e centrato (frameView), scatole di tocco per posto (bench-pick.js, almeno 48 px). Senza WebGL tryCreateRenderer dà null: niente lab né riquadro."
         files:
           - { path: src/render/renderer.js, optional: true }
           - { path: src/render/on-demand.js, optional: true }
@@ -189,6 +190,7 @@ layers:
           - { path: src/render/bench-scene.js, optional: true }
           - { path: src/render/bench-models.js, optional: true }
           - { path: src/render/bench-layout.js, optional: true }
+          - { path: src/render/bench-pick.js, optional: true }
     edges:
       - "caso -> motore-quantistico: esiti [data]"
       - "caso -> motore-atomo: campioni [data]"
