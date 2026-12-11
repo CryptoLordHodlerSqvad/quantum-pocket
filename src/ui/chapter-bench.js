@@ -113,19 +113,24 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     message = t('bench.removed', { params: { instrument: nameOf(item) } });
   }
 
-  const cancelDrag = attachDrawerDrag({
-    doc,
-    root,
-    canDrag: (id) => slotOf(bench, id) === null,
-    nameOf: (id) => nameOf(byId(id)),
-    onPick: pickForDrag,
-    onDrop: (slot) => {
-      if (slot) tapSlot(slot, true);
-    },
-  });
+  function attachDrag() {
+    return attachDrawerDrag({
+      doc,
+      root,
+      canDrag: (id) => slotOf(bench, id) === null,
+      nameOf: (id) => nameOf(byId(id)),
+      onPick: pickForDrag,
+      onDrop: (slot) => {
+        if (slot) tapSlot(slot, true);
+      },
+    });
+  }
+
+  let detachDrag = null;
 
   return Object.freeze({
     view() {
+      detachDrag ??= attachDrag();
       draw();
       return root;
     },
@@ -133,7 +138,8 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       return isReady(bench);
     },
     leave() {
-      cancelDrag();
+      detachDrag?.();
+      detachDrag = null;
       stage?.hide();
     },
     state() {

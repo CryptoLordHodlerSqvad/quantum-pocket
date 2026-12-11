@@ -44,11 +44,18 @@ export function attachDrawerDrag({ doc, root, canDrag, nameOf, onPick, onDrop })
     onDrop(slot);
   }
 
-  return listenForDrag(root, {
+  const controller = new AbortController();
+  const cancel = listenForDrag(root, {
     canStart,
     onStart: start,
     onMove: move,
     onDrop: drop,
     onCancel: end,
+    signal: controller.signal,
   });
+
+  return function detach() {
+    cancel();
+    controller.abort();
+  };
 }
