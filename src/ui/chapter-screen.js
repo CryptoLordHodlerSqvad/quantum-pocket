@@ -37,7 +37,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   let prediction = null;
   const tried = [];
   let pushed = 0;
-  const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound });
+  const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d });
   const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
   const bench = createBenchView({ doc, t, chapter, sound, stage3d, onChange: () => { updateMain(); onChange(); } });
 
@@ -106,6 +106,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
 
   function render() {
     if (stage !== 'bench') bench.leave();
+    if (stage !== 'explore') explore.leave();
     idle.enter(stage);
     stageBox.replaceChildren(stageView());
     chapterHeader.update(stage);
@@ -156,6 +157,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       picker.close();
       notes.close();
       bench.leave();
+      explore.leave();
       idle.enter(null);
       section.hidden = true;
     },

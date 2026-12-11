@@ -6,11 +6,15 @@ import { element, roundTo } from './chapter-views.js';
 import { moreButton } from './more.js';
 import { createExploreChart, Y_MAX } from './explore-chart.js';
 import { textNode, rangeInput, controlRow, challengeList, legend } from './explore-parts.js';
+import { createExploreStage } from './explore-stage.js';
+import { createExploreStrip } from './explore-strip.js';
 
-export function createExplore({ doc, t, chapter, colours, onChange, depth, sound }) {
+export function createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d = null }) {
   const { explore } = chapter;
   const done = new Set();
   const known = new Set(explore.challenges.map((c) => c.id));
+  const stage = stage3d ? createExploreStage({ doc, ...stage3d }) : null;
+  const strip = createExploreStrip({ doc, t, challenges: explore.challenges });
   let temperature = explore.start;
   let nodes = null;
 
@@ -60,7 +64,10 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
     nodes.chart.update(curve);
     nodes.offScale.hidden = !curve.rayleighJeans.every((v) => v > Y_MAX);
     nodes.peak.textContent = peakText(temperature);
-    nodes.colour.style.background = colourAt(temperature, colours);
+    const colour = colourAt(temperature, colours);
+    if (stage) stage.show(colour);
+    else nodes.colour.style.background = colour;
+    strip.update(done, fresh.map((c) => c.id));
     for (const [id, item] of nodes.challenges) item.classList.toggle('done', done.has(id));
   }
 
@@ -79,21 +86,26 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
       value: element(doc, 'p', 'explore-value'),
       peak: element(doc, 'p', 'explore-peak'),
     };
+    const box = element(doc, 'div', 'explore-box');
+    const label = element(doc, 'div', null, 'explore-label');
+    label.append(nodes.value, textNode(doc, 'p', t('explore.colourNote'), null, 'explore-note'));
+    box.append(stage ? stage.element : colour, label);
     const root = element(doc, 'div', 'chapter-explore');
     const params = explainParams();
     const explain = textNode(doc, 'p', t('ch01.explore.explain', { params }), 'explore-explain');
     const more = moreButton({ doc, t, paragraph: explain, key: 'ch01.explore.explain', params, depth: depth() });
+    const colourNote = `${t('explore.colourLimit')} ${t('explore.measured', { params: { tmax: explore.measured.tmax } })}`;
     root.append(
-      explain,
-      more,
+      box,
+      strip.element,
       controlRow(doc, t, range, (dir) => setTemperature(temperature + dir * explore.step)),
-      nodes.value,
+      nodes.peak,
       chart.element,
       ...legend(doc, t),
       offScale,
-      nodes.peak,
-      colour,
-      textNode(doc, 'p', t('explore.colourNote'), null, 'explore-colour-note'),
+      textNode(doc, 'p', colourNote, null, 'explore-colour-note'),
+      explain,
+      more,
       textNode(doc, 'h3', t('explore.challenges')),
       list,
     );
@@ -116,6 +128,7 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
 
   return {
     view,
+    leave: () => stage?.hide(),
     restore,
     snapshot() {
       return { temperature, challenges: doneIds() };
@@ -126,6 +139,9 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
         peakMicrons: roundTo(peakMicrons(temperature), 4),
         factor: roundTo(peakFactor(temperature, explore.reference), 2),
         challenges: doneIds(),
+        colour: colourAt(temperature, colours),
+        scene: stage ? stage.state() : null,
+        strip: strip.state(),
       };
     },
   };
