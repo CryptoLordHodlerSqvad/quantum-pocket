@@ -38,13 +38,13 @@ test('createGhost appends a named, hidden ghost node', () => {
   assert.equal(node.textContent, 'Cavity');
 });
 
-test('move places the ghost 24px above the finger', () => {
+test('move places the ghost 56px above the finger', () => {
   const doc = fakeDoc();
   const ghost = createGhost(doc, 'Cavity');
   ghost.move(100, 200);
   const [node] = doc.appended;
   assert.equal(node.style.left, '100px');
-  assert.equal(node.style.top, '176px');
+  assert.equal(node.style.top, '144px');
 });
 
 test('remove detaches the ghost node', () => {
