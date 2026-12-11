@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 
+const INSET_PX = 2;
+
 async function screen(page) {
   return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
 }
@@ -32,13 +34,18 @@ function overlapPoint(a, b) {
   const right = Math.min(a.right, b.right);
   const top = Math.max(a.top, b.top);
   const bottom = Math.min(a.bottom, b.bottom);
-  if (left > right || top > bottom) {
+  if (
+    left > right ||
+    top > bottom ||
+    right - left < 2 * INSET_PX ||
+    bottom - top < 2 * INSET_PX
+  ) {
     throw new Error(`tap rects do not overlap: ${JSON.stringify({ a, b })}`);
   }
   const c = centre(a);
   return {
-    x: Math.min(Math.max(c.x, left), right),
-    y: Math.min(Math.max(c.y, top), bottom),
+    x: Math.min(Math.max(c.x, left + INSET_PX), right - INSET_PX),
+    y: Math.min(Math.max(c.y, top + INSET_PX), bottom - INSET_PX),
   };
 }
 
