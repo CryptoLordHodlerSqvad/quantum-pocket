@@ -6,6 +6,7 @@ import {
   isFinished,
   stepOf,
 } from './progress.js';
+import { pageId } from '../game/notebook.js';
 
 export const PROGRESS_FILE_GAME = 'quantum-pocket';
 export const MAX_PROGRESS_FILE_BYTES = 16384;
@@ -95,7 +96,7 @@ function snapshotOk(snapshot, chapter) {
 function notebookOk(notebook, chapter) {
   if (notebook === undefined) return true;
   if (!isPlainObject(notebook) || !hasOnlyKeys(notebook, NOTEBOOK_KEYS)) return false;
-  const anecdotes = idsOf(chapter.anecdotes);
+  const anecdotes = new Set(chapter.anecdotes.map((anecdote) => pageId(chapter.id, anecdote)));
   return NOTEBOOK_KEYS.every((key) => {
     const ids = notebook[key];
     return Array.isArray(ids) && isUnique(ids) && allIn(ids, anecdotes);

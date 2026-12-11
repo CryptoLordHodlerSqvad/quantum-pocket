@@ -25,7 +25,7 @@ const base = {
     bench: { source: 'cavity', detector: 'thermopile' },
     finished: false,
   },
-  notebook: { found: ['beckmann'], seen: ['beckmann'] },
+  notebook: { found: ['ch01/beckmann'], seen: ['ch01/beckmann'] },
 };
 
 const withEdit = (edit) => {
