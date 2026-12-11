@@ -122,13 +122,15 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo in 3D con al massimo tre cursori e tre sfide facoltative. Cap. 1 (#143, #33): cavità ideale con il foro del colore colourAt(T), colore e non luminosità, sullo stesso canvas del banco; sotto, striscia della sfida e riga − cursore +; spettro SVG, nota e sfide sotto la piega. Senza WebGL un disco CSS. Dettagli in docs/design.md, Screen 6."
+        description: "L'oggetto del capitolo in 3D con al massimo tre cursori e tre sfide facoltative. Cap. 1 (#143, #33): cavità ideale con il foro del colore colourAt(T), colore e non luminosità, sullo stesso canvas del banco; sotto, striscia della sfida e riga − cursore +; spettro SVG, nota e sfide sotto la piega. Senza WebGL un disco CSS. #239: su Esplora la testata perde il titolo a vista (resta per lo screen reader: Indietro e Taccuino, poi tappa e profondità) e il riquadro sale a 240 px a 360×640, picco sopra la fascia; foro più piccolo (0,27 sul raggio 0,7, ≥56 px), facce del cilindro più chiare del fianco, imbardata 18°. Dettagli in docs/design.md, Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
           - { path: src/ui/explore-stage.js, optional: true }
           - { path: src/ui/explore-strip.js, optional: true }
           - { path: src/render/explore-scene.js, optional: true }
+          - { path: src/render/explore-view.js, optional: true }
+          - { path: css/explore.css, optional: true }
           - { path: data/physics/blackbody-colors.json, optional: true }
       - id: storia-vera
         type: output
