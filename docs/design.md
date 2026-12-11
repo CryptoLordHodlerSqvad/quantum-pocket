@@ -268,7 +268,8 @@ thing for itself. The drive comes from autonomy, competence and relatedness. Ins
 Each tied to a point. Sounds synthesised with Web Audio, very short, never necessary. With reduced motion the
 listed variants apply.
 
-1. **Timeline**: the chapter to play breathes (scale 1.00-1.03 every 3 s). Reduced motion: fixed lit border.
+1. **Timeline**: the chapter to play breathes once when the home opens (scale 1.00-1.03 over 3 s, then still: an
+   endless loop that starts by itself breaks WCAG 2.2.2). Reduced motion: fixed lit border. Only with two chapters (#249).
 2. **Timeline**: chapters not yet played show their question in grey; when the previous one ends, the question
    colours with a wave from the top.
 3. **Introduction**: the year appears like a date stamp, with a soft thud.

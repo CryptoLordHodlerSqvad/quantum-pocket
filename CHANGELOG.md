@@ -8,6 +8,10 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+### Changed
+
+- Home: the bottom button starts, resumes or explores the chapter (it was the orbital lab); Orbitals and Qubit sit in a Labs row above it; the title and one button for the other language replace the Italiano/English pair; no more empty third of the screen; the card fits its content and the current stage is visible on the light theme (#248, #247).
+
 ### Fixed
 
 - Chapter 1 explore: on a small phone the 3D box is taller (the chapter title is hidden on this stage only, still read by screen readers), the peak line no longer ends under the bottom button, the hole is smaller than the face and the cavity reads as a cylinder (lighter end faces, less turned) (#239).
