@@ -2,15 +2,10 @@ import { spectrum, peakMicrons, peakFactor, challengeDone, colourAt } from '../c
 import { peakWavelength } from '../engine/radiation.js';
 import { WIEN_DISPLACEMENT_X } from '../engine/constants.js';
 import { formatNumber } from '../i18n/format.js';
-import { element, button, roundTo } from './chapter-views.js';
+import { element, roundTo } from './chapter-views.js';
 import { moreButton } from './more.js';
 import { createExploreChart, Y_MAX } from './explore-chart.js';
-
-function textNode(doc, tag, text, id = null, className = null) {
-  const node = element(doc, tag, id, className);
-  node.textContent = text;
-  return node;
-}
+import { textNode, rangeInput, controlRow, challengeList, legend } from './explore-parts.js';
 
 export function createExplore({ doc, t, chapter, colours, onChange, depth, sound }) {
   const { explore } = chapter;
@@ -69,58 +64,12 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
     for (const [id, item] of nodes.challenges) item.classList.toggle('done', done.has(id));
   }
 
-  function rangeInput() {
-    const range = element(doc, 'input', 'explore-temperature');
-    range.type = 'range';
-    range.min = String(explore.min);
-    range.max = String(explore.max);
-    range.step = String(explore.step);
-    range.addEventListener('input', () => setTemperature(Number(range.value)));
-    return range;
-  }
-
-  function controlRow(range) {
-    const colder = button(doc, t('explore.colder'), () => setTemperature(temperature - explore.step));
-    colder.id = 'explore-colder';
-    const hotter = button(doc, t('explore.hotter'), () => setTemperature(temperature + explore.step));
-    hotter.id = 'explore-hotter';
-    const row = element(doc, 'div', null, 'explore-row');
-    row.append(colder, range, hotter);
-    return row;
-  }
-
-  function challengeList() {
-    const list = element(doc, 'ul', 'explore-challenges');
-    const items = new Map();
-    for (const challenge of explore.challenges) {
-      const item = textNode(doc, 'li', t(challenge.key));
-      item.dataset.challenge = challenge.id;
-      items.set(challenge.id, item);
-    }
-    list.append(...items.values());
-    return { list, items };
-  }
-
-  function legend() {
-    return [
-      textNode(doc, 'p', t('explore.planck'), null, 'legend-planck'),
-      textNode(doc, 'p', t('explore.wien'), null, 'legend-wien'),
-      textNode(
-        doc,
-        'p',
-        t('explore.today', { params: { name: 'Rayleigh, Jeans' } }),
-        null,
-        'legend-today',
-      ),
-    ];
-  }
-
   function view() {
-    const range = rangeInput();
+    const range = rangeInput(doc, explore, setTemperature);
     const chart = createExploreChart({ doc, t, lang: doc.documentElement.lang });
     const offScale = textNode(doc, 'p', t('explore.offScale'), 'explore-offscale');
     const colour = element(doc, 'div', 'explore-colour');
-    const { list, items } = challengeList();
+    const { list, items } = challengeList(doc, t, explore.challenges);
     nodes = {
       range,
       chart,
@@ -137,10 +86,10 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
     root.append(
       explain,
       more,
-      controlRow(range),
+      controlRow(doc, t, range, (dir) => setTemperature(temperature + dir * explore.step)),
       nodes.value,
       chart.element,
-      ...legend(),
+      ...legend(doc, t),
       offScale,
       nodes.peak,
       colour,
