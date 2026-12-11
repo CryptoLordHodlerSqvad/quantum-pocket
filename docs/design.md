@@ -153,9 +153,14 @@ Prediction form chapter by chapter. All **[physics]**.
   scrolls the page. A horizontal finger past 10 px turns the bench (yaw only, 0.4° per px, finger right = bench
   right, absolute limits −70° to +70°, start −34.4°, no inertia); at 1× the bench is reframed at the current yaw.
   Two fingers zoom from 1× to 2.5× around their midpoint, the view never leaves the frame. Double tap on empty space
-  (40-300 ms apart, at most 48 px) or the **Reset view** button (bottom right, 48 px, only when yaw moved ≥ 2° or
+  (40-300 ms apart, at most 48 px) or the **Reset view** button (48 px, only when yaw moved ≥ 2° or
   zoom ≥ 1.05) goes back to the start view: 250 ms ease-out, instant with reduced motion. A turn or a second finger
-  is never a tap. Pitch, + − and ‹ › view buttons come later (WCAG 2.5.1 and 2.5.7 before v1).
+  is never a tap. Without gestures (#211, WCAG 2.5.1 and 2.5.7, Loki 11/12/2026): a group "Bench view" inside the
+  box, 48 px buttons 4 px from the edges: turn left ↶ (left, above) and zoom out − (left, bottom), turn right ↷
+  (right, above) and zoom in + (right, bottom), Reset view ↺ at the bottom centre (still only when the view changed).
+  15° per tap (±70° limits), zoom steps of 0.5 (1× to 2.5×) around the centre, 150 ms ease-out, taps in a row add
+  up, instant with reduced motion. At a limit the button is `aria-disabled` (never `disabled`: the focus would
+  drop) and ignores the tap. No hold-to-repeat, no arrow keys, no live announcement. Pitch comes later.
 - **Parameters** (energy, intensity, temperature, field): sliders in the bottom third, not on the objects. Each
   slider has steps and the value written in real units, adapted to the depth ("stronger" for the explorer, "1.2 T"
   for enthusiast and researcher, consistent with the prediction axis).
