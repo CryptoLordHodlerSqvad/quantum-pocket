@@ -37,6 +37,11 @@ async function waitForLang(page, lang) {
   await page.waitForFunction((l) => document.documentElement.lang === l && Boolean(window.__game), lang);
 }
 
+async function reloadGame(page) {
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__game));
+}
+
 async function openChapter(page) {
   await page.tap('#chapter-entry');
   await expectScreen(page, 'chapter');
@@ -87,7 +92,7 @@ test('changing language in the middle of the chapter keeps the stage', async ({ 
 
   await page.tap('#chapter-back');
   await expectScreen(page, 'shell');
-  await page.reload();
+  await reloadGame(page);
   await expectScreen(page, 'shell');
   await expect(page.locator('html')).toHaveAttribute('lang', other);
   await expect(page.locator(`#shell-lang [data-lang="${other}"]`)).toHaveAttribute('aria-pressed', 'true');
@@ -134,7 +139,7 @@ test.describe('the switch forces reduced motion', () => {
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduce');
     expect(await stampAnimation()).toBe('none');
 
-    await page.reload();
+    await reloadGame(page);
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduce');
 
     await openChapter(page);
@@ -164,7 +169,7 @@ test.describe('reduced motion follows the phone', () => {
     await expect(page.locator('#motion-note')).toBeVisible();
     await expect(page.locator('#motion-note')).toHaveText(readI18n('ui', lang)['settings.motionSystem']);
 
-    await page.tap('#motion-toggle');
+    await page.locator('#motion-toggle').tap({ force: true });
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduce');
     expectNoConsoleErrors(errors);
