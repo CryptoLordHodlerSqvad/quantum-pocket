@@ -35,11 +35,12 @@ layers:
         label: Linea del tempo
         runtime: telefono
         status: planned
-        description: "La home (#248): lingua in alto, la linea del tempo con la carta del capitolo (anno, titolo, domanda, tappa, tre segmenti), la riga Laboratori (Orbitali, Qubit) e il tasto principale che fa quello che fa la carta: Inizia, Riprendi, Esplora. Stato da chapterStatus: nuovo, in corso, di nuovo (rigiocata), finito (#251). Il canvas fuori dal lab non occupa spazio. Registro capitoli col secondo capitolo."
+        description: "La home (#248): lingua in alto, linea del tempo con la carta del capitolo (anno, titolo, domanda, tappa, tre segmenti), riga Laboratori e tasto principale che fa quello che fa la carta (Inizia, Riprendi, Esplora). Stato da chapterStatus: nuovo, in corso, di nuovo, finito (#251). Canvas fuori flusso. #253: tasto lingua stretto (padding 12, gap 6), sulla riga del titolo a 360."
         files:
           - { path: src/ui/timeline.js, optional: true }
           - { path: src/ui/home.js, optional: true }
           - { path: css/timeline.css, optional: true }
+          - { path: css/home.css, optional: true }
           - { path: src/main.js, optional: true }
       - id: intro
         type: process
@@ -93,10 +94,11 @@ layers:
         label: Prevedi
         runtime: telefono
         status: planned
-        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato (design in docs/design.md). Esploratore: disegni più «Non lo so». #30 appassionato e ricercatore: segno su un asse (segnale a 1400 °C in volte quello a 1000 °C) con − e +, passo per profondità; sul risultato un trattino tratteggiato con la legenda, poi una riga in «Com'è andata»."
+        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato (docs/design.md). Esploratore: disegni più «Non lo so». #30 appassionato e ricercatore: segno su un asse (1400 °C in volte 1000 °C) con − e +, passo per profondità; sul risultato un trattino con la legenda. #237: asse compatto (gap 8, barre 92 px), «Non lo so» sopra la piega a 360×640."
         files:
           - { path: src/ui/chapter-views.js, optional: true }
           - { path: src/ui/predict-axis.js, optional: true }
+          - { path: css/predict.css, optional: true }
           - { path: src/ui/chapter-result.js, optional: true }
           - { path: src/ui/chapter-history.js, optional: true }
           - { path: src/state/progress.js, optional: true }
