@@ -140,7 +140,6 @@
   "explore.challengeDone": "Fatta: {text}",
   "explore.challengesAll": "Tutte e tre le sfide fatte",
   "timeline.new": "{total} tappe",
-  "timeline.resume": "Riprendi dalla tappa {n} di {total}: {name}",
   "timeline.done": "Finito",
   "timeline.at": "Tappa {n} di {total}: {name}",
   "home.labs": "Laboratori"

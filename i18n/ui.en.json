@@ -140,7 +140,6 @@
   "explore.challengeDone": "Done: {text}",
   "explore.challengesAll": "All three challenges done",
   "timeline.new": "{total} stages",
-  "timeline.resume": "Resume at stage {n} of {total}: {name}",
   "timeline.done": "Finished",
   "timeline.at": "Stage {n} of {total}: {name}",
   "home.labs": "Labs"

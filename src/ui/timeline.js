@@ -19,7 +19,7 @@ function stateOf(t, snapshot) {
   const name = t(`chapter.step${n}`);
   return {
     status: 'resume',
-    text: t('timeline.resume', { params: { n, total: STEP_TOTAL, name } }),
+    text: t('timeline.at', { params: { n, total: STEP_TOTAL, name } }),
     done: n - 1,
     current: n - 1,
   };
