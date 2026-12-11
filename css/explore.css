@@ -1,6 +1,6 @@
 #explore-box {
   position: relative;
-  height: clamp(200px, 100svh - 432px, 360px);
+  height: clamp(200px, 100svh - 400px, 360px);
   overflow: hidden;
   background: var(--bg);
   border: 1px solid var(--line);
