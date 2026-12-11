@@ -111,5 +111,17 @@
     "explorer": "Dalle costanti della sua formula Planck ricava anche la carica dell'elettrone: circa {planck} per cento sotto il valore di oggi. Due anni prima la misura di J. J. Thomson era {thomson} per cento sopra.",
     "enthusiast": "Dalle costanti della sua formula Planck ricava anche la carica dell'elettrone: circa {planck} per cento sotto il valore di oggi. Due anni prima la misura di J. J. Thomson era {thomson} per cento sopra. Ne ricava anche il numero di Avogadro, cioè quante particelle ci sono in una mole. Secondo lo storico Martin Klein quasi nessuno ci fa caso: i manuali continuano a stampare stime più rozze.",
     "researcher": "Dalla costante di Boltzmann, con la costante dei gas e quella di Faraday, Planck ricava il numero di Avogadro e la carica elementare, circa {planck} per cento sotto il valore di oggi. Le misure dirette che cita vanno da {richarz} per cento sotto (Richarz) a {thomson} per cento sopra (J. J. Thomson, 1898). Secondo Klein i contemporanei non ci fanno caso: il primo sperimentale a citare il valore di Planck sembra Rutherford, nel 1908, che con Geiger ottiene quasi lo stesso numero dalla carica delle particelle alfa."
-  }
+  },
+  "ch01.ladder.point": {
+    "explorer": "Ripensa ai punti che hai misurato: salivano dritti o si piegavano? Guarda il disegno sotto ogni carta e cerca quello con la stessa forma.",
+    "enthusiast": "Le previsioni valgono tutte uno a mille gradi, perché sono normalizzate lì: a distinguerle è la forma. I tuoi punti salivano quasi in linea retta o si piegavano? Cerca il disegno con la stessa forma.",
+    "researcher": "Le previsioni sono normalizzate a mille gradi, come nelle figure di Rubens e Kurlbaum: lì coincidono per costruzione e conta solo la forma. Una curva che si piega dove i punti salgono dritti resta sopra i punti freddi e sotto quelli caldi. Confronta la curvatura di ogni disegno con i tuoi punti."
+  },
+  "ch01.ladder.askName": "Rubens",
+  "ch01.ladder.ask": {
+    "explorer": "Alle onde più lunghe che misuro, se alzo la temperatura sempre dello stesso salto, il segnale sale sempre della stessa quantità. Non accenna a fermarsi.",
+    "enthusiast": "Alle onde più lunghe che misuro vale la legge proposta a giugno da Lord Rayleigh: il segnale cresce in linea retta con la temperatura, senza appiattirsi.",
+    "researcher": "Con i raggi residui del salgemma, le onde più lunghe che misuro, vale la legge proposta a giugno da Lord Rayleigh: la deflessione cresce in linea retta con la temperatura del corpo nero, fino alle temperature più alte che raggiungo. Una legge che tende a un valore limite, come quella di Wien, lì non può valere."
+  },
+  "ch01.ladder.askBy": "Rubens a Planck, ottobre 1900 (racconto di Hettner, 1922)"
 }

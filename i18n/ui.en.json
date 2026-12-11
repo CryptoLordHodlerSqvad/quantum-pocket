@@ -116,5 +116,8 @@
   "notebook.newPage": "New page in the notebook",
   "notebook.hidden": "Found at stage {n}",
   "action.close": "Close",
-  "notebook.count": "{found} of {total}"
+  "notebook.count": "{found} of {total}",
+  "action.ask": "Ask {name}",
+  "action.showMe": "Show me",
+  "chapter.showMe": "Here are your measurements drawn on each prediction."
 }

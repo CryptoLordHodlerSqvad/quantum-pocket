@@ -169,3 +169,7 @@
   width: 100%;
   align-self: center;
 }
+
+#chapter-aid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.chapter-aid-quote { border-left: 3px solid currentColor; padding-left: 12px; }
+.chapter-aid-quote p { margin: 0 0 4px; }
