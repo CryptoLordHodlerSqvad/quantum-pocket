@@ -60,8 +60,8 @@ test('.bench-ghost is fixed and ignores pointer events', () => {
   assert.ok(body.includes('pointer-events: none'));
 });
 
-test('.bench-tool keeps its 112px height and disables text selection', () => {
+test('.bench-tool keeps its 64px height and disables text selection', () => {
   const body = ruleBody(benchCss, '.bench-tool');
-  assert.ok(body.includes('min-height: 112px'));
+  assert.ok(body.includes('min-height: 64px'));
   assert.ok(body.includes('user-select: none'));
 });
