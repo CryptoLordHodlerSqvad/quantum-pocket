@@ -102,5 +102,10 @@
   "bench.mounted": "✓ On the bench",
   "bench.firstTap": "First tap: {instrument}.",
   "bench.slot.sample": "Sample",
-  "bench.slot.accessory": "Accessory"
+  "bench.slot.accessory": "Accessory",
+  "notebook.open": "Notebook",
+  "notebook.openNew": "Notebook, new page",
+  "notebook.newPage": "New page in the notebook",
+  "notebook.hidden": "Found at stage {n}",
+  "action.close": "Close"
 }

@@ -115,14 +115,25 @@
   },
   "anecdotes": [
     {
-      "id": "same-session",
-      "key": "ch01.anecdote.sameSession",
+      "id": "beckmann",
+      "key": "ch01.anecdote.beckmann",
       "params": {
-        "day": 19
+        "tmax": 600
       },
-      "source": "Verh. DPG 2 (1900)",
+      "source": "Rubens & Kurlbaum, ApJ 14, 338-339 (1901)",
       "grade": "documented",
-      "note": "catalogues of the Rubens-Kurlbaum memoir"
+      "at": "read"
+    },
+    {
+      "id": "rock-salt-plate",
+      "key": "ch01.anecdote.rockSaltPlate",
+      "params": {
+        "temperature": 1474,
+        "impurity": 8
+      },
+      "source": "Rubens & Kurlbaum, ApJ 14, 341 (1901)",
+      "grade": "documented",
+      "at": "bench"
     },
     {
       "id": "infinity",
@@ -132,30 +143,32 @@
         "deflection": 194,
         "reference": 1000
       },
-      "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "source": "Rubens & Kurlbaum, ApJ 14, 347-348 (1901)",
       "grade": "documented",
-      "note": "pp. 347-348"
+      "note": "ordinates very nearly mm of deflection, p. 345 n. 2",
+      "at": "verdict",
+      "hypothesis": "wien"
     },
     {
-      "id": "postcard",
-      "key": "ch01.anecdote.postcard",
+      "id": "same-session",
+      "key": "ch01.anecdote.sameSession",
       "params": {
-        "day": 7
+        "day": 19
       },
-      "source": "Pais, Subtle is the Lord (1982); Hettner, Naturwiss. 10, 1033 (1922)",
-      "grade": "told",
-      "note": "Hettner not read; versions differ on visit or dinner"
+      "source": "Planck, Verh. DPG 2, 202 (1900)",
+      "grade": "documented",
+      "note": "first sentence of the paper, Kangro 1972 p. 35",
+      "at": "verdict",
+      "hypothesis": "planck"
     },
     {
       "id": "despair",
       "key": "ch01.anecdote.despair",
-      "params": {
-        "years": 30
-      },
-      "source": "Planck → R. W. Wood, 1931, AIP",
+      "source": "Planck → R. W. Wood (1931), in M. Klein, Physics Today 19(11), 27 (1966)",
       "grade": "told",
       "translation": true,
-      "note": "cited by M. Klein"
+      "at": "history",
+      "note": "letter of 7 October 1931, AIP; Klein note 28"
     }
   ],
   "history": [
