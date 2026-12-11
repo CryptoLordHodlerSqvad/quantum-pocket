@@ -14,7 +14,18 @@ function saveFile(name, text) {
   document.body.append(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+export function fileName(date) {
+  const yyyy = date.getFullYear();
+  const mm = pad2(date.getMonth() + 1);
+  const dd = pad2(date.getDate());
+  return `quantum-pocket-${yyyy}-${mm}-${dd}.json`;
 }
 
 function message(doc, id, role) {
@@ -47,10 +58,10 @@ export function progressSection({ doc, t, transfer, download = saveFile }) {
 
   const statusNode = message(doc, 'progress-status', 'status');
   const alertNode = message(doc, 'progress-alert', 'alert');
-  const input = element(doc, 'input', 'progress-file');
+  const input = element(doc, 'input', 'progress-file', 'visually-hidden');
   input.type = 'file';
   input.accept = '.json,application/json';
-  input.hidden = true;
+  input.setAttribute('aria-hidden', 'true');
   input.tabIndex = -1;
 
   const compare = element(doc, 'p', 'progress-compare');
@@ -63,8 +74,7 @@ export function progressSection({ doc, t, transfer, download = saveFile }) {
   const actions = element(doc, 'div', 'progress-actions', 'progress-pair');
   const save = button(doc, t('progress.save'), () => {
     clearMessages();
-    const name = `quantum-pocket-${new Date().toISOString().slice(0, 10)}.json`;
-    download(name, progressFileText(transfer.current()));
+    download(fileName(new Date()), progressFileText(transfer.current()));
     statusNode.textContent = t('progress.saved');
   });
   save.id = 'progress-save';

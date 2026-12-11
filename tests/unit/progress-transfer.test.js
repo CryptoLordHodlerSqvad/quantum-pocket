@@ -99,7 +99,7 @@ test('progressSection builds the ids and classes in order', () => {
       'p.settings-label',
       'p.settings-note',
       'div#progress-actions.progress-pair',
-      'input#progress-file',
+      'input#progress-file.visually-hidden',
       'div#progress-confirm.progress-confirm',
       'p#progress-status.settings-note',
       'p#progress-alert.settings-note',
@@ -109,7 +109,7 @@ test('progressSection builds the ids and classes in order', () => {
   const input = byId('progress-file');
   assert.equal(input.type, 'file');
   assert.equal(input.accept, '.json,application/json');
-  assert.equal(input.hidden, true);
+  assert.equal(input.attributes['aria-hidden'], 'true');
   assert.equal(input.tabIndex, -1);
   assert.equal(byId('progress-confirm').hidden, true);
   assert.equal(byId('progress-question').tabIndex, -1);
