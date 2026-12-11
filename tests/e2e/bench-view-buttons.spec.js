@@ -58,7 +58,8 @@ test('bench view buttons: zoom in to the limit and reset', async ({ page }) => {
   await expect.poll(() => view(page).then((v) => v.zoom)).toBe(2.5);
   await expect(page.locator('.bench-zoom-in')).toHaveAttribute('aria-disabled', 'true');
 
-  await page.tap('.bench-zoom-in');
+  await page.tap('.bench-zoom-in', { force: true });
+  await page.waitForTimeout(TAP_WAIT_MS);
   expect((await view(page)).zoom).toBe(2.5);
 
   await page.tap('.bench-reset');
