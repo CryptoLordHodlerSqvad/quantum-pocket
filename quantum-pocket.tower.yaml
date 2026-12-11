@@ -94,6 +94,15 @@ layers:
         files:
           - { path: src/chapters/ch01.js, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
+      - id: aiuti
+        type: process
+        label: Scala degli aiuti
+        runtime: telefono
+        status: planned
+        description: "#32. Aiuti sulla schermata ipotesi, livello = min(esiti inutili in tried, 3), senza campi nuovi nel salvataggio: 1 riga che dice dove guardare; 2 «Chiedi a Rubens», frase con firma e «Racconto, non documento»; 3 «Fammi vedere», misure dello stesso seme sopra ogni miniatura. Niente contatori né penalità. Banco che pulsa: issue a parte."
+        files:
+          - { path: src/game/aid-ladder.js, optional: true }
+          - { path: src/ui/aid-view.js, optional: true }
       - id: esplora
         type: process
         label: Esplora in 3D
@@ -155,7 +164,9 @@ layers:
       - prevedi -> progressi [data]
       - "storia-vera -> mappa: problema aperto"
       - "mappa -> esplora: capitolo già completato"
-      - "esito -> scelta: non regge [return]"
+      - "esito -> contesto: non regge, banco intatto [return]"
+      - "contesto -> aiuti: dopo un esito inutile"
+      - "progressi -> aiuti: tried [data]"
       - "esito -> esplora: regge"
       - esplora -> storia-vera
       - storia-vera -> progressi [data]

@@ -102,7 +102,10 @@ Prediction form chapter by chapter. All **[physics]**.
   hypothesis's prediction over it.
 - Outcome:
   - **does not hold**: the hypothesis card gets the "does not hold" stamp with the gap visible, and a hint
-    arrives; back to the bench with the setup intact;
+    arrives; back to the hypotheses (the stamped card stays), with the bench still mounted. In chapter 1, where
+    the drawer holds only right instruments, the aid ladder runs on the hypotheses screen: after one useless
+    outcome a line says where to look, after two **Ask Rubens**, after three **Show me** puts the measurements
+    over every card's thumbnail (#32);
   - **holds**: a moment of silence (half a second without sound), then the chapter's moment of wonder and the move
     to "explore".
 - Where it bores: waiting for counts. Avoided by automatic acceleration and the held touch; the statistics build
