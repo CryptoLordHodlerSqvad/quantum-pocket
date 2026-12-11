@@ -1,8 +1,10 @@
 import { createBenchScene } from '../render/bench-scene.js';
+import { pickPlace } from '../render/bench-pick.js';
+import { listenForTaps } from './bench-tap.js';
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
-export function createBenchStage({ doc, canvas, scene, camera, requestRender, places }) {
+export function createBenchStage({ doc, canvas, scene, camera, requestRender, places, onPick }) {
   const element = doc.createElement('div');
   element.className = 'bench-stage';
   element.setAttribute('aria-hidden', 'true');
@@ -12,6 +14,12 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
   let shown = false;
   let observer = null;
   let media = null;
+  let stopTaps = null;
+
+  function tapAt(x, y) {
+    const place = pickPlace(benchScene.tapRects(element.getBoundingClientRect()), x, y);
+    if (place) onPick(place);
+  }
 
   function background() {
     return view.getComputedStyle(element).backgroundColor;
@@ -44,13 +52,16 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
     observer.observe(element);
     media = view.matchMedia(DARK_QUERY);
     media.addEventListener('change', onColourSchemeChange);
+    stopTaps = listenForTaps(element, tapAt);
   }
 
   function stopObserving() {
     observer.disconnect();
     media.removeEventListener('change', onColourSchemeChange);
+    stopTaps();
     observer = null;
     media = null;
+    stopTaps = null;
   }
 
   function show(slots, lit = []) {
