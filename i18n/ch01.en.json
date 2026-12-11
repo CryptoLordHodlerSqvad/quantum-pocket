@@ -128,5 +128,10 @@
     "enthusiast": "At the longest waves I measure, the law Lord Rayleigh proposed in June holds: the signal grows in a straight line with temperature, without levelling off.",
     "researcher": "With the residual rays of rock salt, the longest waves I measure, the law Lord Rayleigh proposed in June holds: the deflection grows in a straight line with the temperature of the black body, up to the highest temperatures I reach. A law that tends to a limit, like Wien's, cannot hold there."
   },
-  "ch01.ladder.askBy": "Rubens to Planck, October 1900 (as told by Hettner, 1922)"
+  "ch01.ladder.askBy": "Rubens to Planck, October 1900 (as told by Hettner, 1922)",
+  "ch01.predict.axis": {
+    "explorer": "Heat the black body from {reference} to {temperature} °C. Call the thermopile signal at {reference} °C one: what will it be at {temperature} °C?",
+    "enthusiast": "Heat the black body from {reference} to {temperature} °C. Call the thermopile signal at {reference} °C one: what will it be at {temperature} °C?",
+    "researcher": "Heat the black body from {reference} to {temperature} °C. In the rock-salt residual-ray band, the galvanometer deflection follows the difference between the radiation of the black body and that of the water-cooled diaphragm at {room} °C. As in Rubens and Kurlbaum's figures, it is one at {reference} °C: what will it be at {temperature} °C?"
+  }
 }

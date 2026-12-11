@@ -88,7 +88,14 @@ layers:
         label: Prevedi
         runtime: telefono
         status: planned
-        description: "Con un tocco il giocatore dice cosa si aspetta; la previsione resta come fantasma sopra il risultato (Crouch e Mazur 2004, design in docs/design.md)."
+        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato (design in docs/design.md). Esploratore: disegni più «Non lo so». #30 appassionato e ricercatore: segno su un asse (segnale a 1400 °C in volte quello a 1000 °C) con − e +, passo per profondità; sul risultato un trattino tratteggiato con la legenda, poi una riga in «Com'è andata»."
+        files:
+          - { path: src/ui/chapter-views.js, optional: true }
+          - { path: src/ui/predict-axis.js, optional: true }
+          - { path: src/ui/chapter-result.js, optional: true }
+          - { path: src/ui/chapter-history.js, optional: true }
+          - { path: src/state/progress.js, optional: true }
+          - { path: data/chapters/ch01.json, optional: true }
       - id: esito
         type: decision
         label: Cosa dice natura

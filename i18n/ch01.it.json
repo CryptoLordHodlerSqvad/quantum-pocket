@@ -128,5 +128,10 @@
     "enthusiast": "Alle onde più lunghe che misuro vale la legge proposta a giugno da Lord Rayleigh: il segnale cresce in linea retta con la temperatura, senza appiattirsi.",
     "researcher": "Con i raggi residui del salgemma, le onde più lunghe che misuro, vale la legge proposta a giugno da Lord Rayleigh: la deflessione cresce in linea retta con la temperatura del corpo nero, fino alle temperature più alte che raggiungo. Una legge che tende a un valore limite, come quella di Wien, lì non può valere."
   },
-  "ch01.ladder.askBy": "Rubens a Planck, ottobre 1900 (racconto di Hettner, 1922)"
+  "ch01.ladder.askBy": "Rubens a Planck, ottobre 1900 (racconto di Hettner, 1922)",
+  "ch01.predict.axis": {
+    "explorer": "Scaldi il corpo nero da {reference} a {temperature} °C. Il segnale della termopila a {reference} °C vale uno: quanto varrà a {temperature} °C?",
+    "enthusiast": "Scaldi il corpo nero da {reference} a {temperature} °C. Il segnale della termopila a {reference} °C vale uno: quanto varrà a {temperature} °C?",
+    "researcher": "Scaldi il corpo nero da {reference} a {temperature} °C. Nella banda dei raggi residui del salgemma, la deflessione del galvanometro segue la differenza fra la radiazione del corpo nero e quella del diaframma ad acqua a {room} °C. Come nelle figure di Rubens e Kurlbaum, vale uno a {reference} °C: quanto varrà a {temperature} °C?"
+  }
 }
