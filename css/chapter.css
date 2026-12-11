@@ -185,7 +185,8 @@
   text-align: left;
 }
 
-.chapter-choice .chart-thumb {
+.chapter-choice .chart-thumb,
+.chapter-card .chart-thumb {
   max-width: none;
   width: 100%;
   align-self: center;

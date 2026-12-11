@@ -12,7 +12,7 @@ export const COLOURS = Object.freeze({
   black: 0x111111,
   metal: 0x8c8f94,
   table: 0xa27b5c,
-  case: 0x4a5560,
+  case: 0x7a8696,
   crystal: 0xe9eef2,
   mirror: 0xc9ccd1,
 });

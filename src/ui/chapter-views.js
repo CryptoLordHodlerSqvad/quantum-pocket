@@ -3,12 +3,11 @@ import { lawCurve } from '../chapters/ch01.js';
 import { moreButton } from './more.js';
 
 const THUMB = {
-  width: 160,
-  height: 100,
+  width: 320,
+  height: 120,
   y: [0, 1.8],
   margin: { left: 4, right: 4, top: 8, bottom: 4 },
 };
-const CHOICE_THUMB = { ...THUMB, width: 320, height: 120 };
 
 export function element(doc, tag, id, className) {
   const node = doc.createElement(tag);
@@ -49,7 +48,7 @@ export function curveData(experiment, lawName, temperatures) {
   }));
 }
 
-function curveThumb(doc, chapter, hypothesis, size = THUMB) {
+function curveThumb(doc, chapter, hypothesis, size) {
   const { experiment } = chapter;
   const temperatures = experiment.temperatures;
   const chart = createChart({
@@ -76,7 +75,7 @@ function hypothesisCard(context, hypothesis) {
   body.textContent = t(hypothesis.key, { params });
   const source = element(doc, 'p', null, 'chapter-source');
   source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
-  card.append(title, body, curveThumb(doc, chapter, hypothesis), source);
+  card.append(title, body, curveThumb(doc, chapter, hypothesis, THUMB), source);
   if (discarded) {
     const stamp = element(doc, 'p', null, 'chapter-stamp');
     stamp.textContent = t('chapter.notHolds');
@@ -92,7 +91,7 @@ function choiceButton(context, choice) {
   node.type = 'button';
   node.dataset.choice = choice.id;
   const hypothesis = chapter.hypotheses.find((h) => h.id === choice.hypothesis);
-  if (hypothesis) node.append(curveThumb(doc, chapter, hypothesis, CHOICE_THUMB));
+  if (hypothesis) node.append(curveThumb(doc, chapter, hypothesis, THUMB));
   const label = element(doc, 'span');
   label.textContent = text(t, choice);
   node.append(label);
