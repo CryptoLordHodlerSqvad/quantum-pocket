@@ -44,6 +44,9 @@ export function createDepthPicker({
   panel.setAttribute('aria-modal', 'true');
   panel.hidden = true;
   doc.getElementById('app').append(panel);
+  settings.watchMotion?.(() => {
+    if (!panel.hidden) refocus(panel.contains(doc.activeElement) ? doc.activeElement.id : '');
+  });
 
   function labelNode() {
     label.textContent = t(`depth.${currentDepth()}`);
@@ -68,7 +71,7 @@ export function createDepthPicker({
 
   function refocus(id) {
     panel.replaceChildren(panelContent());
-    panel.querySelector('#' + id)?.focus();
+    if (id) panel.querySelector('#' + id)?.focus();
   }
 
   function card(depth) {

@@ -3,6 +3,7 @@ const REDUCE_QUERY = '(prefers-reduced-motion: reduce)';
 export function createMotion({ doc, win, forced }) {
   const media = typeof win.matchMedia === 'function' ? win.matchMedia(REDUCE_QUERY) : null;
   let forcedMode = forced;
+  const watchers = new Set();
 
   function system() {
     return media ? media.matches === true : false;
@@ -25,10 +26,19 @@ export function createMotion({ doc, win, forced }) {
     apply();
   }
 
-  apply();
-  if (media && typeof media.addEventListener === 'function') {
-    media.addEventListener('change', apply);
+  function changed() {
+    apply();
+    for (const watcher of watchers) watcher();
   }
 
-  return Object.freeze({ system, reduced, set });
+  function watch(fn) {
+    watchers.add(fn);
+  }
+
+  apply();
+  if (media && typeof media.addEventListener === 'function') {
+    media.addEventListener('change', changed);
+  }
+
+  return Object.freeze({ system, reduced, set, watch });
 }

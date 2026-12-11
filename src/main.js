@@ -69,6 +69,7 @@ async function start() {
     chooseSound,
     motionReduced: () => motion.reduced(),
     motionSystem: () => motion.system(),
+    watchMotion: (fn) => motion.watch(fn),
     chooseMotion,
     lang: () => lang,
     chooseLang,
