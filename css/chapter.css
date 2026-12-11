@@ -100,12 +100,6 @@
   fill: var(--text, #000);
 }
 
-.chart-reference {
-  stroke: #999;
-  stroke-width: 1;
-  stroke-dasharray: 4 3;
-}
-
 .chart-point circle {
   fill: var(--text, #000);
 }

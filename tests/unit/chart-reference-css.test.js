@@ -25,3 +25,8 @@ test('the reference line at 1 is a faint solid line', () => {
 test('the prediction stays the only dashed grey line', () => {
   assert.ok(ruleBody(themeCss, '.curve-ghost').includes('stroke-dasharray: 6 4'));
 });
+
+test('chapter.css has no chart-reference rule overriding theme.css', async () => {
+  const chapterCss = await readFile(new URL('css/chapter.css', root), 'utf8');
+  assert.ok(!chapterCss.includes('.chart-reference'));
+});
