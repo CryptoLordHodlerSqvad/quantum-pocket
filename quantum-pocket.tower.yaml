@@ -111,7 +111,7 @@ layers:
         label: Taccuino
         runtime: telefono
         status: planned
-        description: "#34: gli aneddoti del capitolo si sbloccano giocando (entrando in una tappa o al verdetto di un'ipotesi, campo at in data/chapters/ch01.json) e si leggono in un foglio a metà altezza aperto dal bottone «Taccuino»: sbloccati con fonte, silhouette dei mancanti con la tappa. Sbloccati e visti nel campo notebook del salvataggio, fuori dallo snapshot."
+        description: "Aneddoti del capitolo sbloccati giocando (campo at di data/chapters/ch01.json: tappa o verdetto di un'ipotesi), letti in un foglio a metà altezza con fonte e silhouette dei mancanti (#34). Al ripristino (#183) arrivano come nuove le pagine dei momenti già superati (passedBy), anche dai salvataggi senza notebook. Trovati e visti nel campo notebook del salvataggio."
         files:
           - { path: src/game/notebook.js, optional: true }
           - { path: src/ui/notebook.js, optional: true }
