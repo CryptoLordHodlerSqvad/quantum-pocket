@@ -1,4 +1,5 @@
 export async function centre(page, selector) {
+  await page.locator(selector).evaluate((el) => el.scrollIntoView({ block: 'nearest' }));
   const box = await page.locator(selector).boundingBox();
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 }
