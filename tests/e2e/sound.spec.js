@@ -37,11 +37,11 @@ test('the sound switch in the depth panel persists after reload', async ({ page 
   await page.tap('#depth-label');
   await expect(page.locator('#depth-panel')).toBeVisible();
   await page.tap('#sound-toggle');
-  await expect(page.locator('#sound-toggle')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#sound-toggle')).toHaveAttribute('aria-checked', 'false');
 
   await page.reload();
   await openChapter(page);
   await page.tap('#depth-label');
-  await expect(page.locator('#sound-toggle')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#sound-toggle')).toHaveAttribute('aria-checked', 'false');
   expectNoConsoleErrors(errors);
 });

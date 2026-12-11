@@ -1,0 +1,57 @@
+#chapter .chapter-header h1 {
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+
+#chapter {
+  scroll-padding-bottom: 120px;
+}
+
+.chapter-band {
+  position: sticky;
+  bottom: calc(-12px - env(safe-area-inset-bottom));
+  z-index: 1;
+  margin: 16px calc(-1 * max(16px, env(safe-area-inset-right))) calc(-12px - env(safe-area-inset-bottom)) calc(-1 * max(16px, env(safe-area-inset-left)));
+  padding: 12px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.chapter-band:has(> [hidden]) {
+  display: none;
+}
+
+.chapter-band #chapter-action {
+  margin-top: 0;
+}
+
+.chapter-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.chapter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapter-bar #chapter-step {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.chapter-nav > button,
+.chapter-bar > button {
+  flex: 0 0 auto;
+}
+
+#chapter-back::before {
+  content: '‹';
+  content: '‹' / '';
+  margin-right: 6px;
+}

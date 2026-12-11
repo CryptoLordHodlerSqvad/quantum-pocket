@@ -1,4 +1,7 @@
+import { enablePressedState } from './press.js';
+
 export function createShell(doc) {
+  enablePressedState(doc);
   const canvas = doc.getElementById('scene');
   const button = doc.getElementById('main-action');
 

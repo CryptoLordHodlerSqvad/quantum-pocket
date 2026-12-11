@@ -41,9 +41,11 @@ layers:
         label: Introduzione
         runtime: telefono
         status: planned
-        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json."
+        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json. #194: testata in tre righe fisse (‹ Indietro e Taccuino; titolo; tappa e profondità), ogni tappa riparte dall'alto, azione in una fascia fissa in basso."
         files:
           - { path: src/ui/chapter-screen.js, optional: true }
+          - { path: src/ui/chapter-header.js, optional: true }
+          - { path: css/chapter-header.css, optional: true }
       - id: problema
         type: process
         label: Il problema
@@ -132,12 +134,13 @@ layers:
         label: Impostazioni
         runtime: telefono
         status: planned
-        description: "#25. Sezione «Impostazioni» in fondo al foglio della profondità: suono, «Riduci il movimento», lingua (Italiano | English), la lingua anche in cima al guscio. Movimento: data-motion=reduce su <html> se il telefono lo chiede o l'interruttore lo forza, il CSS spegne le animazioni da lì. Lingua: salvata, si esce al guscio con resume e si ricarica; il capitolo riapre alla stessa tappa."
+        description: "#25. Impostazioni in fondo al foglio della profondità: suono, movimento, lingua (anche in cima al guscio). Movimento: data-motion=reduce su <html> se lo chiede il telefono o l'interruttore. Lingua: salvata, si ricarica e il capitolo riapre alla stessa tappa. "
         files:
           - { path: src/ui/settings-controls.js, optional: true }
           - { path: src/ui/motion.js, optional: true }
           - { path: src/ui/depth-picker.js, optional: true }
           - { path: css/settings.css, optional: true }
+          - { path: css/switch.css, optional: true }
     edges:
       - mappa -> intro
       - intro -> problema

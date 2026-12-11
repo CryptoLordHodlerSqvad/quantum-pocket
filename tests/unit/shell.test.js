@@ -7,7 +7,14 @@ function fakeDocument() {
     scene: { id: 'scene' },
     'main-action': { id: 'main-action', hidden: true, textContent: '', onclick: 'unset' },
   };
-  return { getElementById: (id) => elements[id] };
+  const calls = [];
+  return {
+    getElementById: (id) => elements[id],
+    addEventListener(type, fn, options) {
+      calls.push({ type, options });
+    },
+    calls,
+  };
 }
 
 test('shell starts with no main action when the button is hidden', () => {

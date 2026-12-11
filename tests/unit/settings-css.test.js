@@ -13,7 +13,7 @@ function ruleBody(css, selector) {
 }
 
 test('a pressed switch is filled with the accent, not only outlined', () => {
-  const body = ruleBody(settingsCss, "#motion-toggle[aria-pressed='true']");
+  const body = ruleBody(settingsCss, ".lang-pair [aria-pressed='true']");
   assert.ok(body.includes('background: var(--accent)'));
   assert.ok(body.includes('color: var(--bg)'));
 });
