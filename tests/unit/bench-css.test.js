@@ -34,9 +34,9 @@ test('#bench-status is visually hidden with clip-path but kept for screen reader
   assert.ok(body.includes('position: absolute'));
 });
 
-test('.bench-stage has a 160px floor and anchors the absolute canvas', () => {
+test('.bench-stage has a 240px floor and anchors the absolute canvas', () => {
   const body = ruleBody(benchCss, '.bench-stage');
-  assert.ok(body.includes('min-height: max(160px, 24svh)'));
+  assert.ok(body.includes('min-height: max(240px, 26svh)'));
   assert.ok(body.includes('position: relative'));
   assert.ok(ruleBody(benchCss, '.bench-stage #scene').includes('position: absolute'));
 });

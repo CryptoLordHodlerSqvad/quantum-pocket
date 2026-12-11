@@ -9,7 +9,7 @@ import {
 } from 'three';
 import { buildCavity, buildTable } from './bench-models.js';
 import { buildDetector } from './bench-detector.js';
-import { VIEW_PITCH, VIEW_YAW, fitToView, placeLooks } from './bench-layout.js';
+import { VIEW_PITCH, VIEW_YAW, frameView, placeLooks } from './bench-layout.js';
 import { createTracker } from './tracker.js';
 
 const GHOST_COLOUR = 0x9a9a9a;
@@ -20,33 +20,41 @@ function forEachMesh(object, callback) {
   });
 }
 
-function benchBounds(group) {
-  group.updateMatrixWorld(true);
-  const box = new Box3().setFromObject(group);
-  const centre = box.getCenter(new Vector3());
+function boxCorners(box) {
   const corners = [];
   for (const x of [box.min.x, box.max.x]) {
     for (const y of [box.min.y, box.max.y]) {
       for (const z of [box.min.z, box.max.z]) {
-        corners.push([x - centre.x, y - centre.y, z - centre.z]);
+        corners.push(new Vector3(x, y, z));
       }
     }
   }
+  return corners;
+}
+
+function rotatedBounds(group, local) {
+  group.rotation.x = VIEW_PITCH;
+  group.rotation.y = VIEW_YAW;
+  group.updateMatrixWorld(true);
+  const points = boxCorners(local).map((point) => point.applyMatrix4(group.matrixWorld));
+  const centre = points
+    .reduce((sum, point) => sum.add(point), new Vector3())
+    .divideScalar(points.length);
+  const corners = points.map((p) => [p.x - centre.x, p.y - centre.y, p.z - centre.z]);
   return { centre, corners };
 }
 
 function build(scene) {
   const tracker = createTracker();
   const group = new Group();
-  group.rotation.x = VIEW_PITCH;
-  group.rotation.y = VIEW_YAW;
   const cavity = buildCavity(tracker.track);
   const detector = buildDetector(tracker.track);
   const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
   const sun = new DirectionalLight(0xffffff, 1.5);
   sun.position.set(2, 3, 4);
   group.add(buildTable(tracker.track), cavity, detector, hemisphere, sun);
-  const { centre, corners } = benchBounds(group);
+  const local = new Box3().setFromObject(group, true);
+  const { centre, corners } = rotatedBounds(group, local);
   return {
     tracker,
     group,
@@ -91,9 +99,10 @@ export function createBenchScene({ scene, requestRender }) {
 
   function fit(aspect, halfHeight, distance) {
     if (!session) return;
-    const s = fitToView(session.corners, { aspect, halfHeight, distance });
-    session.group.scale.setScalar(s);
-    session.group.position.copy(session.centre).multiplyScalar(-s);
+    const { scale, offset } = frameView(session.corners, { aspect, halfHeight, distance });
+    const { centre, group } = session;
+    group.scale.setScalar(scale);
+    group.position.set(-centre.x * scale + offset[0], -centre.y * scale + offset[1], -centre.z * scale);
     requestRender();
   }
 
