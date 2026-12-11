@@ -93,8 +93,23 @@
     "researcher": "Già nel 1898 Beckmann, dottorando a Tubinga, aveva visto che con i raggi della fluorite la legge di Wien tornava solo quasi raddoppiandone una costante. Ma si fermava a circa {tmax} °C: troppo poco per decidere."
   },
   "ch01.anecdote.rockSaltPlate": {
-    "explorer": "A {temperature} °C quasi {impurity} parti su cento del segnale del salgemma sono calore di altre lunghezze d'onda. Lo misurano con una lastra di salgemma, che blocca la banda giusta e lascia passare quel calore.",
-    "enthusiast": "A {temperature} °C quasi {impurity} parti su cento del segnale del salgemma sono calore di altre lunghezze d'onda. Lo misurano con una lastra di salgemma, che blocca la banda giusta e lascia passare quel calore.",
-    "researcher": "A {temperature} °C quasi {impurity} parti su cento del segnale del salgemma sono calore di altre lunghezze d'onda. Lo misurano con una lastra di salgemma, che blocca la banda giusta e lascia passare quel calore."
+    "explorer": "Il salgemma manda al rivelatore solo una banda di infrarosso, ma passa altro calore: a {temperature} °C quasi {impurity} parti su cento del segnale. Per sottrarlo usano una lastra di salgemma: ferma la banda e lascia passare solo il resto.",
+    "enthusiast": "I raggi residui del salgemma, a {wavelength} micrometri, non sono puri: resta calore di altre lunghezze d'onda, che cresce con la temperatura molto più in fretta del segnale. A {temperature} °C è quasi {impurity} parti su cento. Lo misurano con una lastra di salgemma davanti al rivelatore: assorbe tutti i raggi residui e lascia passare il {transmitted} per cento dell'impurità.",
+    "researcher": "Il calore di altre lunghezze d'onda che sopravvive alle riflessioni cresce come la quarta potenza della temperatura, il segnale a {wavelength} micrometri come la temperatura: il peso relativo va come il cubo e a {temperature} °C arriva quasi a {impurity} parti su cento. Rubens e Kurlbaum lo misurano con una lastra di salgemma davanti alla termopila, che assorbe del tutto i raggi residui e trasmette il {transmitted} per cento dell'impurità. Lo stesso cristallo che li riflette non li lascia passare."
+  },
+  "ch01.anecdote.wienNecessary": {
+    "explorer": "Il {day} ottobre 1900, presentando la sua nuova formula, Planck fa subito un'ammissione: proprio davanti a quella Società aveva sostenuto che la legge di Wien dovesse essere «necessariamente vera».",
+    "enthusiast": "Il {day} ottobre 1900, presentando la sua nuova formula, Planck fa subito un'ammissione: proprio davanti a quella Società aveva sostenuto che la legge di Wien dovesse essere «necessariamente vera».",
+    "researcher": "Il {day} ottobre 1900, presentando la sua nuova formula, Planck fa subito un'ammissione: proprio davanti a quella Società aveva sostenuto che la legge di Wien dovesse essere «necessariamente vera». Nel 1899 l'aveva ricavata lui stesso, dalla teoria elettromagnetica dei risonatori e da una sua definizione dell'entropia."
+  },
+  "ch01.anecdote.rubensVisit": {
+    "explorer": "Lo racconta Hettner nel 1922: il {day} ottobre 1900 Rubens dice a Planck che per le onde più lunghe che ha misurato vale la legge proposta da poco da Lord Rayleigh. La sera stessa Planck trova la sua formula.",
+    "enthusiast": "Lo racconta Hettner nel 1922: il {day} ottobre 1900 Rubens dice a Planck che per le onde più lunghe che ha misurato vale la legge proposta da poco da Lord Rayleigh, cioè che lì il segnale cresce in proporzione alla temperatura. La sera stessa Planck trova la sua formula.",
+    "researcher": "Lo racconta Hettner nel 1922: il {day} ottobre 1900 Rubens dice a Planck che per le onde più lunghe che ha misurato vale la legge proposta da poco da Lord Rayleigh, cioè che lì il segnale cresce in proporzione alla temperatura. La sera stessa Planck trova la sua formula. Uno o due giorni dopo Rubens gli conferma che la formula segue le misure."
+  },
+  "ch01.anecdote.electronCharge": {
+    "explorer": "Dalle costanti della sua formula Planck ricava anche la carica dell'elettrone: circa {planck} per cento sotto il valore di oggi. Due anni prima la misura di J. J. Thomson era {thomson} per cento sopra.",
+    "enthusiast": "Dalle costanti della sua formula Planck ricava anche la carica dell'elettrone: circa {planck} per cento sotto il valore di oggi. Due anni prima la misura di J. J. Thomson era {thomson} per cento sopra. Ne ricava anche il numero di Avogadro, cioè quante particelle ci sono in una mole. Secondo lo storico Martin Klein quasi nessuno ci fa caso: i manuali continuano a stampare stime più rozze.",
+    "researcher": "Dalla costante di Boltzmann, con la costante dei gas e quella di Faraday, Planck ricava il numero di Avogadro e la carica elementare, circa {planck} per cento sotto il valore di oggi. Le misure dirette che cita vanno da {richarz} per cento sotto (Richarz) a {thomson} per cento sopra (J. J. Thomson, 1898). Secondo Klein i contemporanei non ci fanno caso: il primo sperimentale a citare il valore di Planck sembra Rutherford, nel 1908, che con Geiger ottiene quasi lo stesso numero dalla carica delle particelle alfa."
   }
 }

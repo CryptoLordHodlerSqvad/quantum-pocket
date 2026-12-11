@@ -1,4 +1,4 @@
-import { stepOf } from '../state/progress.js';
+import { STAGES, resumeStage, stepOf } from '../state/progress.js';
 
 export function momentOf(anecdote) {
   return anecdote.at ?? 'history';
@@ -16,6 +16,25 @@ function isUnlockedAt(anecdote, stage, hypothesis) {
 export function unlockedBy(chapter, stage, hypothesis) {
   return chapter.anecdotes
     .filter((anecdote) => isUnlockedAt(anecdote, stage, hypothesis))
+    .map((anecdote) => pageId(chapter.id, anecdote));
+}
+
+function isPassed(anecdote, snapshot) {
+  const current = STAGES.indexOf(resumeStage(snapshot.stage));
+  const verdict = STAGES.indexOf('verdict');
+  const tried = snapshot.tried ?? [];
+  const bench = STAGES.indexOf('bench');
+  const moment = STAGES.indexOf(momentOf(anecdote));
+  if (moment !== verdict) {
+    const benchChosen = typeof snapshot.hypothesis === 'string' && current < bench && moment <= bench;
+    return moment < current || (tried.length > 0 && moment < verdict) || benchChosen;
+  }
+  return tried.includes(anecdote.hypothesis) || (current > verdict && anecdote.hypothesis === snapshot.hypothesis);
+}
+
+export function passedBy(chapter, snapshot) {
+  return chapter.anecdotes
+    .filter((anecdote) => isPassed(anecdote, snapshot))
     .map((anecdote) => pageId(chapter.id, anecdote));
 }
 

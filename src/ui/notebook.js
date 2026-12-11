@@ -1,4 +1,4 @@
-import { unlockedBy, pages } from '../game/notebook.js';
+import { unlockedBy, passedBy, pages } from '../game/notebook.js';
 import { element } from './chapter-views.js';
 
 const HIDDEN_STAGES = new Set(['hypotheses', 'predict', 'nature']);
@@ -118,10 +118,16 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   });
   refresh();
 
+  function restore(snapshot) {
+    notebook.unlock(passedBy(chapter, snapshot));
+    refresh();
+  }
+
   return {
     button,
     live,
     sync,
+    restore,
     open,
     close,
     state: () => ({ ...notebook.data(), open: !panel.hidden, hasNew: notebook.hasNew() }),

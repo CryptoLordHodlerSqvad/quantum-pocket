@@ -48,7 +48,7 @@ test('the first page is found on entering', async ({ page }) => {
   const { params } = chapter.anecdotes.find((item) => item.id === 'beckmann');
   const expected = texts['ch01.anecdote.beckmann'].explorer.replace(/\{(\w+)\}/g, (_, name) => String(params[name]));
   await expect(found).toContainText(expected);
-  await expect(page.locator('.notebook-silhouette')).toHaveCount(4);
+  await expect(page.locator('.notebook-silhouette')).toHaveCount(7);
   const opened = (await screen(page)).notebook;
   expect(opened.open).toBe(true);
   expect(opened.hasNew).toBe(false);
@@ -101,7 +101,7 @@ test('a verdict unlocks its page and it survives a reload', async ({ page }) => 
   await page.reload();
   await page.tap('#chapter-entry');
   await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
-  expect((await screen(page)).notebook.found).toEqual(['ch01/beckmann', 'ch01/rock-salt-plate', 'ch01/infinity']);
+  expect((await screen(page)).notebook.found).toEqual(['ch01/beckmann', 'ch01/rock-salt-plate', 'ch01/infinity', 'ch01/wien-necessary']);
   await expect(page.locator('#notebook-open')).toBeHidden();
   expectNoConsoleErrors(errors);
 });
@@ -123,6 +123,6 @@ test('an old save without notebook still resumes', async ({ page }) => {
 
   const resumed = await screen(page);
   expect(resumed.stage).toBe('bench');
-  expect(resumed.notebook.found).toEqual(['ch01/rock-salt-plate']);
+  expect(resumed.notebook.found).toEqual(['ch01/beckmann', 'ch01/rock-salt-plate']);
   expectNoConsoleErrors(errors);
 });

@@ -129,7 +129,9 @@
       "key": "ch01.anecdote.rockSaltPlate",
       "params": {
         "temperature": 1474,
-        "impurity": 8
+        "impurity": 8,
+        "transmitted": 90,
+        "wavelength": 51.2
       },
       "source": "Rubens & Kurlbaum, ApJ 14, 341 (1901)",
       "grade": "documented",
@@ -150,6 +152,19 @@
       "hypothesis": "wien"
     },
     {
+      "id": "wien-necessary",
+      "key": "ch01.anecdote.wienNecessary",
+      "params": {
+        "day": 19
+      },
+      "source": "Planck, Verh. DPG 2, 202 (1900); Rubens & Kurlbaum, ApJ 14, 335 (1901)",
+      "grade": "documented",
+      "translation": true,
+      "note": "second sentence, Kangro 1972 p. 35",
+      "at": "verdict",
+      "hypothesis": "wien"
+    },
+    {
       "id": "same-session",
       "key": "ch01.anecdote.sameSession",
       "params": {
@@ -160,6 +175,29 @@
       "note": "first sentence of the paper, Kangro 1972 p. 35",
       "at": "verdict",
       "hypothesis": "planck"
+    },
+    {
+      "id": "rubens-visit",
+      "key": "ch01.anecdote.rubensVisit",
+      "params": {
+        "day": 7
+      },
+      "source": "Hettner, Naturwiss. 10, 1036 (1922), in Kangro 1972, pp. 46-47",
+      "grade": "told",
+      "at": "explore"
+    },
+    {
+      "id": "electron-charge",
+      "key": "ch01.anecdote.electronCharge",
+      "params": {
+        "planck": 2,
+        "thomson": 35,
+        "richarz": 73
+      },
+      "source": "Planck, Verh. DPG 2, 237-245 (1900), Kangro 1972 pp. 44-45; J. J. Thomson, Phil. Mag. 46, 528 (1898); M. Klein, Physics Today 19(11), 28 (1966)",
+      "grade": "documented",
+      "note": "e = 4.69e-10 esu against 4.803e-10 today (-2.4%); Thomson 6.5e-10 (+35%), Richarz 1.29e-10 (-73%)",
+      "at": "history"
     },
     {
       "id": "despair",
