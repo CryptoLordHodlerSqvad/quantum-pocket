@@ -94,7 +94,7 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
     const params = explainParams();
     const explain = textNode(doc, 'p', t('ch01.explore.explain', { params }), 'explore-explain');
     const more = moreButton({ doc, t, paragraph: explain, key: 'ch01.explore.explain', params, depth: depth() });
-    const colourNote = `${t('explore.colourLimit')} ${t('explore.measured', { params: { tmax: explore.measured.tmax } })}`;
+    const colourNote = `${t('explore.colourLimit')} ${t('ch01.explore.measured', { params: { tmax: explore.measured.tmax } })}`;
     root.append(
       box,
       strip.element,

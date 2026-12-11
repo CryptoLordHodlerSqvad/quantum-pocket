@@ -38,6 +38,7 @@ test('explore: the 3D cavity sits in the top two thirds at 360×640', async ({ p
   expect(hole.top).toBeGreaterThanOrEqual(box.y);
   expect(hole.right).toBeLessThanOrEqual(box.x + box.width);
   expect(hole.bottom).toBeLessThanOrEqual(box.y + box.height);
+  await expect(page.locator('.explore-colour-note')).toContainText(/1[.,\s ]?747/);
 
   await expectStaticFrame(page);
 
