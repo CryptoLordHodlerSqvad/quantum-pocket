@@ -73,6 +73,8 @@ test('history: the prediction survives a reload', async ({ page }) => {
 
   await page.reload();
   await page.tap('#chapter-entry');
+  await expectStage(page, 'explore');
+  await page.tap('#chapter-action');
   await expectStage(page, 'history');
   await expect(page.locator('#chapter-your-prediction')).toBeVisible();
   expectNoConsoleErrors(errors);
