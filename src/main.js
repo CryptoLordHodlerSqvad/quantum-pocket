@@ -20,7 +20,6 @@ import { createChapterScreen } from './ui/chapter-screen.js';
 import { loadChapter } from './chapters/loader.js';
 import { tryCreateRenderer } from './render/renderer.js';
 
-const CAMERA_DISTANCE = 3;
 const DEFAULT_SEED = 1;
 const MAX_SEED = 4294967295;
 const CHAPTER = 'ch01';
@@ -30,7 +29,6 @@ trackButtonHeight(document.getElementById('main-action'), document.documentEleme
 if (navigator.webdriver) useManualTime();
 
 const gl = tryCreateRenderer(shell.canvas);
-if (gl) gl.camera.position.z = CAMERA_DISTANCE;
 
 const seed = seedFrom(location.search);
 const storage = safeStorage();

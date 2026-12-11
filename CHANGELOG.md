@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Changed
 
+- Explore: the black body is a smooth cylindrical furnace (longer, 96 segments, lit from the left so its side reads on the dark theme), with less perspective from one camera for the whole game (FOV 30 at distance 4.64, same framing) and a balanced margin under it; the hole stays at least 56 px (#246).
 - Home: the bottom button starts, resumes or explores the chapter (it was the orbital lab); Orbitals and Qubit sit in a Labs row above it; the title and one button for the other language replace the Italiano/English pair; no more empty third of the screen; the card fits its content and the current stage is visible on the light theme (#248, #247).
 
 ### Fixed

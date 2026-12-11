@@ -124,8 +124,9 @@ Prediction form chapter by chapter. All **[physics]**.
   with two nodes", "Make the two detectors' counts flat", "Get S above 2.7"). Each is recognised by itself when the
   player gets there.
 - Button: **How it went**, always visible; challenges do not block it.
-- Chapter 1 (#33, physics reviewer and designer 11/12/2026): an **ideal** black body. A short dark-grey cavity seen at
-  yaw 25° and pitch 10°; its hole is a flat uniform disc in the colour of the temperature (Charity table, chromaticity
+- Chapter 1 (#33, physics reviewer and designer 11/12/2026): an **ideal** black body. A smooth dark-grey cylindrical furnace (radius 0.7,
+  length 2.0, stylised: Lummer and Kurlbaum's 1901 PTR heater was ten times longer than wide) seen at yaw 18° and pitch 10°, lit from the
+  left so its side reads on both themes; its hole is a flat uniform disc in the colour of the temperature (Charity table, chromaticity
   only), drawn without lighting or tone mapping: colour, not brightness. No glow, no light from the hole, no flicker,
   no drawn waves, no gestures in the first slice; a frame is drawn only when the temperature changes. Inside the box,
   top left: "Ideal black body at T K" and "Colour, not brightness". Below the box a 44 px strip with the open challenge
