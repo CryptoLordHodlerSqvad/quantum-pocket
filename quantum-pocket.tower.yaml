@@ -122,10 +122,13 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo in 3D (atomo, orbitale, fascio, spettro) con i parametri da cambiare, come negli spunti di James: al massimo tre cursori visibili, tre sfide facoltative. #143 (cap. 1, SVG): spettro u_λ riscalato sul picco di Planck con il fattore (T/1000)⁵, Wien tratteggiata, Rayleigh-Jeans «come la vedremmo oggi», colore del corpo nero dalla tabella di Charity, tre sfide."
+        description: "L'oggetto del capitolo in 3D con al massimo tre cursori e tre sfide facoltative. Cap. 1 (#143, #33): cavità ideale con il foro del colore colourAt(T), colore e non luminosità, sullo stesso canvas del banco; sotto, striscia della sfida e riga − cursore +; spettro SVG, nota e sfide sotto la piega. Senza WebGL un disco CSS. Dettagli in docs/design.md, Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
+          - { path: src/ui/explore-stage.js, optional: true }
+          - { path: src/ui/explore-strip.js, optional: true }
+          - { path: src/render/explore-scene.js, optional: true }
           - { path: data/physics/blackbody-colors.json, optional: true }
       - id: storia-vera
         type: output

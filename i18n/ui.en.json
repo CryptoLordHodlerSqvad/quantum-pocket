@@ -70,7 +70,7 @@
   "action.explore": "Explore",
   "explore.colder": "Colder",
   "explore.hotter": "Hotter",
-  "explore.temperature": "Black body at {value} K",
+  "explore.temperature": "Ideal black body at {value} K",
   "explore.axisX": "Wavelength in μm",
   "explore.axisY": "Relative to the peak",
   "explore.planck": "Planck",
@@ -134,5 +134,10 @@
   "predict.more": "More",
   "predict.valueText": "{value} times the signal at {reference} °C",
   "chapter.ghostMark": "Your prediction: {value} times",
-  "chapter.predictionMark": "At {temperature} °C you predicted {value} times the signal at {reference} °C"
+  "chapter.predictionMark": "At {temperature} °C you predicted {value} times the signal at {reference} °C",
+  "explore.colourLimit": "Ideal black body: calculated colour, approximated for the screen.",
+  "explore.measured": "Rubens and Kurlbaum measured up to {tmax} K.",
+  "explore.challengeOf": "Challenge {n} of {total}: {text}",
+  "explore.challengeDone": "Done: {text}",
+  "explore.challengesAll": "All three challenges done"
 }
