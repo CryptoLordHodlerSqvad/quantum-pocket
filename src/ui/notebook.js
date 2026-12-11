@@ -59,6 +59,8 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   const count = element(doc, 'p', 'notebook-count');
   const head = element(doc, 'div', null, 'notebook-head');
   head.append(title, count);
+  const list = element(doc, 'div', null, 'notebook-list');
+  const foot = element(doc, 'div', null, 'notebook-foot');
   const closeButton = element(doc, 'button', 'notebook-close');
   closeButton.type = 'button';
   closeButton.textContent = t('action.close');
@@ -81,12 +83,14 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
       params: { found: list.filter((page) => page.found).length, total: list.length },
     });
     const items = list.map((page) => pageNode(doc, t, page));
-    panel.replaceChildren(head, ...items, closeButton);
+    list.replaceChildren(...items);
+    foot.replaceChildren(closeButton);
+    panel.replaceChildren(head, list, foot);
     panel.hidden = false;
     notebook.markSeen();
     refresh();
     title.focus({ preventScroll: true });
-    panel.scrollTop = fresh < 0 ? 0 : items[fresh].offsetTop - head.offsetHeight;
+    list.scrollTop = fresh < 0 ? 0 : items[fresh].offsetTop - list.offsetTop;
     onOpen();
   }
 
