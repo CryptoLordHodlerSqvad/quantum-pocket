@@ -7,7 +7,7 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
   element.className = 'bench-stage';
   element.setAttribute('aria-hidden', 'true');
 
-  const benchScene = createBenchScene({ scene, requestRender });
+  const benchScene = createBenchScene({ scene, camera, requestRender });
   const view = doc.defaultView;
   let shown = false;
   let observer = null;
@@ -85,6 +85,9 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
     element,
     show,
     hide,
-    state: () => benchScene.state(),
+    state: () => ({
+      ...benchScene.state(),
+      taps: shown ? benchScene.tapRects(element.getBoundingClientRect()) : {},
+    }),
   });
 }

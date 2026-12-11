@@ -11,6 +11,7 @@ import { buildCavity, buildTable } from './bench-models.js';
 import { buildDetector } from './bench-detector.js';
 import { VIEW_PITCH, VIEW_YAW, frameView, placeLooks } from './bench-layout.js';
 import { createTracker } from './tracker.js';
+import { ndcToScreen, padRect, rectOf } from './bench-pick.js';
 
 const GHOST_COLOUR = 0x9a9a9a;
 
@@ -67,7 +68,7 @@ function build(scene) {
   };
 }
 
-export function createBenchScene({ scene, requestRender }) {
+export function createBenchScene({ scene, camera, requestRender }) {
   let session = null;
   let slots = {};
   let places = [];
@@ -137,6 +138,20 @@ export function createBenchScene({ scene, requestRender }) {
     requestRender();
   }
 
+  function tapRects(frame) {
+    if (!session) return {};
+    session.group.updateMatrixWorld(true);
+    camera.updateMatrixWorld();
+    const rects = {};
+    for (const [place, target] of Object.entries(session.targets)) {
+      const corners = boxCorners(new Box3().setFromObject(target)).map((corner) =>
+        ndcToScreen(corner.project(camera).toArray(), frame),
+      );
+      rects[place] = padRect(rectOf(corners));
+    }
+    return rects;
+  }
+
   function state() {
     let meshes = 0;
     if (session) forEachMesh(session.group, () => (meshes += 1));
@@ -147,5 +162,5 @@ export function createBenchScene({ scene, requestRender }) {
     };
   }
 
-  return Object.freeze({ show, setSlots, fit, setBackground, setAccent, hide, state });
+  return Object.freeze({ show, setSlots, fit, setBackground, setAccent, hide, state, tapRects });
 }
