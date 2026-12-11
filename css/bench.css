@@ -1,27 +1,30 @@
-.chapter-bench { display: flex; flex-direction: column; gap: 12px; flex: 1 0 auto; padding-top: 16px; }
-.bench-body { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
-.bench-stage { position: relative; flex: 1 0 auto; min-height: max(240px, 26svh); overflow: hidden; background: var(--bg); }
+.chapter-bench { display: flex; flex-direction: column; gap: 8px; flex: 1 0 auto; padding-top: 0; }
+.bench-body { display: flex; flex-direction: column; gap: 8px; }
+.bench-stage { position: relative; flex: 0 0 auto; height: clamp(128px, 100svh - 512px, 320px); overflow: hidden; background: var(--bg); }
 .bench-stage #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bench-hint, .bench-status { font-size: var(--fs-s); color: var(--text-2); margin: 0; }
-#bench-status {
+#chapter .bench-hint { font-size: 15px; line-height: 1.3; min-height: 39px; margin: 0; }
+.bench-drawer-title, #bench-status {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
   white-space: nowrap; margin: 0;
 }
-.bench-drawer-title { margin: 0; }
 
 #bench-rail {
-  display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 12px;
+  display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 6px;
   border: 1px solid var(--line); border-radius: var(--radius);
 }
 #bench-rail li { flex: 1 1 140px; display: flex; }
 
 .bench-slot {
   position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  min-height: 112px; text-align: center; overflow-wrap: anywhere; gap: 2px;
+  height: 4.5rem; padding: 6px 8px; border-style: dashed; text-align: center; overflow-wrap: anywhere; gap: 2px;
   color: var(--text); border-color: var(--line); font-weight: 400;
 }
-.bench-slot-name { font-weight: 600; }
+.bench-slot-name { font-weight: 600; -webkit-line-clamp: 2; }
 .bench-slot-label { font-size: var(--fs-s); color: var(--text-2); }
+.bench-slot-name, .bench-tool-name { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.2; }
+.bench-tool-name { -webkit-line-clamp: 3; }
+.bench-tool.mounted .bench-tool-name { -webkit-line-clamp: 2; }
 .bench-slot.lit { border: 3px dashed var(--accent); color: var(--accent); }
 .bench-slot.lit::before {
   content: '+'; position: absolute; top: 2px; right: 6px; font-weight: 800; font-size: var(--fs-l); line-height: 1;
@@ -38,7 +41,7 @@
 
 #bench-drawer { display: flex; flex-wrap: wrap; gap: 8px; }
 .bench-tool {
-  flex: 1 1 140px; min-height: 112px; color: var(--text); border-color: var(--line); font-weight: 400; overflow-wrap: anywhere;
+  flex: 1 1 140px; height: 4.5rem; padding: 6px 8px; font-size: 15px; line-height: 1.2; color: var(--text); border-color: var(--line); font-weight: 400; overflow-wrap: anywhere;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }

@@ -79,3 +79,27 @@ test('no stylesheet uses prefers-reduced-motion and the theme uses the attribute
   const theme = await readFile(new URL('theme.css', cssDir), 'utf8');
   assert.ok(theme.includes(":root[data-motion='reduce'] #chapter .chapter-stamp"));
 });
+
+test('watchers run after a system change, with the attribute already updated', () => {
+  const { doc, win, media } = fakeEnv();
+  const motion = createMotion({ doc, win, forced: null });
+  const seen = [];
+  motion.watch(() => seen.push(doc.documentElement.dataset.motion));
+  media.matches = true;
+  media.listener();
+  assert.deepEqual(seen, ['reduce']);
+});
+
+test('watch adds no second listener to the media query', () => {
+  const { doc, win, media } = fakeEnv();
+  let changeListeners = 0;
+  const add = media.addEventListener;
+  media.addEventListener = (type, fn) => {
+    if (type === 'change') changeListeners += 1;
+    add(type, fn);
+  };
+  const motion = createMotion({ doc, win, forced: null });
+  motion.watch(() => {});
+  motion.watch(() => {});
+  assert.equal(changeListeners, 1);
+});

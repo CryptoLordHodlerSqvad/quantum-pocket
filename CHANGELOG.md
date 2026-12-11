@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Chapter 1 bench: places and instruments fit above the action band on a 360 px phone (shorter 3D view, compact places and tools); the not-ready label fits one line; the reduce-motion switch follows a phone setting changed while the panel is open (#197, #192).
 - Settings: sound and reduce motion are switches with a fixed label (role switch); a switch locked by the phone stays on, never faded. Chapter header in fixed rows (Back and Notebook on top), every stage starts at the top, the main action sits in a band at the bottom; pressed buttons show on iOS (#191, #193, #194).
 - Settings: choose Italiano or English from the shell or the depth panel; the change reloads the page and the chapter reopens at the same stage. "Reduce motion" switch, on by itself when the phone asks for it (#25).
 - Chapter 1 bench: the bench shows in 3D above the places, ghost until each instrument is mounted (#29, #169).
