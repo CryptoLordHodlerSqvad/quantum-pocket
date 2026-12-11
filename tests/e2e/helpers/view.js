@@ -38,13 +38,13 @@ export function toRect(box) {
 
 export async function emptyPoint(page) {
   const stage = toRect(await page.locator('.bench-stage').boundingBox());
-  const reset = await page.locator('.bench-reset').boundingBox();
+  const buttons = await page.locator('.bench-view-btn:visible').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; }));
   const { taps } = (await screen(page)).bench.scene;
   for (let y = stage.top + CLEAR_PX; y <= stage.bottom - CLEAR_PX; y += GRID_PX) {
     for (let x = stage.left + CLEAR_PX; x <= stage.right - CLEAR_PX; x += GRID_PX) {
-      const onReset = reset !== null && contains(toRect(reset), x, y, 0);
+      const onButton = buttons.some((rect) => contains(rect, x, y, CLEAR_PX));
       const onPlace = Object.values(taps).some((rect) => contains(rect, x, y, CLEAR_PX));
-      if (!onReset && !onPlace) return { x, y };
+      if (!onButton && !onPlace) return { x, y };
     }
   }
   throw new Error('no empty point on the bench stage');
