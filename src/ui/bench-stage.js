@@ -1,34 +1,60 @@
 import { createBenchScene } from '../render/bench-scene.js';
 import { pickPlace } from '../render/bench-pick.js';
 import { listenForTaps } from './bench-tap.js';
+import { listenForOrbit } from './bench-orbit.js';
+import { createStageView } from './bench-stage-view.js';
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
-export function createBenchStage({ doc, canvas, scene, camera, requestRender, places, onPick }) {
+export function createBenchStage({
+  doc,
+  canvas,
+  scene,
+  camera,
+  requestRender,
+  places,
+  onPick,
+  reducedMotion = () => false,
+  resetLabel = '',
+}) {
   const element = doc.createElement('div');
   element.className = 'bench-stage';
-  element.setAttribute('aria-hidden', 'true');
+  const reset = doc.createElement('button');
+  reset.type = 'button';
+  reset.className = 'bench-reset';
+  reset.textContent = resetLabel;
+  reset.hidden = true;
+  reset.addEventListener('click', () => stageView.goHome());
+  element.append(reset);
 
   const benchScene = createBenchScene({ scene, camera, requestRender });
-  const view = doc.defaultView;
+  const win = doc.defaultView;
+  const stageView = createStageView({ win, element, benchScene, reducedMotion, reset });
   let shown = false;
   let observer = null;
   let media = null;
   let stopTaps = null;
+  let stopOrbit = null;
   let litPlaces = [];
 
-  function tapAt(x, y) {
+  function tapAt(x, y, time) {
+    if (doc.elementFromPoint(x, y)?.closest('.bench-reset')) return;
     const rects = benchScene.tapRects(element.getBoundingClientRect());
     const place = pickPlace(rects, x, y, litPlaces);
-    if (place) onPick(place);
+    if (place) {
+      stageView.forgetTap();
+      onPick(place);
+    } else {
+      stageView.emptyTap(x, y, time);
+    }
   }
 
   function background() {
-    return view.getComputedStyle(element).backgroundColor;
+    return win.getComputedStyle(element).backgroundColor;
   }
 
   function accent() {
-    return view.getComputedStyle(element).getPropertyValue('--accent').trim();
+    return win.getComputedStyle(element).getPropertyValue('--accent').trim();
   }
 
   function aspect() {
@@ -50,20 +76,24 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
       benchScene.fit(aspect(), halfHeight(), camera.position.z);
       benchScene.setBackground(background());
       benchScene.setAccent(accent());
+      stageView.apply();
     });
     observer.observe(element);
-    media = view.matchMedia(DARK_QUERY);
+    media = win.matchMedia(DARK_QUERY);
     media.addEventListener('change', onColourSchemeChange);
     stopTaps = listenForTaps(element, tapAt);
+    stopOrbit = listenForOrbit(element, { onTurn: stageView.onTurn, onPinch: stageView.onPinch });
   }
 
   function stopObserving() {
     observer.disconnect();
     media.removeEventListener('change', onColourSchemeChange);
     stopTaps();
+    stopOrbit();
     observer = null;
     media = null;
     stopTaps = null;
+    stopOrbit = null;
   }
 
   function show(slots, lit = []) {
@@ -81,6 +111,7 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
         halfHeight: halfHeight(),
         distance: camera.position.z,
       });
+      stageView.setHome();
       startObserving();
       return;
     }
@@ -91,6 +122,7 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
     if (!shown) return;
     shown = false;
     litPlaces = [];
+    stageView.stop();
     benchScene.hide();
     stopObserving();
     doc.getElementById('app').prepend(canvas);
@@ -103,6 +135,7 @@ export function createBenchStage({ doc, canvas, scene, camera, requestRender, pl
     state: () => ({
       ...benchScene.state(),
       taps: shown ? benchScene.tapRects(element.getBoundingClientRect()) : {},
+      view: stageView.state(),
     }),
   });
 }
