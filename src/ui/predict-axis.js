@@ -76,7 +76,9 @@ export function createAxisPredict({ doc, t, chapter, depth, onPick }) {
     chart.guessFill.style.height = `${(100 * current) / axis.max}%`;
     readout.textContent = t('predict.times', { params: { value: formatted } });
     range.value = String(current);
-    range.setAttribute('aria-valuetext', t('predict.valueText', { params: { value: formatted, reference } }));
+    const valueText = t('predict.valueText', { params: { value: formatted, reference } });
+    range.setAttribute('aria-valuetext', valueText);
+    range.setAttribute('aria-label', valueText);
   };
 
   const less = button(doc, '−', () => set(current - step));

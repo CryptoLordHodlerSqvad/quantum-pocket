@@ -5,7 +5,7 @@ import { formatNumber } from '../i18n/format.js';
 import { moreButton } from './more.js';
 import { formatTimes } from './predict-axis.js';
 
-const MARK_HALF_SPAN = 50;
+const MARK_HALF_SPAN = 90;
 
 const NATURE_Y = [0, 1.8];
 const NATURE_Y_TICKS = [0, 0.5, 1, 1.5];
@@ -64,7 +64,7 @@ export function natureChart({ doc, t, chapter, chosen, ghost }) {
         { x: temperature - MARK_HALF_SPAN, y: value },
         { x: temperature + MARK_HALF_SPAN, y: value },
       ],
-      'curve-ghost',
+      'curve-ghost mark',
     );
   } else if (ghost && !sameCurve(chosen, ghost)) {
     chart.setCurve('ghost', curveData(experiment, ghost.formula, temperatures), 'curve-ghost');

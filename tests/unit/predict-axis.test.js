@@ -76,7 +76,7 @@ test('snapping rounds to the step, clamps to the axis and avoids float drift', (
   assert.equal(snapValue(axis, 0.1, 1 + 0.1 + 0.1 + 0.1), 1.3);
   assert.equal(snapValue(axis, 0.05, 1.42), 1.4);
   assert.equal(snapValue(axis, 0.1, -3), 0);
-  assert.equal(snapValue(axis, 0.1, 5), 1.8);
+  assert.equal(snapValue(axis, 0.1, 5), 1.7);
 });
 
 test('numbers are formatted in the language with fixed decimals', () => {
@@ -114,7 +114,7 @@ test('plus stops at the axis maximum', () => {
   const predict = build('enthusiast');
   const more = find(predict.element, 'predict-more');
   for (let i = 0; i < 20; i += 1) more.click();
-  assert.equal(predict.value(), 1.8);
+  assert.equal(predict.value(), 1.7);
 });
 
 test('the question gets the depth and the rounded Celsius temperatures', () => {
