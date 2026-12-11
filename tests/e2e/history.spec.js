@@ -47,7 +47,7 @@ test('history shows the prediction, the open problem and the next question', asy
   await expect(page.locator('#chapter-next')).toHaveText(texts['ch01.nextQuestion']);
   await expect(page.locator('#chapter-forward')).toBeDisabled();
   await expect(page.locator('.chapter-history')).toHaveCount(3);
-  await expect(page.locator('.chapter-anecdote')).toHaveCount(4);
+  await expect(page.locator('.chapter-anecdote')).toHaveCount(0);
   await expectNoAxeViolations(page);
   expectNoConsoleErrors(errors);
 });

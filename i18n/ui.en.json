@@ -60,7 +60,6 @@
   "chapter.notHolds": "Does not hold",
   "chapter.holds": "Holds",
   "chapter.gap": "At {temperature} °C measured {measured}, {name} predicts {predicted}.",
-  "chapter.anecdotes": "Curiosities",
   "chapter.source": "Source: {source}",
   "chapter.told": "A recollection, not a document",
   "chapter.translated": "Our translation",
