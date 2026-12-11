@@ -24,7 +24,7 @@ test('the old explore swatch rule is gone from chapter.css and theme.css', () =>
 
 test('the box is clamped to the viewport above the controls', () => {
   assert.ok(exploreCss.includes('#explore-box'));
-  assert.ok(exploreCss.includes('100svh - 408px'));
+  assert.ok(exploreCss.includes('100svh - 400px'));
 });
 
 test('the strip marks completion with a green border', () => {

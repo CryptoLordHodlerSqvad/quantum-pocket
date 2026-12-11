@@ -1,6 +1,6 @@
 #explore-box {
   position: relative;
-  height: clamp(200px, 100svh - 408px, 360px);
+  height: clamp(200px, 100svh - 400px, 360px);
   overflow: hidden;
   background: var(--bg);
   border: 1px solid var(--line);
@@ -57,7 +57,7 @@
 #explore-strip {
   box-sizing: border-box;
   min-height: 44px;
-  margin: 0 0 4px;
+  margin: 0 0 8px;
   padding: 6px 10px;
   display: flex;
   align-items: center;
@@ -84,9 +84,9 @@
   min-height: 48px;
 }
 
-.explore-marks { position: relative; height: 18px; margin: 0 56px; pointer-events: none; color: var(--text-2); }
+.explore-marks { position: relative; height: 18px; margin: -6px 56px -10px; pointer-events: none; color: var(--text-2); }
 .explore-mark { position: absolute; top: 0; left: calc(8px + (100% - 16px) * var(--f)); width: 18px; height: 18px; transform: translateX(-50%); z-index: 1; }
 .explore-mark[hidden] { display: none; }
 .explore-mark svg { display: block; }
-.explore-tick { position: absolute; left: 8px; top: 31px; width: 2px; height: 7px; background: currentColor; }
+.explore-tick { position: absolute; left: 8px; top: 20px; width: 2px; height: 6px; background: currentColor; }
 .explore-mark.near { color: var(--accent); }
