@@ -15,9 +15,9 @@ function ruleBody(css, selector) {
   return rule[1];
 }
 
-test('the predict bar is 112 px high with a grid of fill and label', () => {
+test('the predict bar is 92 px high with a grid of fill and label', () => {
   const body = ruleBody(predictCss, '.predict-bar');
-  assert.ok(body.includes('height: 112px'));
+  assert.ok(body.includes('height: 92px'));
   assert.ok(body.includes('grid-template-rows: 1fr auto'));
 });
 
@@ -26,9 +26,9 @@ test('the guess bar is dashed with the accent', () => {
   assert.ok(body.includes('border: 2px dashed var(--accent)'));
 });
 
-test('the reading is set in 32 px type', () => {
+test('the reading is set in 24 px type', () => {
   const body = ruleBody(predictCss, '#predict-value');
-  assert.ok(body.includes('font-size: 32px'));
+  assert.ok(body.includes('font-size: 24px'));
 });
 
 test('the more button has 48 px targets', () => {

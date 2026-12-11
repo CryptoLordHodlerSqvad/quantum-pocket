@@ -84,6 +84,7 @@ async function start() {
       sound,
       settings: prefs,
       push: (state) => route.push(state),
+      replace: (state) => route.replace(state),
       visible,
       colours,
       onChange: save,

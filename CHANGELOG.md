@@ -15,6 +15,9 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- After "Play again" the phone's Back from the first stage returns to the home, instead of walking back through the run just finished (#256).
+- Axis prediction: on a 360×640 phone "I don't know" is visible without scrolling (gaps, bars and reading a little more compact) (#237).
+- Home: at 360 px in English the language button stays on the title row (#253).
 - Chapter 1 explore: on a small phone the 3D box is taller (the chapter title is hidden on this stage only, still read by screen readers), the peak line no longer ends under the bottom button, the hole is smaller than the face and the cavity reads as a cylinder (lighter end faces, less turned) (#239).
 - Chapter 1 bench: the detector is called "Residual rays and thermopile", short enough to be read whole in its place on a phone (#231).
 - Charts: the reference line at 1 is a faint solid line, so it no longer looks like the dashed "Your prediction" curve (#224).
