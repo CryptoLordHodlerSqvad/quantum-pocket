@@ -102,7 +102,7 @@ test('bench drag: dropping the cavity on the detector place or the drawer title 
   expect((await screen(page)).bench.slots).toEqual({});
 
   await page.tap('[data-instrument="cavity"]');
-  await drag(page, browserName, cavity, await centre(page, '.bench-drawer-title'), 450);
+  await drag(page, browserName, cavity, await centre(page, '.bench-hint'), 450);
   await expect.poll(async () => (await screen(page)).bench.selected).toBe('cavity');
   expect((await screen(page)).bench.slots).toEqual({});
   expectNoConsoleErrors(errors);
