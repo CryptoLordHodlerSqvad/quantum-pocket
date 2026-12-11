@@ -2,7 +2,7 @@ import { element, button, readView, hypothesesView, predictView, hypothesisOf, g
 import { createChapterHeader } from './chapter-header.js';
 import { historyView } from './chapter-history.js';
 import { createRun } from './chapter-run.js';
-import { createDepthPicker } from './depth-picker.js';
+import { createChapterPicker } from './chapter-picker.js';
 import { mainActionFor, actionBand } from './chapter-actions.js';
 import { createExplore } from './chapter-explore.js';
 import { createBenchView } from './chapter-bench.js';
@@ -19,17 +19,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
-  const picker = createDepthPicker({
-    doc,
-    t,
-    current: depth,
-    onChoose: chooseDepth,
-    settings,
-    visible,
-    sample: { key: `${chapter.id}.depthSample` },
-    onOpen,
-    onDismiss: () => history.back(),
-  });
+  const picker = createChapterPicker({ doc, t, chapter, depth, chooseDepth, settings, visible, onOpen });
   const total = chapter.experiment.temperatures.length;
 
   let stage = 'read';
