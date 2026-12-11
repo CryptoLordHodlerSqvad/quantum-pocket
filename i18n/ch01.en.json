@@ -11,17 +11,17 @@
   "ch01.hypothesis.wien": {
     "explorer": "Wien: above a certain temperature, at that wavelength the light almost stops growing.",
     "enthusiast": "Wien's law works very well where it had been measured, at short wavelengths. It predicts that at long wavelengths the signal grows more and more slowly with temperature, until it almost stops.",
-    "researcher": "Wien (1896): the spectral density grows as the cube of the frequency times an exponential decreasing in frequency over temperature. Confirmed by Paschen and by Lummer and Pringsheim at short wavelengths; at long wavelengths and high temperatures the exponential tends to one and the signal saturates. As a formula: {formula}."
+    "researcher": "Wien (1896): at each wavelength the intensity is a constant divided by the fifth power of the wavelength, times an exponential of minus a second constant over wavelength times temperature. Confirmed by Paschen and by Lummer and Pringsheim at short wavelengths; at long wavelengths and high temperatures the exponential tends to one and the signal saturates. As a formula: {formula}."
   },
   "ch01.hypothesis.planck": {
     "explorer": "Planck: at that wavelength the light grows almost in a straight line with the temperature, without stopping.",
     "enthusiast": "On {day} October Planck proposes a new formula, which gives Wien's law at short wavelengths. At long wavelengths it predicts instead that the signal grows almost in a straight line with the temperature.",
-    "researcher": "Planck replaces Wien's exponential with one over the exponential minus one: at high frequencies he recovers Wien, at low frequencies the density becomes proportional to the absolute temperature. On {day} October it is an interpolation formula; its physical meaning comes in December. As a formula: {formula}."
+    "researcher": "Planck replaces Wien's exponential with one over the exponential minus one, still with two constants: at short wavelengths he recovers Wien, at long wavelengths the intensity becomes proportional to the absolute temperature. On {day} October it is an interpolation formula; h and k appear in December, with its physical meaning. As a formula: {formula}."
   },
   "ch01.hypothesis.rayleighJeans": {
     "explorer": "As we would see it today: classical physics makes the light grow without limit at high frequencies.",
     "enthusiast": "As we would see it today: counting the cavity's ways of vibrating with classical physics, the density grows as the square of the frequency without stopping. This form arrives in 1905, with Rayleigh and Jeans.",
-    "researcher": "As we would see it today: equipartition gives energy kT to every mode of the cavity, and the density grows as the square of the frequency. Rayleigh in 1900 had added an exponential factor; the divergent form arrives in 1905 (Rayleigh, Jeans and, by another route, Einstein), the name ultraviolet catastrophe is Ehrenfest's (1911). As a formula: {formula}."
+    "researcher": "As we would see it today: equipartition gives energy kT to every mode of the cavity, and per unit wavelength the density goes as the inverse fourth power of the wavelength. Rayleigh in 1900 had added an exponential factor; the divergent form arrives in 1905 (Rayleigh, Jeans and, by another route, Einstein), the name ultraviolet catastrophe is Ehrenfest's (1911). As a formula: {formula}."
   },
   "ch01.choice.line": "The points rise in a straight line",
   "ch01.choice.flat": "The points rise and then flatten",

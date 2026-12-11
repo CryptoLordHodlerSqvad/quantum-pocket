@@ -8,6 +8,10 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+### Fixed
+
+- Chapter 1 hypotheses: the formulas on the Wien and Planck cards are written as their authors did, in wavelength with the constants C and c (no h and k before December 1900); Rayleigh and Jeans in today's notation per unit wavelength (#206).
+
 ### Added
 
 - Chapter 1 idle aids: after 20 s without action the free places on the bench pulse (a solid border with reduced motion), and on the hypotheses screen the line points to the drawings under the cards; nothing is saved, the count stops off the stage, with the page hidden or a panel open (#201).
