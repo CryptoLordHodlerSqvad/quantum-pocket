@@ -16,13 +16,14 @@ function fixture() {
     bench: { state: () => ({ b: 1 }) },
     aid: { state: () => ({ a: 1 }) },
     notes: { state: () => ({ n: 1 }) },
+    idle: { state: () => false },
   });
   return { tried, result };
 }
 
 test('screenState keeps the key order of the chapter state', () => {
   const { result } = fixture();
-  assert.deepEqual(Object.keys(result), ['chapter', 'stage', 'hypothesis', 'prediction', 'tried', 'points', 'total', 'paused', 'measured', 'verdict', 'explore', 'bench', 'aid', 'notebook']);
+  assert.deepEqual(Object.keys(result), ['chapter', 'stage', 'hypothesis', 'prediction', 'tried', 'points', 'total', 'paused', 'measured', 'verdict', 'explore', 'bench', 'aid', 'notebook', 'idle']);
 });
 
 test('screenState carries the chapter, run, notebook and aid values', () => {
