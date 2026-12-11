@@ -127,7 +127,7 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo in 3D con al massimo tre cursori e tre sfide facoltative. Cap. 1 (#143, #33): cavità ideale con il foro del colore colourAt(T), colore e non luminosità, sullo stesso canvas del banco; sotto, striscia della sfida e riga − cursore +; spettro SVG, nota e sfide sotto la piega. Senza WebGL un disco CSS. #239: su Esplora la testata perde il titolo a vista (resta per lo screen reader: Indietro e Taccuino, poi tappa e profondità) e il riquadro sale a 240 px a 360×640, picco sopra la fascia; foro più piccolo (0,27 sul raggio 0,7, ≥56 px), facce del cilindro più chiare del fianco, imbardata 18°. Dettagli in docs/design.md, Screen 6."
+        description: "L'oggetto del capitolo in 3D con al massimo tre cursori e tre sfide facoltative. Cap. 1 (#33, #239, #246): forno cilindrico ideale e stilizzato (raggio 0,7, lunghezza 2,0, 96 segmenti, imbardata 18°, luce da sinistra) col foro del colore colourAt(T) ≥56 px, sullo stesso canvas del banco; sotto, sfida e riga − cursore +. Senza WebGL un disco CSS. Dettagli in docs/design.md, Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
@@ -254,7 +254,7 @@ layers:
         label: Disegno 3D
         runtime: telefono
         status: planned
-        description: "Un contesto WebGL, disegno su richiesta, tetto ai pixel, un tracker per schermata, calcolo nei worker (#27). Banco (#29, #171): creato all'ingresso e smaltito all'uscita, inquadrato sugli angoli allo yaw corrente (bench-bounds.js), zoom come ritaglio della camera tolto all'uscita, scatole di tocco ≥48 px. Senza WebGL niente lab né riquadro."
+        description: "Un contesto WebGL, disegno su richiesta, tetto ai pixel, un tracker per schermata, calcolo nei worker (#27). Camera unica FOV 30 a distanza 4,64 (#246). Banco (#29, #171): creato all'ingresso e smaltito all'uscita, inquadrato sugli angoli allo yaw corrente, zoom come ritaglio della camera tolto all'uscita, tocchi ≥48 px. Senza WebGL niente lab né riquadro."
         files:
           - { path: src/render/renderer.js, optional: true }
           - { path: src/render/on-demand.js, optional: true }
