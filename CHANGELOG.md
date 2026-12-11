@@ -17,6 +17,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Home: a timeline with the chapter card (year, title, the chapter's question, its state and three stage marks); after closing the page the card says where to resume ("Resume at stage 2 of 3: the test") and one tap goes back to that point; the black 3D canvas no longer shows behind the home (#22).
 - Chapter 1 explore: an ideal black body in 3D at the top of the screen, a cavity whose hole takes the colour of the temperature (colour, not brightness), with the open challenge and the − and + buttons right below; without WebGL a coloured disc (#33).
 - Chapter 1 prediction, enthusiast and researcher: a mark on an axis with − and + (signal at 1400 °C in multiples of the signal at 1000 °C, step 0.1 or 0.05), shown as a dashed mark on the result and recalled in "How it went"; the explorer keeps the drawings (#30).
 - Chapter 1 bench: buttons to turn (↶ ↷, 15° a tap) and zoom (− +, up to 2.5×) the 3D bench without gestures, usable by keyboard; at a limit the button stays focusable and shows it is off; reset sits at the bottom centre (#211).
