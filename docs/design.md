@@ -27,7 +27,7 @@ button offers the next stage.
   you heat it more?": not the "ultraviolet catastrophe", a name from 1911).
 - Fixed at the bottom: **Resume** with the precise point ("Rutherford, the bench"). All chapters can be opened; the
   recommended next one is highlighted.
-- Finished chapters: tap to go back to "explore".
+- Finished chapters: tap to go back to "explore"; they stay finished after visiting explore again. "Play again" at the bottom of "How it went" replays from stage 1 and keeps the chapter finished, the explore challenges and the notebook; while replaying the card reads "Again, stage N of 3" with all three segments full (#251).
 
 **Screen 1. Introduction and problem** (30-45 s, reading and one tap)
 - At the top the image: the lab, the year, the place. Below, at most three sentences (explorer: 40 words in all;

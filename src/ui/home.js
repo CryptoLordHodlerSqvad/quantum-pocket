@@ -2,6 +2,7 @@ import { createShellMenu } from './shell-menu.js';
 import { createTimeline } from './timeline.js';
 import { element, button } from './chapter-views.js';
 import { SUPPORTED } from '../i18n/lang.js';
+import { chapterStatus } from '../state/progress.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -38,8 +39,9 @@ function createHeader({ doc, t, lang, chooseLang }) {
 }
 
 export function mainActionKey(snapshot) {
-  if (snapshot === null) return 'action.start';
-  return snapshot.stage === 'history' ? 'action.explore' : 'action.resume';
+  const status = chapterStatus(snapshot);
+  if (status === 'new') return 'action.start';
+  return status === 'done' ? 'action.explore' : 'action.resume';
 }
 
 function createLabs({ doc, t, hasLab, openQubit, openLab }) {

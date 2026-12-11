@@ -115,7 +115,7 @@ async function start() {
     hasLab: Boolean(screens.lab),
     openChapter: () => {
       const saved = savedChapter();
-      openScreen('chapter', saved?.stage === 'history' ? { ...saved, stage: 'explore' } : saved);
+      openScreen('chapter', saved?.stage === 'history' ? { ...saved, stage: 'explore', finished: true } : saved);
     },
     openQubit: () => openScreen('qubit'),
     openLab: () => openScreen('lab'),

@@ -36,7 +36,8 @@ function isSnapshot(value) {
     isStrings(value.tried) &&
     (value.temperature === null || typeof value.temperature === 'number') &&
     isStrings(value.challenges) &&
-    (value.bench === undefined || isBench(value.bench))
+    (value.bench === undefined || isBench(value.bench)) &&
+    (value.finished === undefined || typeof value.finished === 'boolean')
   );
 }
 
@@ -56,6 +57,7 @@ function parseProgress(raw) {
   const snapshot = { stage, hypothesis, tried, temperature, challenges };
   if ('prediction' in parsed.snapshot) snapshot.prediction = parsed.snapshot.prediction;
   if ('bench' in parsed.snapshot) snapshot.bench = parsed.snapshot.bench;
+  if ('finished' in parsed.snapshot) snapshot.finished = parsed.snapshot.finished;
   const progress = { version: PROGRESS_VERSION, chapter: parsed.chapter, snapshot };
   if (isNotebook(parsed.notebook)) {
     progress.notebook = { found: [...parsed.notebook.found], seen: [...parsed.notebook.seen] };
@@ -90,4 +92,12 @@ export function resumeStage(stage) {
 
 export function stepOf(stage) {
   return STEPS[stage];
+}
+
+export const isFinished = (snapshot) => snapshot.finished === true || snapshot.stage === 'history';
+
+export function chapterStatus(snapshot) {
+  if (snapshot === null) return 'new';
+  if (!isFinished(snapshot)) return 'resume';
+  return snapshot.stage === 'explore' || snapshot.stage === 'history' ? 'done' : 'again';
 }

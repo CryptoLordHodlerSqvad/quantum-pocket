@@ -2,11 +2,11 @@ import { element, button, readView, hypothesesView, predictView, hypothesisOf, g
 import { createChapterHeader } from './chapter-header.js';
 import { historyView } from './chapter-history.js';
 import { createRun } from './chapter-run.js';
-import { createDepthPicker } from './depth-picker.js';
+import { createChapterPicker } from './chapter-picker.js';
 import { mainActionFor, actionBand } from './chapter-actions.js';
 import { createExplore } from './chapter-explore.js';
 import { createBenchView } from './chapter-bench.js';
-import { resumeStage } from '../state/progress.js';
+import { isFinished, resumeStage } from '../state/progress.js';
 import { createNotebook } from '../game/notebook.js';
 import { createNotebookView } from './notebook.js';
 import { createAid } from './aid-view.js';
@@ -19,22 +19,13 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
-  const picker = createDepthPicker({
-    doc,
-    t,
-    current: depth,
-    onChoose: chooseDepth,
-    settings,
-    visible,
-    sample: { key: `${chapter.id}.depthSample` },
-    onOpen,
-    onDismiss: () => history.back(),
-  });
+  const picker = createChapterPicker({ doc, t, chapter, depth, chooseDepth, settings, visible, onOpen });
   const total = chapter.experiment.temperatures.length;
 
   let stage = 'read';
   let hypothesis = null;
   let prediction = null;
+  let finished = false;
   const tried = [];
   let pushed = 0;
   const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d });
@@ -56,7 +47,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const aid = createAid({ doc, t, chapter, tried, seed, refresh: render });
   const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid };
-  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry };
+  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay };
 
   function pushEntry(state) {
     push(state);
@@ -64,6 +55,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   }
 
   function show(next) {
+    if (next === 'history') finished = true;
     stage = next;
     section.scrollTop = 0;
     render();
@@ -104,6 +96,16 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
     goTo('hypotheses');
   }
 
+  function replay() {
+    hypothesis = null;
+    prediction = null;
+    tried.length = 0;
+    run.reset();
+    aid.reset();
+    bench.restore(null);
+    goTo('read');
+  }
+
   function render() {
     if (stage !== 'bench') bench.leave();
     if (stage !== 'explore') explore.leave();
@@ -138,6 +140,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   return Object.freeze({
     open(snapshot = null) {
       stage = snapshot ? resumeStage(snapshot.stage) : 'read';
+      finished = snapshot !== null && isFinished(snapshot);
       hypothesis = snapshot?.hypothesis ?? null;
       prediction = stage === 'explore' || stage === 'history' ? (snapshot?.prediction ?? null) : null;
       pushed = 0;
@@ -151,7 +154,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       section.hidden = false;
     },
     snapshot() {
-      return { stage, hypothesis, prediction, tried: [...tried], ...explore.snapshot(), ...bench.snapshot() };
+      return { stage, hypothesis, prediction, tried: [...tried], finished, ...explore.snapshot(), ...bench.snapshot() };
     },
     close() {
       picker.close();

@@ -88,6 +88,7 @@
   "chapter.thenTitle": "Le previsioni",
   "chapter.openProblem": "Il problema aperto",
   "action.forward": "Avanti nel tempo",
+  "action.replay": "Gioca da capo",
   "chapter.comingSoon": "Il prossimo capitolo arriva presto.",
   "settings.sound": "Suono",
   "settings.title": "Impostazioni",
@@ -142,5 +143,6 @@
   "timeline.new": "{total} tappe",
   "timeline.done": "Finito",
   "timeline.at": "Tappa {n} di {total}: {name}",
+  "timeline.again": "Di nuovo, tappa {n} di {total}: {name}",
   "home.labs": "Laboratori"
 }

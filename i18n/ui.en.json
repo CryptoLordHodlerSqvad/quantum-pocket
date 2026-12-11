@@ -88,6 +88,7 @@
   "chapter.thenTitle": "The predictions",
   "chapter.openProblem": "The open problem",
   "action.forward": "Forward in time",
+  "action.replay": "Play again",
   "chapter.comingSoon": "The next chapter is coming soon.",
   "settings.sound": "Sound",
   "settings.title": "Settings",
@@ -142,5 +143,6 @@
   "timeline.new": "{total} stages",
   "timeline.done": "Finished",
   "timeline.at": "Stage {n} of {total}: {name}",
+  "timeline.again": "Again, stage {n} of {total}: {name}",
   "home.labs": "Labs"
 }

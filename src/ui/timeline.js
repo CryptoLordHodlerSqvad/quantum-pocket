@@ -1,5 +1,5 @@
 import { element, button } from './chapter-views.js';
-import { stepOf } from '../state/progress.js';
+import { chapterStatus, stepOf } from '../state/progress.js';
 import { STEP_TOTAL } from './chapter-header.js';
 
 function textNode(doc, tag, className, text) {
@@ -12,11 +12,20 @@ function stateOf(t, snapshot) {
   if (snapshot === null) {
     return { status: 'new', text: t('timeline.new', { params: { total: STEP_TOTAL } }), done: 0, current: -1 };
   }
-  if (snapshot.stage === 'history') {
-    return { status: 'done', text: t('timeline.done'), done: STEP_TOTAL, current: -1 };
+  const status = chapterStatus(snapshot);
+  if (status === 'done') {
+    return { status, text: t('timeline.done'), done: STEP_TOTAL, current: -1 };
   }
   const n = stepOf(snapshot.stage);
   const name = t(`chapter.step${n}`);
+  if (status === 'again') {
+    return {
+      status,
+      text: t('timeline.again', { params: { n, total: STEP_TOTAL, name } }),
+      done: STEP_TOTAL,
+      current: -1,
+    };
+  }
   return {
     status: 'resume',
     text: t('timeline.at', { params: { n, total: STEP_TOTAL, name } }),
