@@ -19,25 +19,44 @@ export function languagePair({ doc, t, current, onChoose }) {
   return group;
 }
 
-function soundButton(doc, t, settings, onChange) {
-  const node = button(doc, t(settings.soundOn() ? 'settings.soundOn' : 'settings.soundOff'), () => {
-    settings.chooseSound(!settings.soundOn());
-    onChange('sound-toggle');
-  });
-  node.id = 'sound-toggle';
-  node.setAttribute('aria-pressed', String(settings.soundOn()));
+function switchButton(doc, t, { id, key, on, onTap }) {
+  const node = button(doc, '', onTap);
+  node.id = id;
+  node.className = 'switch';
+  node.setAttribute('role', 'switch');
+  node.setAttribute('aria-checked', String(on));
+  const label = element(doc, 'span', null, 'switch-label');
+  label.textContent = t(key);
+  const track = element(doc, 'span', null, 'switch-track');
+  track.setAttribute('aria-hidden', 'true');
+  node.append(label, track);
   return node;
+}
+
+function soundButton(doc, t, settings, onChange) {
+  return switchButton(doc, t, {
+    id: 'sound-toggle',
+    key: 'settings.sound',
+    on: settings.soundOn(),
+    onTap: () => {
+      settings.chooseSound(!settings.soundOn());
+      onChange('sound-toggle');
+    },
+  });
 }
 
 function motionNodes(doc, t, settings, onChange) {
   const system = settings.motionSystem();
-  const node = button(doc, t('settings.motion'), () => {
-    if (system) return;
-    settings.chooseMotion(settings.motionReduced() ? null : 'reduce');
-    onChange('motion-toggle');
+  const node = switchButton(doc, t, {
+    id: 'motion-toggle',
+    key: 'settings.motion',
+    on: settings.motionReduced(),
+    onTap: () => {
+      if (system) return;
+      settings.chooseMotion(settings.motionReduced() ? null : 'reduce');
+      onChange('motion-toggle');
+    },
   });
-  node.id = 'motion-toggle';
-  node.setAttribute('aria-pressed', String(settings.motionReduced()));
   if (!system) return [node];
   node.setAttribute('aria-disabled', 'true');
   node.setAttribute('aria-describedby', 'motion-note');

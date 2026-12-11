@@ -101,7 +101,7 @@ test('settingsSection lists heading, sound, motion, language label and pair', ()
   assert.equal(root.className, 'settings-section');
   assert.deepEqual(
     root.children.map((child) => `${child.tagName}${child.id ? '#' + child.id : ''}${child.className ? '.' + child.className : ''}`),
-    ['h2', 'button#sound-toggle', 'button#motion-toggle', 'p.settings-label', 'div.lang-pair'],
+    ['h2', 'button#sound-toggle.switch', 'button#motion-toggle.switch', 'p.settings-label', 'div.lang-pair'],
   );
   assert.equal(root.children[0].textContent, 'settings.title');
 });
@@ -111,7 +111,7 @@ test('motion switch toggles reduce motion when the system does not ask', () => {
   const changes = [];
   const root = section(settingsFake({ chooseMotion: (next) => calls.push(next) }), (id) => changes.push(id));
   const motion = byId(root, 'motion-toggle');
-  assert.equal(motion.attributes['aria-pressed'], 'false');
+  assert.equal(motion.attributes['aria-checked'], 'false');
   assert.equal(motion.attributes['aria-disabled'], undefined);
   motion.click();
   assert.deepEqual(calls, ['reduce']);
@@ -122,7 +122,7 @@ test('motion switch clears a forced reduce motion', () => {
   const calls = [];
   const root = section(settingsFake({ motionReduced: () => true, chooseMotion: (next) => calls.push(next) }));
   const motion = byId(root, 'motion-toggle');
-  assert.equal(motion.attributes['aria-pressed'], 'true');
+  assert.equal(motion.attributes['aria-checked'], 'true');
   motion.click();
   assert.deepEqual(calls, [null]);
 });
@@ -135,7 +135,7 @@ test('motion switch is locked and explained when the system asks for reduced mot
     (id) => changes.push(id),
   );
   const motion = byId(root, 'motion-toggle');
-  assert.equal(motion.attributes['aria-pressed'], 'true');
+  assert.equal(motion.attributes['aria-checked'], 'true');
   assert.equal(motion.attributes['aria-disabled'], 'true');
   assert.equal(motion.attributes['aria-describedby'], 'motion-note');
   const note = motion.nextElementSibling;
@@ -154,8 +154,8 @@ test('sound switch shows its state and toggles through chooseSound', () => {
     (id) => changes.push(id),
   );
   const sound = byId(root, 'sound-toggle');
-  assert.equal(sound.textContent, 'settings.soundOn');
-  assert.equal(sound.attributes['aria-pressed'], 'true');
+  assert.equal(sound.children[0].textContent, 'settings.sound');
+  assert.equal(sound.attributes['aria-checked'], 'true');
   sound.click();
   assert.deepEqual(calls, [false]);
   assert.deepEqual(changes, ['sound-toggle']);
