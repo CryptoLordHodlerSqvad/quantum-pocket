@@ -12,14 +12,15 @@ const PLATE_X = [0.25, 0.5, 0.75, 1.0];
 const PLATE_Z = 0.12;
 const PLATE_TILT = 0.7;
 const PLATE_Y = 0.17;
-const MIRROR_X = 1.28;
+const MIRROR_X = 1.0;
 const MIRROR_Y = 0.2;
 const MIRROR_RADIUS = 0.3;
-const MIRROR_CAP = 0.9;
+const MIRROR_CAP = 0.45;
 const PILE_X = 1.05;
 const PILE_Y = 0.12;
-const PILE_Z = 0.36;
+const PILE_Z = -0.33;
 const PILE_FACE_X = 0.065;
+const PILE_TURN = -Math.atan2(0.33, 0.25);
 
 export function buildDetector(track) {
   const group = new Group();
@@ -70,7 +71,7 @@ function buildPlate(track, x, index) {
 }
 
 function buildMirror(track) {
-  const geometry = new SphereGeometry(MIRROR_RADIUS, 12, 8, 0, MIRROR_CAP, 0, MIRROR_CAP);
+  const geometry = new SphereGeometry(MIRROR_RADIUS, 16, 4, 0, Math.PI * 2, 0, MIRROR_CAP);
   const mirror = part(track, geometry, COLOURS.mirror);
   mirror.userData.solid.side = DoubleSide;
   mirror.rotation.z = -HALF_PI;
@@ -80,8 +81,9 @@ function buildMirror(track) {
 function buildThermopile(track) {
   const group = new Group();
   const body = part(track, new BoxGeometry(0.12, 0.2, 0.1), COLOURS.metal);
-  group.add(placed(body, PILE_X, PILE_Y, PILE_Z));
+  group.add(placed(body, 0, 0, 0));
   const face = part(track, new BoxGeometry(0.01, 0.12, 0.08), COLOURS.black);
-  group.add(placed(face, PILE_X + PILE_FACE_X, PILE_Y, PILE_Z));
-  return group;
+  group.add(placed(face, PILE_FACE_X, 0, 0));
+  group.rotation.y = PILE_TURN;
+  return placed(group, PILE_X, PILE_Y, PILE_Z);
 }
