@@ -15,9 +15,9 @@ function ruleBody(css, selector) {
   return rule[1];
 }
 
-test('the predict bar is 112 px high with a grid of fill and label', () => {
+test('the predict bar is 92 px high with a grid of fill and label', () => {
   const body = ruleBody(predictCss, '.predict-bar');
-  assert.ok(body.includes('height: 112px'));
+  assert.ok(body.includes('height: 92px'));
   assert.ok(body.includes('grid-template-rows: 1fr auto'));
 });
 
