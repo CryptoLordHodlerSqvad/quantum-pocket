@@ -54,14 +54,32 @@
   border-top: 1px solid var(--line);
 }
 
-.lang-pair {
+.progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.lang-pair,
+.progress-pair {
   display: flex;
   gap: 8px;
 }
 
-.lang-pair button {
+.lang-pair button,
+.progress-pair button {
   flex: 1;
   min-height: 44px;
+}
+
+.progress-pair[hidden],
+.progress-confirm[hidden] {
+  display: none;
+}
+
+#progress-alert {
+  color: var(--text);
 }
 
 .lang-pair [aria-pressed='true'] {
