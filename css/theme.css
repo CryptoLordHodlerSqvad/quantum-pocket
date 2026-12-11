@@ -111,7 +111,7 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
 .chart-label { fill: var(--text); font-size: 13px; }
 .chart-tick { fill: var(--text-2); font-size: 11px; }
 .chart-axis { stroke: var(--text-2); stroke-width: 1; }
-.chart-reference { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 3; }
+.chart-reference { stroke: var(--line); stroke-width: 1; opacity: 0.5; }
 .curve-hypothesis { stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; fill: none; }
 .curve-ghost { stroke: var(--text-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
 .curve-today { stroke: var(--text); stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; fill: none; }
