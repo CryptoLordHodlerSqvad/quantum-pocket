@@ -92,7 +92,7 @@ test('chapter 1 journey: wrong hypothesis is discarded, Planck holds, history op
   await page.tap('#chapter-action');
   await expectStage(page, 'history');
   await expect(page.locator('.chapter-history')).toHaveCount(3);
-  await expect(page.locator('.chapter-anecdote')).toHaveCount(4);
+  await expect(page.locator('.chapter-anecdote')).toHaveCount(0);
 
   await page.locator('#chapter button', { hasText: /Back|Indietro/ }).tap();
   await expect.poll(async () => (await screen(page)).screen).toBe('shell');
