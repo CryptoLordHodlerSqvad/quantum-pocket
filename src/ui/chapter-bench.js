@@ -22,6 +22,11 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   const byId = (id) => instruments.find((item) => item.id === id);
   const nameOf = (item) => t(item.key);
   const slotName = (slot) => t(`bench.slot.${slot}`);
+  const currentHint = () => hintOf({ ready: isReady(bench), selected, note });
+  const hintText = () => {
+    const { key, params } = currentHint();
+    return t(key, { params });
+  };
 
   function markSlot(node, slot) {
     const picked = byId(selected);
@@ -46,13 +51,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
 
   function rail() {
     const list = element(doc, 'ol', 'bench-rail');
-    list.append(
-      ...railSlots(instruments).map((slot) => {
-        const item = element(doc, 'li');
-        item.append(slotButton(slot));
-        return item;
-      }),
-    );
+    list.append(...railSlots(instruments).map((slot) => { const item = element(doc, 'li'); item.append(slotButton(slot)); return item; }));
     return list;
   }
 
@@ -90,8 +89,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
 
   function draw() {
     const hint = element(doc, 'p', null, 'bench-hint');
-    const { key, params } = hintOf({ ready: isReady(bench), selected, note });
-    hint.textContent = t(key, { params });
+    hint.textContent = hintText();
     const drawerTitle = element(doc, 'h2', null, 'bench-drawer-title');
     drawerTitle.textContent = t('bench.drawer');
     if (status.textContent !== message) status.textContent = message;
@@ -109,6 +107,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       node.setAttribute('aria-pressed', String(node.dataset.instrument === selected));
     }
     for (const node of root.querySelectorAll('.bench-slot')) markSlot(node, node.dataset.slot);
+    root.querySelector('.bench-hint').textContent = hintText();
     stage?.show(bench, litPlaces());
   }
 
@@ -185,7 +184,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       stage?.hide();
     },
     state() {
-      return { slots: { ...bench }, selected, ready: isReady(bench), hint: hintOf({ ready: isReady(bench), selected, note }).key, scene: stage ? stage.state() : null };
+      return { slots: { ...bench }, selected, ready: isReady(bench), hint: currentHint().key, scene: stage ? stage.state() : null };
     },
     snapshot() {
       return { bench: { ...bench } };
