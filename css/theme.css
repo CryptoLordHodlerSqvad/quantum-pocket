@@ -130,6 +130,7 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
 .legend-ghost::before { border-top: 0; width: 26px; height: 2px; background: repeating-linear-gradient(90deg, var(--text-2) 0 6px, transparent 6px 10px); }
 .legend-today::before { border-top: 3px dotted var(--text); }
 #chapter .legend-hypothesis, #chapter .legend-ghost { font-size: var(--fs-s); margin: 0 0 4px; }
+#chapter .legend-hypothesis { margin-top: 8px; }
 
 #explore-colour { border: 1px solid var(--line); border-radius: var(--radius); }
 
