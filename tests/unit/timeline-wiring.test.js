@@ -18,7 +18,7 @@ test('main.js wires the timeline into the shell', () => {
 
 test('timeline.css hides the canvas outside the lab and styles the card', () => {
   assert.ok(css.includes('html:not(.lab-open) #app > #scene'));
-  assert.match(css, /html:not\(\.lab-open\) #app > #scene \{ visibility: hidden; \}/);
+  assert.match(css, /html:not\(\.lab-open\) #app > #scene \{ display: none; \}/);
   assert.ok(css.includes('#timeline .timeline-card'));
 });
 

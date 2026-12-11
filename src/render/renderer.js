@@ -18,6 +18,7 @@ export function createRenderer(canvas, { doc = document, win = window } = {}) {
   const { requestRender } = onDemand;
 
   function resize() {
+    if (canvas.clientWidth === 0 || canvas.clientHeight === 0) return;
     const { width, height } = drawingSize(
       canvas.clientWidth,
       canvas.clientHeight,
