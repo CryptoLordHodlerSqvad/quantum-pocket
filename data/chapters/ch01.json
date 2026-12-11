@@ -320,24 +320,24 @@
   "formulas": [
     {
       "id": "planck",
-      "text": "u(ν, T) = (8πhν³/c³) · 1/(e^(hν/kT) − 1)",
-      "source": "Planck, Verh. DPG 2, 202-204 & 237-245 (1900)",
+      "text": "E = Cλ⁻⁵ / (e^(c/λT) − 1)",
+      "source": "Planck, Verh. DPG 2, 202-204 (1900)",
       "grade": "documented",
-      "note": "written with today's h and k"
+      "note": "as Planck wrote it on 19 October: wavelength λ, two empirical constants C and c; h and k appear on 14 December (Verh. DPG 2, 237)"
     },
     {
       "id": "wien",
-      "text": "u(ν, T) = (8πhν³/c³) · e^(−hν/kT)",
+      "text": "E = Cλ⁻⁵ · e^(−c/λT)",
       "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896)",
       "grade": "documented",
-      "note": "in wavelength with two empirical constants; rewritten per unit frequency with today's h and k (c2 = hc/k)"
+      "note": "Wien wrote φ_λ = (C/λ⁵) e^(−c/λϑ) (p. 667); here in Planck's symbols"
     },
     {
       "id": "rayleighJeans",
-      "text": "u(ν, T) = 8πν²kT/c³",
+      "text": "u(λ, T) = 8πkT/λ⁴",
       "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Nature 72, 101-102 (1905); Jeans, Phil. Mag. 10, 91-98 (1905)",
       "grade": "documented",
-      "note": "Rayleigh's coefficient corrected by Jeans in Nature 72, 101-102 (to verify on the original)"
+      "note": "Rayleigh's coefficient corrected by Jeans in Nature 72, 101-102 (to verify on the original); today's notation, per unit wavelength"
     }
   ]
 }
