@@ -1,7 +1,16 @@
 .chapter-bench { display: flex; flex-direction: column; gap: 8px; flex: 1 0 auto; padding-top: 0; }
 .bench-body { display: flex; flex-direction: column; gap: 8px; }
 .bench-stage { position: relative; flex: 0 0 auto; height: clamp(128px, 100svh - 512px, 320px); overflow: hidden; background: var(--bg); touch-action: pan-y; }
-.bench-reset { position: absolute; right: 8px; bottom: 8px; z-index: 1; min-height: 48px; }
+.bench-view { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.bench-view-btn { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; font-size: 28px; line-height: 1; color: var(--text); background: var(--bg); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); pointer-events: auto; }
+.bench-view-btn[hidden] { display: none; }
+.bench-turn-left { left: 4px; bottom: 60px; }
+.bench-zoom-out { left: 4px; bottom: 4px; }
+.bench-turn-right { right: 4px; bottom: 60px; }
+.bench-zoom-in { right: 4px; bottom: 4px; }
+.bench-reset { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); min-height: 48px; }
+.bench-view-btn[aria-disabled='true'], .bench-view-btn[aria-disabled='true']:active { color: var(--text-2); background: var(--bg); border: 2px dashed var(--line); box-shadow: none; }
+.bench-view-btn:focus-visible { outline-offset: 1px; }
 .bench-stage #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bench-hint, .bench-status { font-size: var(--fs-s); color: var(--text-2); margin: 0; }
 #chapter .bench-hint { font-size: 15px; line-height: 1.3; min-height: 39px; margin: 0; }
