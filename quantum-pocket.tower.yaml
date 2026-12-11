@@ -142,7 +142,10 @@ layers:
         label: Com'è andata
         runtime: telefono
         status: planned
-        description: "Com'è andata davvero: chi, quando, l'articolo, cosa cambiò dopo. Le chicche stanno nel taccuino (#34). Ognuna con fonte; un aneddoto noto solo dal racconto del protagonista si dice così («racconta Stern»). #251: «Gioca da capo» torna a read; restano finito, esplora e taccuino."
+        description: "Com'è andata davvero: chi, quando, l'articolo, cosa cambiò dopo; chicche nel taccuino (#34), ognuna con fonte. #251: «Gioca da capo» torna a read; restano finito, esplora e taccuino. #256: riavvolge le voci di history del capitolo (history.go(-pushed), poi replaceState a read): l'Indietro del telefono da read torna alla home."
+        files:
+          - { path: src/ui/chapter-history.js, optional: true }
+          - { path: src/ui/chapter-screen.js, optional: true }
       - id: taccuino
         type: memory
         label: Taccuino
