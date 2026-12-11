@@ -9,6 +9,7 @@ export function listenForDrag(target, {
   onCancel,
   setTimer = setTimeout,
   clearTimer = clearTimeout,
+  signal,
 }) {
   let press = null;
   let suppressClick = false;
@@ -16,6 +17,13 @@ export function listenForDrag(target, {
   function forget() {
     if (press) clearTimer(press.timer);
     press = null;
+  }
+
+  function abort() {
+    if (!press) return;
+    const { dragging } = press;
+    forget();
+    if (dragging) onCancel();
   }
 
   function begin() {
@@ -33,9 +41,9 @@ export function listenForDrag(target, {
     if (!event.isPrimary) return;
     suppressClick = false;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
+    abort();
     const id = canStart(event.target);
     if (id === null || id === undefined) return;
-    forget();
     press = {
       pointerId: event.pointerId,
       id,
@@ -71,9 +79,7 @@ export function listenForDrag(target, {
 
   function handleCancel(event) {
     if (!press || event.pointerId !== press.pointerId) return;
-    const { dragging } = press;
-    forget();
-    if (dragging) onCancel();
+    abort();
   }
 
   function handleTouchMove(event) {
@@ -91,18 +97,15 @@ export function listenForDrag(target, {
     event.stopPropagation();
   }
 
-  target.addEventListener('pointerdown', handleDown);
-  target.addEventListener('pointermove', handleMove);
-  target.addEventListener('pointerup', handleUp);
-  target.addEventListener('pointercancel', handleCancel);
-  target.addEventListener('touchmove', handleTouchMove, { passive: false });
-  target.addEventListener('contextmenu', handleContextMenu);
-  target.addEventListener('click', handleClick, { capture: true });
+  target.addEventListener('pointerdown', handleDown, { signal });
+  target.addEventListener('pointermove', handleMove, { signal });
+  target.addEventListener('pointerup', handleUp, { signal });
+  target.addEventListener('pointercancel', handleCancel, { signal });
+  target.addEventListener('touchmove', handleTouchMove, { passive: false, signal });
+  target.addEventListener('contextmenu', handleContextMenu, { signal });
+  target.addEventListener('click', handleClick, { capture: true, signal });
 
   return function cancel() {
-    if (!press) return;
-    const { dragging } = press;
-    forget();
-    if (dragging) onCancel();
+    abort();
   };
 }

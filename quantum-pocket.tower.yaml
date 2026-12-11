@@ -64,12 +64,13 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore monta l'esperimento sulla rotaia in DOM (#28, #167), col tocco o trascinando dal cassetto (#171). Sopra, la scena 3D aria-hidden rispecchia i posti e si tocca come la rotaia (#29, #177); senza WebGL niente riquadro. La guida sotto il 3D cambia a fasi (bench-hint.js, #179): scegli, posto illuminato, trascinamento dopo il primo tocco, tolto, tutto montato."
+        description: "Il giocatore monta l'esperimento sulla rotaia in DOM (bench-parts.js), col tocco o trascinando dal cassetto (#171): i listener del trascinamento vivono solo mentre il banco è aperto (#188). Sopra, la scena 3D aria-hidden si tocca come la rotaia (#29, #177); senza WebGL niente riquadro. La guida cambia a fasi (bench-hint.js, #179)."
         files:
           - { path: src/game/bench.js, optional: true }
           - { path: src/game/bench-hint.js, optional: true }
           - { path: src/game/experiment-spec.js, optional: true }
           - { path: src/ui/chapter-bench.js, optional: true }
+          - { path: src/ui/bench-parts.js, optional: true }
           - { path: css/bench.css, optional: true }
           - { path: src/ui/bench-stage.js, optional: true }
           - { path: src/ui/bench-tap.js, optional: true }
