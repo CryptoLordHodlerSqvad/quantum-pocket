@@ -68,6 +68,11 @@ async function tapInSheet(page, selector) {
   await target.tap();
 }
 
+async function chooseFile(page, file) {
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), tapInSheet(page, '#progress-load')]);
+  await chooser.setFiles(file);
+}
+
 test('a saved file brings the stage back after the storage is cleared', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await reachBench(page);
@@ -89,7 +94,7 @@ test('a saved file brings the stage back after the storage is cleared', async ({
   await expectStage(page, 'read');
 
   await openSheet(page);
-  await page.setInputFiles('#progress-file', file);
+  await chooseFile(page, file);
   await expect(page.locator('#progress-confirm')).toBeVisible();
   await expect(page.locator('#progress-actions')).toBeHidden();
   await expect(page.locator('#progress-question')).toBeFocused();
@@ -99,7 +104,7 @@ test('a saved file brings the stage back after the storage is cleared', async ({
   await expect(page.locator('#progress-confirm')).toBeHidden();
   await expectStage(page, 'read');
 
-  await page.setInputFiles('#progress-file', file);
+  await chooseFile(page, file);
   await expect(page.locator('#progress-confirm')).toBeVisible();
   await tapInSheet(page, '#progress-replace');
   await waitForGame(page);
