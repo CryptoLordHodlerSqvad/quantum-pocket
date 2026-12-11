@@ -21,6 +21,7 @@ const FACE_COLOUR = 0x6a6e75;
 const RIM_COLOUR = 0x1a1b1d;
 const RIM_LIFT = 0.001;
 const HOLE_LIFT = 0.002;
+const TUBE_SEGMENTS = 96;
 
 function build(scene) {
   const tracker = createTracker();
@@ -28,7 +29,7 @@ function build(scene) {
   group.rotation.x = EXPLORE_PITCH;
   group.rotation.y = EXPLORE_YAW;
 
-  const tubeGeometry = new CylinderGeometry(CAVITY.radius, CAVITY.radius, CAVITY.length, 32);
+  const tubeGeometry = new CylinderGeometry(CAVITY.radius, CAVITY.radius, CAVITY.length, TUBE_SEGMENTS);
   tubeGeometry.rotateX(Math.PI / 2);
   const tube = part(tracker.track, tubeGeometry, TUBE_COLOUR);
   const face = tracker.track(new MeshLambertMaterial({ color: FACE_COLOUR }));
@@ -45,7 +46,7 @@ function build(scene) {
 
   const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
   const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(2, 3, 4);
+  sun.position.set(-2, 3, 4);
   group.add(tube, rim, hole, hemisphere, sun);
 
   return { tracker, group, hole, colour: null, previousBackground: scene.background };
