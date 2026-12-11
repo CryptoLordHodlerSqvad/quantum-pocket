@@ -28,9 +28,6 @@
   left: 8px;
   z-index: 1;
   pointer-events: none;
-  padding: 4px 8px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
 }
 
 #explore-box #explore-value {

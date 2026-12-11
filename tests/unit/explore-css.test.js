@@ -41,6 +41,10 @@ test('the object is static: no blur, filter or animation', () => {
   assert.ok(!exploreCss.includes('animation'));
 });
 
+test('the explore label has no chip background', () => {
+  assert.ok(!/\.explore-label \{[^}]*background/.test(exploreCss));
+});
+
 test('explore label margins beat #chapter p', () => {
   assert.ok(exploreCss.includes('#explore-box #explore-value'));
   assert.ok(exploreCss.includes('#explore-box .explore-note'));

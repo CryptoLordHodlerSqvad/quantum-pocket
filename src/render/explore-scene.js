@@ -13,7 +13,7 @@ import {
 import { part } from './bench-models.js';
 import { createTracker } from './tracker.js';
 import { ndcToScreen, rectOf } from './bench-pick.js';
-import { CAVITY, EXPLORE_PITCH, EXPLORE_YAW, exploreScale } from './explore-view.js';
+import { CAVITY, EXPLORE_PITCH, EXPLORE_YAW, exploreOffsetY, exploreScale } from './explore-view.js';
 
 const TUBE_COLOUR = 0x4a4d52;
 const RIM_COLOUR = 0x1a1b1d;
@@ -68,6 +68,7 @@ export function createExploreScene({ scene, camera, requestRender }) {
     lastFrame = { aspect, halfHeight, distance };
     if (!session) return;
     session.group.scale.setScalar(exploreScale(lastFrame));
+    session.group.position.y = exploreOffsetY(halfHeight);
     requestRender();
   }
 

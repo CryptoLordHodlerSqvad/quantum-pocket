@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CAVITY, exploreCorners, exploreScale } from '../../src/render/explore-view.js';
+import { CAVITY, exploreCorners, exploreOffsetY, exploreScale } from '../../src/render/explore-view.js';
 
 test('the hole is 0.45 of the cavity radius', () => {
   assert.ok(Math.abs(CAVITY.hole - 0.45 * CAVITY.radius) < 1e-9);
@@ -29,4 +29,9 @@ test('a taller frame never gives a smaller explore scale', () => {
 
 test('an invalid view gives scale 1', () => {
   assert.equal(exploreScale({ aspect: 0, halfHeight: 1, distance: 3 }), 1);
+});
+
+test('the explore offset lowers the model by a tenth of the frame height', () => {
+  assert.ok(Math.abs(exploreOffsetY(1.2426) - -0.24852) < 1e-9);
+  assert.ok(Math.abs(exploreOffsetY(2) - -0.4) < 1e-9);
 });
