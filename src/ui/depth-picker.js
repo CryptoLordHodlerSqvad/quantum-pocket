@@ -3,6 +3,7 @@ import { formatNumber } from '../i18n/format.js';
 import { linesInRange, HYDROGEN } from '../engine/hydrogen.js';
 import { element, button } from './chapter-views.js';
 import { settingsSection } from './settings-controls.js';
+import { progressSection } from './progress-transfer.js';
 
 const SERIES_LOWER_LEVEL = 2;
 
@@ -66,6 +67,7 @@ export function createDepthPicker({
   function panelContent() {
     const group = cards();
     group.append(settingsSection({ doc, t, settings, onChange: refocus }));
+    if (settings.transfer) group.append(progressSection({ doc, t, transfer: settings.transfer }));
     return group;
   }
 

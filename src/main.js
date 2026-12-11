@@ -64,6 +64,7 @@ async function start() {
     chooseMotion,
     lang: () => lang,
     chooseLang,
+    transfer: { chapter: ch01.chapter, current: () => { save(); return progress; }, replace: replaceProgress },
   };
   const screens = {
     qubit: createQubitScreen({ doc: document, t, seed }),
@@ -113,9 +114,9 @@ async function start() {
     openQubit: () => openScreen('qubit'),
     openLab: () => openScreen('lab'),
   });
-  let current = null, leavingForLang = false;
+  let current = null, reopening = false, held = false;
   function save() {
-    if (current !== 'chapter') return;
+    if (current !== 'chapter' || held) return;
     const snapshot = screens.chapter.snapshot();
     const notebook = screens.chapter.notebook();
     progress = { chapter: CHAPTER, snapshot, notebook };
@@ -146,8 +147,11 @@ async function start() {
     saveSettings(storage, settings);
     if (current !== 'chapter') return location.reload();
     save();
-    leavingForLang = true; screens.chapter.exit();
+    reopenChapter();
   }
+
+  function reopenChapter() { reopening = true; screens.chapter.exit(); }
+  function replaceProgress(next) { if (held || !saveProgress(storage, next.chapter, next.snapshot, next.notebook)) return; held = true; reopenChapter(); }
 
   function showShell() {
     for (const screen of Object.values(screens)) screen.close();
@@ -164,7 +168,7 @@ async function start() {
   }
 
   function onState(state) {
-    if (!screens[state.screen] && leavingForLang) { route.replace({ screen: 'shell', resume: 'chapter' }); return location.reload(); }
+    if (!screens[state.screen] && reopening) { route.replace({ screen: 'shell', resume: 'chapter' }); return location.reload(); }
     if (!screens[state.screen]) return showShell();
     if (state.screen === current) return screens[current].navigate?.(state);
     openScreen(state.screen, state.screen === 'chapter' ? savedChapter() : null, false);
