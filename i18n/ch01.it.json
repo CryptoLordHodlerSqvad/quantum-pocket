@@ -14,9 +14,9 @@
     "researcher": "Wien (1896): la densità spettrale cresce come il cubo della frequenza per un esponenziale decrescente in frequenza su temperatura. Confermata da Paschen e da Lummer e Pringsheim alle lunghezze d'onda corte; a grandi lunghezze d'onda e alte temperature l'esponenziale tende a uno e il segnale satura. In formula: {formula}."
   },
   "ch01.hypothesis.planck": {
-    "explorer": "Planck: a quella lunghezza d'onda la luce cresce quasi in proporzione alla temperatura, senza fermarsi.",
-    "enthusiast": "Il {day} ottobre Planck propone una formula nuova, che a lunghezze d'onda corte dà la legge di Wien. A grandi lunghezze d'onda prevede invece che il segnale cresca quasi in proporzione alla temperatura.",
-    "researcher": "Planck sostituisce l'esponenziale di Wien con uno su esponenziale meno uno: per alte frequenze ritrova Wien, per basse frequenze la densità diventa proporzionale alla temperatura. Il {day} ottobre è una formula di interpolazione; il suo significato fisico arriva a dicembre. In formula: {formula}."
+    "explorer": "Planck: a quella lunghezza d'onda la luce cresce quasi in linea retta con la temperatura, senza fermarsi.",
+    "enthusiast": "Il {day} ottobre Planck propone una formula nuova, che a lunghezze d'onda corte dà la legge di Wien. A grandi lunghezze d'onda prevede invece che il segnale cresca quasi in linea retta con la temperatura.",
+    "researcher": "Planck sostituisce l'esponenziale di Wien con uno su esponenziale meno uno: per alte frequenze ritrova Wien, per basse frequenze la densità diventa proporzionale alla temperatura assoluta. Il {day} ottobre è una formula di interpolazione; il suo significato fisico arriva a dicembre. In formula: {formula}."
   },
   "ch01.hypothesis.rayleighJeans": {
     "explorer": "Come la vedremmo oggi: la fisica classica fa crescere la luce senza limiti alle frequenze alte.",
@@ -104,8 +104,8 @@
   },
   "ch01.anecdote.rubensVisit": {
     "explorer": "Lo racconta Hettner nel 1922: il {day} ottobre 1900 Rubens dice a Planck che per le onde più lunghe che ha misurato vale la legge proposta da poco da Lord Rayleigh. La sera stessa Planck trova la sua formula.",
-    "enthusiast": "Lo racconta Hettner nel 1922: il {day} ottobre 1900 Rubens dice a Planck che per le onde più lunghe che ha misurato vale la legge proposta da poco da Lord Rayleigh, cioè che lì il segnale cresce in proporzione alla temperatura. La sera stessa Planck trova la sua formula.",
-    "researcher": "Lo racconta Hettner nel 1922: il {day} ottobre 1900 Rubens dice a Planck che per le onde più lunghe che ha misurato vale la legge proposta da poco da Lord Rayleigh, cioè che lì il segnale cresce in proporzione alla temperatura. La sera stessa Planck trova la sua formula. Uno o due giorni dopo Rubens gli conferma che la formula segue le misure."
+    "enthusiast": "Lo racconta Hettner nel 1922: il {day} ottobre 1900 Rubens dice a Planck che per le onde più lunghe che ha misurato vale la legge proposta da poco da Lord Rayleigh, cioè che lì il segnale cresce in linea retta con la temperatura. La sera stessa Planck trova la sua formula.",
+    "researcher": "Lo racconta Hettner nel 1922: il {day} ottobre 1900 Rubens dice a Planck che per le onde più lunghe che ha misurato vale la legge proposta da poco da Lord Rayleigh, cioè che lì il segnale cresce in linea retta con la temperatura. La sera stessa Planck trova la sua formula. Uno o due giorni dopo Rubens gli conferma che la formula segue le misure."
   },
   "ch01.anecdote.electronCharge": {
     "explorer": "Dalle costanti della sua formula Planck ricava anche la carica dell'elettrone: circa {planck} per cento sotto il valore di oggi. Due anni prima la misura di J. J. Thomson era {thomson} per cento sopra.",
