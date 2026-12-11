@@ -5,10 +5,14 @@ import { measurePoints } from '../chapters/ch01.js';
 export function createAid({ doc, t, chapter, tried, seed, refresh }) {
   let asked = false;
   let shown = false;
+  let woken = false;
+  let lineNode = null;
 
   function line(level) {
     const node = element(doc, 'p', 'chapter-aid-line');
+    node.setAttribute('role', 'status');
     node.textContent = level === 0 ? t('chapter.choose') : t(`${chapter.id}.ladder.point`);
+    lineNode = node;
     return node;
   }
 
@@ -60,6 +64,16 @@ export function createAid({ doc, t, chapter, tried, seed, refresh }) {
     reset() {
       asked = false;
       shown = false;
+      woken = false;
+    },
+    wake() {
+      if (aidLevel(tried) > 0 || woken) return false;
+      woken = true;
+      if (lineNode) lineNode.textContent = t(`${chapter.id}.ladder.point`);
+      return true;
+    },
+    sleep() {
+      woken = false;
     },
     state() {
       return { level: aidLevel(tried), asked, shown };
@@ -70,7 +84,7 @@ export function createAid({ doc, t, chapter, tried, seed, refresh }) {
     view() {
       const level = aidLevel(tried);
       const node = element(doc, 'div', 'chapter-aid');
-      node.append(line(level));
+      node.append(line(level === 0 && woken ? 1 : level));
       if (level >= 2) node.append(...askControls());
       if (level >= 3) node.append(...showControls());
       return node;
