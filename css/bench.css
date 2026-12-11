@@ -29,9 +29,11 @@
 .bench-slot.over { border-style: solid; background: color-mix(in srgb, var(--accent) 15%, transparent); }
 .bench-slot.disabled { opacity: 0.6; }
 .bench-ghost {
-  position: fixed; z-index: 10; pointer-events: none; transform: translate(-50%, -100%); max-width: 60vw;
-  padding: 8px 12px; border: 2px solid var(--accent); border-radius: var(--radius); background: var(--bg);
-  color: var(--accent); font-weight: 600; box-shadow: 0 6px 16px rgb(0 0 0 / 0.25);
+  position: fixed; z-index: 10; pointer-events: none; transform: translate(-50%, -100%);
+  width: max-content; max-width: 60vw;
+  padding: 6px 12px; border: 2px solid var(--accent); border-radius: var(--radius); background: var(--bg);
+  color: var(--accent); font-size: 14px; font-weight: 600; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 16px rgb(0 0 0 / 0.25);
 }
 
 #bench-drawer { display: flex; flex-wrap: wrap; gap: 8px; }

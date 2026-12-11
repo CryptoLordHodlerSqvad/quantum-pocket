@@ -1,5 +1,6 @@
 import { element } from './chapter-views.js';
 import { railSlots, canPlace, place, removeInstrument, slotOf, isReady, restoreBench } from '../game/bench.js';
+import { hintOf } from '../game/bench-hint.js';
 import { createBenchStage } from './bench-stage.js';
 import { attachDrawerDrag } from './bench-drag-view.js';
 
@@ -10,6 +11,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   let selected = null;
   let hinted = null;
   let message = '';
+  let note = null;
   const status = element(doc, 'p', 'bench-status');
   status.setAttribute('aria-live', 'polite');
   const body = element(doc, 'div', null, 'bench-body');
@@ -20,6 +22,11 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   const byId = (id) => instruments.find((item) => item.id === id);
   const nameOf = (item) => t(item.key);
   const slotName = (slot) => t(`bench.slot.${slot}`);
+  const currentHint = () => hintOf({ ready: isReady(bench), selected, note });
+  const hintText = () => {
+    const { key, params } = currentHint();
+    return t(key, { params });
+  };
 
   function markSlot(node, slot) {
     const picked = byId(selected);
@@ -44,13 +51,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
 
   function rail() {
     const list = element(doc, 'ol', 'bench-rail');
-    list.append(
-      ...railSlots(instruments).map((slot) => {
-        const item = element(doc, 'li');
-        item.append(slotButton(slot));
-        return item;
-      }),
-    );
+    list.append(...railSlots(instruments).map((slot) => { const item = element(doc, 'li'); item.append(slotButton(slot)); return item; }));
     return list;
   }
 
@@ -76,9 +77,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
 
   function drawer() {
     const node = element(doc, 'div', 'bench-drawer');
-    node.append(
-      ...instruments.map((item) => toolButton(item)),
-    );
+    node.append(...instruments.map((item) => toolButton(item)));
     return node;
   }
 
@@ -90,7 +89,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
 
   function draw() {
     const hint = element(doc, 'p', null, 'bench-hint');
-    hint.textContent = t('bench.hint');
+    hint.textContent = hintText();
     const drawerTitle = element(doc, 'h2', null, 'bench-drawer-title');
     drawerTitle.textContent = t('bench.drawer');
     if (status.textContent !== message) status.textContent = message;
@@ -108,6 +107,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       node.setAttribute('aria-pressed', String(node.dataset.instrument === selected));
     }
     for (const node of root.querySelectorAll('.bench-slot')) markSlot(node, node.dataset.slot);
+    root.querySelector('.bench-hint').textContent = hintText();
     stage?.show(bench, litPlaces());
   }
 
@@ -125,14 +125,14 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       takeOut(slot);
     } else {
       selected = selected === id ? null : id;
-      hinted = null;
+      hinted = null; note = null;
     }
     update();
   }
 
-  function tapSlot(slot) {
+  function tapSlot(slot, byDrag = false) {
     const picked = byId(selected);
-    if (picked) placeSelected(picked, slot);
+    if (picked) placeSelected(picked, slot, byDrag);
     else if (byId(bench[slot])) takeOut(slot);
     else hintFor(slot);
     update();
@@ -144,10 +144,11 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     if (item) message = t('bench.firstTap', { params: { instrument: nameOf(item) } });
   }
 
-  function placeSelected(picked, slot) {
+  function placeSelected(picked, slot, byDrag) {
     if (!canPlace(picked, slot)) return;
     bench = place(bench, picked, slot);
     selected = null;
+    note = byDrag ? null : { key: 'bench.hintDrag' };
     sound.tick(0.5);
     message = t('bench.placed', { params: { slot: slotName(slot), instrument: nameOf(picked) } });
   }
@@ -155,6 +156,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   function takeOut(slot) {
     const item = byId(bench[slot]);
     bench = removeInstrument(bench, item.id);
+    note = { key: 'bench.hintRemoved', params: { slot: slotName(slot) } };
     message = t('bench.removed', { params: { instrument: nameOf(item) } });
   }
 
@@ -165,7 +167,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     nameOf: (id) => nameOf(byId(id)),
     onPick: pickForDrag,
     onDrop: (slot) => {
-      if (slot) tapSlot(slot);
+      if (slot) tapSlot(slot, true);
     },
   });
 
@@ -182,7 +184,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       stage?.hide();
     },
     state() {
-      return { slots: { ...bench }, selected, ready: isReady(bench), scene: stage ? stage.state() : null };
+      return { slots: { ...bench }, selected, ready: isReady(bench), hint: currentHint().key, scene: stage ? stage.state() : null };
     },
     snapshot() {
       return { bench: { ...bench } };
@@ -190,7 +192,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     restore(snapshot) {
       bench = restoreBench(snapshot?.bench, instruments);
       selected = null;
-      hinted = null;
+      hinted = null; note = null;
       message = '';
     },
   });

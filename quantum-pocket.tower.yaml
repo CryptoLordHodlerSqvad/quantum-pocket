@@ -55,7 +55,7 @@ layers:
         label: Ipotesi e indizi
         runtime: telefono
         status: planned
-        description: "Le ipotesi in campo all'epoca, i suggerimenti e gli esperimenti mentali dei protagonisti, ciascuno con la fonte. Le ipotesi sbagliate si presentano come idee serie del tempo, non come errori ridicoli. #130: una carta per ipotesi con view then, grafichetto dal motore, «Mettila alla prova» sulla carta."
+        description: "Le ipotesi in campo all'epoca, i suggerimenti e gli esperimenti mentali dei protagonisti, ciascuno con la fonte. Le ipotesi sbagliate si presentano come idee serie del tempo, non come errori ridicoli. #130: una carta per ipotesi con view then, grafichetto dal motore largo quanto la carta (#170), «Mettila alla prova» sulla carta."
         files:
           - { path: src/ui/chapter-views.js, optional: true }
           - { path: src/ui/chart.js, optional: true }
@@ -64,9 +64,10 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore sceglie l'ipotesi e monta l'esperimento sulla rotaia dei posti in DOM (#28, #167), col tocco o con pressione lunga e trascinamento dal cassetto (#171). Sopra, la scena 3D aria-hidden rispecchia i posti e si tocca come la rotaia (#29, #171, #177). Senza WebGL niente riquadro."
+        description: "Il giocatore monta l'esperimento sulla rotaia in DOM (#28, #167), col tocco o trascinando dal cassetto (#171). Sopra, la scena 3D aria-hidden rispecchia i posti e si tocca come la rotaia (#29, #177); senza WebGL niente riquadro. La guida sotto il 3D cambia a fasi (bench-hint.js, #179): scegli, posto illuminato, trascinamento dopo il primo tocco, tolto, tutto montato."
         files:
           - { path: src/game/bench.js, optional: true }
+          - { path: src/game/bench-hint.js, optional: true }
           - { path: src/game/experiment-spec.js, optional: true }
           - { path: src/ui/chapter-bench.js, optional: true }
           - { path: css/bench.css, optional: true }
