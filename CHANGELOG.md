@@ -22,4 +22,5 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Chapter 1 bench: the drawer drag listens only while the bench is open, and a second press during a drag ends it cleanly (#188, #179).
 - Chapter 1 notebook: a save resumed past a moment gets the pages of the moments already passed, also from saves made before the notebook (#183).
