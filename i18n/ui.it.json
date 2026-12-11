@@ -146,5 +146,19 @@
   "timeline.done": "Finito",
   "timeline.at": "Tappa {n} di {total}: {name}",
   "timeline.again": "Di nuovo, tappa {n} di {total}: {name}",
-  "home.labs": "Laboratori"
+  "home.labs": "Laboratori",
+  "progress.title": "I tuoi progressi",
+  "progress.note": "Per cambiare telefono. Safari può cancellarli dopo una settimana senza giocare.",
+  "progress.save": "Salva in un file",
+  "progress.load": "Carica da un file",
+  "progress.saved": "File pronto. Cercalo tra i download.",
+  "progress.confirm": "Sostituire i progressi di adesso con quelli del file?",
+  "progress.compare": "Nel file: {file}. Qui: {here}.",
+  "progress.step": "tappa {n} di {total}",
+  "progress.done": "finito",
+  "progress.cancel": "Annulla",
+  "progress.replace": "Sostituisci",
+  "progress.invalid": "Questo file non è un salvataggio del gioco. Non è cambiato niente.",
+  "progress.newer": "Il file viene da una versione più nuova. Aggiorna il gioco.",
+  "progress.failed": "Non riesco a salvare su questo telefono. Non è cambiato niente."
 }

@@ -27,6 +27,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Settings: "Your progress" saves the chapter progress to a .json file and loads it on another phone or browser; before replacing it shows where the file is and where you are, and asks; a broken file, one from another game or chapter, one over 16 KB or with unknown values, and one from a newer version are refused with a message and change nothing (#24).
 - Home: a finished chapter stays "Finished" after a visit to explore; "Play again" at the end of "How it went" replays it from the first stage and keeps it finished, with the explore challenges and the notebook (#251).
 - Home: a timeline with the chapter card (year, title, the chapter's question, its state and three stage marks); after closing the page the card says where to resume ("Resume at stage 2 of 3: the test") and one tap goes back to that point; the black 3D canvas no longer shows behind the home (#22).
 - Chapter 1 explore: an ideal black body in 3D at the top of the screen, a cavity whose hole takes the colour of the temperature (colour, not brightness), with the open challenge and the − and + buttons right below; without WebGL a coloured disc (#33).

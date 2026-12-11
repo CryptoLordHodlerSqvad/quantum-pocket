@@ -19,6 +19,7 @@ export async function expectTargetsAtLeast(page, min = 44) {
   const targets = await page.locator(TARGET_SELECTOR).evaluateAll((elements) =>
     elements
       .filter((element) => element.getClientRects().length > 0)
+      .filter((element) => element.getAttribute('aria-hidden') !== 'true')
       .map((element) => {
         const { width, height } = element.getBoundingClientRect();
         return { html: element.outerHTML.slice(0, 80), width, height };

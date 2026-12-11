@@ -146,5 +146,19 @@
   "timeline.done": "Finished",
   "timeline.at": "Stage {n} of {total}: {name}",
   "timeline.again": "Again, stage {n} of {total}: {name}",
-  "home.labs": "Labs"
+  "home.labs": "Labs",
+  "progress.title": "Your progress",
+  "progress.note": "For a new phone. Safari may erase it after a week idle.",
+  "progress.save": "Save to a file",
+  "progress.load": "Load from a file",
+  "progress.saved": "File ready. Look in your downloads.",
+  "progress.confirm": "Replace your current progress with the file?",
+  "progress.compare": "In the file: {file}. Here: {here}.",
+  "progress.step": "step {n} of {total}",
+  "progress.done": "finished",
+  "progress.cancel": "Cancel",
+  "progress.replace": "Replace",
+  "progress.invalid": "This file is not a game save. Nothing has changed.",
+  "progress.newer": "This file comes from a newer version. Update the game.",
+  "progress.failed": "Saving does not work on this phone. Nothing has changed."
 }

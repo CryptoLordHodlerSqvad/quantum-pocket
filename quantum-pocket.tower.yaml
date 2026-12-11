@@ -180,6 +180,27 @@ layers:
           - { path: src/ui/depth-picker.js, optional: true }
           - { path: css/settings.css, optional: true }
           - { path: css/switch.css, optional: true }
+      - id: file-progressi
+        type: process
+        label: Progressi in file
+        runtime: telefono
+        status: planned
+        description: "#24. Nelle Impostazioni due tasti: salva scarica un .json col salvataggio del capitolo e il nome del gioco; carica sceglie un file del telefono, lo controlla, chiede conferma, scrive il salvataggio e ricarica come il cambio lingua, alla tappa del file. Niente server, account o cifratura; testi con textContent."
+        files:
+          - { path: src/ui/progress-transfer.js, optional: true }
+          - { path: src/ui/depth-picker.js, optional: true }
+          - { path: src/main.js, optional: true }
+          - { path: css/settings.css, optional: true }
+      - id: file-valido
+        type: decision
+        label: File valido?
+        runtime: telefono
+        status: planned
+        description: "Input non fidato: rifiuta senza toccare i progressi un file oltre 16 KB, JSON rotto, senza il nome del gioco, di un altro capitolo, con valori fuori dalle liste del capitolo o numeri fuori limite; versione più nuova con messaggio suo. Ricostruisce l'oggetto campo per campo. Oggi esiste solo la versione 1; i vecchi fermi a «Com'è andata» li legge isFinished."
+        files:
+          - { path: src/state/progress-file.js, optional: true }
+          - { path: src/state/progress.js, optional: true }
+        decision: { output: choice, candidates: [valido, rifiutato, versione-nuova], fail: closed }
     edges:
       - mappa -> intro
       - intro -> problema
@@ -206,6 +227,12 @@ layers:
       - "esito -> taccuino: sblocca al verdetto"
       - "storia-vera -> taccuino: sblocca"
       - "taccuino -> progressi: campo notebook [data]"
+      - "impostazioni -> file-progressi: salva o carica"
+      - "progressi -> file-progressi: salva in un file [data]"
+      - "file-progressi -> file-valido: file scelto"
+      - "file-valido -> progressi: valido e confermato [data]"
+      - "file-valido -> file-progressi: rifiutato, messaggio, niente cambia [return]"
+      - "file-progressi -> mappa: ricarica alla tappa del file [return]"
 
   - id: motori
     title: Motori e disegno
