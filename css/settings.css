@@ -77,15 +77,10 @@
   min-height: 44px;
 }
 
-.lang-pair [aria-pressed='true'],
-#motion-toggle[aria-pressed='true'] {
+.lang-pair [aria-pressed='true'] {
   color: var(--bg);
   background: var(--accent);
   border-color: var(--accent);
-}
-
-#motion-toggle[aria-disabled='true'] {
-  opacity: 0.6;
 }
 
 .settings-note,
