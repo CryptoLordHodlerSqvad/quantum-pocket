@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CAVITY, exploreCorners, exploreOffsetY, exploreScale } from '../../src/render/explore-view.js';
 
-test('the hole is 0.45 of the cavity radius', () => {
-  assert.ok(Math.abs(CAVITY.hole - 0.45 * CAVITY.radius) < 1e-9);
+test('the hole is 0.27 of the cavity, under 0.4 of its radius', () => {
+  assert.ok(Math.abs(CAVITY.hole - 0.27) < 1e-9);
+  assert.ok(CAVITY.hole / CAVITY.radius < 0.4);
 });
 
 test('explore corners are the 8 box corners, with their lengths kept by the rotation', () => {
