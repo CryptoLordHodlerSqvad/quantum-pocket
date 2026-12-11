@@ -12,6 +12,7 @@ import { createTranslator } from './i18n/t.js';
 import { createMotion } from './ui/motion.js';
 import { startSound } from './audio/sound.js';
 import { loadSettings, saveSettings } from './state/settings.js';
+import { languagePair } from './ui/settings-controls.js';
 import { loadProgress, resumeStage, saveProgress, stepOf } from './state/progress.js';
 import { requestPersistence, safeStorage } from './state/storage.js';
 import { createLabScreen } from './ui/lab-screen.js';
@@ -108,8 +109,8 @@ async function start() {
     { id: 'chapter-entry', label: t('ch01.title'), onClick: () => openScreen('chapter', savedChapter()) },
     { id: 'qubit-entry', label: t('action.qubit'), onClick: () => openScreen('qubit') },
   ]);
-  let current = null;
-
+  let current = null, leavingForLang = false;
+  menu.prepend(Object.assign(languagePair({ doc: document, t, current: () => lang, onChoose: chooseLang }), { id: 'shell-lang' }));
   function save() {
     if (current !== 'chapter') return;
     const snapshot = screens.chapter.snapshot();
@@ -137,9 +138,12 @@ async function start() {
   }
 
   function chooseLang(next) {
+    if (next === lang) return;
     settings.lang = next;
     saveSettings(storage, settings);
-    location.reload();
+    if (current !== 'chapter') return location.reload();
+    save();
+    leavingForLang = true; screens.chapter.exit();
   }
 
   function showShell() {
@@ -166,12 +170,14 @@ async function start() {
   }
 
   function onState(state) {
+    if (!screens[state.screen] && leavingForLang) { route.replace({ screen: 'shell', resume: 'chapter' }); return location.reload(); }
     if (!screens[state.screen]) return showShell();
     if (state.screen === current) return screens[current].navigate?.(state);
     openScreen(state.screen, state.screen === 'chapter' ? savedChapter() : null, false);
     if (state.screen === 'chapter') screens.chapter.navigate(state);
   }
   const route = createNavigator({ win: window, onState });
+  const resume = history.state?.resume === 'chapter' && savedChapter() !== null;
   route.start({ screen: 'shell' });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) save();
@@ -182,6 +188,7 @@ async function start() {
   installGameHook({ win: window, revision: REVISION, shell, screens, current: () => current, gl, useManualTime });
 
   showShell();
+  if (resume) openScreen('chapter', savedChapter());
 }
 
 start().catch((error) => console.error(error));

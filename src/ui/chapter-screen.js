@@ -38,7 +38,8 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
   const bench = createBenchView({ doc, t, chapter, sound, stage3d, onChange: () => { updateMain(); onChange(); } });
 
-  const chapterHeader = createChapterHeader({ doc, t, chapter, picker, onBack: () => history.go(-(pushed + 1)) });
+  const exit = () => history.go(-(pushed + 1));
+  const chapterHeader = createChapterHeader({ doc, t, chapter, picker, onBack: exit });
   const notebook = createNotebook(saved);
   const notes = createNotebookView({ doc, t, chapter, notebook, onOpen: () => { pushEntry({ screen: 'chapter', stage, panel: 'notebook' }); onChange(); }, onDismiss: () => history.back() });
   chapterHeader.bar.append(notes.button);
@@ -192,6 +193,6 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       };
     },
     notebook: () => notebook.data(),
-    advance: run.advance,
+    advance: run.advance, exit,
   });
 }

@@ -64,6 +64,15 @@
   min-height: 44px;
 }
 
+#shell-lang {
+  margin-bottom: 16px;
+}
+
+#shell-lang button {
+  flex: 1;
+  min-height: 44px;
+}
+
 .lang-pair [aria-pressed='true'],
 #motion-toggle[aria-pressed='true'] {
   border: 2px solid var(--accent);
