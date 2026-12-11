@@ -2,6 +2,7 @@ import { DEPTHS } from '../i18n/t.js';
 import { formatNumber } from '../i18n/format.js';
 import { linesInRange, HYDROGEN } from '../engine/hydrogen.js';
 import { element, button } from './chapter-views.js';
+import { settingsSection } from './settings-controls.js';
 
 const SERIES_LOWER_LEVEL = 2;
 
@@ -18,8 +19,7 @@ export function createDepthPicker({
   t,
   current,
   onChoose,
-  soundOn: initialSoundOn = true,
-  onSound,
+  settings,
   visible,
   sample = null,
   onOpen,
@@ -28,7 +28,6 @@ export function createDepthPicker({
   const lang = doc.documentElement.lang;
   const params = sampleParams(lang, visible);
   const currentDepth = () => current() ?? DEPTHS[0];
-  let soundOn = initialSoundOn;
 
   function sampleText(depth) {
     if (sample) return t(sample.key, { depth, params: sample.params ?? {} });
@@ -63,23 +62,13 @@ export function createDepthPicker({
 
   function panelContent() {
     const group = cards();
-    group.append(soundToggle());
+    group.append(settingsSection({ doc, t, settings, onChange: refocus }));
     return group;
   }
 
-  function soundToggle() {
-    const key = soundOn ? 'settings.soundOn' : 'settings.soundOff';
-    const node = button(doc, t(key), toggleSound);
-    node.id = 'sound-toggle';
-    node.setAttribute('aria-pressed', String(soundOn));
-    return node;
-  }
-
-  function toggleSound() {
-    soundOn = !soundOn;
-    onSound(soundOn);
+  function refocus(id) {
     panel.replaceChildren(panelContent());
-    panel.querySelector('#sound-toggle').focus();
+    panel.querySelector('#' + id)?.focus();
   }
 
   function card(depth) {

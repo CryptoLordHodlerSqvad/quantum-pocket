@@ -18,6 +18,9 @@ export function createNavigator({ win, onState }) {
     push(state) {
       attempt(() => win.history.pushState(state, ''));
     },
+    replace(state) {
+      attempt(() => win.history.replaceState(state, ''));
+    },
     back() {
       win.history.back();
     },

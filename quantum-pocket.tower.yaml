@@ -123,10 +123,21 @@ layers:
         label: Progressi
         runtime: telefono
         status: planned
-        description: "Profondità (src/state/settings.js, #25) e avanzamento (src/state/progress.js, #22) in localStorage con versione: salvati a ogni tappa, su visibilitychange e pagehide; #28: il banco montato sta nello snapshot (campo bench); «Riprendi» dal guscio; una prova a metà riparte da «prevedi». Se lo storage manca o è bloccato il gioco funziona lo stesso e riparte dal primo."
+        description: "Impostazioni (src/state/settings.js, #25: profondità, suono, lingua, movimento; versione 1, i campi nuovi assenti valgono null) e avanzamento (src/state/progress.js, #22) in localStorage con versione: salvati a ogni tappa e su pagehide; #28: il banco montato sta nello snapshot (campo bench); «Riprendi» dal guscio; una prova a metà riparte da «prevedi». Senza storage si gioca lo stesso."
         files:
           - { path: src/state/settings.js, optional: true }
           - { path: src/state/progress.js, optional: true }
+      - id: impostazioni
+        type: process
+        label: Impostazioni
+        runtime: telefono
+        status: planned
+        description: "#25. Sezione «Impostazioni» in fondo al foglio della profondità: suono, «Riduci il movimento», lingua (Italiano | English), la lingua anche in cima al guscio. Movimento: data-motion=reduce su <html> se il telefono lo chiede o l'interruttore lo forza, il CSS spegne le animazioni da lì. Lingua: salvata, si esce al guscio con resume e si ricarica; il capitolo riapre alla stessa tappa."
+        files:
+          - { path: src/ui/settings-controls.js, optional: true }
+          - { path: src/ui/motion.js, optional: true }
+          - { path: src/ui/depth-picker.js, optional: true }
+          - { path: css/settings.css, optional: true }
     edges:
       - mappa -> intro
       - intro -> problema
@@ -135,6 +146,9 @@ layers:
       - scelta -> prevedi
       - prevedi -> esito
       - scelta -> progressi [data]
+      - "mappa -> impostazioni: foglio o guscio"
+      - "impostazioni -> progressi: lingua, movimento, suono [data]"
+      - "impostazioni -> mappa: cambio lingua, ricarica alla stessa tappa [return]"
       - prevedi -> progressi [data]
       - "storia-vera -> mappa: problema aperto"
       - "mappa -> esplora: capitolo già completato"
@@ -346,7 +360,7 @@ layers:
         label: Testi i18n
         runtime: telefono
         status: planned
-        description: "#7. t(key, {depth, params}) su italiano e inglese e tre profondità; numeri con Intl; lingua da navigator.languages e <html lang>; chiave mancante = console.error e lingua di riserva. Test statico: lingue, profondità, segnaposto, tetto di parole, frasi vietate, numeri fuori dai segnaposto."
+        description: "#7. t(key, {depth, params}) su italiano e inglese e tre profondità; numeri con Intl; lingua scelta nelle impostazioni (#25) o da navigator.languages, e <html lang>; chiave mancante = console.error e lingua di riserva. Test statico: lingue, profondità, segnaposto, tetto di parole, frasi vietate, numeri fuori dai segnaposto."
         files:
           - { path: src/i18n/t.js, optional: true }
           - { path: src/i18n/format.js, optional: true }

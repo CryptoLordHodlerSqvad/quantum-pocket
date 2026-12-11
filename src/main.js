@@ -4,12 +4,15 @@ import { createShellMenu } from './ui/shell-menu.js';
 import { createNavigator } from './ui/navigation.js';
 import { useManualTime } from './ui/chapter-clock.js';
 import { trackButtonHeight } from './ui/button-reserve.js';
+import { installGameHook } from './ui/game-hook.js';
 import { registerServiceWorker } from './sw/register.js';
 import { applyLang, pickLanguage } from './i18n/lang.js';
 import { loadDictionaries, loadJson, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
+import { createMotion } from './ui/motion.js';
 import { startSound } from './audio/sound.js';
 import { loadSettings, saveSettings } from './state/settings.js';
+import { languagePair } from './ui/settings-controls.js';
 import { loadProgress, resumeStage, saveProgress, stepOf } from './state/progress.js';
 import { requestPersistence, safeStorage } from './state/storage.js';
 import { createLabScreen } from './ui/lab-screen.js';
@@ -33,6 +36,7 @@ if (gl) gl.camera.position.z = CAMERA_DISTANCE;
 const seed = seedFrom(location.search);
 const storage = safeStorage();
 const settings = loadSettings(storage);
+const motion = createMotion({ doc: document, win: window, forced: settings.motion });
 const sound = startSound(window, document, settings.sound);
 let progress = loadProgress(storage);
 
@@ -42,7 +46,7 @@ function seedFrom(search) {
 }
 
 async function start() {
-  const lang = pickLanguage(navigator.languages);
+  const lang = settings.lang ?? pickLanguage(navigator.languages);
   applyLang(document, lang);
   const [ui, names, ch01, light, { rows: colours }] = await Promise.all([
     loadDictionaries(),
@@ -60,6 +64,15 @@ async function start() {
   const withDepth = (options = {}) => ({ depth: settings.depth ?? 'explorer', ...options });
   const t = (key, options) => base(key, withDepth(options));
   t.lookup = (key, options) => base.lookup(key, withDepth(options));
+  const prefs = {
+    soundOn: () => settings.sound,
+    chooseSound,
+    motionReduced: () => motion.reduced(),
+    motionSystem: () => motion.system(),
+    chooseMotion,
+    lang: () => lang,
+    chooseLang,
+  };
   const screens = {
     qubit: createQubitScreen({ doc: document, t, seed }),
     chapter: createChapterScreen({
@@ -71,8 +84,7 @@ async function start() {
       depth: () => settings.depth,
       chooseDepth,
       sound,
-      soundOn: () => settings.sound,
-      chooseSound,
+      settings: prefs,
       push: (state) => route.push(state),
       visible,
       colours,
@@ -97,8 +109,8 @@ async function start() {
     { id: 'chapter-entry', label: t('ch01.title'), onClick: () => openScreen('chapter', savedChapter()) },
     { id: 'qubit-entry', label: t('action.qubit'), onClick: () => openScreen('qubit') },
   ]);
-  let current = null;
-
+  let current = null, leavingForLang = false;
+  menu.prepend(Object.assign(languagePair({ doc: document, t, current: () => lang, onChoose: chooseLang }), { id: 'shell-lang' }));
   function save() {
     if (current !== 'chapter') return;
     const snapshot = screens.chapter.snapshot();
@@ -117,6 +129,21 @@ async function start() {
     settings.sound = on;
     saveSettings(storage, settings);
     sound.setEnabled(on);
+  }
+
+  function chooseMotion(next) {
+    settings.motion = next;
+    saveSettings(storage, settings);
+    motion.set(next);
+  }
+
+  function chooseLang(next) {
+    if (next === lang) return;
+    settings.lang = next;
+    saveSettings(storage, settings);
+    if (current !== 'chapter') return location.reload();
+    save();
+    leavingForLang = true; screens.chapter.exit();
   }
 
   function showShell() {
@@ -143,12 +170,14 @@ async function start() {
   }
 
   function onState(state) {
+    if (!screens[state.screen] && leavingForLang) { route.replace({ screen: 'shell', resume: 'chapter' }); return location.reload(); }
     if (!screens[state.screen]) return showShell();
     if (state.screen === current) return screens[current].navigate?.(state);
     openScreen(state.screen, state.screen === 'chapter' ? savedChapter() : null, false);
     if (state.screen === 'chapter') screens.chapter.navigate(state);
   }
   const route = createNavigator({ win: window, onState });
+  const resume = history.state?.resume === 'chapter' && savedChapter() !== null;
   route.start({ screen: 'shell' });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) save();
@@ -156,31 +185,10 @@ async function start() {
   window.addEventListener('pagehide', save);
   requestPersistence(navigator);
 
-  const hook = Object.freeze({
-    render_game_to_text() {
-      const view = current ? screens[current].state() : shell.state();
-      return JSON.stringify({
-        screen: current ?? 'shell',
-        three: REVISION,
-        ...view,
-        render: gl ? gl.info() : null,
-      });
-    },
-    advanceTime(ms) {
-      useManualTime();
-      screens[current]?.advance?.(ms);
-      return hook.render_game_to_text();
-    },
-  });
-
-  Object.defineProperty(window, '__game', {
-    value: hook,
-    writable: false,
-    configurable: false,
-    enumerable: false,
-  });
+  installGameHook({ win: window, revision: REVISION, shell, screens, current: () => current, gl, useManualTime });
 
   showShell();
+  if (resume) openScreen('chapter', savedChapter());
 }
 
 start().catch((error) => console.error(error));

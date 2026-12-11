@@ -148,7 +148,7 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
 .qubit-bar { background: transparent; border: 1px solid var(--line); border-radius: 4px; }
 .qubit-fill { background: var(--accent); }
 
-@media (prefers-reduced-motion: reduce) {
-  #chapter .chapter-stamp, #explore-challenges li.done::before { animation: none; }
-  #main-action:active, #chapter-action:active { transform: none; }
-}
+:root[data-motion='reduce'] #chapter .chapter-stamp,
+:root[data-motion='reduce'] #explore-challenges li.done::before { animation: none; }
+:root[data-motion='reduce'] #main-action:active,
+:root[data-motion='reduce'] #chapter-action:active { transform: none; }
