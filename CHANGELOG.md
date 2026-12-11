@@ -10,7 +10,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
-- Chapter 1 hypotheses, researcher depth: Planck's card no longer speaks of "its physical meaning" for two constants; in December the constants of October become h and k, each with its meaning (#218).
+- Chapter 1 hypotheses, researcher depth: Planck's card no longer speaks of "its physical meaning" for two constants; in December the October constants are expressed through h and k, each with its meaning (#218).
 - Chapter 1 hypotheses: Planck's card shows the formula as he wrote it on 19 October, in wavelength with the constants C and c (no h and k before December 1900); Wien's card uses the same symbols; Rayleigh and Jeans in today's notation per unit wavelength (#206).
 
 ### Added
