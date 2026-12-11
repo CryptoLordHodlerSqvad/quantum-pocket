@@ -3,10 +3,21 @@ export const VIEW_PITCH = 0.55;
 export const BENCH_HALF_WIDTH = 1.7;
 export const MAX_SCALE = 1.5;
 export const VIEW_MARGIN = 0.9;
+export const FRAME_MARGIN = 0.92;
+const FRAME_ROUNDS = 6;
+const BISECT_STEPS = 40;
 
 export function fitScale(aspect, halfHeight) {
   if (!Number.isFinite(aspect) || aspect <= 0) return 1;
   return Math.min(1, (aspect * halfHeight) / BENCH_HALF_WIDTH);
+}
+
+function isValidView({ aspect, halfHeight, distance }) {
+  return (
+    Number.isFinite(aspect) && aspect > 0 &&
+    Number.isFinite(halfHeight) && halfHeight > 0 &&
+    Number.isFinite(distance) && distance > 0
+  );
 }
 
 function axisBound(coord, limit, z, distance) {
@@ -19,10 +30,7 @@ function axisBound(coord, limit, z, distance) {
  * inside the perspective view. Camera sits at distance on +z looking at the origin.
  */
 export function fitToView(corners, { aspect, halfHeight, distance }) {
-  const valid =
-    Number.isFinite(aspect) && aspect > 0 &&
-    Number.isFinite(halfHeight) && halfHeight > 0 &&
-    Number.isFinite(distance) && distance > 0;
+  const valid = isValidView({ aspect, halfHeight, distance });
   if (!valid || corners.length === 0) return 1;
   const limitX = aspect * halfHeight * VIEW_MARGIN;
   const limitY = halfHeight * VIEW_MARGIN;
@@ -35,6 +43,61 @@ export function fitToView(corners, { aspect, halfHeight, distance }) {
     );
   }
   return scale;
+}
+
+function projectCorner([x, y, z], scale, [ox, oy], { aspect, halfHeight, distance }) {
+  const depth = distance - scale * z;
+  if (depth <= 0) return [Infinity, Infinity];
+  const perspective = distance / depth;
+  return [
+    ((scale * x + ox) * perspective) / (halfHeight * aspect),
+    ((scale * y + oy) * perspective) / halfHeight,
+  ];
+}
+
+function fitsFrame(corners, scale, offset, view) {
+  return corners.every((corner) =>
+    projectCorner(corner, scale, offset, view).every((p) => Math.abs(p) <= FRAME_MARGIN),
+  );
+}
+
+function largestFrameScale(corners, offset, view) {
+  if (fitsFrame(corners, MAX_SCALE, offset, view)) return MAX_SCALE;
+  let low = 0;
+  let high = MAX_SCALE;
+  for (let i = 0; i < BISECT_STEPS; i++) {
+    const mid = (low + high) / 2;
+    if (fitsFrame(corners, mid, offset, view)) low = mid;
+    else high = mid;
+  }
+  return low;
+}
+
+function centreOffset(corners, scale, offset, view) {
+  const points = corners.map((corner) => projectCorner(corner, scale, offset, view));
+  const us = points.map(([u]) => u);
+  const vs = points.map(([, v]) => v);
+  const uCentre = (Math.min(...us) + Math.max(...us)) / 2;
+  const vCentre = (Math.min(...vs) + Math.max(...vs)) / 2;
+  return [
+    offset[0] - uCentre * view.halfHeight * view.aspect,
+    offset[1] - vCentre * view.halfHeight,
+  ];
+}
+
+/**
+ * Scale and screen offset that centre the bench corners in the view and fill
+ * up to FRAME_MARGIN of it. Same camera model as fitToView.
+ */
+export function frameView(corners, view) {
+  if (!isValidView(view) || corners.length === 0) return { scale: 1, offset: [0, 0] };
+  let offset = [0, 0];
+  let scale = 1;
+  for (let round = 0; round < FRAME_ROUNDS; round++) {
+    scale = largestFrameScale(corners, offset, view);
+    offset = centreOffset(corners, scale, offset, view);
+  }
+  return { scale, offset };
 }
 
 export function placeLooks(slots, places) {
