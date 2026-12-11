@@ -115,7 +115,7 @@
   "ch01.ladder.point": {
     "explorer": "Recall your points: did they rise straight or bend over? Check the drawing under each card and find the matching shape.",
     "enthusiast": "Every prediction equals one at a thousand degrees, because that is where they are normalised: what tells them apart is the shape. Did your points rise almost in a straight line, or bend over? Find the drawing with the same shape.",
-    "researcher": "The predictions are normalised at a thousand degrees, as in Rubens and Kurlbaum's figures: there they agree by construction, and only the shape matters. A curve that bends where the points rise straight sits above the cold points and below the hot ones. Compare the curvature of each drawing with the almost linear trend you measured."
+    "researcher": "The predictions are normalised at a thousand degrees, as in Rubens and Kurlbaum's figures: there they agree by construction, and only the shape matters. A curve that bends where the points rise straight sits above the cold points and below the hot ones. Compare the curvature of each drawing with your points."
   },
   "ch01.ladder.askName": "Rubens",
   "ch01.ladder.ask": {
@@ -123,5 +123,5 @@
     "enthusiast": "At the longest waves I measure, the law Lord Rayleigh proposed in June holds: the signal grows in a straight line with temperature, without levelling off.",
     "researcher": "With the residual rays of rock salt, the longest waves I measure, the law Lord Rayleigh proposed in June holds: the deflection grows in a straight line with the temperature of the black body, up to the highest temperatures I reach. A law that tends to a limit, like Wien's, cannot hold there."
   },
-  "ch01.ladder.askBy": "Heinrich Rubens, October 1900"
+  "ch01.ladder.askBy": "Rubens to Planck, October 1900 (as told by Hettner, 1922)"
 }

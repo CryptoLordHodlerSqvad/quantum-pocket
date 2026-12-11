@@ -115,7 +115,7 @@
   "ch01.ladder.point": {
     "explorer": "Ripensa ai punti che hai misurato: salivano dritti o si piegavano? Guarda il disegno sotto ogni carta e cerca quello con la stessa forma.",
     "enthusiast": "Le previsioni valgono tutte uno a mille gradi, perché sono normalizzate lì: a distinguerle è la forma. I tuoi punti salivano quasi in linea retta o si piegavano? Cerca il disegno con la stessa forma.",
-    "researcher": "Le previsioni sono normalizzate a mille gradi, come nelle figure di Rubens e Kurlbaum: lì coincidono per costruzione e conta solo la forma. Una curva che si piega dove i punti salgono dritti resta sopra i punti freddi e sotto quelli caldi. Confronta la curvatura di ogni disegno con l'andamento quasi lineare che hai misurato."
+    "researcher": "Le previsioni sono normalizzate a mille gradi, come nelle figure di Rubens e Kurlbaum: lì coincidono per costruzione e conta solo la forma. Una curva che si piega dove i punti salgono dritti resta sopra i punti freddi e sotto quelli caldi. Confronta la curvatura di ogni disegno con i tuoi punti."
   },
   "ch01.ladder.askName": "Rubens",
   "ch01.ladder.ask": {
@@ -123,5 +123,5 @@
     "enthusiast": "Alle onde più lunghe che misuro vale la legge proposta a giugno da Lord Rayleigh: il segnale cresce in linea retta con la temperatura, senza appiattirsi.",
     "researcher": "Con i raggi residui del salgemma, le onde più lunghe che misuro, vale la legge proposta a giugno da Lord Rayleigh: la deflessione cresce in linea retta con la temperatura del corpo nero, fino alle temperature più alte che raggiungo. Una legge che tende a un valore limite, come quella di Wien, lì non può valere."
   },
-  "ch01.ladder.askBy": "Heinrich Rubens, ottobre 1900"
+  "ch01.ladder.askBy": "Rubens a Planck, ottobre 1900 (racconto di Hettner, 1922)"
 }

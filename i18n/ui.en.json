@@ -119,5 +119,5 @@
   "notebook.count": "{found} of {total}",
   "action.ask": "Ask {name}",
   "action.showMe": "Show me",
-  "chapter.showMe": "Here are your measurements over each prediction."
+  "chapter.showMe": "Here are your measurements drawn on each prediction."
 }
