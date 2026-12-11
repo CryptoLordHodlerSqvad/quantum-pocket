@@ -10,6 +10,8 @@ import { resumeStage } from '../state/progress.js';
 import { createNotebook } from '../game/notebook.js';
 import { createNotebookView } from './notebook.js';
 import { createAid } from './aid-view.js';
+import { screenState } from './chapter-state.js';
+import { createChapterIdle } from './chapter-idle.js';
 
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {} };
 
@@ -52,6 +54,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   doc.getElementById('app').append(section);
 
   const aid = createAid({ doc, t, chapter, tried, seed, refresh: render });
+  const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid };
   const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry };
 
@@ -103,6 +106,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
 
   function render() {
     if (stage !== 'bench') bench.leave();
+    idle.enter(stage);
     stageBox.replaceChildren(stageView());
     chapterHeader.update(stage);
     updateMain();
@@ -152,6 +156,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       picker.close();
       notes.close();
       bench.leave();
+      idle.enter(null);
       section.hidden = true;
     },
     refresh() {
@@ -170,25 +175,13 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       show(resumeStage(state.stage ?? 'read'));
     },
     state() {
-      const { points, paused, measured, verdict } = run.state();
-      return {
-        chapter: chapter.id,
-        stage,
-        hypothesis,
-        prediction,
-        tried: [...tried],
-        points,
-        total,
-        paused,
-        measured,
-        verdict,
-        explore: explore.state(),
-        bench: bench.state(),
-        aid: aid.state(),
-        notebook: notes.state(),
-      };
+      return screenState({ chapter, stage, hypothesis, prediction, tried, total, run, explore, bench, aid, notes, idle });
     },
     notebook: () => notebook.data(),
-    advance: run.advance, exit,
+    advance(ms) {
+      run.advance(ms);
+      idle.advance(ms);
+    },
+    exit,
   });
 }

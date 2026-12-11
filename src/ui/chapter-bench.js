@@ -3,7 +3,7 @@ import { railSlots, canPlace, place, removeInstrument, slotOf, isReady, restoreB
 import { hintOf } from '../game/bench-hint.js';
 import { createBenchStage } from './bench-stage.js';
 import { attachDrawerDrag } from './bench-drag-view.js';
-import { markSlot, railView, drawerView } from './bench-parts.js';
+import { markSlot, markIdle, railView, drawerView } from './bench-parts.js';
 
 export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = null }) {
   const { instruments } = chapter;
@@ -13,6 +13,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   let hinted = null;
   let message = '';
   let note = null;
+  let idle = false;
   const status = element(doc, 'p', 'bench-status');
   status.setAttribute('aria-live', 'polite');
   const body = element(doc, 'div', null, 'bench-body');
@@ -48,6 +49,12 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       drawerView({ doc, t, instruments, bench, selected, hinted, nameOf, onTool: tapTool }),
     );
     stage?.show(bench, litPlaces());
+    if (idle) markIdle(root, true, idleSlot);
+  }
+
+  function idleSlot(slot) {
+    const picked = byId(selected);
+    return !isReady(bench) && !bench[slot] && (!picked || canPlace(picked, slot));
   }
 
   function update() {
@@ -141,9 +148,14 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       detachDrag?.();
       detachDrag = null;
       stage?.hide();
+      idle = false;
+    },
+    setIdle(on) {
+      idle = on;
+      markIdle(root, on, idleSlot);
     },
     state() {
-      return { slots: { ...bench }, selected, ready: isReady(bench), hint: currentHint().key, scene: stage ? stage.state() : null };
+      return { slots: { ...bench }, selected, ready: isReady(bench), hint: currentHint().key, scene: stage ? stage.state() : null, idle };
     },
     snapshot() {
       return { bench: { ...bench } };
@@ -153,6 +165,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       selected = null;
       hinted = null; note = null;
       message = '';
+      idle = false;
     },
   });
 }

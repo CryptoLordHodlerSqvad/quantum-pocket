@@ -99,10 +99,12 @@ layers:
         label: Scala degli aiuti
         runtime: telefono
         status: planned
-        description: "#32. Aiuti sulla schermata ipotesi, livello = min(esiti inutili in tried, 3), senza campi nuovi nel salvataggio: 1 riga che dice dove guardare; 2 «Chiedi a Rubens», frase con firma e «Racconto, non documento»; 3 «Fammi vedere», misure dello stesso seme sopra ogni miniatura. Niente contatori né penalità. Banco che pulsa: issue a parte."
+        description: "Aiuti sulla schermata ipotesi (#32): livello = esiti inutili, max 3; riga, «Chiedi a Rubens», «Fammi vedere». #201 da fermo, 20 s senza azioni (chapter-idle.js): sul banco pulsano i posti liberi, sulle ipotesi la riga passa al livello 1. Fermo fuori tappa, con pagina nascosta o pannello aperto."
         files:
           - { path: src/game/aid-ladder.js, optional: true }
           - { path: src/ui/aid-view.js, optional: true }
+          - { path: src/ui/chapter-idle.js, optional: true }
+          - { path: src/ui/idle-timer.js, optional: true }
       - id: esplora
         type: process
         label: Esplora in 3D

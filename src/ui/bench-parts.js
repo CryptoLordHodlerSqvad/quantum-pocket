@@ -6,6 +6,15 @@ export function markSlot(node, picked, slot) {
   node.classList.toggle('disabled', Boolean(picked && !canPlace(picked, slot)));
 }
 
+export function markIdle(root, on, eligible) {
+  for (const node of root.querySelectorAll('.bench-slot')) node.classList.remove('idle-hint');
+  if (!on) return;
+  void root.offsetWidth;
+  for (const node of root.querySelectorAll('.bench-slot')) {
+    if (eligible(node.dataset.slot)) node.classList.add('idle-hint');
+  }
+}
+
 function slotButton(opts, slot) {
   const { doc, instruments, bench, picked, nameOf, slotName, onSlot } = opts;
   const mounted = instruments.find((item) => item.id === bench[slot]);

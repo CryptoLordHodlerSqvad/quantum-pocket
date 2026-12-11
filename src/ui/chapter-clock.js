@@ -4,6 +4,10 @@ export function useManualTime() {
   manualTime = true;
 }
 
+export function isManualTime() {
+  return manualTime;
+}
+
 export function createFrameLoop({ step, running, raf = requestAnimationFrame }) {
   let frameId = null;
   let lastTime = null;
