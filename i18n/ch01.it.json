@@ -7,7 +7,7 @@
   },
   "ch01.problem": "Quanta luce dà un forno se lo scaldi di più?",
   "ch01.instrument.cavity": "Cavità scaldata a corrente",
-  "ch01.instrument.thermopile": "Termopila sui raggi residui del salgemma",
+  "ch01.instrument.thermopile": "Raggi residui e termopila",
   "ch01.hypothesis.wien": {
     "explorer": "Wien: oltre una certa temperatura, a quella lunghezza d'onda la luce smette quasi di crescere.",
     "enthusiast": "La legge di Wien funziona benissimo dove la si era misurata, alle lunghezze d'onda corte. Prevede che a grandi lunghezze d'onda il segnale cresca sempre più piano con la temperatura, fino quasi a fermarsi.",
