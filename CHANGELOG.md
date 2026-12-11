@@ -8,6 +8,10 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+### Added
+
+- Chapter 1 bench: the bench shows in 3D above the places, ghost until each instrument is mounted (#29, #169).
+
 ### Changed
 
 - Chapter 1 bench: sits low on the screen, places keep their height, a mounted instrument stays in the drawer marked on the bench, hint visible with reduced motion; predict charts fill the card (#167).

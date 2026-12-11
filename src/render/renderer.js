@@ -46,3 +46,11 @@ export function createRenderer(canvas, { doc = document, win = window } = {}) {
 
   return Object.freeze({ renderer, scene, camera, requestRender, info });
 }
+
+export function tryCreateRenderer(canvas, options) {
+  try {
+    return createRenderer(canvas, options);
+  } catch {
+    return null;
+  }
+}

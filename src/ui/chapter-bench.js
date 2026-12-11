@@ -1,7 +1,8 @@
 import { element } from './chapter-views.js';
 import { railSlots, canPlace, place, removeInstrument, slotOf, isReady, restoreBench } from '../game/bench.js';
+import { createBenchStage } from './bench-stage.js';
 
-export function createBenchView({ doc, t, chapter, sound, onChange }) {
+export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = null }) {
   const { instruments } = chapter;
   const root = element(doc, 'div', null, 'chapter-bench');
   let bench = {};
@@ -12,6 +13,8 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
   status.setAttribute('aria-live', 'polite');
   const body = element(doc, 'div', null, 'bench-body');
   root.append(body, status);
+  const stage = stage3d ? createBenchStage({ doc, ...stage3d, places: railSlots(instruments) }) : null;
+  if (stage) root.prepend(stage.element);
 
   const byId = (id) => instruments.find((item) => item.id === id);
   const nameOf = (item) => t(item.key);
@@ -81,6 +84,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
     drawerTitle.textContent = t('bench.drawer');
     if (status.textContent !== message) status.textContent = message;
     body.replaceChildren(hint, rail(), drawerTitle, drawer());
+    stage?.show(bench);
   }
 
   function update() {
@@ -137,8 +141,11 @@ export function createBenchView({ doc, t, chapter, sound, onChange }) {
     ready() {
       return isReady(bench);
     },
+    leave() {
+      stage?.hide();
+    },
     state() {
-      return { slots: { ...bench }, selected, ready: isReady(bench) };
+      return { slots: { ...bench }, selected, ready: isReady(bench), scene: stage ? stage.state() : null };
     },
     snapshot() {
       return { bench: { ...bench } };

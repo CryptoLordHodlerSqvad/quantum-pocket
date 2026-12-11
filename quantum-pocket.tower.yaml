@@ -64,12 +64,13 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore sceglie l'ipotesi e monta l'esperimento sul banco. #28: tappa bench fra hypotheses e predict, a tocchi in DOM; modello puro src/game/bench.js (posti fissi, campo slot) e src/game/experiment-spec.js. #167: banco in basso, posti di altezza fissa, cassetto senza buchi, aiuto anche a movimento ridotto. 3D e strumenti inutili: #29."
+        description: "Il giocatore sceglie l'ipotesi e monta l'esperimento sul banco, a tocchi in DOM (#28, #167; modello puro in src/game/bench.js). #29 prima fetta, con #169: sopra il banco la scena 3D rispecchia i posti (vuoto = sagoma, montato = pieno); rivelatore = cassa aperta in alto con lastre a zigzag, specchio concavo e termopila fuori asse (Rubens e Kurlbaum 1901, Fig. 1). Senza WebGL niente riquadro."
         files:
           - { path: src/game/bench.js, optional: true }
           - { path: src/game/experiment-spec.js, optional: true }
           - { path: src/ui/chapter-bench.js, optional: true }
           - { path: css/bench.css, optional: true }
+          - { path: src/ui/bench-stage.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
@@ -179,12 +180,15 @@ layers:
         label: Disegno 3D
         runtime: telefono
         status: planned
-        description: "#27: un solo contesto WebGL, disegno su richiesta (flag e un requestAnimationFrame, fermo a pagina nascosta), tetto ai pixel calcolato a mano, un tracker di risorse per schermata, un oggetto Points preallocato con setDrawRange. Luminosità ∝ |ψ|² data dalla densità dei punti, punti come misure su atomi diversi. Calcolo pesante nei worker; contesto perso: si ridisegna dallo stato."
+        description: "Un solo contesto WebGL, disegno su richiesta, tetto ai pixel, un tracker per schermata, Points preallocati (#27); |ψ|² dalla densità dei punti, calcolo nei worker. #29: scena del banco nello stesso contesto e camera, creata all'ingresso e smaltita all'uscita, sagoma o pieno solo con visible. Senza WebGL tryCreateRenderer dà null: niente lab orbitali né riquadro 3D."
         files:
           - { path: src/render/renderer.js, optional: true }
           - { path: src/render/on-demand.js, optional: true }
           - { path: src/render/tracker.js, optional: true }
           - { path: src/render/events-object.js, optional: true }
+          - { path: src/render/bench-scene.js, optional: true }
+          - { path: src/render/bench-models.js, optional: true }
+          - { path: src/render/bench-layout.js, optional: true }
     edges:
       - "caso -> motore-quantistico: esiti [data]"
       - "caso -> motore-atomo: campioni [data]"
@@ -409,6 +413,7 @@ links:
   - { from: capitolo.esito, to: motori.motore-quantistico, kind: call, label: natura }
   - { from: capitolo.esito, to: motori.motore-atomo, kind: call, label: natura }
   - { from: motori.disegno-3d, to: capitolo.esplora, label: oggetto 3D }
+  - { from: motori.disegno-3d, to: capitolo.scelta, label: banco 3D }
   - { from: motori.motore-quantistico, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: motori.motore-atomo, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: motori.motore-radiazione, to: scienza.test-fisici, kind: data, label: provato da }

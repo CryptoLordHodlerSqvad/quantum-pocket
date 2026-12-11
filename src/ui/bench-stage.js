@@ -1,0 +1,82 @@
+import { createBenchScene } from '../render/bench-scene.js';
+
+const DARK_QUERY = '(prefers-color-scheme: dark)';
+
+export function createBenchStage({ doc, canvas, scene, camera, requestRender, places }) {
+  const element = doc.createElement('div');
+  element.className = 'bench-stage';
+  element.setAttribute('aria-hidden', 'true');
+
+  const benchScene = createBenchScene({ scene, requestRender });
+  const view = doc.defaultView;
+  let shown = false;
+  let observer = null;
+  let media = null;
+
+  function background() {
+    return view.getComputedStyle(element).backgroundColor;
+  }
+
+  function aspect() {
+    const { width, height } = element.getBoundingClientRect();
+    return height === 0 ? 1 : width / height;
+  }
+
+  function halfHeight() {
+    return camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
+  }
+
+  function onColourSchemeChange() {
+    benchScene.setBackground(background());
+  }
+
+  function startObserving() {
+    observer = new ResizeObserver(() => {
+      benchScene.fit(aspect(), halfHeight(), camera.position.z);
+      benchScene.setBackground(background());
+    });
+    observer.observe(element);
+    media = view.matchMedia(DARK_QUERY);
+    media.addEventListener('change', onColourSchemeChange);
+  }
+
+  function stopObserving() {
+    observer.disconnect();
+    media.removeEventListener('change', onColourSchemeChange);
+    observer = null;
+    media = null;
+  }
+
+  function show(slots) {
+    if (!shown) {
+      shown = true;
+      element.append(canvas);
+      benchScene.show({
+        slots,
+        places,
+        background: background(),
+        aspect: aspect(),
+        halfHeight: halfHeight(),
+        distance: camera.position.z,
+      });
+      startObserving();
+      return;
+    }
+    benchScene.setSlots(slots);
+  }
+
+  function hide() {
+    if (!shown) return;
+    shown = false;
+    benchScene.hide();
+    stopObserving();
+    doc.getElementById('app').prepend(canvas);
+  }
+
+  return Object.freeze({
+    element,
+    show,
+    hide,
+    state: () => benchScene.state(),
+  });
+}
