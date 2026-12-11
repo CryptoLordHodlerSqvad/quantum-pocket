@@ -154,7 +154,7 @@
   "progress.saved": "File ready. Look in your downloads.",
   "progress.confirm": "Replace your current progress with the file?",
   "progress.compare": "In the file: {file}. Here: {here}.",
-  "progress.step": "step {n} of {total}",
+  "progress.step": "step {n} of {total}",
   "progress.done": "finished",
   "progress.cancel": "Cancel",
   "progress.replace": "Replace",
