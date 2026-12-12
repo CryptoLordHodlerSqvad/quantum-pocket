@@ -9,12 +9,12 @@
   "ch01.instrument.cavity": "Electrically heated cavity",
   "ch01.instrument.thermopile": "Residual rays and thermopile",
   "ch01.hypothesis.wien": {
-    "explorer": "Wien: above a certain temperature, at that wavelength the light almost stops growing.",
+    "explorer": "Wien: in the far infrared, as the oven heats up, the light grows ever more slowly, until it almost stops.",
     "enthusiast": "Wien's law works very well where it had been measured, at short wavelengths. It predicts that at long wavelengths the signal grows more and more slowly with temperature, until it almost stops.",
     "researcher": "Wien (1896): at each wavelength the intensity is a constant divided by the fifth power of the wavelength, times an exponential of minus a second constant over wavelength times temperature. Confirmed by Paschen and by Lummer and Pringsheim at short wavelengths; at long wavelengths and high temperatures the exponential tends to one and the signal saturates. As a formula: {formula}."
   },
   "ch01.hypothesis.planck": {
-    "explorer": "Planck: at that wavelength the light grows almost in a straight line with the temperature, without stopping.",
+    "explorer": "Planck: in the far infrared, as the oven heats up, the light grows almost in a straight line, without stopping.",
     "enthusiast": "On {day} October Planck proposes a new formula, which gives Wien's law at short wavelengths. At long wavelengths it predicts instead that the signal grows almost in a straight line with the temperature.",
     "researcher": "Planck replaces Wien's exponential with one over the exponential minus one, still with two constants: at short wavelengths he recovers Wien, at long wavelengths the intensity becomes proportional to the absolute temperature. On {day} October it is an interpolation formula; in December he derives it with energy elements hν, and the two constants become h and k, with a physical meaning: k links entropy and probability, h sets the size of the elements. As a formula: {formula}."
   },
