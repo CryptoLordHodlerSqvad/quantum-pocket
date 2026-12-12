@@ -2,11 +2,13 @@ import { boxCorners, rotateCorner } from './bench-bounds.js';
 import { fitToView } from './bench-layout.js';
 
 export const CAVITY = Object.freeze({ radius: 0.7, length: 2, hole: 0.27, rim: 0.02 });
+export const TUBE_SEGMENTS = 96;
+export const EXPLORE_SUN = Object.freeze([-2, 3, 4]);
 export const EXPLORE_YAW = (18 * Math.PI) / 180;
 export const EXPLORE_PITCH = (10 * Math.PI) / 180;
 export const EXPLORE_DROP = 0.09;
 
-/** Vertical offset that lowers the model by 0.09 of the frame half-height. */
+/** Vertical offset that lowers the model by EXPLORE_DROP of the frame half-height. */
 export function exploreOffsetY(halfHeight) {
   return -EXPLORE_DROP * halfHeight;
 }

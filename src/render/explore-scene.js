@@ -14,14 +14,21 @@ import {
 import { part } from './bench-models.js';
 import { createTracker } from './tracker.js';
 import { ndcToScreen, rectOf } from './bench-pick.js';
-import { CAVITY, EXPLORE_PITCH, EXPLORE_YAW, exploreOffsetY, exploreScale } from './explore-view.js';
+import {
+  CAVITY,
+  EXPLORE_PITCH,
+  EXPLORE_SUN,
+  EXPLORE_YAW,
+  TUBE_SEGMENTS,
+  exploreOffsetY,
+  exploreScale,
+} from './explore-view.js';
 
 const TUBE_COLOUR = 0x4a4d52;
 const FACE_COLOUR = 0x6a6e75;
 const RIM_COLOUR = 0x1a1b1d;
 const RIM_LIFT = 0.001;
 const HOLE_LIFT = 0.002;
-const TUBE_SEGMENTS = 96;
 
 function build(scene) {
   const tracker = createTracker();
@@ -46,7 +53,7 @@ function build(scene) {
 
   const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
   const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(-2, 3, 4);
+  sun.position.set(...EXPLORE_SUN);
   group.add(tube, rim, hole, hemisphere, sun);
 
   return { tracker, group, hole, colour: null, previousBackground: scene.background };
