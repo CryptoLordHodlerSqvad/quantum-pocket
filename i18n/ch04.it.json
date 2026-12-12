@@ -1,0 +1,153 @@
+{
+  "ch04.title": "Copenaghen, 1913: le righe dell'idrogeno",
+  "ch04.intro": {
+    "explorer": "La luce dell'idrogeno, passata attraverso un reticolo, non è un arcobaleno: nel visibile sono quattro righe sottili. Nel 1885 Balmer, insegnante a Basilea, trova una formula che le mette tutte al posto giusto. Nessuno sa perché funziona.",
+    "enthusiast": "Nel 1885 Balmer, insegnante di matematica a Basilea, prende le quattro righe visibili dell'idrogeno misurate da Ångström e trova una formula semplice che le riproduce tutte. Nel 1890 Rydberg la riscrive coi numeri d'onda. Funziona benissimo, ma nessuno sa da dove venga. Nel 1913 Bohr parte dal nucleo di Rutherford e prova a ricavarla dall'atomo.",
+    "researcher": "Nel 1885 Balmer, sulle quattro righe dell'idrogeno misurate da Ångström, trova che le lunghezze d'onda sono un numero fisso, che chiama numero fondamentale dell'idrogeno, moltiplicato per una frazione di quadrati interi: l'accordo è migliore di una parte su quarantamila. Nel 1890 Rydberg la scrive coi numeri d'onda, con una costante che oggi porta il suo nome. È una regola empirica: nessun modello dell'atomo la ricava. Nel 1913 Bohr parte dall'atomo nucleare di Rutherford, un elettrone intorno a una carica positiva, e cerca da dove vengano proprio quelle righe."
+  },
+  "ch04.problem": "Perché l'idrogeno manda luce solo di certi colori precisi?",
+  "ch04.instrument.tube": "Tubo a scarica pieno di idrogeno",
+  "ch04.instrument.grating": "Reticolo di diffrazione",
+  "ch04.instrument.plate": "Lastra fotografica",
+  "ch04.instrument.lamp": "Lampada a incandescenza",
+  "ch04.instrument.lens": "Lente semplice",
+  "ch04.hint.lamp": {
+    "explorer": "Il filamento caldo dà tutti i colori, uno dopo l'altro, come un arcobaleno. Le righe dell'idrogeno vengono dal gas, acceso da una scarica elettrica.",
+    "enthusiast": "Un solido incandescente manda uno spettro continuo, tutti i colori senza vuoti: non c'è nessuna riga da misurare. Le righe dell'idrogeno si ottengono facendo passare una scarica elettrica nel gas rarefatto di un tubo.",
+    "researcher": "Un solido caldo emette uno spettro continuo, che dipende soprattutto dalla temperatura e non dalla sostanza. Lo spettro a righe è del gas: le righe dell'idrogeno vengono da una scarica elettrica in un tubo a vuoto con idrogeno rarefatto, come scrive Bohr."
+  },
+  "ch04.hint.lens": {
+    "explorer": "La lente raccoglie la luce, ma non separa i colori. Serve qualcosa che mandi ogni colore in una direzione diversa.",
+    "enthusiast": "Una lente concentra la luce in un punto, ma tutti i colori finiscono quasi nello stesso posto. Per vedere le righe una accanto all'altra serve un elemento che disperda i colori, come un reticolo.",
+    "researcher": "Una lente forma un'immagine, ma non disperde le lunghezze d'onda: le righe si sovrappongono. Un reticolo manda ogni lunghezza d'onda a un angolo diverso, e dall'angolo si ricava la lunghezza d'onda con la precisione che serviva a Balmer."
+  },
+  "ch04.hypothesis.classical": {
+    "explorer": "La fisica classica: un elettrone che gira intorno al nucleo manda luce, perde energia e scende verso il centro girando sempre più in fretta. La luce cambierebbe colore di continuo: un arcobaleno, non righe.",
+    "enthusiast": "Mettiamo un elettrone in orbita intorno al nucleo di Rutherford. Per l'elettromagnetismo classico una carica che gira irraggia: perde energia, l'orbita si stringe e la frequenza del giro cresce. La luce emessa scorrerebbe su tutte le frequenze, uno spettro continuo, e l'atomo non sarebbe stabile.",
+    "researcher": "Atomo nucleare più elettrodinamica classica. Una carica accelerata irraggia con la potenza data da Larmor; per l'elettrone in orbita, scrive Bohr, l'energia persa fa avvicinare l'elettrone al nucleo su orbite sempre più piccole e con frequenza sempre maggiore. La radiazione scorre con continuità sulle frequenze. Nel modello di Thomson invece le vibrazioni stabili erano discrete: lo spettro continuo è il guaio dell'atomo nucleare, non di ogni modello classico. Nessuno dei due ricava la legge di Balmer. In formula: {formula}."
+  },
+  "ch04.hypothesis.bohr": {
+    "explorer": "Bohr: l'elettrone può stare solo in certi stati, ognuno con la sua energia, e lì non irraggia. Quando salta da uno stato a uno più basso manda un lampo di luce di un colore solo.",
+    "enthusiast": "Bohr, nel 1913: l'atomo ha solo certi stati permessi, ognuno con un'energia precisa, e in questi stati non irraggia, contro la fisica classica. La luce esce solo quando l'elettrone passa da uno stato a un altro, e l'energia del quanto è la differenza fra le due energie. Poche energie, quindi poche righe.",
+    "researcher": "Bohr ammette stati stazionari in cui l'elettrone non irraggia, contro l'elettrodinamica classica. Nel passaggio fra due stati l'atomo emette una radiazione omogenea, con energia h per la frequenza pari alla differenza delle energie. Fissando l'energia degli stati con la costante di Planck ricava la formula di Balmer e calcola la costante di Rydberg dalle costanti dell'elettrone. Il momento angolare multiplo di h su due pi greco arriva solo alla fine, come interpretazione, e Bohr ne dà il merito a Nicholson. In formula: {formula}."
+  },
+  "ch04.choice.rainbow": "Un arcobaleno continuo",
+  "ch04.choice.lines": "Righe separate",
+  "ch04.choice.unknown": "Non lo so",
+  "ch04.predict.axis": {
+    "explorer": "Le prime tre righe dell'idrogeno sono a {first}, {second} e {third} nanometri. Dove cade la prossima?",
+    "enthusiast": "Le prime tre righe visibili dell'idrogeno sono a {first}, {second} e {third} nanometri, nel vuoto. Si stringono verso il viola. Dove cade la quarta?",
+    "researcher": "Le prime tre righe di Balmer, nel vuoto, sono a {first}, {second} e {third} nanometri. Dove cade la quarta? Gli intervalli fra le righe non sono uguali: si accorciano."
+  },
+  "ch04.anecdote.fifthLine": {
+    "explorer": "Balmer la quarta riga la conosceva già. Con la sua formula calcola una quinta, a {fifth} nanometri, e scrive che non ne sapeva nulla. Poi scopre che era già stata misurata.",
+    "enthusiast": "Le quattro righe visibili Balmer le aveva da Ångström. Con la sua formula ne calcola una quinta, a {fifth} nanometri nell'aria, e scrive che di quella riga non sapeva niente. Hagenbach gli dice che Vogel e Huggins hanno misurato altre righe, anche nella luce delle stelle bianche: c'è anche la sua.",
+    "researcher": "La predizione vera di Balmer non è la quarta riga, che conosceva da Ångström, ma la quinta: la formula la mette a {fifth} nanometri nell'aria, e Balmer scrive che di questa riga non gli era noto nulla. Hagenbach gli segnala le misure di Vogel nei tubi e le fotografie di Huggins sulle stelle bianche. In un poscritto Balmer confronta la formula con le righe successive, ben oltre il visibile."
+  },
+  "ch04.anecdote.girlsSchool": {
+    "explorer": "Balmer insegnava in una scuola femminile di Basilea. Pubblica la sua formula a quasi sessant'anni.",
+    "enthusiast": "Johann Jakob Balmer insegnava matematica in una scuola superiore femminile di Basilea, e all'università era libero docente. Pubblica la formula dell'idrogeno nel 1885, a quasi sessant'anni, incoraggiato dal fisico Hagenbach.",
+    "researcher": "Johann Jakob Balmer insegnò nella scuola secondaria femminile di Basilea dal 1859 fino alla morte, e fu libero docente all'università. L'articolo sull'idrogeno, firmato nel gennaio 1885, lo scrive a quasi sessant'anni; nelle prime righe ringrazia il professor Hagenbach per l'incoraggiamento."
+  },
+  "ch04.anecdote.twelveLines": {
+    "explorer": "Nei tubi di laboratorio si vedono al massimo {tube} righe dell'idrogeno, nelle stelle {stars}. Bohr lo spiega: gli stati alti sono enormi e servono gas rarefattissimi.",
+    "enthusiast": "Bohr nota che nei tubi a scarica si vedono non più di {tube} righe di Balmer, mentre nella luce delle stelle se ne contano {stars}. Per lui gli stati più alti hanno orbite enormi, e funzionano solo in un gas così rarefatto che gli atomi non si disturbano.",
+    "researcher": "Bohr nota che nei tubi a vuoto non si osservano più di {tube} righe di Balmer, mentre negli spettri di alcune stelle se ne osservano {stars}. Nel suo modello l'orbita degli stati alti cresce col quadrato del numero dello stato, fino a dimensioni di un centesimo di millimetro: serve un gas rarefattissimo, quale si trova solo nelle atmosfere stellari."
+  },
+  "ch04.anecdote.otherOrders": {
+    "explorer": "Balmer immagina altre serie di righe dell'idrogeno, che nessuno ha mai visto. Forse, scrive, compariranno in condizioni nuove.",
+    "enthusiast": "Nella sua formula Balmer cambia anche l'altro numero intero e ottiene altre serie di righe, che nessuno ha visto. Forse, scrive, compariranno con temperature e pressioni diverse. Le serie fuori dal visibile arrivano davvero, anni dopo.",
+    "researcher": "Balmer prova a cambiare anche il secondo intero della formula: ne vengono serie di righe di altro ordine, mai osservate. Scrive che forse appariranno in condizioni particolari di temperatura e pressione. Bohr nel 1913 le collega agli stati più bassi: una serie per ogni stato su cui l'elettrone arriva."
+  },
+  "ch04.anecdote.ionisation": {
+    "explorer": "Franck e Hertz trovano che gli elettroni perdono energia nel mercurio a salti di {voltage} volt. Lo chiamano potenziale di ionizzazione: non pensano a Bohr.",
+    "enthusiast": "Nel 1914 Franck e Hertz lanciano elettroni nel vapore di mercurio: sotto i {voltage} volt rimbalzano senza perdere energia, a {voltage} volt la perdono tutta. Lo chiamano «potenziale di ionizzazione» e non citano Bohr. Solo più tardi si leggerà come un salto fra due livelli.",
+    "researcher": "Franck e Hertz, nel 1914, trovano che gli elettroni urtano gli atomi di mercurio in modo elastico fino a {voltage} volt, e oltre cedono quell'energia; il vapore emette allora la riga ultravioletta il cui quanto vale proprio {voltage} elettronvolt, e ne ricavano la costante di Planck. Lo chiamano «Ionisierungsspannung», potenziale di ionizzazione, e Bohr non compare nei loro articoli."
+  },
+  "ch04.anecdote.notObserved": {
+    "explorer": "Bohr scrive nel 1913 che dovrebbero esistere altre serie di righe dell'idrogeno, anche nell'ultravioletto lontano. Non le ha ancora visto nessuno.",
+    "enthusiast": "Nel 1913 Bohr scrive che le serie che finiscono sullo stato più basso, nell'ultravioletto lontano, e quelle nell'infrarosso più lontano non sono osservate, ma ci si può aspettare che esistano. Quella di Paschen, nell'infrarosso vicino, era già stata vista.",
+    "researcher": "Bohr nel 1913: le serie che finiscono sul primo stato, e quelle che finiscono sul quarto e sul quinto, «non sono osservate, ma ci si può aspettare che esistano». La serie che finisce sul terzo, nell'infrarosso, l'ha già osservata Paschen, «sospettata in precedenza da Ritz». Una predizione scritta prima delle misure."
+  },
+  "ch04.history.article": {
+    "explorer": "Nel luglio 1913 esce l'articolo di Bohr. Dalla carica e dalla massa dell'elettrone e dalla costante di Planck calcola la costante della formula di Balmer, quasi giusta.",
+    "enthusiast": "Nel luglio 1913 il Philosophical Magazine pubblica l'articolo di Bohr, presentato da Rutherford. Con la carica e la massa dell'elettrone e la costante di Planck calcola la costante della formula di Balmer: {computed} contro {observed}, in milioni di miliardi al secondo. La differenza sta negli errori delle costanti di allora.",
+    "researcher": "Luglio 1913, Philosophical Magazine, comunicato da Rutherford: la prima parte della trilogia. Bohr ricava la formula di Balmer e calcola la costante dalle costanti dell'elettrone e da quella di Planck: {computed} per dieci alla quindici al secondo, contro {observed} osservato, «dentro l'incertezza dovuta agli errori sperimentali delle costanti». Il confronto si fa sulle frequenze, non sulle lunghezze d'onda."
+  },
+  "ch04.history.ionisedHelium": {
+    "explorer": "Bohr dice che certe righe viste nelle stelle non sono dell'idrogeno, ma dell'elio che ha perso un elettrone. È una prova in più per il suo modello.",
+    "enthusiast": "Certe righe osservate da Pickering nella stella zeta Puppis e da Fowler in tubi con idrogeno ed elio si attribuivano all'idrogeno. Bohr le assegna all'elio ionizzato: un nucleo con carica doppia e un elettrone solo. Ne segue una discussione con Fowler sulla massa del nucleo.",
+    "researcher": "Bohr assegna all'elio ionizzato, un nucleo con carica doppia e un solo elettrone, la serie osservata da Pickering nella stella zeta Puppis e le righe di Fowler nei tubi con idrogeno ed elio, fino ad allora attribuite all'idrogeno. Fowler obietta su Nature; Bohr risponde tenendo conto della massa del nucleo, che sposta di poco la costante. Il modello funziona per un elettrone solo: l'elio neutro resta fuori."
+  },
+  "ch04.history.franckHertz": {
+    "explorer": "Nel 1914 Franck e Hertz misurano salti di {voltage} volt nel mercurio. Li leggono come ionizzazione; più tardi si capirà che è un salto fra due livelli.",
+    "enthusiast": "Nel 1914 Franck e Hertz misurano che gli elettroni cedono energia agli atomi di mercurio solo a pacchetti di {voltage} volt. Lo leggono come ionizzazione. Solo più tardi l'esperimento sarà letto come la prova dei livelli di Bohr. Nel 1926 ricevono il Nobel per la fisica del 1925.",
+    "researcher": "Aprile e maggio 1914: Franck e Hertz misurano a {voltage} volt la soglia degli urti anelastici fra elettroni e mercurio e la chiamano potenziale di ionizzazione; vedono la riga ultravioletta del mercurio comparire sopra quella soglia. La lettura come eccitazione fra due stati stazionari arriva più tardi. Il Nobel per la fisica 1925, consegnato nel 1926, premia la scoperta delle leggi che governano l'urto di un elettrone contro un atomo."
+  },
+  "ch04.hint.classical": {
+    "explorer": "Guarda la lastra: non c'è un arcobaleno, ci sono righe sottili con il buio in mezzo. Un elettrone che scende a spirale darebbe tutti i colori.",
+    "enthusiast": "Sulla lastra ci sono righe nette separate dal buio. Un elettrone che perde energia con continuità darebbe tutte le frequenze, senza vuoti. Le righe vogliono stati con energie precise.",
+    "researcher": "Lo spettro è fatto di righe nette che si addensano verso un limite, come vuole la formula di Balmer. Un elettrone che irraggia e cade a spirale emette con continuità su tutte le frequenze: nessuna riga, e nessun atomo stabile."
+  },
+  "ch04.wonder": {
+    "explorer": "L'atomo di idrogeno ha solo certi livelli di energia. Ogni riga è un salto fra due livelli: nel visibile sono quattro righe, e sono esattamente dove le metteva la formula.",
+    "enthusiast": "Ogni riga è un salto fra due livelli di energia dell'atomo. Nel visibile sono quattro righe, tutte con lo stesso livello d'arrivo. I livelli di Bohr sono ancora giusti oggi, a meno di correzioni piccolissime; le orbite circolari invece no, e lo vedremo più avanti.",
+    "researcher": "I livelli di energia del modello di Bohr, inversamente proporzionali al quadrato del numero dello stato, sono ancora quelli di oggi, a meno della struttura fine. Le quattro righe visibili sono i salti verso il secondo livello dagli stati dal terzo al sesto. Le orbite circolari con momento angolare fissato sono il modello del 1913: la meccanica quantistica le sostituisce."
+  },
+  "ch04.levels": {
+    "explorer": "I livelli di energia dell'idrogeno: il più basso vale {ground} elettronvolt, gli altri si avvicinano a zero. Ogni riga è un salto da un livello a uno più basso.",
+    "enthusiast": "Le energie dell'idrogeno: il livello più basso vale {ground} elettronvolt, e ogni livello vale quello diviso per il quadrato del suo numero. Saltando da un livello a uno più basso l'atomo emette un quanto con la differenza di energia. Questi valori sono ancora giusti oggi.",
+    "researcher": "Energia degli stati: il primo vale {ground} elettronvolt, l'n-esimo quello diviso per n al quadrato. Un salto fra due stati emette un quanto di energia pari alla differenza, quindi frequenza uguale alla differenza diviso h. I valori sono quelli di oggi con la massa ridotta, giusti a meno della struttura fine. Bohr scriveva le energie positive, come energia ceduta nel formarsi dello stato; il segno meno e l'elettronvolt sono di oggi."
+  },
+  "ch04.orbits": {
+    "explorer": "Modello di Bohr, 1913: l'elettrone gira su cerchi di raggio fissato. È il disegno di allora; oggi sappiamo che l'elettrone non ha un'orbita così.",
+    "enthusiast": "Modello di Bohr, 1913: a ogni livello corrisponde un'orbita circolare, sempre più grande salendo. È l'immagine di allora: dà le energie giuste, ma la meccanica quantistica del 1926 la sostituisce con una nuvola di probabilità.",
+    "researcher": "Modello di Bohr, 1913: a ogni stato un'orbita circolare, con raggio proporzionale al quadrato del numero dello stato e momento angolare multiplo di h su due pi greco. Le energie sono giuste, le orbite no: nello stato fondamentale il momento angolare vale zero, non h su due pi greco, e l'elettrone non ha una traiettoria."
+  },
+  "ch04.franckHertz": {
+    "explorer": "Nel 1914 Franck e Hertz lanciano elettroni nel vapore di mercurio. Gli elettroni perdono energia solo a pacchetti di {voltage} volt. Loro lo leggono come ionizzazione.",
+    "enthusiast": "Franck e Hertz accelerano elettroni nel vapore di mercurio e misurano la corrente che arriva oltre una griglia. Sotto i {voltage} volt gli urti sono elastici; a {voltage} volt gli elettroni cedono tutta l'energia. Loro lo chiamano potenziale di ionizzazione. Più tardi si leggerà come un salto fra due livelli.",
+    "researcher": "Un filo di platino caldo emette elettroni, una griglia li accelera, un piatto oltre la griglia con una piccola tensione contraria raccoglie solo quelli con energia sufficiente, nel vapore di mercurio. Sotto i {voltage} volt gli urti sono elastici; a {voltage} volt la corrente cade, e il vapore emette la riga ultravioletta il cui quanto vale proprio quell'energia. Franck e Hertz lo chiamano potenziale di ionizzazione e non citano Bohr: la lettura come eccitazione fra stati stazionari arriva dopo."
+  },
+  "ch04.ladder.point": {
+    "explorer": "Ripensa a cosa c'era sulla lastra: colori tutti attaccati o righe separate? Cerca il disegno con la stessa forma.",
+    "enthusiast": "Uno spettro continuo e uno a righe si distinguono a colpo d'occhio: fra le righe c'è il buio. Cerca il disegno che lascia i vuoti.",
+    "researcher": "Una previsione dà emissione continua su tutte le frequenze, l'altra righe isolate che si addensano verso un limite. Confronta la lastra con ogni disegno."
+  },
+  "ch04.ladder.idle": {
+    "explorer": "Guarda i disegni sotto le carte: tutti i colori o solo alcuni?",
+    "enthusiast": "Un disegno è un arcobaleno intero, l'altro poche righe: quale ti aspetti?",
+    "researcher": "Spettro continuo o righe discrete: quale ti aspetti?"
+  },
+  "ch04.ladder.askName": "Bohr",
+  "ch04.ladder.ask": {
+    "explorer": "Le righe dell'idrogeno vengono dal gas, con una scarica elettrica in un tubo a vuoto. Poi bisogna separare i colori.",
+    "enthusiast": "Lo spettro dell'idrogeno si ottiene con una scarica elettrica in un tubo a vuoto pieno di idrogeno. Per misurare le righe bisogna separarne i colori e registrarle.",
+    "researcher": "Lo spettro a righe dell'idrogeno si osserva con una scarica elettrica in un tubo a vuoto contenente idrogeno. Le lunghezze d'onda si misurano separando la luce secondo la lunghezza d'onda e registrando le righe, nel visibile e oltre."
+  },
+  "ch04.ladder.askBy": "Bohr, 1913",
+  "ch04.depthSample": {
+    "explorer": "L'atomo di idrogeno manda luce solo di certi colori precisi.",
+    "enthusiast": "L'idrogeno manda quattro righe nel visibile, che si stringono verso il viola.",
+    "researcher": "Le righe di Balmer sono salti verso il secondo livello, con energie inversamente proporzionali al quadrato del numero dello stato."
+  },
+  "ch04.then.classical": "Nel 1913 la fisica classica dava un atomo nucleare instabile.",
+  "ch04.then.bohr": "Nel 1913 Bohr ricavava la formula di Balmer dagli stati stazionari.",
+  "ch04.nextQuestion": "Un atomo in un campo magnetico si orienta in ogni direzione?",
+  "ch04.openProblem": {
+    "explorer": "Il modello funziona per l'idrogeno, ma non per atomi con più elettroni. E Bohr non sa spiegare perché gli stati permessi non irraggiano: lo ammette e basta.",
+    "enthusiast": "Bohr lo scrive chiaro: non c'è un fondamento meccanico per gli stati stazionari, e il passaggio da uno stato all'altro non si descrive con la meccanica ordinaria. Gli atomi con più elettroni li tratta solo in modo qualitativo. Visto da oggi, c'è anche un errore: nello stato fondamentale il momento angolare è zero, non quello di Bohr.",
+    "researcher": "Bohr ammette che per gli stati stazionari non può esserci un fondamento meccanico, e che il passaggio fra due stati non si può trattare con la meccanica ordinaria. Per gli atomi con più elettroni dà solo indicazioni qualitative, e l'elio neutro resta fuori. Non dice nemmeno quanto intense siano le righe. Visto da oggi: il momento angolare dello stato fondamentale è zero, mentre per Bohr vale h su due pi greco; lo vedremo con Schrödinger."
+  },
+  "ch04.explore.explain": {
+    "explorer": "Scegli lo stato di partenza e quello d'arrivo. Ogni salto è una riga: verso il primo stato cade nell'ultravioletto, verso il secondo nel visibile, verso il terzo nell'infrarosso.",
+    "enthusiast": "Ogni riga è un salto fra due livelli. Le serie si dividono per il livello d'arrivo: verso il primo l'ultravioletto lontano, verso il secondo il visibile e il vicino ultravioletto, verso il terzo l'infrarosso. Partendo da livelli sempre più alti le righe si stringono verso un limite.",
+    "researcher": "La frequenza di ogni riga è la differenza fra due termini, ciascuno inversamente proporzionale al quadrato del numero dello stato. Fissato lo stato d'arrivo si ha una serie, che converge al suo limite quando lo stato di partenza cresce. Il motore usa le costanti di oggi e la massa ridotta, e dà le lunghezze d'onda nel vuoto; quelle di Ångström e Balmer erano misurate nell'aria, poco più corte."
+  },
+  "ch04.explore.series.lyman": "Verso il primo livello",
+  "ch04.explore.series.balmer": "Verso il secondo livello",
+  "ch04.explore.series.paschen": "Verso il terzo livello",
+  "ch04.challenge.visible": "Trova tutte le righe dell'idrogeno nel visibile.",
+  "ch04.challenge.ultraviolet": "Trova una riga di Balmer oltre il viola.",
+  "ch04.challenge.limit": "Avvicinati al limite della serie di Balmer."
+}

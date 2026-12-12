@@ -1,0 +1,398 @@
+{
+  "id": "ch04",
+  "year": 1913,
+  "engine": "hydrogen",
+  "title": {
+    "key": "ch04.title",
+    "source": "Bohr, Phil. Mag. 26, 1-25 (1913)",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch04.intro",
+    "source": "Balmer, Ann. Phys. 25, 80-87 (1885); Rydberg, Phil. Mag. 29, 331-337 (1890); Bohr, Phil. Mag. 26, 1-25 (1913)",
+    "grade": "documented",
+    "view": "then",
+    "note": "Balmer pp. 80-81: four lines measured by Angstrom, formula lambda = h m^2/(m^2 - n^2), h = 3645.6e-7 mm, called the fundamental number of hydrogen (not Planck's h); Rydberg p. 333 eq. 1 in wave numbers; Bohr p. 1 builds on Rutherford's nucleus"
+  },
+  "problem": {
+    "key": "ch04.problem",
+    "source": "Bohr, Phil. Mag. 26, 1-25 (1913)",
+    "grade": "documented",
+    "view": "then",
+    "note": "pp. 1-4: stability of the nuclear atom and the lack of a characteristic length in classical electrodynamics"
+  },
+  "instruments": [
+    {
+      "id": "hydrogen-tube",
+      "slot": "source",
+      "key": "ch04.instrument.tube",
+      "right": true,
+      "source": "Bohr, Phil. Mag. 26, 8 (1913); Balmer, Ann. Phys. 25, 82-86 (1885)",
+      "grade": "documented",
+      "note": "Bohr p. 8: hydrogen lines from an electrical discharge in a vacuum tube; Balmer cites Vogel's tube measurements and Huggins's white stars"
+    },
+    {
+      "id": "grating",
+      "slot": "sample",
+      "key": "ch04.instrument.grating",
+      "right": true,
+      "source": "Balmer, Ann. Phys. 25, 81 (1885)",
+      "grade": "documented",
+      "note": "the four lines with Angstrom's wavelengths, to 1 part in 40 000; that Angstrom used a grating (Recherches sur le spectre solaire, 1868) is not read on the original: the instrument is a game choice of a dispersing element"
+    },
+    {
+      "id": "photographic-plate",
+      "slot": "detector",
+      "key": "ch04.instrument.plate",
+      "right": true,
+      "source": "Balmer, Ann. Phys. 25, 86 (1885)",
+      "grade": "documented",
+      "note": "Huggins's photographic records of the lines beyond the visible"
+    },
+    {
+      "id": "incandescent-lamp",
+      "slot": "source",
+      "key": "ch04.instrument.lamp",
+      "right": false,
+      "hint": "ch04.hint.lamp",
+      "source": "Bohr, Phil. Mag. 26, 8 (1913)",
+      "grade": "documented",
+      "note": "the line spectrum comes from the gas in the discharge tube, Bohr p. 8. That a hot solid gives a continuous spectrum is the reviewer's statement of standard physics (Kirchhoff 1860 not read): the hint is not attributed to a text"
+    },
+    {
+      "id": "simple-lens",
+      "slot": "sample",
+      "key": "ch04.instrument.lens",
+      "right": false,
+      "hint": "ch04.hint.lens",
+      "source": "Balmer, Ann. Phys. 25, 81 (1885)",
+      "grade": "documented",
+      "note": "the lines are measured as separate wavelengths, p. 81; that a lens does not separate them is the reviewer's inference, not attributed to a text"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "classical",
+      "key": "ch04.hypothesis.classical",
+      "person": "Joseph Larmor",
+      "year": 1897,
+      "formula": "larmor",
+      "source": "Larmor, Phil. Mag. 44, 503-512 (1897); Bohr, Phil. Mag. 26, 3-4 (1913)",
+      "grade": "documented",
+      "view": "then",
+      "note": "the hypothesis is Rutherford's nucleus with classical electrodynamics; the spiral fall is stated by Bohr p. 4 («orbits of smaller and smaller dimensions, and with greater and greater frequency»). Larmor gives the power radiated by an accelerated charge. Thomson's atom gave discrete vibrations (Bohr p. 2): continuous holds for the nuclear atom only. Fall time about 1.6e-11 s is today's computation"
+    },
+    {
+      "id": "bohr",
+      "key": "ch04.hypothesis.bohr",
+      "person": "Niels Bohr",
+      "year": 1913,
+      "formula": "bohr",
+      "source": "Bohr, Phil. Mag. 26, 1-25 (1913)",
+      "grade": "documented",
+      "view": "then",
+      "note": "stationary states with W = tau h omega / 2, p. 5; emission of one homogeneous radiation h nu between two states, p. 7; eq. 4 p. 9; angular momentum tau h/2pi only as an interpretation, p. 15, credit to Nicholson. The minus sign and eV of E_n = -13.6/n^2 are today's"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "rainbow",
+        "key": "ch04.choice.rainbow",
+        "hypothesis": "classical"
+      },
+      {
+        "id": "lines",
+        "key": "ch04.choice.lines",
+        "hypothesis": "bohr"
+      },
+      {
+        "id": "unknown",
+        "key": "ch04.choice.unknown",
+        "hypothesis": null
+      }
+    ],
+    "axis": {
+      "key": "ch04.predict.axis",
+      "quantity": "nextBalmerLineNm",
+      "known": [3, 4, 5],
+      "next": 6,
+      "min": 360,
+      "max": 440,
+      "start": 430,
+      "steps": {
+        "enthusiast": 2,
+        "researcher": 0.5
+      },
+      "params": {
+        "first": 656.5,
+        "second": 486.3,
+        "third": 434.2
+      },
+      "source": "Engine hydrogen.js with reduced mass, vacuum wavelengths: 656.47, 486.27, 434.17, next 410.29 nm (in air 410.18). The classical card has no value on the axis: its ghost is a continuous band. Values computed by Ymir, 12/12/2026"
+    }
+  },
+  "experiment": {
+    "series": 2,
+    "visibleUpper": [3, 4, 5, 6],
+    "angstrom": {
+      "wavelengthsAngstrom": [6562.10, 4860.74, 4340.1, 4101.2],
+      "source": "Balmer, Ann. Phys. 25, 81 (1885)",
+      "grade": "documented",
+      "note": "Angstrom's values as Balmer quotes them, in air, units 1e-7 mm; formula values 6562.08, 4860.8, 4340, 4101.3; Balmer's fundamental number h = 3645.6e-7 mm, p. 80"
+    },
+    "balmerNumberAngstrom": 3645.6,
+    "rydberg": {
+      "N0": 109721.6,
+      "source": "Rydberg, Phil. Mag. 29, 333 (1890)",
+      "grade": "documented",
+      "note": "wave numbers per cm in air (Angstrom, 760 mm and 16 C), eq. 1; today R_H = 109677.58 per cm in vacuum: never compared without saying so"
+    },
+    "bohrConstant": {
+      "computed": 3.1e15,
+      "observed": 3.29e15,
+      "source": "Bohr, Phil. Mag. 26, 9 (1913)",
+      "grade": "documented",
+      "note": "2 pi^2 m e^4 / h^3 with e = 4.7e-10, e/m = 5.31e17, h = 6.5e-27; recomputed 3.104e15 s^-1; today c R_H = 3.288e15 Hz; «inside the uncertainty due to experimental errors in the constants»"
+    },
+    "franckHertz": {
+      "voltage": 4.9,
+      "lineNm": 253.6,
+      "h": 6.59e-27,
+      "source": "Franck & Hertz, Verh. DPG 16, 457-467 and 512-517 (1914)",
+      "grade": "documented",
+      "note": "read on OCR: 4.9 V «Ionisierungsspannung des Quecksilberdampfes», p. 463 and summary p. 467; line 253.6 mu-mu at 6 V not at 4 V, p. 514; h = 6.59e-27 erg s within 2 %, p. 516; Bohr not cited. Platinum wire, platinum grid at 4 cm, collector 1-2 mm behind with a retarding voltage, 110-115 C, pp. 459-460. Text only in the game (#44), no simulation"
+    },
+    "source": "Balmer, Ann. Phys. 25, 80-87 (1885); Bohr, Phil. Mag. 26, 1-25 (1913)",
+    "grade": "documented",
+    "note": "engine uses today's constants (CODATA 2022) and reduced mass, vacuum wavelengths; historical values in air. Levels E_n = -13.598/n^2 eV; photon 6 -> 2 is 3.022 eV; Balmer limit 364.71 nm in vacuum (364.60 in air)"
+  },
+  "levels": {
+    "key": "ch04.levels",
+    "params": {
+      "ground": -13.6
+    },
+    "source": "Bohr, Phil. Mag. 26, 5 and 9 (1913)",
+    "grade": "documented",
+    "view": "today",
+    "note": "Bohr: W/e = 13 V for tau = 1, p. 5, energies positive; today E_n = -13.6 eV/n^2, still right up to the fine structure. Shown first, before the orbits (#41, #44)"
+  },
+  "orbits": {
+    "key": "ch04.orbits",
+    "source": "Bohr, Phil. Mag. 26, 1-25 (1913)",
+    "grade": "documented",
+    "view": "then",
+    "note": "circular orbits labelled «Bohr model, 1913»; corrected by chapter 8"
+  },
+  "franckHertz": {
+    "key": "ch04.franckHertz",
+    "params": {
+      "voltage": 4.9
+    },
+    "source": "Franck & Hertz, Verh. DPG 16, 457-467 and 512-517 (1914)",
+    "grade": "documented",
+    "view": "then",
+    "note": "as they read it: ionization voltage; text only, no simulation"
+  },
+  "anecdotes": [
+    {
+      "id": "fifth-line",
+      "key": "ch04.anecdote.fifthLine",
+      "params": {
+        "fifth": 396.97
+      },
+      "source": "Balmer, Ann. Phys. 25, 82 and 85-86 (1885)",
+      "grade": "documented",
+      "note": "fifth line 3969.65 (1e-7 mm, in air) computed for m = 7, «war mir nichts bekannt», p. 82; Hagenbach tells him of Vogel's and Huggins's lines; postscript with lines up to m = 16",
+      "at": "verdict",
+      "hypothesis": "bohr"
+    },
+    {
+      "id": "girls-school",
+      "key": "ch04.anecdote.girlsSchool",
+      "source": "Dictionary of Scientific Biography, Balmer, Johann Jakob (C. L. Maier); Balmer, Ann. Phys. 25, 80 (1885)",
+      "grade": "documented",
+      "note": "teacher at the girls' secondary school in Basel from 1859 to his death; born 1 May 1825, 59 at the paper (signed 30 January 1885, p. 87); encouragement of E. Hagenbach, p. 80",
+      "at": "read"
+    },
+    {
+      "id": "twelve-lines",
+      "key": "ch04.anecdote.twelveLines",
+      "params": {
+        "tube": 12,
+        "stars": 33
+      },
+      "source": "Bohr, Phil. Mag. 26, 9-10 (1913)",
+      "grade": "documented",
+      "note": "no more than 12 Balmer lines in vacuum tubes, 33 in stars; the orbit for tau = 33 is 1.2e-5 cm across: it needs a very rarefied gas",
+      "at": "history"
+    },
+    {
+      "id": "other-orders",
+      "key": "ch04.anecdote.otherOrders",
+      "source": "Balmer, Ann. Phys. 25, 84-85 (1885)",
+      "grade": "documented",
+      "note": "series for n = 3, 4 imagined by Balmer, perhaps visible under new conditions of temperature and pressure",
+      "at": "explore"
+    },
+    {
+      "id": "ionisation",
+      "key": "ch04.anecdote.ionisation",
+      "params": {
+        "voltage": 4.9
+      },
+      "source": "Franck & Hertz, Verh. DPG 16, 457-467 and 512-517 (1914)",
+      "grade": "documented",
+      "translation": true,
+      "note": "«Ionisierungsspannung», p. 463 and p. 467; Bohr not cited; read on OCR",
+      "at": "history"
+    },
+    {
+      "id": "not-observed",
+      "key": "ch04.anecdote.notObserved",
+      "source": "Bohr, Phil. Mag. 26, 9 (1913)",
+      "grade": "documented",
+      "translation": true,
+      "note": "series for tau_2 = 1 and tau_2 = 4, 5 «are not observed, but the existence of which may be expected»; Paschen's (tau_2 = 3) observed, «previously suspected by Ritz»",
+      "at": "explore"
+    }
+  ],
+  "history": [
+    {
+      "id": "article",
+      "key": "ch04.history.article",
+      "params": {
+        "computed": 3.1,
+        "observed": 3.29
+      },
+      "source": "Bohr, Phil. Mag. 26, 1-25 (1913)",
+      "grade": "documented",
+      "view": "then",
+      "note": "July 1913, communicated by Rutherford, p. 1; eq. 4 and 3.1e15 against 3.290e15, p. 9 (params in units of 1e15 per second)"
+    },
+    {
+      "id": "ionised-helium",
+      "key": "ch04.history.ionisedHelium",
+      "source": "Bohr, Phil. Mag. 26, 10 (1913); Bohr, Nature 92, 231-232 (1913)",
+      "grade": "documented",
+      "view": "then",
+      "note": "Pickering's series in zeta Puppis and Fowler's tube lines attributed to ionised helium, p. 10 (read); the exchange with Fowler on the nuclear mass, Nature 92, 95-96, 231-232, 232-233: metadata only, the card does not quote it"
+    },
+    {
+      "id": "franck-hertz",
+      "key": "ch04.history.franckHertz",
+      "params": {
+        "voltage": 4.9
+      },
+      "source": "Franck & Hertz, Verh. DPG 16, 457-467 and 512-517 (1914)",
+      "grade": "documented",
+      "view": "then",
+      "note": "read as ionization, p. 467; the later reading as excitation between levels not read on the sources (Bohr 1915, Davis & Goucher 1917): the card says only «later»; Nobel 1925, awarded in 1926, «for their discovery of the laws governing the impact of an electron upon an atom» (nobelprize.org)"
+    }
+  ],
+  "explore": {
+    "series": [
+      {
+        "id": "lyman",
+        "key": "ch04.explore.series.lyman",
+        "lower": 1
+      },
+      {
+        "id": "balmer",
+        "key": "ch04.explore.series.balmer",
+        "lower": 2
+      },
+      {
+        "id": "paschen",
+        "key": "ch04.explore.series.paschen",
+        "lower": 3
+      }
+    ],
+    "upper": {
+      "start": 3,
+      "max": 40
+    },
+    "source": "Bohr, Phil. Mag. 26, 9 (1913); Paschen, Ann. Phys. 27, 537-570 (1908); Lyman, Phys. Rev. 3, 504-505 (1914)",
+    "grade": "documented",
+    "note": "in 1913 the ultraviolet series is «not observed» for Bohr, p. 9; Paschen and Lyman from metadata only, the cards do not give their dates as discoveries. Engine, vacuum: Lyman alpha 121.568 nm, limit 91.176; Paschen alpha 1875.63, limit 820.59",
+    "challenges": [
+      {
+        "id": "visible",
+        "key": "ch04.challenge.visible",
+        "type": "visibleLines",
+        "count": 4,
+        "source": "Balmer, Ann. Phys. 25, 81 (1885)",
+        "grade": "documented",
+        "note": "n = 3-6 above the 400 nm edge of data/physics/light.json"
+      },
+      {
+        "id": "ultraviolet",
+        "key": "ch04.challenge.ultraviolet",
+        "type": "balmerBelowVisible",
+        "source": "Balmer, Ann. Phys. 25, 82 (1885)",
+        "grade": "documented",
+        "note": "first one n = 7, 397.12 nm in vacuum, Balmer's fifth line"
+      },
+      {
+        "id": "limit",
+        "key": "ch04.challenge.limit",
+        "type": "nearSeriesLimit",
+        "withinNm": 5,
+        "source": "Balmer, Ann. Phys. 25, 80 (1885)",
+        "grade": "documented",
+        "note": "compared with the engine's limit 364.71 nm in vacuum, never with Balmer's 364.56 in air; within 5 nm from n = 18"
+      }
+    ]
+  },
+  "then": [
+    {
+      "id": "classical",
+      "key": "ch04.then.classical",
+      "hypothesis": "classical",
+      "source": "Bohr, Phil. Mag. 26, 4 (1913)",
+      "grade": "documented"
+    },
+    {
+      "id": "bohr",
+      "key": "ch04.then.bohr",
+      "hypothesis": "bohr",
+      "source": "Bohr, Phil. Mag. 26, 9 (1913)",
+      "grade": "documented"
+    }
+  ],
+  "openProblem": {
+    "key": "ch04.openProblem",
+    "source": "Bohr, Phil. Mag. 26, 1-25 (1913)",
+    "grade": "documented",
+    "view": "then",
+    "note": "no mechanical foundation, p. 15; many-electron atoms only qualitative, pp. 11-12; the passing between states cannot be treated by ordinary mechanics, p. 7; angular momentum h/2pi in the ground state is zero today (chapter 8): said as today's view"
+  },
+  "nextQuestion": {
+    "key": "ch04.nextQuestion",
+    "source": "Stern, Z. Phys. 7, 249-253 (1921)",
+    "grade": "documented"
+  },
+  "formulas": [
+    {
+      "id": "larmor",
+      "text": "P = 2e²a² / 3c³",
+      "source": "Larmor, Phil. Mag. 44, 503-512 (1897)",
+      "grade": "documented",
+      "note": "power radiated by a charge e with acceleration a, Gaussian units; for the orbiting electron Bohr p. 4: the orbit shrinks and the frequency grows"
+    },
+    {
+      "id": "bohr",
+      "text": "ν = (2π²me⁴/h³)·(1/τ₂² − 1/τ₁²)",
+      "source": "Bohr, Phil. Mag. 26, 9 (1913)",
+      "grade": "documented",
+      "note": "eq. 4; tau integers (today n); energy of a state W = 2 pi^2 m e^4 / (tau^2 h^2), p. 8"
+    },
+    {
+      "id": "balmer",
+      "text": "λ = h·m² / (m² − n²)",
+      "source": "Balmer, Ann. Phys. 25, 81 (1885)",
+      "grade": "documented",
+      "note": "n = 2, m = 3, 4, 5, 6; h = 3645.6e-7 mm is Balmer's fundamental number, not Planck's constant"
+    }
+  ]
+}
