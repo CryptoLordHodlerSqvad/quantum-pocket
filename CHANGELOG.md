@@ -38,6 +38,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Chapter 1 explore, dark theme: the shaded lower left of the furnace side no longer fades into the background; on a dark page the side is a little lighter and the light from below is stronger, so its edge has a contrast of about 2:1 instead of 1.3:1. The light theme is unchanged (#259).
 - Bench: with reduced motion the instrument named after a tap on an empty place has a dashed outline around it, so it no longer looks picked and does not change size; that first tap names the instrument that fits the experiment when a chapter has a wrong one for the same place (#170).
 - Chapter 1 bench: the − and + view buttons are drawn as 24 px icons with the same stroke as the turn and reset arrows, so all five read with the same weight in light and dark on any phone font (#229).
 - Chapter 1 bench: an empty tap, a quick turn or pinch and another empty tap no longer count as a double tap, so the view stays where the finger left it instead of jumping home (#217).
