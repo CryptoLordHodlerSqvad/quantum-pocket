@@ -1,12 +1,12 @@
 #predict-axis { display: flex; flex-direction: column; gap: 8px; }
 #chapter #predict-question { margin: 0; }
-.predict-bars { display: flex; justify-content: center; gap: 40px; }
+.predict-bars { display: flex; justify-content: center; gap: 24px; }
 .predict-bar { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 4px; min-width: 88px; height: 92px; }
 .curve-ghost.mark { stroke-width: 3; }
 .predict-bar-fill { align-self: end; width: 48px; border-radius: 6px 6px 0 0; box-sizing: border-box; }
 .predict-bar-fill.reference { background: var(--accent); }
 .predict-bar-fill.guess { border: 2px dashed var(--accent); border-bottom: 0; background: color-mix(in srgb, var(--accent) 15%, transparent); }
-.predict-bar-label { font-size: var(--fs-s); color: var(--text-2); white-space: nowrap; }
+.predict-bar-label { font-size: var(--fs-s); color: var(--text-2); text-align: center; }
 #chapter #predict-value { margin: 0; font-size: 24px; line-height: 1.1; font-weight: 700; text-align: center; }
 #predict-range { flex: 1; width: 100%; min-height: 48px; }
 #predict-less, #predict-more { min-width: 48px; min-height: 48px; padding: 0; font-size: 24px; }
