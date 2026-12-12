@@ -65,3 +65,23 @@ export function judge(points, lawName, experiment, sigmaLimit = 4) {
     .reduce((a, b) => (b.sigmas > a.sigmas ? b : a));
   return { holds: worst.sigmas <= sigmaLimit, worst };
 }
+
+export const kind = Object.freeze({
+  total: (chapter) => chapter.experiment.temperatures.length,
+  points: (chapter, seed) =>
+    Object.freeze(
+      measurePoints(chapter.experiment, seed).map((point) =>
+        Object.freeze({ ...point, x: point.temperature, y: point.value }),
+      ),
+    ),
+  curve: (chapter, formula) =>
+    lawCurve(formula, chapter.experiment, chapter.experiment.temperatures).map((point) => ({
+      x: point.temperature,
+      y: point.value,
+    })),
+  judge: judgeChapter,
+});
+
+function judgeChapter(chapter, points, formula) {
+  return judge(points, formula, chapter.experiment);
+}
