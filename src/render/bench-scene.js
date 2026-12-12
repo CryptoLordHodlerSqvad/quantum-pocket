@@ -1,14 +1,11 @@
 import {
   Box3,
   Color,
-  DirectionalLight,
   Group,
-  HemisphereLight,
   MeshLambertMaterial,
   Vector3,
 } from 'three';
-import { buildCavity, buildTable } from './bench-models.js';
-import { buildDetector } from './bench-detector.js';
+import { blackbodyBench } from './scenes/ch01-blackbody.js';
 import { VIEW_PITCH, VIEW_YAW, frameView, placeLooks } from './bench-layout.js';
 import { boxCorners, rotatedBounds } from './bench-bounds.js';
 import { createTracker } from './tracker.js';
@@ -22,15 +19,11 @@ function forEachMesh(object, callback) {
   });
 }
 
-function build(scene) {
+function build(scene, models) {
   const tracker = createTracker();
   const group = new Group();
-  const cavity = buildCavity(tracker.track);
-  const detector = buildDetector(tracker.track);
-  const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
-  const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(2, 3, 4);
-  group.add(buildTable(tracker.track), cavity, detector, hemisphere, sun);
+  const { parts, targets } = models(tracker.track);
+  group.add(...parts);
   const local = new Box3().setFromObject(group, true);
   const min = local.min.toArray();
   const max = local.max.toArray();
@@ -47,12 +40,12 @@ function build(scene) {
     corners,
     ghost: tracker.track(new MeshLambertMaterial({ color: GHOST_COLOUR })),
     lit: tracker.track(new MeshLambertMaterial()),
-    targets: { source: cavity, detector },
+    targets,
     previousBackground: scene.background,
   };
 }
 
-export function createBenchScene({ scene, camera, requestRender }) {
+export function createBenchScene({ scene, camera, requestRender, models = blackbodyBench }) {
   let session = null;
   let slots = {};
   let places = [];
@@ -129,7 +122,7 @@ export function createBenchScene({ scene, camera, requestRender }) {
   function show({ slots: nextSlots, places: nextPlaces, lit: nextLit, background, accent, aspect, halfHeight, distance }) {
     places = nextPlaces;
     if (!session) {
-      session = build(scene);
+      session = build(scene, models);
       scene.add(session.group);
       setBackground(background);
       setAccent(accent);
