@@ -121,5 +121,49 @@
     "enthusiast": "L'equazione è esatta, ma la teoria sembra impossibile: un quanto di luce concentrato in un punto non spiega l'interferenza, che la teoria ondulatoria spiega benissimo. Millikan cerca altrove: oscillatori dentro gli atomi che accumulano energia e poi la liberano. La risposta arriverà dagli urti fra raggi X ed elettroni.",
     "researcher": "Nel 1916 l'equazione è esatta e la teoria insostenibile: un disturbo localizzato contraddice l'interferenza. Millikan propone che l'energia venga da oscillatori atomici che la caricano e poi esplodono, senza riuscire a renderne conto. Il quanto di luce diventerà credibile solo quando si vedrà rimbalzare su un elettrone, con energia e quantità di moto conservate urto per urto."
   },
-  "ch02.nextQuestion": "Com'è fatto l'atomo da cui la luce strappa l'elettrone?"
+  "ch02.nextQuestion": "Com'è fatto l'atomo da cui la luce strappa l'elettrone?",
+  "ch02.ladder.point": {
+    "explorer": "Ripensa a cosa hai visto: la luce rossa, fortissima, non ha staccato nemmeno un elettrone. La viola, debolissima, li ha staccati subito. Quale carta dice che conta il colore, non la quantità di luce?",
+    "enthusiast": "Ripensa al giro. La rossa al massimo portava molta più energia al secondo della viola debolissima, eppure non ha staccato nessun elettrone; la viola li ha staccati subito, senza attesa. Se l'energia si accumulasse col tempo, la rossa sarebbe arrivata prima. Quale carta lega l'uscita degli elettroni alla frequenza?",
+    "researcher": "Ripensa ai conteggi più che alle energie. La rossa al massimo portava sul litio un flusso di energia molto maggiore della viola debolissima: con l'energia distribuita sul fronte d'onda avrebbe dovuto caricare gli atomi per prima. Invece sotto soglia il conteggio è rimasto zero, rossa o verde che fosse, e sopra soglia il primo elettrone è arrivato senza tempo di carica, in un istante a caso. Quale ipotesi prevede una soglia in frequenza, un'emissione che comincia subito e un'intensità che cambia solo il ritmo degli elettroni?"
+  },
+  "ch02.ladder.idle": {
+    "explorer": "Una carta dice che conta quanta luce arriva, l'altra che conta il colore. Tu cosa ti aspetti?",
+    "enthusiast": "Per l'onda conta l'intensità e serve tempo per caricarsi; per Einstein conta la frequenza e sotto una soglia non esce niente. Quale ti aspetti?",
+    "researcher": "Energia continua sul fronte d'onda, con un tempo di carica, o quanti hν con una soglia in frequenza? Quale ti aspetti con la rossa sul litio?"
+  },
+  "ch02.ladder.askName": "Millikan",
+  "ch02.ladder.ask": {
+    "explorer": "Ho fatto il conto con la teoria delle onde: con la luce di una candela a pochi metri, un atomo dovrebbe raccogliere energia per ore prima di liberare un elettrone. Eppure l'elettrone schizza fuori appena si accende la luce.",
+    "enthusiast": "Ho fatto il conto con la teoria ondulatoria. Una candela campione a pochi metri dà a ogni atomo così poca energia al secondo che, per liberare un elettrone, servirebbero ore di accumulo. Eppure si osserva che il corpuscolo schizza fuori nell'istante in cui si accende la luce.",
+    "researcher": "Ho fatto il conto con l'energia distribuita sul fronte d'onda. Una candela campione a pochi metri dà un erg al secondo per centimetro quadrato; un atomo ne intercetta solo la sua sezione minuscola, e l'energia che deve accumulare, hν, è migliaia di volte quella che raccoglie in un secondo. Poiché solo una parte di quella luce ha lunghezza d'onda abbastanza corta, servirebbero ore. Eppure si osserva che il corpuscolo schizza fuori nell'istante in cui si accende la luce."
+  },
+  "ch02.ladder.askBy": "Millikan, Physical Review, 1916 (tradotto dall'inglese)",
+  "ch02.axisX": "Frequenza della luce in THz",
+  "ch02.axisY": "Energia massima degli elettroni in eV",
+  "ch02.noElectrons": "× nessun elettrone",
+  "ch02.light.red": "Luce rossa, al massimo",
+  "ch02.light.green": "Luce verde, al massimo",
+  "ch02.light.violet": "Luce viola, debolissima",
+  "ch02.phase.none": "{light}: nessun elettrone",
+  "ch02.phase.first": "{light}: primo elettrone",
+  "ch02.electrons.one": "{count} elettrone",
+  "ch02.electrons.other": "{count} elettroni",
+  "ch02.predict.value": "{value} eV",
+  "ch02.predict.valueText": "{value} eV con la luce viola",
+  "ch02.ghostMark": "La tua previsione: {value} eV",
+  "ch02.predictionMark": "Con la luce viola hai previsto {value} eV",
+  "ch02.gap": {
+    "explorer": "Rossa al massimo: {count} elettroni in {seconds} secondi. Viola debolissima: elettroni subito. Per l'onda, la rossa porta più energia al secondo e doveva staccarli prima.",
+    "enthusiast": "Rossa al massimo: {count} elettroni in {seconds} secondi. Viola debolissima: elettroni subito. Per l'onda, la rossa porta più energia al secondo e doveva staccarli prima.",
+    "researcher": "Rossa al massimo: {count} elettroni in {seconds} secondi. Viola debolissima: elettroni subito. Per l'onda, la rossa porta più energia al secondo e doveva staccarli prima."
+  },
+  "ch02.metal.group": "Metallo",
+  "ch02.metal.lithium": "Litio",
+  "ch02.metal.sodium": "Sodio",
+  "ch02.explore.frequency": "Frequenza",
+  "ch02.explore.valueText": "{value} THz, {wavelength} nm",
+  "ch02.explore.emits": "{metal}: elettroni fino a {energy} eV",
+  "ch02.explore.none": "{metal}: nessun elettrone",
+  "ch02.explore.invisible": "Ultravioletto: luce invisibile"
 }

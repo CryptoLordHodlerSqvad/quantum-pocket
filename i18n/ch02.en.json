@@ -121,5 +121,49 @@
     "enthusiast": "The equation is exact, but the theory seems impossible: a quantum of light concentrated at a point does not explain interference, which the wave theory explains very well. Millikan looks elsewhere: oscillators inside atoms that store energy and then release it. The answer will come from collisions between X-rays and electrons.",
     "researcher": "In 1916 the equation is exact and the theory untenable: a localised disturbance contradicts interference. Millikan proposes that the energy comes from atomic oscillators that load it and then explode, without managing to account for them. The light quantum will become credible only when it is seen bouncing off an electron, with energy and momentum conserved collision by collision."
   },
-  "ch02.nextQuestion": "What is the atom like, from which light knocks out the electron?"
+  "ch02.nextQuestion": "What is the atom like, from which light knocks out the electron?",
+  "ch02.ladder.point": {
+    "explorer": "Think back to what you saw: red light, very strong, did not free a single electron. Violet, very faint, freed them at once. Which card says the colour counts, not the amount of light?",
+    "enthusiast": "Think back to the run. Red at full intensity brought far more energy per second than the very faint violet, yet it freed no electron; violet freed them at once, with no waiting. If energy built up over time, red would have come first. Which card ties the electrons' escape to frequency?",
+    "researcher": "Think about the counts more than the energies. Red at full intensity brought a far larger energy flux onto lithium than the very faint violet: with energy spread over the wavefront it should have charged the atoms first. Instead, below threshold the count stayed zero, red or green alike, and above threshold the first electron arrived with no charging time, at a random instant. Which hypothesis predicts a threshold in frequency, emission that starts at once, and an intensity that changes only the rate of electrons?"
+  },
+  "ch02.ladder.idle": {
+    "explorer": "One card says the amount of light counts, the other says the colour. What do you expect?",
+    "enthusiast": "For the wave, intensity counts and charging takes time; for Einstein, frequency counts and below a threshold nothing comes out. Which do you expect?",
+    "researcher": "Energy spread continuously over the wavefront, with a charging time, or quanta hν with a threshold in frequency? Which do you expect for red light on lithium?"
+  },
+  "ch02.ladder.askName": "Millikan",
+  "ch02.ladder.ask": {
+    "explorer": "I did the sum with the wave theory: with a candle a few metres away, an atom would have to collect energy for hours before freeing an electron. Yet the electron shoots out the moment the light is turned on.",
+    "enthusiast": "I did the sum with the wave theory. A standard candle a few metres away gives each atom so little energy per second that freeing an electron would take hours of accumulation. Yet the corpuscle is observed to shoot out the instant the light is turned on.",
+    "researcher": "I did the sum with energy spread over the wavefront. A standard candle a few metres away gives one erg per second per square centimetre; an atom intercepts only its tiny cross section, and the energy it must store, hν, is thousands of times what it collects in a second. Since only part of that light is short enough in wavelength, it would take hours. Yet the corpuscle is observed to shoot out the instant the light is turned on."
+  },
+  "ch02.ladder.askBy": "Millikan, Physical Review, 1916",
+  "ch02.axisX": "Light frequency in THz",
+  "ch02.axisY": "Maximum electron energy in eV",
+  "ch02.noElectrons": "× no electrons",
+  "ch02.light.red": "Red light, full intensity",
+  "ch02.light.green": "Green light, full intensity",
+  "ch02.light.violet": "Violet light, very faint",
+  "ch02.phase.none": "{light}: no electrons",
+  "ch02.phase.first": "{light}: first electron",
+  "ch02.electrons.one": "{count} electron",
+  "ch02.electrons.other": "{count} electrons",
+  "ch02.predict.value": "{value} eV",
+  "ch02.predict.valueText": "{value} eV with violet light",
+  "ch02.ghostMark": "Your prediction: {value} eV",
+  "ch02.predictionMark": "With violet light you predicted {value} eV",
+  "ch02.gap": {
+    "explorer": "Red at full intensity: {count} electrons in {seconds} seconds. Faint violet: electrons at once. The wave says brighter red should free them first.",
+    "enthusiast": "Red at full intensity: {count} electrons in {seconds} seconds. Faint violet: electrons at once. The wave says brighter red should free them first.",
+    "researcher": "Red at full intensity: {count} electrons in {seconds} seconds. Faint violet: electrons at once. The wave says brighter red should free them first."
+  },
+  "ch02.metal.group": "Metal",
+  "ch02.metal.lithium": "Lithium",
+  "ch02.metal.sodium": "Sodium",
+  "ch02.explore.frequency": "Frequency",
+  "ch02.explore.valueText": "{value} THz, {wavelength} nm",
+  "ch02.explore.emits": "{metal}: electrons up to {energy} eV",
+  "ch02.explore.none": "{metal}: no electrons",
+  "ch02.explore.invisible": "Ultraviolet: invisible light"
 }
