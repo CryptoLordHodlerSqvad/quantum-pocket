@@ -7,7 +7,8 @@
     "scope_radiation": "radiation (#13, black body): values approved by the physics reviewer on 2026-12-09 (recomputed by hand to 1e-8; wording of the Wien and reference sources corrected)",
     "scope_photoelectric_compton": "photoelectric and Compton (#129): values approved by the physics reviewer on 2026-12-12 (recomputed by hand; constants checked on NIST CODATA 2022; sources read on Einstein 1905 scan, Compton 1923 scan, Lawrence & Beams abstract; wording of the Einstein, Compton and threshold sources corrected)",
     "scope_scattering_bohr": "scattering and Bohr (#14, chapters 3 and 4): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; sources read on Rutherford 1911 pp. 671-683 and Bohr 1913 pp. 2-5 scans)",
-    "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)"
+    "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)",
+    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only)"
   },
   "constants": {
     "rydberg_energy": {
@@ -761,6 +762,61 @@
         "relative": 1e-12
       },
       "source": "Kennard, Z. Phys. 44, 326 (1927): sigma_x sigma_p = hbar / 2 for the minimum-uncertainty Gaussian; hbar from CODATA 2022"
+    }
+  },
+  "bell": {
+    "chsh_ideal": {
+      "value": 2.8284271247461903,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "CHSH S = E(a,b) - E(a,b') + E(a',b) + E(a',b') at a = 0, a' = 45, b = 22.5, b' = 67.5 deg with E = cos 2(a - b): S = 2 sqrt 2, also the Tsirelson bound (Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969); Aspect, Grangier, Roger, PRL 49, 91 (1982), p. 91; Tsirelson, Lett. Math. Phys. 4, 93 (1980))"
+    },
+    "local_bound": {
+      "value": 2,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "every local theory gives |S| <= 2 (Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969)); in the engine a product state never exceeds it"
+    },
+    "correlation": {
+      "cases": [
+        {
+          "deltaDeg": 0,
+          "value": 1
+        },
+        {
+          "deltaDeg": 22.5,
+          "value": 0.7071067811865476
+        },
+        {
+          "deltaDeg": 45,
+          "value": 0
+        },
+        {
+          "deltaDeg": 67.5,
+          "value": -0.7071067811865476
+        },
+        {
+          "deltaDeg": 90,
+          "value": -1
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "pair state (|HH> + |VV>)/sqrt 2 of the calcium cascade, ideal polarizers at a and b, deltaDeg = a - b: E = P(++) + P(--) - P(+-) - P(-+) = cos 2(a - b) (Aspect, Grangier, Roger, PRL 49, 91 (1982), p. 91)"
+    },
+    "one_side_pass": {
+      "value": 0.5,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "each side alone passes half of the photons at every angle and whatever the other side does (no-signaling); measured 0.497 and 0.499 by Freedman and Clauser, PRL 28, 938 (1972), note 12"
     }
   }
 }
