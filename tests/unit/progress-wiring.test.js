@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 test('main.js hands the progress transfer its chapter, save and replace hooks', async () => {
   const source = await readFile(new URL('../../src/main.js', import.meta.url), 'utf8');
-  assert.ok(source.includes('transfer: { chapter: ch01.chapter'));
+  assert.ok(source.includes('transfer: { chapter: active.chapter'));
   assert.ok(source.includes('|| held) return;'));
   assert.ok(source.split('reopenChapter()').length - 1 >= 2);
   assert.ok(!source.includes('leavingForLang'));

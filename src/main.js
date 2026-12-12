@@ -19,10 +19,8 @@ import { seedFrom } from './state/seed.js';
 import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
 import { createChapterScreen } from './ui/chapter-screen.js';
-import { loadChapter } from './chapters/loader.js';
+import { loadRegistry, mergeDictionaries } from './chapters/registry.js';
 import { tryCreateRenderer } from './render/renderer.js';
-
-const CHAPTER = 'ch01';
 
 const shell = createShell(document);
 trackButtonHeight(document.getElementById('main-action'), document.documentElement, ResizeObserver);
@@ -40,29 +38,29 @@ let progress = loadProgress(storage);
 async function start() {
   const lang = settings.lang ?? pickLanguage(navigator.languages);
   applyLang(document, lang);
-  const [ui, names, ch01, light, { rows: colours }] = await Promise.all([
+  const [ui, names, registry, light, { rows: colours }] = await Promise.all([
     loadDictionaries(),
     loadOrbitalNames(),
-    loadChapter('ch01'),
+    loadRegistry(),
     loadJson(new URL('../data/physics/light.json', import.meta.url)),
     loadJson(new URL('../data/physics/blackbody-colors.json', import.meta.url)),
   ]);
+  const playable = registry.filter((entry) => !entry.coming);
+  const active = playable.find((entry) => entry.id === (history.state?.chapter ?? progress.chapter)) ?? playable[0];
+  const CHAPTER = active.id;
   const visible = [light.visible_min_wavelength.value, light.visible_max_wavelength.value];
-  const dictionaries = {
-    it: { ...ui.it, ...ch01.dictionaries.it },
-    en: { ...ui.en, ...ch01.dictionaries.en },
-  };
+  const dictionaries = mergeDictionaries(ui, registry);
   const base = createTranslator({ dictionaries, lang });
   const withDepth = (options = {}) => ({ depth: settings.depth ?? 'explorer', ...options });
   const t = (key, options) => base(key, withDepth(options));
   t.lookup = (key, options) => base.lookup(key, withDepth(options));
-  const prefs = createPrefs({ settings, storage, motion, sound, lang, chooseLang, transfer: { chapter: ch01.chapter, current: () => { save(); return progress; }, replace: replaceProgress } });
+  const prefs = createPrefs({ settings, storage, motion, sound, lang, chooseLang, transfer: { chapter: active.chapter, current: () => { save(); return progress; }, replace: replaceProgress } });
   const screens = {
     qubit: createQubitScreen({ doc: document, t, seed }),
     chapter: createChapterScreen({
       doc: document,
       t,
-      chapter: ch01.chapter,
+      chapter: active.chapter,
       notebook: progress.notebook,
       seed,
       depth: () => settings.depth,
@@ -94,12 +92,13 @@ async function start() {
   const home = createHome({
     doc: document,
     t,
-    chapter: ch01.chapter,
+    chapters: registry,
     lang,
     chooseLang,
     shell,
     hasLab: Boolean(screens.lab),
-    openChapter: () => {
+    openChapter: (id) => {
+      if (id !== CHAPTER) return switchChapter(id);
       const saved = savedChapter();
       openScreen('chapter', saved?.stage === 'history' ? { ...saved, stage: 'explore', finished: true } : saved);
     },
@@ -131,12 +130,13 @@ async function start() {
   }
 
   function reopenChapter() { reopening = true; screens.chapter.exit(); }
+  function switchChapter(id) { route.replace({ screen: 'shell', resume: 'chapter', chapter: id }); location.reload(); }
   function replaceProgress(next) { if (held || !saveProgress(storage, next.chapter, next.snapshot, next.notebook)) return false; held = true; reopenChapter(); return true; }
 
   function showShell() {
     for (const screen of Object.values(screens)) screen.close();
     current = null;
-    home.show(savedChapter());
+    home.show(progress);
   }
 
   function openScreen(name, snapshot = null, push = true) {
@@ -155,7 +155,7 @@ async function start() {
     if (state.screen === 'chapter') screens.chapter.navigate(state);
   }
   const route = createNavigator({ win: window, onState });
-  const resume = history.state?.resume === 'chapter' && savedChapter() !== null;
+  const resume = history.state?.resume === 'chapter' && (savedChapter() !== null || history.state.chapter === CHAPTER);
   route.start({ screen: 'shell' });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) save();
