@@ -145,7 +145,7 @@
       "coincidencesFound": 9,
       "windowNs": 9,
       "lifetimeNs": 4.7,
-      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 174-178 (1986)",
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986)",
       "grade": "documented",
       "note": "alpha = N_c N_1/(N_t N_r), classical alpha >= 1 (eq. 7, p. 175); measured 0.18 +- 0.06, more than 13 standard deviations, T about 5 h, N_1 about 8800/s, N_t and N_r about 5/s (all rates; N_c = 9 in about 5 h gives alpha = 0.18 with rates), classical lower limit at least 50 coincidences, found 9 (p. 177). Mach-Zehnder visibility 98.7 +- 0.5 % without window (p. 177), above 98 % for any alpha (p. 178); 256 steps of lambda/50, 1 s per step, 15 scans"
     },
