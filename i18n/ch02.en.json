@@ -1,0 +1,125 @@
+{
+  "ch02.title": "Chicago, 1916: light that knocks out electrons",
+  "ch02.intro": {
+    "explorer": "In 1887 Hertz notices that ultraviolet light helps sparks jump. Then light turns out to knock electrons out of metals. In 1905 Einstein makes a precise prediction. In Chicago, Millikan puts it to the test.",
+    "enthusiast": "In 1887 Hertz sees that ultraviolet light lengthens sparks: glass stops the effect, quartz does not. In 1902 Lenard finds that the speed of the electrons knocked out does not depend on how much light arrives. In 1905 Einstein predicts more: the electrons' energy grows in a straight line with the light's frequency, with the same slope for every metal. In Chicago, Millikan puts it to the test.",
+    "researcher": "Hertz (1887) describes the effect of ultraviolet on the spark without a theory; Lenard (1902) measures a maximum electron velocity independent of intensity, but does not find its law with frequency. Einstein (1905) predicts that the stopping potential is linear in frequency, with a slope that does not depend on the substance, and that intensity changes only the number of electrons. Millikan, in Chicago, prepares sodium and lithium surfaces shaved in vacuum, measures the contact potential and publishes in 1916."
+  },
+  "ch02.problem": "Very strong red light on lithium: do electrons come out?",
+  "ch02.instrument.mercuryLamp": "Mercury lamp and monochromator",
+  "ch02.instrument.lithium": "Lithium cylinder shaved in vacuum",
+  "ch02.instrument.collector": "Collector and electrometer",
+  "ch02.hypothesis.wave": {
+    "explorer": "Wave: light carries energy spread everywhere. More light, more energy for the electrons; with faint light you must wait for the energy to build up.",
+    "enthusiast": "In Maxwell's theory the energy of light is spread over the wavefront. A more intense light should give faster electrons, and a faint light should free them only after a charging time, whatever the colour.",
+    "researcher": "With energy spread continuously over the wavefront, an atom collects only the light falling on its small cross section. In 1916 Millikan estimates the charging time for a standard candle a few metres away: hours, before an electron's worth of energy builds up. The energy would follow intensity, not frequency. As a formula: {formula}."
+  },
+  "ch02.hypothesis.einstein": {
+    "explorer": "Einstein: light comes in quanta, each with an energy set by the colour. If one quantum is not enough to free the electron, nothing comes out, however much light arrives.",
+    "enthusiast": "Einstein in 1905: light is made of quanta with energy proportional to frequency, and each quantum gives all of it to one electron. To get out, the electron spends a fixed amount of work. Below a minimum frequency nothing comes out; above it, the maximum energy grows in a straight line with frequency. Intensity changes only how many electrons come out.",
+    "researcher": "Einstein (1905): each quantum gives its energy to one electron, which spends a work P characteristic of the solid to get out. The stopping potential is linear in frequency, with a slope that does not depend on the substance; the velocity distribution does not depend on intensity, the number of electrons is proportional to it. Einstein estimates the potential for ultraviolet and finds agreement with Lenard within an order of magnitude. As a formula: {formula}."
+  },
+  "ch02.choice.none": "No, not one, however long you wait",
+  "ch02.choice.later": "Yes, after some waiting",
+  "ch02.choice.unknown": "I don't know",
+  "ch02.predict.axis": {
+    "explorer": "Violet light on lithium: how much energy will the electrons have at most?",
+    "enthusiast": "Violet light at {wavelength} nanometres on lithium, which needs {workFunction} electronvolts to free an electron. How much energy will the electrons have at most, in electronvolts?",
+    "researcher": "Mercury line at {wavelength} nanometres on the lithium of Millikan's figure nine, work function {workFunction} electronvolts, without contact potential. What is the maximum kinetic energy, in electronvolts?"
+  },
+  "ch02.anecdote.habicht": {
+    "explorer": "In May 1905 Einstein writes to his friend Habicht that his paper on radiation and the energy of light is \"very revolutionary\". It is the only one of that year's papers he describes this way.",
+    "enthusiast": "In May 1905 Einstein writes to his friend Habicht that his paper on radiation and the energy of light is \"very revolutionary\". It is the only one of that year's papers he describes this way, relativity included.",
+    "researcher": "In May 1905 Einstein writes to his friend Habicht that his paper on radiation and the energy of light is \"very revolutionary\". It is the only one of that year's papers he describes this way, relativity included."
+  },
+  "ch02.anecdote.gas": {
+    "explorer": "The best series of measurements on sodium does not come from the hardest vacuum: it comes from a tube with a little gas, where the surface stayed steady for hours.",
+    "enthusiast": "Millikan takes his best sodium series not in the hardest vacuum but with {pressure} millimetres of gas in the tube: there the surface's contact potential stayed constant for hours.",
+    "researcher": "Millikan takes his best sodium series not in the hardest vacuum but with {pressure} millimetres of gas in the tube: there the surface's contact potential stayed constant for hours, while a surface a few hours old gave currents hundreds of times smaller than a freshly shaved one."
+  },
+  "ch02.anecdote.machineShop": {
+    "explorer": "Millikan calls his apparatus \"a machine shop in vacuo\": a knife moved by magnets outside shaves the metal inside the tube, so the surface is always fresh.",
+    "enthusiast": "Millikan calls his apparatus \"a machine shop in vacuo\": a wheel carries the metal cylinders, a knife moved by electromagnets outside shaves a thin chip off them inside the tube. The mechanic Julius Pearson builds the tubes; the one in the photograph is the ninth.",
+    "researcher": "Millikan calls his apparatus \"a machine shop in vacuo\": a wheel carries the metal cylinders, a knife moved by electromagnets outside shaves off a chip of adjustable thickness, which helps remove the remaining oxygen as it falls. The mechanic Julius Pearson builds the tubes; the one in the photograph is the ninth."
+  },
+  "ch02.anecdote.potassium": {
+    "explorer": "There were three metals on the wheel: sodium, potassium and lithium. There are no data on potassium: an accident prevented it.",
+    "enthusiast": "There were three metals on the wheel: sodium, potassium and lithium. Millikan publishes only sodium and lithium: an accident prevented the inclusion of the data on potassium.",
+    "researcher": "There were three metals on the wheel: sodium, potassium and lithium. Millikan publishes only sodium and lithium: an accident prevented the inclusion of the data on potassium."
+  },
+  "ch02.anecdote.fourHours": {
+    "explorer": "Millikan does the sum: with the light of a candle {distance} metres away, an atom would have to collect energy for at least {hours} hours. Instead the electron leaves as soon as the light is on.",
+    "enthusiast": "Millikan does the sum: with the light of a standard candle {distance} metres away, an atom would have to collect energy for at least {hours} hours before freeing an electron. \"Yet the corpuscle is observed to shoot out the instant the light is turned on.\"",
+    "researcher": "Millikan does the sum: with the light of a standard candle {distance} metres away, an atom would have to collect energy for at least {hours} hours before freeing an electron. \"Yet the corpuscle is observed to shoot out the instant the light is turned on.\""
+  },
+  "ch02.anecdote.reckless": {
+    "explorer": "Millikan confirms Einstein's formula, but on the same page he calls the idea of light quanta a \"bold, not to say the reckless\" hypothesis.",
+    "enthusiast": "Millikan confirms Einstein's formula, but on the first page of the same article he calls the idea of a light corpuscle of energy hν \"the bold, not to say the reckless, hypothesis\": it goes against the interference of light.",
+    "researcher": "On the first page of the article confirming the equation, Millikan writes of \"the bold, not to say the reckless, hypothesis of an electro-magnetic light corpuscle of energy hν\". His reasons, on the same page: a localised disturbance contradicts the very idea of an electromagnetic disturbance, and does not explain interference."
+  },
+  "ch02.anecdote.lawrenceBeams": {
+    "explorer": "In 1928 Lawrence and Beams light a photocell with very short flashes: the electrons leave within a few billionths of a second.",
+    "enthusiast": "In 1928 Lawrence and Beams light a photocell with very short flashes, opened and closed by an electric shutter: the electrons leave within a few billionths of a second. No charging time shows up.",
+    "researcher": "In 1928 Lawrence and Beams light potassium hydride with flashes a hundred millionth of a second long, cut by a Kerr cell: emission begins within a few billionths of a second. It rules out the classical build-up of energy; on its own it does not prove the light quantum."
+  },
+  "ch02.anecdote.autobiography": {
+    "explorer": "Millikan recalls, in his 1950 autobiography, giving the experimental proof of the photon. In 1916 he had written the opposite.",
+    "enthusiast": "Millikan recalls, in his 1950 autobiography, giving the experimental proof of the existence of the photon: so, he writes, it had seemed to him. In 1916 he had confirmed the equation and called the theory untenable.",
+    "researcher": "Millikan recalls, in his 1950 autobiography, a chapter titled the experimental proof of the existence of the photon: his data had proved \"simply and irrefutably, I thought\" the direct transfer of hν to the electron. In 1916 he had confirmed the equation and called the theory untenable."
+  },
+  "ch02.anecdote.nobel": {
+    "explorer": "Einstein receives the 1921 Nobel Prize in Physics, awarded in 1922, above all for the law of the photoelectric effect. Not for relativity.",
+    "enthusiast": "Einstein receives the 1921 Nobel Prize in Physics, awarded in 1922, \"for his services to Theoretical Physics, and especially for his discovery of the law of the photoelectric effect\". Not for relativity, which is however the subject of his Nobel lecture.",
+    "researcher": "Einstein receives the 1921 Nobel Prize in Physics, awarded in 1922, \"for his services to Theoretical Physics, and especially for his discovery of the law of the photoelectric effect\". Not for relativity, which is however the subject of his Nobel lecture."
+  },
+  "ch02.history.hertz": {
+    "explorer": "In 1887 Hertz shuts a spark in a box and the spark gets shorter: it was missing the light of another spark. Glass stops the effect, quartz does not: it is ultraviolet.",
+    "enthusiast": "In 1887 Hertz, studying electric waves, encloses the spark and sees it get shorter: it was missing the light of the main spark. Glass stops the effect, rock crystal does not: it is ultraviolet light. Hertz describes the facts without proposing a theory.",
+    "researcher": "In 1887 Hertz, studying electric waves, encloses the spark and sees it get shorter: it was missing the light of the main spark. Glass stops the effect, rock crystal does not: it is ultraviolet light. Hertz describes the facts without proposing a theory."
+  },
+  "ch02.history.lenard": {
+    "explorer": "In 1902 Lenard finds that electrons leave at the same speed even with much more light. But he does not find the law with the colour of the light.",
+    "enthusiast": "In 1902 Lenard finds that electrons leave at the same speed even with much more light: he multiplies the intensity by {factor} and the speed grows by less than {change} per cent. He does not find the law with frequency. His explanation: light only acts as a trigger, the energy is already in the atoms.",
+    "researcher": "In 1902 Lenard finds that the initial velocities of the electrons do not depend on intensity: with a carbon arc he multiplies the intensity by {factor} and the velocity grows by less than {change} per cent. Different lights give different velocities, but he does not find the law with frequency. He proposes that light only acts as a trigger and that the energy comes from motions already present in the atoms."
+  },
+  "ch02.history.untenable": {
+    "explorer": "Millikan checks Einstein's formula in every possible way. But the theory of light quanta, he writes, seems untenable to him.",
+    "enthusiast": "Millikan concludes that Einstein's equation predicts exactly every observed result. The theory of light quanta behind it, instead, seems to him \"wholly untenable\", and he believes Einstein himself no longer holds to it.",
+    "researcher": "Millikan concludes that Einstein's equation, subjected to very searching tests, predicts exactly every observed result. The semi-corpuscular theory behind it seems to him \"wholly untenable\"; he reads it as a form of J. J. Thomson's ether-string theory, and believes Einstein himself no longer holds to it."
+  },
+  "ch02.history.planckH": {
+    "explorer": "From the slope of the line Millikan obtains Planck's constant directly.",
+    "enthusiast": "From the slope of the line Millikan obtains Planck's constant with a precision of about {millikan} per cent. Planck's 1900 value was close, but uncertain by at least {planck} per cent.",
+    "researcher": "From the slope of the line Millikan obtains Planck's constant with a precision of about {millikan} per cent; Planck's 1900 value was uncertain by at least {planck} per cent. Compared with today's value his h is a little low, almost entirely because of the electron charge he uses, not because of the line."
+  },
+  "ch02.challenge.threshold": "Find the colour below which lithium gives no electrons.",
+  "ch02.challenge.slope": "Change metal and compare the slope of the line.",
+  "ch02.then.wave": "In 1916 the wave theory predicted a charging time.",
+  "ch02.then.einstein": "In 1916 Einstein's equation gave a straight line for every metal.",
+  "ch02.wonder": {
+    "explorer": "Red light, however strong, does not free a single electron. A very faint violet light frees them at once, few and at random. The colour counts, not the amount of light.",
+    "enthusiast": "Below a certain frequency no electron comes out, however much light arrives. Above it, electrons come out at once, with no charging time, and their maximum energy grows with frequency. Intensity changes only how many come out.",
+    "researcher": "Below the threshold frequency the current is zero at any lamp intensity; above it, emission starts with no measurable delay, at random instants, and the stopping potential grows in a straight line with frequency. The slope is h/e, the same for sodium and lithium."
+  },
+  "ch02.hint.wave": {
+    "explorer": "Look at the red light: you waited, but nothing came out. Then the violet, very faint, freed them at once.",
+    "enthusiast": "With red light nothing came out even after waiting, with faint violet the electrons came out at once: frequency counts, not stored energy.",
+    "researcher": "No charging time: below threshold the current stays zero, above it the first electron can arrive at the first instant. Intensity sets the rate, frequency the energy."
+  },
+  "ch02.depthSample": {
+    "explorer": "Red light, even very strong, does not free electrons from lithium; violet light does.",
+    "enthusiast": "The maximum energy of the electrons freed by light grows in a straight line with frequency, not with intensity.",
+    "researcher": "The stopping potential is linear in frequency, with slope h/e independent of the metal."
+  },
+  "ch02.explore.explain": {
+    "explorer": "Change the colour of the light: below the threshold nothing comes out, above it the electrons come out with an energy that grows with the colour. Try another metal too.",
+    "enthusiast": "Each point is a mercury line. The electrons' maximum energy lies on a straight line: it reaches zero at the threshold frequency, and its slope is Planck's constant. Change the metal and the line shifts, but stays parallel.",
+    "researcher": "The graph shows maximum kinetic energy against frequency, without contact potential, as Millikan shifts his line. The slope is h, which in electronvolts is the same number as Millikan's h/e; the intercept, with its sign changed, is the work function, which changes with the metal and also with the age of the surface. The volts actually measured included the contact potential between metal and collector."
+  },
+  "ch02.openProblem": {
+    "explorer": "Millikan has confirmed the equation, but he does not believe it: a light quantum does not explain how light makes interference fringes. What is needed is an experiment where the quantum hits an electron.",
+    "enthusiast": "The equation is exact, but the theory seems impossible: a quantum of light concentrated at a point does not explain interference, which the wave theory explains very well. Millikan looks elsewhere: oscillators inside atoms that store energy and then release it. The answer will come from collisions between X-rays and electrons.",
+    "researcher": "In 1916 the equation is exact and the theory untenable: a localised disturbance contradicts interference. Millikan proposes that the energy comes from atomic oscillators that load it and then explode, without managing to account for them. The light quantum will become credible only when it is seen bouncing off an electron, with energy and momentum conserved collision by collision."
+  },
+  "ch02.nextQuestion": "What is the atom like, from which light knocks out the electron?"
+}

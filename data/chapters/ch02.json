@@ -1,0 +1,354 @@
+{
+  "id": "ch02",
+  "year": 1916,
+  "engine": "photoelectric",
+  "title": {
+    "key": "ch02.title",
+    "source": "Millikan, Phys. Rev. 7, 355-388 (1916); Einstein, Ann. Phys. 17, 132-148 (1905)",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch02.intro",
+    "source": "Hertz, Ann. Phys. 31, 983-1000 (1887); Lenard, Ann. Phys. 8, 149-198 (1902); Einstein, Ann. Phys. 17, 132-148 (1905); Millikan, Phys. Rev. 7, 355-388 (1916)",
+    "grade": "documented",
+    "view": "then",
+    "note": "Hertz pp. 983, 989-990, 997; Lenard pp. 166-168; Einstein sec. 8 pp. 145-147; Millikan pp. 355-356"
+  },
+  "problem": {
+    "key": "ch02.problem",
+    "source": "Einstein, Ann. Phys. 17, 132-148 (1905); Millikan, Phys. Rev. 7, 355-388 (1916)",
+    "grade": "documented",
+    "view": "then"
+  },
+  "instruments": [
+    {
+      "id": "mercury-lamp",
+      "slot": "source",
+      "key": "ch02.instrument.mercuryLamp",
+      "right": true,
+      "source": "Millikan, Phys. Rev. 7, 364 (1916)",
+      "grade": "documented",
+      "note": "Heraeus quartz mercury lamp, 200 V, Hilger monochromator; lines 5461, 4339.4, 4046.8, 3650.2, 3125.5, 2534.7, 2399 A"
+    },
+    {
+      "id": "lithium",
+      "slot": "sample",
+      "key": "ch02.instrument.lithium",
+      "right": true,
+      "source": "Millikan, Phys. Rev. 7, 361-363, 381-383 (1916)",
+      "grade": "documented",
+      "note": "fused cylinders of sodium, potassium and lithium on a wheel, shaved in vacuo by a knife moved by external electromagnets; the game uses lithium (threshold in the visible, p. 381)"
+    },
+    {
+      "id": "collector",
+      "slot": "detector",
+      "key": "ch02.instrument.collector",
+      "right": true,
+      "source": "Millikan, Phys. Rev. 7, 365-366 (1916)",
+      "grade": "documented",
+      "note": "photocurrents measured with a Dolezalek electrometer connected to electrodes B and C, sensitivity 2500 mm per volt (p. 365); contact potential measured in vacuo (p. 366)"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "wave",
+      "text": "t ≥ ½mv² / (I·σ)",
+      "source": "Millikan, Phys. Rev. 7, 385 (1916)",
+      "grade": "documented",
+      "note": "reconstruction of Millikan's estimate, written without h because the card is Maxwell 1865: the electron must collect at least the energy it leaves with. Millikan p. 385: standard candle at 3 m gives 1 erg/s per cm2, atom 1e-15 cm2, h nu at 5000 A = 4e-12 erg (4000 times as much); not a third of the energy below 5000 A, so 'at least 12,000 seconds or 4 hours'"
+    },
+    {
+      "id": "einstein",
+      "text": "Πε = (R/N)βν − P",
+      "source": "Einstein, Ann. Phys. 17, 146 (1905)",
+      "grade": "documented",
+      "note": "Pi stopping potential, epsilon electron charge, P work of extraction; today (R/N) beta nu = h nu"
+    },
+    {
+      "id": "millikan",
+      "text": "½mv² = Ve = hν − p",
+      "source": "Millikan, Phys. Rev. 7, 356 (1916)",
+      "grade": "documented",
+      "note": "eq. 1; also in the box of fig. 6, p. 373"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "wave",
+      "key": "ch02.hypothesis.wave",
+      "person": "James Clerk Maxwell",
+      "year": 1865,
+      "formula": "wave",
+      "source": "Maxwell, Phil. Trans. R. Soc. Lond. 155, 459-512 (1865); Einstein, Ann. Phys. 17, 132-133 (1905); Millikan, Phys. Rev. 7, 385 (1916)",
+      "grade": "documented",
+      "view": "then",
+      "note": "nobody published 'energy grows with intensity' as a hypothesis of its own: it follows from the wave theory; Einstein contrasts it in his introduction, Millikan computes the charging time"
+    },
+    {
+      "id": "einstein",
+      "key": "ch02.hypothesis.einstein",
+      "person": "Albert Einstein",
+      "year": 1905,
+      "formula": "einstein",
+      "source": "Einstein, Ann. Phys. 17, 145-147 (1905)",
+      "grade": "documented",
+      "view": "then",
+      "note": "slope independent of the substance (p. 146); velocities independent of intensity, number proportional to it (p. 147)"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "none",
+        "key": "ch02.choice.none",
+        "hypothesis": "einstein"
+      },
+      {
+        "id": "later",
+        "key": "ch02.choice.later",
+        "hypothesis": "wave"
+      },
+      {
+        "id": "unknown",
+        "key": "ch02.choice.unknown",
+        "hypothesis": null
+      }
+    ],
+    "axis": {
+      "key": "ch02.predict.axis",
+      "wavelength": 4.047e-07,
+      "min": 0,
+      "max": 3,
+      "start": 1.5,
+      "steps": {
+        "enthusiast": 0.1,
+        "researcher": 0.05
+      },
+      "source": "Millikan, Phys. Rev. 7, 364 and 383 (1916): violet line 4046.8 A on lithium of fig. 9. Engine: K_max = 3.064 - 2.469 = 0.59 eV (Ymir, corrected 12/12/2026: the dossier said 0.60 by an arithmetic slip)"
+    }
+  },
+  "experiment": {
+    "metal": "lithium",
+    "workFunction": 2.47,
+    "threshold": 597000000000000.0,
+    "lights": [
+      {
+        "id": "red",
+        "wavelength": 6.235e-07
+      },
+      {
+        "id": "green",
+        "wavelength": 5.461e-07
+      },
+      {
+        "id": "violet",
+        "wavelength": 4.047e-07
+      }
+    ],
+    "lines": [
+      4.358e-07,
+      4.047e-07,
+      3.65e-07,
+      3.126e-07,
+      2.535e-07
+    ],
+    "source": "Millikan, Phys. Rev. 7, 364, 375-383 (1916)",
+    "grade": "documented",
+    "note": "lithium of fig. 9: nu0 = 59.7e13 Hz (p. 383), W = h nu0 = 2.47 eV, threshold 502 nm. Red 623.5 nm (1.99 eV) is a line of his lamp (p. 380); green 546.1 nm gave nothing on lithium (p. 376); violet 404.7 nm gives K_max 0.59 eV. Energies shown without the contact potential, as Millikan shifts the line (p. 380). The rate of electrons is a game choice"
+  },
+  "anecdotes": [
+    {
+      "id": "habicht",
+      "key": "ch02.anecdote.habicht",
+      "source": "Einstein → Habicht (1905), Collected Papers 5, doc. 27",
+      "grade": "documented",
+      "translation": true,
+      "at": "read",
+      "note": "letter of May 1905"
+    },
+    {
+      "id": "gas",
+      "key": "ch02.anecdote.gas",
+      "params": {
+        "pressure": 0.01
+      },
+      "source": "Millikan, Phys. Rev. 7, 364-367, 374 (1916)",
+      "grade": "documented",
+      "at": "read",
+      "note": "best sodium series at 0.01 mm of gas: contact potential constant for hours"
+    },
+    {
+      "id": "machine-shop",
+      "key": "ch02.anecdote.machineShop",
+      "source": "Millikan, Phys. Rev. 7, 361-363 (1916)",
+      "grade": "documented",
+      "translation": true,
+      "at": "bench",
+      "note": "'machine shop in vacuo'; tubes built by the mechanic Julius Pearson, the one photographed is the ninth"
+    },
+    {
+      "id": "potassium",
+      "key": "ch02.anecdote.potassium",
+      "source": "Millikan, Phys. Rev. 7, 361-362 (1916)",
+      "grade": "documented",
+      "at": "bench"
+    },
+    {
+      "id": "four-hours",
+      "key": "ch02.anecdote.fourHours",
+      "params": {
+        "distance": 3,
+        "hours": 4
+      },
+      "source": "Millikan, Phys. Rev. 7, 385 (1916)",
+      "grade": "documented",
+      "translation": true,
+      "at": "verdict",
+      "hypothesis": "wave",
+      "note": "at least 12000 s; 'yet the corpuscle is observed to shoot out the instant the light is turned on'"
+    },
+    {
+      "id": "reckless",
+      "key": "ch02.anecdote.reckless",
+      "source": "Millikan, Phys. Rev. 7, 355 (1916)",
+      "grade": "documented",
+      "translation": true,
+      "at": "verdict",
+      "hypothesis": "einstein",
+      "note": "'the bold, not to say the reckless, hypothesis of an electro-magnetic light corpuscle of energy h nu'"
+    },
+    {
+      "id": "lawrence-beams",
+      "key": "ch02.anecdote.lawrenceBeams",
+      "source": "Lawrence & Beams, Phys. Rev. 32, 478-485 (1928)",
+      "grade": "documented",
+      "at": "explore",
+      "note": "abstract: potassium hydride, flashes of 1e-8 s, Kerr cell shutter: emission begins in less than 3e-9 s"
+    },
+    {
+      "id": "autobiography",
+      "key": "ch02.anecdote.autobiography",
+      "source": "Millikan, The Autobiography of Robert A. Millikan, ch. 9 (1950); Holton, Physics 18, 12 (2025)",
+      "grade": "told",
+      "translation": true,
+      "at": "history",
+      "note": "chapter title 'The Experimental Proof of the Existence of the Photon'; quoted via Holton, page not read"
+    },
+    {
+      "id": "nobel",
+      "key": "ch02.anecdote.nobel",
+      "source": "Nobel Prize in Physics 1921, citation (nobelprize.org)",
+      "grade": "documented",
+      "translation": true,
+      "at": "history",
+      "note": "awarded in 1922; Nobel lecture (Gothenburg, 11 July 1923) on relativity"
+    }
+  ],
+  "history": [
+    {
+      "id": "hertz",
+      "key": "ch02.history.hertz",
+      "source": "Hertz, Ann. Phys. 31, 983-1000 (1887)",
+      "grade": "documented",
+      "view": "then",
+      "note": "pp. 983, 989-990, 997, 1000"
+    },
+    {
+      "id": "lenard",
+      "key": "ch02.history.lenard",
+      "params": {
+        "factor": 70,
+        "change": 5
+      },
+      "source": "Lenard, Ann. Phys. 8, 149-198 (1902); Millikan, Phys. Rev. 7, 356 (1916)",
+      "grade": "documented",
+      "view": "then",
+      "note": "pp. 166-170; Millikan p. 356 note 1: no law with frequency"
+    },
+    {
+      "id": "untenable",
+      "key": "ch02.history.untenable",
+      "source": "Millikan, Phys. Rev. 7, 383-384, 388 (1916)",
+      "grade": "documented",
+      "view": "then",
+      "translation": true
+    },
+    {
+      "id": "planck-h",
+      "key": "ch02.history.planckH",
+      "params": {
+        "millikan": 0.5,
+        "planck": 8
+      },
+      "source": "Millikan, Phys. Rev. 7, 378, 388 (1916)",
+      "grade": "documented",
+      "view": "then",
+      "note": "h = 6.57e-27 erg s within about 0.5%; Planck 1900 6.55e-27 with at least 8% uncertainty; today -0.86%, mostly from Millikan's e"
+    }
+  ],
+  "explore": {
+    "metals": [
+      {
+        "id": "lithium",
+        "workFunction": 2.47,
+        "source": "Millikan, Phys. Rev. 7, 383 (1916)",
+        "grade": "documented",
+        "note": "fig. 9, nu0 = 59.7e13 Hz"
+      },
+      {
+        "id": "sodium",
+        "workFunction": 1.82,
+        "source": "Millikan, Phys. Rev. 7, 380 (1916)",
+        "grade": "documented",
+        "note": "nu0 = 43.9e13 Hz, lambda0 = 6800 A, after removing 2.51 V of contact potential; W = h nu0 = 1.82 eV"
+      }
+    ],
+    "challenges": [
+      {
+        "id": "threshold",
+        "key": "ch02.challenge.threshold",
+        "type": "threshold",
+        "source": "Millikan, Phys. Rev. 7, 383 (1916)",
+        "grade": "documented"
+      },
+      {
+        "id": "slope",
+        "key": "ch02.challenge.slope",
+        "type": "sameSlope",
+        "source": "Einstein, Ann. Phys. 17, 146 (1905); Millikan, Phys. Rev. 7, 373-376 (1916)",
+        "grade": "documented",
+        "note": "slope independent of the substance: sodium 4.124e-15 V s, lithium h = 6.584e-27"
+      }
+    ]
+  },
+  "then": [
+    {
+      "id": "wave",
+      "key": "ch02.then.wave",
+      "hypothesis": "wave",
+      "source": "Einstein, Ann. Phys. 17, 132-133 (1905); Millikan, Phys. Rev. 7, 385 (1916)",
+      "grade": "documented"
+    },
+    {
+      "id": "einstein",
+      "key": "ch02.then.einstein",
+      "hypothesis": "einstein",
+      "source": "Einstein, Ann. Phys. 17, 145-147 (1905); Millikan, Phys. Rev. 7, 388 (1916)",
+      "grade": "documented"
+    }
+  ],
+  "openProblem": {
+    "key": "ch02.openProblem",
+    "source": "Millikan, Phys. Rev. 7, 355, 383-387 (1916)",
+    "grade": "documented",
+    "translation": true,
+    "view": "then",
+    "note": "exact equation, untenable theory; localized quantum against interference (p. 355); atomic oscillators that load energy and explode (pp. 385-387). Resolved by Compton (chapter 6)"
+  },
+  "nextQuestion": {
+    "key": "ch02.nextQuestion",
+    "source": "Einstein, Ann. Phys. 17, 146 (1905); Thomson, Phil. Mag. 7, 237-265 (1904)",
+    "grade": "documented",
+    "note": "P 'characteristic of that solid'; chapter 3 answers with Thomson against Rutherford"
+  }
+}
