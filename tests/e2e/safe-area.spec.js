@@ -1,8 +1,5 @@
 import { test, expect } from '@playwright/test';
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
+import { screen } from './helpers/explore.js';
 
 async function bottoms(page, inset) {
   if (inset > 0) {

@@ -1,13 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
-
-async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
-}
+import { expectStage, screen } from './helpers/explore.js';
 
 async function setHidden(page, hidden) {
   await page.evaluate((isHidden) => {
@@ -34,9 +27,13 @@ test('the game saves in the background, draws nothing hidden and redraws on retu
 
   const before = await settledFrame(page);
 
+  await page.evaluate(() => localStorage.removeItem('quantum-pocket.progress'));
   await setHidden(page, true);
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('quantum-pocket.progress')));
-  expect(saved.snapshot.stage).toBe('bench');
+  await expect
+    .poll(() =>
+      page.evaluate(() => JSON.parse(localStorage.getItem('quantum-pocket.progress') ?? 'null')?.snapshot?.stage),
+    )
+    .toBe('bench');
 
   await page.tap('[data-instrument="cavity"]');
   await page.tap('[data-slot="source"]');
