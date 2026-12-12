@@ -1,7 +1,7 @@
 #predict-axis { display: flex; flex-direction: column; gap: 8px; }
 #chapter #predict-question { margin: 0; }
 .predict-bars { display: flex; justify-content: center; gap: 40px; }
-.predict-bar { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 4px; width: 88px; height: 92px; }
+.predict-bar { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 4px; min-width: 88px; height: 92px; }
 .curve-ghost.mark { stroke-width: 3; }
 .predict-bar-fill { align-self: end; width: 48px; border-radius: 6px 6px 0 0; box-sizing: border-box; }
 .predict-bar-fill.reference { background: var(--accent); }

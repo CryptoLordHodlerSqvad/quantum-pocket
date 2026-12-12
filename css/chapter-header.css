@@ -28,6 +28,7 @@
 .chapter-nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
   margin: 0 0 8px;
