@@ -11,6 +11,10 @@ export function canPlace(instrument, slot) {
   return instrument.slot === slot;
 }
 
+export function openPlaces(bench, instruments, picked) {
+  return railSlots(instruments).filter((slot) => !bench[slot] && (!picked || canPlace(picked, slot)));
+}
+
 export function place(bench, instrument, slot) {
   if (!canPlace(instrument, slot)) return bench;
   const next = removeInstrument(bench, instrument.id);

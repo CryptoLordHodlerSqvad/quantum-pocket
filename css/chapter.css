@@ -151,5 +151,13 @@
 }
 
 #chapter-aid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+#chapter-aid-line[data-reserve] { display: flow-root; }
+#chapter-aid-line[data-reserve]::before {
+  content: attr(data-reserve);
+  float: left;
+  width: 100%;
+  margin-right: -100%;
+  visibility: hidden;
+}
 .chapter-aid-quote { border-left: 3px solid currentColor; padding-left: 12px; }
 .chapter-aid-quote p { margin: 0 0 4px; }

@@ -3,13 +3,13 @@ import { LAWS, perWavelength, peakWavelength } from '../engine/radiation.js';
 const { planck, wien, rayleighJeans } = LAWS;
 const METRE_TO_MICRON = 1e6;
 
-function lambdaGrid(from, to, samples) {
+export function evenGrid(from, to, samples) {
   return Array.from({ length: samples }, (_, i) => from + ((to - from) * i) / (samples - 1));
 }
 
 export function spectrum(T, { from = 0.05e-6, to = 5e-6, samples = 200 } = {}) {
   const peak = perWavelength(planck, peakWavelength(T), T);
-  const lambdas = lambdaGrid(from, to, samples);
+  const lambdas = evenGrid(from, to, samples);
   const scaled = (law) => lambdas.map((lambda) => perWavelength(law, lambda, T) / peak);
   return {
     lambdas,

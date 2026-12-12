@@ -1,5 +1,5 @@
 import { element } from './chapter-views.js';
-import { railSlots, canPlace, place, removeInstrument, slotOf, isReady, restoreBench } from '../game/bench.js';
+import { railSlots, canPlace, openPlaces, place, removeInstrument, slotOf, isReady, restoreBench } from '../game/bench.js';
 import { hintOf } from '../game/bench-hint.js';
 import { createBenchStage } from './bench-stage.js';
 import { attachDrawerDrag } from './bench-drag-view.js';
@@ -33,8 +33,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
 
   function litPlaces() {
     const picked = byId(selected);
-    if (!picked) return [];
-    return railSlots(instruments).filter((slot) => canPlace(picked, slot) && !bench[slot]);
+    return picked ? openPlaces(bench, instruments, picked) : [];
   }
 
   function draw() {
@@ -54,8 +53,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   }
 
   function idleSlot(slot) {
-    const picked = byId(selected);
-    return !isReady(bench) && !bench[slot] && (!picked || canPlace(picked, slot));
+    return !isReady(bench) && openPlaces(bench, instruments, byId(selected)).includes(slot);
   }
 
   function update() {
