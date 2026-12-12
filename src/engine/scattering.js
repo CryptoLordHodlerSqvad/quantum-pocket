@@ -91,3 +91,52 @@ export function thomsonLog10FractionBeyond(angle, width) {
 export function log10RutherfordOverThomson(angle, scale, width) {
   return Math.log10(rutherfordFractionBeyond(angle, scale)) - thomsonLog10FractionBeyond(angle, width);
 }
+
+const MAX_DEFLECTIONS = 10000000;
+
+/**
+ * Inverse of rutherfordFractionBeyond: the deflection whose beyond-fraction is u.
+ * @param {number} u uniform in (0, 1]
+ * @param {number} scale from rutherfordScale
+ * @returns {number} radians, in (0, PI]
+ */
+export function rutherfordAngle(u, scale) {
+  if (!(u > 0 && u <= 1)) throw new RangeError(`u must be in (0, 1], got ${u}`);
+  assertPositive({ scale });
+  return 2 * Math.atan(Math.sqrt(scale / u));
+}
+
+/**
+ * Deflections drawn from the Rutherford law conditioned to [minAngle, maxAngle]; one draw per index i of the stream.
+ * @param {{ at(i: number): number }} stream uniform draws in [0, 1)
+ * @param {number} count integer in 0..10 000 000
+ * @param {number} minAngle lower bound in radians
+ * @param {number} maxAngle upper bound in radians, above minAngle
+ * @param {number} scale from rutherfordScale
+ * @returns {number[]} radians
+ */
+export function deflectionsBetween(stream, count, minAngle, maxAngle, scale) {
+  if (!Number.isInteger(count) || count < 0 || count > MAX_DEFLECTIONS) {
+    throw new RangeError(`count must be an integer in 0..${MAX_DEFLECTIONS}, got ${count}`);
+  }
+  if (!(minAngle < maxAngle)) throw new RangeError(`minAngle must be below maxAngle, got ${minAngle}, ${maxAngle}`);
+  const lo = rutherfordFractionBeyond(maxAngle, scale);
+  const hi = rutherfordFractionBeyond(minAngle, scale);
+  const angles = [];
+  for (let i = 0; i < count; i += 1) {
+    angles.push(rutherfordAngle(lo + stream.at(i) * (hi - lo), scale));
+  }
+  return angles;
+}
+
+/**
+ * Compound (Thomson) deflection from a uniform draw: width sqrt(-ln(1 - u)), so that P(angle > phi) = exp(-(phi / width)^2).
+ * @param {number} u uniform in [0, 1)
+ * @param {number} width Thomson's multiple-scattering width in radians
+ * @returns {number} radians
+ */
+export function thomsonAngle(u, width) {
+  if (!(u >= 0 && u < 1)) throw new RangeError(`u must be in [0, 1), got ${u}`);
+  assertPositive({ width });
+  return width * Math.sqrt(-Math.log1p(-u));
+}
