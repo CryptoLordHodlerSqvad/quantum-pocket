@@ -93,7 +93,7 @@
       "source": "Born, Z. Phys. 37, 863-867 (1926); Pauli, Z. Phys. 41, 83 (1927)",
       "grade": "documented",
       "view": "then",
-      "note": "Born writes of collisions: Phi_nm «determines» the probability of a deflection, the square in a note added in proof (read in Delphenich's English translation, German original not read). The probability density of position is Pauli's: letter to Heisenberg 19 October 1926 and note 1 p. 83 of Z. Phys. 41 (read only as quoted in Neumaier, arXiv:2502.08545). Whole electrons arrive one at a time; the average equals the charge fraction of the other card"
+      "note": "Born writes of collisions: Phi_nm determines the probability (translator's rendering) of a deflection, the square in a note added in proof (read in Delphenich's English translation, German original not read). The probability density of position is Pauli's: letter to Heisenberg 19 October 1926 and note 1 p. 83 of Z. Phys. 41 (read only as quoted in Neumaier, arXiv:2502.08545). Whole electrons arrive one at a time; the average equals the charge fraction of the other card"
     }
   ],
   "prediction": {
@@ -200,7 +200,7 @@
       "source": "Born, Z. Phys. 37, 863-867 (1926)",
       "grade": "documented",
       "translation": true,
-      "note": "in the text Phi_nm «determines» the probability; a note added in proof says it is proportional to the square. Read in Delphenich's English translation; the German original is not read, so the card paraphrases and never quotes it word for word",
+      "note": "in the text Phi_nm determines the probability (translator's rendering); a note added in proof says it is proportional to the square. Read in Delphenich's English translation; the German original is not read, so the card paraphrases and never quotes it word for word",
       "at": "verdict",
       "hypothesis": "dots"
     },
@@ -233,7 +233,7 @@
       "source": "Schrödinger, Ann. Phys. 79, 361-376 (1926)",
       "grade": "documented",
       "view": "then",
-      "note": "received 27 January 1926; eq. (5) p. 362; Bohr's levels eq. (19') p. 371; debt to de Broglie pp. 372-373; real psi in this part, normalisation added in proof 28 February, p. 376"
+      "note": "received 27 January 1926; eq. (5) p. 362; Bohr's levels eq. (19') p. 371; debt to de Broglie pp. 372-373; real psi in this part, normalisation added in proof 28 February, p. 376; E > 0 continuous spectrum, pp. 362, 371"
     },
     {
       "id": "born-rule",

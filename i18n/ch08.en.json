@@ -31,7 +31,7 @@
     "researcher": "In the fourth part, received in June 1926, Schrödinger computes the density of electricity from the function times its conjugate and takes it as real, electrodynamically active. With a single eigenstate the distribution is static: the ground state does not radiate, a solution he calls astonishingly simple. There are no points: the fraction beyond a radius is a fraction of charge. As a formula: {formula}."
   },
   "ch08.hypothesis.dots": {
-    "explorer": "Born and Pauli, 1926: the function says how likely it is to find the electron in a place. Each measurement finds it whole, at a single point, and the points pile up.",
+    "explorer": "Born for collisions, Pauli for positions, 1926: the function says how likely it is to find the electron in a place. Each measurement finds it whole, at a single point, and the points pile up.",
     "enthusiast": "Born, in 1926, ties the wave function to a probability: he does it for collisions, and the square appears in a note. Pauli, in October, says it for positions. Each measurement finds the whole electron at a point; where the function is large the points are dense, where it is small they are sparse.",
     "researcher": "Born, in his June 1926 note on collisions, writes that the function of the scattered wave determines the probability of a direction; in a note added in proof he specifies that its square is what counts. Pauli, in October, extends the rule to coordinates: the squared modulus of the function, times the volume element, is the probability of finding the system there. Each measurement gives a whole electron at a point; the average over many measurements equals Schrödinger's charge fraction. As a formula: {formula}."
   },
@@ -91,7 +91,7 @@
   },
   "ch08.anecdote.fourDays": {
     "explorer": "Two readings of the same function reach the journals four days apart, in June 1926: charge for Schrödinger, probability for Born.",
-    "enthusiast": "The paper in which Schrödinger reads the function as electric charge reaches the Annalen on {charge} June 1926. The note in which Born ties it to a probability reaches the Zeitschrift für Physik on {probability} June. Four days.",
+    "enthusiast": "The paper in which Schrödinger reads the function as electric charge reaches the Annalen on {charge} June 1926. The note in which Born ties it to a probability reaches the Zeitschrift für Physik on {probability} June 1926. Four days.",
     "researcher": "Schrödinger's fourth part, with the charge density, is received by the Annalen der Physik on {charge} June 1926; Born's note on collisions, with the probability, by the Zeitschrift für Physik on {probability} June. Two opposite interpretations of the same function, four days apart."
   },
   "ch08.anecdote.boat": {
@@ -101,8 +101,8 @@
   },
   "ch08.history.equation": {
     "explorer": "January 1926: Schrödinger finds the equation of the hydrogen atom. Bohr's energies come out by themselves, without imposing them.",
-    "enthusiast": "In January 1926 Schrödinger, in Zurich, writes a wave equation for the hydrogen atom. Acceptable solutions exist only for certain energies, and they are Bohr's. He acknowledges his debt to de Broglie, but he looks for standing waves, not travelling ones.",
-    "researcher": "The first part of Quantisierung als Eigenwertproblem, received in January 1926, replaces the quantum rules with an eigenvalue problem: finite and continuous solutions exist only for Bohr's energies. Schrödinger credits the idea to de Broglie, but his is a standing wave. In the February additions in proof he requires the integral of the square of the function to be one, without yet saying what it is."
+    "enthusiast": "In January 1926 Schrödinger, in Zurich, writes a wave equation for the hydrogen atom. For the bound electron, acceptable solutions exist only for certain energies, and they are Bohr's. He acknowledges his debt to de Broglie, but he looks for standing waves, not travelling ones.",
+    "researcher": "The first part of Quantisierung als Eigenwertproblem, received in January 1926, replaces the quantum rules with an eigenvalue problem: for negative energies, those of the bound electron, finite and continuous solutions exist only at Bohr's levels; for positive ones every value is allowed, the continuous spectrum. Schrödinger credits the idea to de Broglie, but his is a standing wave. In the February additions in proof he requires the integral of the square of the function to be one, without yet saying what it is."
   },
   "ch08.history.bornRule": {
     "explorer": "Born, in 1926, says the wave function gives probabilities and writes that he is tempted to give up determinism in the world of atoms.",
@@ -129,13 +129,13 @@
     "enthusiast": "A circle, a mist with no points or scattered points: which do you expect?",
     "researcher": "Fixed radius, continuous charge or point outcomes: which do you expect?"
   },
-  "ch08.ladder.askName": "Born",
+  "ch08.ladder.askName": "Pauli",
   "ch08.ladder.ask": {
     "explorer": "You need many atoms all in the same state, and a detector that says where it finds the electron. One atom for each point.",
     "enthusiast": "Prepare many hydrogen atoms in the same state and measure the position of the electron on each, only once. The accumulated points show the distribution.",
     "researcher": "The distribution of a state is sampled on many copies prepared the same way, with a single position measurement per copy. No trajectory: only accumulated outcomes."
   },
-  "ch08.ladder.askBy": "Born, 1926",
+  "ch08.ladder.askBy": "Pauli, 1926",
   "ch08.depthSample": {
     "explorer": "The electron does not go round an orbit: each measurement finds it somewhere else.",
     "enthusiast": "The points of the measurements pile up into a cloud, dense near the nucleus.",

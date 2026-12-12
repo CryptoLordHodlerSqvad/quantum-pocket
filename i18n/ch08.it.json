@@ -31,7 +31,7 @@
     "researcher": "Nella quarta parte, ricevuta nel giugno 1926, Schrödinger calcola la densità di elettricità dal prodotto della funzione per la sua coniugata e la considera reale, elettrodinamicamente attiva. Con un solo autostato la distribuzione è statica: lo stato fondamentale non irraggia, una soluzione che lui chiama sorprendentemente semplice. Non ci sono punti: la frazione oltre un raggio è una frazione di carica. Come formula: {formula}."
   },
   "ch08.hypothesis.dots": {
-    "explorer": "Born e Pauli, 1926: la funzione dice quanto è probabile trovare l'elettrone in un posto. Ogni misura lo trova intero, in un punto solo, e i punti si accumulano.",
+    "explorer": "Born per gli urti, Pauli per le posizioni, 1926: la funzione dice quanto è probabile trovare l'elettrone in un posto. Ogni misura lo trova intero, in un punto solo, e i punti si accumulano.",
     "enthusiast": "Born, nel 1926, lega la funzione d'onda a una probabilità: lo fa per gli urti, e il quadrato compare in una nota. Pauli, in ottobre, lo dice per le posizioni. Ogni misura trova l'elettrone intero in un punto; dove la funzione è grande i punti sono fitti, dove è piccola sono radi.",
     "researcher": "Born, nella nota del giugno 1926 sugli urti, scrive che la funzione dell'onda diffusa determina la probabilità di una direzione; in una nota aggiunta in bozza precisa che conta il suo quadrato. Pauli, in ottobre, estende la regola alle coordinate: il modulo quadro della funzione, per l'elemento di volume, è la probabilità di trovare il sistema lì. Ogni misura dà un elettrone intero in un punto; la media su tante misure coincide con la frazione di carica di Schrödinger. Come formula: {formula}."
   },
@@ -91,7 +91,7 @@
   },
   "ch08.anecdote.fourDays": {
     "explorer": "Due letture della stessa funzione arrivano alle riviste a quattro giorni di distanza, nel giugno 1926: carica per Schrödinger, probabilità per Born.",
-    "enthusiast": "Il lavoro in cui Schrödinger legge la funzione come carica elettrica arriva agli Annalen il {charge} giugno 1926. La nota in cui Born la lega a una probabilità arriva alla Zeitschrift für Physik il {probability} giugno. Quattro giorni.",
+    "enthusiast": "Il lavoro in cui Schrödinger legge la funzione come carica elettrica arriva agli Annalen il {charge} giugno 1926. La nota in cui Born la lega a una probabilità arriva alla Zeitschrift für Physik il {probability} giugno 1926. Quattro giorni.",
     "researcher": "La quarta parte di Schrödinger, con la densità di carica, è ricevuta dagli Annalen der Physik il {charge} giugno 1926; la nota di Born sugli urti, con la probabilità, dalla Zeitschrift für Physik il {probability} giugno. Due interpretazioni opposte della stessa funzione, a quattro giorni l'una dall'altra."
   },
   "ch08.anecdote.boat": {
@@ -101,8 +101,8 @@
   },
   "ch08.history.equation": {
     "explorer": "Gennaio 1926: Schrödinger trova l'equazione dell'atomo di idrogeno. Le energie di Bohr escono da sole, senza imporle.",
-    "enthusiast": "Nel gennaio 1926 Schrödinger, a Zurigo, scrive un'equazione d'onda per l'atomo di idrogeno. Le soluzioni accettabili esistono solo per certe energie, e sono quelle di Bohr. Riconosce il debito con de Broglie, ma lui cerca onde stazionarie, non onde che viaggiano.",
-    "researcher": "La prima parte di Quantisierung als Eigenwertproblem, ricevuta a gennaio 1926, sostituisce le regole di quantizzazione con un problema agli autovalori: soluzioni finite e continue esistono solo per le energie di Bohr. Schrödinger riconosce l'idea a de Broglie, ma la sua è un'onda stazionaria. Nelle aggiunte in bozza di febbraio impone che l'integrale del quadrato della funzione valga uno, senza ancora dire che cosa sia."
+    "enthusiast": "Nel gennaio 1926 Schrödinger, a Zurigo, scrive un'equazione d'onda per l'atomo di idrogeno. Per l'elettrone legato le soluzioni accettabili esistono solo per certe energie, e sono quelle di Bohr. Riconosce il debito con de Broglie, ma lui cerca onde stazionarie, non onde che viaggiano.",
+    "researcher": "La prima parte di Quantisierung als Eigenwertproblem, ricevuta a gennaio 1926, sostituisce le regole di quantizzazione con un problema agli autovalori: per le energie negative, quelle dell'elettrone legato, soluzioni finite e continue esistono solo ai livelli di Bohr; per le positive ogni valore è ammesso, lo spettro continuo. Schrödinger riconosce l'idea a de Broglie, ma la sua è un'onda stazionaria. Nelle aggiunte in bozza di febbraio impone che l'integrale del quadrato della funzione valga uno, senza ancora dire che cosa sia."
   },
   "ch08.history.bornRule": {
     "explorer": "Born, nel 1926, dice che la funzione d'onda dà probabilità e scrive di essere tentato di abbandonare il determinismo nel mondo degli atomi.",
@@ -129,13 +129,13 @@
     "enthusiast": "Un cerchio, una nebbia senza punti o punti sparsi: quale ti aspetti?",
     "researcher": "Raggio fisso, carica continua o esiti puntuali: quale ti aspetti?"
   },
-  "ch08.ladder.askName": "Born",
+  "ch08.ladder.askName": "Pauli",
   "ch08.ladder.ask": {
     "explorer": "Servono tanti atomi tutti nello stesso stato, e un rivelatore che dica dove trova l'elettrone. Un atomo per ogni punto.",
     "enthusiast": "Prepara tanti atomi di idrogeno nello stesso stato e misura su ognuno la posizione dell'elettrone, una volta sola. I punti accumulati mostrano la distribuzione.",
     "researcher": "La distribuzione di uno stato si campiona su tante copie preparate allo stesso modo, con una sola misura di posizione per copia. Nessuna traiettoria: solo esiti accumulati."
   },
-  "ch08.ladder.askBy": "Born, 1926",
+  "ch08.ladder.askBy": "Pauli, 1926",
   "ch08.depthSample": {
     "explorer": "L'elettrone non gira su un'orbita: ogni misura lo trova in un punto diverso.",
     "enthusiast": "I punti delle misure si accumulano in una nuvola, fitta vicino al nucleo.",
