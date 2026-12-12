@@ -101,7 +101,7 @@
   "settings.lang.it": "Italiano",
   "settings.lang.en": "English",
   "action.ready": "Ready",
-  "bench.notReady": "Mount both instruments",
+  "bench.notReady": "Mount the instruments",
   "bench.hint": "Pick an instrument below.",
   "bench.hintPlace": "Now tap the glowing place.",
   "bench.hintDrag": "Next: press and hold, then drag.",

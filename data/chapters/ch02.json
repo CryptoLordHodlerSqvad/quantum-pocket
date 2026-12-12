@@ -125,7 +125,8 @@
         "researcher": 0.05
       },
       "source": "Millikan, Phys. Rev. 7, 364 and 383 (1916): violet line 4046.8 A on lithium of fig. 9. Engine: K_max = 3.064 - 2.469 = 0.59 eV (Ymir, corrected 12/12/2026: the dossier said 0.60 by an arithmetic slip)"
-    }
+    },
+    "prompt": "ch02.problem"
   },
   "experiment": {
     "metal": "lithium",
