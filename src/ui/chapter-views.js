@@ -2,7 +2,7 @@ import { createChart } from './chart.js';
 import { lawCurve } from '../chapters/ch01.js';
 import { evenGrid } from '../chapters/spectrum.js';
 import { moreButton } from './more.js';
-import { stepFor, createAxisPredict } from './predict-axis.js';
+import { stepFor, clampToAxis, createAxisPredict } from './predict-axis.js';
 
 const THUMB = {
   width: 320,
@@ -69,6 +69,12 @@ export function curveData(experiment, lawName, temperatures) {
 
 export function hypothesisOf(chapter, id) {
   return chapter.hypotheses.find((h) => h.id === id);
+}
+
+export function restoredPrediction(chapter, saved) {
+  if (typeof saved !== 'number') return saved;
+  const { axis } = chapter.prediction;
+  return axis ? clampToAxis(axis, saved) : null;
 }
 
 export function ghostOf(chapter, prediction) {

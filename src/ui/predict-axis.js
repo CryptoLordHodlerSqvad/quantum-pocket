@@ -6,13 +6,14 @@ export function stepFor(axis, depth) {
   return axis?.steps?.[depth] ?? null;
 }
 
-export function decimalsFor(step) {
-  return step < 0.1 ? 2 : 1;
+export const GUESS_DECIMALS = 2;
+
+export function clampToAxis(axis, value) {
+  return Math.min(axis.max, Math.max(axis.min, value));
 }
 
 export function snapValue(axis, step, value) {
-  const clamped = Math.min(axis.max, Math.max(axis.min, value));
-  return roundTo(Math.round(clamped / step) * step, 2);
+  return roundTo(Math.round(clampToAxis(axis, value) / step) * step, GUESS_DECIMALS);
 }
 
 export function formatTimes(lang, value, decimals) {
@@ -56,7 +57,6 @@ function rangeInput(doc, axis, step, current) {
 export function createAxisPredict({ doc, t, chapter, depth, onPick }) {
   const axis = chapter.prediction.axis;
   const step = stepFor(axis, depth);
-  const decimals = decimalsFor(step);
   const lang = doc.documentElement.lang;
   const reference = Math.round(celsius(chapter.experiment.reference));
   const temperature = Math.round(celsius(axis.temperature));
@@ -72,7 +72,7 @@ export function createAxisPredict({ doc, t, chapter, depth, onPick }) {
 
   const set = (value) => {
     current = snapValue(axis, step, value);
-    const formatted = formatTimes(lang, current, decimals);
+    const formatted = formatTimes(lang, current, GUESS_DECIMALS);
     chart.guessFill.style.height = `${(100 * current) / axis.max}%`;
     readout.textContent = t('predict.times', { params: { value: formatted } });
     range.value = String(current);
@@ -89,12 +89,13 @@ export function createAxisPredict({ doc, t, chapter, depth, onPick }) {
   more.setAttribute('aria-label', t('predict.more'));
   range.addEventListener('input', () => set(Number(range.value)));
 
-  const row = element(doc, 'div', null, 'explore-row predict-row');
+  const row = element(doc, 'div', null, 'explore-row');
   row.append(less, range, more);
 
   const lock = button(doc, t('predict.lock'), () => onPick(current));
   lock.id = 'predict-lock';
-  const unknown = button(doc, t('ch01.choice.unknown'), () => onPick('unknown'));
+  const unknownChoice = chapter.prediction.choices.find((choice) => choice.hypothesis === null);
+  const unknown = button(doc, t(unknownChoice.key), () => onPick(unknownChoice.id));
   unknown.id = 'predict-unknown';
   unknown.className = 'more';
 
