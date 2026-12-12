@@ -34,6 +34,6 @@ Split on the slow phone, empty cache: network alone about 7.8 s, CPU alone about
 
 Frames and memory: rotating the lab with 20,000 points at 4x CPU gives 3 to 7 drawn frames per second, but script time is 0.1 s out of 3.6 s (about 4 ms per frame): the limit is SwiftShader drawing in software, not the game. Emulation cannot decide dynamic resolution degrade; it stays deferred to the real-phone check. Heap after 8 lab open/close: 4.74 to 5.00 MB, geometries constant at 1: no growth. `audioSession` stays deferred (the unlock works; the API exists only on Safari).
 
-Results per item: all done except "app in background", which headless browsers cannot do for real (the page never becomes hidden); it is covered by the simulated e2e.
+Results per item: all done. "App in background" is checked with a simulated hide, because a headless page never becomes hidden; the system killing a background tab is the same as "tab closed and reopened". The real hide stays for the real-phone check.
 
 Screenshots and scripts of the lead stay outside the repository.
