@@ -112,7 +112,7 @@
     "researcher": "Il potenziale d'arresto è lineare nella frequenza, con pendenza h/e indipendente dal metallo."
   },
   "ch02.explore.explain": {
-    "explorer": "Cambia il colore della luce: sotto la soglia non esce niente, sopra gli elettroni escono con un'energia che cresce col colore. Prova anche un altro metallo.",
+    "explorer": "Cambia il colore della luce: sotto la soglia non esce niente, sopra gli elettroni escono con un'energia che cresce andando verso il viola e oltre. Prova anche un altro metallo.",
     "enthusiast": "Ogni punto è una riga del mercurio. L'energia massima degli elettroni sta su una retta: tocca lo zero alla frequenza di soglia, e la sua pendenza è la costante di Planck. Cambiando metallo la retta si sposta, ma resta parallela.",
     "researcher": "Il grafico mostra l'energia cinetica massima contro la frequenza, senza potenziale di contatto, come Millikan sposta la sua retta. La pendenza è h, che in elettronvolt è lo stesso numero dell'h/e di Millikan; l'intercetta, cambiata di segno, è il lavoro di estrazione, che cambia col metallo e anche con l'età della superficie. I volt misurati davvero includevano il potenziale di contatto fra metallo e collettore."
   },
