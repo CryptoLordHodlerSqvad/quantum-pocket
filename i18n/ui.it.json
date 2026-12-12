@@ -56,6 +56,8 @@
   "chapter.points.other": "{count} punti misurati su {total}",
   "chapter.axisX": "Temperatura in °C",
   "chapter.axisY": "Segnale rispetto a {reference} °C",
+  "chapter.thumbX": "Temperatura",
+  "chapter.thumbY": "Luce",
   "chapter.ghost": "La tua previsione",
   "chapter.curve": "Previsione di {name}",
   "chapter.curveMine": "Previsione di {name}, uguale alla tua",

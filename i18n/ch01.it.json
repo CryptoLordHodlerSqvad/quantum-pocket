@@ -9,12 +9,12 @@
   "ch01.instrument.cavity": "Cavità scaldata a corrente",
   "ch01.instrument.thermopile": "Raggi residui e termopila",
   "ch01.hypothesis.wien": {
-    "explorer": "Wien: oltre una certa temperatura, a quella lunghezza d'onda la luce smette quasi di crescere.",
+    "explorer": "Wien: nel lontano infrarosso, scaldando il forno, la luce cresce sempre più piano, fino quasi a fermarsi.",
     "enthusiast": "La legge di Wien funziona benissimo dove la si era misurata, alle lunghezze d'onda corte. Prevede che a grandi lunghezze d'onda il segnale cresca sempre più piano con la temperatura, fino quasi a fermarsi.",
     "researcher": "Wien (1896): a ogni lunghezza d'onda l'intensità è una costante divisa per la quinta potenza della lunghezza d'onda, per un esponenziale di meno una seconda costante su lunghezza d'onda per temperatura. Confermata da Paschen e da Lummer e Pringsheim alle lunghezze d'onda corte; a grandi lunghezze d'onda e alte temperature l'esponenziale tende a uno e il segnale satura. In formula: {formula}."
   },
   "ch01.hypothesis.planck": {
-    "explorer": "Planck: a quella lunghezza d'onda la luce cresce quasi in linea retta con la temperatura, senza fermarsi.",
+    "explorer": "Planck: nel lontano infrarosso, scaldando il forno, la luce cresce quasi in linea retta, senza fermarsi.",
     "enthusiast": "Il {day} ottobre Planck propone una formula nuova, che a lunghezze d'onda corte dà la legge di Wien. A grandi lunghezze d'onda prevede invece che il segnale cresca quasi in linea retta con la temperatura.",
     "researcher": "Planck sostituisce l'esponenziale di Wien con uno su esponenziale meno uno, sempre con due costanti: a corte lunghezze d'onda ritrova Wien, a grandi lunghezze d'onda l'intensità diventa proporzionale alla temperatura assoluta. Il {day} ottobre è una formula di interpolazione; a dicembre la ricava con gli elementi di energia hν e le due costanti diventano h e k, con un significato fisico: k lega entropia e probabilità, h fissa la grandezza degli elementi. In formula: {formula}."
   },
