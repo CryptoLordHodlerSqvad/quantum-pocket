@@ -8,7 +8,7 @@
     "scope_photoelectric_compton": "photoelectric and Compton (#129): values approved by the physics reviewer on 2026-12-12 (recomputed by hand; constants checked on NIST CODATA 2022; sources read on Einstein 1905 scan, Compton 1923 scan, Lawrence & Beams abstract; wording of the Einstein, Compton and threshold sources corrected)",
     "scope_scattering_bohr": "scattering and Bohr (#14, chapters 3 and 4): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; sources read on Rutherford 1911 pp. 671-683 and Bohr 1913 pp. 2-5 scans)",
     "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)",
-    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; CHSH 1969, AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read)"
+    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only)"
   },
   "constants": {
     "rydberg_energy": {
