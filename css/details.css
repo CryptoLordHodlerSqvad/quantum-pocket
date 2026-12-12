@@ -1,0 +1,67 @@
+.chart-curves.chart-wait {
+  clip-path: inset(0 100% 0 0);
+}
+
+.chart-curves.chart-draw {
+  animation: curve-draw 600ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes curve-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+#chapter #chapter-year {
+  display: inline-block;
+  margin: 4px 0 12px 4px;
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-m);
+  font-weight: 700;
+  color: var(--text-2);
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  transform: rotate(-4deg);
+}
+
+#chapter #chapter-year.stamping {
+  animation: stamp-in 350ms ease-out 250ms both;
+}
+
+#chapter-count .count-reel {
+  display: inline-block;
+  height: 1lh;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+#chapter-count .count-digit {
+  display: inline-block;
+}
+
+#chapter-count .count-digit.roll {
+  animation: count-roll 200ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@keyframes count-roll {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+:root[data-motion='reduce'] .chart-curves {
+  clip-path: none;
+  animation: none;
+}
+
+:root[data-motion='reduce'] #chapter #chapter-year,
+:root[data-motion='reduce'] #chapter-count .count-digit {
+  animation: none;
+}
