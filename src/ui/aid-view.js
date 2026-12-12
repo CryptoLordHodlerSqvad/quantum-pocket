@@ -24,9 +24,13 @@ export function createAid({ doc, t, chapter, tried, seed, refresh }) {
     words.textContent = t(`${chapter.id}.ladder.ask`);
     const by = element(doc, 'p', null, 'chapter-source');
     by.textContent = t(`${chapter.id}.ladder.askBy`);
-    const told = element(doc, 'p', null, 'chapter-source');
-    told.textContent = t('chapter.told');
-    node.append(words, by, told);
+    const parts = [words, by];
+    if (chapter.ladder?.grade !== 'documented') {
+      const told = element(doc, 'p', null, 'chapter-source');
+      told.textContent = t('chapter.told');
+      parts.push(told);
+    }
+    node.append(...parts);
     return node;
   }
 
