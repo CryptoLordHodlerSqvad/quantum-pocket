@@ -4,7 +4,8 @@
     "verdict": "approved",
     "date": "2026-12-09",
     "scope": "hydrogen; the file grows issue by issue: each engine issue adds its own values (Compton shifts, Rubens-Kurlbaum ratios, CHSH 2*sqrt(2) and the rest) with the physics reviewer's verdict on that diff",
-    "scope_radiation": "radiation (#13, black body): values approved by the physics reviewer on 2026-12-09 (recomputed by hand to 1e-8; wording of the Wien and reference sources corrected)"
+    "scope_radiation": "radiation (#13, black body): values approved by the physics reviewer on 2026-12-09 (recomputed by hand to 1e-8; wording of the Wien and reference sources corrected)",
+    "scope_photoelectric_compton": "photoelectric and Compton (#129): values approved by the physics reviewer on 2026-12-12 (recomputed by hand; constants checked on NIST CODATA 2022; sources read on Einstein 1905 scan, Compton 1923 scan, Lawrence & Beams abstract; wording of the Einstein, Compton and threshold sources corrected)"
   },
   "constants": {
     "rydberg_energy": {
@@ -38,6 +39,30 @@
         "relative": 1e-11
       },
       "source": "CODATA 2022 (NIST): proton-electron mass ratio"
+    },
+    "elementary_charge": {
+      "value": 1.602176634e-19,
+      "unit": "C",
+      "tolerance": {
+        "relative": 1e-15
+      },
+      "source": "SI 2019, exact (CODATA 2022, NIST)"
+    },
+    "electron_mass": {
+      "value": 9.1093837139e-31,
+      "unit": "kg",
+      "tolerance": {
+        "relative": 1e-10
+      },
+      "source": "CODATA 2022 (NIST, physics.nist.gov/cuu/Constants), relative uncertainty 3.1e-10"
+    },
+    "compton_wavelength": {
+      "value": 2.42631023538e-12,
+      "unit": "m",
+      "tolerance": {
+        "relative": 1e-10
+      },
+      "source": "CODATA 2022 (NIST): electron Compton wavelength h / (m_e c); the engine computes it from h, m_e and c"
     }
   },
   "hydrogen": {
@@ -492,6 +517,99 @@
         "relative": 1e-12
       },
       "source": "Planck / Wien = 1/(1 - e^-x) with x = h nu / kT: Planck tends to Wien at high frequency"
+    }
+  },
+  "photoelectric": {
+    "planck_over_charge": {
+      "value": 4.135667696923859e-15,
+      "unit": "V s",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "h / e from the SI 2019 exact values (CODATA 2022): the slope of Millikan's line, stopping potential against frequency, Phys. Rev. 7, 355-388 (1916)"
+    },
+    "max_kinetic_energy": {
+      "cases": [
+        {
+          "frequency": 749481145000000.0,
+          "work_function": 2.28,
+          "value": 0.8196049608300071
+        },
+        {
+          "frequency": 1181680953882538.5,
+          "work_function": 2.28,
+          "value": 2.6070397490421864
+        }
+      ],
+      "unit": "eV",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Einstein, Ann. Phys. 17, 132-148 (1905), sec. 8 (pp. 145-147): kinetic energy of the electrons leaving with the largest normal velocity, written (R/N) beta nu - P, i.e. h nu - W in today's notation (Einstein uses neither h nor W); frequencies c/400 nm and c/253.7 nm, work function 2.28 eV as an input, not a material constant"
+    },
+    "threshold_frequency": {
+      "cases": [
+        {
+          "work_function": 2.28,
+          "value": 551301547195361.25
+        }
+      ],
+      "unit": "Hz",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "nu_0 = W / h: implied by Einstein's sec. 8 formula, Ann. Phys. 17, 132-148 (1905), where the kinetic energy (R/N) beta nu - P cannot be negative; Einstein states no threshold explicitly, but writes (p. 147) that the electron velocities do not depend on the intensity and only their number does"
+    },
+    "first_emission_probability": {
+      "cases": [
+        {
+          "rate": 10,
+          "window": 0.1,
+          "value": 0.6321205588285577
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Poisson emission at constant rate r: probability that the first electron leaves within the window t is 1 - e^(-r t), with no minimum delay (Lawrence & Beams, Phys. Rev. 32, 478-485 (1928), abstract: on a potassium hydride surface lit by flashes of 1e-8 s, emission begins in less than 3e-9 s)"
+    }
+  },
+  "compton": {
+    "shift": {
+      "cases": [
+        {
+          "angle": 45,
+          "value": 0.7106498146805664
+        },
+        {
+          "angle": 90,
+          "value": 2.4263102353803165
+        },
+        {
+          "angle": 135,
+          "value": 4.141970656080067
+        }
+      ],
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Compton, Phys. Rev. 21, 483-502 (1923), eq. 31: shift (h / m_e c)(1 - cos theta), written 0.0484 sin^2(theta/2) A; the X-ray spectra at 45, 90 and 135 degrees are in Compton, Phys. Rev. 22, 409-413 (1923) (angle in degrees)"
+    },
+    "molybdenum_ka_at_90": {
+      "cases": [
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "value": 73.22631023538031
+        }
+      ],
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Compton, Phys. Rev. 21, 483-502 (1923): molybdenum K alpha 0.708 A scattered by graphite at 90 degrees, analysed with calcite (fig. 4, pp. 494-495): he measured 0.730 A, a shift of 0.022 A against 0.024 A computed. 70.8 pm is the 1923 value on Siegbahn's scale; today Mo K alpha1 is about 70.93 pm"
     }
   }
 }
