@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoAxeViolations } from './helpers/a11y.js';
-import { advance, expectStage, screen } from './helpers/explore.js';
+import { advance } from './helpers/explore.js';
+import { expectStage, screen } from './helpers/game.js';
 import { chapterAction, uiTexts, waitForGame } from './helpers/journey.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 
