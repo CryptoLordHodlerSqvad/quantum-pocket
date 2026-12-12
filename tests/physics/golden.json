@@ -7,7 +7,8 @@
     "scope_radiation": "radiation (#13, black body): values approved by the physics reviewer on 2026-12-09 (recomputed by hand to 1e-8; wording of the Wien and reference sources corrected)",
     "scope_photoelectric_compton": "photoelectric and Compton (#129): values approved by the physics reviewer on 2026-12-12 (recomputed by hand; constants checked on NIST CODATA 2022; sources read on Einstein 1905 scan, Compton 1923 scan, Lawrence & Beams abstract; wording of the Einstein, Compton and threshold sources corrected)",
     "scope_scattering_bohr": "scattering and Bohr (#14, chapters 3 and 4): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; sources read on Rutherford 1911 pp. 671-683 and Bohr 1913 pp. 2-5 scans)",
-    "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)"
+    "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)",
+    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; CHSH 1969, AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read)"
   },
   "constants": {
     "rydberg_energy": {
@@ -807,7 +808,7 @@
       "tolerance": {
         "absolute": 1e-12
       },
-      "source": "pair state (|HH> + |VV>)/sqrt 2 of the calcium cascade, polarizers at a and b, deltaDeg = a - b: E = P(++) + P(--) - P(+-) - P(-+) = cos 2(a - b) (Aspect, Grangier, Roger, PRL 49, 91 (1982), p. 91)"
+      "source": "pair state (|HH> + |VV>)/sqrt 2 of the calcium cascade, ideal polarizers at a and b, deltaDeg = a - b: E = P(++) + P(--) - P(+-) - P(-+) = cos 2(a - b) (Aspect, Grangier, Roger, PRL 49, 91 (1982), p. 91)"
     },
     "one_side_pass": {
       "value": 0.5,
