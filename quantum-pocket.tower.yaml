@@ -47,9 +47,10 @@ layers:
         label: Introduzione
         runtime: telefono
         status: planned
-        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json. #194: testata in tre righe fisse (‹ Indietro e Taccuino; titolo; tappa e profondità), ogni tappa riparte dall'alto, azione in una fascia fissa in basso."
+        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json. #194: testata in tre righe fisse, ogni tappa riparte dall'alto, azione in una fascia fissa in basso. #37: anno a timbro sopra l'intro, una volta per apertura."
         files:
           - { path: src/ui/chapter-screen.js, optional: true }
+          - { path: src/ui/details/details.js, optional: true }
           - { path: src/ui/chapter-header.js, optional: true }
           - { path: css/chapter-header.css, optional: true }
       - id: problema
@@ -63,7 +64,7 @@ layers:
         label: Ipotesi e indizi
         runtime: telefono
         status: planned
-        description: "Le ipotesi in campo all'epoca, i suggerimenti e gli esperimenti mentali dei protagonisti, ciascuno con la fonte. Le ipotesi sbagliate si presentano come idee serie del tempo, non come errori ridicoli. #130: una carta per ipotesi con view then, grafichetto dal motore largo quanto la carta (#170), «Mettila alla prova» sulla carta."
+        description: "Le ipotesi in campo all'epoca, i suggerimenti e gli esperimenti mentali dei protagonisti, ciascuno con la fonte. Le ipotesi sbagliate sono idee serie del tempo. #130: una carta per ipotesi con view then, grafichetto dal motore largo quanto la carta (#170), «Mettila alla prova» sulla carta. #37: la miniatura si disegna in 0,6 s quando la carta entra nello schermo, una volta per sessione."
         files:
           - { path: src/ui/chapter-views.js, optional: true }
           - { path: src/ui/chart.js, optional: true }
@@ -108,10 +109,12 @@ layers:
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto, un evento alla volta: un'ipotesi che non regge mostra lo scarto e un indizio e si torna alle ipotesi; se regge si va avanti. Aiuti a scala, mai un vicolo cieco. #130: punti dal motore del corpo nero (Planck più rumore della termopila dal seme), giudizio a 4σ sul punto peggiore. #31: 8 punti ogni 700 ms e Pausa; ritmo, tocco prolungato e worker in #220."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge mostra scarto e indizio e si torna alle ipotesi, mai un vicolo cieco. #130: punti dal motore del corpo nero (Planck più rumore della termopila dal seme), giudizio a 4σ sul punto peggiore. #31: 8 punti ogni 700 ms e Pausa. #37: curve disegnate in 0,6 s prima del primo punto, conteggio a rullo."
         files:
           - { path: src/chapters/ch01.js, optional: true }
           - { path: src/ui/chapter-run.js, optional: true }
+          - { path: src/ui/chapter-result.js, optional: true }
+          - { path: src/ui/chart.js, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
       - id: aiuti
         type: process
