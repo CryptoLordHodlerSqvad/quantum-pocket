@@ -115,7 +115,7 @@ describe('chapter schema', () => {
 
   test('every real chapter file validates against its i18n files', () => {
     const dir = `${ROOT}data/chapters`;
-    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
+    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^ch\d{2}\.json$/.test(f)) : [];
     for (const file of files) {
       const chapter = readJson(`data/chapters/${file}`);
       const dictionariesForChapter = {

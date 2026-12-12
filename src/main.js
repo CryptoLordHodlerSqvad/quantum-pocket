@@ -9,6 +9,7 @@ import { registerServiceWorker } from './sw/register.js';
 import { applyLang, pickLanguage } from './i18n/lang.js';
 import { loadDictionaries, loadJson, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
+import { createPrefs } from './ui/prefs.js';
 import { createMotion } from './ui/motion.js';
 import { startSound } from './audio/sound.js';
 import { loadSettings, saveSettings } from './state/settings.js';
@@ -55,17 +56,7 @@ async function start() {
   const withDepth = (options = {}) => ({ depth: settings.depth ?? 'explorer', ...options });
   const t = (key, options) => base(key, withDepth(options));
   t.lookup = (key, options) => base.lookup(key, withDepth(options));
-  const prefs = {
-    soundOn: () => settings.sound,
-    chooseSound,
-    motionReduced: () => motion.reduced(),
-    motionSystem: () => motion.system(),
-    watchMotion: (fn) => motion.watch(fn),
-    chooseMotion,
-    lang: () => lang,
-    chooseLang,
-    transfer: { chapter: ch01.chapter, current: () => { save(); return progress; }, replace: replaceProgress },
-  };
+  const prefs = createPrefs({ settings, storage, motion, sound, lang, chooseLang, transfer: { chapter: ch01.chapter, current: () => { save(); return progress; }, replace: replaceProgress } });
   const screens = {
     qubit: createQubitScreen({ doc: document, t, seed }),
     chapter: createChapterScreen({
@@ -128,18 +119,6 @@ async function start() {
     settings.depth = depth;
     saveSettings(storage, settings);
     screens[current]?.refresh?.();
-  }
-
-  function chooseSound(on) {
-    settings.sound = on;
-    saveSettings(storage, settings);
-    sound.setEnabled(on);
-  }
-
-  function chooseMotion(next) {
-    settings.motion = next;
-    saveSettings(storage, settings);
-    motion.set(next);
   }
 
   function chooseLang(next) {
