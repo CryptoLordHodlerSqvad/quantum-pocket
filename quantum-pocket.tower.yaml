@@ -178,7 +178,7 @@ layers:
         label: Progressi
         runtime: telefono
         status: planned
-        description: "Impostazioni (#25: profondità, suono, lingua, movimento; campi nuovi assenti = null) e avanzamento (src/state/progress.js, #22) in localStorage con versione, salvati a ogni tappa; #28: il banco montato sta nello snapshot (campo bench); una prova a metà riparte da «prevedi»; #251: finished nello snapshot, acceso a history e mai spento. Senza storage si gioca lo stesso."
+        description: "Impostazioni (#25) e avanzamento (src/state/progress.js, #22) in localStorage con versione, salvati a ogni tappa; il banco montato nello snapshot (#28). #42: un salvataggio per capitolo: chapter e snapshot del capitolo giocato per ultimo, gli altri in others; la home dipinge ogni carta col suo. Dettagli: docs/design.md §1."
         files:
           - { path: src/state/settings.js, optional: true }
           - { path: src/state/progress.js, optional: true }
