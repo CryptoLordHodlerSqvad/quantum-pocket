@@ -143,6 +143,9 @@ export function createChart({
     );
   }
 
+  const curveGroup = svgElement(doc, 'g', { class: 'chart-curves' });
+  element.append(curveGroup);
+
   function scaled({ x, y }) {
     const span = y1 - y0;
     return { x: toX(x), y: toY(Math.min(y1 + span, Math.max(y0 - span, y))) };
@@ -155,7 +158,7 @@ export function createChart({
         'clip-path': `url(#${clipId})`,
       });
       curves.set(id, polyline);
-      element.append(polyline);
+      curveGroup.append(polyline);
     }
     return curves.get(id);
   }
