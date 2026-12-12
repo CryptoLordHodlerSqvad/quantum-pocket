@@ -107,7 +107,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   function hintFor(slot) {
     const item = fittingInstrument(instruments, slot);
     hinted = item?.id ?? null;
-    if (item) message = t('bench.firstTap', { params: { instrument: nameOf(item) } });
+    message = item ? t('bench.firstTap', { params: { instrument: nameOf(item) } }) : '';
   }
 
   function placeSelected(picked, slot, byDrag) {
