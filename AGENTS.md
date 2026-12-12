@@ -50,6 +50,22 @@ These rules apply to every contributor, human or model. The dev squad reads the 
   `physics` issues, the physics reviewer's approval.
 - User-visible changes add a line under `Unreleased` in `CHANGELOG.md`.
 
+## How we work
+
+[docs/process.md](docs/process.md): how an issue goes from open to merged on `dev` with the dev squad, the review
+and merge rules, and the traps already met. Read it before the first issue.
+
+## Where we are
+
+- The plan is in the milestones (one per version, v0.1 to v1.0, then v1.1) and their issues:
+  `gh issue list --milestone <version>`, oldest open milestone first.
+- Chapter 1 is playable end to end. The data and texts of chapters 2 to 11 are on `dev`, with most of their
+  engines; the classical engines still missing are in #298. The registry `data/chapters/index.json` lists only
+  the playable chapters and the next one as `coming`.
+- Next: the playable bench and explore of chapter 2 (#42), then the benches of chapters 3 to 11 (#43, #44, #48,
+  #49, #50, #53, #54, #57, #58), each built on the per-chapter modules #42 introduces.
+- Polish issues (`fix`, `ux`, low findings) wait behind playable chapters.
+
 ## Where things are decided
 
 - [docs/requirements.md](docs/requirements.md), [docs/design.md](docs/design.md),
