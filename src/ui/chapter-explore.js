@@ -10,6 +10,8 @@ import { createExploreStage } from './explore-stage.js';
 import { createExploreStrip } from './explore-strip.js';
 import { createExploreMarks } from './explore-marks.js';
 import { nearMark } from '../chapters/marks.js';
+import { exploreStep, snapTemperature } from '../chapters/explore-step.js';
+import { celsius } from '../chapters/ch01.js';
 
 export function createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d = null }) {
   const { explore } = chapter;
@@ -19,6 +21,7 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
   const strip = createExploreStrip({ doc, t, challenges: explore.challenges });
   const marks = createExploreMarks({ doc, explore });
   let temperature = explore.start;
+  let step = null;
   let nodes = null;
 
   function explainParams() {
@@ -48,7 +51,7 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
   }
 
   function setTemperature(value) {
-    temperature = Math.min(explore.max, Math.max(explore.min, value));
+    temperature = snapTemperature(explore, step, value);
     refresh();
     onChange();
   }
@@ -60,7 +63,9 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
     );
     for (const challenge of fresh) done.add(challenge.id);
     if (fresh.length) sound.twoNote();
-    const valueText = t('explore.temperature', { params: { value: temperature } });
+    const valueText = t('explore.temperature', {
+      params: { value: temperature, celsius: Math.round(celsius(temperature)) },
+    });
     nodes.range.value = String(temperature);
     const near = nearMark(explore.marks, temperature, done);
     nodes.range.setAttribute(
@@ -80,7 +85,9 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
   }
 
   function view() {
-    const range = rangeInput(doc, explore, setTemperature);
+    step = exploreStep(explore, depth());
+    temperature = snapTemperature(explore, step, temperature);
+    const range = rangeInput(doc, explore, step, setTemperature);
     range.setAttribute('aria-label', t('explore.slider'));
     const chart = createExploreChart({ doc, t, lang: doc.documentElement.lang });
     const offScale = textNode(doc, 'p', t('explore.offScale'), 'explore-offscale');
@@ -108,7 +115,7 @@ export function createExplore({ doc, t, chapter, colours, onChange, depth, sound
       box,
       strip.element,
       marks.element,
-      controlRow(doc, t, range, (dir) => setTemperature(temperature + dir * explore.step)),
+      controlRow(doc, t, range, (dir) => setTemperature(temperature + dir * step)),
       nodes.peak,
       chart.element,
       ...legend(doc, t),
