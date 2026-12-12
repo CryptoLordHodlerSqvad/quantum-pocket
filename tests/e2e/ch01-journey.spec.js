@@ -1,23 +1,20 @@
 import { test, expect } from '@playwright/test';
 import { DEPTHS } from '../../src/i18n/t.js';
 import { assembleBench } from './helpers/bench.js';
-import { expectedGap } from './helpers/gap.js';
-import { advance, expectStage } from './helpers/explore.js';
+import { advance, expectStage, screen } from './helpers/explore.js';
 import {
   chapterTexts,
   exportProgress,
+  expectedGapInPage,
   importProgress,
   playHypothesis,
+  predict,
   uiTexts,
   waitForGame,
 } from './helpers/journey.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 
 const TEST_FILE = 'progress.json';
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
 
 for (const depth of DEPTHS) {
   test(`chapter 1 journey at the ${depth} depth`, async ({ page }) => {
@@ -39,15 +36,17 @@ for (const depth of DEPTHS) {
 
     await page.tap('#chapter-action');
     await expectStage(page, 'hypotheses');
-    await expect(page.locator('.chapter-card[data-hypothesis="wien"] p').first()).toHaveText(
-      texts['ch01.hypothesis.wien'][depth],
+    await expect(page.locator('.chapter-card[data-hypothesis="wien"] p').first()).toContainText(
+      texts['ch01.hypothesis.wien'][depth].split('{')[0],
     );
 
     expect((await screen(page)).bench.ready).toBe(false);
-    await playHypothesis(page, 'wien', 'flat');
+    await playHypothesis(page, depth, 'wien', 'flat');
     expect((await screen(page)).verdict.holds).toBe(false);
     await expect(page.locator('.chapter-stamp').first()).toBeVisible();
-    await expect(page.locator('#chapter-gap')).toHaveText(expectedGap(lang, 'wien', 7));
+    await expect(page.locator('#chapter-gap')).toHaveText(
+      await expectedGapInPage(page, lang, 'wien', 7),
+    );
 
     await page.tap('#chapter-action');
     await expectStage(page, 'hypotheses');
@@ -62,15 +61,15 @@ for (const depth of DEPTHS) {
     const resumed = await screen(page);
     expect(resumed.tried).toContain('wien');
     await expect(page.locator('.depth-card')).toHaveCount(0);
-    await expect(page.locator('.chapter-card[data-hypothesis="planck"] p').first()).toHaveText(
-      texts['ch01.hypothesis.planck'][depth],
+    await expect(page.locator('.chapter-card[data-hypothesis="planck"] p').first()).toContainText(
+      texts['ch01.hypothesis.planck'][depth].split('{')[0],
     );
 
     await page.tap('.chapter-card[data-hypothesis="planck"] button');
     await expectStage(page, 'bench');
     expect((await screen(page)).bench.ready).toBe(true);
     await assembleBench(page);
-    await page.tap('[data-choice="line"]');
+    await predict(page, depth, 'line');
     await expectStage(page, 'nature');
     await advance(page, 20000);
     await expectStage(page, 'verdict');
@@ -93,8 +92,8 @@ for (const depth of DEPTHS) {
     await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
     await expectStage(page, 'history');
     const restored = await screen(page);
-    expect(restored.tried).toContain('wien');
-    expect(restored.tried).toContain('planck');
+    expect(restored.tried).toEqual(['wien']);
+    expect(restored.hypothesis).toBe('planck');
     expectNoConsoleErrors(errors);
   });
 }

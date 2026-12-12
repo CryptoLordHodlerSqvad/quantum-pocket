@@ -8,20 +8,22 @@ function readJson(path) {
   return JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 }
 
-export function expectedGap(lang, hypothesisId, seed) {
+export function gapParams(hypothesisId, seed) {
   const chapter = readJson('../../../data/chapters/ch01.json');
-  const ui = readJson(`../../../i18n/ui.${lang}.json`);
   const chosen = chapter.hypotheses.find((h) => h.id === hypothesisId);
   if (!chosen) throw new RangeError(`unknown hypothesis: ${hypothesisId}`);
   const { experiment } = chapter;
   const verdict = verdictState(judge(measurePoints(experiment, seed), chosen.formula, experiment));
+  return {
+    temperature: Math.round(verdict.temperature),
+    measured: roundTo(verdict.measured, 2),
+    name: chosen.person,
+    predicted: roundTo(verdict.predicted, 2),
+  };
+}
+
+export function expectedGap(lang, hypothesisId, seed) {
+  const ui = readJson(`../../../i18n/ui.${lang}.json`);
   const t = createTranslator({ dictionaries: { [lang]: ui }, lang, fallback: lang });
-  return t('chapter.gap', {
-    params: {
-      temperature: Math.round(verdict.temperature),
-      measured: roundTo(verdict.measured, 2),
-      name: chosen.person,
-      predicted: roundTo(verdict.predicted, 2),
-    },
-  });
+  return t('chapter.gap', { params: gapParams(hypothesisId, seed) });
 }
