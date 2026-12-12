@@ -1,14 +1,9 @@
-import { NUDGE_MS, RESET_MS, blend, easeOut, homeView, isChanged, pinch, turn, turnStep, viewState, zoomStep } from './bench-view.js';
+import { NUDGE_MS, RESET_MS, blend, easeOut, homeView, isChanged, pinch, turn, viewState } from './bench-view.js';
+import { VIEW_BUTTONS } from './bench-view-buttons.js';
 
 const DOUBLE_TAP_MIN_MS = 40;
 export const DOUBLE_TAP_MAX_MS = 300;
 const DOUBLE_TAP_SLOP_PX = 48;
-const STEP = {
-  left: (v) => turnStep(v, -1),
-  right: (v) => turnStep(v, 1),
-  out: (v) => zoomStep(v, -1),
-  in: (v) => zoomStep(v, 1),
-};
 
 const unit = (value) => Math.min(1, Math.max(0, value));
 
@@ -62,7 +57,7 @@ export function createStageView({ win, element, benchScene, reducedMotion, butto
   }
 
   function nudge(kind) {
-    const target = STEP[kind](goal ?? view);
+    const target = VIEW_BUTTONS.find((spec) => spec.kind === kind).step(goal ?? view);
     stopAnimation();
     if (reducedMotion()) {
       view = target;

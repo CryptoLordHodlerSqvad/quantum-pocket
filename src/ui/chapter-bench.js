@@ -18,8 +18,15 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   status.setAttribute('aria-live', 'polite');
   const body = element(doc, 'div', null, 'bench-body');
   root.append(body, status);
-  const viewLabels = () => ({ group: t('bench.view'), left: t('bench.turnLeft'), right: t('bench.turnRight'), out: t('bench.zoomOut'), in: t('bench.zoomIn'), reset: t('bench.resetView') });
-  const stage = stage3d ? createBenchStage({ doc, ...stage3d, places: railSlots(instruments), onPick: (slot) => tapSlot(slot), viewLabels: viewLabels() }) : null;
+  const stage = stage3d
+    ? createBenchStage({
+        doc,
+        ...stage3d,
+        places: railSlots(instruments),
+        onPick: (slot) => tapSlot(slot),
+        viewLabels: { group: t('bench.view'), left: t('bench.turnLeft'), right: t('bench.turnRight'), out: t('bench.zoomOut'), in: t('bench.zoomIn'), reset: t('bench.resetView') },
+      })
+    : null;
   if (stage) root.prepend(stage.element);
 
   const byId = (id) => instruments.find((item) => item.id === id);

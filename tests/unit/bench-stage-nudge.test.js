@@ -57,6 +57,15 @@ test('zooming in three times under reduced motion reaches the zoom limit', () =>
   assert.equal(updates.at(-1).zoom, 2.5);
 });
 
+test('a left nudge turns back one step and an out nudge undoes an in', () => {
+  const { stage } = setup(true);
+  stage.nudge('left');
+  assert.ok(Math.abs(stage.state().yaw - (HOME_YAW - 15)) < 0.11);
+  stage.nudge('in');
+  stage.nudge('out');
+  assert.equal(stage.state().zoom, 1);
+});
+
 test('going home after a nudge under reduced motion restores the home yaw', () => {
   const { stage } = setup(true);
   stage.nudge('right');
