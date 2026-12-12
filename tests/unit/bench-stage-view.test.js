@@ -21,10 +21,11 @@ test('.bench-stage pans vertically and keeps its clamped height', () => {
   assert.ok(body.includes('height: clamp(128px, 100svh - 512px, 320px)'));
 });
 
-test('.bench-reset is absolutely placed with a 48px touch target', () => {
+test('.bench-reset is absolutely placed and takes its 48px touch target from .bench-view-btn', () => {
   const body = ruleBody(benchCss, '.bench-reset');
   assert.ok(body.includes('position: absolute'));
-  assert.ok(body.includes('min-height: 48px'));
+  assert.ok(!body.includes('height'));
+  assert.ok(ruleBody(benchCss, '.bench-view-btn').includes('height: 48px'));
 });
 
 test('the bench stage is not hidden from screen readers and wires the orbit and view', () => {
