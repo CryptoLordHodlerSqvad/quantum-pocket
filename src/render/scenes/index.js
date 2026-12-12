@@ -1,6 +1,7 @@
 import { blackbodyBench } from './ch01-blackbody.js';
+import { photoelectricBench } from './ch02-photoelectric.js';
 
-const BENCH_MODELS = Object.freeze({ radiation: blackbodyBench });
+const BENCH_MODELS = Object.freeze({ radiation: blackbodyBench, photoelectric: photoelectricBench });
 
 export function benchModelsFor(engine) {
   if (!Object.hasOwn(BENCH_MODELS, engine)) throw new RangeError(`no bench models for engine ${engine}`);
