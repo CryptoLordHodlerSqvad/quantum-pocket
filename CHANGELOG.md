@@ -31,6 +31,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Progress file: a second tap on Replace while the page reloads no longer shows "Saving does not work on this phone"; the first replace already saved (#265).
 - E2E: the bench double tap sends its two taps through CDP with their own timestamps 120 ms apart, so a loaded machine no longer stretches the gap past the 300 ms window; a new case checks that two taps 475 ms apart leave the view turned (#279).
 - Chapter with text at 200%: the Notebook button wraps under Back instead of being cut at the right edge, and the two prediction bars widen and wrap their labels instead of overlapping; keyboard and screen reader focus no longer stops under the bottom action button, because the chapter's scroll padding follows the button's measured height. New checks: e2e for every chapter stage at 360 and 320 px with text at 200% and for focus above the action band, and a unit guard that keeps the build under 1.5 MB as served (gzip; today 0.54 MB, three.js 79% of it) (#269).
 - E2E: the still-bench check waits for three browser frames before it trusts a frame count, so a slow first frame under load no longer fails it (#36).
