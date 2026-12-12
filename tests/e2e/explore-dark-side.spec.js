@@ -15,7 +15,7 @@ function medianEdgeRatio(b64) {
     const linear = (c) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
     const luminance = ([r, g, b]) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
     const margin = 12;
-    const bg = at(Math.round(width / 2), height - margin);
+    const bg = at(width - 4 * margin, 4 * margin);
     const isObject = (x, y) => at(x, y).reduce((sum, c, k) => sum + Math.abs(c - bg[k]), 0) > 12;
     const rows = [];
     for (let y = Math.round(height * 0.22); y < height - margin; y++) {
@@ -26,6 +26,7 @@ function medianEdgeRatio(b64) {
         }
       }
     }
+    if (rows.length === 0) return 0;
     const top = rows[0].y;
     const span = rows[rows.length - 1].y - top;
     const ratios = rows
