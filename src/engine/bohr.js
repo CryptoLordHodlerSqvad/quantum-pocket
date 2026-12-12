@@ -21,7 +21,7 @@ function assertTime(t) {
   }
 }
 
-/** Classical electron radius r_e = alpha^2 a0 in picometres (Larmor's fall starts from a0). */
+/** Classical electron radius r_e = alpha^2 a0 in picometres (the classical fall, computed today with Larmor's 1897 power formula, starts from a0). */
 export const CLASSICAL_ELECTRON_RADIUS_PM = FINE_STRUCTURE_CONSTANT ** 2 * BOHR_RADIUS_PM;
 
 /**
