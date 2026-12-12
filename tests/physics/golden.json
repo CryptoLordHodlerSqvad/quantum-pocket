@@ -5,7 +5,8 @@
     "date": "2026-12-09",
     "scope": "hydrogen; the file grows issue by issue: each engine issue adds its own values (Compton shifts, Rubens-Kurlbaum ratios, CHSH 2*sqrt(2) and the rest) with the physics reviewer's verdict on that diff",
     "scope_radiation": "radiation (#13, black body): values approved by the physics reviewer on 2026-12-09 (recomputed by hand to 1e-8; wording of the Wien and reference sources corrected)",
-    "scope_photoelectric_compton": "photoelectric and Compton (#129): values approved by the physics reviewer on 2026-12-12 (recomputed by hand; constants checked on NIST CODATA 2022; sources read on Einstein 1905 scan, Compton 1923 scan, Lawrence & Beams abstract; wording of the Einstein, Compton and threshold sources corrected)"
+    "scope_photoelectric_compton": "photoelectric and Compton (#129): values approved by the physics reviewer on 2026-12-12 (recomputed by hand; constants checked on NIST CODATA 2022; sources read on Einstein 1905 scan, Compton 1923 scan, Lawrence & Beams abstract; wording of the Einstein, Compton and threshold sources corrected)",
+    "scope_scattering_bohr": "scattering and Bohr (#14, chapters 3 and 4): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; sources read on Rutherford 1911 pp. 671-683 and Bohr 1913 pp. 2-5 scans)"
   },
   "constants": {
     "rydberg_energy": {
@@ -63,6 +64,14 @@
         "relative": 1e-10
       },
       "source": "CODATA 2022 (NIST): electron Compton wavelength h / (m_e c); the engine computes it from h, m_e and c"
+    },
+    "fine_structure": {
+      "value": 0.0072973525643,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "CODATA 2022 (NIST): fine-structure constant alpha = 7.2973525643(11)e-3"
     }
   },
   "hydrogen": {
@@ -610,6 +619,71 @@
         "relative": 1e-09
       },
       "source": "Compton, Phys. Rev. 21, 483-502 (1923): molybdenum K alpha 0.708 A scattered by graphite at 90 degrees, analysed with calcite (fig. 4, pp. 494-495): he measured 0.730 A, a shift of 0.022 A against 0.024 A computed. 70.8 pm is the 1923 value on Siegbahn's scale; today Mo K alpha1 is about 70.93 pm"
+    }
+  },
+  "scattering": {
+    "collision_diameter_gold": {
+      "value": 2.959729392531835e-12,
+      "unit": "cm",
+      "tolerance": {
+        "relative": 1e-06
+      },
+      "source": "Rutherford, Phil. Mag. 21, 669 (1911), pp. 671, 674: b = 2NeE/mu^2; alpha of RaC' 7.687 MeV on gold Z = 79, k e^2 = alpha hbar c (ch03 experiment)"
+    },
+    "fraction_beyond_90": {
+      "value": 8.534540777915732e-06,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-06
+      },
+      "source": "Rutherford 1911 p. 674 eq. (3), (pi/4) n t b^2 cot^2(phi/2); foil: Geiger-Marsden, Phil. Mag. 25, 604 (1913), p. 622 (n 5.907e22 cm^-3, t 2.1e-5 cm): 1 alpha in about 117 000"
+    },
+    "thomson_log10_beyond_90": {
+      "value": -5106.380176246683,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Rutherford 1911 p. 679 p1 = exp(-phi^2/theta_t^2); theta_t = 0.83 deg = sqrt2 x Geiger 1 deg 40 min (p. 682) scaled by sqrt(t); base-10 logarithm at phi = 90 deg"
+    }
+  },
+  "bohr": {
+    "orbit_radius": {
+      "cases": [
+        {
+          "n": 1,
+          "value": 52.9177210544
+        },
+        {
+          "n": 2,
+          "value": 211.6708842176
+        },
+        {
+          "n": 3,
+          "value": 476.2594894896
+        }
+      ],
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Bohr, Phil. Mag. 26, 1 (1913), p. 5 eq. (3): 2a = tau^2 h^2/(2 pi^2 m e E), a_n = n^2 a_0 (infinite nuclear mass, mu = 1)"
+    },
+    "orbit_speed_n1": {
+      "value": 2187691.2621441,
+      "unit": "m/s",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Bohr 1913 p. 5 eq. (3): v = 2 pi a omega = 2 pi e E/(tau h) = alpha c for n = 1"
+    },
+    "spiral_fall_time": {
+      "value": 1.55617746266066e-11,
+      "unit": "s",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Larmor, Phil. Mag. 44, 503 (1897), radiated power; circular orbit shrinking from a_0, tau = a_0^3/(4 r_e^2 c); modern estimate, not in Bohr 1913"
     }
   }
 }
