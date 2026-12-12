@@ -454,7 +454,7 @@ layers:
         label: E2E telefono
         runtime: server
         status: active
-        description: "#5. Playwright su WebKit (iPhone) e Chromium (Pixel), tocco, it e en, server statico dal check. Sentinella webgl2, axe wcag2aa, frame fermo (settledFrame), zero errori in console, comandi da 44 px, riflusso a 320 px. #269: testo al 200% su ogni tappa a 360×640 senza testo tagliato o sovrapposto; giro col Tab per tappa, fuoco mai sotto la fascia (WCAG 2.4.11)."
+        description: "Playwright su WebKit (iPhone) e Chromium (Pixel), tocco, it ed en (#5): sentinella webgl2, axe wcag2aa, frame fermo, zero errori in console, comandi da 44 px, riflusso a 320 px; testo al 200% e fuoco sopra la fascia (#269); sfondo e ritorno, audio al primo tocco, azione sopra l'area sicura (#38)."
         files:
           - { path: playwright.config.js, optional: true }
       - id: giri-capitolo
