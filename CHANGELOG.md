@@ -34,6 +34,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Chapter 1 explore, dark theme: the shaded lower left of the furnace side no longer fades into the background; on a dark page the side is a little lighter and the light from below is stronger, so its edge has a contrast of about 2:1 instead of 1.3:1. The light theme is unchanged (#259).
 - Axis prediction: the reading shows two decimals at every depth, as the result legend and "How it went" do; a saved prediction outside the axis is brought back inside it when the chapter resumes (#234).
 - Chapter hypotheses: with text at 200% the idle hint line no longer pushes the first card down when it appears, because the line keeps room for it from the start; the curves on the cards are drawn with 64 samples, so Wien's no longer shows corners (#209).
 - Progress file: a second tap on Replace while the page reloads no longer shows "Saving does not work on this phone"; the first replace already saved (#265).

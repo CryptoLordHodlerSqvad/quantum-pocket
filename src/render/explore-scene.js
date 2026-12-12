@@ -9,6 +9,7 @@ import {
   MeshBasicMaterial,
   MeshLambertMaterial,
   RingGeometry,
+  SRGBColorSpace,
   Vector3,
 } from 'three';
 import { part } from './bench-models.js';
@@ -25,10 +26,18 @@ import {
 } from './explore-view.js';
 
 const TUBE_COLOUR = 0x4a4d52;
+const GROUND_COLOUR = 0x666666;
 const FACE_COLOUR = 0x6a6e75;
+const LIGHT_SHADE = Object.freeze({ side: TUBE_COLOUR, ground: GROUND_COLOUR });
+const DARK_SHADE = Object.freeze({ side: 0x55585e, ground: 0xffffff });
+const DARK_LIGHTNESS = 0.5;
 const RIM_COLOUR = 0x1a1b1d;
 const RIM_LIFT = 0.001;
 const HOLE_LIFT = 0.002;
+
+function shadeFor(background) {
+  return background.getHSL({ h: 0, s: 0, l: 0 }, SRGBColorSpace).l < DARK_LIGHTNESS ? DARK_SHADE : LIGHT_SHADE;
+}
 
 function build(scene) {
   const tracker = createTracker();
@@ -39,6 +48,7 @@ function build(scene) {
   const tubeGeometry = new CylinderGeometry(CAVITY.radius, CAVITY.radius, CAVITY.length, TUBE_SEGMENTS);
   tubeGeometry.rotateX(Math.PI / 2);
   const tube = part(tracker.track, tubeGeometry, TUBE_COLOUR);
+  const side = tube.material;
   const face = tracker.track(new MeshLambertMaterial({ color: FACE_COLOUR }));
   tube.material = [tube.material, face, face];
 
@@ -51,12 +61,12 @@ function build(scene) {
   );
   hole.position.z = CAVITY.length / 2 + HOLE_LIFT;
 
-  const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
+  const hemisphere = new HemisphereLight(0xffffff, GROUND_COLOUR, 2);
   const sun = new DirectionalLight(0xffffff, 1.5);
   sun.position.set(...EXPLORE_SUN);
   group.add(tube, rim, hole, hemisphere, sun);
 
-  return { tracker, group, hole, colour: null, previousBackground: scene.background };
+  return { tracker, group, hole, side, hemisphere, colour: null, previousBackground: scene.background };
 }
 
 export function createExploreScene({ scene, camera, requestRender }) {
@@ -73,6 +83,9 @@ export function createExploreScene({ scene, camera, requestRender }) {
   function setBackground(background) {
     if (!session || typeof background !== 'string' || background === '') return;
     scene.background = new Color(background);
+    const shade = shadeFor(scene.background);
+    session.side.color.setHex(shade.side);
+    session.hemisphere.groundColor.setHex(shade.ground);
     requestRender();
   }
 
