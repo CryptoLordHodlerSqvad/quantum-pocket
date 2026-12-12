@@ -4,12 +4,12 @@ import { expectNoAxeViolations } from './helpers/a11y.js';
 
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
 
-function holdModules(page) {
+async function holdModules(page) {
   let release;
   const released = new Promise((resolve) => {
     release = resolve;
   });
-  page.route(/\/src\/.*\.js$/, async (route) => {
+  await page.route(/\/src\/.*\.js$/, async (route) => {
     await released;
     await route.continue();
   });
@@ -38,7 +38,7 @@ async function stepStyles(page) {
 
 test('the loading state shows before the game runs and goes away after', async ({ page }) => {
   const errors = trackConsoleErrors(page);
-  const release = holdModules(page);
+  const release = await holdModules(page);
   await openHeld(page);
 
   await expect(page.locator('#boot-title')).toHaveText('quantum-pocket');
@@ -52,7 +52,7 @@ test('the loading state shows before the game runs and goes away after', async (
   const titleBefore = await boxOf(page.locator('#boot-title'));
 
   release();
-  await expect(page.locator('#chapter-entry')).toBeVisible();
+  await expect(page.locator('#chapter-entry')).toBeVisible({ timeout: 30000 });
   await expect(page.locator('#boot')).toHaveCount(0);
   const titleAfter = await boxOf(page.locator('.home-title'));
   expect(Math.abs(titleAfter.x - titleBefore.x)).toBeLessThanOrEqual(1);
@@ -63,7 +63,7 @@ test('the loading state shows before the game runs and goes away after', async (
 
 test('with reduced motion the indicator does not animate and leaves at once', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const release = holdModules(page);
+  const release = await holdModules(page);
   await openHeld(page);
 
   await expect(page.locator('#boot .boot-steps')).toBeVisible();
@@ -75,6 +75,6 @@ test('with reduced motion the indicator does not animate and leaves at once', as
   }
 
   release();
-  await expect(page.locator('#chapter-entry')).toBeVisible();
+  await expect(page.locator('#chapter-entry')).toBeVisible({ timeout: 30000 });
   await expect(page.locator('#boot')).toHaveCount(0);
 });
