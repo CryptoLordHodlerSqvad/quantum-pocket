@@ -86,7 +86,7 @@ export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, 
   function show(progress) {
     const id = progress.chapter ?? playable[0]?.id;
     menu.hidden = false;
-    timeline.update(progress.snapshot, id);
+    timeline.update(progress.snapshot, id, progress.others ?? {});
     const action = mainActionOf({ t, playable, snapshot: progress.snapshot, id });
     shell.setMainAction(action.label, () => openChapter(action.id));
     dismissBoot(doc);

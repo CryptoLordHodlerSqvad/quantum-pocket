@@ -13,7 +13,7 @@ import { createPrefs } from './ui/prefs.js';
 import { createMotion } from './ui/motion.js';
 import { startSound } from './audio/sound.js';
 import { loadSettings, saveSettings } from './state/settings.js';
-import { loadProgress, resumeStage, saveProgress } from './state/progress.js';
+import { loadProgress, notebookOf, resumeStage, saveProgress, snapshotOf, withChapter } from './state/progress.js';
 import { requestPersistence, safeStorage } from './state/storage.js';
 import { seedFrom } from './state/seed.js';
 import { createLabScreen } from './ui/lab-screen.js';
@@ -61,7 +61,7 @@ async function start() {
       doc: document,
       t,
       chapter: active.chapter,
-      notebook: progress.notebook,
+      notebook: notebookOf(progress, CHAPTER),
       seed,
       depth: () => settings.depth,
       chooseDepth,
@@ -88,7 +88,7 @@ async function start() {
       seed,
     });
   }
-  const savedChapter = () => (progress.chapter === CHAPTER ? progress.snapshot : null);
+  const savedChapter = () => snapshotOf(progress, CHAPTER);
   const home = createHome({
     doc: document,
     t,
@@ -110,8 +110,8 @@ async function start() {
     if (current !== 'chapter' || held) return;
     const snapshot = screens.chapter.snapshot();
     const notebook = screens.chapter.notebook();
-    progress = { chapter: CHAPTER, snapshot, notebook };
-    saveProgress(storage, CHAPTER, snapshot, notebook);
+    progress = withChapter(progress, CHAPTER, snapshot, notebook);
+    saveProgress(storage, CHAPTER, snapshot, notebook, progress.others);
   }
 
   function chooseDepth(depth) {
@@ -131,7 +131,7 @@ async function start() {
 
   function reopenChapter() { reopening = true; screens.chapter.exit(); }
   function switchChapter(id) { route.replace({ screen: 'shell', resume: 'chapter', chapter: id }); location.reload(); }
-  function replaceProgress(next) { if (held || !saveProgress(storage, next.chapter, next.snapshot, next.notebook)) return false; held = true; reopenChapter(); return true; }
+  function replaceProgress(next) { if (held || !saveProgress(storage, next.chapter, next.snapshot, next.notebook, progress.others)) return false; held = true; reopenChapter(); return true; }
 
   function showShell() {
     for (const screen of Object.values(screens)) screen.close();
