@@ -36,6 +36,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Chapter 1 bench: an empty tap, a quick turn or pinch and another empty tap no longer count as a double tap, so the view stays where the finger left it instead of jumping home (#217).
 - Axis prediction: the reading shows two decimals at every depth, as the result legend and "How it went" do; a saved prediction outside the axis is brought back inside it when the chapter resumes (#234).
 - Chapter hypotheses: with text at 200% the idle hint line no longer pushes the first card down when it appears, because the line keeps room for it from the start; the curves on the cards are drawn with 64 samples, so Wien's no longer shows corners (#209).
 - Progress file: a second tap on Replace while the page reloads no longer shows "Saving does not work on this phone"; the first replace already saved (#265).
