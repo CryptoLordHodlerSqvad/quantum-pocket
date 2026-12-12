@@ -15,10 +15,6 @@ const CROSS_HALF_Y = 0.1;
 const X_TICK = 100;
 const Y_TICK = 1;
 
-export function hasCurve(chapter, formula) {
-  return kindOf(chapter).curve(chapter, formula).length > 0;
-}
-
 function hasMark(ghost) {
   return typeof ghost?.mark?.value === 'number';
 }
@@ -55,7 +51,7 @@ export function lightChart({ doc, t, chapter, chosen, ghost }) {
     height: natureHeight(doc.defaultView?.innerHeight ?? 0),
   });
   const { curve, ghostCurve } = curvesOf(chapter, chosen, ghost);
-  if (hasCurve(chapter, chosen.formula)) chart.setCurve('hypothesis', curve, 'curve-hypothesis');
+  if (curve.length > 0) chart.setCurve('hypothesis', curve, 'curve-hypothesis');
   if (hasMark(ghost)) {
     chart.setCurve('ghost', markSegment(chapter, ghost.mark.value), 'curve-ghost mark');
   } else if (ghostCurve.length > 0) {

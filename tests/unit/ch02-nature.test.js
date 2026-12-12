@@ -14,7 +14,7 @@ const [source, photoCss, indexHtml, chapterData] = await Promise.all([
 const ch02 = JSON.parse(chapterData);
 
 test('the nature views are exported', () => {
-  for (const name of ['lightChart', 'showLight', 'lightRow', 'natureView', 'verdictView', 'hasCurve']) {
+  for (const name of ['lightChart', 'showLight', 'lightRow', 'natureView', 'verdictView']) {
     assert.ok(source.includes(`export function ${name}`), name);
   }
 });
