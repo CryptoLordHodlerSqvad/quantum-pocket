@@ -86,8 +86,10 @@ export function createTimeline({ doc, t, chapters, onOpen }) {
 
   const timeline = {
     element: root,
-    update(snapshot, id = firstPlayableId) {
-      views.forEach((view) => paint(view, stateOf(t, view.chapterId === id ? snapshot : null)));
+    update(snapshot, id = firstPlayableId, others = {}) {
+      views.forEach((view) =>
+        paint(view, stateOf(t, view.chapterId === id ? snapshot : (others[view.chapterId]?.snapshot ?? null))),
+      );
       if (views.length < 2) return;
       const picked = pickChapter(playable, snapshot, id).id;
       views.forEach((view, i) => {
