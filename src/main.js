@@ -20,6 +20,7 @@ import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
 import { createChapterScreen } from './ui/chapter-screen.js';
 import { loadRegistry, mergeDictionaries } from './chapters/registry.js';
+import { knownNotebook } from './game/notebook.js';
 import { tryCreateRenderer } from './render/renderer.js';
 
 const shell = createShell(document);
@@ -61,7 +62,7 @@ async function start() {
       doc: document,
       t,
       chapter: active.chapter,
-      notebook: progress.notebook,
+      notebook: progress.notebook && knownNotebook(progress.notebook, playable.map((entry) => entry.chapter)),
       seed,
       depth: () => settings.depth,
       chooseDepth,

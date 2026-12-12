@@ -38,6 +38,14 @@ export function passedBy(chapter, snapshot) {
     .map((anecdote) => pageId(chapter.id, anecdote));
 }
 
+export function knownNotebook(saved, chapters) {
+  const known = new Set(
+    chapters.flatMap((chapter) => chapter.anecdotes.map((anecdote) => pageId(chapter.id, anecdote))),
+  );
+  const keep = (ids) => [...new Set(ids)].filter((id) => known.has(id));
+  return { found: keep(saved.found), seen: keep(saved.seen) };
+}
+
 export function createNotebook(saved) {
   const found = [...(saved?.found ?? [])];
   let seen = [...(saved?.seen ?? [])];
