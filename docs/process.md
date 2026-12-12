@@ -24,7 +24,7 @@ issue instead. Text, data, YAML and docs belong to the lead.
 - Node 22.12 or later, `npm ci`, `npx playwright install webkit chromium` (the browsers of the pinned version).
 - The flow-tower CLI, for `flow-tower validate` on the tower and for the key. The squad itself is the Node scripts
   in `tools/squad/`. The OpenRouter key is set by the owner on the machine (`flow-tower squad key`), never in the
-  repository, an issue, a task file or a log; `flow-tower squad key status` says whether one is there. No key:
+  repository, an issue, a task file, a review brief or a log; `flow-tower squad key status` says whether one is there. No key:
   stop and ask the owner.
 - Before the first commit on a new machine, `git config user.email` is the account's GitHub noreply address: a
   personal address in a public history can only be removed by rewriting protected branches.
@@ -125,11 +125,12 @@ After each UI step and before the pull request:
 
 ## Review and security
 
-Work in a private folder (`W=$(mktemp -d)`), not on fixed names under `/tmp`. Write the brief `$W/<n>-brief.md`
-first: the issue text plus the Lead notes described below.
+Work in a private folder (`W=$(mktemp -d)`, the same shell through to the gate), not on fixed names under `/tmp`.
+Write the brief `$W/<n>-brief.md` first: the issue text plus the Lead notes described below. Brief and pack go to
+an external provider: no credential, private path or personal address in them. The main checkout is on `dev`.
 
 ```bash
-git -C <main checkout> pull --ff-only          # pack.mjs diffs against the local dev of the checkout it runs in
+git -C <main checkout> pull --ff-only          # on dev: pack.mjs diffs against the local dev of that checkout
 node tools/squad/pack.mjs --role reviewer --issue <n> --repo ../wt/qp-<n> --brief $W/<n>-brief.md \
   --files <changed files> > $W/<n>-review.md
 node tools/squad/pack.mjs --role security --issue <n> --repo ../wt/qp-<n> --brief $W/<n>-brief.md \
