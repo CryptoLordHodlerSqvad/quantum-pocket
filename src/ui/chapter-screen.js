@@ -1,10 +1,9 @@
 import { element, button, readView, hypothesesView, predictView, hypothesisOf, ghostOf } from './chapter-views.js';
 import { createChapterHeader } from './chapter-header.js';
 import { historyView } from './chapter-history.js';
-import { createRun } from './chapter-run.js';
+import { uiFor } from './chapter-kinds.js';
 import { createChapterPicker } from './chapter-picker.js';
 import { mainActionFor, actionBand } from './chapter-actions.js';
-import { createExplore } from './chapter-explore.js';
 import { createBenchView } from './chapter-bench.js';
 import { isFinished, resumeStage } from '../state/progress.js';
 import { createNotebook } from '../game/notebook.js';
@@ -17,11 +16,11 @@ import { createDetails } from './details/details.js';
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {}, stamp() {} };
 
 export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d }) {
+  const { createRun, createExplore } = uiFor(chapter);
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
   const picker = createChapterPicker({ doc, t, chapter, depth, chooseDepth, settings, visible, onOpen });
-  const total = chapter.experiment.temperatures.length;
 
   let stage = 'read';
   let hypothesis = null;
@@ -187,7 +186,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       show(resumeStage(state.stage ?? 'read'));
     },
     state() {
-      return screenState({ chapter, stage, hypothesis, prediction, tried, total, run, explore, bench, aid, notes, idle });
+      return screenState({ chapter, stage, hypothesis, prediction, tried, run, explore, bench, aid, notes, idle });
     },
     notebook: () => notebook.data(),
     advance(ms) {

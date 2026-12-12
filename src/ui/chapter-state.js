@@ -1,3 +1,5 @@
+import { kindOf } from '../chapters/kinds.js';
+
 export function screenState({ chapter, stage, hypothesis, prediction, tried, total, run, explore, bench, aid, notes, idle }) {
   const { points, paused, measured, verdict } = run.state();
   return {
@@ -7,7 +9,7 @@ export function screenState({ chapter, stage, hypothesis, prediction, tried, tot
     prediction,
     tried: [...tried],
     points,
-    total,
+    total: total ?? kindOf(chapter).total(chapter),
     paused,
     measured,
     verdict,

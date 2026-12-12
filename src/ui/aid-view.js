@@ -1,6 +1,6 @@
 import { element, button } from './chapter-views.js';
 import { aidLevel } from '../game/aid-ladder.js';
-import { measurePoints } from '../chapters/ch01.js';
+import { kindOf } from '../chapters/kinds.js';
 
 export function createAid({ doc, t, chapter, tried, seed, refresh }) {
   let asked = false;
@@ -80,7 +80,7 @@ export function createAid({ doc, t, chapter, tried, seed, refresh }) {
       return { level: aidLevel(tried), asked, shown };
     },
     points() {
-      return shown ? measurePoints(chapter.experiment, seed) : [];
+      return shown ? kindOf(chapter).points(chapter, seed) : [];
     },
     view() {
       const level = aidLevel(tried);

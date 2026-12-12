@@ -92,7 +92,7 @@ describe('the show-me aid', () => {
     aid.view().children.find((child) => child.id === 'aid-show').click();
     assert.equal(refreshes, 1);
     assert.equal(aid.state().shown, true);
-    assert.deepEqual(aid.points(), measurePoints(chapter.experiment, 7));
+    assert.deepEqual(aid.points().map(({ temperature, value, sigma }) => ({ temperature, value, sigma })), measurePoints(chapter.experiment, 7).map(({ temperature, value, sigma }) => ({ temperature, value, sigma })));
     assert.equal(aid.points().length, chapter.experiment.temperatures.length);
     assert.equal(view.children.some((child) => child.id === 'aid-show'), false);
     const note = view.children.find((child) => child.id === 'aid-shown');
