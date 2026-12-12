@@ -19,7 +19,7 @@
     "source": "Davisson & Germer, Phys. Rev. 30, 705-707 (1927)",
     "grade": "documented",
     "view": "then",
-    "note": "after the accident the nickel target is a few large crystals and the scattered current shows sharp beams at critical voltages, p. 706; Elsasser had read them as de Broglie waves, p. 707"
+    "note": "after the accident (1925) the nickel target is about ten large crystals and the curves change (fig. 1, p. 706); with the single crystal of 1927 sharp beams appear only near critical voltages and in directions unrelated to crystal transparency, p. 707. Elsasser (1925) had read the older polycrystalline platinum curves of Davisson and Kunsman as de Broglie waves, not these beams, p. 707"
   },
   "instruments": [
     {
@@ -214,7 +214,7 @@
       "source": "Gehrenbeck, Physics Today 31(1), 38 (1978)",
       "grade": "documented",
       "translation": true,
-      "note": "notebook, 6 January 1927, Calbick's hand: «Bump develops at 65 V, compared with calculated value for «quantum bump» of V = 78 V»; Germer below: «First Appearance of Electron Beam»",
+      "note": "notebook, 6 January 1927, Calbick's hand: «Bump develops at 65 V, compared with calculated value for «quantum bump» of V = 78 V»; Germer below: «First Appearance of Electron Beam». The card does not tie the 65/78 gap to the contraction factor: Gehrenbeck does not",
       "at": "history"
     },
     {
