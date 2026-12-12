@@ -3,9 +3,9 @@
 [data-light="red"] { background: #d7263d; }
 [data-light="green"] { background: #2e9e44; }
 [data-light="violet"] { background: #7b3fe4; }
-.light-count { margin-left: auto; font-size: 28px; font-variant-numeric: tabular-nums; }
+.light-count { margin-left: auto; font-size: 20px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.light-name { flex: 1; min-width: 0; }
 .chart-miss { fill: none; stroke: var(--text); stroke-width: 2; }
-.legend-miss::before { content: '×'; margin-right: 6px; }
 .light-count.flash { animation: light-flash 300ms ease-out; }
 @keyframes light-flash { from { color: var(--accent); } }
 :root[data-motion='reduce'] .light-count.flash { animation: none; }

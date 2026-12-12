@@ -1,7 +1,12 @@
 import { kindOf } from '../chapters/kinds.js';
 
+function lightFields(runState) {
+  return 'light' in runState ? { light: runState.light, electrons: runState.electrons } : {};
+}
+
 export function screenState({ chapter, stage, hypothesis, prediction, tried, total, run, explore, bench, aid, notes, idle }) {
-  const { points, paused, measured, verdict } = run.state();
+  const runState = run.state();
+  const { points, paused, measured, verdict } = runState;
   return {
     chapter: chapter.id,
     stage,
@@ -13,6 +18,7 @@ export function screenState({ chapter, stage, hypothesis, prediction, tried, tot
     paused,
     measured,
     verdict,
+    ...lightFields(runState),
     explore: explore.state(),
     bench: bench.state(),
     aid: aid.state(),
