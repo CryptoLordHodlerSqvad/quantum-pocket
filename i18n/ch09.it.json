@@ -1,0 +1,163 @@
+{
+  "ch09.title": "Pasadena, 1932: la traccia che sale",
+  "ch09.intro": {
+    "explorer": "Dal cielo piovono raggi cosmici. Anderson li fotografa in una camera a nebbia dentro un magnete: ogni particella lascia una scia di goccioline, e il magnete la piega. Una scia si piega nel verso sbagliato.",
+    "enthusiast": "A Pasadena Carl Anderson fotografa i raggi cosmici in una camera a nebbia verticale, dentro un campo di {gauss} gauss. Il campo curva le particelle cariche: le negative da una parte, le positive dall'altra. Le positive dovrebbero essere protoni. Ma alcune tracce positive sono troppo sottili e troppo lunghe per un protone.",
+    "researcher": "Pasadena, 1932. Anderson ha una camera di Wilson verticale in un campo di {gauss} gauss, progettata con Millikan nel 1930. Dal raggio della traccia ricava l'impulso, dal verso di curvatura il segno della carica. Ma solo se sa da che parte va la particella: i raggi cosmici scendono, e lui legge le tracce così. Le positive allora sono protoni. Alcune però ionizzano poco come un elettrone e attraversano la camera senza fermarsi."
+  },
+  "ch09.problem": "Questa traccia curva come un elettrone che scende. Lo è davvero?",
+  "ch09.instrument.cosmic": "Raggi cosmici",
+  "ch09.instrument.lead": "Lastra di piombo",
+  "ch09.instrument.chamber": "Camera a nebbia",
+  "ch09.instrument.magnet": "Elettromagnete",
+  "ch09.instrument.zincScreen": "Schermo al solfuro di zinco",
+  "ch09.instrument.counter": "Contatore Geiger da solo",
+  "ch09.hint.zincScreen": {
+    "explorer": "Lo schermo fa un lampo dove arriva la particella, ma non disegna la sua strada. Senza la strada non vedi come curva.",
+    "enthusiast": "Lo schermo di Rutherford segna un punto, non una traccia. Per leggere la curvatura nel campo serve la scia intera, e la camera a nebbia la disegna con le goccioline.",
+    "researcher": "Una scintillazione dà solo il punto d'arrivo: niente raggio di curvatura, niente verso. Per l'impulso e il segno della carica serve la traiettoria, che la camera di Wilson rende visibile con le goccioline condensate sugli ioni."
+  },
+  "ch09.hint.counter": {
+    "explorer": "Il contatore fa clic quando passa una particella, ma non mostra la sua strada. Da solo non ti dice come curva.",
+    "enthusiast": "Un contatore Geiger conta le particelle, ma non lascia una traccia da guardare. Accanto alla camera può servire, per farla scattare al momento giusto. Da solo non basta.",
+    "researcher": "Il contatore registra il passaggio, non la traiettoria: niente curvatura, niente verso. A Cambridge Blackett e Occhialini lo usano in coincidenza per far scattare la camera quando una particella la attraversa: è un comando, non il rivelatore."
+  },
+  "ch09.hypothesis.electron": {
+    "explorer": "La lettura ovvia: i raggi cosmici vengono dall'alto, quindi la particella scende. Allora è un comune elettrone negativo.",
+    "enthusiast": "Anderson stesso parte da qui: le particelle dei raggi cosmici scendono. Con quel verso di curvatura una particella che scende è negativa: un elettrone. Nella foto vorrebbe dire entrare sopra a {up} milioni di volt e uscire sotto a {down}.",
+    "researcher": "Nell'articolo di giugno 1932 Anderson assume che le particelle viaggino verso il basso. Con la curvatura osservata, una particella che scende è negativa: un elettrone. Il raggio dà l'impulso con {formula}. Per la foto del {day} agosto vorrebbe dire entrare sopra la lastra a {up} milioni di volt e uscirne sotto a {down}: più energia dopo il piombo che prima."
+  },
+  "ch09.hypothesis.positive": {
+    "explorer": "Un'altra lettura: la particella sale, e allora è positiva. Ma è leggera come un elettrone, non pesante come un protone.",
+    "enthusiast": "Se la particella sale, la stessa curvatura vuol dire carica positiva. La traccia però è sottile e lunga come quella di un elettrone. Una particella positiva e leggera: nel 1932 non se ne conosce nessuna.",
+    "researcher": "Se il moto è verso l'alto, la stessa curvatura dà carica positiva. La ionizzazione è quella di un elettrone, e il percorso non finisce dentro la camera. Con {formula} e la perdita nel piombo, una massa simile a quella dell'elettrone: una particella positiva leggera, che nessuno ha mai visto."
+  },
+  "ch09.hypothesis.proton": {
+    "explorer": "La sola particella conosciuta con una carica positiva elementare è il protone. Se la traccia è positiva, deve essere un protone.",
+    "enthusiast": "Nel 1932 la carica positiva viaggia sempre con il protone. Millikan, ricorda Anderson, insiste: sono protoni che scendono. Ma per salire con questa curvatura un protone avrebbe solo {kilovolts} mila volt, e si fermerebbe in aria dopo circa {millimetres} millimetri.",
+    "researcher": "Nell'articolo di giugno Anderson scrive che le positive possono essere solo protoni; Millikan, ricorda Anderson, le vuole protoni che scendono. Ma un protone con questo raggio, dato da {formula}, avrebbe {kilovolts} mila volt e un percorso totale in aria di circa {millimetres} millimetri. Anderson confronta con la portata in aria."
+  },
+  "ch09.choice.electron": "Un elettrone che scende",
+  "ch09.choice.positive": "Una particella positiva leggera che sale",
+  "ch09.choice.proton": "Un protone",
+  "ch09.choice.unknown": "Non lo so",
+  "ch09.predict.axis": {
+    "explorer": "Sopra la lastra la traccia curva con un raggio di circa {radius} centimetri. Quanti centimetri di traccia vedrai sopra la lastra?",
+    "enthusiast": "Sopra il piombo la traccia ha un raggio di circa {radius} centimetri. Quanto sarà lunga la parte visibile, in centimetri, prima di fermarsi o uscire dalla camera?",
+    "researcher": "Nella metà superiore il raggio di curvatura è di circa {radius} centimetri. Stima la lunghezza visibile della traccia sopra la lastra, in centimetri: un protone si fermerebbe, una particella leggera attraversa la camera."
+  },
+  "ch09.anecdote.diracProtons": {
+    "explorer": "Nel 1930 Dirac ha una teoria con dei buchi in un mare di elettroni. Pensa che i buchi siano protoni. Si sbaglia.",
+    "enthusiast": "Nel 1930 Dirac propone che il vuoto sia un mare di elettroni a energia negativa. Un buco nel mare si comporta come una carica positiva, e Dirac scrive che i buchi sono i protoni. L'anno dopo cambia idea.",
+    "researcher": "Dirac, articolo ricevuto nel dicembre 1929: gli stati a energia negativa sono tutti occupati, e un posto vuoto si comporta come una particella positiva. Dirac scrive che i buchi sono i protoni. Poi Weyl mostra che il buco dovrebbe pesare come l'elettrone. Nel 1931 Dirac cambierà idea."
+  },
+  "ch09.anecdote.mass1850": {
+    "explorer": "L'articolo di Anderson comincia così: l'elettrone positivo, la carica positiva elementare, si è sempre trovato con una massa {times} volte quella dell'elettrone. Cioè il protone.",
+    "enthusiast": "La prima frase dell'articolo su Science dice da dove si parte: l'elettrone positivo, la carica positiva elementare, si è sempre trovato legato a una massa {times} volte quella dell'elettrone. Nel 1932 vuol dire il protone.",
+    "researcher": "Science, settembre 1932, prima frase: finora l'elettrone positivo, la carica positiva elementare, si è sempre trovato associato a una massa {times} volte quella dell'elettrone. È il protone. Anderson mette in testa la regola che la sua foto rompe."
+  },
+  "ch09.anecdote.millikanPlate": {
+    "explorer": "Anderson ricorda: Millikan diceva che erano protoni che scendono. Per sapere da che parte andavano, misero una lastra di piombo in mezzo alla camera.",
+    "enthusiast": "Anderson ricorda, molti anni dopo: Millikan era sicuro, erano protoni che scendevano. Per chiudere la discussione serviva il verso del moto. Così misero una lastra di piombo in mezzo alla camera: dopo il piombo una particella ha meno energia e curva di più.",
+    "researcher": "Anderson ricorda, in una relazione del 1980 a un convegno di storici della fisica: Millikan sosteneva che le tracce positive fossero protoni diretti verso il basso. Per decidere il verso serviva un riferimento, e misero una lastra di piombo attraverso la camera. Nel piombo la particella perde energia: dal lato dove curva di più, sta uscendo."
+  },
+  "ch09.anecdote.fifteen": {
+    "explorer": "La camera scattava a caso, e quasi sempre la foto era vuota. Su {photos} foto, le tracce positive erano {tracks}.",
+    "enthusiast": "La camera si espandeva a caso, senza sapere se passava qualcosa. Su {photos} fotografie Anderson trova {tracks} tracce positive. Pazienza e molta pellicola.",
+    "researcher": "La camera si espandeva a caso: una particella doveva attraversarla nell'istante giusto. Su {photos} fotografie Anderson conta {tracks} tracce positive. Intanto, a Cambridge, Blackett e Occhialini fanno scattare la camera con i contatori."
+  },
+  "ch09.anecdote.antiElectron": {
+    "explorer": "Nel 1931 Dirac cambia idea: i buchi sono una particella nuova, come l'elettrone ma positiva. La chiama anti-elettrone, e pensa che in natura non se ne trovino.",
+    "enthusiast": "Nel 1931, in un articolo sui monopoli magnetici, Dirac scrive che un buco sarebbe una particella nuova, sconosciuta alla fisica sperimentale, con la massa dell'elettrone e carica opposta. La chiama anti-elettrone. E aggiunge che non dovremmo aspettarci di trovarne in natura.",
+    "researcher": "Dirac, maggio 1931, in un articolo sui poli magnetici: un buco sarebbe un nuovo tipo di particella, sconosciuta alla fisica sperimentale, con la stessa massa e carica opposta a un elettrone. Possiamo chiamarla anti-elettrone. Si combinerebbe presto con un elettrone: non dovremmo aspettarci di trovarne in natura. Nella pagina dopo, lo stesso per il protone."
+  },
+  "ch09.anecdote.noPart": {
+    "explorer": "Anderson ricorda che conosceva la teoria di Dirac, ma che non c'entrò niente. Né l'articolo del 1932 né quello del 1933 la citano.",
+    "enthusiast": "Anderson ricorda che la teoria di Dirac era nota anche a lui, ma che nella scoperta non ebbe alcuna parte. I suoi articoli del 1932 e del 1933 non la citano: cercava di capire i raggi cosmici, non l'anti-elettrone.",
+    "researcher": "Anderson ricorda, nel 1980: la teoria di Dirac la conosceva, ma nella scoperta non ebbe alcuna parte. È coerente con gli articoli: né Science 1932 né Physical Review 1933 citano Dirac. Nel 1933 Anderson pensa che i positroni siano frammenti espulsi dai nuclei. Il legame con Dirac lo fanno Blackett e Occhialini."
+  },
+  "ch09.anecdote.negatron": {
+    "explorer": "Nel 1933 le nuove particelle prendono un nome: positroni. Anderson propone anche negatroni per gli elettroni. Il primo nome resta, il secondo no.",
+    "enthusiast": "Physical Review, 1933: queste particelle si chiameranno positroni. Per simmetria Anderson propone di chiamare l'elettrone negatrone. Positrone resta in tutti i libri; negatrone quasi nessuno lo usa.",
+    "researcher": "Nel riassunto dell'articolo del 1933, firmato dall'editore: queste particelle saranno chiamate positroni. Anderson nel testo contrae elettrone positivo in positrone e propone, per simmetria, negatrone per l'elettrone. Il primo nome resta; il secondo sopravvive appena in qualche testo di fisica nucleare."
+  },
+  "ch09.anecdote.cows": {
+    "explorer": "Su Science, subito sotto la firma di Anderson, comincia una nota sulle mucche da latte e il fluoro.",
+    "enthusiast": "La particella nuova esce su Science in circa una pagina. Sotto la firma di Anderson, sulla stessa pagina, comincia una nota sulla fluorosi delle mucche da latte.",
+    "researcher": "Science, volume settantasei: la lettera di Anderson occupa circa una pagina, e subito sotto la sua firma, sulla stessa pagina, comincia una nota sulla fluorosi nelle vacche da latte."
+  },
+  "ch09.history.science": {
+    "explorer": "Nel settembre 1932 Anderson scrive su Science: sembrano esistere particelle positive leggere come l'elettrone.",
+    "enthusiast": "Science, settembre 1932: Anderson descrive la foto del {day} agosto. Leggerla come un elettrone che scende è insostenibile. È una particella positiva, con una massa paragonabile a quella dell'elettrone.",
+    "researcher": "Il {published} settembre 1932 Science pubblica la lettera di Anderson sull'esistenza apparente di positivi facilmente deflessi. La foto del {day} agosto: letta come elettrone che scende, sarebbe completamente insostenibile, perché guadagnerebbe energia nel piombo. Resta una particella positiva con massa paragonabile a quella dell'elettrone."
+  },
+  "ch09.history.physRev": {
+    "explorer": "Nel 1933 Anderson ha {tracks} tracce. La particella è positiva e pesa meno di {times} elettroni.",
+    "enthusiast": "Physical Review, marzo 1933: con {tracks} tracce Anderson può dire che la carica non supera il doppio di quella dell'elettrone e la massa è meno di {times} volte. Uguale all'elettrone? Non lo può ancora dire.",
+    "researcher": "Physical Review, marzo 1933, il positive electron: carica meno del doppio di quella dell'elettrone, massa meno di {times} volte, soprattutto dalla foto migliore fra {tracks} tracce. Anderson pensa che i positroni siano frammenti espulsi dai nuclei dai raggi cosmici. Il lavoro di Blackett e Occhialini lo conosce solo dai giornali."
+  },
+  "ch09.history.pairs": {
+    "explorer": "A Cambridge Blackett e Occhialini fanno scattare la camera solo quando passa qualcosa. Vedono positroni ed elettroni nascere in coppia.",
+    "enthusiast": "A Cambridge Blackett e Occhialini mettono due contatori Geiger sopra e sotto la camera: scatta solo quando passa una particella, e trova tracce nell'{percent} per cento delle foto. Vedono coppie di positroni ed elettroni che nascono insieme, e le collegano alla teoria di Dirac.",
+    "researcher": "Blackett e Occhialini, 1933: due contatori in coincidenza comandano la camera, che trova tracce nell'{percent} per cento delle foto. Vedono sciami con coppie di positroni ed elettroni nati insieme, e leggono la coppia con la teoria di Dirac: per crearla serve almeno l'energia di due masse elettroniche, e positrone ed elettrone si annichilano in due fotoni. Confermano Anderson; non danno i positroni come frammenti dei nuclei."
+  },
+  "ch09.history.today": {
+    "explorer": "Oggi: il positrone ha la stessa massa dell'elettrone e carica opposta. È la prima antiparticella conosciuta.",
+    "enthusiast": "Oggi sappiamo che positrone ed elettrone hanno la stessa massa e carica opposta, misurate con grande precisione. Il positrone è la prima antiparticella scoperta. La parola antimateria è di oggi, non di Anderson.",
+    "researcher": "Oggi: massa uguale e carica opposta, entro la precisione delle misure. Ogni particella carica ha la sua antiparticella, come Dirac aveva proposto nel 1931 per elettrone e protone. Nel 1933 Anderson poteva dire solo meno di venti masse elettroniche: l'uguaglianza è un sapere di oggi."
+  },
+  "ch09.hint.electron": {
+    "explorer": "Guarda le due metà: sopra la lastra la traccia curva di più. Sopra ha meno energia: l'ha persa nel piombo. Quindi è uscita dal piombo verso l'alto.",
+    "enthusiast": "Nel piombo una particella perde sempre energia, mai ne guadagna. Sopra la lastra la traccia curva di più, quindi sopra ha meno energia: è passata dal basso verso l'alto. Un elettrone che scende sarebbe uscito dal piombo con più energia.",
+    "researcher": "Il piombo toglie energia, non la dà. La metà superiore ha il raggio minore, cioè l'impulso minore: è il lato d'uscita. La particella sale, e con quel verso di curvatura la carica è positiva. Un elettrone che scende entrerebbe con poca energia e uscirebbe con molta: impossibile."
+  },
+  "ch09.hint.proton": {
+    "explorer": "Un protone così lento si fermerebbe dopo mezzo centimetro. La traccia invece va avanti per più di cinque.",
+    "enthusiast": "Con questa curvatura un protone sarebbe lentissimo e si fermerebbe nell'aria della camera dopo mezzo centimetro. La traccia sopra la lastra è lunga più di cinque centimetri e sottile come quella di un elettrone.",
+    "researcher": "A parità di raggio, un protone ha lo stesso impulso ma una velocità molto minore: poche centinaia di migliaia di volt e mezzo centimetro di percorso in aria. La traccia visibile supera i cinque centimetri, almeno dieci volte tanto, e ionizza poco. Non è un protone."
+  },
+  "ch09.wonder": {
+    "explorer": "La traccia sale, è positiva ed è leggera come un elettrone. Non è un protone. È una particella che nessuno aveva mai visto.",
+    "enthusiast": "La particella sale, e con quella curvatura è positiva. Percorre troppa strada per essere un protone. È un elettrone positivo, il primo pezzo di quella che oggi chiamiamo antimateria.",
+    "researcher": "Verso del moto dal piombo, segno della carica dalla curvatura, massa dal percorso: positiva e leggera. Nel 1932 positivo voleva dire protone, e questa traccia rompe la regola. Oggi la leggiamo come la prima antiparticella: stessa massa dell'elettrone, carica opposta."
+  },
+  "ch09.ladder.point": {
+    "explorer": "Ripensa alla lastra: da che parte la traccia curva di più? Da lì la particella esce.",
+    "enthusiast": "Il piombo toglie energia, e con meno energia la traccia curva di più. Trova il lato con la curva più stretta: è quello d'uscita.",
+    "researcher": "Prima il verso del moto dalla perdita nel piombo, poi il segno della carica dalla curvatura, poi la massa dalla lunghezza del percorso."
+  },
+  "ch09.ladder.idle": {
+    "explorer": "Scende o sale? Guarda dove la traccia curva di più.",
+    "enthusiast": "Elettrone che scende, positivo che sale, o protone: quale ti aspetti?",
+    "researcher": "Verso, carica, massa: quale ipotesi regge su tutte e tre?"
+  },
+  "ch09.ladder.askName": "Anderson",
+  "ch09.ladder.ask": {
+    "explorer": "Servono i raggi cosmici, una camera a nebbia che mostri le tracce, un magnete che le pieghi e una lastra di piombo nel mezzo.",
+    "enthusiast": "La camera a nebbia rende visibile la strada delle particelle cosmiche. Il magnete la curva secondo carica e impulso. La lastra di piombo in mezzo dice da che parte vanno.",
+    "researcher": "Raggi cosmici come sorgente; una camera di Wilson verticale; un elettromagnete per curvare le tracce e misurare l'impulso; una lastra di piombo attraverso la camera, perché la perdita di energia dà il verso del moto."
+  },
+  "ch09.ladder.askBy": "Anderson, 1932",
+  "ch09.depthSample": {
+    "explorer": "Una traccia sale e curva come una carica positiva.",
+    "enthusiast": "Dopo il piombo la traccia curva di più: la particella sale ed è positiva.",
+    "researcher": "Il verso del moto viene dalla lastra, il segno della carica dalla curvatura nel campo."
+  },
+  "ch09.then.electron": "Nel giugno 1932 Anderson leggeva le tracce come particelle che scendono.",
+  "ch09.then.positive": "Nel settembre 1932 Anderson vedeva una particella positiva leggera salire.",
+  "ch09.then.proton": "Nel 1932 una carica positiva voleva dire un protone.",
+  "ch09.nextQuestion": "Misurare una di due particelle nate insieme dice qualcosa dell'altra?",
+  "ch09.openProblem": {
+    "explorer": "Se esistono, perché nessuno li aveva visti prima? E da dove vengono? Nessuno lo sa ancora.",
+    "enthusiast": "Restano domande. Perché i positroni non si erano mai visti? Anderson pensa che siano frammenti strappati ai nuclei; Blackett e Occhialini li leggono con i buchi di Dirac. E la massa: uguale a quella dell'elettrone, o solo piccola?",
+    "researcher": "All'inizio del 1933 tre domande. Perché nessuno aveva mai visto un elettrone positivo, se i raggi cosmici ne producono? Da dove viene: un frammento espulso dal nucleo, come pensa Anderson, o una coppia creata dall'energia, come leggono Blackett e Occhialini con la teoria di Dirac? E la massa: Anderson può dire solo meno di venti masse elettroniche."
+  },
+  "ch09.explore.explain": {
+    "explorer": "Oggi: cambia il campo e l'energia, e guarda come cambia il cerchio della traccia.",
+    "enthusiast": "Oggi sappiamo calcolare ogni traccia: il raggio cresce con l'impulso e cala con il campo. Prova a cambiare l'uno e l'altro, e a mettere un protone al posto del positrone.",
+    "researcher": "Motore di oggi: raggio uguale a impulso diviso carica per campo, con l'impulso relativistico. A ventidue milioni di volt l'impulso non relativistico dà un raggio quasi cinque volte troppo piccolo, e il divario cresce con l'energia. A parità di raggio un protone ha lo stesso impulso, ma un'energia cinetica molto minore."
+  },
+  "ch09.challenge.halfField": "Dimezza il campo: quanto si allarga la traccia sopra la lastra?",
+  "ch09.challenge.weakField": "Con un campo debole, la traccia veloce è quasi dritta.",
+  "ch09.challenge.sameCurvature": "Trova il protone che curva come il positrone."
+}

@@ -1,0 +1,396 @@
+{
+  "id": "ch09",
+  "year": 1932,
+  "engine": "classical",
+  "title": {
+    "key": "ch09.title",
+    "source": "Anderson, Science 76, 238-239 (1932)",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch09.intro",
+    "source": "Anderson, Phys. Rev. 41, 405-421 (1932); Anderson, Phys. Rev. 43, 491-494 (1933)",
+    "grade": "documented",
+    "view": "then",
+    "params": {
+      "gauss": 15000
+    },
+    "note": "Pasadena, cosmic rays in a vertical Wilson chamber in a field of 15 000 gauss, chamber designed in the summer of 1930 by Millikan and Anderson (PR43 p. 491); in Phys. Rev. 41, 405 (received 28 June 1932) Anderson still assumes the particles travel downward and reads the positives as protons"
+  },
+  "problem": {
+    "key": "ch09.problem",
+    "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+    "grade": "documented",
+    "view": "then",
+    "note": "the same curvature fits a negative going down and a positive going up: the field alone does not give the sign of the charge, the direction of travel is needed (p. 491)"
+  },
+  "instruments": [
+    {
+      "id": "cosmic-rays",
+      "slot": "source",
+      "key": "ch09.instrument.cosmic",
+      "right": true,
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+      "grade": "documented",
+      "note": "no radioactive source: the tracks are cosmic-ray particles crossing the chamber (p. 491)"
+    },
+    {
+      "id": "lead-plate",
+      "slot": "sample",
+      "key": "ch09.instrument.lead",
+      "right": true,
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+      "grade": "documented",
+      "note": "6 mm lead plate across the middle of the chamber (fig. 1, p. 492); a particle always loses energy crossing it, so the side with the larger curvature is the exit side. Put in to settle the direction (Anderson recalls Millikan's objection, E&S 1982 p. 13)"
+    },
+    {
+      "id": "cloud-chamber",
+      "slot": "detector",
+      "key": "ch09.instrument.chamber",
+      "right": true,
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+      "grade": "documented",
+      "note": "vertical Wilson chamber, effective diameter 14 cm, depth 1 cm along the field (p. 493)"
+    },
+    {
+      "id": "electromagnet",
+      "slot": "accessory",
+      "key": "ch09.instrument.magnet",
+      "right": true,
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+      "grade": "documented",
+      "note": "15 000 gauss (p. 491); r = p/eB"
+    },
+    {
+      "id": "zinc-sulphide-screen",
+      "slot": "detector",
+      "key": "ch09.instrument.zincScreen",
+      "right": false,
+      "hint": "ch09.hint.zincScreen",
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+      "grade": "documented",
+      "note": "the detector of chapter 3: a flash with no track, so no curvature and no direction (reviewer's statement of standard physics); the article uses the cloud chamber"
+    },
+    {
+      "id": "counter-alone",
+      "slot": "detector",
+      "key": "ch09.instrument.counter",
+      "right": false,
+      "hint": "ch09.hint.counter",
+      "source": "Blackett & Occhialini, Proc. R. Soc. A 139, 699-726 (1933)",
+      "grade": "documented",
+      "note": "wrong only ALONE: a Geiger-Mueller counter clicks but leaves no track. Blackett and Occhialini used two counters in coincidence as the trigger of the chamber, not as the detector. Never write that the counter is useless"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "electron",
+      "key": "ch09.hypothesis.electron",
+      "person": "Carl Anderson",
+      "year": 1932,
+      "formula": "radius",
+      "source": "Anderson, Phys. Rev. 41, 405-421 (1932)",
+      "grade": "documented",
+      "view": "then",
+      "params": {
+        "down": 63,
+        "up": 23,
+        "day": 2
+      },
+      "note": "Phys. Rev. 41, 405 (received 28 June 1932): the particles «assumed … traveling downward». For the photo of {day} August 1932 a downward electron would enter at 23 and leave at 63 million volts: «completely untenable» (PR43 p. 491; Science p. 238)"
+    },
+    {
+      "id": "positive",
+      "key": "ch09.hypothesis.positive",
+      "person": "Carl Anderson",
+      "year": 1932,
+      "formula": "radius",
+      "source": "Anderson, Science 76, 238-239 (1932)",
+      "grade": "documented",
+      "view": "then",
+      "note": "Science, September 1932: a positively charged particle with a mass comparable to the electron's, going up. In 1933 Anderson can only say mass less than twenty electron masses, charge less than twice (PR43 abstract and p. 493): never «same mass» in then texts"
+    },
+    {
+      "id": "proton",
+      "key": "ch09.hypothesis.proton",
+      "person": "Carl Anderson",
+      "year": 1932,
+      "formula": "radius",
+      "source": "Anderson, Phys. Rev. 41, 405-421 (1932); Anderson, Engineering & Science, 13-14 (1982)",
+      "grade": "documented",
+      "view": "then",
+      "params": {
+        "kilovolts": 300,
+        "millimetres": 5
+      },
+      "note": "PR41 p. 405: «the positives can only be protons» (documented); Millikan's «downward-moving protons» is Anderson's recollection (E&S 1982 p. 13, told). For this photo a proton would go up: with the curvature of the upper half 300 000 volts and a total range of about 5 mm in air (PR43 p. 491, note 1: R proportional to v^3, Rutherford-Chadwick-Ellis p. 294). Reviewer: T = 0.27 MeV for p = 22.5 MeV/c"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "electron",
+        "key": "ch09.choice.electron",
+        "hypothesis": "electron"
+      },
+      {
+        "id": "positive",
+        "key": "ch09.choice.positive",
+        "hypothesis": "positive"
+      },
+      {
+        "id": "proton",
+        "key": "ch09.choice.proton",
+        "hypothesis": "proton"
+      },
+      {
+        "id": "unknown",
+        "key": "ch09.choice.unknown",
+        "hypothesis": null
+      }
+    ],
+    "axis": {
+      "key": "ch09.predict.axis",
+      "quantity": "trackAbovePlateCm",
+      "min": 0,
+      "max": 7,
+      "start": 1,
+      "steps": {
+        "enthusiast": 0.5,
+        "researcher": 0.1
+      },
+      "params": {
+        "radius": 5
+      },
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933), p. 491: a proton with the curvature of the upper half has a total range of about 5 mm in air; the visible part of the track exceeds 5 cm. Upper half Hrho = 7.5e4 gauss cm, r = 5.0 cm at 15 000 gauss. Axis to half the chamber (14 cm diameter, p. 493). The visible length 5-6 cm is the reviewer's estimate from fig. 1, not a number of the article. Values by Ymir, 12/12/2026"
+    }
+  },
+  "experiment": {
+    "fieldGauss": 15000,
+    "leadMm": 6,
+    "chamberDiameterCm": 14,
+    "chamberDepthCm": 1,
+    "hRhoBelowGaussCm": 210000,
+    "hRhoAboveGaussCm": 75000,
+    "millionVoltsBelow": 63,
+    "millionVoltsAbove": 23,
+    "radiusBelowCm": 14.0,
+    "radiusAboveCm": 5.0,
+    "protonKilovolts": 300,
+    "protonRangeAirCm": 0.5,
+    "trackAboveMinCm": 5,
+    "positiveTracks": 15,
+    "photographs": 1300,
+    "photoDate": "1932-08-02",
+    "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+    "grade": "documented",
+    "note": "fig. 1 p. 492, photo of {day} August 1932: 63 million volts (Hrho 2.1e5) below, 23 (Hrho 7.5e4) above the 6 mm lead. «Volts» are Hrho x 300, that is pc per unit charge: for an electron about the total energy, kinetic 62.4 and 22.0 MeV (reviewer). Observed loss in lead about 38 MeV (p. 492), Hrho gives 40.5. 15 positive tracks in 1300 photographs (pp. 491, 493). Engine #298: r = p/eB with RELATIVISTIC momentum, r[cm] = 3335.6 p[MeV/c] / B[G]. Proton range in air: the article's 5 mm (from R ~ v^3); a modern table (PSTAR) NOT read, reviewer estimates 3-4 mm: the golden must cite its table"
+  },
+  "anecdotes": [
+    {
+      "id": "dirac-protons",
+      "key": "ch09.anecdote.diracProtons",
+      "source": "Dirac, Proc. R. Soc. A 126, 360-365 (1930)",
+      "grade": "documented",
+      "note": "received 6 December 1929, p. 363: «the holes … are the protons». The 1930 mistake",
+      "at": "read"
+    },
+    {
+      "id": "mass-1850",
+      "key": "ch09.anecdote.mass1850",
+      "source": "Anderson, Science 76, 238-239 (1932)",
+      "grade": "documented",
+      "params": {
+        "times": 1850
+      },
+      "note": "first sentence, p. 238: «a positive electron has always been found with an associated mass 1,850 times» that of the electron: in 1932 the unit of positive charge, that is the proton",
+      "at": "read"
+    },
+    {
+      "id": "millikan-plate",
+      "key": "ch09.anecdote.millikanPlate",
+      "source": "Anderson, Engineering & Science, 13-14 (1982)",
+      "grade": "told",
+      "note": "Anderson's 1980 recollection, a report prepared for the Fermilab meeting of historians of physics (E&S November 1982 pp. 13-14; volume and issue not verified): Millikan held they were downward-moving protons; the lead plate went in to tell the direction. Written as «Anderson recalls»",
+      "at": "bench"
+    },
+    {
+      "id": "one-in-fifty",
+      "key": "ch09.anecdote.fifteen",
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+      "grade": "documented",
+      "params": {
+        "tracks": 15,
+        "photos": 1300
+      },
+      "note": "15 positive tracks in 1300 photographs (pp. 491, 493): the chamber expanded at random, most pictures empty",
+      "at": "bench"
+    },
+    {
+      "id": "anti-electron",
+      "key": "ch09.anecdote.antiElectron",
+      "source": "Dirac, Proc. R. Soc. A 133, 60-72 (1931)",
+      "grade": "documented",
+      "note": "received 29 May 1931, p. 61: «a new kind of particle, unknown to experimental physics, having the same mass and opposite charge to an electron. We may call such a particle an anti-electron»; same mass from Weyl; «We should not expect to find any of them in nature». The article is about magnetic monopoles; anti-proton p. 62",
+      "at": "history"
+    },
+    {
+      "id": "no-part",
+      "key": "ch09.anecdote.noPart",
+      "source": "Anderson, Engineering & Science, 13-14 (1982)",
+      "grade": "told",
+      "note": "p. 14, Anderson 1980: Dirac's theory «played no part whatsoever», though it was well known to him. Neither Science 1932 nor Phys. Rev. 1933 cites Dirac (documented, read). Never «he did not know Dirac»",
+      "at": "history"
+    },
+    {
+      "id": "negatron",
+      "key": "ch09.anecdote.negatron",
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+      "grade": "documented",
+      "note": "abstract signed by the Editor, p. 491: «These particles will be called positrons»; Anderson p. 493 contracts «positive electron» to positron and proposes negatron for the electron. The first stuck",
+      "at": "history"
+    },
+    {
+      "id": "cows",
+      "key": "ch09.anecdote.cows",
+      "source": "Science 76, 239 (1932)",
+      "grade": "documented",
+      "note": "p. 239: right below Anderson's signature, on the same page, begins a note on fluorosis in dairy cattle (Ymir read the page); its author not given",
+      "at": "history"
+    }
+  ],
+  "history": [
+    {
+      "id": "science-1932",
+      "key": "ch09.history.science",
+      "source": "Anderson, Science 76, 238-239 (1932)",
+      "grade": "documented",
+      "view": "then",
+      "params": {
+        "day": 2,
+        "published": 9
+      },
+      "note": "«The Apparent Existence of Easily Deflectable Positives», signed 1 September, published 9 September 1932; the 2 August photo, a positive particle of mass comparable to the electron, «completely untenable» downward reading"
+    },
+    {
+      "id": "phys-rev-1933",
+      "key": "ch09.history.physRev",
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+      "grade": "documented",
+      "view": "then",
+      "params": {
+        "times": 20,
+        "tracks": 15
+      },
+      "note": "«The Positive Electron», received 28 February, published 15 March 1933: mass less than twenty electron masses, charge less than twice; positrons read as fragments ejected from nuclei (p. 494); Blackett and Occhialini known only from «press reports» (p. 494)"
+    },
+    {
+      "id": "pairs-1933",
+      "key": "ch09.history.pairs",
+      "source": "Blackett & Occhialini, Proc. R. Soc. A 139, 699-726 (1933)",
+      "grade": "documented",
+      "view": "then",
+      "params": {
+        "percent": 80
+      },
+      "note": "read in the Russian translation only (UFN 13, 491-517): Geiger-Mueller counters in coincidence trigger the chamber, tracks in about 80% of photographs against Anderson's 1 in 50; 14 positives; pairs of positive and negative; energy 2mc^2; Dirac's holes; annihilation into two quanta as computed by Dirac. Published 3 March 1933 (Crossref via KB). They agree with Anderson and dispute fragments of nuclei. Never «before Anderson»"
+    },
+    {
+      "id": "today",
+      "key": "ch09.history.today",
+      "source": "Particle Data Group, Review of Particle Physics",
+      "grade": "documented",
+      "view": "today",
+      "note": "today positron and electron have equal mass and opposite charge to high precision; the precision is NOT read: no number in the texts. The word antimatter is today's, not Anderson's"
+    }
+  ],
+  "explore": {
+    "view": "today",
+    "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+    "grade": "documented",
+    "note": "classical engine of #298: r = p/eB with relativistic momentum. Reviewer's values: 22.5 MeV/c at 15 000 G gives 5.0 cm, at 7 500 G 10 cm; 63 MeV/c at 2 000 G (Blackett-Occhialini field 2-3 kG) gives 105 cm, almost straight; same radius 14 cm for an electron of 62.4 MeV kinetic and a proton of 2.11 MeV. At 22 MeV the non-relativistic p = sqrt(2mT) = 4.74 MeV/c against 22.5: radius almost five times too small, 8 times at 63 MeV (researcher)",
+    "challenges": [
+      {
+        "id": "half-field",
+        "key": "ch09.challenge.halfField",
+        "type": "radius",
+        "params": {
+          "fieldGauss": 7500,
+          "megaElectronVoltsPerC": 22.5
+        },
+        "radiusCm": 10,
+        "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+        "grade": "documented"
+      },
+      {
+        "id": "weak-field",
+        "key": "ch09.challenge.weakField",
+        "type": "radius",
+        "params": {
+          "fieldGauss": 2000,
+          "megaElectronVoltsPerC": 63
+        },
+        "radiusCm": 105,
+        "source": "Blackett & Occhialini, Proc. R. Soc. A 139, 699-726 (1933)",
+        "grade": "documented"
+      },
+      {
+        "id": "same-curvature",
+        "key": "ch09.challenge.sameCurvature",
+        "type": "match",
+        "params": {
+          "fieldGauss": 15000,
+          "radiusCm": 14
+        },
+        "electronKineticMeV": 62.4,
+        "protonKineticMeV": 2.11,
+        "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+        "grade": "documented"
+      }
+    ]
+  },
+  "then": [
+    {
+      "id": "electron",
+      "key": "ch09.then.electron",
+      "hypothesis": "electron",
+      "source": "Anderson, Phys. Rev. 41, 405-421 (1932)",
+      "grade": "documented"
+    },
+    {
+      "id": "positive",
+      "key": "ch09.then.positive",
+      "hypothesis": "positive",
+      "source": "Anderson, Science 76, 238-239 (1932)",
+      "grade": "documented"
+    },
+    {
+      "id": "proton",
+      "key": "ch09.then.proton",
+      "hypothesis": "proton",
+      "source": "Anderson, Phys. Rev. 41, 405-421 (1932); Anderson, Engineering & Science, 13-14 (1982)",
+      "grade": "documented"
+    }
+  ],
+  "openProblem": {
+    "key": "ch09.openProblem",
+    "source": "Anderson, Phys. Rev. 43, 491-494 (1933); Blackett & Occhialini, Proc. R. Soc. A 139, 699-726 (1933)",
+    "grade": "documented",
+    "view": "then",
+    "note": "early 1933: why positive electrons had never been seen; fragments of nuclei (Anderson p. 494) or Dirac's holes (Blackett and Occhialini); the exact mass (Anderson: less than twenty electron masses)"
+  },
+  "nextQuestion": {
+    "key": "ch09.nextQuestion",
+    "source": "Einstein, Podolsky & Rosen, Phys. Rev. 47, 777-780 (1935)",
+    "grade": "documented"
+  },
+  "formulas": [
+    {
+      "id": "radius",
+      "text": "r = p/(eB)",
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+      "grade": "documented",
+      "note": "radius of the track in the field B; p relativistic momentum; Hrho = pc/e, the article's «volts» = Hrho x 300"
+    }
+  ]
+}

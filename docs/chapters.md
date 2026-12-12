@@ -176,10 +176,12 @@ recalls...").
   charge to an electron. We may call such a particle an anti-electron". Sources: Proc. R. Soc. A 126, 360 and
   133, 60 (passage read). **Documented.**
 - The photo of 2 August 1932: it enters at 63 million volts, crosses 6 mm of lead, exits at 23. After the plate it
-  curves more, so it was going that way and the charge is positive. Source: caption in Phys. Rev. 43, 491.
+  curves more, so it was going that way and the charge is positive. Source: caption in Phys. Rev. 43, 492.
   **Documented.**
-- The name: in the 1933 article "These particles will be called positrons", and for symmetry he proposes
-  "negatron" for the electron. The first stuck, the second did not. Source: Phys. Rev. 43, 491. **Documented.**
+- The name: "These particles will be called positrons" is in the abstract of the 1933 article, signed by the
+  Editor (p. 491); in the text Anderson contracts "positive electron" to "positron" and for symmetry proposes
+  "negatron" for the electron (p. 493). The first stuck, the second did not. Source: Phys. Rev. 43, 491-494.
+  **Documented.**
 
 ### 10. Entanglement
 - The news came out before the article: the New York Times of 4 May 1935 ran "Einstein Attacks Quantum Theory";
