@@ -348,6 +348,7 @@ layers:
           - { path: src/chapters/loader.js, optional: true }
           - { path: data/chapters/ch01.json, optional: true }
           - { path: data/chapters/ch02.json, optional: true }
+          - { path: data/chapters/ch03.json, optional: true }
       - id: chi-rivede
         type: decision
         label: Chi rivede fisica
