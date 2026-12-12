@@ -15,7 +15,7 @@ import { EXPLORE_PITCH, EXPLORE_YAW, exploreOffsetY, exploreScale } from '../exp
 
 const TUBE = Object.freeze({ radius: 0.5, length: 1.6, segments: 64 });
 const DISC = Object.freeze({ radius: 0.35, x: 0.5 });
-const BEAM = Object.freeze({ from: -1.5, to: 0.1, height: 0.16, depth: 0.01 });
+const BEAM = Object.freeze({ from: -1.5, to: DISC.x, height: 0.16, depth: 0.01 });
 const TUBE_OPACITY = 0.3;
 
 function buildTube(track) {
