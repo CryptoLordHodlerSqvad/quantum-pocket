@@ -106,7 +106,7 @@ test('a saved file brings the stage back after the storage is cleared', async ({
 
   await chooseFile(page, file);
   await expect(page.locator('#progress-confirm')).toBeVisible();
-  await tapInSheet(page, '#progress-replace');
+  await Promise.all([page.waitForEvent('load'), tapInSheet(page, '#progress-replace')]);
   await waitForGame(page);
   await expectScreen(page, 'chapter');
   await expectStage(page, 'bench');
