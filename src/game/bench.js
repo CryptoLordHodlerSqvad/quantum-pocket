@@ -25,8 +25,8 @@ export function slotOf(bench, id) {
   return Object.keys(bench).find((slot) => bench[slot] === id) ?? null;
 }
 
-export function isReady(bench) {
-  return Boolean(bench.source && bench.detector);
+export function isReady(bench, places = ['source', 'detector']) {
+  return places.every((slot) => Boolean(bench[slot]));
 }
 
 export function restoreBench(value, instruments) {
