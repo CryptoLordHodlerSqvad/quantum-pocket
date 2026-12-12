@@ -2,7 +2,7 @@ import { element } from './chapter-views.js';
 import { sourcedEntry, note } from './sourced-entry.js';
 import { moreButton } from './more.js';
 import { celsius } from '../chapters/ch01.js';
-import { formatTimes } from './predict-axis.js';
+import { formatTimes, GUESS_DECIMALS } from './predict-axis.js';
 
 export function historyView({ doc, t, chapter, prediction, depth }) {
   const view = element(doc, 'div');
@@ -35,7 +35,7 @@ function predictionMarkNote(doc, t, chapter, prediction) {
   node.textContent = t('chapter.predictionMark', {
     params: {
       temperature: Math.round(celsius(chapter.prediction.axis.temperature)),
-      value: formatTimes(doc.documentElement.lang, prediction, 2),
+      value: formatTimes(doc.documentElement.lang, prediction, GUESS_DECIMALS),
       reference: Math.round(celsius(chapter.experiment.reference)),
     },
   });

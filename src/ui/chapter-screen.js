@@ -1,4 +1,4 @@
-import { element, button, readView, hypothesesView, predictView, hypothesisOf, ghostOf } from './chapter-views.js';
+import { element, button, readView, hypothesesView, predictView, hypothesisOf, ghostOf, restoredPrediction } from './chapter-views.js';
 import { createChapterHeader } from './chapter-header.js';
 import { historyView } from './chapter-history.js';
 import { createRun } from './chapter-run.js';
@@ -148,7 +148,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       stage = snapshot ? resumeStage(snapshot.stage) : 'read';
       finished = snapshot !== null && isFinished(snapshot);
       hypothesis = snapshot?.hypothesis ?? null;
-      prediction = stage === 'explore' || stage === 'history' ? (snapshot?.prediction ?? null) : null;
+      prediction = stage === 'explore' || stage === 'history' ? restoredPrediction(chapter, snapshot?.prediction ?? null) : null;
       pushed = 0;
       restarting = false;
       tried.splice(0, tried.length, ...(snapshot?.tried ?? []));
