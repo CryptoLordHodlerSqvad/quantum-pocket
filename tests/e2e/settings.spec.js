@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { assembleBench } from './helpers/bench.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
+import { chapterAction } from './helpers/journey.js';
 import {
   expectNoConsoleErrors,
   expectTargetsAtLeast,
@@ -113,7 +114,7 @@ test('changing language from the shell stays on the shell', async ({ page }) => 
   await expectScreen(page, 'shell');
   await expect(page.locator('html')).toHaveAttribute('lang', other);
   await expect(page.locator('#lang-toggle')).toHaveAttribute('lang', lang);
-  await expect(page.locator('#main-action')).toHaveText(readI18n('ui', other)['action.start']);
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(readI18n('ui', other), 'action.start', 1900));
   expectNoConsoleErrors(errors);
 });
 

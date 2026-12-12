@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectStage } from './helpers/explore.js';
+import { chapterAction } from './helpers/journey.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { PROGRESS_KEY } from '../../src/state/progress.js';
 
@@ -48,7 +49,7 @@ test('a finished chapter stays finished after a visit to explore', async ({ page
   await page.tap('#chapter-back');
   await expect.poll(async () => (await gameState(page)).screen).toBe('shell');
   await expect(page.locator('#chapter-entry')).toHaveAttribute('data-status', 'done');
-  await expect(page.locator('#main-action')).toHaveText(dictionary['action.explore']);
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.explore', 1900));
 
   const { chapter, snapshot } = await storedProgress(page);
   expect(chapter).toBe('ch01');
@@ -75,7 +76,7 @@ test('play again restarts from the first stage and the home shows the replay', a
   await page.tap('#chapter-back');
   await expect.poll(async () => (await gameState(page)).screen).toBe('shell');
   await expect(page.locator('#chapter-entry')).toHaveAttribute('data-status', 'again');
-  await expect(page.locator('#main-action')).toHaveText(dictionary['action.resume']);
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.resume', 1900));
   await expect(page.locator('#chapter-entry .timeline-step.done')).toHaveCount(3);
 
   await page.reload();
