@@ -8,6 +8,10 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+### Added
+
+- Engines for chapters 2 and 6: photoelectric effect (maximum energy, threshold, Millikan's line of slope h/e, Poisson emission times with no charging delay) and Compton scattering (shift (h/mc)(1 − cos θ), mass as a parameter) (#129).
+
 ### Changed
 
 - Chapter 1 hypotheses: the explorer cards of Wien and Planck name the far infrared instead of «that wavelength» (nothing before it on screen), and Wien no longer implies a temperature threshold; the hypothesis and choice thumbnails name their axes, Light and Temperature, inside the same 320×120 drawing (the card below does not move), still hidden from screen readers since the card text describes the shape (#285).
