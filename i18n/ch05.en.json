@@ -1,0 +1,162 @@
+{
+  "ch05.title": "Frankfurt, 1922: two silver traces",
+  "ch05.intro": {
+    "explorer": "Since 1916 quantum theory says that an atom in a magnetic field can point in only a few directions. Many think it is a rule for calculating. Stern wants to see it with silver atoms.",
+    "enthusiast": "In 1916 Sommerfeld and Debye write that an atom in a magnetic field can be oriented in only a few directions: they call it space quantization. Many physicists take it for a calculating device. In 1921 Stern proposes to put it to the test: a beam of silver atoms through a magnetic field that changes from one point to another.",
+    "researcher": "In 1916 Sommerfeld and, independently, Debye extend Bohr's rules to the orientation of the orbit: in a magnetic field the angular momentum can have only certain projections along the field. For many it is a symbolic expression, not a physical thing. In 1921 Stern proposes a direct test: a beam of silver atoms in an inhomogeneous field. Each atom is a small magnet, and the force that moves it depends on its orientation. If the directions are few, few traces will reach the plate."
+  },
+  "ch05.problem": "Can an atom in a magnetic field point any which way?",
+  "ch05.instrument.oven": "Silver oven with slits",
+  "ch05.instrument.magnet": "Knife-edge magnet",
+  "ch05.instrument.plate": "Glass plate",
+  "ch05.instrument.flatPoles": "Flat-pole magnet",
+  "ch05.instrument.zincScreen": "Zinc sulphide screen",
+  "ch05.hint.flatPoles": {
+    "explorer": "A field that is the same everywhere turns a small magnet but does not push it. To move it you need a field that changes from one point to another.",
+    "enthusiast": "Between two flat poles the field is almost the same everywhere: the magnetic atom turns, but no force moves it. You need a field stronger on one side, as near a knife-edge pole.",
+    "researcher": "In a uniform field a magnetic moment feels only a torque, no net force: the force depends on how the field varies in space. To deflect the beam you need a strong gradient along the field, like the one near a knife-edge pole."
+  },
+  "ch05.hint.zincScreen": {
+    "explorer": "A silver atom is slow and carries very little energy: it makes no flash on the screen. The atoms must be collected on something where they stop.",
+    "enthusiast": "Rutherford's screen lights up with alphas, which carry millions of times more energy. A silver atom from an oven lights up nothing: it has to be collected on a cold surface.",
+    "researcher": "A silver atom at a few hundred metres per second has a few tenths of an electronvolt, millions of times less than an alpha particle: no scintillation. Gerlach and Stern let the atoms condense on a glass plate and then make the deposit visible."
+  },
+  "ch05.hypothesis.classical": {
+    "explorer": "Classical physics: each atom leaves the oven pointing at random. The field only makes it turn around the field's direction. The plate will show one continuous band, with no gaps.",
+    "enthusiast": "Stern writes down the classical expectation in order to test it: the atoms leave the oven pointing at random, and the field only makes them turn around its direction without changing the angle. Each angle gives a different push: a continuous band on the plate.",
+    "researcher": "The classical expectation, as Stern writes it in 1921: the atoms leave pointing in every direction and the field, by Larmor's theorem, only makes them precess around its own direction, without changing the angle. The force is {formula}, and the cosine takes every value: the beam broadens into a continuous band, without splitting."
+  },
+  "ch05.hypothesis.bohr": {
+    "explorer": "From Bohr's model: the atom can point only two ways, along the field or against it. Half the atoms go up, half go down. Two traces on the plate, nothing in between.",
+    "enthusiast": "From Bohr's model Stern derives that the orbit of silver's outer electron can take only two orientations, with the field or against it. The perpendicular direction is excluded by Bohr's theory. So the beam splits into two separate traces.",
+    "researcher": "With the space quantization of Sommerfeld and Debye, Stern derives from Bohr's model that the magnetic moment of silver, one magneton, has only two projections on the field: parallel or opposed. The perpendicular orientation is excluded by Bohr's theory. The force is {formula}: two separate beams, no atom in the middle."
+  },
+  "ch05.choice.band": "One continuous band",
+  "ch05.choice.two": "Two separate traces",
+  "ch05.choice.unknown": "I don't know",
+  "ch05.predict.axis": {
+    "explorer": "The beam runs along the magnet for {length} centimetres. How wide does it get on the plate, in millimetres?",
+    "enthusiast": "The atoms pass beside the knife edge for {length} centimetres, then hit the glass. How far apart will the outer edges of the trace be, in millimetres?",
+    "researcher": "The atoms run along the knife edge for {length} centimetres and condense on the glass at the end of the magnet. Estimate the distance between the outer edges of the trace at its widest point, in millimetres."
+  },
+  "ch05.anecdote.nonsense": {
+    "explorer": "Stern tells that in 1919 he heard about space quantization at a seminar. It seemed nonsense to him, and he decided to test it.",
+    "enthusiast": "Stern recalls, in an interview of 1961: at a seminar in 1919 he hears about space quantization. He finds it nonsense, and for that very reason decides to put it to the test.",
+    "researcher": "Stern recalls, in a Zurich interview in 1961: in 1919, at a seminar, he hears of space quantization and judges it nonsense. He does not argue about it: he decides to measure it."
+  },
+  "ch05.anecdote.warmBed": {
+    "explorer": "Stern recalls: one morning it was too cold to get up. He stayed in bed thinking, and the idea of the experiment came to him.",
+    "enthusiast": "Stern recalls, as Herschbach tells it: one morning it was too cold to get up, so he lay in bed thinking. There the idea came to him of sending a silver beam through a magnetic field.",
+    "researcher": "Stern recalls, in words Herschbach puts in the first person, not a quotation: on a morning too cold to get up, he lay in bed thinking and had the idea of the silver beam in the inhomogeneous field."
+  },
+  "ch05.anecdote.einsteinMagnet": {
+    "explorer": "The magnet was paid for by the institute Einstein directed. The article thanks him.",
+    "enthusiast": "The magnet was bought with funds of the Kaiser Wilhelm Institute for Physics, directed by Einstein. At the end of the article Gerlach and Stern thank the director, Mr Einstein.",
+    "researcher": "Gerlach asks the Kaiser Wilhelm Institute for Physics, directed by Einstein, for the money for the magnet in the summer of 1921; in December the approval arrives. The 1922 article closes by thanking the director, A. Einstein."
+  },
+  "ch05.anecdote.goldman": {
+    "explorer": "Born recalls: with the inflation the money was not enough. He wrote to a New York banker, Henry Goldman, who sent a cheque for a few hundred dollars.",
+    "enthusiast": "Born recalls: in Germany inflation was eating the laboratory's funds. Born gives paid lectures on relativity, and through a friend he reaches Henry Goldman, one of the founders of Goldman Sachs, who sends a cheque for a few hundred dollars.",
+    "researcher": "Born recalls, in his autobiography: with the German inflation the money for the experiment runs out. Born gives paid lectures on relativity and asks, half in jest, a friend leaving for New York; the friend finds him the address of Henry Goldman, one of the founders of Goldman Sachs, who sends a cheque for some hundreds of dollars."
+  },
+  "ch05.anecdote.cigar": {
+    "explorer": "Stern recalls: nothing could be seen on the plate. He smoked cheap cigars full of sulphur; he bent over the plate and the beam's trace turned black.",
+    "enthusiast": "Stern recalls: the silver trace was too thin to see. On an assistant's salary he smoked bad cigars, rich in sulphur, and the silver turned into black silver sulphide. In 2003 Friedrich and Herschbach redid it: cigar smoke works.",
+    "researcher": "Stern recalls, in the account told by Herschbach: the deposit was invisible; Stern, who as an assistant could afford only cheap cigars rich in sulphur, bent over the plate and the trace darkened like a developed film. In 2003 Friedrich and Herschbach tried it: breath alone is not enough, cigar smoke blackens the silver within minutes."
+  },
+  "ch05.anecdote.alone": {
+    "explorer": "In October 1921 Stern goes to teach in Rostock. Gerlach does the last experiments alone, in Frankfurt.",
+    "enthusiast": "A note in the article says it plainly: the final experiments were done by one of us alone, Gerlach. From the autumn of 1921 Stern was teaching in Rostock.",
+    "researcher": "In note five of the article: the final experiments had to be performed by one of us alone, G. Stern had moved to Rostock in October 1921; the article is signed from Frankfurt and Rostock, February 1922."
+  },
+  "ch05.anecdote.telegram": {
+    "explorer": "Stern recalls Gerlach's telegram, after the two traces: Bohr is right after all.",
+    "enthusiast": "Stern recalls that Gerlach, as soon as he saw the two traces, sent him a telegram of a few words: Bohr is right after all. At first Stern did not believe in space quantization.",
+    "researcher": "Stern recalls, many years later, Gerlach's telegram: Bohr is right after all. It is a memory: the telegram's text is not preserved in the sources read, and the accounts of those days do not agree."
+  },
+  "ch05.anecdote.postcard": {
+    "explorer": "Gerlach sends Bohr a postcard with the two photos, without the field and with it. He writes: we congratulate you on the confirmation of your theory.",
+    "enthusiast": "In February 1922 Gerlach mails Bohr a postcard with two photographs: the trace without field, a single one, and the one with field, split in two. The text, translated: we congratulate you on the confirmation of your theory.",
+    "researcher": "In February 1922 Gerlach writes to Bohr on a postcard with the two photographs, without and with field: the experimental proof of space quantization, and we congratulate you on the confirmation of your theory. Bohr replies asking whether the atoms are only parallel or opposed to the field, never perpendicular."
+  },
+  "ch05.anecdote.hundredYears": {
+    "explorer": "Einstein finds the experiment wonderful, but cannot see how the atoms line up so fast. It would take more than {years} years.",
+    "enthusiast": "Einstein writes to Born that it is the most interesting experiment of the moment. With Ehrenfest he tries to understand how the atoms take the right orientation without collisions: by radiating, it would take more than {years} years.",
+    "researcher": "Einstein to Born, May 1922: the most interesting experiment of the moment. With Ehrenfest he looks for the mechanism that lines the atoms up along the field without collisions and does not find it: by radiation it would take more than {years} years. The alignment stays without a classical explanation."
+  },
+  "ch05.anecdote.notUnderstood": {
+    "explorer": "Stern recalls: facing the result, he understood nothing. A new theory was needed.",
+    "enthusiast": "Stern recalls, in 1961: with the result of the experiment I really did not understand anything. It needed the new quantum mechanics and the magnetic electron.",
+    "researcher": "Stern recalls, in Zurich in 1961: with the outcome of the experiment he understood nothing; to explain it you needed not only the new quantum theory but also the magnetic electron. The two traces of 1922 were right for a reason that in 1922 did not exist."
+  },
+  "ch05.history.article": {
+    "explorer": "In March 1922 Gerlach and Stern send off the article: two separate traces, no atom in between.",
+    "enthusiast": "In March 1922 the Zeitschrift für Physik receives the article: after {hours} hours of beam, the plate shows two distinct traces and no undeflected atom. For the two authors it is direct proof of space quantization.",
+    "researcher": "The Zeitschrift für Physik receives it on the first of March 1922. After {hours} hours of exposure the deposit has two traces that open and close like lips; in the middle no undeflected atom. The atoms attracted towards the knife edge are deflected a little more, because they pass where the field changes most. The authors: direct experimental proof of space quantization."
+  },
+  "ch05.history.magneton": {
+    "explorer": "In the second article they measure how magnetic a silver atom is: one magneton, the value of Bohr's model.",
+    "enthusiast": "In the second article, in the same volume, Gerlach and Stern derive from the deflection the magnetic moment of silver: one Bohr magneton, within {percent} per cent. In 1922 they attribute it to the orbit of the outer electron.",
+    "researcher": "In the second article, Zeitschrift für Physik volume nine, Gerlach and Stern derive the magnetic moment of the silver atom: one Bohr magneton within about {percent} per cent. In 1922 it is read as the moment of the outer electron's orbit, Bohr's reading."
+  },
+  "ch05.history.reading1927": {
+    "explorer": "Only in 1927 does it become clear where the two traces really come from: from a property of the electron itself, spin.",
+    "enthusiast": "Today we know that silver has no orbital moment: the two traces come from the electron's spin. This reading appears only in 1927, with Fraser. The 1922 result was right for the wrong reason.",
+    "researcher": "Today: in the ground state of silver the orbital moment is zero. The two traces come from the spin of the outer electron, which has only two values and a magnetic moment that, by chance, is again about one magneton. Fraser writes it in 1927 for silver, hydrogen and sodium. The 1922 result was right for a reason that in 1922 did not exist."
+  },
+  "ch05.hint.classical": {
+    "explorer": "Look at the plate: there is no full band, there are two traces with nothing between them. Atoms pointing at random would fill the middle too.",
+    "enthusiast": "On the plate two separate traces, and no atom in the middle. If every orientation were possible, many atoms would pass almost straight and the band would be continuous.",
+    "researcher": "The deposit has two separate traces and no undeflected atom. With continuous orientations the cosine takes every value between minus one and plus one: there would be atoms at every deflection, the middle included. Only two directions are allowed."
+  },
+  "ch05.wonder": {
+    "explorer": "Every atom lands up or down, never in between. There is no band: there are two traces. An atom's orientation in the field has only two values.",
+    "enthusiast": "Every silver atom ends up in one of the two traces, never between them. The continuous band of classical physics does not form. The orientation in the field is not free: it has only two values.",
+    "researcher": "Every atom ends up in one of the two traces: none in the middle, none between them. The continuous band expected classically does not form. The projection of the magnetic moment on the field has only two values, as space quantization required; why two, will be understood only after 1925."
+  },
+  "ch05.ladder.point": {
+    "explorer": "Think back to the plate: was there a full band or two traces with nothing between? Look for the card with the same shape.",
+    "enthusiast": "A continuous band and two separate traces are easy to tell apart: between the traces there is no silver. Look for the card that leaves the middle empty.",
+    "researcher": "A prediction with continuous orientations fills the middle; one with only two projections leaves it empty. Compare the shape of the deposit."
+  },
+  "ch05.ladder.idle": {
+    "explorer": "Look at the drawings under the cards: a band or two traces?",
+    "enthusiast": "One drawing is a full band, the other two traces: which do you expect?",
+    "researcher": "Continuous band or two separate traces: which do you expect?"
+  },
+  "ch05.ladder.askName": "Gerlach",
+  "ch05.ladder.ask": {
+    "explorer": "You need a beam of silver atoms from an oven, a magnetic field that changes a lot from point to point, and a glass where the atoms stop.",
+    "enthusiast": "The beam leaves a silver oven and passes through narrow slits. Then it runs beside a magnetic knife edge, where the field changes a lot, and condenses on a glass plate.",
+    "researcher": "A silver beam from an oven, collimated by two platinum diaphragms; a magnet with a knife-edge pole, because a strong gradient is needed; a glass plate at the end of the knife edge, on which the atoms condense."
+  },
+  "ch05.ladder.askBy": "Gerlach, 1922",
+  "ch05.depthSample": {
+    "explorer": "A silver atom in a magnetic field goes only up or down.",
+    "enthusiast": "The silver beam splits into two traces: no atoms in between.",
+    "researcher": "The projection of the magnetic moment on the field has only two values, and the beam splits."
+  },
+  "ch05.then.classical": "In 1921 the classical expectation was a continuous band.",
+  "ch05.then.bohr": "In 1922 Gerlach and Stern saw two traces, as Bohr required.",
+  "ch05.nextQuestion": "Does light hitting an electron bounce like a particle?",
+  "ch05.openProblem": {
+    "explorer": "Why do the atoms line up with the field so fast? And why did the theory exclude the sideways direction? Nobody knows yet.",
+    "enthusiast": "Questions remain open. Nobody knows how the atoms find the right orientation without collisions: Einstein and Ehrenfest find no mechanism. Bohr excluded the direction perpendicular to the field, others did not, and he himself asks for confirmation. And space quantization does not explain the anomalous Zeeman effect.",
+    "researcher": "Three open problems in 1922. How do the atoms line up with the field without collisions? Einstein and Ehrenfest find no mechanism. Why is the perpendicular direction missing? Bohr's theory excluded it, others allowed it, and Bohr himself asks Gerlach whether the atoms are only parallel or opposed. And the anomalous Zeeman effect, lines split in a magnetic field in a strange way, stays unexplained: Landé and Heisenberg use half integers without knowing where they come from."
+  },
+  "ch05.epilogue": {
+    "explorer": "In 1925 Pauli gives the electron a fourth number, with two values. Uhlenbeck and Goudsmit read it as an angular momentum of the electron, today called spin. Only in 1927 does someone link it to the two silver traces.",
+    "enthusiast": "In 1925 Pauli proposes a fourth quantum number, with only two values, and the exclusion principle: two electrons cannot be in the same state. The same year Uhlenbeck and Goudsmit say that this number is an angular momentum of the electron itself: spin. Only in 1927 does someone write that the two silver traces come from it.",
+    "researcher": "Epilogue, today. In 1925 Pauli introduces a fourth quantum number with two values and the exclusion principle. A few months later Uhlenbeck and Goudsmit read it as an angular momentum of the electron itself, half of Bohr's unit: spin. It is not a little ball turning, and they knew it: its surface would exceed the speed of light. In 1927 Fraser links spin to the two silver traces, which in 1922 were read as orbits: in 1922 they proved space quantization."
+  },
+  "ch05.explore.explain": {
+    "explorer": "Today: put two magnets one after the other. Keep only the atoms that went up, then turn the second magnet and see where they go.",
+    "enthusiast": "Today we can do more: keep only the beam that went up and send it into a second magnet. Turning the second magnet sideways, half go one way and half the other.",
+    "researcher": "A present-day experiment, not one of 1922: magnets in sequence. A beam selected up along z, sent into a magnet along x, splits in half; then selected up along x and sent back along z, it splits in half again. A beam chosen along x is no longer a beam chosen along z."
+  },
+  "ch05.explore.magnet.z": "Vertical magnet",
+  "ch05.explore.magnet.x": "Horizontal magnet",
+  "ch05.challenge.zThenZ": "Send the up atoms into the same magnet.",
+  "ch05.challenge.zThenX": "Send the up atoms into a sideways magnet.",
+  "ch05.challenge.zxz": "Go back to the vertical magnet after the sideways one."
+}

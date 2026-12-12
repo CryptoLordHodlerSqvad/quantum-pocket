@@ -1,0 +1,365 @@
+{
+  "id": "ch05",
+  "year": 1922,
+  "engine": "qubit",
+  "title": {
+    "key": "ch05.title",
+    "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch05.intro",
+    "source": "Stern, Z. Phys. 7, 249-253 (1921); Sommerfeld, Phys. Z. 17, 491-507 (1916); Debye, Phys. Z. 17, 507-512 (1916)",
+    "grade": "documented",
+    "view": "then",
+    "note": "space quantization (Richtungsquantelung) of Sommerfeld and Debye 1916, metadata via Schmidt-Boecking et al., Eur. Phys. J. H 41, 327-364 (2016); Stern's 1921 proposal to test it with a beam of silver atoms, p. 250 quoted verbatim in SB16 note 5; Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003) p. 54-55"
+  },
+  "problem": {
+    "key": "ch05.problem",
+    "source": "Stern, Z. Phys. 7, 249-253 (1921)",
+    "grade": "documented",
+    "view": "then",
+    "note": "p. 250: classically the field only makes the atoms precess around its direction (Larmor), the angle is unchanged; quantum theory allows only a few directions"
+  },
+  "instruments": [
+    {
+      "id": "silver-oven",
+      "slot": "source",
+      "key": "ch05.instrument.oven",
+      "right": true,
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+      "grade": "documented",
+      "note": "electrically heated chamotte oven with a steel insert, hole of 1 mm^2; two platinum diaphragms, the second a slit 0.8 mm long and 0.03-0.04 mm wide, 3.3 cm after the first (English translation by M. Bauer, arXiv:2301.11343, p. 2); about 1000 C from Friedrich & Herschbach 2003 p. 56"
+    },
+    {
+      "id": "knife-edge-magnet",
+      "slot": "sample",
+      "key": "ch05.instrument.magnet",
+      "right": true,
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+      "grade": "documented",
+      "note": "one pole a knife edge (Schneide), the other a groove; the beam runs along the edge for 3.5 cm (tr. p. 2); gradient about 10 T/cm and field about 0.1 T from Friedrich & Herschbach 2003 p. 56, not measured in this article (tr. p. 5)"
+    },
+    {
+      "id": "glass-plate",
+      "slot": "detector",
+      "key": "ch05.instrument.plate",
+      "right": true,
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+      "grade": "documented",
+      "note": "the silver condenses on a glass plate at the end of the knife edge, no free flight after the magnet; after 8 hours the deposit is so thin it has to be developed (tr. p. 2-3)"
+    },
+    {
+      "id": "flat-pole-magnet",
+      "slot": "sample",
+      "key": "ch05.instrument.flatPoles",
+      "right": false,
+      "hint": "ch05.hint.flatPoles",
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+      "grade": "documented",
+      "note": "the article needs an inhomogeneous field; that a uniform field gives a torque and no net force (F = grad(mu.B)) is the reviewer's statement of standard physics, not attributed to a text"
+    },
+    {
+      "id": "zinc-sulphide-screen",
+      "slot": "detector",
+      "key": "ch05.instrument.zincScreen",
+      "right": false,
+      "hint": "ch05.hint.zincScreen",
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+      "grade": "documented",
+      "note": "the detector of chapter 3; a silver atom at 543 m/s carries 0.165 eV against several MeV of an alpha particle (reviewer's computation, standard physics): no flash. The article collects the atoms on glass"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "classical",
+      "key": "ch05.hypothesis.classical",
+      "person": "Larmor, as Stern stated it",
+      "year": 1921,
+      "formula": "classical",
+      "source": "Stern, Z. Phys. 7, 249-253 (1921)",
+      "grade": "documented",
+      "view": "then",
+      "note": "nobody held it in 1921 as a thesis on this experiment: Stern writes the classical expectation on p. 250 (precession around the field, angle unchanged) in order to test it, as Bohr did with the spiral in chapter 4. Atoms oriented at random give a continuous band (Friedrich & Herschbach 2003 p. 55: «would only broaden (but not split) the beam»). Uniform only for one speed: with Maxwell's speeds the band is densest in the middle"
+    },
+    {
+      "id": "bohr",
+      "key": "ch05.hypothesis.bohr",
+      "person": "Otto Stern, from Bohr's model",
+      "year": 1921,
+      "formula": "bohr",
+      "source": "Stern, Z. Phys. 7, 249-253 (1921); Sommerfeld, Phys. Z. 17, 491-507 (1916); Debye, Phys. Z. 17, 507-512 (1916)",
+      "grade": "documented",
+      "view": "then",
+      "note": "space quantization of Sommerfeld and Debye 1916; the prediction of two beams only is Stern's 1921, from Bohr's model: projection of the orbital angular momentum limited to plus or minus h/2pi (Friedrich & Herschbach 2003 p. 55). The orientation perpendicular to the field was excluded by Bohr's theory; the reason is not read, Sommerfeld's position unclear (SB16 p. 14). Never «m = 0» or «spin» in then texts. Right for the wrong reason: silver has zero orbital moment, the two traces are spin (1927)"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "band",
+        "key": "ch05.choice.band",
+        "hypothesis": "classical"
+      },
+      {
+        "id": "two",
+        "key": "ch05.choice.two",
+        "hypothesis": "bohr"
+      },
+      {
+        "id": "unknown",
+        "key": "ch05.choice.unknown",
+        "hypothesis": null
+      }
+    ],
+    "axis": {
+      "key": "ch05.predict.axis",
+      "quantity": "traceSeparationMm",
+      "min": 0,
+      "max": 0.5,
+      "start": 0.1,
+      "steps": {
+        "enthusiast": 0.02,
+        "researcher": 0.01
+      },
+      "params": {
+        "length": 3.5
+      },
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922), fig. 5: outer edges b = 0.20 mm, inner edges a = 0.11 mm, at the widest point. The axis does not separate the hypotheses (the classical band reaches the same maximum if the atom carries one magneton): it separates the shape. Engine: delta z = mu_B G L^2 / (m v^2), G = 1000 T/m, L = 0.035 m, m(Ag) = 1.791e-25 kg: 0.146 mm at 660 m/s, 0.215 mm at 543 m/s. Values computed by Ymir, 12/12/2026"
+    }
+  },
+  "experiment": {
+    "ovenCelsius": 1000,
+    "magnetLengthCm": 3.5,
+    "gradientTeslaPerCm": 10,
+    "fieldTesla": 0.1,
+    "exposureHours": 8,
+    "traceLengthMm": 1.1,
+    "innerEdgesMm": 0.11,
+    "outerEdgesMm": 0.2,
+    "speedMetresPerSecond": 660,
+    "silverMassKg": 1.791e-25,
+    "bohrMagnetonJoulePerTesla": 9.274e-24,
+    "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+    "grade": "documented",
+    "note": "read in Bauer's English translation, arXiv:2301.11343: length 1.1 mm, a = 0.11, b = 0.20 mm (fig. 5, tr. p. 4), 8 hours, vacuum 1e-5 mm Hg, no undeflected atoms, attraction slightly stronger than repulsion, deflected bands wider than the undeflected image because of the speed distribution (tr. p. 4-5). The two traces close at the ends like lips (the field falls away from the edge, SB16 fig. 4): not two parallel lines. Oven 1000 C, gradient 10 T/cm, field 0.1 T from Friedrich & Herschbach 2003 p. 56; 660 m/s is Stern's 1920 speed for silver (FH03 p. 54). A uniform classical band holds only for one speed (#48)"
+  },
+  "anecdotes": [
+    {
+      "id": "nonsense",
+      "key": "ch05.anecdote.nonsense",
+      "source": "Schmidt-Boecking et al., Eur. Phys. J. H 41, 327-364 (2016)",
+      "grade": "told",
+      "note": "p. 11, from Stern's Zurich interview of 1961 (Jost, Fierz): he heard of space quantization at a seminar in 1919, thought it nonsense and decided to test it",
+      "at": "read"
+    },
+    {
+      "id": "warm-bed",
+      "key": "ch05.anecdote.warmBed",
+      "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003)",
+      "grade": "told",
+      "note": "p. 55, note 7: Herschbach, Angew. Chem. Int. Ed. Engl. 26, 1225 (1987), «recollections cast in a first-person voice», not quotations",
+      "at": "read"
+    },
+    {
+      "id": "einstein-magnet",
+      "key": "ch05.anecdote.einsteinMagnet",
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+      "grade": "documented",
+      "note": "acknowledgement to the director, A. Einstein, of the Kaiser Wilhelm Institute for the magnet (tr. p. 5); Gerlach asked Einstein on 27 July 1921, approved 2 December 1921 (SB16 note 10, Collected Papers of Einstein vol. 12, 476-482)",
+      "at": "bench"
+    },
+    {
+      "id": "goldman",
+      "key": "ch05.anecdote.goldman",
+      "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003)",
+      "grade": "told",
+      "note": "p. 56, from Born, My Life (1978) p. 78: a cheque for some hundreds of dollars from Henry Goldman, a founder of Goldman Sachs, during the inflation; Born also gave paid lectures on relativity. Written as «Born recalls»",
+      "at": "bench"
+    },
+    {
+      "id": "cigar",
+      "key": "ch05.anecdote.cigar",
+      "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003)",
+      "grade": "told",
+      "note": "p. 56, recollection of Stern told by Herschbach (note 7), second hand. Redone in 2003 (pp. 57-58): breath alone does nothing, cigar smoke blackens the trace in seconds to minutes: an early episode, before the split (FH03 p. 56): the two traces are Gerlach's alone in February 1922. Stern recalls the breath; smoke is the 2003 conclusion and is said as such. Written as «Stern recalls»",
+      "at": "bench"
+    },
+    {
+      "id": "alone",
+      "key": "ch05.anecdote.alone",
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+      "grade": "documented",
+      "note": "note 5 of the article: «The final experiments had to be performed by one of us alone (G.)»; Stern had moved to Rostock in October 1921 (SB16 p. 12)",
+      "at": "history"
+    },
+    {
+      "id": "telegram",
+      "key": "ch05.anecdote.telegram",
+      "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003)",
+      "grade": "told",
+      "translation": true,
+      "note": "p. 56, note 11 (Segre, Biogr. Mem. Natl. Acad. Sci. 43, 215, 1973): «Stern recalled». The railway strike that kept Gerlach in the lab is a second-hand account (Estermann, Am. J. Phys. 43, 661, 1975) with a different version in SB16 p. 13: left out. The German form is not read: only the translation",
+      "at": "history"
+    },
+    {
+      "id": "postcard",
+      "key": "ch05.anecdote.postcard",
+      "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003)",
+      "grade": "documented",
+      "translation": true,
+      "note": "fig. 4, image AIP Emilio Segre Visual Archives: postcard of 8 February 1922 with the two photographs, without and with field; «Wir gratulieren zur Bestaetigung Ihrer Theorie!»; where the original is kept is not verified",
+      "at": "history"
+    },
+    {
+      "id": "einstein-hundred-years",
+      "key": "ch05.anecdote.hundredYears",
+      "params": {
+        "years": 100
+      },
+      "source": "Einstein & Ehrenfest, Z. Phys. 11, 31-34 (1922)",
+      "grade": "documented",
+      "note": "content via SB16 p. 8 and p. 14 (Einstein to Born, May 1922, Collected Papers vol. 13 doc. 190): no mechanism lines the atoms up; by radiation it would take more than 100 years",
+      "at": "history"
+    },
+    {
+      "id": "not-understood",
+      "key": "ch05.anecdote.notUnderstood",
+      "source": "Schmidt-Boecking et al., Eur. Phys. J. H 41, 327-364 (2016)",
+      "grade": "told",
+      "translation": true,
+      "note": "p. 15, Zurich interview of 1961: with the outcome he understood nothing; it needed the new quantum theory and the magnetic electron",
+      "at": "explore"
+    }
+  ],
+  "history": [
+    {
+      "id": "article",
+      "key": "ch05.history.article",
+      "params": {
+        "hours": 8
+      },
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+      "grade": "documented",
+      "view": "then",
+      "note": "received 1 March 1922, signed Frankfurt and Rostock, February 1922; two discrete beams, no undeflected atoms, «direct experimental evidence for space quantization» (tr. p. 4-5)"
+    },
+    {
+      "id": "magneton",
+      "key": "ch05.history.magneton",
+      "params": {
+        "percent": 10
+      },
+      "source": "Gerlach & Stern, Z. Phys. 9, 353-355 (1922)",
+      "grade": "documented",
+      "view": "then",
+      "note": "not read: content via Friedrich & Herschbach 2003 p. 57, one Bohr magneton within about 10 %; in 1922 attributed to the orbit of the outer electron; Compton had proposed a magnetic electron in 1921, unnoticed in Europe (SB16 p. 40)"
+    },
+    {
+      "id": "reading-1927",
+      "key": "ch05.history.reading1927",
+      "source": "Fraser, Proc. R. Soc. A 114, 212-221 (1927)",
+      "grade": "documented",
+      "view": "today",
+      "note": "metadata via Crossref; content via Friedrich & Herschbach 2003 p. 57, «the earliest attribution» of the two beams to spin they found: zero orbital moment for silver, hydrogen and sodium; spin one half with g about 2 gives again one magneton. Phipps & Taylor, Phys. Rev. 29, 309-320 (1927), hydrogen: metadata only, not cited in the text"
+    }
+  ],
+  "explore": {
+    "view": "today",
+    "magnets": [
+      {
+        "id": "z",
+        "key": "ch05.explore.magnet.z",
+        "angle": 0
+      },
+      {
+        "id": "x",
+        "key": "ch05.explore.magnet.x",
+        "angle": 90
+      }
+    ],
+    "source": "Feynman, Leighton & Sands, The Feynman Lectures on Physics III, ch. 5 (1965); Sakurai, Modern Quantum Mechanics, sec. 1.1 (1985)",
+    "grade": "documented",
+    "note": "a textbook experiment, not of 1922: magnets in sequence proposed by Heisenberg, Z. Phys. 43, 172 (1927) and Einstein (letter to Stern, January 1928); done in another form by Phipps & Stern, Z. Phys. 73, 185-191 (1932) and Frisch & Segre, Z. Phys. 80, 610-616 (1933), metadata via SB16 pp. 22-28. Qubit engine; golden stern_gerlach_x_after_z = 0.5. Researcher option: second magnet tilted by theta, P = cos^2(theta/2). Never «the x magnet erased the memory» or «disturbed the atom»",
+    "challenges": [
+      {
+        "id": "z-then-z",
+        "key": "ch05.challenge.zThenZ",
+        "type": "sequence",
+        "magnets": ["z", "z"],
+        "probability": 1,
+        "source": "Sakurai, Modern Quantum Mechanics, sec. 1.1 (1985)",
+        "grade": "documented"
+      },
+      {
+        "id": "z-then-x",
+        "key": "ch05.challenge.zThenX",
+        "type": "sequence",
+        "magnets": ["z", "x"],
+        "probability": 0.5,
+        "source": "Sakurai, Modern Quantum Mechanics, sec. 1.1 (1985)",
+        "grade": "documented"
+      },
+      {
+        "id": "z-x-z",
+        "key": "ch05.challenge.zxz",
+        "type": "sequence",
+        "magnets": ["z", "x", "z"],
+        "probability": 0.5,
+        "source": "Feynman, Leighton & Sands, The Feynman Lectures on Physics III, ch. 5 (1965)",
+        "grade": "documented"
+      }
+    ]
+  },
+  "then": [
+    {
+      "id": "classical",
+      "key": "ch05.then.classical",
+      "hypothesis": "classical",
+      "source": "Stern, Z. Phys. 7, 249-253 (1921)",
+      "grade": "documented"
+    },
+    {
+      "id": "bohr",
+      "key": "ch05.then.bohr",
+      "hypothesis": "bohr",
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+      "grade": "documented"
+    }
+  ],
+  "openProblem": {
+    "key": "ch05.openProblem",
+    "source": "Einstein & Ehrenfest, Z. Phys. 11, 31-34 (1922); Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+    "grade": "documented",
+    "view": "then",
+    "note": "how the atoms line up without collisions (Einstein & Ehrenfest, via SB16 p. 8); the orientation perpendicular to the field, excluded by Bohr and allowed by others, Bohr himself asks Gerlach (FH03 p. 57); space quantization did not explain the anomalous Zeeman effect (FH03 p. 54); Lande and Heisenberg used half integers with no physical origin (SB16 pp. 40-41)"
+  },
+  "epilogue": {
+    "key": "ch05.epilogue",
+    "source": "Pauli, Z. Phys. 31, 765-783 (1925); Uhlenbeck & Goudsmit, Naturwiss. 13, 953-954 (1925); Fraser, Proc. R. Soc. A 114, 212-221 (1927)",
+    "grade": "documented",
+    "view": "today",
+    "note": "text only, not playable. Pauli: a fourth quantum number with two values and exclusion; Uhlenbeck and Goudsmit, Leiden 17 October 1925: an angular momentum of the electron itself, h/4pi; they knew a spinning sphere would exceed the speed of light at its surface: no spinning top. Never «Stern and Gerlach discovered spin»"
+  },
+  "nextQuestion": {
+    "key": "ch05.nextQuestion",
+    "source": "Compton, Phys. Rev. 21, 483-502 (1923)",
+    "grade": "documented"
+  },
+  "formulas": [
+    {
+      "id": "classical",
+      "text": "F = μ·cos θ·∂B/∂z",
+      "source": "Stern, Z. Phys. 7, 249-253 (1921)",
+      "grade": "documented",
+      "note": "force on a magnetic moment mu at any angle theta to an inhomogeneous field; cos theta takes every value between -1 and +1"
+    },
+    {
+      "id": "bohr",
+      "text": "F = ±μ·∂B/∂z",
+      "source": "Stern, Z. Phys. 7, 249-253 (1921)",
+      "grade": "documented",
+      "note": "mu one magneton, only parallel or opposed to the field"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "ch05.title": "Francoforte, 1922: le due tracce d'argento",
+  "ch05.intro": {
+    "explorer": "Dal 1916 la teoria dei quanti dice che un atomo in un campo magnetico può puntare solo in poche direzioni. Molti pensano che sia una regola di calcolo. Stern vuole vederlo con gli atomi d'argento.",
+    "enthusiast": "Nel 1916 Sommerfeld e Debye scrivono che un atomo in un campo magnetico può orientarsi solo in poche direzioni: la chiamano quantizzazione spaziale. Molti fisici la prendono per un artificio di calcolo. Nel 1921 Stern propone di metterla alla prova: un fascio di atomi d'argento attraverso un campo magnetico che cambia da un punto all'altro.",
+    "researcher": "Nel 1916 Sommerfeld e, indipendentemente, Debye estendono le regole di Bohr all'orientazione dell'orbita: in un campo magnetico il momento angolare può avere solo certe proiezioni lungo il campo. Per molti è un'espressione simbolica, non una cosa fisica. Nel 1921 Stern propone una prova diretta: un fascio di atomi d'argento in un campo disomogeneo. Ogni atomo è un piccolo magnete, e la forza che lo sposta dipende dal suo orientamento. Se le direzioni sono poche, sulla lastra arriveranno poche tracce."
+  },
+  "ch05.problem": "Un atomo in un campo magnetico può puntare in ogni direzione?",
+  "ch05.instrument.oven": "Forno d'argento con fenditure",
+  "ch05.instrument.magnet": "Magnete a lama",
+  "ch05.instrument.plate": "Lastra di vetro",
+  "ch05.instrument.flatPoles": "Magnete a poli piatti",
+  "ch05.instrument.zincScreen": "Schermo al solfuro di zinco",
+  "ch05.hint.flatPoles": {
+    "explorer": "Un campo uguale dappertutto gira un piccolo magnete, ma non lo spinge. Per spostarlo serve un campo che cambia da un punto all'altro.",
+    "enthusiast": "Fra due poli piatti il campo è quasi uguale ovunque: l'atomo magnetico si orienta ma nessuna forza lo sposta. Serve un campo più forte da un lato, come vicino a un polo a lama.",
+    "researcher": "In un campo uniforme su un momento magnetico agisce solo una coppia, nessuna forza netta: la forza dipende da come il campo varia nello spazio. Per deflettere il fascio serve un forte gradiente lungo la direzione del campo, come quello vicino a un polo a lama."
+  },
+  "ch05.hint.zincScreen": {
+    "explorer": "Un atomo d'argento è lento e porta pochissima energia: sullo schermo non fa nessun lampo. Gli atomi vanno raccolti su qualcosa dove si fermano.",
+    "enthusiast": "Lo schermo di Rutherford si accende con le alfa, che hanno milioni di volte più energia. Un atomo d'argento di un forno non accende niente: bisogna raccoglierlo su una superficie fredda.",
+    "researcher": "Un atomo d'argento a qualche centinaio di metri al secondo ha un'energia di qualche decimo di elettronvolt, milioni di volte meno di una particella alfa: nessuna scintillazione. Gerlach e Stern fanno condensare gli atomi su una lastra di vetro e poi rendono visibile il deposito."
+  },
+  "ch05.hypothesis.classical": {
+    "explorer": "La fisica classica: ogni atomo arriva dal forno orientato a caso. Il campo lo fa solo girare intorno alla sua direzione. Sulla lastra si vedrà una striscia continua, senza buchi.",
+    "enthusiast": "Stern scrive l'attesa classica per metterla alla prova: gli atomi escono dal forno con orientamenti a caso, e il campo li fa solo ruotare intorno alla sua direzione senza cambiarne l'angolo. Ogni angolo dà una spinta diversa: sulla lastra una striscia continua.",
+    "researcher": "L'attesa classica, come la scrive Stern nel 1921: gli atomi escono orientati in tutte le direzioni e il campo, per il teorema di Larmor, li fa solo precedere intorno alla propria direzione, senza cambiare l'angolo. La forza è {formula}, e il coseno prende ogni valore: il fascio si allarga in una banda continua, senza separarsi."
+  },
+  "ch05.hypothesis.bohr": {
+    "explorer": "Dal modello di Bohr: l'atomo può puntare solo in due versi, lungo il campo o contro. Metà degli atomi va su, metà giù. Sulla lastra due tracce, niente in mezzo.",
+    "enthusiast": "Stern ricava dal modello di Bohr che l'orbita dell'elettrone esterno dell'argento può stare solo in due orientamenti, con il campo o contro il campo. La direzione perpendicolare la teoria di Bohr la esclude. Allora il fascio si divide in due tracce separate.",
+    "researcher": "Con la quantizzazione spaziale di Sommerfeld e Debye, Stern ricava dal modello di Bohr che il momento magnetico dell'argento, un magnetone, ha solo due proiezioni sul campo: parallela o opposta. L'orientazione perpendicolare è esclusa dalla teoria di Bohr. La forza è {formula}: due fasci separati, nessun atomo al centro."
+  },
+  "ch05.choice.band": "Una striscia continua",
+  "ch05.choice.two": "Due tracce separate",
+  "ch05.choice.unknown": "Non lo so",
+  "ch05.predict.axis": {
+    "explorer": "Il fascio corre lungo il magnete per {length} centimetri. Quanto si allarga sulla lastra, in millimetri?",
+    "enthusiast": "Gli atomi passano accanto alla lama per {length} centimetri, poi colpiscono il vetro. Quanto saranno lontani i bordi esterni della traccia, in millimetri?",
+    "researcher": "Gli atomi corrono lungo la lama per {length} centimetri e condensano sul vetro alla fine del magnete. Stima la distanza fra i bordi esterni della traccia nel punto più largo, in millimetri."
+  },
+  "ch05.anecdote.nonsense": {
+    "explorer": "Stern racconta che nel 1919 sentì parlare della quantizzazione spaziale a un seminario. Gli parve un'assurdità, e decise di provarla.",
+    "enthusiast": "Stern ricorda, in un'intervista del 1961: a un seminario nel 1919 sente parlare della quantizzazione spaziale. La trova un'assurdità, e proprio per questo decide di metterla alla prova.",
+    "researcher": "Stern ricorda, in un'intervista a Zurigo nel 1961: nel 1919, a un seminario, sente la quantizzazione spaziale e la giudica un'assurdità. Non la discute: decide di misurarla."
+  },
+  "ch05.anecdote.warmBed": {
+    "explorer": "Stern ricorda: una mattina faceva troppo freddo per alzarsi. Rimase a letto a pensare, e gli venne l'idea dell'esperimento.",
+    "enthusiast": "Stern ricorda, come lo riporta Herschbach: una mattina faceva troppo freddo per alzarsi, così rimase a letto a pensare. Lì gli venne l'idea di mandare un fascio d'argento in un campo magnetico.",
+    "researcher": "Stern ricorda, nelle parole che Herschbach mette in prima persona, non una citazione: una mattina troppo fredda per alzarsi, rimase a letto a pensare e gli venne l'idea del fascio d'argento nel campo disomogeneo."
+  },
+  "ch05.anecdote.einsteinMagnet": {
+    "explorer": "Il magnete lo pagò l'istituto di cui era direttore Einstein. L'articolo lo ringrazia.",
+    "enthusiast": "Il magnete fu comprato con i fondi dell'Istituto Kaiser Wilhelm di fisica, diretto da Einstein. In fondo all'articolo Gerlach e Stern ringraziano il direttore, il signor Einstein.",
+    "researcher": "Gerlach chiede i soldi per il magnete all'Istituto Kaiser Wilhelm di fisica, diretto da Einstein, nell'estate del 1921; a dicembre arriva l'approvazione. L'articolo del 1922 si chiude ringraziando il direttore, A. Einstein."
+  },
+  "ch05.anecdote.goldman": {
+    "explorer": "Born ricorda: con l'inflazione i soldi non bastavano. Scrisse a un banchiere di New York, Henry Goldman, che mandò un assegno di qualche centinaio di dollari.",
+    "enthusiast": "Born ricorda: in Germania l'inflazione divorava i fondi del laboratorio. Born tiene conferenze a pagamento sulla relatività, e tramite un amico arriva a Henry Goldman, uno dei fondatori della Goldman Sachs, che manda un assegno di qualche centinaio di dollari.",
+    "researcher": "Born ricorda, nell'autobiografia: con l'inflazione tedesca i soldi per l'esperimento finiscono. Born tiene conferenze a pagamento sulla relatività e chiede, quasi per scherzo, a un amico in partenza per New York; l'amico gli procura l'indirizzo di Henry Goldman, uno dei fondatori della Goldman Sachs, che manda un assegno di qualche centinaio di dollari."
+  },
+  "ch05.anecdote.cigar": {
+    "explorer": "Stern ricorda: sulla lastra non si vedeva niente. Fumava sigari economici pieni di zolfo; si chinò sulla lastra e la traccia del fascio diventò nera.",
+    "enthusiast": "Stern ricorda: la traccia d'argento era troppo sottile per vedersi. Con lo stipendio da assistente fumava sigari scadenti, ricchi di zolfo, e l'argento diventò solfuro d'argento, nero. Nel 2003 Friedrich e Herschbach l'hanno rifatto: il fumo del sigaro funziona.",
+    "researcher": "Stern ricorda, nel racconto riferito da Herschbach: il deposito era invisibile; Stern, che da assistente poteva permettersi solo sigari scadenti, ricchi di zolfo, si chinò sulla lastra e la traccia annerì come una pellicola sviluppata. Nel 2003 Friedrich e Herschbach l'hanno provato: il fiato da solo non basta, il fumo di sigaro annerisce l'argento in pochi minuti."
+  },
+  "ch05.anecdote.alone": {
+    "explorer": "Nell'ottobre del 1921 Stern va a insegnare a Rostock. Gli ultimi esperimenti li fa Gerlach da solo, a Francoforte.",
+    "enthusiast": "Una nota dell'articolo lo dice chiaro: gli esperimenti finali li ha fatti uno di noi da solo, Gerlach. Stern dall'autunno del 1921 insegnava a Rostock.",
+    "researcher": "Nella nota cinque dell'articolo: gli esperimenti finali li ha dovuti eseguire uno di noi da solo, G. Stern era passato a Rostock nell'ottobre del 1921; l'articolo è firmato da Francoforte e Rostock, febbraio 1922."
+  },
+  "ch05.anecdote.telegram": {
+    "explorer": "Stern ricorda il telegramma di Gerlach, dopo le due tracce: Bohr ha ragione, dopotutto.",
+    "enthusiast": "Stern ricorda che Gerlach, appena viste le due tracce, gli mandò un telegramma di poche parole: Bohr ha ragione, dopotutto. Stern, all'inizio, alla quantizzazione spaziale non ci credeva.",
+    "researcher": "Stern ricorda, molti anni dopo, il telegramma di Gerlach: Bohr ha ragione, dopotutto. È un ricordo: il testo del telegramma non è conservato nelle fonti lette, e i racconti di quei giorni non concordano."
+  },
+  "ch05.anecdote.postcard": {
+    "explorer": "Gerlach manda a Bohr una cartolina con le due foto, senza campo e con il campo. Scrive: ci congratuliamo per la conferma della vostra teoria.",
+    "enthusiast": "Nel febbraio del 1922 Gerlach spedisce a Bohr una cartolina con due fotografie: la traccia senza campo, una sola, e quella con il campo, divisa in due. Il testo, tradotto: ci congratuliamo per la conferma della vostra teoria.",
+    "researcher": "Nel febbraio del 1922 Gerlach scrive a Bohr su una cartolina con le due fotografie, senza e con il campo: la prova sperimentale della quantizzazione spaziale, e ci congratuliamo per la conferma della vostra teoria. Bohr risponde chiedendo se gli atomi siano solo paralleli o opposti al campo, mai perpendicolari."
+  },
+  "ch05.anecdote.hundredYears": {
+    "explorer": "Einstein trova l'esperimento bellissimo, ma non capisce come gli atomi si mettano in fila così in fretta. Ci vorrebbero più di {years} anni.",
+    "enthusiast": "Einstein scrive a Born che è l'esperimento più interessante del momento. Con Ehrenfest prova a capire come gli atomi prendano l'orientamento giusto senza urti: irraggiando, ci vorrebbero più di {years} anni.",
+    "researcher": "Einstein a Born, nel maggio 1922: l'esperimento più interessante del momento. Con Ehrenfest cerca il meccanismo che allinea gli atomi lungo il campo senza urti e non lo trova: per irraggiamento servirebbero più di {years} anni. L'allineamento resta senza spiegazione classica."
+  },
+  "ch05.anecdote.notUnderstood": {
+    "explorer": "Stern ricorda: davanti al risultato non capiva niente. Serviva una teoria nuova.",
+    "enthusiast": "Stern ricorda, nel 1961: con il risultato dell'esperimento non capivo proprio niente. Servivano la nuova meccanica quantistica e l'elettrone magnetico.",
+    "researcher": "Stern ricorda, a Zurigo nel 1961: con l'esito dell'esperimento non capiva niente; per spiegarlo servivano non solo la nuova teoria dei quanti ma anche l'elettrone magnetico. Le due tracce del 1922 avevano ragione per una ragione che nel 1922 non c'era."
+  },
+  "ch05.history.article": {
+    "explorer": "Nel marzo del 1922 Gerlach e Stern mandano l'articolo: due tracce separate, nessun atomo in mezzo.",
+    "enthusiast": "Nel marzo del 1922 la Zeitschrift für Physik riceve l'articolo: dopo {hours} ore di fascio, sulla lastra ci sono due tracce distinte e nessun atomo indeflesso. Per i due autori è la prova diretta della quantizzazione spaziale.",
+    "researcher": "La Zeitschrift für Physik lo riceve il primo marzo 1922. Dopo {hours} ore di esposizione il deposito ha due tracce che si aprono e si richiudono come labbra; al centro nessun atomo non deviato. Gli atomi attratti verso la lama deviano un po' più degli altri, perché passano dove il campo cambia di più. Gli autori: prova sperimentale diretta della quantizzazione spaziale."
+  },
+  "ch05.history.magneton": {
+    "explorer": "Nel secondo articolo misurano quanto è magnetico un atomo d'argento: un magnetone, il valore del modello di Bohr.",
+    "enthusiast": "Nel secondo articolo, nello stesso volume, Gerlach e Stern ricavano dalla deviazione il momento magnetico dell'argento: un magnetone di Bohr, entro il {percent} per cento. Nel 1922 lo attribuiscono all'orbita dell'elettrone esterno.",
+    "researcher": "Nel secondo articolo, Zeitschrift für Physik volume nove, Gerlach e Stern ricavano il momento magnetico dell'atomo d'argento: un magnetone di Bohr entro circa il {percent} per cento. Nel 1922 lo si legge come momento dell'orbita dell'elettrone esterno, la lettura di Bohr."
+  },
+  "ch05.history.reading1927": {
+    "explorer": "Solo nel 1927 si capisce da dove vengono davvero le due tracce: da una proprietà dell'elettrone stesso, lo spin.",
+    "enthusiast": "Oggi sappiamo che l'argento non ha momento orbitale: le due tracce vengono dallo spin dell'elettrone. Questa lettura compare solo nel 1927, con Fraser. Il risultato del 1922 era giusto per la ragione sbagliata.",
+    "researcher": "Oggi: nello stato fondamentale dell'argento il momento orbitale è zero. Le due tracce vengono dallo spin dell'elettrone esterno, che ha due soli valori e un momento magnetico che, per caso, vale ancora circa un magnetone. Fraser lo scrive nel 1927 per argento, idrogeno e sodio. Il risultato del 1922 era giusto per una ragione che nel 1922 non c'era."
+  },
+  "ch05.hint.classical": {
+    "explorer": "Guarda la lastra: non c'è una striscia piena, ci sono due tracce con il vuoto in mezzo. Atomi orientati a caso riempirebbero anche il centro.",
+    "enthusiast": "Sulla lastra due tracce separate, e al centro nessun atomo. Se ogni orientamento fosse possibile, molti atomi passerebbero quasi dritti e la striscia sarebbe continua.",
+    "researcher": "Il deposito ha due tracce separate e nessun atomo indeflesso. Con orientamenti continui il coseno prende ogni valore fra meno uno e più uno: ci sarebbero atomi a ogni deviazione, centro compreso. Le direzioni permesse sono solo due."
+  },
+  "ch05.wonder": {
+    "explorer": "Ogni atomo arriva su o giù, mai in mezzo. Non c'è una striscia: ci sono due tracce. L'orientamento di un atomo nel campo ha solo due valori.",
+    "enthusiast": "Ogni atomo d'argento finisce in una delle due tracce, mai fra le due. La striscia continua della fisica classica non si forma. L'orientamento nel campo non è libero: ha solo due valori.",
+    "researcher": "Ogni atomo finisce in una delle due tracce: nessuno al centro, nessuno fra le due. La banda continua prevista classicamente non si forma. La proiezione del momento magnetico sul campo ha due soli valori, come voleva la quantizzazione spaziale; perché siano due, lo si capirà solo dopo il 1925."
+  },
+  "ch05.ladder.point": {
+    "explorer": "Ripensa alla lastra: c'era una striscia piena o due tracce con il vuoto in mezzo? Cerca la carta con la stessa forma.",
+    "enthusiast": "Una banda continua e due tracce separate si distinguono a occhio: fra le tracce non c'è argento. Cerca la carta che lascia il centro vuoto.",
+    "researcher": "Una previsione con orientamenti continui riempie il centro; una con due sole proiezioni lo lascia vuoto. Confronta la forma del deposito."
+  },
+  "ch05.ladder.idle": {
+    "explorer": "Guarda i disegni sotto le carte: una striscia o due tracce?",
+    "enthusiast": "Un disegno è una striscia piena, l'altro due tracce: quale ti aspetti?",
+    "researcher": "Banda continua o due tracce separate: quale ti aspetti?"
+  },
+  "ch05.ladder.askName": "Gerlach",
+  "ch05.ladder.ask": {
+    "explorer": "Serve un fascio di atomi d'argento da un forno, un campo magnetico che cambia molto da un punto all'altro, e un vetro dove gli atomi si fermano.",
+    "enthusiast": "Il fascio esce da un forno d'argento e passa per fenditure strette. Poi corre accanto a una lama magnetica, dove il campo cambia molto, e condensa su una lastra di vetro.",
+    "researcher": "Un fascio d'argento da un forno, collimato da due diaframmi di platino; un magnete con un polo a lama, perché serve un gradiente forte; una lastra di vetro alla fine della lama, su cui gli atomi condensano."
+  },
+  "ch05.ladder.askBy": "Gerlach, 1922",
+  "ch05.depthSample": {
+    "explorer": "Un atomo d'argento in un campo magnetico va solo su o giù.",
+    "enthusiast": "Il fascio d'argento si divide in due tracce: niente atomi in mezzo.",
+    "researcher": "La proiezione del momento magnetico sul campo ha due soli valori, e il fascio si separa."
+  },
+  "ch05.then.classical": "Nel 1921 l'attesa classica era una striscia continua.",
+  "ch05.then.bohr": "Nel 1922 Gerlach e Stern vedevano due tracce, come voleva Bohr.",
+  "ch05.nextQuestion": "La luce, colpendo un elettrone, rimbalza come una particella?",
+  "ch05.openProblem": {
+    "explorer": "Perché gli atomi si allineano al campo così in fretta? E perché la teoria escludeva la direzione di traverso? Nessuno lo sa ancora.",
+    "enthusiast": "Restano domande aperte. Nessuno sa come gli atomi trovino l'orientamento giusto senza urti: Einstein ed Ehrenfest non trovano un meccanismo. Bohr escludeva la direzione perpendicolare al campo, altri no, e lui stesso chiede conferma. E la quantizzazione spaziale non spiega l'effetto Zeeman anomalo.",
+    "researcher": "Tre problemi aperti nel 1922. Come si allineano gli atomi al campo senza urti? Einstein ed Ehrenfest non trovano un meccanismo. Perché manca la direzione perpendicolare? La teoria di Bohr la escludeva, altri la ammettevano, e Bohr stesso chiede a Gerlach se gli atomi siano solo paralleli o opposti. E l'effetto Zeeman anomalo, le righe divise in un campo magnetico in modo strano, resta senza spiegazione: Landé e Heisenberg usano numeri seminteri che non sanno da dove vengano."
+  },
+  "ch05.epilogue": {
+    "explorer": "Nel 1925 Pauli dà all'elettrone un quarto numero, con due valori. Uhlenbeck e Goudsmit lo leggono come un momento angolare dell'elettrone, oggi chiamato spin. Solo nel 1927 qualcuno lo collega alle due tracce d'argento.",
+    "enthusiast": "Nel 1925 Pauli propone un quarto numero quantico, con due soli valori, e il principio di esclusione: due elettroni non possono stare nello stesso stato. Lo stesso anno Uhlenbeck e Goudsmit dicono che quel numero è un momento angolare dell'elettrone stesso: lo spin. Solo nel 1927 qualcuno scrive che le due tracce d'argento vengono da lì.",
+    "researcher": "Epilogo, oggi. Nel 1925 Pauli introduce un quarto numero quantico a due valori e il principio di esclusione. Pochi mesi dopo Uhlenbeck e Goudsmit lo interpretano come un momento angolare proprio dell'elettrone, metà dell'unità di Bohr: lo spin. Non è una pallina che ruota, e loro lo sapevano: la superficie supererebbe la velocità della luce. Nel 1927 Fraser collega lo spin alle due tracce dell'argento, che nel 1922 si leggevano come orbite: nel 1922 provavano la quantizzazione spaziale."
+  },
+  "ch05.explore.explain": {
+    "explorer": "Oggi: metti due magneti uno dopo l'altro. Tieni solo gli atomi andati su, poi gira il secondo magnete e guarda dove vanno.",
+    "enthusiast": "Oggi sappiamo fare di più: si tiene solo il fascio andato su e lo si manda in un secondo magnete. Girando il secondo magnete di traverso, metà va da una parte e metà dall'altra.",
+    "researcher": "Esperimento di oggi, non del 1922: magneti in sequenza. Un fascio selezionato su lungo z, mandato in un magnete lungo x, si divide a metà; selezionato poi su lungo x e rimandato lungo z, si divide di nuovo a metà. Un fascio scelto lungo x non è più un fascio scelto lungo z."
+  },
+  "ch05.explore.magnet.z": "Magnete verticale",
+  "ch05.explore.magnet.x": "Magnete orizzontale",
+  "ch05.challenge.zThenZ": "Rimanda gli atomi su in un magnete uguale.",
+  "ch05.challenge.zThenX": "Rimanda gli atomi su in un magnete di traverso.",
+  "ch05.challenge.zxz": "Torna al magnete verticale dopo quello di traverso."
+}
