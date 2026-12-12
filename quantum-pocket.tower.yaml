@@ -251,7 +251,6 @@ layers:
           - { path: src/engine/scattering.js, optional: true }
           - { path: src/engine/bohr.js, optional: true }
           - { path: src/engine/stern-gerlach.js, optional: true }
-          - { path: src/engine/classical-wave.js, optional: true }
           - { path: src/engine/cloud-chamber.js, optional: true }
           - { path: src/engine/range-air.js, optional: true }
       - id: motore-quantistico
