@@ -1,10 +1,15 @@
 import { element, button } from './chapter-views.js';
-import { stepFor, decimalsFor, snapValue, formatTimes, rangeInput } from './predict-axis.js';
+import {
+  stepFor,
+  GUESS_DECIMALS,
+  snapValue,
+  formatTimes,
+  rangeInput,
+} from './predict-axis.js';
 
 export function createEnergyPredict({ doc, t, chapter, depth, onPick }) {
   const axis = chapter.prediction.axis;
   const step = stepFor(axis, depth);
-  const decimals = decimalsFor(step);
   const lang = doc.documentElement.lang;
   const wavelength = Math.round(axis.wavelength * 1e9);
   const workFunction = chapter.experiment.workFunction;
@@ -18,7 +23,7 @@ export function createEnergyPredict({ doc, t, chapter, depth, onPick }) {
 
   const set = (value) => {
     current = snapValue(axis, step, value);
-    const formatted = formatTimes(lang, current, decimals);
+    const formatted = formatTimes(lang, current, GUESS_DECIMALS);
     readout.textContent = t('ch02.predict.value', { params: { value: formatted } });
     range.value = String(current);
     const valueText = t('ch02.predict.valueText', { params: { value: formatted } });
