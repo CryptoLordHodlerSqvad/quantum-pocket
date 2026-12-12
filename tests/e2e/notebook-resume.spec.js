@@ -98,3 +98,22 @@ test('a save with a notebook gets the pages passed since', async ({ page }) => {
   expect(resumed.notebook.hasNew).toBe(true);
   expectNoConsoleErrors(errors);
 });
+
+test('a save with unknown or repeated notebook ids keeps only the known pages', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  const crafted = Array.from({ length: 2000 }, (_, i) => `ch01/fake-${i}`);
+  await seedSave(page, {
+    version: 1,
+    chapter: 'ch01',
+    notebook: { found: ['ch01/beckmann', 'ch01/beckmann', ...crafted], seen: [...crafted, 'ch01/beckmann'] },
+    snapshot: { stage: 'read', hypothesis: null, tried: [], temperature: null, challenges: [] },
+  });
+  await openChapter(page);
+
+  const resumed = await screen(page);
+  expect(resumed.notebook.found).toEqual(['ch01/beckmann']);
+  expect(resumed.notebook.seen).toEqual(['ch01/beckmann']);
+  await page.tap('#notebook-open');
+  await expect(page.locator('.notebook-page:not(.notebook-silhouette)')).toHaveCount(1);
+  expectNoConsoleErrors(errors);
+});

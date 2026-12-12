@@ -156,3 +156,30 @@ test('a file from a newer version is refused with its own message', async ({ pag
   await expectStage(page, 'bench');
   expectNoConsoleErrors(errors);
 });
+
+test('a double tap on Replace shows no error before the reload', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await reachBench(page);
+  await openSheet(page);
+  const save = page.locator('#progress-save');
+  await save.scrollIntoViewIfNeeded();
+  const [download] = await Promise.all([page.waitForEvent('download'), save.tap()]);
+  const file = test.info().outputPath('progress.json');
+  await download.saveAs(file);
+
+  await chooseFile(page, file);
+  await expect(page.locator('#progress-confirm')).toBeVisible();
+  const [, alert] = await Promise.all([
+    page.waitForEvent('load'),
+    page.evaluate(() => {
+      const replace = document.querySelector('#progress-replace');
+      replace.click();
+      replace.click();
+      return document.querySelector('#progress-alert').textContent;
+    }),
+  ]);
+  expect(alert).toBe('');
+  await waitForGame(page);
+  await expectStage(page, 'bench');
+  expectNoConsoleErrors(errors);
+});

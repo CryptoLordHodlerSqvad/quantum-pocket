@@ -20,6 +20,7 @@ import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
 import { createChapterScreen } from './ui/chapter-screen.js';
 import { loadRegistry, mergeDictionaries } from './chapters/registry.js';
+import { knownNotebook } from './game/notebook.js';
 import { tryCreateRenderer } from './render/renderer.js';
 
 const shell = createShell(document);
@@ -61,7 +62,7 @@ async function start() {
       doc: document,
       t,
       chapter: active.chapter,
-      notebook: progress.notebook,
+      notebook: progress.notebook && knownNotebook(progress.notebook, playable.map((entry) => entry.chapter)),
       seed,
       depth: () => settings.depth,
       chooseDepth,
@@ -131,7 +132,7 @@ async function start() {
 
   function reopenChapter() { reopening = true; screens.chapter.exit(); }
   function switchChapter(id) { route.replace({ screen: 'shell', resume: 'chapter', chapter: id }); location.reload(); }
-  function replaceProgress(next) { if (held || !saveProgress(storage, next.chapter, next.snapshot, next.notebook)) return false; held = true; reopenChapter(); return true; }
+  function replaceProgress(next) { if (held) return true; if (!saveProgress(storage, next.chapter, next.snapshot, next.notebook)) return false; held = true; reopenChapter(); return true; }
 
   function showShell() {
     for (const screen of Object.values(screens)) screen.close();

@@ -93,3 +93,17 @@ test('main.js replaceProgress reports the outcome with return false and return t
   assert.ok(line.includes('return false'));
   assert.ok(line.includes('return true'));
 });
+
+test('main.js replaceProgress reports a second replace while held as done', async () => {
+  const source = await readFile(new URL('../../src/main.js', import.meta.url), 'utf8');
+  const line = source.split('\n').find((l) => l.includes('function replaceProgress('));
+  assert.ok(line.includes('if (held) return true;'));
+});
+
+test('a double tap on an accepted replace leaves the alert empty', async () => {
+  const { byId, choose } = setup(() => true);
+  await choose();
+  byId('progress-replace').click();
+  byId('progress-replace').click();
+  assert.equal(byId('progress-alert').textContent, '');
+});
