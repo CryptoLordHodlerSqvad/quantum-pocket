@@ -256,7 +256,11 @@
     "start": 1500,
     "min": 1000,
     "max": 6000,
-    "step": 100,
+    "steps": {
+      "explorer": 100,
+      "enthusiast": 50,
+      "researcher": 10
+    },
     "reference": 1000,
     "params": {
       "xPeak": 4.965,
