@@ -16,12 +16,13 @@ async function temperature(page) {
 }
 
 async function expectValueText(page, kelvin, withCelsius) {
-  const lang = await page.evaluate(() => document.documentElement.lang);
-  const format = new Intl.NumberFormat(lang);
+  const [kelvinText, celsiusText] = await page.evaluate((numbers) => {
+    const format = new Intl.NumberFormat(document.documentElement.lang);
+    return numbers.map((number) => format.format(number));
+  }, [kelvin, Math.round(kelvin - KELVIN_OFFSET)]);
   const value = page.locator('#explore-value');
-  await expect(value).toContainText(format.format(kelvin));
-  const celsius = format.format(Math.round(kelvin - KELVIN_OFFSET));
-  if (withCelsius) await expect(value).toContainText(`${celsius} °C`);
+  await expect(value).toContainText(`${kelvinText} K`);
+  if (withCelsius) await expect(value).toContainText(`${celsiusText} °C`);
   else await expect(value).not.toContainText('°C');
   expect(await page.locator('#explore-temperature').getAttribute('aria-valuetext')).toBe(
     await value.textContent(),
