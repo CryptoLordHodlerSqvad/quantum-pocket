@@ -44,12 +44,12 @@ test('a finished chapter stays finished after a visit to explore', async ({ page
   await openHome(page);
   const dictionary = await dictionaryOf(page);
 
-  await page.tap('#main-action');
+  await page.tap('#chapter-entry');
   await expectStage(page, 'explore');
   await page.tap('#chapter-back');
   await expect.poll(async () => (await gameState(page)).screen).toBe('shell');
   await expect(page.locator('#chapter-entry')).toHaveAttribute('data-status', 'done');
-  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.explore', 1900));
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.start', 1916));
 
   const { chapter, snapshot } = await storedProgress(page);
   expect(chapter).toBe('ch01');

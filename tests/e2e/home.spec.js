@@ -50,7 +50,8 @@ test('home: first start shows the start action above the labs and opens the read
   const dictionary = await mainActionText(page);
   await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.start', 1900));
 
-  expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
+  await page.locator('#home-labs').scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.scrollingElement.scrollTo(0, document.scrollingElement.scrollHeight));
   const labs = await boxOf(page, '#home-labs');
   const action = await boxOf(page, '#main-action');
   const card = await boxOf(page, '#chapter-entry');
@@ -77,16 +78,13 @@ test('home: halfway the main action resumes the saved stage', async ({ page }) =
   expectNoConsoleErrors(errors);
 });
 
-test('home: finished the main action explores the chapter', async ({ page }) => {
+test('home: finished chapter 1 recommends chapter 2 in the main action', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await seedProgress(page, DONE);
   await openHome(page);
   const dictionary = await mainActionText(page);
-  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.explore', 1900));
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.start', 1916));
   await expect(page.locator('#chapter-entry')).toHaveAttribute('data-status', 'done');
-
-  await page.tap('#main-action');
-  await expectStage(page, 'explore');
   expectNoConsoleErrors(errors);
 });
 
