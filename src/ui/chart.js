@@ -64,6 +64,7 @@ export function createChart({
   width = 320,
   height = 200,
   labels = null,
+  decorative = false,
   ticks = { x: [], y: [] },
   reference = null,
   className = 'chart',
@@ -84,12 +85,12 @@ export function createChart({
   const element = svgElement(doc, 'svg', {
     viewBox: `0 0 ${width} ${height}`,
     class: className,
-    role: 'img',
   });
-  if (labels) {
-    element.setAttribute('aria-label', `${labels.y}, ${labels.x}`);
-  } else {
+  if (decorative || !labels) {
     element.setAttribute('aria-hidden', 'true');
+  } else {
+    element.setAttribute('role', 'img');
+    element.setAttribute('aria-label', `${labels.y}, ${labels.x}`);
   }
   const clip = svgElement(doc, 'clipPath', { id: clipId });
   clip.append(
