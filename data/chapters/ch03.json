@@ -131,7 +131,7 @@
         "enthusiast": 1,
         "researcher": 0.5
       },
-      "source": "Rutherford, Phil. Mag. 21, 674 (1911), eq. 3, on the 1913 gold foil (Phil. Mag. 25, 622): Rutherford 8.5 per million beyond 90 deg (about 9 with recoil and energy loss), Thomson about 1e-5100 per million (practically zero, never 0). In the design's unit, per 10 000, Rutherford would be 0.085, below one step. Values computed by Ymir, 12/12/2026",
+      "source": "Rutherford, Phil. Mag. 21, 674 (1911), eq. 3, on the 1913 gold foil (Phil. Mag. 25, 622): Rutherford 8.5 per million beyond 90 deg (about 9 with recoil and energy loss), Thomson about 1e-5100 per alpha (practically zero, never 0). In the design's unit, per 10 000, Rutherford would be 0.085, below one step. Values computed by Ymir, 12/12/2026",
       "params": {
         "thickness": 210
       }
@@ -195,7 +195,7 @@
       ],
       "source": "Geiger & Marsden, Phil. Mag. 25, 610 (1913)",
       "grade": "documented",
-      "note": "Table II; relative counts per minute, used for the shape only (N sin^4(phi/2) between 27.5 and 39.6), never compared in absolute value with the simulated foil: that series used 0.3 cm air equivalent of gold, the simulated foil is the 1 mm one of p. 622; counts corrected for decay, natural effect and diaphragm"
+      "note": "Table II; relative numbers of scintillations reduced to a common scale (not per minute: at most 90 a minute could be counted, p. 608), used for the shape only (N sin^4(phi/2) between 27.5 and 39.6), never compared in absolute value with the simulated foil: that series used 0.3 cm air equivalent of gold, the simulated foil is the 1 mm one of p. 622; counts corrected for decay, natural effect and diaphragm"
     },
     "noise": "poisson",
     "source": "Rutherford, Phil. Mag. 21, 669-688 (1911); Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
