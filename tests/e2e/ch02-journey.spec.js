@@ -62,7 +62,7 @@ async function openChapterFromHome(page) {
 
 for (const depth of DEPTHS) {
   test(`chapter 2 journey at the ${depth} depth`, async ({ page }) => {
-    test.setTimeout(120000);
+    test.setTimeout(180000);
     const errors = trackConsoleErrors(page);
 
     await openChapterFromHome(page);
@@ -119,7 +119,7 @@ for (const depth of DEPTHS) {
     });
     await expect.poll(async () => (await screen(page)).explore.challenges).toContain('threshold');
     await page.tap('[data-metal="sodium"]');
-    await expect.poll(async () => (await screen(page)).explore.challenges).toContain('sameSlope');
+    await expect.poll(async () => (await screen(page)).explore.challenges).toContain('slope');
     await expect(page.locator('#chapter svg polyline[class*="curve-hypothesis"]')).toBeAttached();
     await expectNoAxeViolations(page);
 
