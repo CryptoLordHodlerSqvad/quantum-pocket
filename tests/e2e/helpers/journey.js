@@ -77,6 +77,6 @@ export async function importProgress(page, path) {
   await expect(page.locator('#progress-confirm')).toBeVisible();
   const replace = page.locator('#progress-replace');
   await replace.scrollIntoViewIfNeeded();
-  await replace.tap();
+  await Promise.all([page.waitForEvent('load'), replace.tap()]);
   await waitForGame(page);
 }
