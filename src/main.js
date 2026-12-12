@@ -86,6 +86,7 @@ async function start() {
       stage3d: gl && { canvas: shell.canvas, scene: gl.scene, camera: gl.camera, requestRender: gl.requestRender, reducedMotion: () => motion.reduced() },
     }),
   };
+  trackButtonHeight(document.getElementById('chapter-action'), document.getElementById('chapter'), ResizeObserver);
   if (gl) {
     screens.lab = createLabScreen({
       doc: document,

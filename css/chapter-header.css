@@ -4,7 +4,7 @@
 }
 
 #chapter {
-  scroll-padding-bottom: 120px;
+  scroll-padding-bottom: calc(var(--main-action-h) + 40px + env(safe-area-inset-bottom));
 }
 
 .chapter-band {
