@@ -95,6 +95,21 @@ export function total(chapter) {
   return chapter.experiment.lights.length;
 }
 
+export function schedule(points, gapMs = 700) {
+  const events = [];
+  let start = 0;
+  points.forEach((point, index) => {
+    events.push({ at: start, type: 'light', index });
+    for (const time of point.times) {
+      events.push({ at: start + time * 1000, type: 'electron', index });
+    }
+    events.push({ at: start + point.seconds * 1000, type: 'end', index });
+    start += point.seconds * 1000;
+  });
+  events.push({ at: start + gapMs, type: 'verdict' });
+  return Object.freeze(events.sort((a, b) => a.at - b.at));
+}
+
 export const kind = Object.freeze({
   total,
   points,
