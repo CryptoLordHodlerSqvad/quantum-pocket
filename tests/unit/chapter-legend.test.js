@@ -20,5 +20,5 @@ test('natureHeight is tall only from 760 px of viewport', () => {
 
 test('nature rules import nothing, so tests load them without the UI chain', () => {
   const source = readFileSync('src/ui/nature-rules.js', 'utf8');
-  assert.doesNotMatch(source, /^import /m);
+  assert.doesNotMatch(source, /\bimport\b/);
 });
