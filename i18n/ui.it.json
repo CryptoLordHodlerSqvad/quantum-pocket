@@ -71,6 +71,7 @@
   "depth.choose": "Quanto vuoi andare a fondo?",
   "action.more": "Dimmi di più",
   "action.explore": "Esplora",
+  "action.chapter": "{action}: {year}",
   "explore.colder": "Più freddo",
   "explore.hotter": "Più caldo",
   "explore.temperature": "Corpo nero ideale a {value} K",
