@@ -49,10 +49,14 @@ export function createRenderer(canvas, { doc = document, win = window } = {}) {
   return Object.freeze({ renderer, scene, camera, requestRender, info });
 }
 
+// three.js r187 reports a missing WebGL2 context only through this message.
+const NO_CONTEXT = 'Error creating WebGL context';
+
 export function tryCreateRenderer(canvas, options) {
   try {
     return createRenderer(canvas, options);
-  } catch {
-    return null;
+  } catch (error) {
+    if (error instanceof Error && error.message.includes(NO_CONTEXT)) return null;
+    throw error;
   }
 }

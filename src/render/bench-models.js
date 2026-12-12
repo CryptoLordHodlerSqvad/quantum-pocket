@@ -41,6 +41,17 @@ export function buildTable(track) {
   return group;
 }
 
+function buildDiaphragm(track, x, width) {
+  const group = new Group();
+  const plate = part(track, new BoxGeometry(0.03, 0.36, width), COLOURS.metal);
+  group.add(plate);
+  const hole = part(track, discGeometry(0.05, 16), COLOURS.black);
+  hole.position.x = 0.016;
+  group.add(hole);
+  group.position.set(x, CAVITY_Y, 0);
+  return group;
+}
+
 export function buildCavity(track) {
   const group = new Group();
   const tubeGeometry = new CylinderGeometry(0.16, 0.16, 0.9, 20);
@@ -53,13 +64,8 @@ export function buildCavity(track) {
   mouth.position.set(-0.599, CAVITY_Y, 0);
   group.add(mouth);
 
-  const diaphragm = part(track, new BoxGeometry(0.03, 0.36, 0.36), COLOURS.metal);
-  diaphragm.position.set(-0.5, CAVITY_Y, 0);
-  group.add(diaphragm);
-
-  const diaphragmHole = part(track, discGeometry(0.05, 16), COLOURS.black);
-  diaphragmHole.position.set(-0.484, CAVITY_Y, 0);
-  group.add(diaphragmHole);
+  group.add(buildDiaphragm(track, -0.5, 0.36));
+  group.add(buildDiaphragm(track, -0.14, 0.7));
 
   for (const x of [-1.3, -0.8]) {
     const leg = part(track, new BoxGeometry(0.04, 0.06, 0.04), COLOURS.metal);

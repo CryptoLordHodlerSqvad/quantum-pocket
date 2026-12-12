@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
-import { reachExplore, screen } from './helpers/explore.js';
+import { reachExplore } from './helpers/explore.js';
+import { screen } from './helpers/game.js';
 
 const KELVIN_OFFSET = 273.15;
 

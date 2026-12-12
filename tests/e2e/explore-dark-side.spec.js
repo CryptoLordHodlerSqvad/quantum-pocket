@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
-import { reachExplore, screen } from './helpers/explore.js';
+import { reachExplore } from './helpers/explore.js';
+import { screen } from './helpers/game.js';
 
 const MIN_DARK_RATIO = 1.9;
 const MIN_LIGHT_RATIO = 12;

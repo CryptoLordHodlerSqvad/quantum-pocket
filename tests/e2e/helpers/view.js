@@ -1,29 +1,12 @@
 import { expect } from '@playwright/test';
+import { screen } from './game.js';
 
 export const HOME_YAW = -34.4;
 export const GRID_PX = 10;
 export const CLEAR_PX = 4;
 
-export async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
-
 export async function view(page) {
   return (await screen(page)).bench.scene.view;
-}
-
-export async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
-}
-
-export async function reachBench(page) {
-  await page.tap('#chapter-entry');
-  await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
-  await expectStage(page, 'read');
-  await page.tap('#chapter-action');
-  await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
-  await expectStage(page, 'bench');
 }
 
 export function contains(rect, x, y, grow) {

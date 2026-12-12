@@ -1,23 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
-
-async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
-}
-
-async function reachBench(page) {
-  await page.tap('#chapter-entry');
-  await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
-  await expectStage(page, 'read');
-  await page.tap('#chapter-action');
-  await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
-  await expectStage(page, 'bench');
-}
+import { screen, reachBench } from './helpers/game.js';
 
 test('bench drawer: tapping an empty source place announces the instrument that fits', async ({
   page,
@@ -77,13 +60,17 @@ test('bench drawer: the first-tap hint is visible under reduced motion', async (
   await page.goto('./?seed=7');
   await reachBench(page);
 
-  await page.tap('[data-slot="source"]');
   const cavity = page.locator('[data-instrument="cavity"]');
+  const boxBefore = await cavity.boundingBox();
+  await page.tap('[data-slot="source"]');
   await expect(cavity).toHaveClass(/hint/);
+  await expect(cavity).toHaveAttribute('aria-pressed', 'false');
   const style = await cavity.evaluate((node) => {
     const computed = getComputedStyle(node);
-    return { top: computed.borderTopStyle, width: computed.borderTopWidth };
+    return { outline: computed.outlineStyle, border: computed.borderTopWidth, animation: computed.animationName };
   });
-  expect(style).toEqual({ top: 'solid', width: '3px' });
+  expect(style).toEqual({ outline: 'dashed', border: '2px', animation: 'none' });
+  const boxAfter = await cavity.boundingBox();
+  expect([boxAfter.width, boxAfter.height]).toEqual([boxBefore.width, boxBefore.height]);
   expectNoConsoleErrors(errors);
 });

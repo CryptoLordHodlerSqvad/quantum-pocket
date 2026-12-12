@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { screen } from './helpers/explore.js';
+import { screen } from './helpers/game.js';
 
 async function bottoms(page, inset) {
   if (inset > 0) {

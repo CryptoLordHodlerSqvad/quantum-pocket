@@ -2,16 +2,13 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { assembleBench } from './helpers/bench.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import { screen } from './helpers/game.js';
 
 function readJson(path) {
   return JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 }
 
 const ch01Data = readJson('../../data/chapters/ch01.json');
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
 
 test('"Tell me more" steps the paragraph through the depths without changing the choice', async ({
   page,

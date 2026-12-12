@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
-import { HOME_YAW, reachBench, view } from './helpers/view.js';
+import { HOME_YAW, view } from './helpers/view.js';
+import { reachBench } from './helpers/game.js';
 
 const TURN_STEP = 15;
 const TAP_WAIT_MS = 250;
@@ -98,5 +99,25 @@ test('bench view buttons: reduced motion turns the bench at once', async ({ page
 
   await page.tap('.bench-turn-right');
   expect((await view(page)).yaw).toBeCloseTo(HOME_YAW + TURN_STEP, 0);
+  expectNoConsoleErrors(errors);
+});
+
+test('bench view buttons: icons and signs are 24 px with one stroke weight (#229)', async ({ page }) => {
+  const errors = await openBench(page);
+  await page.tap('.bench-turn-right');
+  await expect(page.locator('.bench-reset')).toBeVisible();
+
+  const icons = await page.locator('.bench-view-btn').evaluateAll((buttons) =>
+    buttons.map((button) => {
+      const svg = button.querySelector('svg');
+      const box = svg.getBoundingClientRect();
+      return { text: button.textContent, width: box.width, height: box.height, stroke: getComputedStyle(svg).strokeWidth };
+    }),
+  );
+  expect(icons).toHaveLength(5);
+  for (const icon of icons) {
+    expect(icon).toMatchObject({ text: '', width: 24, height: 24 });
+    expect(icon.stroke).toBe(icons[0].stroke);
+  }
   expectNoConsoleErrors(errors);
 });

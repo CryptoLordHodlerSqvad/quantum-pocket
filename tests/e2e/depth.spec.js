@@ -6,6 +6,7 @@ import {
   expectTargetsAtLeast,
   trackConsoleErrors,
 } from './helpers/page-checks.js';
+import { screen, expectStage } from './helpers/game.js';
 
 function chapterTexts(lang) {
   const url = new URL(`../../i18n/ch01.${lang}.json`, import.meta.url);
@@ -15,14 +16,6 @@ function chapterTexts(lang) {
 function uiTexts(lang) {
   const url = new URL(`../../i18n/ui.${lang}.json`, import.meta.url);
   return JSON.parse(readFileSync(url, 'utf8'));
-}
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
-
-async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
 }
 
 async function openChapter(page) {

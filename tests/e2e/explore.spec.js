@@ -7,19 +7,12 @@ import {
   expectTargetsAtLeast,
   trackConsoleErrors,
 } from './helpers/page-checks.js';
+import { screen, expectStage } from './helpers/game.js';
 
 const WIEN_B_MICRONS_K = 2897.771955;
 
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
-
 async function advance(page, ms) {
   await page.evaluate((amount) => window.__game.advanceTime(amount), ms);
-}
-
-async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
 }
 
 async function setTemperature(page, value) {

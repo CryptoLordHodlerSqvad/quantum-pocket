@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { assembleBench } from './helpers/bench.js';
-import { advance, expectStage, screen } from './helpers/explore.js';
+import { advance } from './helpers/explore.js';
 import { playHypothesis, predict, waitForGame } from './helpers/journey.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import { screen, expectStage } from './helpers/game.js';
 
 async function animationNames(page) {
   return page.evaluate(() => document.getAnimations().map((a) => a.animationName));

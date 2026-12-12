@@ -1,16 +1,10 @@
 export const VIEW_YAW = -0.6;
 export const VIEW_PITCH = 0.55;
-export const BENCH_HALF_WIDTH = 1.7;
 export const MAX_SCALE = 1.5;
 export const VIEW_MARGIN = 0.9;
 export const FRAME_MARGIN = 0.92;
 const FRAME_ROUNDS = 6;
 const BISECT_STEPS = 40;
-
-export function fitScale(aspect, halfHeight) {
-  if (!Number.isFinite(aspect) || aspect <= 0) return 1;
-  return Math.min(1, (aspect * halfHeight) / BENCH_HALF_WIDTH);
-}
 
 function isValidView({ aspect, halfHeight, distance }) {
   return (

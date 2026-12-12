@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { DEPTHS } from '../../src/i18n/t.js';
 import { assembleBench } from './helpers/bench.js';
-import { advance, expectStage, screen } from './helpers/explore.js';
+import { advance } from './helpers/explore.js';
 import {
   chapterTexts,
   exportProgress,
@@ -13,6 +13,7 @@ import {
   waitForGame,
 } from './helpers/journey.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import { screen, expectStage } from './helpers/game.js';
 
 const TEST_FILE = 'progress.json';
 
