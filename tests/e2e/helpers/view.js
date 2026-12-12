@@ -54,6 +54,17 @@ export async function touch(cdp, type, points) {
   await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
 }
 
+export async function doubleTap(cdp, point, gapMs) {
+  const start = Date.now() / 1000;
+  const send = (type, touchPoints, at) =>
+    cdp.send('Input.dispatchTouchEvent', { type, touchPoints, timestamp: at });
+  const down = [{ id: 0, x: point.x, y: point.y }];
+  await send('touchStart', down, start);
+  await send('touchEnd', [], start + 0.01);
+  await send('touchStart', down, start + gapMs / 1000);
+  await send('touchEnd', [], start + gapMs / 1000 + 0.01);
+}
+
 export async function swipe(cdp, from, dx, dy) {
   await touch(cdp, 'touchStart', [{ id: 0, x: from.x, y: from.y }]);
   for (let step = 1; step <= 12; step += 1) {

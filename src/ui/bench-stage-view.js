@@ -1,7 +1,7 @@
 import { NUDGE_MS, RESET_MS, blend, easeOut, homeView, isChanged, pinch, turn, turnStep, viewState, zoomStep } from './bench-view.js';
 
 const DOUBLE_TAP_MIN_MS = 40;
-const DOUBLE_TAP_MAX_MS = 300;
+export const DOUBLE_TAP_MAX_MS = 300;
 const DOUBLE_TAP_SLOP_PX = 48;
 const STEP = {
   left: (v) => turnStep(v, -1),

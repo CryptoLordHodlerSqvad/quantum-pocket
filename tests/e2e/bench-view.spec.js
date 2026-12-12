@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { DOUBLE_TAP_MAX_MS } from '../../src/ui/bench-stage-view.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import {
   HOME_YAW,
+  doubleTap,
   emptyPoint,
   pinch,
   reachBench,
@@ -90,11 +92,28 @@ test('bench view: a double tap on empty space after a turn brings the view home'
   await reachBench(page);
 
   await turnBench(page);
-  const point = await emptyPoint(page);
-  await page.touchscreen.tap(point.x, point.y);
-  await page.waitForTimeout(120);
-  await page.touchscreen.tap(point.x, point.y);
+  const cdp = await page.context().newCDPSession(page);
+  await doubleTap(cdp, await emptyPoint(page), 120);
   await expect.poll(async () => (await view(page)).yaw).toBeCloseTo(HOME_YAW, 1);
+  expectNoConsoleErrors(errors);
+});
+
+test('bench view: two taps further apart than a double tap leave the view turned', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', SKIP_REASON);
+  const errors = trackConsoleErrors(page);
+  await page.goto('./?seed=7');
+  await reachBench(page);
+
+  await turnBench(page);
+  const turned = (await view(page)).yaw;
+  const cdp = await page.context().newCDPSession(page);
+  await doubleTap(cdp, await emptyPoint(page), DOUBLE_TAP_MAX_MS + 175);
+  await page.waitForTimeout(1000);
+  expect((await view(page)).yaw).toBeCloseTo(turned, 1);
+  expect((await view(page)).changed).toBe(true);
   expectNoConsoleErrors(errors);
 });
 
