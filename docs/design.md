@@ -102,6 +102,17 @@ Prediction form chapter by chapter. All **[physics]**.
   rising pace, the held touch and the worker start with the first chapter of many events (#31, #220).
 - Beside it, the growing count (histogram, spectrum, counter) with the prediction ghost and the chosen
   hypothesis's prediction over it.
+- Chapter 2 (#42, physics reviewer and designer 12/12/2026, essential version): no 3D on this screen. Light after
+  light: red at full intensity 3 s, green at full intensity 1.5 s, very faint violet 3 s with electrons at Poisson
+  instants (game rate 3 per second, first one possible at once). Above the chart, in place of "N points of 8": a
+  24 px colour square, the light's name ("Red light, full intensity") and the electron count (28 px), one tick and a
+  short flash of the number per electron (no flash with reduced motion). `aria-live` only at a light change, the
+  first electron and the end, never per tick. Chart: maximum energy in eV against light frequency in THz; Einstein's
+  line drawn only from the threshold ν0 up (no flat segment at zero: below the threshold nothing comes out);
+  red and green as an empty cross on the frequency axis labelled "no electrons", never a full dot at K = 0; the
+  wave hypothesis draws no K curve (it gives no numerical law) and is judged on the comparison: brighter red gives
+  zero, faint violet frees electrons at once. Counting single electrons is a modern rendering: Millikan measured
+  currents.
 - Outcome:
   - **does not hold**: the hypothesis card gets the "does not hold" stamp with the gap visible, and a hint
     arrives; back to the hypotheses (the stamped card stays), with the bench still mounted. In chapter 1, where
@@ -140,6 +151,16 @@ Prediction form chapter by chapter. All **[physics]**.
   so it does not give the answer away. The slider's `aria-label` is "Temperature"; its `aria-valuetext` is the value
   text, plus "Reference: <mark>" near a mark. The colour note below the fold adds that the references are approximate:
   none of these sources is a black body.
+
+- Chapter 2 (#42, designer and physics reviewer 12/12/2026, essential version): the box (`clamp(160px, 100svh −
+  488px, 360px)`) holds the bench's tube and lithium disc with a flat beam in the light's colour, drawn on demand;
+  ultraviolet has no colour and says so in words ("Ultraviolet: invisible light"). Below: the challenge strip, a
+  "Metal" group with two 48 px buttons Lithium and Sodium (`aria-pressed`), then − slider + in THz (400-1200, step
+  10, value text "600 THz, 500 nm"), and Millikan's line right under it: the line of the chosen metal from ν0 up, the
+  other metal's line faded once seen, a moving point on the current frequency. Points come from the engine, never
+  called measurements. Challenges: `threshold` done with lithium and the slider within one step of ν0 (597 THz);
+  `sameSlope` done once both metals have been chosen. Cut for later: electrons drawn in 3D or 2D, view gestures in
+  explore, intensity and stopping-voltage sliders, wavefront thumbnail on the wave card.
 
 **Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
 - The true story in cards: who, when, the first page of the article in facsimile, what changed afterwards. The
@@ -181,6 +202,12 @@ Prediction form chapter by chapter. All **[physics]**.
   slider has steps and the value written in real units, adapted to the depth ("stronger" for the explorer, "1.2 T"
   for enthusiast and researcher, consistent with the prediction axis).
 - All controls at least 48 CSS px.
+- Chapter 2 (#42, designer 12/12/2026): rail left to right in the direction of the light, three places about 104
+  px wide: source (mercury lamp with monochromator, x −1.2: a `case` box 0.45×0.36×0.36 and a `metal` box
+  0.3×0.24×0.3, black hole disc at y 0.22), sample (lithium shaved in vacuo, x 0: horizontal glass cylinder r 0.18,
+  length 0.6 at y 0.22, `crystal` at opacity 0.3 without depth write, a `metal` disc r 0.12 facing the source, two
+  legs), detector (collector and electrometer, x 1.1: `case` box 0.4×0.34×0.3, `crystal` dial r 0.1 with a black
+  needle, a black wire to the tube). **Ready** only with all three mounted.
 
 ### One event at a time
 
@@ -193,7 +220,7 @@ What "an event" is chapter by chapter, and the moment of wonder. All **[physics]
 | # | Chapter | An event is | Moment of wonder |
 |---|---|---|---|
 | 1 | Planck 1900 | A measurement point as Rubens and Kurlbaum took it: **fixed wavelength** (a residual-ray band in the far infrared), **changing temperature**. The player raises the temperature, a new point appears on the intensity-temperature graph. Each point carries its thermopile error bar read on the galvanometer (measurement noise, not photon counting). Residual rays of fluorite (24.0 and 31.6 μm) and rock salt (51.2 μm); from −188 °C to about 1500 °C (ApJ 14, 335). Never "one photon at a time": it would teach that Planck quantized light (it was Einstein, 1905). | The points line up on a straight line rising with temperature, right where Wien's curve flattens and stops growing. In "explore" the whole spectrum, with the cavity going from red to white as the peak slides; the Rayleigh-Jeans curve leaving the screen appears only there, labelled "as we would see it today" (Jeans' form 1905, the name "catastrophe" Ehrenfest 1911). If the spectrum is shown point by point, say it is closer to the measurements of Lummer and Pringsheim, Verh. DPG 1, 23 and 215 (1899) and 2, 163 (1900). |
-| 2 | Einstein 1905-1916 | An electron leaving the metal (or not) | Red light at full intensity: no electrons, however long you wait. Then a very faint violet light: electrons come out at once, few and at random instants, with no charging time; the first can arrive at the first instant. Metal with a work function between the red and violet energies, for example sodium. |
+| 2 | Einstein 1905-1916 | An electron leaving the metal (or not) | Red light at full intensity: no electrons, however long you wait. Then a very faint violet light: electrons come out at once, few and at random instants, with no charging time; the first can arrive at the first instant. Metal with a work function between the red and violet energies: lithium (2.47 eV). Not sodium: Millikan's sodium answers up to 680 nm and gives current with the red line 623.5 nm (Phys. Rev. 7, 380). |
 | 3 | Rutherford 1909-1913 | An alpha particle: a thin track, the flash on the zinc sulphide screen | After thousands of almost straight tracks (deflected by a degree or two), one comes back towards the source: with a thin foil the bounce is rarer than one in a thousand, so acceleration is needed. The tracks are a graphic rendering: Geiger and Marsden saw only the flashes on the screen. The camera follows it. The shell-and-tissue-paper sentence comes afterwards, as "Rutherford recalls" (said years later). |
 | 4 | Bohr 1913-1914 | A photon reaching the spectroscope plate | The hydrogen spectrum is not a rainbow: in the visible four thin lines accumulate (656, 486, 434, 410 nm), exactly where the formula puts them; the plate records others in the near ultraviolet. Tap on a line: first the **level ladder** E_n = −13.6 eV/n² with the jump that produces it (values still right today, up to fine structure); only then, with a second tap, the circular orbits labelled "Bohr model, 1913". |
 | 5 | Stern and Gerlach 1922 | A silver atom landing on the plate | Every atom ends up above or below, never in between. The continuous smear predicted by classical physics does not form: two traces. No "discovery of spin". Non-playable 1925 epilogue: spin (Uhlenbeck and Goudsmit) and exclusion (Pauli) close the open problem. |

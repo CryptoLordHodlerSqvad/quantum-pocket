@@ -134,15 +134,21 @@
     "lights": [
       {
         "id": "red",
-        "wavelength": 6.235e-07
+        "wavelength": 6.235e-07,
+        "seconds": 3,
+        "intensity": "max"
       },
       {
         "id": "green",
-        "wavelength": 5.461e-07
+        "wavelength": 5.461e-07,
+        "seconds": 1.5,
+        "intensity": "max"
       },
       {
         "id": "violet",
-        "wavelength": 4.047e-07
+        "wavelength": 4.047e-07,
+        "seconds": 3,
+        "intensity": "faint"
       }
     ],
     "lines": [
@@ -154,7 +160,8 @@
     ],
     "source": "Millikan, Phys. Rev. 7, 364, 375-383 (1916)",
     "grade": "documented",
-    "note": "lithium of fig. 9: nu0 = 59.7e13 Hz (p. 383), W = h nu0 = 2.47 eV, threshold 502 nm. Red 623.5 nm (1.99 eV) is a line of his lamp (p. 380); green 546.1 nm gave nothing on lithium (p. 376); violet 404.7 nm gives K_max 0.59 eV. Energies shown without the contact potential, as Millikan shifts the line (p. 380). The rate of electrons is a game choice"
+    "note": "lithium of fig. 9: nu0 = 59.7e13 Hz (p. 383), W = h nu0 = 2.47 eV, threshold 502 nm. Red 623.5 nm (1.99 eV) is a line of his lamp (p. 380); green 546.1 nm gave nothing on lithium (p. 376); violet 404.7 nm gives K_max 0.59 eV. Energies shown without the contact potential, as Millikan shifts the line (p. 380). The rate of electrons is a game choice. Rate 3 electrons per second for the faint violet and the seconds of each light are game choices (Loki and Ymir, 12/12/2026)",
+    "rate": 3
   },
   "anecdotes": [
     {
@@ -319,7 +326,15 @@
         "grade": "documented",
         "note": "slope independent of the substance: sodium 4.124e-15 V s, lithium h = 6.584e-27"
       }
-    ]
+    ],
+    "frequency": {
+      "min": 400,
+      "max": 1200,
+      "step": 10,
+      "start": 740,
+      "unit": "THz",
+      "note": "covers sodium 439 THz, lithium 597 THz and the mercury line 253.5 nm (1183 THz); Ymir 12/12/2026"
+    }
   },
   "then": [
     {

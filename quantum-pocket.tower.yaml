@@ -73,7 +73,7 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore monta l'esperimento sulla rotaia DOM col tocco o trascinando (#171, #188); sopra, la scena 3D si tocca come la rotaia (#29, #177) e si guarda: dito orizzontale gira, due dita zoomano, doppio tocco o «Rimetti la vista» torna all'inizio; senza gesti, tasti ↶ ↷ e − + nel riquadro (#211). Guida a fasi (#179); senza WebGL niente riquadro. Dettagli: docs/design.md §2."
+        description: "Il giocatore monta l'esperimento sulla rotaia DOM (tocco o trascinamento, #171) e guarda la scena 3D: dito, zoom, tasti nel riquadro (#29, #211); guida a fasi (#179). #42: «Pronto» con ogni posto del capitolo pieno; modelli 3D per capitolo (scenes/ch02-photoelectric.js). Dettagli: docs/design.md §2."
         files:
           - { path: src/game/bench.js, optional: true }
           - { path: src/game/bench-hint.js, optional: true }
@@ -109,13 +109,24 @@ layers:
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge mostra scarto e indizio e si torna alle ipotesi, mai un vicolo cieco. #130: punti dal motore del corpo nero (Planck più rumore della termopila dal seme), giudizio a 4σ sul punto peggiore. #31: 8 punti ogni 700 ms e Pausa. #37: curve disegnate in 0,6 s prima del primo punto, conteggio a rullo."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti ogni 700 ms, giudizio a 4σ (#130, #31, #37). #42 cap. 2: luce dopo luce, un tick per elettrone, grafico K_max contro frequenza. Dettagli: docs/design.md Screen 5."
         files:
           - { path: src/chapters/ch01.js, optional: true }
           - { path: src/ui/chapter-run.js, optional: true }
           - { path: src/ui/chapter-result.js, optional: true }
           - { path: src/ui/chart.js, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
+      - id: tipo-capitolo
+        type: tool
+        label: Tipo di capitolo
+        runtime: telefono
+        status: planned
+        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico: un punto per luce, K_max dal motore (null = «nessun elettrone»), elettroni a istanti di Poisson, retta di Einstein da ν0, onda giudicata sui conteggi."
+        files:
+          - { path: src/chapters/kinds.js, optional: true }
+          - { path: src/chapters/ch01.js, optional: true }
+          - { path: src/chapters/ch02.js, optional: true }
+          - { path: data/chapters/ch02.json, optional: true }
       - id: aiuti
         type: process
         label: Scala degli aiuti
@@ -132,7 +143,7 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo in 3D con al massimo tre cursori e tre sfide facoltative. Cap. 1 (#33, #239, #246): forno cilindrico ideale (raggio 0,7, lunghezza 2,0) col foro del colore colourAt(T) ≥56 px, sullo stesso canvas del banco; sotto, sfida e riga − cursore +. Senza WebGL un disco CSS. #240: tacche a icona sopra la pista (explore.marks). Dettagli in docs/design.md, Screen 6."
+        description: "L'oggetto del capitolo in 3D con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale col foro del colore della temperatura (#33, #239, #246, #240). #42 cap. 2: tubo col fascio della luce, Litio/Sodio, cursore in THz, retta di Millikan, sfide threshold e sameSlope. Dettagli: docs/design.md Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
@@ -228,6 +239,9 @@ layers:
       - "intro -> taccuino: sblocca"
       - "scelta -> taccuino: sblocca"
       - "esito -> taccuino: sblocca al verdetto"
+      - "tipo-capitolo -> esito: punti, curve, giudizio [data]"
+      - "tipo-capitolo -> prevedi: asse e segno [data]"
+      - "tipo-capitolo -> esplora: esplora del capitolo [data]"
       - "storia-vera -> taccuino: sblocca"
       - "taccuino -> progressi: campo notebook [data]"
       - "impostazioni -> file-progressi: salva o carica"
@@ -559,6 +573,7 @@ links:
   - { from: motori.motore-atomo, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: motori.motore-radiazione, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: capitolo.esito, to: motori.motore-radiazione, kind: call, label: "natura, capitolo 1" }
+  - { from: capitolo.tipo-capitolo, to: motori.motore-quanti-luce, kind: call, label: "natura, capitolo 2" }
   - { from: scienza.test-fisici, to: sviluppo.check, label: fa parte del check }
   - { from: scienza.errore-fisica, to: sviluppo.squad, label: passo di correzione }
   - { from: scienza.chi-rivede, to: sviluppo.merge, label: "fisica ok" }
