@@ -74,7 +74,11 @@
   "action.chapter": "{action}: {year}",
   "explore.colder": "Colder",
   "explore.hotter": "Hotter",
-  "explore.temperature": "Ideal black body at {value} K",
+  "explore.temperature": {
+    "explorer": "Ideal black body at {value} K",
+    "enthusiast": "Ideal black body at {value} K ({celsius} °C)",
+    "researcher": "Ideal black body at {value} K ({celsius} °C)"
+  },
   "explore.axisX": "Wavelength in μm",
   "explore.axisY": "Relative to the peak",
   "explore.planck": "Planck",
