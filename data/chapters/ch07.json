@@ -1,0 +1,397 @@
+{
+  "id": "ch07",
+  "year": 1927,
+  "engine": "waves",
+  "title": {
+    "key": "ch07.title",
+    "source": "Davisson & Germer, Phys. Rev. 30, 705-740 (1927)",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch07.intro",
+    "source": "de Broglie, Ann. de Phys. 3, 22-128 (1925); Davisson & Germer, Phys. Rev. 30, 705-740 (1927)",
+    "grade": "documented",
+    "view": "then",
+    "note": "de Broglie thesis pp. 56-61: 1/lambda = p/h (nu/V = p/h, p. 61); C. R. 177, 548-549 (1923) proposes diffraction of electrons through a small opening. DG p. 706: the 1925 results «quite at variance with our expectations»"
+  },
+  "problem": {
+    "key": "ch07.problem",
+    "source": "Davisson & Germer, Phys. Rev. 30, 705-707 (1927)",
+    "grade": "documented",
+    "view": "then",
+    "note": "after the accident the nickel target is a few large crystals and the scattered current shows sharp beams at critical voltages, p. 706; Elsasser had read them as de Broglie waves, p. 707"
+  },
+  "instruments": [
+    {
+      "id": "electron-gun",
+      "slot": "source",
+      "key": "ch07.instrument.gun",
+      "right": true,
+      "source": "Davisson & Germer, Phys. Rev. 30, 707-709 (1927)",
+      "grade": "documented",
+      "note": "tungsten ribbon F, electrons emitted thermally, plates P1 and P2, three 1 mm apertures, 7 mm from the target, fig. 3; speed set by the filament-to-box potential difference"
+    },
+    {
+      "id": "nickel-crystal",
+      "slot": "sample",
+      "key": "ch07.instrument.crystal",
+      "right": true,
+      "source": "Davisson & Germer, Phys. Rev. 30, 709-710 (1927)",
+      "grade": "documented",
+      "note": "block 8 x 5 x 3 mm cut from a recrystallised bar parallel to the {111} planes, «with a jeweler's saw», p. 710; crystal from H. T. Reeve, p. 740; electrons at normal incidence on the {111} face"
+    },
+    {
+      "id": "faraday-collector",
+      "slot": "detector",
+      "key": "ch07.instrument.collector",
+      "right": true,
+      "source": "Davisson & Germer, Phys. Rev. 30, 708-709 (1927)",
+      "grade": "documented",
+      "note": "double Faraday box insulated with quartz, apertures 1.0 and 2.0 mm, 11 mm from the target; a retarding potential admits only full-speed electrons; colatitude 20 to 90 degrees, p. 708; galvanometer; collector current about 1e-4 of the 1e-6 A beam, p. 714"
+    },
+    {
+      "id": "polycrystal",
+      "slot": "sample",
+      "key": "ch07.instrument.polycrystal",
+      "right": false,
+      "hint": "ch07.hint.polycrystal",
+      "source": "Davisson & Germer, Phys. Rev. 30, 706 (1927)",
+      "grade": "documented",
+      "note": "fig. 1: with many small crystals one smooth maximum; after the accident, about ten large crystals, the beams appeared: «Before the accident ... we had been bombarding many small crystals»"
+    },
+    {
+      "id": "fluorescent-screen",
+      "slot": "detector",
+      "key": "ch07.instrument.screen",
+      "right": false,
+      "hint": "ch07.hint.screen",
+      "source": "Gehrenbeck, Physics Today 31(1), 41 (1978)",
+      "grade": "documented",
+      "note": "slow-electron patterns were seen on a screen only with Ehrenberg's post-acceleration, 1934 (Phil. Mag. 18, 878, not read). That a screen does not glow enough at 54 eV is the reviewer's inference: the hint says a trick came later, not that it cannot work"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "transparent",
+      "key": "ch07.hypothesis.transparent",
+      "person": "Clinton Davisson, Lester Germer",
+      "year": 1926,
+      "formula": "transparent",
+      "source": "Davisson & Germer, Phys. Rev. 30, 706-707 (1927)",
+      "grade": "documented",
+      "view": "then",
+      "note": "their own expectation: «strong beams would be found issuing from the crystal along what may be termed its transparent directions», p. 706; found instead «only when the speed of bombardment lies near one or another of a series of critical values», p. 707. Gehrenbeck p. 37. Nobody held «scattering without peaks» for a single crystal: not used"
+    },
+    {
+      "id": "debroglie",
+      "key": "ch07.hypothesis.debroglie",
+      "person": "Louis de Broglie",
+      "year": 1924,
+      "formula": "debroglie",
+      "source": "de Broglie, Ann. de Phys. 3, 56-66 (1925)",
+      "grade": "documented",
+      "view": "then",
+      "note": "thesis defended 1924, printed 1925: nu/V = p/h, p. 61; p = h n, p. 60; orbit resonance l = n lambda, p. 65. Electron diffraction through a small opening proposed in C. R. 177, 549 (1923); crystals not proposed there. Elsasser 1925 proposed the crystal test (Naturwiss. 13, 711, metadata only; DG p. 707)"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "fixed",
+        "key": "ch07.choice.fixed",
+        "hypothesis": "transparent"
+      },
+      {
+        "id": "moves",
+        "key": "ch07.choice.moves",
+        "hypothesis": "debroglie"
+      },
+      {
+        "id": "unknown",
+        "key": "ch07.choice.unknown",
+        "hypothesis": null
+      }
+    ],
+    "axis": {
+      "key": "ch07.predict.axis",
+      "quantity": "peakColatitudeDeg",
+      "min": 20,
+      "max": 90,
+      "start": 75,
+      "steps": {
+        "enthusiast": 5,
+        "researcher": 1
+      },
+      "params": {
+        "voltage": 54,
+        "spacing": 2.15
+      },
+      "source": "Davisson & Germer, Phys. Rev. 30, 708, 722 and 724 (1927)",
+      "grade": "documented",
+      "note": "azimuth {111}, colatitude measured from the incident beam (the surface normal). Measured 50 degrees, Table I p. 722, after the alignment correction and background subtraction (raw curve 51-52, fig. 12). de Broglie ghost: arcsin(lambda/d) = 50.9 degrees with lambda = 1.669 Angstrom (today's constants) and d = 2.15 Angstrom (DG p. 724). Range 20-90 is the collector's, p. 708; steps 5 as DG's curves p. 715. The transparent card has no value on the axis: its ghost is a beam at the same angle for every voltage. Tolerance suggested 3 degrees: the peak is 25 degrees wide. Values by Ymir, 12/12/2026"
+    }
+  },
+  "experiment": {
+    "voltage": 54,
+    "peakColatitudeDeg": 50,
+    "azimuth": "111",
+    "rowSpacingAngstrom": 2.15,
+    "atomSpacingAngstrom": 2.48,
+    "wavelengthAngstrom": 1.67,
+    "firstOrderThresholdV": 32.5,
+    "trend": [
+      { "voltage": 40, "colatitudeDeg": 60, "note": "slight hump, p. 717" },
+      { "voltage": 54, "colatitudeDeg": 50, "note": "maximum development, p. 717 and Table I p. 722" },
+      { "voltage": 66, "colatitudeDeg": 40, "note": "disappears, p. 717" }
+    ],
+    "peakWidthDeg": 25,
+    "collectorDeg": [20, 90],
+    "peakToBackground": {
+      "gassy": 2,
+      "clean": 7,
+      "note": "fig. 11, deflection 14.5 against background 7 before heating; 7.0 in Table I after cleaning, p. 721-722. The game uses the clean value and says so"
+    },
+    "envelope": {
+      "centerV": 54,
+      "sigmaV": 7,
+      "note": "game choice, not a formula of DG: Gaussian weight in V reproducing «appears at about 40 volts», «still prominent ... at 64 volts», «disappears at about 66 volts» (pp. 717, 733); below 32.5 V no first-order beam (p. 724). The physical cause is the three-dimensional condition (layers in phase, p. 729)"
+    },
+    "contraction": {
+      "min": 0.7,
+      "max": 0.9,
+      "source": "Davisson & Germer, Phys. Rev. 30, 705 and 730-732 (1927)",
+      "grade": "documented",
+      "note": "«merely as a matter of description», p. 730; the angle follows n lambda = d sin theta with vacuum lambda within about 1 degree (p. 723), the voltage of the maximum does not; refractive index reading by Eckart left «an open question», p. 732. Today: the inner potential of the metal shortens the wave (Bethe 1928, not read)"
+    },
+    "thomsonReid": {
+      "voltage": 13000,
+      "plateCm": 10,
+      "filmCm": 3e-6,
+      "source": "Thomson & Reid, Nature 119, 890 (1927)",
+      "grade": "documented",
+      "note": "from the publisher's preview only: homogeneous cathode rays through celluloid about 3e-6 cm thick, plate about 10 cm away, rings «recalling ... the haloes formed by mist round the sun»; lambda at 13 kV 0.107 Angstrom (Ymir, relativistic correction 0.6 %)"
+    },
+    "source": "Davisson & Germer, Phys. Rev. 30, 705-740 (1927)",
+    "grade": "documented",
+    "note": "electrons one at a time are a modern rendering: DG measured a current of very many electrons (p. 714). Engine: theta(V) = arcsin(lambda(V)/d), lambda = h/sqrt(2 m e V), d = 2.15 Angstrom: 40 V 64.4, 44 V 59.3, 48 V 55.4, 54 V 50.9, 60 V 47.4, 64 V 45.5, 66 V 44.6 degrees; against the data 40 V 60 and 66 V 40 the formula is 4-5 degrees high at the ends, where the peak is a hint on a sloping background (p. 718); DG: V^(1/2) sin theta constant «reasonably well», p. 734. h^2/(2 m e) = 150.41 Angstrom^2 V; background curve smooth as fig. 8, largest near 20 degrees, zero at 90"
+  },
+  "anecdotes": [
+    {
+      "id": "accident",
+      "key": "ch07.anecdote.accident",
+      "params": {
+        "day": 5
+      },
+      "source": "Davisson & Germer, Phys. Rev. 30, 705-706 (1927); Gehrenbeck, Physics Today 31(1), 37-38 (1978)",
+      "grade": "documented",
+      "note": "article: «an accident which occurred in this laboratory in April 1925 ... a liquid-air bottle exploded at a time when the target was at a high temperature»; notebook in Germer's hand (Gehrenbeck fig. 4): «FEB 5 1925», «target badly oxidized»; repairs finished 6 April 1925, new curves from mid-May. That «April» is the restart is inference: said as two dates, not explained",
+      "at": "read"
+    },
+    {
+      "id": "elsasser",
+      "key": "ch07.anecdote.elsasser",
+      "source": "Davisson & Germer, Phys. Rev. 30, 707 (1927); Elsasser, Naturwiss. 13, 711 (1925)",
+      "grade": "documented",
+      "note": "«predicted by Elsasser two years ago»; he thought the platinum curves were enough; DG «unable to do so». Elsasser's note from metadata only",
+      "at": "verdict",
+      "hypothesis": "debroglie"
+    },
+    {
+      "id": "oxford",
+      "key": "ch07.anecdote.oxford",
+      "source": "Gehrenbeck, Physics Today 31(1), 37-38 (1978)",
+      "grade": "documented",
+      "note": "letters quoted by Gehrenbeck: «a second honeymoon»; at the British Association meeting Born cites the 1923 curves of Davisson and Kunsman (platinum target) as evidence of de Broglie waves; the westward voyage spent on Schrodinger's papers. Davisson did not meet de Broglie there",
+      "at": "history"
+    },
+    {
+      "id": "first-bump",
+      "key": "ch07.anecdote.firstBump",
+      "params": {
+        "found": 65,
+        "calculated": 78
+      },
+      "source": "Gehrenbeck, Physics Today 31(1), 38 (1978)",
+      "grade": "documented",
+      "translation": true,
+      "note": "notebook, 6 January 1927, Calbick's hand: «Bump develops at 65 V, compared with calculated value for «quantum bump» of V = 78 V»; Germer below: «First Appearance of Electron Beam»",
+      "at": "history"
+    },
+    {
+      "id": "fearful",
+      "key": "ch07.anecdote.fearful",
+      "params": {
+        "others": 3
+      },
+      "source": "Gehrenbeck, Physics Today 31(1), 39 (1978)",
+      "grade": "documented",
+      "translation": true,
+      "note": "March 1927, Davisson to Richardson: «We know of three other attempts ... somewhat fearful that someone may cut in ahead of us»",
+      "at": "history"
+    },
+    {
+      "id": "father-son",
+      "key": "ch07.anecdote.fatherSon",
+      "source": "Gehrenbeck, Physics Today 31(1), 34 and 41 (1978)",
+      "grade": "documented",
+      "note": "Nobel 1906 to J. J. Thomson «for ... investigations on the conduction of electricity by gases» (nobelprize.org): the card says cathode rays as particles, 1897, not the citation; Nobel 1937 to Davisson and G. P. Thomson «for their experimental discovery of the diffraction of electrons by crystals»; Germer and Reid left out; Reid killed in a motorcycle accident soon after the 1928 papers (Gehrenbeck p. 41 only); Davisson at the Cavendish with J. J. Thomson in summer 1913, p. 34",
+      "at": "history"
+    },
+    {
+      "id": "small-opening",
+      "key": "ch07.anecdote.smallOpening",
+      "source": "de Broglie, C. R. 177, 548-549 (1923)",
+      "grade": "documented",
+      "translation": true,
+      "note": "p. 549: «Un flot d'électrons traversant une ouverture assez petite présenterait des phénomènes de diffraction»",
+      "at": "explore"
+    }
+  ],
+  "history": [
+    {
+      "id": "nature",
+      "key": "ch07.history.nature",
+      "source": "Davisson & Germer, Nature 119, 558-560 (1927)",
+      "grade": "documented",
+      "view": "then",
+      "note": "not read (paywall): via Gehrenbeck p. 39, «extremely conservative», the wave conclusion only in the last two paragraphs, contraction factor about 0.7; 13 sets of beams (Phys. Rev. p. 720)"
+    },
+    {
+      "id": "thomson-reid",
+      "key": "ch07.history.thomsonReid",
+      "params": {
+        "voltage": 13000
+      },
+      "source": "Thomson & Reid, Nature 119, 890 (1927)",
+      "grade": "documented",
+      "view": "then",
+      "note": "publisher's preview: celluloid film, plate about 10 cm, about 13 000 V, rings like haloes round the sun; two months after DG's note by Crossref dates"
+    },
+    {
+      "id": "phys-rev",
+      "key": "ch07.history.physRev",
+      "params": {
+        "sets": 30,
+        "explained": 29
+      },
+      "source": "Davisson & Germer, Phys. Rev. 30, 705-740 (1927)",
+      "grade": "documented",
+      "view": "then",
+      "note": "received 27 August 1927, p. 740; 30 sets of beams below 370 V, 29 accounted for; contraction factor 0.7-0.9, p. 705"
+    },
+    {
+      "id": "microscope",
+      "key": "ch07.history.microscope",
+      "source": "Heisenberg, Z. Phys. 43, 172-198 (1927)",
+      "grade": "documented",
+      "view": "then",
+      "note": "read in translation (NASA TM-77379) with original pages: gamma-ray microscope pp. 174-175, p1 q1 ~ h; Nachtrag bei der Korrektur pp. 197-198: Bohr points out that the uncertainty comes from doing justice at once to corpuscular and wave experience, and the aperture of the beam must be considered. Heisenberg's reasoning only, never the game's explanation (#47); Kennard 1927 sigma_x sigma_p >= hbar/2 for every state (metadata only). Ozawa, PRA 67, 042105 (2003) for the researcher"
+    }
+  ],
+  "explore": {
+    "slit": "gaussian",
+    "voltage": {
+      "start": 54,
+      "min": 20,
+      "max": 300
+    },
+    "sigmaNm": {
+      "start": 1,
+      "min": 0.2,
+      "max": 5
+    },
+    "screenCm": 10,
+    "source": "Kennard, Z. Phys. 44, 326-352 (1927); de Broglie, C. R. 177, 549 (1923)",
+    "grade": "documented",
+    "note": "Gaussian aperture of width sigma_x, plane wave in: minimum-uncertainty state, sigma_p = hbar/(2 sigma_x), angular spread sigma_theta = lambda/(4 pi sigma_x). At 54 V: 0.2 nm 3.80 deg, 0.5 nm 1.52, 1 nm 0.761, 2 nm 0.380, 5 nm 0.152. Below 0.2 nm the slit is smaller than an atom: a thought experiment, said so. Screen at 10 cm as Thomson and Reid's plate. Sharp-edged slit only as a comparison: first minimum sin theta = lambda/a (a = 1 nm 9.6 deg), sigma_p not finite. Kennard from metadata only",
+    "challenges": [
+      {
+        "id": "halve",
+        "key": "ch07.challenge.halve",
+        "type": "spreadRatio",
+        "ratio": 2,
+        "tolerance": 0.1,
+        "source": "Kennard, Z. Phys. 44, 326-352 (1927)",
+        "grade": "documented",
+        "note": "halving sigma_x doubles sigma_theta, exact for the Gaussian"
+      },
+      {
+        "id": "one-degree",
+        "key": "ch07.challenge.oneDegree",
+        "type": "spreadTarget",
+        "spreadDeg": 1,
+        "tolerance": 0.05,
+        "source": "Kennard, Z. Phys. 44, 326-352 (1927)",
+        "grade": "documented",
+        "note": "at 54 V sigma_x = 0.761 nm"
+      },
+      {
+        "id": "shorter-wave",
+        "key": "ch07.challenge.shorterWave",
+        "type": "voltageRatio",
+        "ratio": 4,
+        "source": "de Broglie, Ann. de Phys. 3, 61 (1925)",
+        "grade": "documented",
+        "note": "54 to 216 V: lambda halves and so does the spread at fixed sigma_x"
+      }
+    ]
+  },
+  "then": [
+    {
+      "id": "transparent",
+      "key": "ch07.then.transparent",
+      "hypothesis": "transparent",
+      "source": "Davisson & Germer, Phys. Rev. 30, 706-707 (1927)",
+      "grade": "documented"
+    },
+    {
+      "id": "debroglie",
+      "key": "ch07.then.debroglie",
+      "hypothesis": "debroglie",
+      "source": "Davisson & Germer, Phys. Rev. 30, 722-724 (1927)",
+      "grade": "documented"
+    }
+  ],
+  "openProblem": {
+    "key": "ch07.openProblem",
+    "source": "Davisson & Germer, Phys. Rev. 30, 707 (1927)",
+    "grade": "documented",
+    "view": "then",
+    "note": "DG write only of «equivalent wave radiation» and measure a current of many electrons. Chronology: Schrodinger's equation and Born's probability (chapter 8) are of 1926, before DG's note: said as «a year earlier», never as a question open for everyone in 1927"
+  },
+  "nextQuestion": {
+    "key": "ch07.nextQuestion",
+    "source": "Born, Z. Phys. 37, 863-867 (1926)",
+    "grade": "documented"
+  },
+  "formulas": [
+    {
+      "id": "transparent",
+      "text": "θ(V) = θ₀",
+      "source": "Davisson & Germer, Phys. Rev. 30, 706 (1927)",
+      "grade": "documented",
+      "note": "beams along fixed transparent directions of the crystal, independent of the speed of the electrons"
+    },
+    {
+      "id": "debroglie",
+      "text": "λ = h/p = h/√(2meV)",
+      "source": "de Broglie, Ann. de Phys. 3, 61 (1925)",
+      "grade": "documented",
+      "note": "thesis: nu/V = p/h; the form with the accelerating voltage V is DG's lambda = (150/V)^(1/2) Angstrom, p. 724"
+    },
+    {
+      "id": "grating",
+      "text": "n·λ = d·sin θ",
+      "source": "Davisson & Germer, Phys. Rev. 30, 723 (1927)",
+      "grade": "documented",
+      "note": "plane grating of atom rows on the {111} face, d = 2.15 Angstrom, p. 724"
+    },
+    {
+      "id": "kennard",
+      "text": "σx·σp ≥ ħ/2",
+      "source": "Kennard, Z. Phys. 44, 326-352 (1927)",
+      "grade": "documented",
+      "note": "a property of every state; equality for the Gaussian. Metadata only, inequality from SEP «The Uncertainty Principle»"
+    }
+  ]
+}
