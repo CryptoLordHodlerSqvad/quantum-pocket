@@ -155,7 +155,7 @@
   "ch09.explore.explain": {
     "explorer": "Oggi: cambia il campo e l'energia, e guarda come cambia il cerchio della traccia.",
     "enthusiast": "Oggi sappiamo calcolare ogni traccia: il raggio cresce con l'impulso e cala con il campo. Prova a cambiare l'uno e l'altro, e a mettere un protone al posto del positrone.",
-    "researcher": "Motore di oggi: raggio uguale a impulso diviso carica per campo, con l'impulso relativistico. Per un elettrone di qualche decina di milioni di volt, l'impulso non relativistico dà un raggio quasi cinque volte troppo piccolo. A parità di raggio un protone ha lo stesso impulso, ma un'energia cinetica molto minore."
+    "researcher": "Motore di oggi: raggio uguale a impulso diviso carica per campo, con l'impulso relativistico. A ventidue milioni di volt l'impulso non relativistico dà un raggio quasi cinque volte troppo piccolo, e il divario cresce con l'energia. A parità di raggio un protone ha lo stesso impulso, ma un'energia cinetica molto minore."
   },
   "ch09.challenge.halfField": "Dimezza il campo: quanto si allarga la traccia sopra la lastra?",
   "ch09.challenge.weakField": "Con un campo debole, la traccia veloce è quasi dritta.",

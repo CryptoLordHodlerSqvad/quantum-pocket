@@ -308,7 +308,7 @@
     "view": "today",
     "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
     "grade": "documented",
-    "note": "classical engine of #298: r = p/eB with relativistic momentum. Reviewer's values: 22.5 MeV/c at 15 000 G gives 5.0 cm, at 7 500 G 10 cm; 63 MeV/c at 2 000 G (Blackett-Occhialini field 2-3 kG) gives 105 cm, almost straight; same radius 14 cm for an electron of 62.4 MeV kinetic and a proton of 2.11 MeV. At 22 MeV the non-relativistic p = sqrt(2mT) = 4.74 MeV/c against 22.5: radius almost five times too small (researcher)",
+    "note": "classical engine of #298: r = p/eB with relativistic momentum. Reviewer's values: 22.5 MeV/c at 15 000 G gives 5.0 cm, at 7 500 G 10 cm; 63 MeV/c at 2 000 G (Blackett-Occhialini field 2-3 kG) gives 105 cm, almost straight; same radius 14 cm for an electron of 62.4 MeV kinetic and a proton of 2.11 MeV. At 22 MeV the non-relativistic p = sqrt(2mT) = 4.74 MeV/c against 22.5: radius almost five times too small, 8 times at 63 MeV (researcher)",
     "challenges": [
       {
         "id": "half-field",

@@ -155,7 +155,7 @@
   "ch09.explore.explain": {
     "explorer": "Today: change the field and the energy, and watch how the circle of the track changes.",
     "enthusiast": "Today we can compute every track: the radius grows with momentum and shrinks with the field. Try changing one and the other, and put a proton in place of the positron.",
-    "researcher": "Today's engine: radius equals momentum over charge times field, with the relativistic momentum. For an electron of a few tens of millions of volts, the non-relativistic momentum gives a radius almost five times too small. For the same radius a proton has the same momentum, but a much smaller kinetic energy."
+    "researcher": "Today's engine: radius equals momentum over charge times field, with the relativistic momentum. At twenty-two million volts the non-relativistic momentum gives a radius almost five times too small, and the gap grows with energy. For the same radius a proton has the same momentum, but a much smaller kinetic energy."
   },
   "ch09.challenge.halfField": "Halve the field: how much wider is the track above the plate?",
   "ch09.challenge.weakField": "In a weak field, the fast track is almost straight.",
