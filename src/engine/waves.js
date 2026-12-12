@@ -134,3 +134,53 @@ export function gaussianSlitHit(stream, i, { sigmaTheta, screenDistance }) {
   if (Math.abs(angle) >= Math.PI / 2) return null;
   return screenDistance * Math.tan(angle);
 }
+
+export const MAX_BIPRISM_TRIES = 64;
+
+/**
+ * Fringe period behind a biprism: s = lambda L / d, two virtual sources a distance d apart, screen at L.
+ * @param {number} wavelength metres, > 0
+ * @param {number} sourceSeparation distance between the two virtual sources in metres, > 0
+ * @param {number} distance from the sources to the screen in metres, > 0
+ * @returns {number} metres
+ */
+export function biprismFringeSpacing(wavelength, sourceSeparation, distance) {
+  assertPositive({ wavelength, sourceSeparation, distance });
+  return (wavelength * distance) / sourceSeparation;
+}
+
+/**
+ * Relative intensity of the biprism fringes at a screen position: (1 + V cos(2 pi x / s)) / 2.
+ * @param {number} x position on the screen in metres
+ * @param {number} spacing fringe period in metres, > 0
+ * @param {number} visibility in [0, 1]
+ * @returns {number} between (1 - V) / 2 and (1 + V) / 2
+ */
+export function biprismIntensity(x, spacing, visibility) {
+  return (1 + visibility * Math.cos((2 * Math.PI * x) / spacing)) / 2;
+}
+
+function assertVisibility(visibility) {
+  if (!(visibility >= 0 && visibility <= 1)) throw new RangeError(`visibility must be in [0, 1], got ${visibility}`);
+}
+
+/**
+ * Screen position of one electron behind a biprism: rejection sampling of the fringe intensity over the overlap
+ * region [-halfWidth, halfWidth]. One event i of the stream; after MAX_BIPRISM_TRIES rejections the last candidate is kept.
+ * @param {{ event(i: number): { next(): number } }} stream uniform draws in [0, 1)
+ * @param {number} i event index, a non-negative safe integer
+ * @param {{ spacing: number, halfWidth: number, visibility: number }} fringes spacing and halfWidth in metres, visibility in [0, 1]
+ * @returns {number} metres from the axis, inside [-halfWidth, halfWidth]
+ */
+export function biprismHit(stream, i, { spacing, halfWidth, visibility }) {
+  assertPositive({ spacing, halfWidth });
+  assertVisibility(visibility);
+  assertIndex(i);
+  const e = stream.event(i);
+  let x = 0;
+  for (let k = 0; k < MAX_BIPRISM_TRIES; k += 1) {
+    x = (2 * e.next() - 1) * halfWidth;
+    if (e.next() < biprismIntensity(x, spacing, visibility)) return x;
+  }
+  return x;
+}
