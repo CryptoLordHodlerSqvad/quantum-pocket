@@ -141,19 +141,23 @@ export function readView({ doc, t, chapter, depth, picker, details }) {
   const view = element(doc, 'div');
   const intro = element(doc, 'p', 'chapter-intro');
   intro.textContent = text(t, chapter.intro);
+  const picked = depth();
   const more = moreButton({
     doc,
     t,
     paragraph: intro,
     key: chapter.intro.key,
     params: chapter.intro.params,
-    depth: depth(),
+    depth: picked,
     source: chapter.intro.source,
   });
   const problem = element(doc, 'h2', 'chapter-problem');
   problem.textContent = text(t, chapter.problem);
-  view.append(details.year(chapter), intro, more, problem);
-  if (depth() === null) view.prepend(picker.cards());
+  if (picked === null) {
+    view.append(picker.cards(), intro, more, problem);
+  } else {
+    view.append(details.year(chapter), intro, more, problem);
+  }
   return view;
 }
 
