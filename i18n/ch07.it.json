@@ -1,0 +1,145 @@
+{
+  "ch07.title": "New York, 1927: elettroni su un cristallo",
+  "ch07.intro": {
+    "explorer": "Nel 1924 de Broglie propone che anche un elettrone abbia la sua onda, più corta quanto più va veloce. A New York, Davisson e Germer sparano elettroni su un pezzo di nichel per studiare altro.",
+    "enthusiast": "Nel 1924, nella sua tesi a Parigi, Louis de Broglie propone che ogni particella porti con sé un'onda, con lunghezza pari alla costante di Planck divisa per la quantità di moto. Un anno prima aveva scritto che un fascio di elettroni attraverso un foro piccolo dovrebbe diffrangersi. Ai Bell Labs di New York, Davisson e Germer sparano elettroni sul nichel, ma per studiare gli atomi, non le onde.",
+    "researcher": "Nella tesi del 1924, stampata negli Annales de Physique nel 1925, de Broglie associa a ogni particella un'onda con lunghezza h/p. Già nel 1923, ai Comptes Rendus, aveva scritto che un fascio di elettroni attraverso un'apertura abbastanza piccola dovrebbe dare diffrazione, e che lì forse andavano cercate le conferme. Ai Bell Telephone Laboratories di New York, Davisson e Germer bombardano un bersaglio di nichel con elettroni lenti e misurano quanti ne tornano indietro a ogni angolo. Cercano la struttura degli atomi. Dopo un incidente studiano come la diffusione dipende dalla direzione del cristallo, e quello che trovano, scrivono, è del tutto in contrasto con le loro attese."
+  },
+  "ch07.problem": "Perché gli elettroni escono dal cristallo solo in certe direzioni?",
+  "ch07.instrument.gun": "Cannone elettronico a filamento caldo",
+  "ch07.instrument.crystal": "Cristallo singolo di nichel",
+  "ch07.instrument.collector": "Collettore mobile con galvanometro",
+  "ch07.instrument.polycrystal": "Blocco di nichel comune",
+  "ch07.instrument.screen": "Schermo fluorescente",
+  "ch07.hint.polycrystal": {
+    "explorer": "Il nichel comune è fatto di tantissimi cristalli minuscoli, girati ognuno a modo suo. Gli elettroni escono in tutte le direzioni, senza picchi. Serve un cristallo solo, grande.",
+    "enthusiast": "Con il nichel comune, fatto di moltissimi cristalli piccoli orientati a caso, Davisson e Germer vedevano una curva liscia con un solo massimo. I picchi comparvero solo quando il bersaglio diventò pochi cristalli grandi: serve un reticolo di atomi ordinato.",
+    "researcher": "Prima dell'incidente il bersaglio era nichel policristallino: la corrente diffusa contro l'angolo era una curva liscia con un solo massimo, come mostra la prima figura del loro articolo. Dopo la ricottura il blocco era diventato una decina di cristalli grandi, e comparvero fasci netti. Per un fascio serve un reticolo regolare abbastanza esteso: tanti cristallini orientati a caso sommano le loro figure e le confondono in una curva liscia."
+  },
+  "ch07.hint.screen": {
+    "explorer": "Per vedere elettroni così lenti su uno schermo servì un trucco inventato anni dopo. Davisson e Germer misuravano la corrente con un collettore che gira intorno al cristallo.",
+    "enthusiast": "Gli elettroni di questo esperimento hanno poca energia. Per vederli su uno schermo servì un trucco inventato sette anni dopo, che li accelera prima dell'impatto. Davisson e Germer misuravano invece la corrente con un collettore che ruota intorno al cristallo.",
+    "researcher": "Le figure degli elettroni lenti si videro su uno schermo solo nel 1934, con la post accelerazione di Ehrenberg. Davisson e Germer usavano una doppia scatola di Faraday che ruota intorno al bersaglio, con un potenziale frenante che lascia passare solo gli elettroni a piena velocità, e leggevano la corrente con un galvanometro."
+  },
+  "ch07.hint.transparent": {
+    "explorer": "Cambia la tensione: il picco si sposta e poi sparisce. Una direzione libera fra gli atomi resterebbe sempre allo stesso angolo.",
+    "enthusiast": "Se gli elettroni uscissero lungo i corridoi liberi fra le file di atomi, il picco starebbe sempre allo stesso angolo. Invece compare solo vicino a certe tensioni, e si sposta quando la tensione cambia.",
+    "researcher": "Le direzioni trasparenti del cristallo sono fissate dalla geometria e non dipendono dalla velocità degli elettroni. I fasci osservati compaiono solo vicino a certi valori critici della tensione, in direzioni che non hanno nulla a che fare con la trasparenza, e il loro angolo cambia con la tensione."
+  },
+  "ch07.hypothesis.transparent": {
+    "explorer": "Davisson e Germer si aspettano che gli elettroni escano lungo i corridoi liberi fra le file di atomi. Questi corridoi sono sempre gli stessi: il picco starebbe allo stesso angolo a ogni velocità.",
+    "enthusiast": "È l'attesa di Davisson e Germer stessi. Un cristallo ha delle direzioni in cui le file di atomi lasciano corridoi liberi: gli elettroni dovrebbero uscire forti proprio lì. Quelle direzioni dipendono solo dalla forma del cristallo, non dalla velocità degli elettroni: picchi fissi, a ogni tensione.",
+    "researcher": "Davisson e Germer scrivono che si aspettavano fasci forti lungo quelle che chiamano direzioni trasparenti del cristallo. È un'immagine a particelle: l'elettrone attraversa il reticolo dove gli atomi lasciano spazio. Le direzioni sono fissate dalla struttura cristallina e non dipendono dalla velocità del fascio, quindi nemmeno dalla tensione che lo accelera. In formula: {formula}."
+  },
+  "ch07.hypothesis.debroglie": {
+    "explorer": "De Broglie: l'elettrone ha un'onda. Le file di atomi del cristallo la rimandano indietro come un reticolo, e le onde si rinforzano solo a certi angoli. Più veloce l'elettrone, più corta l'onda.",
+    "enthusiast": "Per de Broglie ogni elettrone ha un'onda, con lunghezza pari alla costante di Planck divisa per la quantità di moto. Le file di atomi sulla superficie del cristallo fanno da reticolo: le onde rimandate da file vicine si sommano solo dove la differenza di cammino è una lunghezza d'onda. Cambiando la tensione cambia l'onda, e il picco si sposta.",
+    "researcher": "De Broglie associa all'elettrone un'onda con lunghezza h/p; accelerato da una tensione V, la quantità di moto è la radice di due m e V. Sulla faccia del cristallo le file di atomi formano un reticolo piano: il primo massimo cade dove il passo fra le file per il seno dell'angolo è una lunghezza d'onda. Con elettroni da poche decine di volt l'onda è circa un decimo di miliardesimo di metro, come la distanza fra gli atomi. In formula: {formula}."
+  },
+  "ch07.choice.fixed": "Picchi fissi, allo stesso angolo per ogni tensione",
+  "ch07.choice.moves": "Un picco che si sposta con la tensione",
+  "ch07.choice.unknown": "Non lo so",
+  "ch07.predict.axis": {
+    "explorer": "Gli elettroni hanno {voltage} volt e colpiscono il cristallo dall'alto. A che angolo dal fascio esce il picco?",
+    "enthusiast": "Gli elettroni, accelerati da {voltage} volt, cadono perpendicolari sul cristallo. Le file di atomi in superficie distano {spacing} ångström. A che angolo dal fascio incidente esce il picco?",
+    "researcher": "Incidenza normale, elettroni da {voltage} volt. Le file di atomi sulla faccia del cristallo distano {spacing} ångström. A quale colatitudine, contata dal fascio incidente, cade il massimo del primo ordine?"
+  },
+  "ch07.anecdote.accident": {
+    "explorer": "Il {day} febbraio 1925 una bottiglia di aria liquida esplode, il tubo si rompe e il nichel rovente si ossida. Per ripulirlo lo scaldano a lungo: diventa pochi cristalli grandi. Senza l'incidente, niente picchi.",
+    "enthusiast": "Il quaderno di laboratorio dice {day} febbraio 1925: una bottiglia di aria liquida esplode mentre il bersaglio è caldissimo, il tubo si rompe e il nichel si ossida. Per pulirlo lo scaldano a lungo, e senza volerlo lo trasformano in una decina di cristalli grandi. L'articolo del 1927 data l'incidente ad aprile 1925.",
+    "researcher": "Nell'articolo del 1927 l'incidente è di aprile 1925: una bottiglia di aria liquida esplode mentre il bersaglio è ad alta temperatura, il tubo si rompe e il nichel si ossida pesantemente. Il quaderno, nella grafia di Germer, porta invece la data del {day} febbraio 1925; le riparazioni finiscono ad aprile, e le curve nuove arrivano a metà maggio. Il riscaldamento prolungato per togliere l'ossido ricristallizza il bersaglio in una decina di cristalli grandi."
+  },
+  "ch07.anecdote.elsasser": {
+    "explorer": "Due anni prima un giovane fisico tedesco, Elsasser, aveva previsto proprio questo: elettroni su un cristallo per vedere le onde di de Broglie.",
+    "enthusiast": "Nel 1925 Walter Elsasser, studente a Gottinga, aveva scritto che le onde di de Broglie si potevano vedere mandando elettroni su un cristallo. Pensava che bastassero le vecchie curve di Davisson sul platino. Davisson e Germer, nel 1927, scrivono che vorrebbero dargli ragione, ma non possono.",
+    "researcher": "Davisson e Germer scrivono che la prova era stata prevista da Elsasser due anni prima. Elsasser, nel 1925, aveva letto come effetto delle onde di de Broglie le curve di Davisson e Kunsman sul platino. Davisson e Germer rispondono che vorrebbero essere d'accordo con lui, ma non possono: quei massimi non hanno a che fare con la struttura del cristallo."
+  },
+  "ch07.anecdote.oxford": {
+    "explorer": "Nell'estate del 1926 Davisson va a un congresso a Oxford, una seconda luna di miele con la moglie. Lì sente Born usare le sue vecchie curve come prova delle onde di de Broglie.",
+    "enthusiast": "Estate 1926: Davisson va con la moglie al congresso della British Association a Oxford, scrive, come in una seconda luna di miele. Lì sente Born citare le curve di Davisson e Kunsman del 1923 come prova delle onde di de Broglie. Sulla nave del ritorno passa il viaggio a studiare gli articoli di Schrödinger.",
+    "researcher": "Nell'estate del 1926 Davisson parte per Oxford, al congresso della British Association, e scrive alla moglie che sarà una seconda luna di miele. In una lezione Born cita le curve di Davisson e Kunsman del 1923, su un bersaglio di platino, come prova delle onde di de Broglie. Davisson conosceva poco la nuova meccanica quantistica: tutta la traversata verso ovest la passa sugli articoli di Schrödinger. Da quel momento i picchi li cercano davvero. A Oxford non incontrò de Broglie."
+  },
+  "ch07.anecdote.firstBump": {
+    "explorer": "Il primo picco compare a {found} volt. Il conto ne prevedeva {calculated}: non tornava. Sul quaderno Germer scrive comunque: prima apparizione del fascio di elettroni.",
+    "enthusiast": "Gennaio 1927: sul quaderno si legge che si cerca il «gobbo quantistico» a un angolo intermedio. Compare a {found} volt, contro i {calculated} calcolati. Sotto, Germer annota: prima apparizione del fascio di elettroni. Il picco famoso arriva dopo.",
+    "researcher": "Il quaderno, gennaio 1927, nella grafia di Calbick: tentativo di mostrare il «gobbo quantistico» a un angolo intermedio; il gobbo si sviluppa a {found} volt, contro un valore calcolato di {calculated}. Sotto, Germer: prima apparizione del fascio di elettroni. La prima prova sbagliava la tensione di quasi un quinto, eppure era il fascio che cercavano."
+  },
+  "ch07.anecdote.fearful": {
+    "explorer": "Davisson ha paura di essere battuto: sa di altri {others} gruppi che provano lo stesso esperimento.",
+    "enthusiast": "Marzo 1927, Davisson scrive a Richardson: sappiamo di altri {others} tentativi di fare lo stesso lavoro, e abbiamo un po' paura che qualcuno arrivi prima di noi. La nota a Nature esce ad aprile.",
+    "researcher": "A marzo 1927 Davisson scrive a Richardson che conoscono altri {others} tentativi dello stesso esperimento e temono che qualcuno li preceda. Elsasser, Dymond, Blackett, Chadwick ed Ellis avevano provato esperimenti simili, ma li avevano già abbandonati. Un altro tentativo, che Davisson non conosceva, andava avanti: quello di George Thomson. La nota a Nature esce ad aprile, quella di Thomson e Reid a giugno."
+  },
+  "ch07.anecdote.fatherSon": {
+    "explorer": "Padre e figlio: J. J. Thomson mostrò che i raggi catodici sono particelle. Trent'anni dopo suo figlio George mostra che gli stessi elettroni si diffrangono come onde. Tutti e due vinsero il Nobel.",
+    "enthusiast": "Nel 1897 J. J. Thomson mostrò che i raggi catodici sono fatti di particelle, gli elettroni: Nobel nel 1906. Nel 1927 suo figlio George Paget Thomson, ad Aberdeen, vede gli elettroni diffrangersi come onde: Nobel nel 1937, insieme a Davisson. Rimasero fuori Germer e Reid, lo studente di Thomson, morto poco dopo in un incidente in moto.",
+    "researcher": "J. J. Thomson ebbe il Nobel del 1906 per le ricerche sulla conduzione dell'elettricità nei gas, il lavoro in cui nel 1897 aveva mostrato che i raggi catodici sono particelle. Il figlio George Paget Thomson ebbe quello del 1937, con Davisson, per la scoperta sperimentale della diffrazione degli elettroni nei cristalli. Germer e Alexander Reid rimasero fuori; Reid morì in un incidente in moto poco dopo gli articoli del 1928. E Davisson, nell'estate del 1913, aveva lavorato al Cavendish con il padre."
+  },
+  "ch07.anecdote.smallOpening": {
+    "explorer": "De Broglie, nel 1923, aveva scritto: un fascio di elettroni che passa da un foro abbastanza piccolo dovrebbe diffrangersi. È proprio quello che stai facendo.",
+    "enthusiast": "Già nel 1923 de Broglie scriveva all'Accademia delle Scienze: un flusso di elettroni che attraversa un'apertura abbastanza piccola presenterebbe fenomeni di diffrazione, ed è da questa parte che forse bisognerà cercare le conferme.",
+    "researcher": "Comptes Rendus, settembre 1923: un flusso di elettroni che attraversa un'apertura abbastanza piccola presenterebbe fenomeni di diffrazione; è da questa parte che forse bisognerà cercare conferme sperimentali delle nostre idee. De Broglie propone la fenditura, non il cristallo. Le fenditure per elettroni arriveranno solo decenni dopo."
+  },
+  "ch07.history.nature": {
+    "explorer": "Aprile 1927: Davisson e Germer pubblicano su Nature. Sono prudenti: parlano di onde solo alla fine.",
+    "enthusiast": "Ad aprile 1927 Nature pubblica la nota di Davisson e Germer. È un testo molto prudente: descrive i fasci, li confronta con la formula del reticolo, e solo negli ultimi paragrafi dice che i risultati suggeriscono le idee della meccanica ondulatoria.",
+    "researcher": "Nature, aprile 1927. Secondo chi ha ricostruito la storia dai quaderni e dalle lettere, la nota è estremamente prudente: dei tredici gruppi di fasci osservati solo una parte si lascia trattare, serve già il fattore di contrazione, e la lettura ondulatoria compare solo negli ultimi due paragrafi, come qualcosa di molto suggestivo."
+  },
+  "ch07.history.thomsonReid": {
+    "explorer": "Due mesi dopo, ad Aberdeen, George Thomson e Alexander Reid mandano elettroni veloci attraverso una pellicola sottilissima: sulla lastra compaiono anelli.",
+    "enthusiast": "Giugno 1927: ad Aberdeen George Paget Thomson e il suo studente Alexander Reid mandano elettroni da {voltage} volt attraverso una pellicola sottilissima di celluloide. Sulla lastra fotografica compaiono anelli intorno alla macchia centrale, simili agli aloni della nebbia intorno al Sole.",
+    "researcher": "Nature, giugno 1927: Thomson e Reid fanno passare raggi catodici omogenei da circa {voltage} volt attraverso una pellicola di celluloide di qualche centomillesimo di millimetro, e trovano sulla lastra anelli intorno alla macchia centrale, che ricordano gli aloni della nebbia intorno al Sole. È diffrazione in trasmissione, con elettroni veloci e onde una quindicina di volte più corte di quelle di Davisson e Germer."
+  },
+  "ch07.history.physRev": {
+    "explorer": "A dicembre 1927 esce l'articolo lungo: decine di fasci, quasi tutti spiegati con le onde.",
+    "enthusiast": "Dicembre 1927, Physical Review: l'articolo completo. Davisson e Germer contano {sets} gruppi di fasci sotto qualche centinaio di volt e ne spiegano {explained} con le onde. L'angolo torna; la tensione del massimo solo immaginando il cristallo schiacciato.",
+    "researcher": "Physical Review, dicembre 1927: {sets} gruppi di fasci, {explained} spiegati. L'angolo dei fasci segue la formula del reticolo piano con la lunghezza d'onda di de Broglie. La tensione a cui un fascio è più forte, invece, torna solo descrivendo il cristallo come contratto perpendicolarmente alla superficie, e loro scrivono che lo fanno solo per descrivere i dati. Oggi si sa che dentro il metallo l'elettrone accelera e la sua onda si accorcia."
+  },
+  "ch07.history.microscope": {
+    "explorer": "Nel 1927 Heisenberg immagina un microscopio a raggi gamma per vedere un elettrone. Bohr gli fa notare che il ragionamento trascura l'essenziale: bisogna tenere insieme l'immagine a onde e quella a particelle.",
+    "enthusiast": "Nel 1927 Heisenberg ragiona così: per vedere dov'è un elettrone lo illumino con raggi gamma, e il quanto di luce gli cambia la quantità di moto. Bohr gli fa notare che il ragionamento trascura punti essenziali, e Heisenberg lo aggiunge in bozza: l'incertezza viene dal dover tenere insieme l'immagine a particelle e quella a onde. Nello stesso anno Kennard la dimostra come proprietà di ogni stato.",
+    "researcher": "Nel suo articolo del 1927 Heisenberg immagina un microscopio a raggi gamma: nell'istante in cui la posizione viene fissata, l'elettrone cambia di colpo la quantità di moto, e il prodotto delle due imprecisioni è dell'ordine di h. In una nota aggiunta in bozza riporta l'obiezione di Bohr: l'incertezza non dipende solo dalle discontinuità, ma dal dover rendere giustizia insieme all'esperienza corpuscolare e a quella ondulatoria, e nel microscopio conta l'apertura del fascio. Kennard dimostra nello stesso anno che il prodotto delle deviazioni standard vale almeno h tagliato mezzi per ogni stato. Oggi si distingue fra questa proprietà dello stato e l'effetto di una misura, come ha fatto Ozawa nel 2003."
+  },
+  "ch07.wonder": {
+    "explorer": "Gli elettroni escono dal cristallo come un'onda da un reticolo: il picco cade proprio all'angolo che dà l'onda di de Broglie.",
+    "enthusiast": "Il picco sta dove le onde rimandate dalle file di atomi si sommano, e la lunghezza d'onda che serve è proprio quella di de Broglie. Gli elettroni si diffrangono come i raggi X. Qui arrivano uno alla volta per farti vedere il picco crescere; Davisson e Germer misuravano la corrente di moltissimi elettroni.",
+    "researcher": "Con la lunghezza d'onda di de Broglie e il passo delle file di atomi il primo ordine cade a circa un grado dall'angolo misurato. Il picco però è largo, e sta su un fondo di elettroni diffusi. Gli elettroni uno alla volta sono una resa moderna: Davisson e Germer misuravano la corrente di un fascio con moltissimi elettroni."
+  },
+  "ch07.ladder.point": {
+    "explorer": "Ripensa a cosa succedeva cambiando la tensione: il picco restava fermo o si spostava?",
+    "enthusiast": "Un corridoio fra gli atomi non dipende dalla velocità; un'onda sì. Guarda se il picco si muove con la tensione.",
+    "researcher": "Una previsione dà fasci fissi per la geometria del cristallo, l'altra un angolo che dipende dalla lunghezza d'onda, quindi dalla tensione. Confronta i picchi misurati a tensioni diverse."
+  },
+  "ch07.ladder.idle": {
+    "explorer": "Guarda i disegni sotto le carte: il picco resta fermo o si sposta?",
+    "enthusiast": "Un disegno ha i picchi sempre allo stesso posto, l'altro no: quale ti aspetti?",
+    "researcher": "Angolo fisso o angolo che dipende dalla tensione: quale ti aspetti?"
+  },
+  "ch07.ladder.askName": "de Broglie",
+  "ch07.ladder.ask": {
+    "explorer": "Serve un fascio di elettroni lenti, un cristallo solo, e qualcosa che conti gli elettroni a ogni angolo.",
+    "enthusiast": "Gli elettroni escono da un filamento caldo e vengono accelerati da una tensione che si può cambiare. Colpiscono un cristallo singolo, e un collettore che gira intorno misura quanti ne tornano a ogni angolo.",
+    "researcher": "Un fascio di elettroni lenti, di velocità regolabile, cade a incidenza normale sulla faccia di un cristallo singolo. Un collettore che ruota in colatitudine, con un potenziale frenante, raccoglie solo gli elettroni diffusi senza perdere energia."
+  },
+  "ch07.ladder.askBy": "de Broglie, 1924",
+  "ch07.depthSample": {
+    "explorer": "Gli elettroni escono dal cristallo solo in certe direzioni, come un'onda.",
+    "enthusiast": "Il picco si sposta con la tensione, come vuole l'onda di de Broglie.",
+    "researcher": "Il massimo del primo ordine segue la formula del reticolo con la lunghezza d'onda h/p."
+  },
+  "ch07.then.transparent": "Nel 1926 si aspettavano fasci lungo direzioni fisse del cristallo.",
+  "ch07.then.debroglie": "Nel 1927 l'angolo del picco torna con l'onda di de Broglie.",
+  "ch07.nextQuestion": "Se l'elettrone ha un'onda, onda di che cosa?",
+  "ch07.openProblem": {
+    "explorer": "Gli elettroni si comportano come un'onda. Ma onda di che cosa? Che cosa oscilla, quando passa un elettrone solo?",
+    "enthusiast": "Davisson e Germer parlano solo di una radiazione ondulatoria equivalente, e misurano la corrente di moltissimi elettroni. Onda di che cosa, allora, e che cosa vuol dire per un elettrone solo? Un anno prima, a Zurigo e a Gottinga, qualcuno aveva già un'equazione per quest'onda e un'idea su cosa conti la sua intensità.",
+    "researcher": "Nel 1927 i fasci tornano con una lunghezza d'onda h/p, ma che cosa sia l'onda resta da dire: Davisson e Germer scrivono di una radiazione ondulatoria equivalente e misurano correnti di moltissimi elettroni. Che cosa oscilla, e che cosa significa l'intensità dell'onda per un singolo elettrone? La risposta era già in circolazione: un anno prima Schrödinger, a Zurigo, aveva scritto l'equazione dell'onda, e Born, a Gottinga, aveva proposto di leggerne il quadrato come probabilità."
+  },
+  "ch07.explore.explain": {
+    "explorer": "Ora gli elettroni passano da una fenditura sottilissima. Stringila: la macchia sullo schermo si allarga. È una proprietà dell'onda che hai preparato.",
+    "enthusiast": "Gli elettroni passano da una fenditura dai bordi sfumati e arrivano uno alla volta sullo schermo. Più stretta è la fenditura, più larga è la macchia: un'onda chiusa in poco spazio ha una quantità di moto meno definita. Nessuno guarda gli elettroni mentre passano: è una proprietà dello stato.",
+    "researcher": "Una fenditura gaussiana prepara uno stato con larghezza in posizione σx; la sua quantità di moto trasversale ha larghezza σp, e la macchia sullo schermo si allarga di conseguenza. Per la gaussiana il prodotto σx·σp vale esattamente il minimo della relazione di Kennard, ħ mezzi, a ogni larghezza. Con una fenditura a bordi netti il primo minimo cade dove il seno dell'angolo è la lunghezza d'onda divisa per la larghezza, ma la larghezza in quantità di moto non è finita."
+  },
+  "ch07.challenge.halve": "Dimezza la fenditura e guarda quanto si allarga la macchia.",
+  "ch07.challenge.oneDegree": "Trova la fenditura che dà una macchia larga un grado.",
+  "ch07.challenge.shorterWave": "Dimezza l'onda dell'elettrone senza toccare la fenditura."
+}
