@@ -365,5 +365,10 @@
     "source": "Einstein, Ann. Phys. 17, 146 (1905); Thomson, Phil. Mag. 7, 237-265 (1904)",
     "grade": "documented",
     "note": "P 'characteristic of that solid'; chapter 3 answers with Thomson against Rutherford"
+  },
+  "ladder": {
+    "source": "Millikan, Phys. Rev. 7, 385 (1916)",
+    "grade": "documented",
+    "note": "the words of ch02.ladder.ask paraphrase his estimate: standard candle at 3 m, at least 12000 s, 'the corpuscle is observed to shoot out the instant the light is turned on' (Ymir 12/12/2026)"
   }
 }
