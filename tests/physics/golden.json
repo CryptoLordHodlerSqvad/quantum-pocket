@@ -8,7 +8,8 @@
     "scope_photoelectric_compton": "photoelectric and Compton (#129): values approved by the physics reviewer on 2026-12-12 (recomputed by hand; constants checked on NIST CODATA 2022; sources read on Einstein 1905 scan, Compton 1923 scan, Lawrence & Beams abstract; wording of the Einstein, Compton and threshold sources corrected)",
     "scope_scattering_bohr": "scattering and Bohr (#14, chapters 3 and 4): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; sources read on Rutherford 1911 pp. 671-683 and Bohr 1913 pp. 2-5 scans)",
     "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)",
-    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only)"
+    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only)",
+    "scope_interferometer": "interferometer (#325, chapter 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; Grangier-Roger-Aspect 1986 scan and Schwindt-Kwiat-Englert arXiv quant-ph/9908072 preprint read in full on 2026-12-12, journal pages of SKE not seen; Englert 1996 abstract only; this review checked them through the reviewer's source cards, not a new reading; Poisson alpha = 1 derived, not cited; GRA pages and wording of the duality and alpha sources corrected; code review of PR #328 on 2026-12-12: interferometer.js, anticorrelation.js and their tests read against these values, no new source read)"
   },
   "constants": {
     "rydberg_energy": {
@@ -817,6 +818,152 @@
         "absolute": 1e-12
       },
       "source": "each side alone passes half of the photons at every angle and whatever the other side does (no-signaling); measured 0.497 and 0.499 by Freedman and Clauser, PRL 28, 938 (1972), note 12"
+    }
+  },
+  "interferometer": {
+    "fringe": {
+      "cases": [
+        {
+          "markerDeg": 0,
+          "phaseDeg": 0,
+          "value": 1.0
+        },
+        {
+          "markerDeg": 0,
+          "phaseDeg": 90,
+          "value": 0.5
+        },
+        {
+          "markerDeg": 0,
+          "phaseDeg": 180,
+          "value": 0.0
+        },
+        {
+          "markerDeg": 45,
+          "phaseDeg": 0,
+          "value": 0.8535533905932737
+        },
+        {
+          "markerDeg": 45,
+          "phaseDeg": 90,
+          "value": 0.5
+        },
+        {
+          "markerDeg": 45,
+          "phaseDeg": 180,
+          "value": 0.1464466094067262
+        },
+        {
+          "markerDeg": 60,
+          "phaseDeg": 0,
+          "value": 0.75
+        },
+        {
+          "markerDeg": 90,
+          "phaseDeg": 0,
+          "value": 0.5
+        },
+        {
+          "markerDeg": 90,
+          "phaseDeg": 180,
+          "value": 0.49999999999999994
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "one photon in an ideal Mach-Zehnder (50/50 splitters), phase phaseDeg added in arm b, polarization in arm b turned by markerDeg: P(D1) = (1 + cos phi cos dphi)/2, which is (1 + V cos dphi)/2 with V = |cos phi| for phi in [0, 90]; beyond 90 the fringes shift by pi (derived for the game; marker as in Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999), where a half-wave plate at theta turns the polarization by phi = 2 theta, note 11)"
+    },
+    "visibility": {
+      "cases": [
+        {
+          "markerDeg": 0,
+          "value": 1.0
+        },
+        {
+          "markerDeg": 30,
+          "value": 0.8660254037844387
+        },
+        {
+          "markerDeg": 45,
+          "value": 0.7071067811865476
+        },
+        {
+          "markerDeg": 60,
+          "value": 0.5000000000000001
+        },
+        {
+          "markerDeg": 90,
+          "value": 6.123233995736766e-17
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "pure polarization marker at angle phi: V = |<chi_a|chi_b>| = |cos phi|; V = 0 at 90 deg (Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999)); ch11.json experiment.visibilityIdeal = 0.707 at phiDeg = 45"
+    },
+    "distinguishability": {
+      "cases": [
+        {
+          "markerDeg": 0,
+          "value": 0.0
+        },
+        {
+          "markerDeg": 30,
+          "value": 0.49999999999999994
+        },
+        {
+          "markerDeg": 45,
+          "value": 0.7071067811865475
+        },
+        {
+          "markerDeg": 60,
+          "value": 0.8660254037844386
+        },
+        {
+          "markerDeg": 90,
+          "value": 1.0
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "which-path distinguishability of a pure marker: D = sqrt(1 - |<chi_a|chi_b>|^2) = |sin phi| (Englert, Phys. Rev. Lett. 77, 2154 (1996); Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999))"
+    },
+    "duality_sum": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "V^2 + D^2 <= 1 (Englert, Phys. Rev. Lett. 77, 2154 (1996)), with equality for a pure marker (Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999), eq. 1); they measured the mean of V^2 + K^2 = 0.976 +- 0.017, with K = 2L - 1 from the likelihood L of guessing the path right and D the maximum of K"
+    },
+    "classical_alpha_bound": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "alpha = P_c / (P_t P_r) for gated counts behind one beam splitter: every classical wave gives alpha >= 1 by the Cauchy-Schwarz inequality (Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), eqs. 5-7, p. 175)"
+    },
+    "poisson_alpha": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "attenuated laser light with Poisson photon number: the two outputs are independent Poisson variables, P_t = P_r = 1 - exp(-mu eta/2), P_c = P_t P_r and alpha = 1 at every mean mu and efficiency eta (standard coherent-state result, derived here; it sits on the classical bound alpha >= 1 of Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), eq. 7, p. 175)"
+    },
+    "single_photon_alpha": {
+      "value": 0,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "exactly one photon per gate: it is counted on one side only, P_c = 0 and alpha = 0 (Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), quantum prediction eq. 8, p. 176, in the limit of no second cascade inside the window); measured 0.18 +- 0.06, p. 177"
     }
   }
 }

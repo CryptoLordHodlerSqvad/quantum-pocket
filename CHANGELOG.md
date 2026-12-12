@@ -19,6 +19,7 @@ major when an old save no longer loads.
 - Chapter 9 content, Anderson 1932: data file and Italian and English texts at three depths, from Dirac 1930 and 1931, Anderson in Science 1932 and Phys. Rev. 41 and 43, and Blackett and Occhialini 1933. Three readings of the photo of 2 August 1932 (an electron coming down, a light positive particle going up, a proton), the lead plate giving the direction, «positron» and «negatron»; data for the cloud-chamber track r = p/eB (#54, #298).
 - Waves engine for chapters 7 and 11: de Broglie wavelength, crystal peak of Davisson and Germer and the bench collector curve, Gaussian slit spread and hits with sigma_x sigma_p = hbar/2, sharp slit first minimum, biprism fringes that build up one electron at a time (#19).
 - Two-qubit engine for chapter 10: the Bell pair (|HH⟩ + |VV⟩)/√2 as a view of the n-qubit state vector, correlation cos 2(a − b), CHSH S exact and estimated from measured pairs with an error bar that settles, each side alone a coin (#16).
+- Interferometer engine for chapter 11: Mach-Zehnder as a view of the state vector with one click per photon, a polarization marker in one arm (visibility |cos φ|, distinguishability |sin φ|), and single-photon anticorrelation behind a beam splitter (α = 0 for one photon, 1 for Poisson light, the classical bound) (#325).
 
 ### Changed
 
@@ -33,6 +34,8 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Axis prediction: the reading shows two decimals at every depth, as the result legend and "How it went" do; a saved prediction outside the axis is brought back inside it when the chapter resumes (#234).
+- Chapter hypotheses: with text at 200% the idle hint line no longer pushes the first card down when it appears, because the line keeps room for it from the start; the curves on the cards are drawn with 64 samples, so Wien's no longer shows corners (#209).
 - Progress file: a second tap on Replace while the page reloads no longer shows "Saving does not work on this phone"; the first replace already saved (#265).
 - Progress file: a file that puts an instrument in a bench place that is not its own is refused as invalid, instead of loading with that place silently empty (#266).
 - E2E: the bench double tap sends its two taps through CDP with their own timestamps 120 ms apart, so a loaded machine no longer stretches the gap past the 300 ms window; a new case checks that two taps 475 ms apart leave the view turned (#279).
