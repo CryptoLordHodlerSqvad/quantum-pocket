@@ -51,6 +51,7 @@ test('hypothesis thumbnails draw once', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await waitForGame(page);
+  await page.addStyleTag({ content: '.chart-curves.chart-draw { animation-duration: 60s !important; }' });
   await openHypotheses(page, 'explorer');
 
   const curves = '.chapter-card .chart-curves';
@@ -80,6 +81,7 @@ test('nature chart draws its curves and the counter rolls', async ({ page }) => 
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await waitForGame(page);
+  await page.addStyleTag({ content: '.chart-curves.chart-draw { animation-duration: 60s !important; }' });
   await openHypotheses(page, 'explorer');
   await page.tap('.chapter-card[data-hypothesis="planck"] button');
   await expectStage(page, 'bench');
