@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   stepFor,
-  decimalsFor,
   snapValue,
   formatTimes,
   createAxisPredict,
@@ -65,11 +64,6 @@ test('the step comes from the depth and is null for explorer or no axis', () => 
   assert.equal(stepFor(axis, 'explorer'), null);
   assert.equal(stepFor(axis, null), null);
   assert.equal(stepFor(undefined, 'researcher'), null);
-});
-
-test('decimals are 2 below a 0.1 step and 1 otherwise', () => {
-  assert.equal(decimalsFor(0.05), 2);
-  assert.equal(decimalsFor(0.1), 1);
 });
 
 test('snapping rounds to the step, clamps to the axis and avoids float drift', () => {
@@ -158,4 +152,35 @@ test('the range input event moves the value', () => {
   range.value = '0.4';
   range.input();
   assert.equal(predict.value(), 0.4);
+});
+
+test('the unknown button takes its label and id from the choice without a hypothesis', () => {
+  let picked;
+  const choices = [{ id: 'pass', key: 'chXX.choice.pass', hypothesis: null }];
+  const custom = { ...chapter, prediction: { ...chapter.prediction, choices } };
+  const onPick = (value) => {
+    picked = value;
+  };
+  const predict = createAxisPredict({ doc, t, chapter: custom, depth: 'enthusiast', onPick });
+  const unknown = find(predict.element, 'predict-unknown');
+  assert.equal(unknown.textContent, t('chXX.choice.pass'));
+  unknown.click();
+  assert.equal(picked, 'pass');
+});
+
+test('the enthusiast readout has the same two decimals as the legend and history', () => {
+  const predict = build('enthusiast');
+  find(predict.element, 'predict-more').click();
+  assert.equal(
+    find(predict.element, 'predict-value').textContent,
+    t('predict.times', { params: { value: '1,10' } }),
+  );
+});
+
+test('every class in the axis view has a rule in the stylesheets', () => {
+  const css = ['chapter', 'predict'].map((name) => readFileSync(`css/${name}.css`, 'utf8')).join('\n');
+  const classes = (node) => [...node.className.split(' ').filter(Boolean), ...node.children.flatMap(classes)];
+  for (const name of classes(build('researcher').element)) {
+    assert.match(css, new RegExp(`\\.${name}(?![\\w-])`), name);
+  }
 });
