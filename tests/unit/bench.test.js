@@ -51,6 +51,11 @@ describe('bench', () => {
     assert.equal(isReady({ source: 'cavity', detector: 'thermopile' }), true);
   });
 
+  test('isReady needs every place of the chapter', () => {
+    assert.equal(isReady({ source: 'a', detector: 'b' }, ['source', 'sample', 'detector']), false);
+    assert.equal(isReady({ source: 'a', sample: 'c', detector: 'b' }, ['source', 'sample', 'detector']), true);
+  });
+
   test('restoreBench turns unknown input into a valid bench', () => {
     for (const value of [null, 'x', []]) assert.deepEqual(restoreBench(value, instruments), {});
     assert.deepEqual(

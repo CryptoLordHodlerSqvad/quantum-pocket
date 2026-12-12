@@ -1,4 +1,5 @@
 import { createBenchScene } from '../render/bench-scene.js';
+import { benchModelsFor } from '../render/scenes/index.js';
 import { pickPlace } from '../render/bench-pick.js';
 import { listenForTaps } from './bench-tap.js';
 import { listenForOrbit } from './bench-orbit.js';
@@ -17,10 +18,11 @@ export function createBenchStage({
   onPick,
   reducedMotion = () => false,
   viewLabels,
+  engine = 'radiation',
 }) {
   const element = doc.createElement('div');
   element.className = 'bench-stage';
-  const benchScene = createBenchScene({ scene, camera, requestRender });
+  const benchScene = createBenchScene({ scene, camera, requestRender, models: benchModelsFor(engine) });
   const win = doc.defaultView;
   const buttons = createViewButtons(doc, viewLabels, (kind) => (kind === 'reset' ? stageView.goHome() : stageView.nudge(kind)));
   element.append(buttons.element);

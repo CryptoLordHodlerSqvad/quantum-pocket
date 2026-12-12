@@ -19,13 +19,14 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   const body = element(doc, 'div', null, 'bench-body');
   root.append(body, status);
   const viewLabels = () => ({ group: t('bench.view'), left: t('bench.turnLeft'), right: t('bench.turnRight'), out: t('bench.zoomOut'), in: t('bench.zoomIn'), reset: t('bench.resetView') });
-  const stage = stage3d ? createBenchStage({ doc, ...stage3d, places: railSlots(instruments), onPick: (slot) => tapSlot(slot), viewLabels: viewLabels() }) : null;
+  const places = railSlots(instruments);
+  const stage = stage3d ? createBenchStage({ doc, ...stage3d, engine: chapter.engine, places, onPick: (slot) => tapSlot(slot), viewLabels: viewLabels() }) : null;
   if (stage) root.prepend(stage.element);
 
   const byId = (id) => instruments.find((item) => item.id === id);
   const nameOf = (item) => t(item.key);
   const slotName = (slot) => t(`bench.slot.${slot}`);
-  const currentHint = () => hintOf({ ready: isReady(bench), selected, note });
+  const currentHint = () => hintOf({ ready: isReady(bench, places), selected, note });
   const hintText = () => {
     const { key, params } = currentHint();
     return t(key, { params });
@@ -55,7 +56,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
 
   function idleSlot(slot) {
     const picked = byId(selected);
-    return !isReady(bench) && !bench[slot] && (!picked || canPlace(picked, slot));
+    return !isReady(bench, places) && !bench[slot] && (!picked || canPlace(picked, slot));
   }
 
   function update() {
@@ -143,7 +144,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       return root;
     },
     ready() {
-      return isReady(bench);
+      return isReady(bench, places);
     },
     leave() {
       detachDrag?.();
@@ -156,7 +157,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       markIdle(root, on, idleSlot);
     },
     state() {
-      return { slots: { ...bench }, selected, ready: isReady(bench), hint: currentHint().key, scene: stage ? stage.state() : null, idle };
+      return { slots: { ...bench }, selected, ready: isReady(bench, places), hint: currentHint().key, scene: stage ? stage.state() : null, idle };
     },
     snapshot() {
       return { bench: { ...bench } };
