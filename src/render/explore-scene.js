@@ -28,8 +28,8 @@ import {
 const TUBE_COLOUR = 0x4a4d52;
 const GROUND_COLOUR = 0x666666;
 const FACE_COLOUR = 0x6a6e75;
-const LIGHT_SHADE = Object.freeze({ side: TUBE_COLOUR, ground: GROUND_COLOUR });
-const DARK_SHADE = Object.freeze({ side: 0x55585e, ground: 0xffffff });
+const LIGHT_SHADE = Object.freeze({ name: 'light', side: TUBE_COLOUR, ground: GROUND_COLOUR });
+const DARK_SHADE = Object.freeze({ name: 'dark', side: 0x55585e, ground: 0xffffff });
 const DARK_LIGHTNESS = 0.5;
 const RIM_COLOUR = 0x1a1b1d;
 const RIM_LIFT = 0.001;
@@ -66,7 +66,8 @@ function build(scene) {
   sun.position.set(...EXPLORE_SUN);
   group.add(tube, rim, hole, hemisphere, sun);
 
-  return { tracker, group, hole, side, hemisphere, colour: null, previousBackground: scene.background };
+  const previousBackground = scene.background;
+  return { tracker, group, hole, side, hemisphere, shade: LIGHT_SHADE, colour: null, previousBackground };
 }
 
 export function createExploreScene({ scene, camera, requestRender }) {
@@ -83,9 +84,9 @@ export function createExploreScene({ scene, camera, requestRender }) {
   function setBackground(background) {
     if (!session || typeof background !== 'string' || background === '') return;
     scene.background = new Color(background);
-    const shade = shadeFor(scene.background);
-    session.side.color.setHex(shade.side);
-    session.hemisphere.groundColor.setHex(shade.ground);
+    session.shade = shadeFor(scene.background);
+    session.side.color.setHex(session.shade.side);
+    session.hemisphere.groundColor.setHex(session.shade.ground);
     requestRender();
   }
 
@@ -131,7 +132,11 @@ export function createExploreScene({ scene, camera, requestRender }) {
   }
 
   function state() {
-    return { shown: session !== null, colour: session ? session.colour : null };
+    return {
+      shown: session !== null,
+      colour: session ? session.colour : null,
+      shade: session ? session.shade.name : null,
+    };
   }
 
   return Object.freeze({

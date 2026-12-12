@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
-import { reachExplore } from './helpers/explore.js';
+import { reachExplore, screen } from './helpers/explore.js';
 
 const MIN_DARK_RATIO = 1.9;
 const MIN_LIGHT_RATIO = 12;
@@ -44,15 +44,17 @@ async function sideEdgeRatio(page) {
   return page.evaluate(medianEdgeRatio, png.toString('base64'));
 }
 
-test('explore: the shaded side of the cavity stands out from the dark and the light background', async ({ page }) => {
+test('explore: the cavity takes the dark shade on a dark page and its shaded side stays apart from the background', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto('./?seed=7');
   await reachExplore(page);
+  expect((await screen(page)).explore.scene.shade).toBe('dark');
   await expect.poll(() => sideEdgeRatio(page)).toBeGreaterThanOrEqual(MIN_DARK_RATIO);
 
   await page.emulateMedia({ colorScheme: 'light' });
+  await expect.poll(async () => (await screen(page)).explore.scene.shade).toBe('light');
   await expect.poll(() => sideEdgeRatio(page)).toBeGreaterThanOrEqual(MIN_LIGHT_RATIO);
   expectNoConsoleErrors(errors);
 });
