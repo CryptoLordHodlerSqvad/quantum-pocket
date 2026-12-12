@@ -1,0 +1,422 @@
+{
+  "id": "ch10",
+  "year": 1982,
+  "engine": "qubit",
+  "title": {
+    "key": "ch10.title",
+    "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch10.intro",
+    "source": "Einstein & Podolsky & Rosen, Phys. Rev. 47, 777-780 (1935); Bell, Physics 1, 195-200 (1964)",
+    "view": "then",
+    "note": "EPR p. 777 criterion of reality, p. 778 dilemma, p. 779 locality as an aside, p. 780 «we left open the question of whether or not such a description exists. We believe, however, that such a theory is possible». EPR uses position and momentum, no spin, no polarization, no «hidden variables», no inequality. Bell section I: EPR read as a call for additional variables restoring causality and locality; Bell read on the 1983 reprint (Wheeler & Zurek, pp. 403-408)",
+    "grade": "documented"
+  },
+  "problem": {
+    "key": "ch10.problem",
+    "source": "Bell, Physics 1, 195-200 (1964); Clauser & Horne & Shimony & Holt, Phys. Rev. Lett. 23, 880-884 (1969)",
+    "view": "then",
+    "note": "Bell section II: the «vital assumption» that the result on one side does not depend on the setting on the other; section VI: settings changed during the flight «are crucial»",
+    "grade": "documented"
+  },
+  "instruments": [
+    {
+      "id": "calcium-cascade",
+      "slot": "source",
+      "key": "ch10.instrument.cascade",
+      "right": true,
+      "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982); Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
+      "note": "AGR p. 92: calcium-40 cascade J=0 -> J=1 -> J=0, two-photon excitation with two single-mode lasers, 551.3 and 422.7 nm, about 5e7 pairs per second. FC p. 940: atomic beam from a tantalum oven, deuterium arc lamp, 5513 and 4227 A. The pair state (|HH> + |VV>)/sqrt 2 gives E = cos 2(a - b) in the engine",
+      "grade": "documented"
+    },
+    {
+      "id": "two-channel-polarizers",
+      "slot": "sample",
+      "key": "ch10.instrument.polarizers",
+      "right": true,
+      "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
+      "note": "p. 91: two-channel polarizing cubes, «optical analogs of Stern-Gerlach filters», static. In 1972 piles of ten glass plates near Brewster's angle on hinged frames (FC p. 940)",
+      "grade": "documented"
+    },
+    {
+      "id": "photomultipliers",
+      "slot": "detector",
+      "key": "ch10.instrument.photomultipliers",
+      "right": true,
+      "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
+      "note": "p. 93: photomultipliers, detection efficiency 2e-3 at 422 nm and 1e-3 at 551 nm; fourfold coincidence counting, window about 20 ns; true coincidences 0-40 per second",
+      "grade": "documented"
+    },
+    {
+      "id": "incandescent-lamp",
+      "slot": "source",
+      "key": "ch10.instrument.lamp",
+      "right": false,
+      "hint": "ch10.hint.lamp",
+      "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
+      "note": "a thermal source emits independent photons, no correlated pairs: in today's model E = 0 at every angle (standard physics, not attributed). The cascade is the pair source of FC p. 940",
+      "grade": "documented"
+    },
+    {
+      "id": "photographic-plate",
+      "slot": "detector",
+      "key": "ch10.instrument.plate",
+      "right": false,
+      "hint": "ch10.hint.plate",
+      "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
+      "note": "a plate records where light lands, not when: without time the two photons of a pair cannot be matched. FC p. 940: coincidences 0.1-0.3 per second against background, true rate by subtraction of accidentals",
+      "grade": "documented"
+    },
+    {
+      "id": "half-silvered-mirror",
+      "slot": "sample",
+      "key": "ch10.instrument.mirror",
+      "right": false,
+      "hint": "ch10.hint.mirror",
+      "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
+      "note": "a half-silvered mirror splits intensity without looking at polarization: it has no axis to set, so no angle is measured (standard optics, not attributed). The Stern-Gerlach magnet is NOT a wrong instrument: right for the spin version (Bell section II)",
+      "grade": "documented"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "local",
+      "key": "ch10.hypothesis.local",
+      "person": "John Bell, for every local theory",
+      "year": 1964,
+      "formula": "local",
+      "source": "Bell, Physics 1, 195-200 (1964); Clauser & Horne & Shimony & Holt, Phys. Rev. Lett. 23, 880-884 (1969)",
+      "view": "then",
+      "note": "Bell did not hold this view: he derived the bound that every local theory obeys and showed quantum mechanics violates it (section VI). His 1964 inequality is eq. 15, 1 + P(b,c) >= |P(a,b) - P(a,c)|, with perfect anticorrelation assumed; the form |S| <= 2 is CHSH 1969 (attested in AGR 1982 p. 91). EPR 1935 is the origin of the programme, not of the formula: never «Einstein: S <= 2». The gloves picture may be used for this card only, never as an explanation of entanglement",
+      "grade": "documented"
+    },
+    {
+      "id": "quantum",
+      "key": "ch10.hypothesis.quantum",
+      "person": "Clauser, Horne, Shimony, Holt",
+      "year": 1969,
+      "formula": "quantum",
+      "source": "Clauser & Horne & Shimony & Holt, Phys. Rev. Lett. 23, 880-884 (1969); Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
+      "view": "then",
+      "note": "CHSH abstract read: Bell's theorem generalized to realizable experiments, an extension of Kocher and Commins proposed as a decisive test. S = 2 sqrt 2 at a = 0, a' = 45, b = 22.5, b' = 67.5 deg, E = cos 2(a - b): attested in AGR p. 91 («S = ±2√2»); CHSH internal text not read. Not «Bell 1964: 2 sqrt 2», not Bohr: Bohr 1935 computed no correlation",
+      "grade": "documented"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "below",
+        "key": "ch10.choice.below",
+        "hypothesis": "local"
+      },
+      {
+        "id": "above",
+        "key": "ch10.choice.above",
+        "hypothesis": "quantum"
+      },
+      {
+        "id": "unknown",
+        "key": "ch10.choice.unknown",
+        "hypothesis": null
+      }
+    ],
+    "axis": {
+      "key": "ch10.predict.axis",
+      "quantity": "chshS",
+      "min": 0,
+      "max": 3,
+      "start": 0,
+      "steps": {
+        "enthusiast": 0.1,
+        "researcher": 0.01
+      },
+      "params": {
+        "wall": 2,
+        "a": 0,
+        "aPrime": 45,
+        "b": 22.5,
+        "bPrime": 67.5
+      },
+      "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 93 (1982)",
+      "grade": "documented",
+      "note": "local ghost at 2.00, ideal quantum 2.8284 (3 cos 45 - cos 135), historical measurement 2.697 ± 0.015 (AGR eq. 4, p. 93), predicted for the real apparatus 2.70 ± 0.05 (eq. 6). Start at 0, away from both answers. The algebraic maximum of S is 4: max 3 is a game choice. Values by Ymir, 12/12/2026"
+    }
+  },
+  "experiment": {
+    "angles": {
+      "a": 0,
+      "aPrime": 45,
+      "b": 22.5,
+      "bPrime": 67.5
+    },
+    "wallS": 2,
+    "idealS": 2.8284,
+    "aspect1982": {
+      "measuredS": 2.697,
+      "errorS": 0.015,
+      "predictedS": 2.7,
+      "fractionOfMaximum": 0.83,
+      "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
+      "grade": "documented",
+      "note": "static two-channel polarizers, five runs of 100 s per orientation, Poisson standard deviation (p. 93); 83 % of the ideal violation, previous record 55 %. About 46 standard deviations is the reviewer's computation, not in the text: not attributed. Note 9: with a channel asymmetry the bound becomes |S| <= 2.08"
+    },
+    "freedmanClauser1972": {
+      "delta": 0.05,
+      "errorDelta": 0.008,
+      "oneSide": 0.497,
+      "otherSide": 0.499,
+      "hours": 200,
+      "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
+      "grade": "documented",
+      "note": "they do not measure a CHSH S: delta = |R(22.5)/R0 - R(67.5)/R0| - 1/4 <= 0 (p. 939 not read, definition reconstructed and consistent with note 12), measured 0.050 ± 0.008 (p. 940); about 6 standard deviations is the reviewer's computation. Note 12: each side alone R1/R0 = 0.497, R2/R0 = 0.499: the coin. About 200 hours of integration"
+    },
+    "switches1982": {
+      "measured": 0.101,
+      "error": 0.02,
+      "predicted": 0.112,
+      "sigmas": 5,
+      "flightNs": 40,
+      "switchNs": 10,
+      "source": "Aspect & Dalibard & Roger, Phys. Rev. Lett. 49, 1804-1807 (1982)",
+      "grade": "documented",
+      "note": "a different inequality, -1 <= S <= 0, on normalized rates with one-channel polarizers: NOT the game's S, never given the value 2.697. Acousto-optic switches every about 10 ns, L/c = 40 ns, each switch 6 m from the source; «not truly random, but rather quasiperiodic» (p. 1807)"
+    },
+    "delft2015": {
+      "measuredS": 2.42,
+      "errorS": 0.2,
+      "trials": 245,
+      "distanceKm": 1.3,
+      "source": "Hensen et al., Nature 526, 682-686 (2015)",
+      "grade": "documented",
+      "note": "abstract read: electron spins in NV centres, p = 0.039. The 2015 photon tests (Giustina et al., Phys. Rev. Lett. 115, 250401; Shalm et al., 250402) use a CH/Eberhard inequality and give no CHSH S"
+    },
+    "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982); Bell, Physics 1, 195-200 (1964)",
+    "grade": "documented",
+    "note": "the game's S is the CHSH S of AGR July 1982. The engine (qubit.js, polarizer angle theta) gives P(pass, pass) = cos^2(a - b) / 2 and E = cos 2(a - b) for (|HH> + |VV>)/sqrt 2, the cascade state. Each side alone 1/2 at every angle (no-signaling). The estimate of S fluctuates and settles, error about 1/sqrt N: it does not grow"
+  },
+  "anecdotes": [
+    {
+      "id": "newspaper",
+      "key": "ch10.anecdote.newspaper",
+      "params": {
+        "day": 4,
+        "published": 15
+      },
+      "source": "Einstein & Podolsky & Rosen, Phys. Rev. 47, 777-780 (1935)",
+      "at": "read",
+      "note": "New York Times of 4 May 1935, «Einstein Attacks Quantum Theory», seen through the IAS page that reproduces the clipping; Einstein's printed statement: «given to you without my authority», «I deprecate advance publication ... in the secular press». Article published 15 May. The leak attributed to Podolsky (IAS); «Einstein never spoke to Podolsky again» is Peres via IAS, told at second hand: not used",
+      "grade": "documented"
+    },
+    {
+      "id": "letter",
+      "key": "ch10.anecdote.letter",
+      "params": {
+        "day": 19
+      },
+      "source": "Einstein, letter to Schrödinger, 1935",
+      "at": "read",
+      "translation": true,
+      "note": "19 June 1935: «For reasons of language this was written by Podolsky after several discussions»; the essential point «smothered by formalism [Gelehrsamkeit]» (erudition). Read in translation in the Stanford Encyclopedia, entry qt-epr (Fine); original not read",
+      "grade": "documented"
+    },
+    {
+      "id": "hours",
+      "key": "ch10.anecdote.hours",
+      "params": {
+        "hours": 200,
+        "plates": 10
+      },
+      "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
+      "at": "bench",
+      "note": "p. 940: coincidences 0.3-0.1 per second with polarizers removed (the lamp faded during a run), automatic cycles of 100 s, about 200 hours of integration; pile-of-plates polarizers, ten glass sheets of 0.3 mm near Brewster's angle, on hinged frames folding out of the beam, turned in steps of 22.5 deg by a Geneva mechanism",
+      "grade": "documented"
+    },
+    {
+      "id": "nuts",
+      "key": "ch10.anecdote.nuts",
+      "source": "Clauser, Nobel Prize interview, 6 December 2022",
+      "at": "verdict",
+      "hypothesis": "quantum",
+      "note": "transcript on nobelprize.org, read: «everybody told me I was totally nuts in doing this»; Feynman «threw me back out instantly»; on the data: «I was not very happy about that, but that's what the data kept telling me». Fifty years later",
+      "grade": "told"
+    },
+    {
+      "id": "journal",
+      "key": "ch10.anecdote.journal",
+      "params": {
+        "cents": 10,
+        "citations": 12,
+        "years": 6
+      },
+      "source": "Zangwill, A Mind Over Matter, Oxford University Press (2021); Garisto, APS News (2022)",
+      "at": "history",
+      "note": "Physics, founded by Matthias and Anderson, 1964-1968, three volumes; the editors paid authors 10 cents a word and Anderson recalls «a paper came in from a guy neither of us had heard of», told via Zangwill (Physics World, 22/07/2026). APS News 13/10/2022: «fewer than a dozen citations in its first six years». Why Bell chose the journal: no source, the legend is not told",
+      "grade": "told"
+    },
+    {
+      "id": "brandeis",
+      "key": "ch10.anecdote.brandeis",
+      "source": "Bell, Physics 1, 195-200 (1964)",
+      "at": "history",
+      "note": "read on the 1983 reprint: «On leave of absence from SLAC and CERN»; «The first draft of the paper was written during a stay at Brandeis University»",
+      "grade": "documented"
+    },
+    {
+      "id": "archive",
+      "key": "ch10.anecdote.archive",
+      "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
+      "at": "explore",
+      "note": "the readable online copy is in the CIA CREST archive, stamp «Approved For Release 2001/03/26 : CIA-RDP96-00787R000200080052-7» on every page. Why it was there is not known; the Stargate context is not verified and not told",
+      "grade": "documented"
+    },
+    {
+      "id": "nobel",
+      "key": "ch10.anecdote.nobel",
+      "params": {
+        "years": 58
+      },
+      "source": "Bell, Physics 1, 195-200 (1964); Nobel Prize in Physics 2022, nobelprize.org",
+      "at": "explore",
+      "note": "announced 4 October 2022 to Aspect, Clauser and Zeilinger, «for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science» (via search results, page 403). Bell died in 1990; the prize is not given posthumously",
+      "grade": "documented"
+    }
+  ],
+  "history": [
+    {
+      "id": "epr",
+      "key": "ch10.history.epr",
+      "source": "Einstein & Podolsky & Rosen, Phys. Rev. 47, 777-780 (1935); Bohr, Phys. Rev. 48, 696-702 (1935)",
+      "view": "then",
+      "note": "EPR received 25 March, published 15 May 1935 (read). Bohr received 13 July, published 15 October, same title; only the abstract read: an «essential ambiguity» of the criterion of reality, complementarity. Bohr proposes no experiment. Schrödinger coins Verschränkung, Naturwiss. 23, 807 (1935). «Spooky action at a distance» is Einstein to Born, 3 March 1947: never EPR",
+      "grade": "documented"
+    },
+    {
+      "id": "bell",
+      "key": "ch10.history.bell",
+      "source": "Bell, Physics 1, 195-200 (1964); Clauser & Horne & Shimony & Holt, Phys. Rev. Lett. 23, 880-884 (1969)",
+      "view": "then",
+      "note": "Bell section I: Bohm's 1952 hidden-variable theory works and is «grossly non-local»: Bell does not prove hidden variables impossible, he proves they must be non-local; section VI: settings changed in flight «crucial». CHSH received 4 August 1969: a form testable with real detectors, the calcium cascade of Kocher and Commins proposed (abstract)",
+      "grade": "documented"
+    },
+    {
+      "id": "tests",
+      "key": "ch10.history.tests",
+      "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972); Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982); Aspect & Dalibard & Roger, Phys. Rev. Lett. 49, 1804-1807 (1982)",
+      "view": "then",
+      "note": "Freedman and Clauser first (1972, delta 0.050 ± 0.008), thanks to Commins and Townes; Aspect July 1982 S = 2.697 ± 0.015, static; December 1982 switches during the flight, 5 standard deviations on a different inequality, switching quasiperiodic. Aspect is not the first test",
+      "grade": "documented"
+    },
+    {
+      "id": "loopholeFree",
+      "key": "ch10.history.loopholeFree",
+      "source": "Hensen et al., Nature 526, 682-686 (2015); Giustina et al., Phys. Rev. Lett. 115, 250401 (2015); Shalm et al., Phys. Rev. Lett. 115, 250402 (2015)",
+      "view": "then",
+      "note": "abstracts only. Delft: NV spins 1.3 km apart, S = 2.42 ± 0.20, 245 trials, p = 0.039. Vienna (p <= 3.74e-31) and Boulder (photons, high-efficiency superconducting detectors). Locality and detection closed together for the first time; freedom of choice can only be pushed back",
+      "grade": "documented"
+    }
+  ],
+  "explore": {
+    "view": "today",
+    "angles": {
+      "start": {
+        "a": 0,
+        "aPrime": 45,
+        "b": 22.5,
+        "bPrime": 67.5
+      },
+      "min": 0,
+      "max": 180,
+      "step": 22.5
+    },
+    "source": "Bell, Physics 1, 195-200 (1964); Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
+    "grade": "documented",
+    "note": "qubit engine, state (|HH> + |VV>)/sqrt 2, E = cos 2(a - b). For #57: S as an average with an error bar that settles (about 1/sqrt N), never «growing»; one side alone = a coin at every angle (FC note 12); the wall at S = 2 drawn, with a thin crack when the estimate passes it (design.md, 18). The gloves (local) model gives at most 2 (Bell section III, linear correlation)",
+    "challenges": [
+      {
+        "id": "same-angle",
+        "key": "ch10.challenge.sameAngle",
+        "type": "correlation",
+        "correlation": 1,
+        "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
+        "note": "parallel polarizers: always the same result for the cascade state (fig. 3, R(phi)/R0 maximum at 0, minimum at 90 deg)",
+        "grade": "documented"
+      },
+      {
+        "id": "one-side",
+        "key": "ch10.challenge.oneSide",
+        "type": "singleSide",
+        "probability": 0.5,
+        "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 941 (1972)",
+        "note": "note 12: R1/R0 = 0.497, R2/R0 = 0.499; engine passProbability = 1/2 at every angle",
+        "grade": "documented"
+      },
+      {
+        "id": "beat-wall",
+        "key": "ch10.challenge.beatWall",
+        "type": "sAbove",
+        "threshold": 2,
+        "source": "Clauser & Horne & Shimony & Holt, Phys. Rev. Lett. 23, 880-884 (1969)",
+        "note": "any settings with a' - a = 45, b - a = 22.5, b' - a = 67.5 deg, rotated together, work; the estimate must be above 2 beyond its error bar",
+        "grade": "documented"
+      },
+      {
+        "id": "maximum",
+        "key": "ch10.challenge.maximum",
+        "type": "sAbove",
+        "threshold": 2.7,
+        "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
+        "note": "ideal 2.83 at the optimal angles; 2.7 is Aspect's measured value, reachable only at the optimal angles",
+        "grade": "documented"
+      }
+    ]
+  },
+  "then": [
+    {
+      "id": "local",
+      "key": "ch10.then.local",
+      "hypothesis": "local",
+      "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 93 (1982)",
+      "note": "S = 2.697 ± 0.015 against the bound 2",
+      "grade": "documented"
+    },
+    {
+      "id": "quantum",
+      "key": "ch10.then.quantum",
+      "hypothesis": "quantum",
+      "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 93 (1982)",
+      "note": "measured 2.697 ± 0.015 against 2.70 ± 0.05 predicted for the real apparatus",
+      "grade": "documented"
+    }
+  ],
+  "openProblem": {
+    "key": "ch10.openProblem",
+    "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 94 (1982); Hensen et al., Nature 526, 682-686 (2015)",
+    "view": "then",
+    "note": "AGR p. 94: two loopholes left, low detector efficiency and static polarizers; the second addressed by «a timing experiment with variable analyzers now in progress». Closed together only in 2015; freedom of choice can be pushed back, never closed by principle. The violation excludes local hidden variables, it does not choose an interpretation",
+    "grade": "documented"
+  },
+  "nextQuestion": {
+    "key": "ch10.nextQuestion",
+    "source": "Grangier & Roger & Aspect, Europhys. Lett. 1, 173-179 (1986)",
+    "note": "the question is the lead's bridge to chapter 11: the same calcium cascade, one photon announcing the other (from memory, to be read in chapter 11's dossier)",
+    "grade": "documented"
+  },
+  "formulas": [
+    {
+      "id": "local",
+      "text": "|S| ≤ 2",
+      "source": "Clauser & Horne & Shimony & Holt, Phys. Rev. Lett. 23, 880-884 (1969)",
+      "note": "S = E(a,b) − E(a,b′) + E(a′,b) + E(a′,b′), as written in AGR 1982 eq. 2, p. 91. Bell 1964 eq. 15 is a different form",
+      "grade": "documented"
+    },
+    {
+      "id": "quantum",
+      "text": "S = 2√2",
+      "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91 (1982)",
+      "note": "with E = cos 2(a − b) at a = 0°, a′ = 45°, b = 22.5°, b′ = 67.5°",
+      "grade": "documented"
+    }
+  ]
+}

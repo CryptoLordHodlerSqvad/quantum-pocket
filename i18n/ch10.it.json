@@ -1,0 +1,157 @@
+{
+  "ch10.title": "Orsay, 1982: il muro di Bell",
+  "ch10.intro": {
+    "explorer": "Nel 1935 Einstein, Podolsky e Rosen scrivono che la meccanica quantistica è incompleta. Trent'anni dopo Bell trova un modo di metterla alla prova con una misura. Servono coppie di fotoni e due polarizzatori lontani.",
+    "enthusiast": "Nel 1935 Einstein, Podolsky e Rosen descrivono due particelle che hanno interagito e poi si separano: misurando una si può prevedere con certezza l'altra senza toccarla. Concludono che la funzione d'onda non dice tutto. Nel 1964 John Bell mostra che la domanda si può decidere con un esperimento: ogni teoria locale ha un limite che la meccanica quantistica supera.",
+    "researcher": "Einstein, Podolsky e Rosen danno un criterio: se, senza disturbare un sistema, si può prevedere con certezza una grandezza, a quella grandezza corrisponde un elemento di realtà. Con due particelle correlate in posizione e impulso, e assumendo che una misura qui non cambi nulla laggiù, concludono che la descrizione quantistica non è completa, e che una teoria completa è possibile. Bohr risponde che il criterio è ambiguo. La questione resta senza un test decisivo fino al 1964, quando Bell la riscrive come proprietà misurabile delle correlazioni: ogni teoria locale con parametri aggiuntivi soddisfa una disuguaglianza che la meccanica quantistica viola."
+  },
+  "ch10.problem": "Le coppie di fotoni seguono istruzioni scritte alla partenza?",
+  "ch10.instrument.cascade": "Atomi di calcio eccitati da due laser",
+  "ch10.instrument.polarizers": "Due polarizzatori a due uscite",
+  "ch10.instrument.photomultipliers": "Fotomoltiplicatori e contatore di coincidenze",
+  "ch10.instrument.lamp": "Lampadina a incandescenza",
+  "ch10.instrument.plate": "Lastra fotografica",
+  "ch10.instrument.mirror": "Specchio semiriflettente",
+  "ch10.hint.lamp": {
+    "explorer": "Una lampadina manda fotoni uno indipendente dall'altro. Serve una sorgente che li faccia nascere a coppie, dallo stesso atomo.",
+    "enthusiast": "Il filamento caldo emette fotoni indipendenti: nessuna coppia, nessuna correlazione da misurare. Nella cascata del calcio un atomo emette due fotoni uno dopo l'altro, verde e viola, con polarizzazioni legate.",
+    "researcher": "Una sorgente termica emette fotoni indipendenti: con lo stesso modello di oggi la correlazione sarebbe nulla a ogni angolo. La cascata del calcio, da un livello con momento angolare zero a un altro con momento angolare zero passando per uno intermedio, emette due fotoni in uno stato di polarizzazione comune: è la sorgente di Freedman e Clauser e di Aspect."
+  },
+  "ch10.hint.plate": {
+    "explorer": "La lastra dice dove arriva la luce, non quando. Per sapere quali due fotoni sono della stessa coppia serve l'istante di arrivo.",
+    "enthusiast": "Una lastra fotografica accumula la luce per ore e non registra il tempo. Per accoppiare i fotoni servono rivelatori veloci e un circuito che conti solo gli arrivi quasi simultanei sui due lati.",
+    "researcher": "La lastra integra senza risoluzione temporale: non può dire quale fotone di sinistra appartiene a quale di destra. Freedman e Clauser contavano coincidenze in una finestra di pochi nanosecondi, con meno di una coppia vera al secondo, e sottraevano le coincidenze casuali."
+  },
+  "ch10.hint.mirror": {
+    "explorer": "Uno specchio semiriflettente divide la luce a metà, ma non guarda la polarizzazione. Non ha un angolo da girare.",
+    "enthusiast": "Lo specchio semiriflettente manda metà della luce da una parte e metà dall'altra qualunque sia la polarizzazione. Per questo esperimento serve un polarizzatore: un asse che si gira a un angolo scelto.",
+    "researcher": "Un divisore di fascio non polarizzante separa l'intensità senza riferimento a un asse: non definisce un'impostazione da variare. La disuguaglianza confronta correlazioni a quattro coppie di angoli dei polarizzatori; Aspect usava cubi polarizzatori a due uscite, che chiamava analoghi ottici dei filtri di Stern e Gerlach."
+  },
+  "ch10.hypothesis.local": {
+    "explorer": "Ogni teoria locale: i due fotoni partono con le istruzioni già scritte, come due guanti in due scatole. Bell trova il limite di queste teorie: S non supera mai il muro.",
+    "enthusiast": "Bell, nel 1964, non difende questa idea: ne trova il limite. Se ogni fotone porta con sé le istruzioni per ogni angolo, e il risultato di un lato non dipende da come è girato l'altro polarizzatore, le correlazioni hanno un tetto. Nella forma del 1969, con quattro coppie di angoli, il tetto si chiama S.",
+    "researcher": "La regola che Bell ricava per ogni teoria locale con parametri aggiuntivi: il risultato su un lato dipende dal parametro comune e dall'impostazione di quel lato, mai da quella dell'altro. Bell scrive la sua disuguaglianza nel 1964 assumendo anticorrelazione perfetta; Clauser, Horne, Shimony e Holt nel 1969 la portano nella forma con quattro correlazioni, adatta a rivelatori reali. È l'ipotesi del programma di Einstein, non una formula di Einstein. Come formula: {formula}."
+  },
+  "ch10.hypothesis.quantum": {
+    "explorer": "Meccanica quantistica: la coppia ha uno stato comune, e nessuno dei due fotoni ne ha uno suo. Con gli angoli giusti S passa il muro.",
+    "enthusiast": "Per la meccanica quantistica la coppia ha un solo stato comune. La correlazione dipende dalla differenza fra gli angoli dei due polarizzatori, come il coseno del doppio della differenza. Clauser, Horne, Shimony e Holt calcolano che con quattro angoli ben scelti S supera il limite locale, e propongono come provarlo.",
+    "researcher": "Per lo stato di polarizzazione della cascata la correlazione vale il coseno del doppio della differenza fra gli angoli. Agli angoli ottimali la combinazione S supera il limite di ogni teoria locale, fino a due radici di due. Clauser, Horne, Shimony e Holt la rendono un test con rivelatori reali e propongono di estendere l'esperimento di Kocher e Commins sulla cascata del calcio. Come formula: {formula}."
+  },
+  "ch10.choice.below": "S resta sotto il muro",
+  "ch10.choice.above": "S passa il muro",
+  "ch10.choice.unknown": "Non lo so",
+  "ch10.predict.axis": {
+    "explorer": "Il muro è a {wall}. Quanto varrà S con gli angoli di Aspect?",
+    "enthusiast": "Quattro combinazioni di angoli fra {a}, {aPrime}, {b} e {bPrime} gradi. Il muro delle teorie locali è a {wall}. Quanto varrà S?",
+    "researcher": "Polarizzatori a {a} e {aPrime} gradi da un lato, {b} e {bPrime} dall'altro; limite locale {wall}. Quale valore di S misura Aspect?"
+  },
+  "ch10.anecdote.newspaper": {
+    "explorer": "Il {day} maggio 1935 il New York Times titola «Einstein attacca la teoria quantistica». L'articolo esce sulla rivista solo il {published} maggio. Einstein si lamenta: la notizia è uscita senza il suo permesso.",
+    "enthusiast": "La notizia arriva prima dell'articolo: il {day} maggio 1935 il New York Times titola «Einstein attacca la teoria quantistica», e la Physical Review lo pubblica il {published} maggio. Einstein dichiara al giornale che la notizia è stata data senza la sua autorizzazione e che disapprova gli annunci sulla stampa.",
+    "researcher": "Il {day} maggio 1935, undici giorni prima della rivista, il New York Times titola «Einstein Attacks Quantum Theory». Einstein fa stampare una dichiarazione: l'informazione è stata data senza la sua autorizzazione, e lui disapprova ogni annuncio anticipato di queste cose sulla stampa. La fuga viene attribuita a Podolsky. L'articolo esce sulla Physical Review il {published} maggio."
+  },
+  "ch10.anecdote.letter": {
+    "explorer": "Einstein non è contento dell'articolo. Scrive a Schrödinger che l'ha scritto Podolsky, e che l'idea importante si è persa.",
+    "enthusiast": "Il {day} giugno 1935 Einstein scrive a Schrödinger: l'articolo l'ha steso Podolsky «per ragioni di lingua», dopo molte discussioni, e la cosa essenziale è rimasta soffocata dall'erudizione.",
+    "researcher": "Il {day} giugno 1935 Einstein scrive a Schrödinger che, per ragioni di lingua, l'articolo è stato scritto da Podolsky dopo molte discussioni, e che non è venuto come voleva: l'essenziale è soffocato dall'erudizione."
+  },
+  "ch10.anecdote.hours": {
+    "explorer": "Freedman e Clauser contano coppie per circa {hours} ore. I loro polarizzatori sono pile di {plates} lastre di vetro inclinate.",
+    "enthusiast": "Nel 1972 le coppie contate sono pochissime, meno di una al secondo. Freedman e Clauser misurano per circa {hours} ore, con polarizzatori fatti di {plates} lastre sottili di vetro quasi all'angolo di Brewster, montate su telai a cerniera che si ripiegano fuori dal fascio.",
+    "researcher": "Coincidenze fra un decimo e tre decimi al secondo a polarizzatori tolti, con la lampada che si indebolisce durante il giro: cicli automatici, circa {hours} ore di integrazione. I polarizzatori sono pile di {plates} lastre di vetro sottili quasi all'angolo di Brewster, su telai a cerniera, ruotati a passi da un meccanismo a croce di Malta."
+  },
+  "ch10.anecdote.nuts": {
+    "explorer": "Clauser ricorda che tutti gli dicevano che era matto a fare questo esperimento.",
+    "enthusiast": "Clauser ricorda cinquant'anni dopo: tutti gli dicevano che era completamente matto, e Feynman lo rimandò fuori all'istante. Dei risultati non era contento, ma i dati dicevano quello.",
+    "researcher": "Nell'intervista per il Nobel Clauser ricorda: tutti gli dicevano che era «totally nuts» a farlo, e Feynman lo rimandò fuori all'istante. Sui risultati: non ne era molto contento, ma era quello che i dati continuavano a dirgli. È un ricordo di mezzo secolo dopo."
+  },
+  "ch10.anecdote.journal": {
+    "explorer": "Bell pubblica in una rivista nuova che vivrà pochi anni. Nei primi anni quasi nessuno lo cita.",
+    "enthusiast": "L'articolo di Bell esce su Physics, una rivista appena nata che chiuderà dopo pochi anni. Anderson, uno dei fondatori, ricorda che pagavano gli autori {cents} centesimi a parola. Nei primi {years} anni l'articolo riceve meno di {citations} citazioni.",
+    "researcher": "Physics, fondata da Matthias e Anderson, vive dal 1964 al 1968. Anderson ricorda che gli editori pagavano {cents} centesimi a parola e che arrivò un articolo di uno che nessuno dei due conosceva, John Bell. Meno di {citations} citazioni nei primi {years} anni. Perché Bell abbia scelto quella rivista, nessuna fonte lo dice."
+  },
+  "ch10.anecdote.brandeis": {
+    "explorer": "Bell scrive la prima versione del suo articolo durante un soggiorno negli Stati Uniti, lontano dal suo lavoro al CERN.",
+    "enthusiast": "Bell lavora al CERN sulla fisica delle particelle. La prima stesura dell'articolo la scrive in congedo, durante un soggiorno alla Brandeis University.",
+    "researcher": "Bell firma l'articolo «in congedo da SLAC e CERN», con il sostegno della Commissione per l'energia atomica americana. Nei ringraziamenti scrive che la prima stesura è nata durante un soggiorno alla Brandeis University, e ringrazia i colleghi di lì e dell'Università del Wisconsin."
+  },
+  "ch10.anecdote.archive": {
+    "explorer": "La copia dell'articolo del 1972 che si legge in rete viene da un archivio della CIA, declassificato nel 2001.",
+    "enthusiast": "Chi cerca oggi in rete l'articolo di Freedman e Clauser trova una copia con un timbro su ogni pagina: approvato per la diffusione nel 2001, archivio della CIA. Perché fosse lì, non si sa.",
+    "researcher": "La copia leggibile in rete dell'articolo del 1972 porta su ogni pagina il timbro di declassificazione della CIA, marzo 2001, con il numero di un fondo d'archivio. Il motivo per cui l'agenzia lo conservava non è documentato."
+  },
+  "ch10.anecdote.nobel": {
+    "explorer": "Nel 2022 Aspect, Clauser e Zeilinger ricevono il Nobel, {years} anni dopo l'articolo di Bell. Bell era morto nel 1990.",
+    "enthusiast": "Il Nobel per la fisica del 2022 va ad Aspect, Clauser e Zeilinger, per gli esperimenti con fotoni entangled. Arriva {years} anni dopo l'articolo di Bell, che era morto nel 1990: il premio non si dà alla memoria.",
+    "researcher": "Ottobre 2022: Nobel ad Aspect, Clauser e Zeilinger per esperimenti con fotoni entangled che stabiliscono la violazione delle disuguaglianze di Bell e aprono l'informazione quantistica. {years} anni dopo l'articolo; Bell, morto nel 1990, non poteva riceverlo."
+  },
+  "ch10.history.epr": {
+    "explorer": "1935: Einstein, Podolsky e Rosen dicono che la teoria quantistica non descrive tutto. Bohr risponde dopo pochi mesi: secondo lui il loro criterio di realtà è ambiguo. Nessuno pensa a un esperimento.",
+    "enthusiast": "Maggio 1935: Einstein, Podolsky e Rosen usano due particelle correlate per sostenere che la funzione d'onda è incompleta. A luglio Bohr spedisce la risposta, con lo stesso titolo: il loro criterio di realtà è ambiguo, e la descrizione quantistica è completa nel suo ambito. Schrödinger, lo stesso anno, chiama questo legame «Verschränkung», in inglese entanglement.",
+    "researcher": "L'articolo EPR, ricevuto a marzo ed uscito a maggio 1935, usa posizione e impulso di due particelle, non spin né polarizzazione, e non parla di variabili nascoste. Bohr risponde sulla Physical Review di ottobre: il criterio di realtà contiene un'ambiguità essenziale se applicato ai fenomeni quantistici, e la complementarità rende la descrizione completa nel suo ambito. Bohr non propone esperimenti. Schrödinger conia «Verschränkung». L'espressione sull'azione a distanza «spettrale» è di Einstein in una lettera a Born del 1947, non dell'articolo EPR."
+  },
+  "ch10.history.bell": {
+    "explorer": "1964: Bell trova un limite che le teorie locali non possono superare e la meccanica quantistica sì. Nel 1969 quattro fisici lo rendono misurabile in laboratorio.",
+    "enthusiast": "Bell parte dalla versione con lo spin del paradosso. Dimostra che ogni teoria con parametri aggiuntivi locali dà correlazioni con un tetto, e che la meccanica quantistica lo supera. Non dice che le variabili nascoste sono impossibili: devono essere non locali. Nel 1969 Clauser, Horne, Shimony e Holt scrivono la forma adatta a un esperimento vero.",
+    "researcher": "Bell, nel 1964: una teoria a variabili nascoste esiste già, quella di Bohm del 1952, ma è vistosamente non locale. Bell dimostra che deve esserlo ogni teoria del genere che riproduca la meccanica quantistica, e scrive che sarebbero decisivi esperimenti con le impostazioni cambiate mentre le particelle sono in volo. Nel 1969 Clauser, Horne, Shimony e Holt generalizzano il teorema a esperimenti realizzabili, con rivelatori imperfetti, e propongono la cascata del calcio di Kocher e Commins."
+  },
+  "ch10.history.tests": {
+    "explorer": "1972: Freedman e Clauser fanno il primo test e la teoria locale perde. Dieci anni dopo, a Orsay, Aspect misura S molto sopra il muro, e poi cambia gli angoli mentre i fotoni volano.",
+    "enthusiast": "Il primo test è di Freedman e Clauser, a Berkeley, nel 1972: la disuguaglianza è violata, d'accordo con la meccanica quantistica. Nel 1982 Aspect, Grangier e Roger, a Orsay, misurano S chiaramente sopra il muro, vicino alla previsione. A dicembre Aspect, Dalibard e Roger cambiano l'impostazione dei polarizzatori mentre i fotoni sono in volo.",
+    "researcher": "Freedman e Clauser, 1972: dopo circa duecento ore di conteggi, la loro forma della disuguaglianza è violata di molte deviazioni standard. Aspect, Grangier e Roger, luglio 1982: con polarizzatori a due uscite S supera il muro di decine di deviazioni standard, in accordo con la previsione per l'apparato reale. Dicembre 1982: commutatori acusto-ottici scelgono il polarizzatore mentre i fotoni viaggiano, più in fretta del tempo che la luce impiega fra i due lati. Aspect stesso scrive che la commutazione è quasi periodica, non casuale."
+  },
+  "ch10.history.loopholeFree": {
+    "explorer": "2015: tre gruppi, a Delft, Vienna e Boulder, chiudono insieme le due scappatoie rimaste. Il muro regge anche così: le teorie locali non bastano.",
+    "enthusiast": "Restavano due scappatoie: i rivelatori perdevano quasi tutti i fotoni, e i lati non erano sempre abbastanza separati. Nel 2015 a Delft, con spin di elettroni in diamanti a più di un chilometro, e a Vienna e Boulder, con fotoni e rivelatori superconduttori, le chiudono insieme.",
+    "researcher": "Fino al 2015 ogni test lasciava aperta almeno una scappatoia: rivelazione, con efficienze di un millesimo, o località. A Delft Hensen e collaboratori usano spin elettronici in centri di colore del diamante a oltre un chilometro: S sopra due con poche centinaia di prove e un errore grande. A Vienna e a Boulder test con fotoni e rivelatori ad alta efficienza, su un'altra disuguaglianza, danno violazioni molto più nette. La libertà di scelta delle impostazioni si può spingere indietro, non chiudere per principio."
+  },
+  "ch10.hint.local": {
+    "explorer": "Guarda la stima di S: dopo tante coppie si assesta sopra il muro. Istruzioni scritte alla partenza non ci arriverebbero.",
+    "enthusiast": "La stima di S oscilla all'inizio e poi si assesta sopra il muro, con la barra d'errore tutta sopra. Nessuna teoria in cui ogni fotone porta le sue istruzioni può arrivarci.",
+    "researcher": "La stima di S converge a un valore sopra il limite locale di molte barre d'errore. Un modello in cui il risultato di ciascun lato dipende solo da un parametro comune e dall'impostazione locale non supera il limite, qualunque sia la distribuzione dei parametri."
+  },
+  "ch10.wonder": {
+    "explorer": "Ogni lato da solo sembra il lancio di una moneta. Eppure, confrontando i due registri, S si assesta sopra il muro. Nessun messaggio passa: la sorpresa sta solo nel confronto.",
+    "enthusiast": "Guardando un solo polarizzatore non si vede niente di strano: metà passa, metà no, a qualunque angolo. La stranezza compare solo confrontando i due registri: S oscilla, poi si assesta sopra il muro, vicino a due radici di due. Nessun messaggio passa da un lato all'altro.",
+    "researcher": "Le statistiche di ciascun lato non dipendono dall'impostazione dell'altro: nessun messaggio può passare, e i registri si confrontano dopo, a velocità ordinaria. Le correlazioni però superano il limite di ogni modello locale. S non cresce con i conteggi: è una media che si assesta, con un errore che cala come uno sulla radice del numero di coppie. Gli esperimenti reali restano sotto il valore ideale."
+  },
+  "ch10.ladder.point": {
+    "explorer": "Guarda dove si assesta S: sotto o sopra il muro?",
+    "enthusiast": "Segui la stima di S con la sua barra d'errore: quando smette di ballare, sta tutta sotto il muro o tutta sopra?",
+    "researcher": "Una previsione tiene S entro il limite locale, l'altra lo porta oltre. Confronta il valore assestato e la sua barra d'errore con il muro."
+  },
+  "ch10.ladder.idle": {
+    "explorer": "Una carta tiene S sotto il muro, l'altra lo porta sopra. Quale scegli?",
+    "enthusiast": "Istruzioni scritte alla partenza o stato comune della coppia: quale ti aspetti?",
+    "researcher": "Limite locale o violazione quantistica: quale ti aspetti?"
+  },
+  "ch10.ladder.askName": "Aspect",
+  "ch10.ladder.ask": {
+    "explorer": "Servono coppie di fotoni nate insieme, due polarizzatori da girare e rivelatori che dicano quando arriva ogni fotone.",
+    "enthusiast": "Aspect eccita atomi di calcio con due laser: ogni atomo emette due fotoni. Ciascuno passa da un polarizzatore a due uscite, e un contatore registra le coppie che arrivano insieme.",
+    "researcher": "Serve una sorgente di coppie con polarizzazioni correlate, la cascata del calcio, polarizzatori orientabili su ciascun lato, fotomoltiplicatori e un circuito di coincidenze con una finestra di pochi nanosecondi."
+  },
+  "ch10.ladder.askBy": "Aspect, 1982",
+  "ch10.depthSample": {
+    "explorer": "Ogni lato da solo è una moneta, ma insieme superano il muro.",
+    "enthusiast": "Le correlazioni della coppia superano il limite di ogni teoria locale.",
+    "researcher": "La violazione della disuguaglianza esclude i modelli a variabili nascoste locali."
+  },
+  "ch10.then.local": "Nel 1982 le teorie locali restavano sotto un muro superato.",
+  "ch10.then.quantum": "Nel 1982 la previsione quantistica coincideva con la misura.",
+  "ch10.nextQuestion": "Un fotone da solo, senza compagno, interferisce?",
+  "ch10.openProblem": {
+    "explorer": "Restano domande. Si può essere certi che la scelta degli angoli sia davvero libera? E che cosa vuol dire, che la coppia abbia uno stato comune?",
+    "enthusiast": "Nel 1982 Aspect scrive che restano due scappatoie: i rivelatori perdono quasi tutti i fotoni, e i polarizzatori sono fermi. La seconda la affronta a dicembre, la prima resta aperta fino al 2015. E la violazione dice cosa non funziona, le teorie locali, ma non quale interpretazione sia giusta.",
+    "researcher": "Aspect chiude l'articolo di luglio con due scappatoie aperte: la bassa efficienza dei rivelatori e il carattere statico dei polarizzatori, per cui annuncia un esperimento con analizzatori variabili. Entrambe cadono insieme solo nel 2015. Una terza, la libertà di scelta delle impostazioni, si può solo spingere più indietro nel tempo. E la violazione esclude il realismo locale senza scegliere fra le interpretazioni della meccanica quantistica."
+  },
+  "ch10.explore.explain": {
+    "explorer": "Gira i due polarizzatori. Con angoli uguali i risultati coincidono sempre; un lato da solo resta una moneta. Cerca gli angoli che portano S più in alto.",
+    "enthusiast": "La correlazione dipende solo dalla differenza fra gli angoli: massima con polarizzatori paralleli, opposta a novanta gradi. Ogni lato da solo dà metà e metà, a qualunque angolo. S combina quattro correlazioni: con gli angoli giusti supera il muro.",
+    "researcher": "Per lo stato della cascata la correlazione vale il coseno del doppio della differenza fra gli angoli. Le probabilità marginali restano un mezzo a ogni impostazione. S somma quattro correlazioni con un segno meno; il massimo, due radici di due, si ottiene con le impostazioni di un lato a quarantacinque gradi fra loro e quelle dell'altro, anch'esse a quarantacinque gradi fra loro, spostate di ventidue gradi e mezzo. Il valore è una stima con il suo errore."
+  },
+  "ch10.challenge.sameAngle": "Trova gli angoli dove i due lati danno sempre lo stesso risultato.",
+  "ch10.challenge.oneSide": "Gira un lato solo e controlla: passa sempre metà dei fotoni.",
+  "ch10.challenge.beatWall": "Porta la stima di S sopra il muro, oltre l'errore.",
+  "ch10.challenge.maximum": "Trova gli angoli che danno la S più alta."
+}

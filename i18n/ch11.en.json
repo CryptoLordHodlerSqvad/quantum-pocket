@@ -1,0 +1,170 @@
+{
+  "ch11.title": "Orsay, 1986: one quantum at a time",
+  "ch11.intro": {
+    "explorer": "In 1909 Taylor photographs the shadow of a needle in very feeble light: the fringes stay. But feeble light does not prove that one photon arrives at a time. In 1986, in Orsay, someone really manages it.",
+    "enthusiast": "In 1909 J. J. Thomson thinks that in very feeble light the fringes would change. The young Taylor tries: light from a dimmed flame, exposures of months, fringes as sharp as ever. But the light of a flame, however dim, behaves like a classical wave in its counts. In 1986 Grangier, Roger and Aspect build a source that really gives a single photon.",
+    "researcher": "In 1909 Taylor, communicated by J. J. Thomson, photographs the diffraction of a needle with light dimmed by smoked glass: Thomson thought energy travelled in indivisible units and that at very low intensity diffraction would change. It does not. For decades this and other experiments are read as single-photon interference, but dimmed thermal light has the same statistics as a classical wave. In 1986 Grangier, Roger and Aspect, at the Institut d'Optique in Orsay, use an atomic cascade: the first photon announces the second, and counts are taken only in that window. Then they send those photons into an interferometer."
+  },
+  "ch11.problem": "A single quantum, sent alone, does it still interfere?",
+  "ch11.instrument.cascade": "Atomic cascade with a herald photon",
+  "ch11.instrument.interferometer": "Mach-Zehnder interferometer with a plate in one arm",
+  "ch11.instrument.counters": "Two photomultipliers at the two outputs",
+  "ch11.instrument.lamp": "Flame dimmed with smoked glass",
+  "ch11.instrument.plate": "Photographic plate",
+  "ch11.hint.lamp": {
+    "explorer": "It gives fringes, as it did for Taylor. But feeble light behaves like a feeble wave: it does not prove a single quantum arrives. You need a source that announces each photon.",
+    "enthusiast": "The dimmed flame gives fringes, as in 1909. The trouble is elsewhere: the light of a flame, however feeble, has the same statistics as a classical wave. Two detectors behind a beam splitter fire together as often as a wave predicts. You need a source where a first photon announces the second.",
+    "researcher": "With chaotic light, even strongly attenuated, the coincidences behind a beam splitter respect the classical limit: the ratio α of Grangier, Roger and Aspect stays at least one. The fringes are there, but they say nothing about the quantum. In the atomic cascade the detection of the first photon opens a short window, and inside the window two photons together are very unlikely."
+  },
+  "ch11.hint.plate": {
+    "explorer": "This interferometer does not draw fringes on a screen. It has two outputs, and it counts how many photons leave by one and how many by the other.",
+    "enthusiast": "A Mach-Zehnder has two outputs. Each photon fires only one of them, and as the path difference changes the counts of the two outputs rise and fall in turn. A plate would add everything up and would not show that each photon goes one way only.",
+    "researcher": "Interference in a Mach-Zehnder is read in the counts of the two outputs, which oscillate in opposition as the phase changes. A plate integrates the intensity: it loses exactly the information that matters here, that each heralded photon fires a single detector."
+  },
+  "ch11.hint.einstein": {
+    "explorer": "Turn the plate: the oscillations get lower. The path written in the photon does not leave the fringes untouched.",
+    "enthusiast": "With the plate turned, the photon's polarization tells which arm it took, even though nobody reads it. And the better it tells, the lower the oscillations. Having the path and full fringes together is not possible.",
+    "researcher": "The marker does not touch the path, it only changes the polarization in one arm. That is enough: the more distinguishable the polarization states of the two arms, the lower the visibility, as |cos φ|. Reading the path while keeping full fringes, as Einstein proposed, is ruled out by Englert's relation."
+  },
+  "ch11.hypothesis.einstein": {
+    "explorer": "Einstein, Bohr recalls, proposes a trick: find out which way the particle went and still see the fringes. If that works, the marker changes nothing.",
+    "enthusiast": "Bohr recalls that in 1927 Einstein proposed to read which slit the particle went through from the small kick it gives the diaphragm it crosses first, and to see the fringes at the same time. Applied here: the plate writes the path into the photon, and the oscillations stay full.",
+    "researcher": "In his 1949 account Bohr writes that Einstein, in 1927, suggested controlling the momentum transferred to the first diaphragm to decide which slit the electron had passed before reaching the plate, without losing the interference. The scene is not in the printed Solvay proceedings: it is Bohr's recollection. Applied to the marker: the path can be read and the visibility stays full. As a formula: {formula}."
+  },
+  "ch11.hypothesis.woottersZurek": {
+    "explorer": "Wootters and Zurek: the better the path is written, the lower the fringes. But they fall slowly: even knowing quite a lot, the fringes stay almost full.",
+    "enthusiast": "In 1979 Wootters and Zurek do the calculation for a path known only in part. Result: the fringes fall continuously, not all at once, and stay surprisingly sharp even when the path is known fairly well. They present it as a quantitative form of Bohr's complementarity.",
+    "researcher": "Wootters and Zurek, in 1979, treat incomplete which-path information and find that the pattern stays surprisingly sharp even when the trajectories are determined with fair accuracy. The passage between Bohr's two extremes is continuous. With a pure marker turning the polarization by an angle φ in one arm, the visibility is {formula}; the path distinguishability is |sin φ|."
+  },
+  "ch11.choice.full": "Full oscillations, as without the plate",
+  "ch11.choice.shrinks": "Lower oscillations, but not gone",
+  "ch11.choice.unknown": "I don't know",
+  "ch11.predict.axis": {
+    "explorer": "The plate turns the polarization in one arm by {angle} degrees. How high do the oscillations stay, from zero to one?",
+    "enthusiast": "In one arm the plate turns the polarization by {angle} degrees. The path does not change. What is the visibility of the oscillations, from zero (flat) to one (full)?",
+    "researcher": "Pure marker: polarization turned by {angle} degrees in one arm only. Visibility defined as maximum minus minimum over maximum plus minimum of one output's counts as the phase changes. What value do you predict?"
+  },
+  "ch11.anecdote.thomson": {
+    "explorer": "The idea put to the test was J. J. Thomson's: he thought that in very feeble light the fringes would change. He was the one who presented Taylor's paper.",
+    "enthusiast": "In the 1909 paper Taylor writes that J. J. Thomson pictured the energy of light in indivisible units, and suggested that in light so feeble the fringes would change. Thomson communicated the paper to the Cambridge Philosophical Society, in January.",
+    "researcher": "Taylor opens the paper with Thomson's theory: energy distributed unevenly over the wavefront, in indivisible units. Thomson suggested that, reducing the intensity until only a few units at a time fell on a Huygens zone, the ordinary phenomena of diffraction would be modified. The paper is communicated by Thomson himself. That he gave Taylor the experiment is said by later reconstructions, not by the paper."
+  },
+  "ch11.anecdote.threeMonths": {
+    "explorer": "Taylor's longest photograph took {hours} hours, about {months} months. That is how feeble the light was.",
+    "enthusiast": "A needle, a gas flame behind a slit, smoked glass. The longest exposure lasted {hours} hours, about {months} months: like the light of a candle more than a mile away.",
+    "researcher": "Taylor photographs the shadow of a needle lit through a slit in front of a gas flame, with smoked-glass screens calibrated by blackening plates to the same degree. The longest exposure was {hours} hours, about {months} months: equal to a candle at slightly more than a mile."
+  },
+  "ch11.anecdote.sameSource": {
+    "explorer": "The photon source is the same as in Aspect's Bell tests of the previous chapter.",
+    "enthusiast": "To get photons one at a time, Grangier, Roger and Aspect use the atomic cascade already built for their 1981 Bell tests. They write only: described elsewhere.",
+    "researcher": "The two-photon radiative cascade, excited by two lasers, is the one described elsewhere, that is in the 1981 paper of Aspect, Grangier and Roger on Bell tests. The same source serves first for the Bell tests and then for the single photon."
+  },
+  "ch11.anecdote.fiveTimes": {
+    "explorer": "A classical wave would have fired both detectors together at least {expected} times. They fired together {found} times.",
+    "enthusiast": "Behind the beam splitter, a classical wave split in two would have given at least {expected} coincident clicks in a few hours of measurement. Grangier, Roger and Aspect count {found}: five times fewer than the classical minimum.",
+    "researcher": "With their counts, classical theory required at least {expected} coincidences between the two sides of the splitter over the whole run. They find {found}. The ratio α comes out well below one, violating the classical limit by more than thirteen standard deviations. The photon does not split at the beam splitter."
+  },
+  "ch11.anecdote.farApart": {
+    "explorer": "In Tonomura's experiment, one electron and the next are on average {km} kilometres apart. Each electron arrives alone.",
+    "enthusiast": "Tonomura works out that with his beam one electron and the next are on average {km} kilometres apart, in an apparatus {metres} metres long. The next one has not yet left the cathode when the previous one has already arrived.",
+    "researcher": "With Tonomura's beam the mean distance between two successive electrons is {km} kilometres, against an apparatus of {metres} metres from source to screen. They write that the next electron is not even produced from the cathode until long after the previous one is detected: two electrons inside at once are very unlikely."
+  },
+  "ch11.anecdote.borrowedMicroscope": {
+    "explorer": "The Bologna group filmed the fringes on a microscope lent by an anatomy institute in Milan.",
+    "enthusiast": "In their acknowledgements Merli, Missiroli and Pozzi thank the Institute of Human Anatomy in Milan: the microscope with the image intensifier was theirs. And they thank Lucio Morettini for the filming.",
+    "researcher": "In the acknowledgements of the 1976 paper the electron microscope with image intensifier belongs to the Institute of Human Anatomy in Milan, of professors Bairati. A physics experiment from Bologna, done on an anatomy instrument in Milan, with cinematographic assistance from Lucio Morettini."
+  },
+  "ch11.anecdote.film": {
+    "explorer": "The Bologna work became a CNR film, awarded at a scientific film festival in Brussels.",
+    "enthusiast": "The CNR made it into a film, Electron Interference, directed by Lucio Morettini. In 1976 it won first prize for physics at the international scientific film festival in Brussels.",
+    "researcher": "The Bologna footage becomes a CNR film, Electron Interference, directed by Lucio Morettini, first prize in the physics section of the international scientific film festival in Brussels in 1976. It is this film, not the paper, that Tonomura will cite in 1989."
+  },
+  "ch11.anecdote.whoFirst": {
+    "explorer": "In 2002 Physics World readers vote this the most beautiful experiment in physics. Who did it first? Bologna, before Tonomura.",
+    "enthusiast": "In 2002 a Physics World poll puts the interference of electrons one at a time in first place. Letters follow: for Bologna the priority is theirs, and Tonomura had cited them only for the film. Tonomura replies that his novelty was recording the build-up.",
+    "researcher": "Tonomura and colleagues cite the Bologna film and Lichte's film from Tübingen, but not the 1976 paper. Their declared new element is a position counter recording the build-up. In 2002 Physics World readers vote the experiment the most beautiful, noting that it bears nobody's name; in 2003 come the letters on priority, one of them from the Bologna group."
+  },
+  "ch11.anecdote.inventedDialogue": {
+    "explorer": "You often find a dialogue between Bohr and Einstein at the blackboard about this experiment. It is invented: the authors who wrote it say so.",
+    "enthusiast": "In 1994 Englert, Scully and Walther open a popular article with Bohr and Einstein at the blackboard arguing about fringes and paths. They themselves call it an imaginary transcript. The real debate we know from Bohr's account of 1949.",
+    "researcher": "The often quoted dialogue between Bohr and Einstein at the blackboard comes from a 1994 popular article by Englert, Scully and Walther, who declare it an imaginary transcript. Of the recoiling slit we know from Bohr's account of 1949, twenty-two years after the events."
+  },
+  "ch11.anecdote.noKick": {
+    "explorer": "The fringes fall even without giving the photon any kick: it is enough that the path stays written somewhere.",
+    "enthusiast": "In 1991 Scully, Englert and Walther propose a marker that records the path of an atom without giving it a kick. In their view the fringes vanish all the same: they get around Heisenberg's uncertainty, not complementarity. Others object that a small momentum transfer is always there.",
+    "researcher": "Scully, Englert and Walther propose in 1991 cavities that record the path of an atom without an appreciable kick: the fringes vanish anyway, and they write that this gets around Heisenberg's relation but not complementarity. Storey, Tan, Collett and Walls object in 1994 that some momentum transfer is always there. Dürr, Nonn and Rempe, in 1998 with atoms, see the fringes vanish through the correlation with the marker, not through a random kick. Here the plate touches only the polarization."
+  },
+  "ch11.history.taylor": {
+    "explorer": "Taylor, 1909: in very feeble light the fringes stay sharp. He does not speak of photons.",
+    "enthusiast": "In 1909 Taylor writes that in no case do the fringes lose sharpness. He draws from it only a limit on the energy of Thomson's units: of photons, and of one quantum at a time, he does not speak.",
+    "researcher": "In no case, Taylor writes, does the sharpness of the pattern diminish. The conclusion is cautious: an upper limit on the energy of Thomson's indivisible units. The reading as single-photon interference comes later, and Grangier, Roger and Aspect show in 1986 why it does not hold: dimmed thermal light stays classical in its statistics."
+  },
+  "ch11.history.clauser": {
+    "explorer": "In 1974 Clauser shows that the photons of an atomic cascade do not behave like a classical wave.",
+    "enthusiast": "In 1974 John Clauser counts coincidences between photomultipliers on the photons of an atomic cascade. The result goes against every theory in which the probability of a click follows the intensity of a classical wave.",
+    "researcher": "Clauser, in 1974, measures coincidences between photomultipliers on cascade photons and finds them incompatible with semiclassical theories, where the probability of photoemission is proportional to the classical intensity of the field. Grangier, Roger and Aspect cite him among the earlier experiments showing nonclassical effects."
+  },
+  "ch11.history.bolognaTonomura": {
+    "explorer": "Bologna, 1974, and Tonomura, 1989: electrons arriving one or a few at a time, and point after point the fringes form.",
+    "enthusiast": "In 1974 Merli, Missiroli and Pozzi, in Bologna, turn down the current of an electron microscope until one or a few electrons at a time reach the screen: the fringes form from the flashes of single electrons. In 1989 Tonomura, at Hitachi, redoes the experiment counting every electron. Neither uses two slits: they use a biprism.",
+    "researcher": "Merli, Missiroli and Pozzi, paper received in 1974 and published in 1976: at low current density the image is built from the randomly distributed flashes of single electrons. Tonomura and colleagues, 1989: field emission, position counting, patterns after a few tens and after tens of thousands of electrons. Both with a biprism: a charged wire between two plates bends towards each other the two parts of the wave passing on either side, and these overlap. Real slits, with many electrons at once, are Jönsson's in 1961."
+  },
+  "ch11.history.englert": {
+    "explorer": "In 1996 Englert writes the rule: the more distinguishable the path, the less visible the fringes, with no need for any kick.",
+    "enthusiast": "In 1996 Berthold-Georg Englert proves an inequality between the visibility of the fringes and the distinguishability of the paths: the sum of their squares does not exceed one. In the proof, he writes, Heisenberg's uncertainty relation does not appear in any form.",
+    "researcher": "Englert, 1996: the sum of the squares of visibility and distinguishability does not exceed one, with equality for pure marker states. Heisenberg's relation does not enter the proof in any form: the loss of fringes comes from the correlation with the marker. A similar result was given by Jaeger, Shimony and Vaidman in 1995."
+  },
+  "ch11.history.eraser": {
+    "explorer": "You can put a filter after the interferometer and find the oscillations again in part of the photons. The total, though, stays as it was.",
+    "enthusiast": "The quantum eraser: a polarizer after the interferometer splits the photons into two groups, and in each group the oscillations come back full, shifted against each other. Added up, the two groups give back the same total as before. The past is not erased: subsets are selected.",
+    "researcher": "Schwindt, Kwiat and Englert, 1999: an analyser at forty-five degrees after the interferometer separates fringes and anti-fringes, shifted by half a period, into two subsets. The total counts do not change. They write that the essential feature of quantum erasure is not destroying the path information, but sorting the photons into sub-ensembles: the oscillations come back even when there was no information to erase."
+  },
+  "ch11.history.snapshot": {
+    "explorer": "In 2011, at a conference, {people} specialists answer a questionnaire on the foundations of the theory, measurement included. The answers do not agree.",
+    "enthusiast": "July 2011, Traunkirchen: {people} participants at a conference on foundations answer questions on quantum mechanics. On the measurement problem the answers split: some call it a pseudo-problem, some call it solved, some a serious difficulty.",
+    "researcher": "Schlosshauer, Kofler and Zeilinger poll {people} participants of a conference in Traunkirchen, in 2011, with multiple answers allowed. On the measurement problem opinions split between pseudo-problem, solved by decoherence, solved in another way and severe difficulty. They conclude that no consensus has been reached on the essential questions."
+  },
+  "ch11.wonder": {
+    "explorer": "Each photon fires one detector only. But turning the plate the oscillations fall: the path is now written in the photon itself, and nobody is looking at it.",
+    "enthusiast": "The photons arrive one at a time, each in one detector only, and yet the counts oscillate with the phase like a wave. The fringes fall because the which-path information is now written in the photon itself, in its polarization. Nobody reads it, nobody hits the photon.",
+    "researcher": "Each heralded photon fires one output only, and the probability of which oscillates with the path difference: both paths contribute to the probability. The marker does not touch the path: the which-path information is now written in the photon itself, and the visibility falls as the overlap of the two polarizations. The game's marker comes from the 1999 experiment; the single photon is the one of 1986."
+  },
+  "ch11.ladder.point": {
+    "explorer": "Think back to the plate: turning it a little, did the oscillations collapse or fall slowly?",
+    "enthusiast": "With the plate barely turned, the path is written only a little. Do the oscillations vanish at once or fall little by little?",
+    "researcher": "One card keeps the visibility full at every angle, the other makes it fall as the cosine of the angle. Compare with what you measured halfway."
+  },
+  "ch11.ladder.idle": {
+    "explorer": "Look at the drawings under the cards: do the oscillations stay full or get lower?",
+    "enthusiast": "One drawing has the oscillations always full, the other lower: which do you expect?",
+    "researcher": "Full visibility or visibility that depends on the angle: which do you expect?"
+  },
+  "ch11.ladder.askName": "Grangier, Roger and Aspect",
+  "ch11.ladder.ask": {
+    "explorer": "You need a source that announces each photon, a two-arm interferometer and two detectors.",
+    "enthusiast": "An atomic cascade sends two photons: the first announces the second. The second enters a two-arm interferometer, and two detectors count at the two outputs only in the window opened by the herald.",
+    "researcher": "A two-photon radiative cascade: detecting the first opens a short window for the second. The second crosses a Mach-Zehnder with an adjustable path difference, and two photomultipliers count at the outputs only inside the window."
+  },
+  "ch11.ladder.askBy": "Grangier, Roger and Aspect, 1986",
+  "ch11.depthSample": {
+    "explorer": "The oscillations fall because the path is written in the photon.",
+    "enthusiast": "The visibility falls continuously as the path becomes distinguishable.",
+    "researcher": "Visibility and distinguishability obey Englert's inequality, with equality for pure markers."
+  },
+  "ch11.then.einstein": "In 1927 Einstein wanted to read the path and keep the fringes.",
+  "ch11.then.woottersZurek": "In 1979 the visibility falls continuously as the path becomes known.",
+  "ch11.nextQuestion": "The theory says how many photons go each way, not which. Why?",
+  "ch11.openProblem": {
+    "explorer": "Each photon fires one detector only, and the theory says only with what probability which. Why that one? On this, physicists still do not agree.",
+    "enthusiast": "Quantum mechanics predicts precisely how many photons will leave one way and how many the other. It does not say which output the next one will take, nor what happens between the source and the click. This is the measurement problem, and the interpretations differ.",
+    "researcher": "Each photon fires a single detector and the theory gives only the probability of which. What decides the single outcome, and what the state is before the click, has no shared answer: it is the measurement problem. The textbook collapse, many worlds, the pilot wave, decoherence as part of the picture: the interpretations give the same predictions and tell different stories. A 2011 poll of specialists confirms it."
+  },
+  "ch11.explore.explain": {
+    "explorer": "Turn the plate with the slider. The more you turn it, the more the path is written in the photon and the lower the oscillations. Nobody looks at the photon.",
+    "enthusiast": "The slider turns the polarization in one arm only. The path does not change: only how distinguishable the two paths are. The visibility falls continuously, the distinguishability grows, and the sum of their squares stays one. The which-path information is written in the photon itself.",
+    "researcher": "The slider is the angle φ between the polarizations of the two arms: visibility |cos φ|, distinguishability |sin φ|, Englert's equality for a pure marker. In the lab a half-wave plate turns the polarization by twice its own angle. With a polarizer at forty-five degrees after the interferometer the total does not change; full oscillations return only in the subsets selected afterwards."
+  },
+  "ch11.challenge.half": "Find the angle that halves the visibility.",
+  "ch11.challenge.threeInFour": "Guess the path three times in four and watch the fringes.",
+  "ch11.challenge.dark": "Switch the oscillations off completely."
+}

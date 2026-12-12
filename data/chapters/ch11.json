@@ -1,0 +1,441 @@
+{
+  "id": "ch11",
+  "year": 1986,
+  "engine": "qubit",
+  "title": {
+    "key": "ch11.title",
+    "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986)",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch11.intro",
+    "source": "Taylor, Proc. Camb. Phil. Soc. 15, 114-115 (1909); Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986)",
+    "grade": "documented",
+    "view": "then",
+    "note": "Taylor p. 114: Thomson's theory (Proc. Camb. Phil. Soc. 14, 417, 1907) of energy in indivisible units, and his suggestion that with very feeble light diffraction would be modified; p. 115: no diminution in sharpness. GRA pp. 173-174 and note 1: earlier single-photon interference experiments all used chaotic light, indistinguishable from classical light even strongly attenuated (Loudon 1983)"
+  },
+  "problem": {
+    "key": "ch11.problem",
+    "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 173-174 (1986)",
+    "grade": "documented",
+    "view": "then",
+    "note": "GRA: an attenuated beam does not give single photons; they build a source that does, then send it through a beam splitter and a Mach-Zehnder"
+  },
+  "instruments": [
+    {
+      "id": "cascade",
+      "slot": "source",
+      "key": "ch11.instrument.cascade",
+      "right": true,
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 174-176 (1986)",
+      "grade": "documented",
+      "note": "two-photon radiative cascade, intermediate lifetime 4.7 ns (p. 174), excited by two lasers (p. 176); detection of nu1 opens a 9 ns window for nu2 (p. 176). Calcium is named only in ref. 10, Aspect, Grangier & Roger, PRL 47, 460 (1981): the source of the Bell tests (chapter 10)"
+    },
+    {
+      "id": "mach-zehnder",
+      "slot": "sample",
+      "key": "ch11.instrument.interferometer",
+      "right": true,
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 177-178 (1986); Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999)",
+      "grade": "documented",
+      "note": "GRA: BS1 and BS2 as two coatings on one silica plate 60 x 120 mm2, mirrors flat to lambda/50, path difference by piezo, outputs MZ1 and MZ2 (fig. 3). The marker plate in one arm is not in GRA: it is the half-wave plate of SKE 1999 (note 11: the polarization turns by twice the plate angle, phi = 2 theta_HWP)"
+    },
+    {
+      "id": "two-counters",
+      "slot": "detector",
+      "key": "ch11.instrument.counters",
+      "right": true,
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 174-177 (1986)",
+      "grade": "documented",
+      "note": "photomultipliers at the two outputs, counting only inside the window opened by nu1 (fig. 1 and fig. 3); the two outputs oscillate in opposition (fig. 4)"
+    },
+    {
+      "id": "attenuated-lamp",
+      "slot": "source",
+      "key": "ch11.instrument.lamp",
+      "right": false,
+      "hint": "ch11.hint.lamp",
+      "source": "Taylor, Proc. Camb. Phil. Soc. 15, 114-115 (1909); Grangier, Roger & Aspect, Europhys. Lett. 1, 174 (1986)",
+      "grade": "documented",
+      "note": "Taylor's gas flame behind smoked glass. It does give fringes, but chaotic light keeps classical statistics however attenuated (GRA p. 174, Loudon), alpha >= 1: it proves nothing about the quantum. The hint says this, not «no fringes»"
+    },
+    {
+      "id": "plate",
+      "slot": "detector",
+      "key": "ch11.instrument.plate",
+      "right": false,
+      "hint": "ch11.hint.plate",
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 177-178 (1986)",
+      "grade": "documented",
+      "note": "a Mach-Zehnder gives counts in two outputs that change with the phase, not fringes on a screen (docs/chapters.md, physics risks); a plate integrates and cannot show that each photon fires one output only"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "einstein",
+      "key": "ch11.hypothesis.einstein",
+      "person": "Albert Einstein",
+      "year": 1927,
+      "formula": "einstein",
+      "source": "Bohr, in Schilpp (ed.), Albert Einstein: Philosopher-Scientist (1949)",
+      "grade": "told",
+      "view": "then",
+      "note": "Bohr 1949, twenty-two years later: «Einstein suggested that a control of the momentum transfer would permit a closer analysis of the phenomenon and, in particular, to decide through which of the two slits the electron had passed before arriving at the plate». Recalled by Bohr: the momentum is the one given to the FIRST diaphragm (single slit) before the two slits, not to the plate. Bacciagaluppi & Valentini, Quantum Theory at the Crossroads (2009), ch. 12 publisher summary: «no record of any such debate appears in the published proceedings». Page of the passage not checked (text read on marxists.org). Bohr is NOT the losing card: his either/or is about complete path knowledge, where V = 0 is right"
+    },
+    {
+      "id": "wootters-zurek",
+      "key": "ch11.hypothesis.woottersZurek",
+      "person": "William Wootters, Wojciech Zurek",
+      "year": 1979,
+      "formula": "visibility",
+      "source": "Wootters & Zurek, Phys. Rev. D 19, 473-484 (1979)",
+      "grade": "documented",
+      "view": "then",
+      "note": "abstract only: the pattern «proves to be surprisingly sharp even when the trajectories of the photons have been determined with fairly high accuracy»; «a quantitative formulation of Bohr's complementarity principle». They use an entropic measure, not D: the inequality with D is Englert 1996 and Jaeger, Shimony & Vaidman 1995, cited in the formula, not on this card"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "full",
+        "key": "ch11.choice.full",
+        "hypothesis": "einstein"
+      },
+      {
+        "id": "shrinks",
+        "key": "ch11.choice.shrinks",
+        "hypothesis": "wootters-zurek"
+      },
+      {
+        "id": "unknown",
+        "key": "ch11.choice.unknown",
+        "hypothesis": null
+      }
+    ],
+    "axis": {
+      "key": "ch11.predict.axis",
+      "quantity": "visibility",
+      "min": 0,
+      "max": 1,
+      "start": 0.3,
+      "steps": {
+        "enthusiast": 0.05,
+        "researcher": 0.01
+      },
+      "params": {
+        "angle": 45
+      },
+      "source": "Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999)",
+      "grade": "documented",
+      "note": "visibility of the oscillation of the two outputs with the marker at phi = 45 degrees (half-wave plate at 22.5). Ghosts: Einstein 1.00 (the marker does not touch the fringes), Wootters-Zurek |cos 45| = 0.707. Measured: about 0.7 read on SKE fig. 2 (graph reading, no number in the text); with GRA's intrinsic visibility 0.987 the engine gives 0.698. Tolerance suggested 0.05. Values by Ymir, 12/12/2026"
+    }
+  },
+  "experiment": {
+    "phiDeg": 45,
+    "visibilityIdeal": 0.707,
+    "intrinsicVisibility": 0.987,
+    "gra": {
+      "alpha": 0.18,
+      "alphaError": 0.06,
+      "sigmas": 13,
+      "hours": 5,
+      "triggerPerSecond": 8800,
+      "armPerSecond": 5,
+      "coincidencesClassicalMin": 50,
+      "coincidencesFound": 9,
+      "windowNs": 9,
+      "lifetimeNs": 4.7,
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 174-178 (1986)",
+      "grade": "documented",
+      "note": "alpha = N_c N_1/(N_t N_r), classical alpha >= 1 (eq. 7, p. 175); measured 0.18 +- 0.06, more than 13 standard deviations, T about 5 h, N_1 about 8800/s, N_t and N_r about 5/s (all rates; N_c = 9 in about 5 h gives alpha = 0.18 with rates), classical lower limit at least 50 coincidences, found 9 (p. 177). Mach-Zehnder visibility 98.7 +- 0.5 % without window (p. 177), above 98 % for any alpha (p. 178); 256 steps of lambda/50, 1 s per step, 15 scans"
+    },
+    "marker": {
+      "wavelengthNm": 670,
+      "minVisibilityAt90": 0.044,
+      "sumSquares": 0.976,
+      "sumSquaresError": 0.017,
+      "source": "Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999)",
+      "grade": "documented",
+      "note": "read on arXiv quant-ph/9908072 (journal pages not seen). Strongly attenuated laser at 670 nm, under 1e-4 photons in the interferometer; the authors say it is not a proof of the quantum nature of light and refer to Clauser 1974 and GRA 1986: GRA for the photon, SKE for the marker. V > 4.4 % at phi = 90 with L > 99.9 %; mean V^2 + K^2 = 0.976 +- 0.017. V = |cos phi|, D = |sin phi| for a pure marker. Decision for #58: the game uses the ideal law (V = 0 reachable at 90, challenge «dark»); intrinsicVisibility and minVisibilityAt90 are context for the texts, not engine inputs"
+    },
+    "biprism": {
+      "kilovolts": 50,
+      "wavelengthAngstrom": 0.054,
+      "electronsPerSecond": 1000,
+      "sourceToScreenM": 1.5,
+      "gapKm": 150,
+      "minutes": 20,
+      "fringeSpacingNm": 700,
+      "magnification": 2000,
+      "wireVolts": 10,
+      "frames": [10, 100, 3000, 20000, 70000],
+      "source": "Tonomura, Endo, Matsuda, Kawasaki & Ezawa, Am. J. Phys. 57, 117-120 (1989)",
+      "grade": "documented",
+      "note": "field-emission tip, 50 kV, lambda 0.054 Angstrom (eq. 7, relativistic); 1e3 electrons/s, 1.5 m source to screen, mean gap 150 km between successive electrons, packet about 1 micron; fringes in about 20 min; spacing 7000 Angstrom magnified 2000 times = 1.4 mm; wire at 10 V between two grounded plates (Mollenstedt & Duker 1956); fig. 5 at 10, 100, 3000, 20 000, 70 000 electrons (pp. 118-120). A biprism, not two slits: Tonomura writes «a kind of two-slit interference experiment». |psi|^2 = 4 cos^2(k_x x), eq. 4. Waves engine for #58"
+    },
+    "bologna": {
+      "plateSeconds": [10, 100],
+      "frameSeconds": 0.04,
+      "fringeSpacingMicron": 300,
+      "source": "Merli, Missiroli & Pozzi, Am. J. Phys. 44, 306-307 (1976)",
+      "grade": "documented",
+      "note": "Siemens Elmiskop 101 with TV image intensifier, Mollenstedt-Duker biprism; «one or a few electrons arriving on the final screen in 0.04 sec» (p. 307), not strictly one at a time; plate 10-100 s, fringes about 300 micron (p. 306). Received 29 May 1974. Accelerating voltage and biprism potential not in the article"
+    },
+    "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986)",
+    "grade": "documented",
+    "note": "the photon is GRA 1986, the marker SKE 1999: said as two experiments, never as one. The path is not touched: only the polarization in one arm turns by phi"
+  },
+  "anecdotes": [
+    {
+      "id": "thomson",
+      "key": "ch11.anecdote.thomson",
+      "source": "Taylor, Proc. Camb. Phil. Soc. 15, 114 (1909)",
+      "grade": "documented",
+      "note": "«Sir J. J. Thomson however suggested that if the intensity ... were so greatly reduced that only a few of these indivisible units ... should occur on a Huygens zone at once the ordinary phenomena of diffraction would be modified»; «Communicated by Professor Sir J. J. Thomson», read 25 January 1909. That Thomson gave Taylor the topic is in later reconstructions only: not said",
+      "at": "read"
+    },
+    {
+      "id": "three-months",
+      "key": "ch11.anecdote.threeMonths",
+      "params": {
+        "hours": 2000,
+        "months": 3
+      },
+      "source": "Taylor, Proc. Camb. Phil. Soc. 15, 115 (1909)",
+      "grade": "documented",
+      "note": "«The longest time was 2000 hours or about 3 months»; shadow of a needle, slit in front of a gas flame, smoked-glass screens; the longest exposure equals a candle at slightly more than a mile. The 400 hours of the Cambridge University Library caption are not in the article: not used",
+      "at": "bench"
+    },
+    {
+      "id": "same-source",
+      "key": "ch11.anecdote.sameSource",
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 176 (1986); Aspect, Grangier & Roger, Phys. Rev. Lett. 47, 460-463 (1981)",
+      "grade": "documented",
+      "note": "the cascade is «described elsewhere [10]»: their 1981 Bell-test paper",
+      "at": "bench"
+    },
+    {
+      "id": "five-times",
+      "key": "ch11.anecdote.fiveTimes",
+      "params": {
+        "expected": 50,
+        "found": 9
+      },
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 173 and 177 (1986)",
+      "grade": "documented",
+      "note": "classical theory: at least 50 coincidences in about 5 hours; found 9; abstract «five times smaller than the classical lower limit»",
+      "at": "history"
+    },
+    {
+      "id": "far-apart",
+      "key": "ch11.anecdote.farApart",
+      "params": {
+        "km": 150,
+        "metres": 1.5
+      },
+      "source": "Tonomura, Endo, Matsuda, Kawasaki & Ezawa, Am. J. Phys. 57, 119 (1989)",
+      "grade": "documented",
+      "note": "1e3 electrons/s, 1.5 m apparatus, mean distance between successive electrons 150 km; «the subsequent electron is not even produced from the cathode till long after the preceding electron is detected» (p. 120)",
+      "at": "explore"
+    },
+    {
+      "id": "borrowed-microscope",
+      "key": "ch11.anecdote.borrowedMicroscope",
+      "source": "Merli, Missiroli & Pozzi, Am. J. Phys. 44, 307 (1976)",
+      "grade": "documented",
+      "note": "acknowledgements: the microscope with image intensifier of the Istituto di Anatomia Umana, Milan (A. and A. Bairati); Siemens Italia; «Dr. L. Morettini for his cinematographic assistance»",
+      "at": "history"
+    },
+    {
+      "id": "film",
+      "key": "ch11.anecdote.film",
+      "source": "Rosa, Phys. Perspect. 14, 178-195 (2012)",
+      "grade": "documented",
+      "note": "«Interferenza di elettroni / Electron Interference», CNR 1976, directed by Lucio Morettini; first prize, physics section, 7th international scientific film festival, Brussels 1976 (CNR-IMM page; Rosa 2012 via PMC, summary). Duration 14 or 16 minutes: not given",
+      "at": "history"
+    },
+    {
+      "id": "who-first",
+      "key": "ch11.anecdote.whoFirst",
+      "source": "Tonomura, Endo, Matsuda, Kawasaki & Ezawa, Am. J. Phys. 57, 118 (1989); Crease, Physics World 15 (9), 19-20 (2002)",
+      "grade": "documented",
+      "note": "Tonomura ref. 4 cites the Bologna film (and Lichte's Tubingen film, ref. 3), not the 1976 article; their new element is the cumulative counting. Crease 2002: first in the readers' poll, «does not have anyone's name attached to it»; May 2003 letters (Steeds; Merli, Pozzi & Missiroli; Tonomura) read only in Physics World's summary. Crease volume and pages from memory. Never «Tonomura copied»",
+      "at": "history"
+    },
+    {
+      "id": "invented-dialogue",
+      "key": "ch11.anecdote.inventedDialogue",
+      "source": "Englert, Scully & Walther, Sci. Am. 271 (6), 86-92 (1994)",
+      "grade": "documented",
+      "note": "p. 87: Bohr and Einstein at the blackboard, called by the authors «an imaginary transcript». A declared legend: the scene is invented, the recoiling-slit debate is told by Bohr in 1949",
+      "at": "verdict",
+      "hypothesis": "einstein"
+    },
+    {
+      "id": "no-kick",
+      "key": "ch11.anecdote.noKick",
+      "source": "Englert, Scully & Walther, Sci. Am. 271 (6), 89-90 (1994); Scully, Englert & Walther, Nature 351, 111-116 (1991)",
+      "grade": "told",
+      "note": "SEW 1991 (metadata only): cavities that record the path of an atom without a kick, «get around Heisenberg's uncertainty relation but not around Bohr's principle of complementarity» (Sci. Am. p. 89, the authors' own account). Storey, Tan, Collett & Walls, Nature 367, 626 (1994) object that some momentum transfer is always there; Durr, Nonn & Rempe, Nature 395, 33 (1998): fringes vanish through correlation with the marker, not a random kick (metadata only). Researcher depth tells the dispute, not a winner",
+      "at": "explore"
+    }
+  ],
+  "history": [
+    {
+      "id": "taylor",
+      "key": "ch11.history.taylor",
+      "source": "Taylor, Proc. Camb. Phil. Soc. 15, 114-115 (1909)",
+      "grade": "documented",
+      "view": "then",
+      "note": "«In no case was there any diminution in the sharpness of the pattern» (p. 115). Taylor gives only an upper limit to the energy of Thomson's units; he never speaks of photons or of one at a time"
+    },
+    {
+      "id": "clauser",
+      "key": "ch11.history.clauser",
+      "source": "Clauser, Phys. Rev. D 9, 853-860 (1974)",
+      "grade": "documented",
+      "view": "then",
+      "note": "abstract only: coincidences among photomultipliers on cascade photons, against semiclassical theories where photoemission probability follows the classical intensity. GRA cite it among the precedents (ref. 3), not as a priority. End page from Crossref, not checked"
+    },
+    {
+      "id": "bologna-tonomura",
+      "key": "ch11.history.bolognaTonomura",
+      "source": "Merli, Missiroli & Pozzi, Am. J. Phys. 44, 306-307 (1976); Tonomura, Endo, Matsuda, Kawasaki & Ezawa, Am. J. Phys. 57, 117-120 (1989)",
+      "grade": "documented",
+      "view": "then",
+      "note": "MMP p. 306: «at low current density, the image is built up from the statistically distributed light flashes of individual electrons»; Tonomura fig. 5. Biprism in both. Before them, Jonsson, Z. Phys. 161, 454-474 (1961) with real slits and many electrons at once (metadata)"
+    },
+    {
+      "id": "englert",
+      "key": "ch11.history.englert",
+      "source": "Englert, Phys. Rev. Lett. 77, 2154-2157 (1996)",
+      "grade": "documented",
+      "view": "then",
+      "note": "abstract only: V^2 + D^2 <= 1; «The derivation of the inequality does not make use of Heisenberg's uncertainty relation in any form». Jaeger, Shimony & Vaidman, PRA 51, 54 (1995), metadata"
+    },
+    {
+      "id": "eraser",
+      "key": "ch11.history.eraser",
+      "source": "Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999)",
+      "grade": "documented",
+      "view": "today",
+      "note": "pp. 3-4, fig. 4: an analyser at +-45 degrees after the interferometer; fringes and anti-fringes shifted by 180 degrees in two subsets; «the essential feature of quantum erasure is not that it destroys the possibly available WW information, but that it sorts the photons into sub-ensembles». The total does not change. Never «erasing the past». Researcher depth only in the game"
+    },
+    {
+      "id": "snapshot",
+      "key": "ch11.history.snapshot",
+      "params": {
+        "people": 33
+      },
+      "source": "Schlosshauer, Kofler & Zeilinger, Stud. Hist. Phil. Mod. Phys. 44, 222-230 (2013)",
+      "grade": "documented",
+      "view": "today",
+      "note": "arXiv 1301.1069 pp. 1-6: Traunkirchen, July 2011, 33 participants, multiple answers allowed; «no consensus on essential questions has been reached» (abstract)"
+    }
+  ],
+  "explore": {
+    "marker": {
+      "start": 0,
+      "min": 0,
+      "max": 90,
+      "unit": "deg"
+    },
+    "source": "Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999); Englert, Phys. Rev. Lett. 77, 2154-2157 (1996)",
+    "grade": "documented",
+    "note": "continuous slider, not a switch: V = |cos phi|, D = |sin phi|, L = (1 + D)/2 (SKE: K = 2L - 1). Qubit engine for the Mach-Zehnder. Quantum eraser only at researcher depth: polarizer at 45 degrees after the interferometer, the total does not change; full oscillations return only in the subsets selected afterwards. No eyes, characters, «hit» sounds or graphics",
+    "challenges": [
+      {
+        "id": "half",
+        "key": "ch11.challenge.half",
+        "type": "visibilityTarget",
+        "visibility": 0.5,
+        "phiDeg": 60,
+        "toleranceDeg": 2,
+        "source": "Englert, Phys. Rev. Lett. 77, 2154-2157 (1996)",
+        "grade": "documented",
+        "note": "cos 60 = 0.5"
+      },
+      {
+        "id": "three-in-four",
+        "key": "ch11.challenge.threeInFour",
+        "type": "guessTarget",
+        "guess": 0.75,
+        "phiDeg": 30,
+        "toleranceDeg": 2,
+        "source": "Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999)",
+        "grade": "documented",
+        "note": "L = 0.75 gives D = 0.5, phi = 30, and V = 0.87 there: much path information, fringes almost full (the surprise of Wootters and Zurek)"
+      },
+      {
+        "id": "dark",
+        "key": "ch11.challenge.dark",
+        "type": "visibilityTarget",
+        "visibility": 0,
+        "phiDeg": 90,
+        "toleranceDeg": 2,
+        "source": "Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999)",
+        "grade": "documented",
+        "note": "V = 0 at phi = 90: the path is fully written in the polarization. Measured V > 4.4 % there"
+      }
+    ]
+  },
+  "then": [
+    {
+      "id": "einstein",
+      "key": "ch11.then.einstein",
+      "hypothesis": "einstein",
+      "source": "Bohr, in Schilpp (ed.), Albert Einstein: Philosopher-Scientist (1949)",
+      "grade": "told"
+    },
+    {
+      "id": "wootters-zurek",
+      "key": "ch11.then.woottersZurek",
+      "hypothesis": "wootters-zurek",
+      "source": "Wootters & Zurek, Phys. Rev. D 19, 473-484 (1979)",
+      "grade": "documented"
+    }
+  ],
+  "openProblem": {
+    "key": "ch11.openProblem",
+    "source": "Schlosshauer, Kofler & Zeilinger, Stud. Hist. Phil. Mod. Phys. 44, 222-230 (2013)",
+    "grade": "documented",
+    "view": "today",
+    "note": "each photon fires one counter only, the theory gives only the probability of which; why that one has no shared answer: the measurement problem, with different interpretations (pp. 1, 4)"
+  },
+  "nextQuestion": {
+    "key": "ch11.nextQuestion",
+    "source": "Schlosshauer, Kofler & Zeilinger, Stud. Hist. Phil. Mod. Phys. 44, 222-230 (2013)",
+    "grade": "documented",
+    "note": "last chapter: an honest open question. Q1 of the poll: irreducible randomness 48 %, fundamental 64 %, only apparent 9 % (p. 2)"
+  },
+  "formulas": [
+    {
+      "id": "einstein",
+      "text": "V = 1",
+      "source": "Bohr, in Schilpp (ed.), Albert Einstein: Philosopher-Scientist (1949)",
+      "grade": "told",
+      "note": "the game's form of Einstein's proposal: the path is read and the fringes stay full"
+    },
+    {
+      "id": "visibility",
+      "text": "V = |cos φ|",
+      "source": "Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999)",
+      "grade": "documented",
+      "note": "pure marker, polarizations at angle phi: V = |<chi1|chi2>|; checked against SKE fig. 2 with phi = 2 theta_HWP"
+    },
+    {
+      "id": "duality",
+      "text": "V² + D² ≤ 1",
+      "source": "Englert, Phys. Rev. Lett. 77, 2154-2157 (1996)",
+      "grade": "documented",
+      "note": "equality for pure states; Greenberger & Yasin 1988 has predictability P, not the same D"
+    },
+    {
+      "id": "alpha",
+      "text": "α = N_c·N₁ / (N_t·N_r)",
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 175 (1986)",
+      "grade": "documented",
+      "note": "eq. 7, classical alpha >= 1; quantum eq. 8 below 1"
+    }
+  ]
+}

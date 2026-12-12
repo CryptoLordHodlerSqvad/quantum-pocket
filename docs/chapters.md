@@ -55,6 +55,10 @@ Busch-Lahti-Werner, PRL 111, 160405 (2013) (verified); Ehrenfest, Ann. Phys. 36,
 - Chapter 5: Stern 1921 (the proposal) added. The two articles in vol. 9 are distinct.
 - Chapter 9: Dirac's prediction of the anti-electron is from **1931**, not 1928; in 1930 Dirac thought the holes
   were protons.
+- Chapter 10: S = 2.697 ± 0.015 is Aspect, Grangier and Roger, PRL 49, 91 (July 1982), with **static**
+  polarizers; the switching experiment (PRL 49, 1804, December) tests a different inequality (−1 ≤ S ≤ 0, 5
+  standard deviations). Bell 1964 is not |S| ≤ 2: that form is CHSH 1969. Freedman and Clauser 1972 measure
+  δ = 0.050 ± 0.008, not S. Of the 2015 tests only Delft gives an S (2.42 ± 0.20).
 - Chapter 11: Taylor used attenuated thermal light and **does not demonstrate** single-photon interference
   (classical statistics): the true single photon is Grangier, Roger and Aspect 1986. Tonomura (and before him
   Merli, Missiroli and Pozzi in Bologna) used an electrostatic biprism, not two slits; the single-electron first
