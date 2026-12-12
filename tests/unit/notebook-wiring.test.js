@@ -13,7 +13,7 @@ test('chapter screen wires the notebook view to the notebook engine', async () =
 
 test('main passes the saved notebook to the chapter screen', async () => {
   const source = await read('../../src/main.js');
-  assert.match(source, /notebook: progress\.notebook/);
+  assert.match(source, /notebook: notebookOf\(progress, CHAPTER\)/);
 });
 
 test('the chapter history no longer lists the anecdotes', async () => {
