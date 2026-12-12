@@ -7,6 +7,7 @@ import { SPEED_OF_LIGHT } from '../engine/constants.js';
 import { uniform } from '../engine/rng.js';
 
 export const TERA = 1e12;
+export const CHART_X_MIN = 400;
 export const CHART_X_MAX = 800;
 
 export function frequencyTHz(wavelength) {
@@ -94,4 +95,12 @@ export function total(chapter) {
   return chapter.experiment.lights.length;
 }
 
-export const kind = Object.freeze({ total, points, curve, judge: judgeChapter });
+export const kind = Object.freeze({
+  total,
+  points,
+  curve,
+  judge: judgeChapter,
+  domain: () => [CHART_X_MIN, CHART_X_MAX],
+  range: (chapter) => [0, chapter.prediction.axis.max],
+  thumbKeys: Object.freeze({ x: 'ch02.thumbX', y: 'ch02.thumbY' }),
+});
