@@ -112,7 +112,7 @@
     "researcher": "The stopping potential is linear in frequency, with slope h/e independent of the metal."
   },
   "ch02.explore.explain": {
-    "explorer": "Change the colour of the light: below the threshold nothing comes out, above it the electrons come out with an energy that grows with the colour. Try another metal too.",
+    "explorer": "Change the colour of the light: below the threshold nothing comes out, above it the electrons come out with an energy that grows towards violet and beyond. Try another metal too.",
     "enthusiast": "Each point is a mercury line. The electrons' maximum energy lies on a straight line: it reaches zero at the threshold frequency, and its slope is Planck's constant. Change the metal and the line shifts, but stays parallel.",
     "researcher": "The graph shows maximum kinetic energy against frequency, without contact potential, as Millikan shifts his line. The slope is h, which in electronvolts is the same number as Millikan's h/e; the intercept, with its sign changed, is the work function, which changes with the metal and also with the age of the surface. The volts actually measured included the contact potential between metal and collector."
   },
