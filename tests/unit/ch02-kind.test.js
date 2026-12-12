@@ -8,6 +8,7 @@ import {
   frequencyTHz,
   kind,
   points,
+  sampleWorkFunction,
   thresholdTHz,
 } from '../../src/chapters/ch02.js';
 import { kindOf } from '../../src/chapters/kinds.js';
@@ -16,7 +17,7 @@ const readJson = async (path) =>
   JSON.parse(await readFile(fileURLToPath(new URL(path, import.meta.url)), 'utf8'));
 
 const chapter = await readJson('../../data/chapters/ch02.json');
-const W = chapter.experiment.workFunction;
+const W = sampleWorkFunction(chapter);
 const RATE = chapter.experiment.rate;
 const SEEDS = Array.from({ length: 200 }, (_, i) => i + 1);
 const CHART_X_MAX = 800;

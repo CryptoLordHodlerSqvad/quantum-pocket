@@ -130,8 +130,6 @@
   },
   "experiment": {
     "metal": "lithium",
-    "workFunction": 2.47,
-    "threshold": 597000000000000.0,
     "lights": [
       {
         "id": "red",

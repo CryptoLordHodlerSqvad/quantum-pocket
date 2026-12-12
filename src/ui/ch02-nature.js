@@ -1,4 +1,4 @@
-import { createChart } from './chart.js';
+import { createChart, niceTicks } from './chart.js';
 import { element } from './chapter-views.js';
 import { kindOf } from '../chapters/kinds.js';
 import { frequencyTHz } from '../chapters/ch02.js';
@@ -12,8 +12,8 @@ const MARK_HALF_SPAN = 20;
 const CROSS = 0.1;
 const CROSS_HALF_X = 12;
 const CROSS_HALF_Y = 0.1;
-const X_TICKS = [400, 500, 600, 700, 800];
-const Y_TICKS = [0, 1, 2, 3];
+const X_TICK = 100;
+const Y_TICK = 1;
 
 export function hasCurve(chapter, formula) {
   return kindOf(chapter).curve(chapter, formula).length > 0;
@@ -42,16 +42,16 @@ function markSegment(chapter, value) {
 export function lightChart({ doc, t, chapter, chosen, ghost }) {
   const kind = kindOf(chapter);
   const lang = doc.documentElement.lang;
-  const label = (value) => formatNumber(lang, value);
+  const x = kind.domain(chapter);
+  const y = kind.range(chapter);
+  const ticks = (from, to, step) =>
+    niceTicks(from, to, step).map((value) => ({ value, label: formatNumber(lang, value) }));
   const chart = createChart({
     doc,
-    x: kind.domain(chapter),
-    y: kind.range(chapter),
+    x,
+    y,
     labels: { x: t('ch02.axisX'), y: t('ch02.axisY') },
-    ticks: {
-      x: X_TICKS.map((value) => ({ value, label: label(value) })),
-      y: Y_TICKS.map((value) => ({ value, label: label(value) })),
-    },
+    ticks: { x: ticks(...x, X_TICK), y: ticks(...y, Y_TICK) },
     height: natureHeight(doc.defaultView?.innerHeight ?? 0),
   });
   const { curve, ghostCurve } = curvesOf(chapter, chosen, ghost);

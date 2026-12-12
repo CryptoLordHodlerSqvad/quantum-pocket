@@ -145,10 +145,10 @@ test('chapter 2 at the researcher depth resumes halfway after a reload', async (
   await expectNoAxeViolations(page);
   await page.tap('#predict-lock');
   await expectStage(page, 'nature');
-  await advance(page, 4600);
+  await advance(page, 3500);
   expect(await screen(page)).toMatchObject({ light: 'green', electrons: 0 });
   await expectNoAxeViolations(page);
-  await advance(page, 4500);
+  await advance(page, 5000);
   await expectStage(page, 'verdict');
   await expect(page.locator('#chapter-gap')).toHaveText(await expectedGapInPage(page, 'researcher'));
   await page.tap('#chapter-action');

@@ -1,4 +1,5 @@
 import { element, button } from './chapter-views.js';
+import { sampleWorkFunction } from '../chapters/ch02.js';
 import {
   stepFor,
   GUESS_DECIMALS,
@@ -12,7 +13,7 @@ export function createEnergyPredict({ doc, t, chapter, depth, onPick }) {
   const step = stepFor(axis, depth);
   const lang = doc.documentElement.lang;
   const wavelength = Math.round(axis.wavelength * 1e9);
-  const workFunction = chapter.experiment.workFunction;
+  const workFunction = sampleWorkFunction(chapter);
   let current = axis.start;
 
   const view = element(doc, 'div', 'predict-axis');

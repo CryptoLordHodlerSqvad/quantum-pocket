@@ -27,9 +27,17 @@ export function lightStream(seed, index) {
   return { at: (i) => uniform(seed, 'physics', i, index) };
 }
 
-function lightPoint(experiment, light, seed, index) {
+export function workFunctionOf(chapter, metal) {
+  return chapter.explore.metals.find((m) => m.id === metal).workFunction;
+}
+
+export function sampleWorkFunction(chapter) {
+  return workFunctionOf(chapter, chapter.experiment.metal);
+}
+
+function lightPoint(experiment, workFunction, light, seed, index) {
   const x = frequencyTHz(light.wavelength);
-  const energy = energyAt(x, experiment.workFunction);
+  const energy = energyAt(x, workFunction);
   const emitted = energy !== null;
   const times = emissionTimes(
     lightStream(seed, index),
@@ -51,14 +59,15 @@ function lightPoint(experiment, light, seed, index) {
 
 export function points(chapter, seed) {
   const { experiment } = chapter;
+  const workFunction = sampleWorkFunction(chapter);
   return Object.freeze(
-    experiment.lights.map((light, index) => lightPoint(experiment, light, seed, index)),
+    experiment.lights.map((light, index) => lightPoint(experiment, workFunction, light, seed, index)),
   );
 }
 
 export function curve(chapter, formula) {
   if (formula !== 'einstein') return [];
-  const { workFunction } = chapter.experiment;
+  const workFunction = sampleWorkFunction(chapter);
   return [
     { x: thresholdTHz(workFunction), y: 0 },
     { x: CHART_X_MAX, y: energyAt(CHART_X_MAX, workFunction) },
@@ -74,7 +83,7 @@ function predictedEnergy(formula, x, workFunction) {
 }
 
 function judgeChapter(chapter, measured, formula) {
-  const { workFunction } = chapter.experiment;
+  const workFunction = sampleWorkFunction(chapter);
   const mismatch = measured.find(
     (point) => point.emitted !== predictsEmission(formula, point.x, workFunction),
   );
@@ -135,19 +144,15 @@ export function interpolateStops(nm) {
   return `#${low.map((c, i) => hexChannel(c + (high[i] - c) * t)).join('')}`;
 }
 
-export function workFunctionOf(chapter, metal) {
-  return chapter.explore.metals.find((m) => m.id === metal).workFunction;
-}
-
 export function wavelengthNm(thz) {
   return SPEED_OF_LIGHT / (thz * TERA) / NANO;
 }
 
 export function challengesDone({ chapter, thz, metal, seen }) {
-  const { explore } = chapter;
-  const threshold = thresholdTHz(workFunctionOf(chapter, 'lithium'));
+  const { explore, experiment } = chapter;
+  const threshold = thresholdTHz(sampleWorkFunction(chapter));
   const satisfied = {
-    threshold: metal === 'lithium' && Math.abs(thz - threshold) <= explore.frequency.step,
+    threshold: metal === experiment.metal && Math.abs(thz - threshold) <= explore.frequency.step,
     sameSlope: seen.size === 2,
   };
   return explore.challenges.filter((c) => satisfied[c.type]).map((c) => c.id);

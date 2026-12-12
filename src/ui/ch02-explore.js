@@ -25,7 +25,7 @@ export function createPhotoExplore({ doc, t, chapter, onChange, depth, sound, st
     : null;
   const strip = createExploreStrip({ doc, t, challenges: explore.challenges });
   let thz = frequency.start;
-  let metal = 'lithium';
+  let metal = chapter.experiment.metal;
   const seen = new Set([metal]);
   let nodes = null;
 

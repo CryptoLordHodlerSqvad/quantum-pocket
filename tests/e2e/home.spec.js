@@ -88,6 +88,28 @@ test('home: finished chapter 1 recommends chapter 2 in the main action', async (
   expectNoConsoleErrors(errors);
 });
 
+test('home: after chapter 1 the main action opens chapter 2 and chapter 1 stays finished', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await seedProgress(page, DONE);
+  await openHome(page);
+  await Promise.all([page.waitForEvent('load'), page.tap('#main-action')]);
+  await page.waitForFunction(() => Boolean(window.__game));
+  await expectStage(page, 'read');
+  expect((await screen(page)).chapter).toBe('ch02');
+  await page.tap('[data-depth="explorer"]');
+  await page.tap('#chapter-action');
+  await expectStage(page, 'hypotheses');
+
+  await page.tap('#chapter-back');
+  await expect.poll(async () => (await screen(page)).screen).toBe('shell');
+  await expect(page.locator('#chapter-entry')).toHaveAttribute('data-status', 'done');
+  await expect(page.locator('#chapter-entry-ch02')).toHaveAttribute('data-status', 'resume');
+  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), PROGRESS_KEY);
+  expect(saved.chapter).toBe('ch02');
+  expect(saved.others.ch01.snapshot.stage).toBe('history');
+  expectNoConsoleErrors(errors);
+});
+
 test('home: finished the chapter card also explores the chapter', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await seedProgress(page, DONE);

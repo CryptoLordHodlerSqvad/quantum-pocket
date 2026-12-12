@@ -5,6 +5,7 @@ import { frequencyTHz, kind, wavelengthNm } from '../../src/chapters/ch02.js';
 import { millikanChart } from '../../src/ui/ch02-explore-chart.js';
 import { createLightRun } from '../../src/ui/ch02-run.js';
 import { useManualTime } from '../../src/ui/chapter-clock.js';
+import { createTranslator } from '../../src/i18n/t.js';
 
 globalThis.requestAnimationFrame ??= () => 0;
 
@@ -78,4 +79,23 @@ test('the live region keeps every line of a frame: the end of one light and the 
     lines.at(-1),
     `ch02.phase.end {"light":"ch02.light.violet {}","count":${violet.times.length}}`,
   );
+});
+
+test('the end of a light reads its count through the real plural keys', () => {
+  for (const [lang, one, other] of [
+    ['en', 'Violet: 1 electron', 'Violet: 9 electrons'],
+    ['it', 'Violet: 1 elettrone', 'Violet: 9 elettroni'],
+  ]) {
+    const dictionary = JSON.parse(readFileSync(new URL(`../../i18n/ch02.${lang}.json`, import.meta.url), 'utf8'));
+    const t = createTranslator({ dictionaries: { [lang]: dictionary }, lang, fallback: lang });
+    assert.equal(t('ch02.phase.end', { params: { light: 'Violet', count: 1 } }), one);
+    assert.equal(t('ch02.phase.end', { params: { light: 'Violet', count: 9 } }), other);
+  }
+});
+
+test('lithium has one work function, read by the nature run, the curve and explore', () => {
+  assert.equal(chapter.experiment.workFunction, undefined);
+  const lithium = chapter.explore.metals.find((metal) => metal.id === chapter.experiment.metal);
+  const violet = kind.points(chapter, 1).find((point) => point.id === 'violet');
+  assert.ok(Math.abs(violet.energy - (violet.x * 1e12 * 6.62607015e-34) / 1.602176634e-19 + lithium.workFunction) < 1e-12);
 });
