@@ -74,13 +74,13 @@
     {
       "id": "classical",
       "key": "ch04.hypothesis.classical",
-      "person": "Joseph Larmor",
-      "year": 1897,
+      "person": "Maxwell, Rutherford",
+      "year": 1911,
       "formula": "larmor",
-      "source": "Larmor, Phil. Mag. 44, 503-512 (1897); Bohr, Phil. Mag. 26, 3-4 (1913)",
+      "source": "Rutherford, Phil. Mag. 21, 669-688 (1911); Bohr, Phil. Mag. 26, 3-4 (1913)",
       "grade": "documented",
       "view": "then",
-      "note": "the hypothesis is Rutherford's nucleus with classical electrodynamics; the spiral fall is stated by Bohr p. 4 («orbits of smaller and smaller dimensions, and with greater and greater frequency»). Larmor gives the power radiated by an accelerated charge. Thomson's atom gave discrete vibrations (Bohr p. 2): continuous holds for the nuclear atom only. Fall time about 1.6e-11 s is today's computation"
+      "note": "the hypothesis is Rutherford's nuclear atom (1911) with Maxwell's classical electrodynamics; neither stated the spiral fall: it is Bohr's argument, pp. 3-4 («orbits of smaller and smaller dimensions, and with greater and greater frequency»), the one he rejects. Larmor's formula (1897, before the nucleus) gives the power radiated by an accelerated charge. Thomson's atom gave discrete vibrations (Bohr p. 2): continuous holds for the nuclear atom only. Fall time about 1.6e-11 s is today's computation"
     },
     {
       "id": "bohr",
@@ -115,7 +115,11 @@
     "axis": {
       "key": "ch04.predict.axis",
       "quantity": "nextBalmerLineNm",
-      "known": [3, 4, 5],
+      "known": [
+        3,
+        4,
+        5
+      ],
       "next": 6,
       "min": 360,
       "max": 440,
@@ -134,9 +138,19 @@
   },
   "experiment": {
     "series": 2,
-    "visibleUpper": [3, 4, 5, 6],
+    "visibleUpper": [
+      3,
+      4,
+      5,
+      6
+    ],
     "angstrom": {
-      "wavelengthsAngstrom": [6562.10, 4860.74, 4340.1, 4101.2],
+      "wavelengthsAngstrom": [
+        6562.1,
+        4860.74,
+        4340.1,
+        4101.2
+      ],
       "source": "Balmer, Ann. Phys. 25, 81 (1885)",
       "grade": "documented",
       "note": "Angstrom's values as Balmer quotes them, in air, units 1e-7 mm; formula values 6562.08, 4860.8, 4340, 4101.3; Balmer's fundamental number h = 3645.6e-7 mm, p. 80"
@@ -149,8 +163,8 @@
       "note": "wave numbers per cm in air (Angstrom, 760 mm and 16 C), eq. 1; today R_H = 109677.58 per cm in vacuum: never compared without saying so"
     },
     "bohrConstant": {
-      "computed": 3.1e15,
-      "observed": 3.29e15,
+      "computed": 3100000000000000.0,
+      "observed": 3290000000000000.0,
       "source": "Bohr, Phil. Mag. 26, 9 (1913)",
       "grade": "documented",
       "note": "2 pi^2 m e^4 / h^3 with e = 4.7e-10, e/m = 5.31e17, h = 6.5e-27; recomputed 3.104e15 s^-1; today c R_H = 3.288e15 Hz; «inside the uncertainty due to experimental errors in the constants»"
