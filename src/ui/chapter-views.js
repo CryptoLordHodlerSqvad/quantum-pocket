@@ -1,7 +1,10 @@
 import { lawCurve } from '../chapters/ch01.js';
+import { evenGrid } from '../chapters/spectrum.js';
 import { moreButton } from './more.js';
 import { stepFor, createAxisPredict } from './predict-axis.js';
 import { thumbChart, unknownThumb } from './thumbs.js';
+
+const THUMB_SAMPLES = 64;
 
 export function element(doc, tag, id, className) {
   const node = doc.createElement(tag);
@@ -74,7 +77,8 @@ function curveThumb(doc, t, chapter, hypothesis, points = []) {
   const { experiment } = chapter;
   const temperatures = experiment.temperatures;
   const chart = thumbChart(doc, t, temperatures);
-  chart.setCurve(hypothesis.id, curveData(experiment, hypothesis.formula, temperatures), 'curve-hypothesis');
+  const grid = evenGrid(temperatures[0], temperatures.at(-1), THUMB_SAMPLES);
+  chart.setCurve(hypothesis.id, curveData(experiment, hypothesis.formula, grid), 'curve-hypothesis');
   for (const point of points) {
     chart.addPoint({ x: point.temperature, y: point.value, sigma: point.sigma });
   }
