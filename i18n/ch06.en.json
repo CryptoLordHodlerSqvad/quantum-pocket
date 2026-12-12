@@ -3,7 +3,7 @@
   "ch06.intro": {
     "explorer": "X-rays against a block of graphite. Those coming out sideways are a little \"softer\" than those going in. For the wave theory they should be identical. Compton wants to know why.",
     "enthusiast": "For years it has been known that X-rays scattered by a light material come out more penetrable, \"softer\", than those arriving. In Thomson's theory an electron hit by a wave vibrates and sends back a wave of the same length. Compton, in Saint Louis, first thinks of fluorescence. Then he measures the wavelength of the scattered rays with a crystal spectrometer.",
-    "researcher": "X-rays scattered by light elements turn out more easily absorbed than the primary beam, and the difference grows with the angle. In Thomson's theory the free electron, driven by the wave, radiates at the same frequency: no shift. In 1921 Compton had read the softer rays as fluorescence. In 1923 he changes course: he treats each X-ray quantum as something that gives energy and momentum to a single electron, and tests the prediction by measuring the wavelength with a Bragg spectrometer on a calcite crystal."
+    "researcher": "X-rays scattered by light elements turn out more easily absorbed than the primary beam, and the difference grows with the angle. In Thomson's theory the free electron, driven by the wave, radiates at the same frequency: no shift. In 1921 Compton had read the softer rays as fluorescence. At the end of 1922 he changes course: he treats each X-ray quantum as something that gives energy and momentum to a single electron, and tests the prediction by measuring the wavelength with a Bragg spectrometer on a calcite crystal."
   },
   "ch06.problem": "Does an X-ray scattered by an electron change wavelength?",
   "ch06.instrument.tube": "Molybdenum X-ray tube",
@@ -14,7 +14,7 @@
   "ch06.hint.sodium": {
     "explorer": "The shift is always tiny. On the yellow light of sodium it would never show. You need X-rays, with a minute wavelength.",
     "enthusiast": "Compton's shift always has the same size, whatever the light. On visible light it is one part in hundreds of thousands: invisible. On X-rays, with wavelengths thousands of times shorter, it becomes a few per cent.",
-    "researcher": "The shift depends only on the angle, not on the starting wavelength. Compton notes that it goes from a few per cent for ordinary X-rays to more than double for gamma rays. On the yellow sodium line it would be a few millionths, below any resolution; and a calcite crystal does not Bragg-reflect visible light."
+    "researcher": "The shift depends only on the angle, not on the starting wavelength. Compton notes that it goes from a few per cent for ordinary X-rays to more than double for gamma rays. On the yellow sodium line it would be a few millionths, comparable to the width of the line itself; and a calcite crystal does not Bragg-reflect visible light."
   },
   "ch06.hint.prism": {
     "explorer": "Glass does not bend X-rays: they go almost straight through. To separate them by wavelength you need a crystal.",
@@ -50,7 +50,7 @@
     "researcher": "Compton estimates the scattered intensity at about {fraction} times weaker than the primary: with the ionization chamber the signal is minimal, and the points of his curves are, he writes, \"a little erratic\". The shapes of the peaks stay clear."
   },
   "ch06.anecdote.fluorescence": {
-    "explorer": "Two years earlier Compton thought the softer rays were fluorescence of the graphite. In 1923 he changes his mind.",
+    "explorer": "Two years earlier Compton thought the softer rays were fluorescence of the graphite. At the end of 1922 he changes his mind.",
     "enthusiast": "In 1921 Compton had explained the softer scattered rays as fluorescence: the material emitting rays of its own. In 1923, in a footnote, he writes that the new considerations point the other way.",
     "researcher": "In 1921, in the Philosophical Magazine, Compton had ascribed the softer secondary radiation to a fluorescence of the scatterer. In the 1923 paper, in a footnote, he writes that the new considerations point to another explanation: the shift is in the scattering itself, not in an emission of the material's own."
   },
@@ -71,7 +71,7 @@
   },
   "ch06.anecdote.cloudChamber": {
     "explorer": "Compton and Simon take almost {photos} photographs of a cloud chamber to see the recoiling electron and where the scattered ray goes.",
-    "enthusiast": "In a cloud chamber Compton and Simon look for the recoil electron and the track left by the scattered quantum. In almost {photos} photographs they find {pairs} useful pairs; in {right} the direction is the one the collision predicts, four times more than chance.",
+    "enthusiast": "In a cloud chamber Compton and Simon look for the recoil electron and for the electron that the scattered quantum frees further on. In almost {photos} photographs they find {pairs} useful pairs; in {right} the direction is the one the collision predicts, four times more than chance.",
     "researcher": "Compton and Simon take almost {photos} stereoscopic photographs of a cloud chamber, lit by exploding tungsten wires. In the last series they find {pairs} cases with a recoil track and the track of an electron freed by the scattered quantum; in {right} cases the direction falls within twenty degrees of the one predicted for the single collision, about four times what chance would give."
   },
   "ch06.anecdote.marks": {
@@ -100,9 +100,9 @@
     "researcher": "The modified peak is shifted to longer wavelengths, by an amount growing with the angle and independent of the target. Thomson scattering on an electron at rest keeps the frequency; the shift calls for a collision in which the electron carries away energy and momentum."
   },
   "ch06.wonder": {
-    "explorer": "The scattered ray has moved. Turn the detector: the larger the angle, the more it moves. Light hits an electron like a ball.",
+    "explorer": "The scattered peak has moved. Turn the detector: the larger the angle, the more it moves. Each light quantum hits an electron like a ball.",
     "enthusiast": "The scattered peak is not where the incoming one was. Turning the detector the shift grows with the angle, and changing the target it stays the same. A quantum of light carries momentum and gives it up in a collision with a single electron.",
-    "researcher": "The shift depends only on the angle and on h, m, c: at ninety degrees it equals the Compton wavelength of the electron, a little over two picometres, whatever the light target. It is the first experiment in which the light quantum behaves as a carrier of momentum in a single collision: after 1923 Einstein's hypothesis of 1905 becomes hard to reject."
+    "researcher": "The shift depends only on the angle and on h, m, c: at ninety degrees it equals the Compton wavelength of the electron, a little over two picometres, whatever the light target. It is the first experiment in which the light quantum behaves as a carrier of momentum in a single collision: after 1923 Einstein's quantum, proposed in 1905 for energy and given momentum later, becomes hard to reject."
   },
   "ch06.unshifted": {
     "explorer": "Part of the rays stays where it was. Seen from today: if the electron is tightly bound to its atom, the whole atom recoils, much heavier, and the shift becomes too small to see.",
@@ -127,7 +127,7 @@
   },
   "ch06.ladder.askBy": "Compton, 1923",
   "ch06.depthSample": {
-    "explorer": "An X-ray bouncing off an electron comes back a little longer.",
+    "explorer": "An X-ray bouncing off an electron comes away a little longer.",
     "enthusiast": "The scattered X-ray has a longer wavelength, the more so the larger the angle.",
     "researcher": "The Compton shift depends only on the angle and on the Compton wavelength of the electron."
   },
@@ -150,6 +150,6 @@
   "ch06.explore.target.silver": "Silver",
   "ch06.explore.target.lead": "Lead",
   "ch06.challenge.rightAngle": "Find the angle where the shift equals Compton's length.",
-  "ch06.challenge.double": "Find the angle where the shift doubles.",
+  "ch06.challenge.double": "Find the angle where the shift is twice that at ninety degrees.",
   "ch06.challenge.heavy": "Find a target where the unshifted line wins."
 }
