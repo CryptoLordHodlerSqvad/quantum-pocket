@@ -165,5 +165,9 @@
   "ch02.explore.valueText": "{value} THz, {wavelength} nm",
   "ch02.explore.emits": "{metal}: electrons up to {energy} eV",
   "ch02.explore.none": "{metal}: no electrons",
-  "ch02.explore.invisible": "Ultraviolet: invisible light"
+  "ch02.explore.invisible": "Ultraviolet: invisible light",
+  "ch02.thumbX": "Frequency",
+  "ch02.thumbY": "Energy",
+  "ch02.explore.lower": "Lower frequency",
+  "ch02.explore.higher": "Higher frequency"
 }

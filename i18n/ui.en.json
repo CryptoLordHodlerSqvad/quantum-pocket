@@ -142,7 +142,7 @@
   "explore.colourLimit": "Ideal black body: calculated colour, approximated for the screen.",
   "explore.challengeOf": "Challenge {n} of {total}: {text}",
   "explore.challengeDone": "Done: {text}",
-  "explore.challengesAll": "All three challenges done",
+  "explore.challengesAll": "All challenges done",
   "explore.slider": "Temperature",
   "explore.atMark": "{value}. Reference: {mark}",
   "timeline.new": "{total} stages",
