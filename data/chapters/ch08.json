@@ -1,0 +1,381 @@
+{
+  "id": "ch08",
+  "year": 1926,
+  "engine": "orbital",
+  "title": {
+    "key": "ch08.title",
+    "source": "Schrödinger, Ann. Phys. 79, 361-376 (1926); Born, Z. Phys. 37, 863-867 (1926)",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch08.intro",
+    "source": "Schrödinger, Ann. Phys. 79, 361-376 (1926); Schrödinger, Ann. Phys. 81, 109-139 (1926); Born, Z. Phys. 37, 863-867 (1926)",
+    "grade": "documented",
+    "view": "then",
+    "note": "79 received 27 January 1926, Zurich, p. 376; Bohr's levels recovered without quantum rules, p. 371; 81 received 21 June 1926, p. 139; Born received 25 June 1926 (Delphenich translation p. 1). Born's paper is about collisions, not positions in the atom"
+  },
+  "problem": {
+    "key": "ch08.problem",
+    "source": "Schrödinger, Ann. Phys. 81, 134-139 (1926); Born, Z. Phys. 37, 863-867 (1926)",
+    "grade": "documented",
+    "view": "then",
+    "note": "what the wave function means: Schrödinger reads psi psi-bar as electric charge density (81, 134-135); Born reads Phi as determining a probability (37, 865-866)"
+  },
+  "instruments": [
+    {
+      "id": "many-atoms",
+      "slot": "source",
+      "key": "ch08.instrument.manyAtoms",
+      "right": true,
+      "source": "Schrödinger, Ann. Phys. 79, 371 (1926)",
+      "grade": "documented",
+      "note": "hydrogen atoms all prepared in the same stationary state; each position measurement uses a different atom. Ideal modern experiment, not of 1926 (see experiment.note)"
+    },
+    {
+      "id": "one-atom",
+      "slot": "source",
+      "key": "ch08.instrument.oneAtom",
+      "right": false,
+      "hint": "ch08.hint.oneAtom",
+      "source": "Schrödinger, Ann. Phys. 79, 371 (1926)",
+      "grade": "documented",
+      "note": "after a position measurement the atom is no longer in the 1s state: measuring the same atom again does not sample the same state. Reviewer's statement of standard physics, not attributed to a 1926 text"
+    },
+    {
+      "id": "position-detector",
+      "slot": "detector",
+      "key": "ch08.instrument.positionDetector",
+      "right": true,
+      "source": "Lohmann & Weigold, Phys. Lett. A 86, 139-141 (1981); Stodolna et al., Phys. Rev. Lett. 110, 213001 (2013)",
+      "grade": "documented",
+      "note": "ideal detector: one point per atom. No experiment measures the electron position in hydrogen atom by atom to the picometre; Lohmann and Weigold measured the 1s momentum distribution, (e,2e), metadata only; Stodolna et al. imaged nodes of excited Stark states, abstract read"
+    },
+    {
+      "id": "tracking-camera",
+      "slot": "detector",
+      "key": "ch08.instrument.trackingCamera",
+      "right": false,
+      "hint": "ch08.hint.trackingCamera",
+      "source": "Schrödinger, Ann. Phys. 79, 371 (1926)",
+      "grade": "documented",
+      "note": "a stationary state has no trajectory to film; the points are outcomes on different atoms, never stages of a path (design.md, chapter 8 risks)"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "ring",
+      "key": "ch08.hypothesis.ring",
+      "person": "Niels Bohr",
+      "year": 1913,
+      "formula": "bohr-radius",
+      "source": "Bohr, Phil. Mag. 26, 5 (1913)",
+      "grade": "documented",
+      "view": "then",
+      "note": "circular orbit of radius a for tau = 1, eq. (3) gives 2a; every measurement at 52.9 pm, none beyond. Bohr-Sommerfeld keeps the same circle for 1s (k = 1), angular momentum h/2pi against Schrödinger's zero (79, 371, n = 0)"
+    },
+    {
+      "id": "charge",
+      "key": "ch08.hypothesis.charge",
+      "person": "Erwin Schrödinger",
+      "year": 1926,
+      "formula": "charge-density",
+      "source": "Schrödinger, Ann. Phys. 81, 134-139 (1926)",
+      "grade": "documented",
+      "view": "then",
+      "note": "section 7: electric density from psi psi-bar, p. 134; «höchst realen ... Fluktuationen der elektrischen Raumdichte», p. 135; one eigenfunction: static charge, the ground state does not radiate, «verblüffend einfache Lösung», pp. 138-139. For him no points: 68 % is the fraction of charge beyond 53 pm, not 68 electrons out of 100"
+    },
+    {
+      "id": "dots",
+      "key": "ch08.hypothesis.dots",
+      "person": "Max Born, Wolfgang Pauli",
+      "year": 1926,
+      "formula": "position-probability",
+      "source": "Born, Z. Phys. 37, 863-867 (1926); Pauli, Z. Phys. 41, 83 (1927)",
+      "grade": "documented",
+      "view": "then",
+      "note": "Born writes of collisions: Phi_nm «determines» the probability of a deflection, the square in a note added in proof (read in Delphenich's English translation, German original not read). The probability density of position is Pauli's: letter to Heisenberg 19 October 1926 and note 1 p. 83 of Z. Phys. 41 (read only as quoted in Neumaier, arXiv:2502.08545). Whole electrons arrive one at a time; the average equals the charge fraction of the other card"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "ring",
+        "key": "ch08.choice.ring",
+        "hypothesis": "ring"
+      },
+      {
+        "id": "smear",
+        "key": "ch08.choice.smear",
+        "hypothesis": "charge"
+      },
+      {
+        "id": "dots",
+        "key": "ch08.choice.dots",
+        "hypothesis": "dots"
+      },
+      {
+        "id": "unknown",
+        "key": "ch08.choice.unknown",
+        "hypothesis": null
+      }
+    ],
+    "axis": {
+      "key": "ch08.predict.axis",
+      "quantity": "beyondBohrRadiusPer100",
+      "min": 0,
+      "max": 100,
+      "start": 50,
+      "steps": {
+        "enthusiast": 5,
+        "researcher": 1
+      },
+      "params": {
+        "count": 100,
+        "radius": 53
+      },
+      "source": "Engine hydrogen.js and golden.json ground_probability_beyond_a0: P(r > a0) = 5 exp(-2) = 0.6767, so 68 out of 100; beyond exactly 53 pm 0.6761 (reduced mass), 0.6758 (infinite mass), still 68. Bohr's circle gives 0 beyond. Values checked by Ymir, 12/12/2026"
+    }
+  },
+  "experiment": {
+    "orbitals": [
+      {
+        "id": "1s",
+        "n": 1,
+        "l": 0,
+        "m": 0
+      },
+      {
+        "id": "2s",
+        "n": 2,
+        "l": 0,
+        "m": 0
+      }
+    ],
+    "points": {
+      "min": 150000,
+      "max": 400000
+    },
+    "bohrRadiusPm": 52.9177,
+    "beyondFraction": 0.6767,
+    "node2sPm": 105.89,
+    "inside2sNodeFraction": 0.0527,
+    "source": "Schrödinger, Ann. Phys. 79, 361-376 (1926)",
+    "grade": "documented",
+    "note": "engine with today's constants (CODATA); node 2s at 2a: 105.893 pm reduced mass, 105.835 infinite mass (golden.json). Most probable radius 52.92 and mean radius 79.4 in golden.json are at infinite mass (52.95 and 79.42 with reduced mass): say which. Only 5.3 % of 2s points fall inside the node: about 5 in 100, the shell needs hundreds of points. The density vanishes at the node sphere: say «the points thin out and vanish near 106 pm», never «no point ever lands» as if a surface could be hit. Position measurement atom by atom is an ideal modern experiment. The colour by sign of psi in the lab is not a measured result: the global sign is a convention"
+  },
+  "anecdotes": [
+    {
+      "id": "arosa",
+      "key": "ch08.anecdote.arosa",
+      "params": {
+        "letterDay": 27,
+        "receivedDay": 27
+      },
+      "source": "Schrödinger, Ann. Phys. 79, 376 (1926); Suslov, arXiv:2601.05337",
+      "grade": "documented",
+      "note": "letter from Arosa to Wien, 27 December 1925, only as a dating element (Suslov; von Meyenn 2011, doc. 037, pp. 162-165, not read): the card does not quote it. Paper received 27 January 1926. Arosa companion: out",
+      "at": "read"
+    },
+    {
+      "id": "debye",
+      "key": "ch08.anecdote.debye",
+      "source": "Bloch, Physics Today 29(12), 23-24 (1976)",
+      "grade": "told",
+      "translation": true,
+      "note": "Bloch recalls Debye finding de Broglie's way of talking «rather childish» and Schrödinger's later «My colleague Debye suggested that one should have a wave equation; well, I have found one!»; Bloch warns he does not give exact words; Debye later did not remember",
+      "at": "read"
+    },
+    {
+      "id": "string",
+      "key": "ch08.anecdote.string",
+      "source": "Schrödinger, Ann. Phys. 79, 361 and 371 (1926)",
+      "grade": "documented",
+      "translation": true,
+      "note": "«wie etwa die Ganzzahligkeit der Knotenzahl einer schwingenden Saite», p. 361; the radial quantum number «bestimmt genau die Zahl der Knotenkugeln», p. 371 (his l is today's n, his n today's l)",
+      "at": "explore"
+    },
+    {
+      "id": "footnote",
+      "key": "ch08.anecdote.footnote",
+      "source": "Born, Z. Phys. 37, 863-867 (1926)",
+      "grade": "documented",
+      "translation": true,
+      "note": "in the text Phi_nm «determines» the probability; a note added in proof says it is proportional to the square. Read in Delphenich's English translation; the German original is not read, so the card paraphrases and never quotes it word for word",
+      "at": "verdict",
+      "hypothesis": "dots"
+    },
+    {
+      "id": "four-days",
+      "key": "ch08.anecdote.fourDays",
+      "params": {
+        "charge": 21,
+        "probability": 25
+      },
+      "source": "Schrödinger, Ann. Phys. 81, 139 (1926); Born, Z. Phys. 37, 863 (1926)",
+      "grade": "documented",
+      "note": "Schrödinger IV received 21 June 1926 (charge density), Born 25 June 1926 (probability)",
+      "at": "history"
+    },
+    {
+      "id": "boat",
+      "key": "ch08.anecdote.boat",
+      "source": "Bloch, Physics Today 29(12), 24 (1976)",
+      "grade": "told",
+      "translation": true,
+      "note": "summer 1926, boat trip on the lake of Zurich; Hückel's verse «Gar Manches rechnet Erwin schon / Mit seiner Wellenfunktion. / Nur wissen möcht' man gerne wohl / Was man sich dabei vorstell'n soll.»",
+      "at": "history"
+    }
+  ],
+  "history": [
+    {
+      "id": "equation",
+      "key": "ch08.history.equation",
+      "source": "Schrödinger, Ann. Phys. 79, 361-376 (1926)",
+      "grade": "documented",
+      "view": "then",
+      "note": "received 27 January 1926; eq. (5) p. 362; Bohr's levels eq. (19') p. 371; debt to de Broglie pp. 372-373; real psi in this part, normalisation added in proof 28 February, p. 376"
+    },
+    {
+      "id": "born-rule",
+      "key": "ch08.history.bornRule",
+      "source": "Born, Z. Phys. 37, 863-867 (1926); Born, Z. Phys. 38, 803-827 (1926); Pauli, Z. Phys. 41, 83 (1927)",
+      "grade": "documented",
+      "view": "then",
+      "note": "collisions: «I myself tend to abandon determinism in the atomic world» (translation, p. 3); position density from Pauli, October 1926, via secondary source"
+    },
+    {
+      "id": "nobel",
+      "key": "ch08.history.nobel",
+      "source": "nobelprize.org, Nobel Prize in Physics 1933 and 1954",
+      "grade": "documented",
+      "note": "1933 Schrödinger and Dirac «for the discovery of new productive forms of atomic theory»; 1954 Born, half with Bothe, «for his fundamental research in quantum mechanics, especially for his statistical interpretation of the wavefunction» (read in extracts of the official page)"
+    },
+    {
+      "id": "cat",
+      "key": "ch08.history.cat",
+      "source": "Schrödinger, Naturwiss. 23, 807-812, 823-828, 844-849 (1935)",
+      "grade": "documented",
+      "view": "then",
+      "translation": true,
+      "note": "«Man kann auch ganz burleske Fälle konstruieren», p. 812: a criticism of taking the smeared model as reality, not an illustration; «Wolke negativer Elektrizität» as a convenient picture, p. 811; «Verschränkung», p. 827. English «entanglement» in Proc. Camb. Phil. Soc. 31, 555 (1935), metadata only. Bridge to chapter 10"
+    }
+  ],
+  "explore": {
+    "orbitals": {
+      "maxN": 4
+    },
+    "source": "Schrödinger, Ann. Phys. 79, 371 (1926)",
+    "grade": "documented",
+    "note": "the existing orbital lab (src/ui/lab.js, orbital.worker.js) with real orbitals; nodes counted as in Schrödinger's «Knotenkugeln», radial nodes n - l - 1 (golden.json radial_nodes)",
+    "challenges": [
+      {
+        "id": "empty-shell",
+        "key": "ch08.challenge.emptyShell",
+        "type": "orbital",
+        "n": 2,
+        "l": 0,
+        "source": "Schrödinger, Ann. Phys. 79, 371 (1926)",
+        "grade": "documented",
+        "note": "one node sphere at 2a, 105.89 pm"
+      },
+      {
+        "id": "two-nodes",
+        "key": "ch08.challenge.twoNodes",
+        "type": "radialNodes",
+        "count": 2,
+        "source": "Schrödinger, Ann. Phys. 79, 371 (1926)",
+        "grade": "documented",
+        "note": "3s (n = 3, l = 0) and 4p have two radial nodes (golden.json radial_nodes)"
+      },
+      {
+        "id": "not-round",
+        "key": "ch08.challenge.notRound",
+        "type": "minL",
+        "l": 1,
+        "source": "Schrödinger, Ann. Phys. 79, 371 (1926)",
+        "grade": "documented",
+        "note": "l > 0: the cloud is no longer spherical"
+      }
+    ]
+  },
+  "then": [
+    {
+      "id": "ring",
+      "key": "ch08.then.ring",
+      "hypothesis": "ring",
+      "source": "Bohr, Phil. Mag. 26, 5 (1913)",
+      "grade": "documented"
+    },
+    {
+      "id": "charge",
+      "key": "ch08.then.charge",
+      "hypothesis": "charge",
+      "source": "Schrödinger, Ann. Phys. 81, 134-139 (1926)",
+      "grade": "documented"
+    },
+    {
+      "id": "dots",
+      "key": "ch08.then.dots",
+      "hypothesis": "dots",
+      "source": "Born, Z. Phys. 37, 863-867 (1926)",
+      "grade": "documented"
+    }
+  ],
+  "modern": {
+    "key": "ch08.modern",
+    "source": "Lohmann & Weigold, Phys. Lett. A 86, 139-141 (1981); Stodolna et al., Phys. Rev. Lett. 110, 213001 (2013)",
+    "grade": "documented",
+    "view": "today",
+    "note": "the lab is an ideal experiment; real ones measure the 1s momentum distribution or the nodes of excited Stark states"
+  },
+  "colour": {
+    "key": "ch08.colour",
+    "source": "Schrödinger, Ann. Phys. 79, 362 (1926)",
+    "grade": "documented",
+    "view": "today",
+    "note": "the lab colours points by the sign of psi computed there: a label of the theory, not a measured result; psi and -psi are the same state"
+  },
+  "openProblem": {
+    "key": "ch08.openProblem",
+    "source": "Schrödinger, Ann. Phys. 79, 361 and 372 (1926); Schrödinger, Ann. Phys. 81, 134 (1926)",
+    "grade": "documented",
+    "view": "then",
+    "note": "the equation is non-relativistic and unperturbed, 79, 361; the relativistic Kepler problem gives «halbzahlige Teilquanten», 79, 372; he leaves the «noch unvollkommene relativistisch-magnetische Fassung», 81, 134. The story of a first relativistic attempt in the notebooks is later recollection, not used"
+  },
+  "nextQuestion": {
+    "key": "ch08.nextQuestion",
+    "source": "Dirac, Proc. R. Soc. A 117, 610-624 (1928)",
+    "grade": "documented",
+    "note": "metadata only; the chain of negative energies is told in chapter 9"
+  },
+  "formulas": [
+    {
+      "id": "bohr-radius",
+      "text": "2a = τ²h² / (2π²meE)",
+      "source": "Bohr, Phil. Mag. 26, 5 (1913)",
+      "grade": "documented",
+      "note": "eq. (3); for hydrogen E = e and tau = 1: a = 52.9 pm"
+    },
+    {
+      "id": "charge-density",
+      "text": "ρ ∝ ψψ̄",
+      "source": "Schrödinger, Ann. Phys. 81, 134-135 (1926)",
+      "grade": "documented",
+      "note": "electric density from psi times its complex conjugate, section 7"
+    },
+    {
+      "id": "position-probability",
+      "text": "|ψ(q₁…q_f)|² dq₁…dq_f",
+      "source": "Pauli, Z. Phys. 41, 83 (1927)",
+      "grade": "documented",
+      "note": "the probability that the coordinates lie in dq; read only as quoted in Neumaier, arXiv:2502.08545"
+    },
+    {
+      "id": "schrodinger",
+      "text": "Δψ + (2m/K²)(E + e²/r)ψ = 0",
+      "source": "Schrödinger, Ann. Phys. 79, 362 (1926)",
+      "grade": "documented",
+      "note": "eq. (5), K = h/2pi eq. (20) p. 371; real psi; m the electron mass, not the reduced mass"
+    }
+  ]
+}
