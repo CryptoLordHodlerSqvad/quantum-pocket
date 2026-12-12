@@ -7,6 +7,10 @@ function assertPositive(values) {
   }
 }
 
+function assertIndex(i) {
+  if (!Number.isSafeInteger(i) || i < 0) throw new RangeError(`i must be a non-negative safe integer, got ${i}`);
+}
+
 /**
  * Non-relativistic de Broglie wavelength of an electron accelerated through the voltage: h / sqrt(2 m e V).
  * @param {number} voltage accelerating potential in volts, > 0
@@ -74,4 +78,59 @@ export function collectorCurve(colatitude, voltage, model) {
   const envelope = Math.exp(-((voltage - model.centerVoltage) ** 2) / (2 * model.sigmaVoltage ** 2));
   const shape = Math.exp(-((colatitude - peakAngle) ** 2) / (2 * (model.peakWidth * FWHM_TO_SIGMA) ** 2));
   return background + (model.peakToBackground - 1) * Math.cos(peakAngle) * envelope * shape;
+}
+
+export const REDUCED_PLANCK = PLANCK_CONSTANT / (2 * Math.PI);
+
+/**
+ * Momentum spread of a minimum-uncertainty Gaussian: sigma_p = hbar / (2 sigma_x) (Kennard 1927).
+ * @param {number} sigmaX standard deviation of |psi|^2 in space, metres, > 0
+ * @returns {number} kg m/s
+ */
+export function momentumSpread(sigmaX) {
+  assertPositive({ sigmaX });
+  return REDUCED_PLANCK / (2 * sigmaX);
+}
+
+/**
+ * Angular spread of the beam behind a Gaussian slit: sigma_theta = lambda / (4 pi sigma_x).
+ * @param {number} wavelength metres, > 0
+ * @param {number} sigmaX standard deviation of |psi|^2 in space, metres, > 0
+ * @returns {number} radians
+ */
+export function angularSpread(wavelength, sigmaX) {
+  assertPositive({ wavelength, sigmaX });
+  return wavelength / (4 * Math.PI * sigmaX);
+}
+
+/**
+ * First minimum of a sharp-edged slit: sin theta = lambda / width.
+ * @param {number} wavelength metres, > 0
+ * @param {number} width slit width in metres, > 0
+ * @returns {number | null} radians, or null when the wavelength exceeds the width (no minimum)
+ */
+export function slitFirstMinimum(wavelength, width) {
+  assertPositive({ wavelength, width });
+  const ratio = wavelength / width;
+  return ratio > 1 ? null : Math.asin(ratio);
+}
+
+/**
+ * Screen position of one electron behind a Gaussian slit: a Box-Muller normal draw of angle sigmaTheta,
+ * projected at screenDistance. One event i of the stream, two draws.
+ * @param {{ event(i: number): { next(): number } }} stream uniform draws in [0, 1)
+ * @param {number} i event index, a non-negative safe integer
+ * @param {{ sigmaTheta: number, screenDistance: number }} screen angular spread in radians, distance in metres
+ * @returns {number | null} metres from the axis, or null when the electron misses the screen
+ */
+export function gaussianSlitHit(stream, i, { sigmaTheta, screenDistance }) {
+  assertPositive({ sigmaTheta, screenDistance });
+  assertIndex(i);
+  const e = stream.event(i);
+  const u1 = e.next();
+  const u2 = e.next();
+  const z = Math.sqrt(-2 * Math.log1p(-u1)) * Math.cos(2 * Math.PI * u2);
+  const angle = sigmaTheta * z;
+  if (Math.abs(angle) >= Math.PI / 2) return null;
+  return screenDistance * Math.tan(angle);
 }
