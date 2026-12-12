@@ -47,7 +47,7 @@ layers:
         label: Introduzione
         runtime: telefono
         status: planned
-        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json. #194: testata in tre righe fisse, ogni tappa riparte dall'alto, azione in una fascia fissa in basso. #37: anno a timbro sopra l'intro, una volta per apertura."
+        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json. #194: testata in tre righe fisse, ogni tappa riparte dall'alto, azione in una fascia fissa in basso. #269: fuoco sempre sopra la fascia. #37: anno a timbro sopra l'intro, una volta per apertura."
         files:
           - { path: src/ui/chapter-screen.js, optional: true }
           - { path: src/ui/details/details.js, optional: true }
@@ -446,7 +446,7 @@ layers:
         label: Check veloce
         runtime: server
         status: active
-        description: "#3. scripts/check.sh --fast: node --test su tests/unit e le guardie (engine puro, file di codice oltre 200 righe, frasi fuori da i18n), ognuna con un test negativo. È il check della squad (commands.check). --full aggiunge Playwright."
+        description: "#3. scripts/check.sh --fast: node --test su tests/unit e le guardie (engine puro, file di codice oltre 200 righe, frasi fuori da i18n), ognuna con un test negativo. #269: peso della build sotto 1,5 MB compressa con gzip come la serve Pages, con la quota di vendor, moduli, dati e i18n. È il check della squad (commands.check). --full aggiunge Playwright."
         files:
           - { path: scripts/check.sh, optional: true }
       - id: e2e
@@ -454,7 +454,7 @@ layers:
         label: E2E telefono
         runtime: server
         status: active
-        description: "#5. Playwright su WebKit (iPhone) e Chromium (Pixel), tocco, it e en, server statico avviato e fermato dal check. Sentinella webgl2 non nulla su entrambi in Actions; aiuti axe wcag2aa, frame fermo (settledFrame: fermo per 300 ms e per tre fotogrammi del browser, così un primo disegno lento sotto carico non lo inganna), zero errori in console, comandi da 44 px, riflusso a 320 px, testo al 200%."
+        description: "#5. Playwright su WebKit (iPhone) e Chromium (Pixel), tocco, it e en, server statico dal check. Sentinella webgl2, axe wcag2aa, frame fermo (settledFrame), zero errori in console, comandi da 44 px, riflusso a 320 px. #269: testo al 200% su ogni tappa a 360×640 senza testo tagliato o sovrapposto; giro col Tab per tappa, fuoco mai sotto la fascia (WCAG 2.4.11)."
         files:
           - { path: playwright.config.js, optional: true }
       - id: giri-capitolo

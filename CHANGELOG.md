@@ -17,6 +17,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Chapter with text at 200%: the Notebook button wraps under Back instead of being cut at the right edge, and the two prediction bars widen and wrap their labels instead of overlapping; keyboard and screen reader focus no longer stops under the bottom action button, because the chapter's scroll padding follows the button's measured height. New checks: e2e for every chapter stage at 360 and 320 px with text at 200% and for focus above the action band, and a unit guard that keeps the build under 1.5 MB as served (gzip; today 0.54 MB, three.js 79% of it) (#269).
 - E2E: the still-bench check waits for three browser frames before it trusts a frame count, so a slow first frame under load no longer fails it (#36).
 - After "Play again" the phone's Back from the first stage returns to the home, instead of walking back through the run just finished (#256).
 - Axis prediction: on a 360×640 phone "I don't know" is visible without scrolling (gaps, bars and reading a little more compact) (#237).
