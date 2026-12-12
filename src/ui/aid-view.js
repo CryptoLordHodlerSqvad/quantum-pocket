@@ -11,8 +11,12 @@ export function createAid({ doc, t, chapter, tried, seed, refresh }) {
   function line(level, isWoken) {
     const node = element(doc, 'p', 'chapter-aid-line');
     node.setAttribute('role', 'status');
-    if (level > 0) node.textContent = t(`${chapter.id}.ladder.point`);
-    else node.textContent = isWoken ? t(`${chapter.id}.ladder.idle`) : t('chapter.choose');
+    if (level > 0) {
+      node.textContent = t(`${chapter.id}.ladder.point`);
+    } else {
+      node.textContent = isWoken ? t(`${chapter.id}.ladder.idle`) : t('chapter.choose');
+      node.setAttribute('data-reserve', t(`${chapter.id}.ladder.idle`));
+    }
     lineNode = node;
     return node;
   }

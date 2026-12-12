@@ -34,6 +34,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Chapter hypotheses: with text at 200% the idle hint line no longer pushes the first card down when it appears, because the line keeps room for it from the start; the curves on the cards are drawn with 64 samples, so Wien's no longer shows corners (#209).
 - Progress file: a second tap on Replace while the page reloads no longer shows "Saving does not work on this phone"; the first replace already saved (#265).
 - Progress file: a file that puts an instrument in a bench place that is not its own is refused as invalid, instead of loading with that place silently empty (#266).
 - E2E: the bench double tap sends its two taps through CDP with their own timestamps 120 ms apart, so a loaded machine no longer stretches the gap past the 300 ms window; a new case checks that two taps 475 ms apart leave the view turned (#279).
