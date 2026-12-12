@@ -138,3 +138,9 @@ test('progressPlace counts the steps of the chapter', () => {
     total: 3,
   });
 });
+
+test('rejects a bench with an instrument in a slot that is not its own', () => {
+  invalid(withEdit((file) => (file.snapshot.bench = { source: 'thermopile' })));
+  invalid(withEdit((file) => (file.snapshot.bench = { source: 'thermopile', detector: 'cavity' })));
+  invalid(withEdit((file) => (file.snapshot.bench = { detector: 'cavity' })));
+});

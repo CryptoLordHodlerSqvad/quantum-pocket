@@ -72,11 +72,8 @@ function challengesOk(snapshot, chapter) {
 
 function benchOk(bench, chapter) {
   if (bench === undefined) return true;
-  const slots = new Set(chapter.instruments.map((instrument) => instrument.slot));
-  return (
-    Object.keys(bench).every((slot) => slots.has(slot)) &&
-    allIn(Object.values(bench), idsOf(chapter.instruments))
-  );
+  const slotOf = new Map(chapter.instruments.map((instrument) => [instrument.id, instrument.slot]));
+  return Object.entries(bench).every(([slot, id]) => slotOf.get(id) === slot);
 }
 
 function snapshotOk(snapshot, chapter) {

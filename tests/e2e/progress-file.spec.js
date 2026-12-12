@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
-import { assembleBench } from './helpers/bench.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 
