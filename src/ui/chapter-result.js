@@ -4,6 +4,7 @@ import { element, roundTo, pointsText, curveData } from './chapter-views.js';
 import { formatNumber } from '../i18n/format.js';
 import { moreButton } from './more.js';
 import { formatTimes } from './predict-axis.js';
+import { drawCurves } from './details/curve-draw.js';
 
 const MARK_HALF_SPAN = 90;
 
@@ -69,6 +70,7 @@ export function natureChart({ doc, t, chapter, chosen, ghost }) {
   } else if (ghost && !sameCurve(chosen, ghost)) {
     chart.setCurve('ghost', curveData(experiment, ghost.formula, temperatures), 'curve-ghost');
   }
+  drawCurves(chart.element);
   return chart;
 }
 
