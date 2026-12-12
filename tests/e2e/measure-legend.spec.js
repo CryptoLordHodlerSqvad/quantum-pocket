@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { assembleBench } from './helpers/bench.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
-import { natureHeight } from '../../src/ui/chapter-result.js';
+import { natureHeight } from '../../src/ui/nature-rules.js';
+import { CHART_WIDTH } from '../../src/ui/chart.js';
 
 const SAME_AS_YOURS = /same as yours|uguale alla tua/;
-const CHART_WIDTH_BASELINE = 320;
 
 async function reachNature(page, hypothesis, choice) {
   await page.goto('./?seed=7');
@@ -104,7 +104,7 @@ test.describe('measurement legends', () => {
     const viewportHeight = await page.evaluate(() => innerHeight);
     const box = await page.locator('#chapter-stage svg.chart').boundingBox();
     expect(box.height).toBeGreaterThanOrEqual(
-      (0.9 * box.width * natureHeight(viewportHeight)) / CHART_WIDTH_BASELINE,
+      (0.9 * box.width * natureHeight(viewportHeight)) / CHART_WIDTH,
     );
     expectNoConsoleErrors(errors);
   });
@@ -133,8 +133,8 @@ test.describe('measurement legends on a small phone', () => {
     const viewportHeight = await page.evaluate(() => innerHeight);
     expect(natureHeight(viewportHeight)).toBe(240);
     const box = await page.locator('#chapter-stage svg.chart').boundingBox();
-    expect(box.height).toBeGreaterThanOrEqual((0.9 * box.width * 240) / CHART_WIDTH_BASELINE);
-    expect(box.height).toBeLessThanOrEqual((1.1 * box.width * 240) / CHART_WIDTH_BASELINE);
+    expect(box.height).toBeGreaterThanOrEqual((0.9 * box.width * 240) / CHART_WIDTH);
+    expect(box.height).toBeLessThanOrEqual((1.1 * box.width * 240) / CHART_WIDTH);
     expectNoConsoleErrors(errors);
   });
 });

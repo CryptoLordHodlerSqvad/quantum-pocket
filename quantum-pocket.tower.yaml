@@ -288,6 +288,14 @@ layers:
         files:
           - { path: src/engine/photoelectric.js, optional: true }
           - { path: src/engine/compton.js, optional: true }
+      - id: motore-onde
+        type: tool
+        label: Onde di materia
+        runtime: telefono
+        status: planned
+        description: "#19, capitoli 7 e 11. waves.js: λ = h/√(2meV), picco asin(λ/d) (null sotto 32,5 V), curva del collettore del banco come modello di gioco dai dati di ch07, fenditura gaussiana σθ = λ/(4πσx) con σxσp = ħ/2 e colpi dal caso a contatore, primo minimo della fenditura netta, frange del biprisma λL/d che si accumulano. λ relativistica e sinc²: issue a parte."
+        files:
+          - { path: src/engine/waves.js, optional: true }
       - id: caso
         type: tool
         label: Caso con seme
@@ -318,6 +326,7 @@ layers:
       - "caso -> motore-atomo: campioni [data]"
       - "caso -> motore-classico: eventi [data]"
       - "caso -> motore-quanti-luce: istanti di emissione [data]"
+      - "caso -> motore-onde: colpi sullo schermo [data]"
       - motore-quantistico -> disegno-3d [data]
       - motore-atomo -> disegno-3d [data]
 
