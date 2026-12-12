@@ -22,9 +22,10 @@ issue instead. Text, data, YAML and docs belong to the lead.
 ## Setup
 
 - Node 22.12 or later, `npm ci`, `npx playwright install webkit chromium` (the browsers of the pinned version).
-- The flow-tower CLI for `validate` and the squad runner; the OpenRouter key is set by the owner on the machine
-  (`flow-tower squad key`), never in the repository, an issue, a task file or a log. `squad key status` says
-  whether one is there. No key: stop and ask the owner.
+- The flow-tower CLI, for `flow-tower validate` on the tower and for the key. The squad itself is the Node scripts
+  in `tools/squad/`. The OpenRouter key is set by the owner on the machine (`flow-tower squad key`), never in the
+  repository, an issue, a task file or a log; `flow-tower squad key status` says whether one is there. No key:
+  stop and ask the owner.
 - Before the first commit on a new machine, `git config user.email` is the account's GitHub noreply address: a
   personal address in a public history can only be removed by rewriting protected branches.
 - Worktrees go in one folder outside the repository (for example `../wt/qp-<n>`), never inside it.
@@ -51,8 +52,8 @@ issue instead. Text, data, YAML and docs belong to the lead.
    tests assert on keys, not on wording.
 6. **Task files** in `tools/squad/tasks/<n>/NN-<slug>.md` (git-ignored, never committed), from
    `tools/squad/tasks/TEMPLATE.md`, one or two items each. See [Writing a task](#writing-a-task).
-7. **Run.** `REPO=../wt/qp-<n> bash tools/squad/steps.sh <n> tools/squad/tasks/<n> "" "<title>"`. One commit per
-   green step; it stops at the first red one and a rerun skips committed steps. Read the `Known gaps:` of every
+7. **Run.** `REPO=../wt/qp-<n> bash tools/squad/steps.sh <n> tools/squad/tasks/<n> "" "<title>"` (the empty argument
+   means the write folders of `squad.json`). One commit per green step; it stops at the first red one and a rerun skips committed steps. Read the `Known gaps:` of every
    step. To continue a red step with useful leftovers: undo the wrong part, edit the task, rerun with
    `SQUAD_ADOPT=<paths>`. Never touch a file of the worktree while it runs (the step goes red), and a task edited
    after the coder started is not read: edit between runs. Steps on unrelated files can run in a second worktree
@@ -124,16 +125,19 @@ After each UI step and before the pull request:
 
 ## Review and security
 
+Work in a private folder (`W=$(mktemp -d)`), not on fixed names under `/tmp`. Write the brief `$W/<n>-brief.md`
+first: the issue text plus the Lead notes described below.
+
 ```bash
 git -C <main checkout> pull --ff-only          # pack.mjs diffs against the local dev of the checkout it runs in
-node tools/squad/pack.mjs --role reviewer --issue <n> --repo ../wt/qp-<n> --brief /tmp/<n>-brief.md \
-  --files <changed files> > /tmp/<n>-review.md
-node tools/squad/pack.mjs --role security --issue <n> --repo ../wt/qp-<n> --brief /tmp/<n>-brief.md \
-  --files <changed files>,<guards they rely on> > /tmp/<n>-security.md
-node tools/squad/run.mjs --role reviewer --node quality.reviewer --task /tmp/<n>-review.md --issue <n> \
-  --repo ../wt/qp-<n> > /tmp/<n>-review.out 2> /tmp/<n>-review.err &
-node tools/squad/run.mjs --role security --node quality.security --task /tmp/<n>-security.md --issue <n> \
-  --repo ../wt/qp-<n> > /tmp/<n>-security.out 2> /tmp/<n>-security.err &
+node tools/squad/pack.mjs --role reviewer --issue <n> --repo ../wt/qp-<n> --brief $W/<n>-brief.md \
+  --files <changed files> > $W/<n>-review.md
+node tools/squad/pack.mjs --role security --issue <n> --repo ../wt/qp-<n> --brief $W/<n>-brief.md \
+  --files <changed files>,<guards they rely on> > $W/<n>-security.md
+node tools/squad/run.mjs --role reviewer --node quality.reviewer --task $W/<n>-review.md --issue <n> \
+  --repo ../wt/qp-<n> > $W/<n>-review.out 2> $W/<n>-review.err &
+node tools/squad/run.mjs --role security --node quality.security --task $W/<n>-security.md --issue <n> \
+  --repo ../wt/qp-<n> > $W/<n>-security.out 2> $W/<n>-security.err &
 wait
 ```
 
@@ -157,7 +161,7 @@ wait
 ## Merge
 
 ```bash
-node tools/squad/gate.mjs --pr <PR> --review /tmp/<n>-review.out --security /tmp/<n>-security.out --repo ../wt/qp-<n>
+node tools/squad/gate.mjs --pr <PR> --review $W/<n>-review.out --security $W/<n>-security.out --repo ../wt/qp-<n>
 ```
 
 A pull request merges on `dev` only when:
