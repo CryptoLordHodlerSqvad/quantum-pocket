@@ -36,7 +36,7 @@ const chapter = {
 };
 
 function build(onOpen = () => {}) {
-  return createTimeline({ doc, t, chapter, onOpen });
+  return createTimeline({ doc, t, chapters: [{ id: 'ch01', coming: false, chapter }, { id: 'ch02', coming: true }], onOpen });
 }
 
 function cardOf(element) {

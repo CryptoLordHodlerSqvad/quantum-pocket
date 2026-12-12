@@ -71,6 +71,7 @@
   "depth.choose": "How deep do you want to go?",
   "action.more": "Tell me more",
   "action.explore": "Explore",
+  "action.chapter": "{action}: {year}",
   "explore.colder": "Colder",
   "explore.hotter": "Hotter",
   "explore.temperature": "Ideal black body at {value} K",

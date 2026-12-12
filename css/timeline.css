@@ -18,3 +18,8 @@ html:not(.lab-open) #app > #scene { display: none; }
 .timeline-step.current { background: color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: inset 0 0 0 1px var(--accent); }
 
 .timeline-next { margin: 8px 0 0; font-size: 0.875rem; line-height: 1.43; color: var(--text-2); }
+
+#timeline .timeline-card.recommended { box-shadow: 0 0 0 2px var(--accent); animation: timeline-breathe 3s ease-in-out 1; }
+@keyframes timeline-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+:root[data-motion='reduce'] #timeline .timeline-card.recommended { animation: none; }
+#timeline .timeline-question.waiting { color: var(--text-2); }

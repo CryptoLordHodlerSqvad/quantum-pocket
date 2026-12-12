@@ -35,7 +35,7 @@ layers:
         label: Linea del tempo
         runtime: telefono
         status: planned
-        description: "La home (#248): lingua in alto, linea del tempo con la carta del capitolo (anno, titolo, domanda, tappa, tre segmenti), riga Laboratori e tasto principale che fa quello che fa la carta (Inizia, Riprendi, Esplora). Stato da chapterStatus: nuovo, in corso, di nuovo, finito (#251). Canvas fuori flusso. #253: tasto lingua stretto (padding 12, gap 6), sulla riga del titolo a 360."
+        description: "La home (#248): lingua, linea del tempo dal registro (#249: una carta per capitolo giocabile, «arriva presto» per quelli in arrivo), Laboratori, tasto principale come la carta (Inizia, Riprendi, Esplora; con due capitoli «Riprendi: 1900»). Con due capitoli il consigliato ha il bordo acceso e respira una volta; domanda grigia finché il precedente non è finito. Un altro capitolo si apre ricaricando."
         files:
           - { path: src/ui/timeline.js, optional: true }
           - { path: src/ui/home.js, optional: true }
@@ -342,10 +342,12 @@ layers:
         label: Capitoli e testi
         runtime: server
         status: planned
-        description: "Un file dati per capitolo (data/chapters/chNN.json) e i suoi testi (i18n/chNN.<lingua>.json, tre profondità, due lingue). Ogni fatto ha fonte e grado (documentato o raccontato, mai «da verificare»), vista then|today e flag di traduzione: validateChapter rifiuta il file, loadChapter non lo carica (#20)."
+        description: "Un file dati per capitolo (data/chapters/chNN.json) e i suoi testi (i18n/chNN.<lingua>.json); fonte e grado per ogni fatto, validateChapter rifiuta il file (#20). #249: data/chapters/index.json dà l'ordine; una voce coming non si carica. Un capitolo nuovo entra coi suoi file e togliendo coming: nessun codice."
         files:
           - { path: src/chapters/schema.js, optional: true }
           - { path: src/chapters/loader.js, optional: true }
+          - { path: src/chapters/registry.js, optional: true }
+          - { path: data/chapters/index.json, optional: true }
           - { path: data/chapters/ch01.json, optional: true }
           - { path: data/chapters/ch02.json, optional: true }
           - { path: data/chapters/ch03.json, optional: true }
