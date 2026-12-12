@@ -1,14 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import { screen } from './helpers/game.js';
 
 function chapterData() {
   const url = new URL('../../data/chapters/ch01.json', import.meta.url);
   return JSON.parse(readFileSync(url, 'utf8'));
-}
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
 }
 
 async function openChapter(page) {

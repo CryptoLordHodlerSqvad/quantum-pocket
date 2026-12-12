@@ -1,16 +1,9 @@
 import { expect } from '@playwright/test';
+import { expectStage, screen } from './game.js';
 import { assembleBench } from './bench.js';
-
-export async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
 
 export async function advance(page, ms) {
   await page.evaluate((amount) => window.__game.advanceTime(amount), ms);
-}
-
-export async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
 }
 
 export async function setTemperature(page, value) {

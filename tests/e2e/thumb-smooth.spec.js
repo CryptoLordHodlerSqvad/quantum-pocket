@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { expectStage } from './helpers/explore.js';
 import { waitForGame } from './helpers/journey.js';
+import { expectStage } from './helpers/game.js';
 
 test('hypothesis thumbnails draw each law as a smooth curve, not a few corners', async ({ page }) => {
   await page.goto('./?seed=7');

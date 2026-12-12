@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
-import { expectStage, reachExplore, screen } from './helpers/explore.js';
+import { reachExplore } from './helpers/explore.js';
+import { screen, expectStage } from './helpers/game.js';
 
 const MIN_BOX_PX = 240;
 const MIN_HOLE_PX = 56;

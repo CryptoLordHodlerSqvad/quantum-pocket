@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 import { assembleBench } from './helpers/bench.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { expectNoConsoleErrors, expectTargetsAtLeast, trackConsoleErrors } from './helpers/page-checks.js';
+import { screen, expectStage } from './helpers/game.js';
 
 const PROGRESS_KEY = 'quantum-pocket.progress';
 
@@ -11,16 +12,8 @@ function chapterTexts(lang) {
   return JSON.parse(readFileSync(url, 'utf8'));
 }
 
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
-
 async function advance(page, ms) {
   await page.evaluate((amount) => window.__game.advanceTime(amount), ms);
-}
-
-async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
 }
 
 async function openChapter(page) {

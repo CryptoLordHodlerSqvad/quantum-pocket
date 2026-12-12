@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
-import { expectStage } from './helpers/explore.js';
 import { chapterAction } from './helpers/journey.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { PROGRESS_KEY } from '../../src/state/progress.js';
+import { expectStage } from './helpers/game.js';
 
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
 

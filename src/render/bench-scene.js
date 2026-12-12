@@ -158,12 +158,9 @@ export function createBenchScene({ scene, camera, requestRender, models = blackb
   }
 
   function state() {
-    let meshes = 0;
-    if (session) forEachMesh(session.group, () => (meshes += 1));
     return {
       shown: session !== null,
       places: session ? placeLooks(slots, places, lit) : {},
-      meshes,
     };
   }
 

@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { expectNoConsoleErrors, expectStaticFrame, trackConsoleErrors } from './helpers/page-checks.js';
-import { expectStage, reachExplore, screen, setTemperature } from './helpers/explore.js';
+import { reachExplore, setTemperature } from './helpers/explore.js';
+import { screen, expectStage } from './helpers/game.js';
 
 const ORANGE_1500 = '#ff6d00';
 const ORANGE_RGB_1500 = 'rgb(255, 109, 0)';

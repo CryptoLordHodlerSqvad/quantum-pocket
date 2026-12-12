@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
-import { reachExplore, screen, setTemperature } from './helpers/explore.js';
+import { reachExplore, setTemperature } from './helpers/explore.js';
+import { screen } from './helpers/game.js';
 
 const chapter = JSON.parse(readFileSync(new URL('../../data/chapters/ch01.json', import.meta.url), 'utf8'));
 const markTemperature = (id) => chapter.explore.marks.find((mark) => mark.id === id).temperature;

@@ -1,9 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
+import { screen } from './helpers/game.js';
 
 async function openLab(page) {
   await page.tap('#lab-entry');

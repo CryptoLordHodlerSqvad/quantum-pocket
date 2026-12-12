@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';
-import { expectStage, screen } from './helpers/explore.js';
+import { screen, expectStage } from './helpers/game.js';
 
 async function setHidden(page, hidden) {
   await page.evaluate((isHidden) => {

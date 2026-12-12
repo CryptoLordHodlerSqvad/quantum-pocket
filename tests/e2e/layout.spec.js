@@ -1,20 +1,13 @@
 import { test, expect } from '@playwright/test';
 import { assembleBench } from './helpers/bench.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import { screen, expectStage } from './helpers/game.js';
 
 const WIDTHS = [320, 412];
 const HEIGHT = 800;
 
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
-
 async function advance(page, ms) {
   await page.evaluate((amount) => window.__game.advanceTime(amount), ms);
-}
-
-async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
 }
 
 async function expectChapterFits(page, width) {

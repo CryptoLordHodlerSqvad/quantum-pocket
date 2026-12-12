@@ -1,13 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { trackConsoleErrors } from './helpers/page-checks.js';
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
-
-async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
-}
+import { screen, expectStage } from './helpers/game.js';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
