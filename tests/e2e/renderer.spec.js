@@ -29,3 +29,29 @@ test('renderer draws on demand and survives a lost context', async ({ page }) =>
   expect(info.geometries).toBeGreaterThanOrEqual(1);
   expectNoConsoleErrors(errors);
 });
+
+async function tryOnCanvas(page, failure) {
+  await page.goto(FIXTURE);
+  return page.evaluate(async (kind) => {
+    const url = new URL('../../../src/render/renderer.js', location.href).href;
+    const { tryCreateRenderer } = await import(url);
+    const canvas = document.createElement('canvas');
+    canvas.getContext = () => {
+      if (kind === 'missing') return null;
+      throw new TypeError('unrelated failure');
+    };
+    try {
+      return tryCreateRenderer(canvas) === null ? 'null' : 'renderer';
+    } catch (error) {
+      return error.message;
+    }
+  }, failure);
+}
+
+test('tryCreateRenderer gives null when there is no WebGL context', async ({ page }) => {
+  expect(await tryOnCanvas(page, 'missing')).toBe('null');
+});
+
+test('tryCreateRenderer lets any other error through', async ({ page }) => {
+  expect(await tryOnCanvas(page, 'other')).toBe('unrelated failure');
+});
