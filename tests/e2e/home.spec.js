@@ -7,6 +7,7 @@ import {
   trackConsoleErrors,
 } from './helpers/page-checks.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
+import { chapterAction } from './helpers/journey.js';
 
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
 
@@ -47,7 +48,7 @@ test('home: first start shows the start action above the labs and opens the read
   const errors = trackConsoleErrors(page);
   await openHome(page);
   const dictionary = await mainActionText(page);
-  await expect(page.locator('#main-action')).toHaveText(dictionary['action.start']);
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.start', 1900));
 
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
   const labs = await boxOf(page, '#home-labs');
@@ -68,7 +69,7 @@ test('home: halfway the main action resumes the saved stage', async ({ page }) =
   await seedProgress(page, MID);
   await openHome(page);
   const dictionary = await mainActionText(page);
-  await expect(page.locator('#main-action')).toHaveText(dictionary['action.resume']);
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.resume', 1900));
   await expect(page.locator('#chapter-entry')).toHaveAttribute('data-status', 'resume');
 
   await page.tap('#main-action');
@@ -81,7 +82,7 @@ test('home: finished the main action explores the chapter', async ({ page }) => 
   await seedProgress(page, DONE);
   await openHome(page);
   const dictionary = await mainActionText(page);
-  await expect(page.locator('#main-action')).toHaveText(dictionary['action.explore']);
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.explore', 1900));
   await expect(page.locator('#chapter-entry')).toHaveAttribute('data-status', 'done');
 
   await page.tap('#main-action');
