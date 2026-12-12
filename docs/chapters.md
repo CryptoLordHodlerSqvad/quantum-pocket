@@ -35,7 +35,7 @@ same article.
 | 3 | Rutherford | Thomson, Phil. Mag. 7, 237-265 (1904) (verified); Geiger-Marsden, Proc. R. Soc. A 82, 495-500 (1909) (verified); Rutherford, Phil. Mag. 21, 669-688 (1911) (verified); Geiger-Marsden confirmation, Phil. Mag. 25, 604-623 (1913) (verified) | Thomson: many small deflections, almost never beyond 90°; Rutherford dσ/dΩ ∝ 1/sin⁴(θ/2) | Counts per angle | Classical |
 | 4 | Bohr (with Franck-Hertz 1914) | Bohr, Phil. Mag. 26, 1-25, 476-502, 857-875 (verified); Balmer, Verh. Naturf. Ges. Basel 7, 548 and Ann. Phys. 25, 80 (1885) (verified); Rydberg **1890**, not 1888: K. Sv. Vet.-Akad. Handl. 23 no. 11 (verified); Ritz, Phys. Z. 9, 521 (1908) (partial: volume and page confirmed, title not; English version ApJ 28, 237 verified); Franck-Hertz, Verh. DPG 16, 457-467 and 512-517 (1914) (verified) | Classical: the electron radiates and spirals in; Bohr 1/λ = R(1/n₁² − 1/n₂²). Franck and Hertz read their 4.9 V as ionization, not as a confirmation of Bohr | The spectral lines | Atom plus classical |
 | 5 | Stern and Gerlach | Stern, Z. Phys. 7, 249-253 (1921) (verified, the proposal); Gerlach-Stern, Z. Phys. 9, 349-352 (verified) and 9, 353-355 (verified: a separate article, the magnetic moment of silver) | Classical: a continuous band; Bohr: two beams (m = 0 excluded). Right for the wrong reason: silver has zero orbital moment, the two beams come from spin (1925), read this way only from 1927 | Where the beams land | Qubit |
-| 6 | Compton | Compton, Phys. Rev. 21, 483-502 (1923) (verified); Compton-Simon, Phys. Rev. 26, 289 (1925) (verified); Bothe-Geiger, Z. Phys. 32, 639 (1925) (verified); Bohr-Kramers-Slater, Phil. Mag. 47, 785 (1924) (verified); Debye, Phys. Z. 24, 161 (1923) (not found, to search) | Δλ = (h/mc)(1 − cos θ) against Δλ = 0 | Scattered wavelength at the chosen angle | Radiation |
+| 6 | Compton | Compton, Phys. Rev. 21, 483-502 (1923) (verified); Compton-Simon, Phys. Rev. 26, 289 (1925) (verified); Bothe-Geiger, Z. Phys. 32, 639 (1925) (metadata only, content via Compton-Simon); Bohr-Kramers-Slater, Phil. Mag. 47, 785 (1924) (metadata only, content via Compton-Simon); Debye, Phys. Z. 24, 161-166 (1923) (verified); Clark-Duane, Proc. Natl. Acad. Sci. 9, 413-424 (1923) and Allison-Duane, 11, 25-27 (1925) (read on OCR) | Δλ = (h/mc)(1 − cos θ) against Δλ = 0 | Scattered wavelength at the chosen angle | Radiation |
 | 7 | Matter waves | de Broglie, thesis 1924, Ann. de Phys. (10) 3, 22-128 (1925) (verified); Davisson-Germer, Nature 119, 558-560 (verified) and Phys. Rev. 30, 705-740 (1927) (verified); G. P. Thomson and A. Reid, Nature 119, 890 (1927) (verified); Heisenberg, Z. Phys. 43, 172-198 (1927) (verified); Kennard, Z. Phys. 44, 326-352 (1927) (verified) | Classical: scattering without peaks; λ = h/√(2mE), peak at 54 V and 50° | The peak angle | Waves |
 | 8 | Schrödinger and Born | Schrödinger, Ann. Phys. 79, 361 and 489; 80, 437; 81, 109 (1926) (verified); Born, Z. Phys. 37, 863-867 (1926) (verified; the proof note to be read on the original) | Bohr-Sommerfeld (flat orbits, L = ħ in the ground state) against L = 0 | Positions beyond the Bohr radius | Atom |
 | 9 | Anderson | Anderson, Science 76, 238-239 (1932) (verified) and Phys. Rev. 43, 491-494 (1933) (verified); Blackett-Occhialini, Proc. R. Soc. A 139, 699-726 (1933) (verified). Dirac cited: Proc. R. Soc. A 117, 610 (1928), 126, 360 (1930), 133, 60 (1931) (verified) | Proton or electron? Radius r = p/eB, lead plate, ionization | Track curvature in the cloud chamber | Classical |
@@ -132,11 +132,18 @@ recalls...").
   postcard is preserved (AIP). Strike **recalled**, postcard **documented**.
 
 ### 6. Compton
-- Classical theory and that of Bohr, Kramers and Slater (1924) gave up energy conservation event by event; the
-  coincidences of Bothe and Geiger and of Compton and Simon (1925) showed electron and scattered quantum at the
-  same instant, and BKS fell. Sources: Phil. Mag. 47, 785; Z. Phys. 32, 639; Phys. Rev. 26, 289. **Documented.**
-- Debye reached the same formula independently, in the same period. Source: Phys. Z. 24, 161 (1923), **to verify**
-  (not usable until verified).
+- Bohr, Kramers and Slater (1924) kept energy and momentum only on average; the coincidences of Bothe and Geiger
+  (electron and scattered quantum at the same instant) and of Compton and Simon (the direction, collision by
+  collision) showed conservation in the single event (1925), and BKS fell. Sources: Phil. Mag. 47, 785; Z. Phys.
+  32, 639; Phys. Rev. 26, 289. **Documented** (BKS and Bothe-Geiger through Compton and Simon: the originals are
+  still to be read).
+- Debye reached the same formula independently in Zurich: signed 10 March 1923, printed in April, before Compton's
+  May paper (sent 13 December 1922). Source: Phys. Z. 24, 161-166 (1923); Phys. Rev. 21, 502. **Documented.**
+- Duane at Harvard did not find the shift (1923) and proposed a tertiary radiation; with Allison he found it at the
+  end of 1924. The public "debate" at the APS Christmas 1923 meeting is **recalled** by Allison (1965). There was
+  no "Toronto, December 1924" meeting: the British Association met in Toronto in summer 1924.
+- No text may say that Compton rotated the detector: in Phys. Rev. 22, 410 (fig. 1) slits and spectrometer stay
+  fixed.
 
 ### 7. Matter waves
 - Davisson and Germer were not looking for waves: the tube broke, the nickel target oxidised, was annealed and

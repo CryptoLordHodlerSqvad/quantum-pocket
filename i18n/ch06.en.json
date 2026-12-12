@@ -1,0 +1,155 @@
+{
+  "ch06.title": "Saint Louis, 1923: the quantum that bounces",
+  "ch06.intro": {
+    "explorer": "X-rays against a block of graphite. Those coming out sideways are a little \"softer\" than those going in. For the wave theory they should be identical. Compton wants to know why.",
+    "enthusiast": "For years it has been known that X-rays scattered by a light material come out less penetrating, \"softer\", than those arriving. In Thomson's theory an electron hit by a wave vibrates and sends back a wave of the same length. Compton, in Saint Louis, first thinks of fluorescence. Then he measures the wavelength of the scattered rays with a crystal spectrometer.",
+    "researcher": "X-rays scattered by light elements turn out more easily absorbed than the primary beam, and the difference grows with the angle. In Thomson's theory the free electron, driven by the wave, radiates at the same frequency: no shift. In 1921 Compton had read the softer rays as fluorescence. At the end of 1922 he changes course: he treats each X-ray quantum as something that gives energy and momentum to a single electron, and tests the prediction by measuring the wavelength with a Bragg spectrometer on a calcite crystal."
+  },
+  "ch06.problem": "Does an X-ray scattered by an electron change wavelength?",
+  "ch06.instrument.tube": "Molybdenum X-ray tube",
+  "ch06.instrument.graphite": "Graphite block",
+  "ch06.instrument.spectrometer": "Calcite spectrometer with ionization chamber",
+  "ch06.instrument.sodium": "Sodium lamp",
+  "ch06.instrument.prism": "Glass prism",
+  "ch06.hint.sodium": {
+    "explorer": "The shift is always tiny. On the yellow light of sodium it would never show. You need X-rays, with a minute wavelength.",
+    "enthusiast": "Compton's shift always has the same size, whatever the light. On visible light it is one part in hundreds of thousands: invisible. On X-rays, with wavelengths thousands of times shorter, it becomes a few per cent.",
+    "researcher": "The shift depends only on the angle, not on the starting wavelength. Compton notes that it goes from a few per cent for ordinary X-rays to more than double for gamma rays. On the yellow sodium line it would be a few millionths, comparable to the width of the line itself; and a calcite crystal does not Bragg-reflect visible light."
+  },
+  "ch06.hint.prism": {
+    "explorer": "Glass does not bend X-rays: they go almost straight through. To separate them by wavelength you need a crystal.",
+    "enthusiast": "For X-rays glass has a refractive index almost equal to one: a prism does not separate them. Diffraction on a crystal is used instead: each wavelength is reflected at a different angle.",
+    "researcher": "For X-rays the refractive index of glass differs from one by about a millionth: a prism disperses nothing useful. The Bragg spectrometer reflects each wavelength at its own angle off the planes of a crystal, here calcite: from the angle comes the wavelength, with the precision needed to see a shift of a few picometres."
+  },
+  "ch06.hypothesis.thomson": {
+    "explorer": "Thomson: the wave makes the electron vibrate, and it sends back a wave of the same colour. The scattered ray has the same wavelength at every angle.",
+    "enthusiast": "In Thomson's theory the electromagnetic wave shakes the free electron, which vibrates at the same frequency and radiates in all directions. The intensity changes with the angle, not the wavelength: the scattered ray is identical to the one arriving.",
+    "researcher": "Thomson: the free electron, driven by the wave's field, oscillates at the wave's frequency and radiates at that same frequency, with an intensity depending on the angle. The scattered wavelength equals the incident one at every angle. Compton remarks that a moving scatterer would give a Doppler shift, but Thomson's electron at rest does not. As a formula: {formula}."
+  },
+  "ch06.hypothesis.compton": {
+    "explorer": "Compton: the X-ray is made of quanta, and each hits a single electron like a billiard ball. The electron recoils and the quantum leaves with less energy: a longer wavelength.",
+    "enthusiast": "Compton, in 1923: each X-ray quantum carries energy and momentum, and spends them all on a single electron. The electron recoils, the scattered quantum has less energy, so a longer wavelength. The shift grows with the angle and does not depend on the material.",
+    "researcher": "Compton treats the quantum as carrying energy hν and momentum hν/c, colliding with a free electron at rest. Conserving energy and momentum in the single collision, with the relativistic mass of the electron, he finds that the scattered wavelength grows by an amount depending only on the angle and on the constants h, m, c: no constant to adjust. Debye reaches the same formula on his own, in Zurich, the same winter. As a formula: {formula}."
+  },
+  "ch06.choice.same": "The same wavelength",
+  "ch06.choice.longer": "A longer wavelength",
+  "ch06.choice.unknown": "I don't know",
+  "ch06.predict.axis": {
+    "explorer": "The X-ray arrives with a wavelength of {lambda0} picometres. The spectrometer looks at {angle} degrees. Where will the peak be?",
+    "enthusiast": "The molybdenum X-rays arrive at {lambda0} picometres. The spectrometer collects those scattered at {angle} degrees. At what wavelength does the peak fall?",
+    "researcher": "Molybdenum line at {lambda0} picometres, scattering on graphite at {angle} degrees. At what wavelength does the scattered peak fall?"
+  },
+  "ch06.anecdote.tube": {
+    "explorer": "Compton has a tube built on purpose, with the target water-cooled two centimetres from the graphite: {times} times more intense than a normal tube.",
+    "enthusiast": "The signal is very weak, so Compton uses an X-ray tube of special design: the molybdenum target is water-cooled and sits two centimetres from the graphite. It gives {times} times the intensity of a Coolidge tube, and the electrodes come from General Electric.",
+    "researcher": "For the second paper Compton uses a tube of special design: a water-cooled molybdenum target two centimetres from the graphite block, about one and a half kilowatts, {times} times the intensity of a Coolidge tube used the same way. The electrodes are from General Electric."
+  },
+  "ch06.anecdote.faint": {
+    "explorer": "The scattered radiation is about {fraction} times weaker than what arrives. That is why Compton's points jitter a little.",
+    "enthusiast": "The rays scattered by the graphite are about {fraction} times weaker than the primary beam. Compton writes that this is why his points are \"a little erratic\".",
+    "researcher": "Compton estimates the scattered intensity at about {fraction} times weaker than the primary: with the ionization chamber the signal is minimal, and the points of his curves are, he writes, \"a little erratic\". The shapes of the peaks stay clear."
+  },
+  "ch06.anecdote.fluorescence": {
+    "explorer": "Two years earlier Compton thought the softer rays were fluorescence of the graphite. At the end of 1922 he changes his mind.",
+    "enthusiast": "In 1921 Compton had explained the softer scattered rays as fluorescence: the material emitting rays of its own. In 1923, in a footnote, he writes that the new considerations point the other way.",
+    "researcher": "In 1921, in the Philosophical Magazine, Compton had ascribed the softer secondary radiation to a fluorescence of the scatterer. In the 1923 paper, in a footnote, he writes that the new considerations point to another explanation: the shift is in the scattering itself, not in an emission of the material's own."
+  },
+  "ch06.anecdote.debye": {
+    "explorer": "Debye, in Zurich, finds the same formula on his own, the same winter. His paper comes out before Compton's, though Compton had sent his first.",
+    "enthusiast": "Peter Debye reaches the same formula in Zurich, starting from Compton's measurements but not from his theory. He signs the paper in March 1923 and it comes out in April; Compton had sent his in December 1922, but it comes out in May.",
+    "researcher": "Debye signs his paper in Zurich in March 1923, and it comes out in April in the Physikalische Zeitschrift. He cites Compton's measurements, not his theory, and writes that the idea had come to him some time before. Compton had sent his on the thirteenth of December 1922 and sees it printed in May. In the November paper Compton also refers to Debye."
+  },
+  "ch06.anecdote.duane": {
+    "explorer": "At Harvard Duane repeats the experiment and does not find the shift. More than a year later, with a better instrument, he finds it too.",
+    "enthusiast": "At Harvard Clark and Duane see no shifted line and propose another explanation, a radiation emitted by electrons torn from the atoms. At the end of 1924 Allison and Duane, with a better apparatus, find it: Compton's formula describes most of the scattered radiation.",
+    "researcher": "In 1923 Clark and Duane, at Harvard, scatter X-rays on graphite and do not find the shift; they propose a \"tertiary radiation\" produced by the photoelectrons. In December 1924 Allison and Duane, with a revised apparatus, report that Compton's equation represents the wavelengths of a large part of the secondary radiation. The most authoritative doubt falls after a year of measurements."
+  },
+  "ch06.anecdote.debate": {
+    "explorer": "Allison recalls that Compton and Duane argued in public, at a meeting of physicists, at Christmas 1923.",
+    "enthusiast": "Allison, who worked with Duane, recalls years later a real debate between Compton and Duane at the Christmas 1923 meeting of the American Physical Society, taken up again the following summer in Toronto. Duane withdraws his objections in 1924.",
+    "researcher": "Samuel Allison, Duane's coauthor, recalls forty years later: the \"debate\" between Compton and Duane at the Christmas 1923 meeting of the American Physical Society, continued in summer 1924 in Toronto, at the British Association, chaired by W. H. Bragg. Duane withdraws the objections at a meeting of the society the same year. It is a memory, not minutes."
+  },
+  "ch06.anecdote.cloudChamber": {
+    "explorer": "Compton and Simon take almost {photos} photographs of a cloud chamber to see the recoiling electron and where the scattered ray goes.",
+    "enthusiast": "In a cloud chamber Compton and Simon look for the recoil electron and for the electron that the scattered quantum frees further on. In almost {photos} photographs they find {pairs} useful pairs; in {right} the direction is the one the collision predicts, four times more than chance.",
+    "researcher": "Compton and Simon take almost {photos} stereoscopic photographs of a cloud chamber, lit by exploding tungsten wires. In the last series they find {pairs} cases with a recoil track and the track of an electron freed by the scattered quantum; in {right} cases the direction falls within twenty degrees of the one predicted for the single collision, about four times what chance would give."
+  },
+  "ch06.anecdote.marks": {
+    "explorer": "In the same issue of the journal with Debye's paper there is a notice: the subscription rises to {marks} marks. It is the German inflation of 1923.",
+    "enthusiast": "On the cover of the issue publishing Debye, the Physikalische Zeitschrift warns that the quarterly subscription rises to {marks} marks because of inflation. The new physics comes out in a Germany printing money.",
+    "researcher": "The issue of the Physikalische Zeitschrift with Debye's paper carries a notice to subscribers on its cover: for the second quarter of 1923 the price rises to {marks} marks, double what the post office had already collected, because of inflation."
+  },
+  "ch06.history.article": {
+    "explorer": "In May 1923 Compton's paper comes out: at ninety degrees the scattered ray is longer, just as his formula predicts.",
+    "enthusiast": "May 1923, Physical Review: at ninety degrees Compton measures {measured} picometres against the {theory} predicted, starting from the molybdenum line. In November he adds measurements at three angles: the shifted peak falls where the formula says.",
+    "researcher": "Compton sends the paper on the thirteenth of December 1922; it comes out in May 1923. A single spectroscopic measurement, at ninety degrees on graphite: {measured} picometres against the theory's {theory}, with no constant to adjust. In the second paper, November 1923, he measures at three angles: the shifted peak falls on the prediction within a tenth of a picometre, the unshifted one stays on the primary line."
+  },
+  "ch06.history.doubt": {
+    "explorer": "Not everyone believes it. Duane does not see the shift. Bohr, Kramers and Slater propose that energy is conserved only on average, not in every collision.",
+    "enthusiast": "Between 1923 and 1924 Compton's quantum has two opponents. Duane does not find the shifted line. Bohr, Kramers and Slater propose a theory in which energy and momentum are conserved only on average, not in the single collision: that way the wave is saved.",
+    "researcher": "Between 1923 and 1924 two routes avoid the quantum with momentum. Clark and Duane explain the soft rays with a tertiary radiation from the photoelectrons. Bohr, Kramers and Slater, in 1924, propose a statistical view: energy and momentum conserved only on average, not event by event. Compton and Simon, in 1925, declare it irreconcilable with their data. Here the proposal is given as Compton and Simon summarise it."
+  },
+  "ch06.history.coincidences": {
+    "explorer": "In 1925 two experiments look at collisions one by one: the electron and the scattered ray leave together and in the right direction. Energy and momentum are conserved in every collision.",
+    "enthusiast": "In 1925 Bothe and Geiger, with two counters, see the recoil electron and the scattered quantum arrive at the same instant. Compton and Simon, with the cloud chamber, see that the quantum leaves in the direction set by the recoil. The theory of Bohr, Kramers and Slater is abandoned.",
+    "researcher": "In 1925 the coincidences arrive. Bothe and Geiger count the recoil electron and the scattered quantum with two counters: they arrive at the same instant. Compton and Simon, in the cloud chamber, find that the direction of the scattered quantum follows that of the recoil, collision by collision. The first is simultaneity, the second direction: together they say that energy and momentum are conserved in the single collision. The statistical view of Bohr, Kramers and Slater is abandoned."
+  },
+  "ch06.hint.thomson": {
+    "explorer": "Look at the graph: the peak is not where the incoming one was, it has moved towards long wavelengths. A wave that only makes the electron vibrate would not move.",
+    "enthusiast": "The scattered peak falls at a longer wavelength than the incident one, and the shift grows with the angle. In Thomson's theory the scattered frequency is the wave's: no shift.",
+    "researcher": "The modified peak is shifted to longer wavelengths, by an amount growing with the angle and independent of the target. Thomson scattering on an electron at rest keeps the frequency; the shift calls for a collision in which the electron carries away energy and momentum."
+  },
+  "ch06.wonder": {
+    "explorer": "The scattered peak has moved. Turn the detector: the larger the angle, the more it moves. Each light quantum hits an electron like a ball.",
+    "enthusiast": "The scattered peak is not where the incoming one was. Turning the detector the shift grows with the angle, and changing the target it stays the same. A quantum of light carries momentum and gives it up in a collision with a single electron.",
+    "researcher": "The shift depends only on the angle and on h, m, c: at ninety degrees it equals the Compton wavelength of the electron, a little over two picometres, whatever the light target. It is the first experiment in which the light quantum behaves as a carrier of momentum in a single collision: after 1923 Einstein's quantum, proposed in 1905 for energy and given momentum later, becomes hard to reject."
+  },
+  "ch06.unshifted": {
+    "explorer": "Part of the rays stays where it was. Seen from today: if the electron is tightly bound to its atom, the whole atom recoils, much heavier, and the shift becomes too small to see.",
+    "enthusiast": "Seen from today: some rays bounce off electrons tightly bound to their atom. Then the whole atom recoils, tens of thousands of times heavier than an electron, and the shift becomes too small to see. In heavy targets there are more bound electrons, and the unshifted line weighs more.",
+    "researcher": "Seen from today: if the quantum meets a tightly bound electron, the whole atom takes the momentum, tens of thousands of times heavier, and the shift becomes too small to see. In heavy atoms there are more such electrons: the unshifted line grows. In 1923 Compton guessed that the quantum spread itself over many electrons, making interference possible, and ascribed part of the line to reflection by the graphite crystals; in November he admits the distribution remains \"puzzling\"."
+  },
+  "ch06.ladder.point": {
+    "explorer": "Look at the graph: is the scattered peak under the incoming one or further right? Look for the drawing with the same shape.",
+    "enthusiast": "Compare the scattered peak with the incoming line: do they coincide, or is the scattered one shifted to longer wavelengths? Look for the drawing that predicts it.",
+    "researcher": "One prediction puts the scattered peak on the incident line at every angle, the other shifts it by an amount growing with the angle. Compare the graph with each."
+  },
+  "ch06.ladder.idle": {
+    "explorer": "Look at the drawings under the cards: does the peak stay put or move?",
+    "enthusiast": "One drawing keeps the peak still, the other moves it: which do you expect?",
+    "researcher": "Same wavelength or a shift with the angle: which do you expect?"
+  },
+  "ch06.ladder.askName": "Compton",
+  "ch06.ladder.ask": {
+    "explorer": "You need X-rays, a light target to scatter them and an instrument that measures their wavelength.",
+    "enthusiast": "Compton scatters the X-rays of a molybdenum tube on a graphite block and measures the wavelength of the scattered rays with a crystal spectrometer.",
+    "researcher": "You need an X-ray source with a sharp line, a light scatterer with loosely bound electrons and a Bragg spectrometer with ionization chamber to measure the scattered wavelength at a given angle."
+  },
+  "ch06.ladder.askBy": "Compton, 1923",
+  "ch06.depthSample": {
+    "explorer": "An X-ray bouncing off an electron comes away a little longer.",
+    "enthusiast": "The scattered X-ray has a longer wavelength, the more so the larger the angle.",
+    "researcher": "The Compton shift depends only on the angle and on the Compton wavelength of the electron."
+  },
+  "ch06.then.thomson": "In 1923 Thomson's theory did not explain the softer rays.",
+  "ch06.then.compton": "In 1923 Compton explained the shift with a colliding quantum.",
+  "ch06.nextQuestion": "If light has momentum, does the electron have a wavelength?",
+  "ch06.openProblem": {
+    "explorer": "Questions remain. Why does part of the rays not shift? And if light is made of colliding quanta, why does a crystal diffract it like a wave?",
+    "enthusiast": "Compton leaves two things open. Part of the rays stays unshifted, and their distribution is \"puzzling\" to him. And he measures the shift by diffraction on a crystal, a wave phenomenon: how do interference and quanta fit together?",
+    "researcher": "Compton closes the first paper on the \"difficult question\" of the relation between interference and the quantum theory: the quantum with momentum is measured by diffraction on a crystal, a wave effect. The unshifted line, which in November he calls \"puzzling\", remains to be understood. And until 1925 the proposal of Bohr, Kramers and Slater stands: does conservation hold in the single collision or only on average?"
+  },
+  "ch06.explore.explain": {
+    "explorer": "Turn the detector and change the target. The shifted peak moves away with the angle and does not change with the material. What changes is how much the still peak weighs.",
+    "enthusiast": "The shift grows with the angle: zero straight ahead, largest backwards. Changing the target the shifted peak stays where it is; what changes is the height of the unshifted line, higher in heavy materials.",
+    "researcher": "The shift equals the Compton wavelength times one minus the cosine of the angle: zero forwards, equal to that length at ninety degrees, double backwards. It does not depend on the target. The weight of the unshifted line grows with the atomic number: it is the part scattered by tightly bound electrons. The engine uses today's constants; Compton measured up to a hundred and thirty-five degrees."
+  },
+  "ch06.explore.target.graphite": "Graphite",
+  "ch06.explore.target.aluminium": "Aluminium",
+  "ch06.explore.target.copper": "Copper",
+  "ch06.explore.target.silver": "Silver",
+  "ch06.explore.target.lead": "Lead",
+  "ch06.challenge.rightAngle": "Find the angle where the shift equals Compton's length.",
+  "ch06.challenge.double": "Find the angle where the shift is twice that at ninety degrees.",
+  "ch06.challenge.heavy": "Find a target where the unshifted line wins."
+}

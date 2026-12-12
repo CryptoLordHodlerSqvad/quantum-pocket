@@ -1,0 +1,396 @@
+{
+  "id": "ch06",
+  "year": 1923,
+  "engine": "compton",
+  "title": {
+    "key": "ch06.title",
+    "source": "Compton, Phys. Rev. 21, 483-502 (1923)",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch06.intro",
+    "source": "Compton, Phys. Rev. 21, 483-502 (1923); Thomson, Conduction of Electricity through Gases, 2nd ed., 325 (1906)",
+    "view": "then",
+    "note": "p. 484-485: secondary X-rays softer than the primary, the classical (Thomson) scattering keeps the same wavelength; p. 485 note 1: Compton had first read the softer rays as fluorescence (Phil. Mag. 41, 749, 1921); Thomson's book cited by Compton p. 493 note 1, not read",
+    "grade": "documented"
+  },
+  "problem": {
+    "key": "ch06.problem",
+    "source": "Compton, Phys. Rev. 21, 483-502 (1923)",
+    "view": "then",
+    "note": "p. 485: «only a small part, if any» of the secondary X-rays keeps the primary wavelength; the classical theory fails",
+    "grade": "documented"
+  },
+  "instruments": [
+    {
+      "id": "molybdenum-tube",
+      "slot": "source",
+      "key": "ch06.instrument.tube",
+      "right": true,
+      "source": "Compton, Phys. Rev. 22, 410 (1923)",
+      "note": "«molybdenum target T of an x-ray tube», special design, water-cooled target 2 cm from the scatterer, 1.5 kW, «125 times as intense» as a Coolidge tube; Mo K-alpha 0.708 A (21, 495, Siegbahn scale of 1923)",
+      "grade": "documented"
+    },
+    {
+      "id": "graphite-block",
+      "slot": "sample",
+      "key": "ch06.instrument.graphite",
+      "right": true,
+      "source": "Compton, Phys. Rev. 21, 494-495 (1923); Compton, Phys. Rev. 22, 410 (1923)",
+      "note": "fig. 4 of 21: Mo X-rays scattered at 90 deg by graphite; 22 p. 410 «graphite scattering block R»",
+      "grade": "documented"
+    },
+    {
+      "id": "calcite-spectrometer",
+      "slot": "detector",
+      "key": "ch06.instrument.spectrometer",
+      "right": true,
+      "source": "Compton, Phys. Rev. 22, 410-411 (1923)",
+      "note": "«Bragg spectrometer in the usual manner», fig. 1 labels CRYSTAL and IONIZATION CHAMBER, calcite p. 411; slits 18 cm apart, 0.01 cm wide. In fig. 1 slits and spectrometer stay fixed and the tube moves around the block (inference from the figure): the game's rotating detector is equivalent geometry, no text says Compton rotated it",
+      "grade": "documented"
+    },
+    {
+      "id": "sodium-lamp",
+      "slot": "source",
+      "key": "ch06.instrument.sodium",
+      "right": false,
+      "hint": "ch06.hint.sodium",
+      "source": "Compton, Phys. Rev. 21, 487 (1923)",
+      "note": "p. 487: the shift goes from «a few per cent» for ordinary X-rays to over 200 % for gamma rays; at most 4.85 pm on 589 nm is about 8 parts per million: the reviewer's computation, not attributed; calcite does not Bragg-reflect visible light",
+      "grade": "documented"
+    },
+    {
+      "id": "glass-prism",
+      "slot": "detector",
+      "key": "ch06.instrument.prism",
+      "right": false,
+      "hint": "ch06.hint.prism",
+      "source": "Compton, Phys. Rev. 22, 410-411 (1923)",
+      "note": "the wavelength is selected by Bragg reflection on calcite; the X-ray refractive index of glass differs from 1 by about 1e-6 (standard physics, not attributed): no useful dispersion",
+      "grade": "documented"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "thomson",
+      "key": "ch06.hypothesis.thomson",
+      "person": "J. J. Thomson",
+      "year": 1906,
+      "formula": "thomson",
+      "source": "Compton, Phys. Rev. 21, 483-502 (1923); Debye, Phys. Z. 24, 161-166 (1923)",
+      "view": "then",
+      "note": "Compton p. 485: electrons «radiating as they do because of their forced vibrations» give radiation «of exactly the same frequency»; Debye p. 161 intensity (1 + cos^2 theta)/2 from Thomson. Compton p. 487 eq. 7-8: a classical scatterer moving with effective speed beta c would give a Doppler shift: Delta lambda = 0 holds for Thomson's free electron at rest, so the card says Thomson's theory, not «classical physics cannot shift»",
+      "grade": "documented"
+    },
+    {
+      "id": "compton",
+      "key": "ch06.hypothesis.compton",
+      "person": "Arthur Compton",
+      "year": 1923,
+      "formula": "compton",
+      "source": "Compton, Phys. Rev. 21, 483-502 (1923)",
+      "view": "then",
+      "note": "p. 485: each quantum «spends all of its energy upon some particular electron», which recoils; p. 486 momentum h nu0/c, eq. 1-3; p. 487 eq. 5; p. 502 free electron assumed («no forces of constraint»). Debye independently, Phys. Z. 24, 161-166",
+      "grade": "documented"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "same",
+        "key": "ch06.choice.same",
+        "hypothesis": "thomson"
+      },
+      {
+        "id": "longer",
+        "key": "ch06.choice.longer",
+        "hypothesis": "compton"
+      },
+      {
+        "id": "unknown",
+        "key": "ch06.choice.unknown",
+        "hypothesis": null
+      }
+    ],
+    "axis": {
+      "key": "ch06.predict.axis",
+      "quantity": "scatteredWavelengthPm",
+      "angle": 90,
+      "min": 70,
+      "max": 76,
+      "start": 70,
+      "steps": {
+        "enthusiast": 0.5,
+        "researcher": 0.1
+      },
+      "params": {
+        "lambda0": 70.8,
+        "angle": 90
+      },
+      "source": "Engine compton.js, CODATA 2022: h/mc = 2.4263 pm; with Compton's lambda0 = 0.708 A (Phys. Rev. 21, 495): 71.511 at 45 deg, 73.226 at 90, 74.942 at 135. Thomson's ghost at 70.8 at every angle. Start at 70, away from both answers. Values computed by Ymir, 12/12/2026"
+    }
+  },
+  "experiment": {
+    "lambda0Pm": 70.8,
+    "angles": [
+      45,
+      90,
+      135
+    ],
+    "may1923": {
+      "angle": 90,
+      "measuredPm": 73.0,
+      "theoryPm": 73.2,
+      "source": "Compton, Phys. Rev. 21, 495 (1923)",
+      "grade": "documented",
+      "note": "fig. 4: 0.708 -> 0.730 A, Delta lambda 0.022 against 0.024 A with gamma = 0.0242 A (p. 494 eq. 31: 0.0484 sin^2(theta/2) A)"
+    },
+    "november1923": {
+      "agreementPm": 0.1,
+      "source": "Compton, Phys. Rev. 22, 412 (1923)",
+      "grade": "documented",
+      "note": "figs. 3-4 p. 411, no table: the modified peak falls on line T within less than 1 minute of arc, about 0.001 A; the unmodified peak on lambda0 (line P). The modified peak is broader and stronger at large angles; scattered intensity about 1/25 000 of the primary"
+    },
+    "source": "Compton, Phys. Rev. 21, 483-502 (1923); Compton, Phys. Rev. 22, 409-413 (1923)",
+    "grade": "documented",
+    "note": "engine uses today's constants; Compton's 1923 theory used h/mc = 0.0242 A. Today Mo K-alpha1 is about 70.93 pm (from memory, not read on a table): the 0.2 % gap is the X-unit scale, not Compton's error. The unshifted line is not in the engine: its weight per target is #49's model"
+  },
+  "unshifted": {
+    "key": "ch06.unshifted",
+    "view": "today",
+    "source": "Compton, Phys. Rev. 21, 502 (1923); Compton, Phys. Rev. 22, 412-413 (1923)",
+    "note": "today's explanation: tightly bound electron, the whole atom recoils (carbon 12 u is about 21 900 electron masses, shift at 90 deg about 1.1e-4 pm). Compton 1923: «Perhaps if an electron is bound in the atom too firmly to recoil, the incident quantum ... may spread itself over a large number of electrons ... making interference possible» (21, 502); part from regular reflection by graphite crystallites, «the reasons underlying this distribution are puzzling» (22, 412-413). More weight for heavy targets: today's physics; Clark & Duane, PNAS 9, 413 (1923, OCR) found the shifted part «inappreciable» with heavy radiators",
+    "grade": "documented"
+  },
+  "anecdotes": [
+    {
+      "id": "tube",
+      "key": "ch06.anecdote.tube",
+      "params": {
+        "times": 125
+      },
+      "source": "Compton, Phys. Rev. 22, 410 (1923)",
+      "at": "bench",
+      "note": "tube of special design, water-cooled target 2 cm from the graphite, 125 times as intense as a Coolidge tube; electrodes from the General Electric Company",
+      "grade": "documented"
+    },
+    {
+      "id": "faint",
+      "key": "ch06.anecdote.faint",
+      "params": {
+        "fraction": 25000
+      },
+      "source": "Compton, Phys. Rev. 22, 412 (1923)",
+      "at": "bench",
+      "note": "scattered radiation about 1/25 000 of the primary beam, so the points are «a little erratic»",
+      "grade": "documented"
+    },
+    {
+      "id": "fluorescence",
+      "key": "ch06.anecdote.fluorescence",
+      "source": "Compton, Phys. Rev. 21, 485 (1923)",
+      "at": "read",
+      "note": "note 1: in Phil. Mag. 41, 749 (1921) Compton had read the softer secondary rays as fluorescence; in 1923 the new considerations point the other way",
+      "grade": "documented"
+    },
+    {
+      "id": "debye",
+      "key": "ch06.anecdote.debye",
+      "source": "Debye, Phys. Z. 24, 161-166 (1923); Compton, Phys. Rev. 21, 502 (1923)",
+      "at": "history",
+      "translation": true,
+      "note": "Debye signed Zurich 10 March 1923, received 14 March, issue of 15 April; cites Compton's measurements (Bull. NRC 20, October 1922), not his theory; the idea came to him «vor laengerer Zeit». Compton sent his paper on 13 December 1922 (p. 502), printed in May 1923; in November he cites Debye «Cf. also» (22, 409 note 3). Allison 1965 («a few days after») is wrong on the dates: not used",
+      "grade": "documented"
+    },
+    {
+      "id": "duane",
+      "key": "ch06.anecdote.duane",
+      "source": "Clark & Duane, Proc. Natl. Acad. Sci. 9, 413-424 (1923); Allison & Duane, Proc. Natl. Acad. Sci. 11, 25-27 (1925)",
+      "at": "verdict",
+      "hypothesis": "compton",
+      "note": "read on OCR: Clark and Duane at Harvard, tungsten on graphite, «no evidence» of the shifted line, «tertiary radiation» from photoelectrons; Allison and Duane, communicated 5 December 1924, find it: Compton's equation «represents the wave-lengths of a large part of the secondary radiation»",
+      "grade": "documented"
+    },
+    {
+      "id": "debate",
+      "key": "ch06.anecdote.debate",
+      "source": "Allison, Biogr. Mem. Natl. Acad. Sci., 85-86 (1965)",
+      "grade": "told",
+      "at": "history",
+      "note": "Allison, Duane's coauthor, forty years later, pp. 85-86: the «debate» at the APS Christmas meeting of 1923, continued in summer 1924 at the British Association in Toronto, W. H. Bragg presiding; Duane withdraws at an APS meeting in 1924"
+    },
+    {
+      "id": "cloud-chamber",
+      "key": "ch06.anecdote.cloudChamber",
+      "params": {
+        "photos": 1300,
+        "pairs": 38,
+        "right": 18
+      },
+      "source": "Compton & Simon, Phys. Rev. 26, 289-299 (1925)",
+      "at": "explore",
+      "note": "almost 1300 stereoscopic cloud-chamber photographs, lit by exploding tungsten wires; of the last 850, 38 with a recoil track and a beta track; 18 in the right direction within 20 deg, four times chance, chance probability about 1/250 (p. 289 on the scan, rest on OCR)",
+      "grade": "documented"
+    },
+    {
+      "id": "marks",
+      "key": "ch06.anecdote.marks",
+      "params": {
+        "marks": 6000
+      },
+      "source": "Phys. Z. 24, no. 8, cover p. II (1923)",
+      "at": "explore",
+      "note": "the issue with Debye's paper announces that the subscription for the second quarter of 1923 rises to 6000 marks because of inflation (the post office had collected 3000)",
+      "grade": "documented"
+    }
+  ],
+  "history": [
+    {
+      "id": "article",
+      "key": "ch06.history.article",
+      "params": {
+        "measured": 73.0,
+        "theory": 73.2
+      },
+      "source": "Compton, Phys. Rev. 21, 483-502 (1923); Compton, Phys. Rev. 22, 409-413 (1923)",
+      "view": "then",
+      "note": "sent 13 December 1922 (p. 502), printed May 1923, one measurement at 90 deg (p. 495); second paper signed 9 May 1923, printed November 1923: 45, 90, 135 deg within 0.001 A",
+      "grade": "documented"
+    },
+    {
+      "id": "doubt",
+      "key": "ch06.history.doubt",
+      "source": "Clark & Duane, Proc. Natl. Acad. Sci. 9, 413-424 (1923); Bohr & Kramers & Slater, Phil. Mag. 47, 785-802 (1924); Compton & Simon, Phys. Rev. 26, 289-299 (1925)",
+      "view": "then",
+      "note": "Duane's tertiary radiation (OCR). BKS text not read: metadata only, content via Compton & Simon 1925, which call the statistical view (energy and momentum conserved only on average) irreconcilable with their data (OCR). The card says no more than this about BKS",
+      "grade": "documented"
+    },
+    {
+      "id": "coincidences",
+      "key": "ch06.history.coincidences",
+      "source": "Bothe & Geiger, Z. Phys. 32, 639-663 (1925); Compton & Simon, Phys. Rev. 26, 289-299 (1925)",
+      "view": "then",
+      "note": "Bothe and Geiger: counters, recoil electron and scattered quantum at the same instant; text not read, metadata only, content via Compton & Simon note 10 (OCR). Compton and Simon: direction of the scattered quantum follows the recoil event by event (read). Bothe-Geiger = simultaneity, Compton-Simon = direction. BKS abandoned in 1925, said as a consequence; Bohr's letter not read",
+      "grade": "documented"
+    }
+  ],
+  "explore": {
+    "targets": [
+      {
+        "id": "graphite",
+        "key": "ch06.explore.target.graphite",
+        "Z": 6
+      },
+      {
+        "id": "aluminium",
+        "key": "ch06.explore.target.aluminium",
+        "Z": 13
+      },
+      {
+        "id": "copper",
+        "key": "ch06.explore.target.copper",
+        "Z": 29
+      },
+      {
+        "id": "silver",
+        "key": "ch06.explore.target.silver",
+        "Z": 47
+      },
+      {
+        "id": "lead",
+        "key": "ch06.explore.target.lead",
+        "Z": 82
+      }
+    ],
+    "angle": {
+      "start": 90,
+      "min": 0,
+      "max": 180,
+      "step": 15,
+      "marked": [
+        45,
+        90,
+        135
+      ]
+    },
+    "source": "Compton, Phys. Rev. 21, 502 (1923); Clark & Duane, Proc. Natl. Acad. Sci. 9, 413-424 (1923)",
+    "grade": "documented",
+    "note": "the target list is a game choice; the shifted peak does not depend on the target (h/mc), the weight of the unshifted line grows with Z: today's physics, Compton's theory is for light elements (p. 502), Clark & Duane saw almost no shifted line with heavy radiators (OCR)",
+    "challenges": [
+      {
+        "id": "right-angle",
+        "key": "ch06.challenge.rightAngle",
+        "type": "shiftEqualsComptonWavelength",
+        "angle": 90,
+        "source": "Compton, Phys. Rev. 22, 409 (1923)",
+        "note": "at 90 deg Delta lambda = h/mc = 2.4263 pm",
+        "grade": "documented"
+      },
+      {
+        "id": "double",
+        "key": "ch06.challenge.double",
+        "type": "shiftRatio",
+        "reference": 90,
+        "ratio": 2,
+        "source": "Compton, Phys. Rev. 21, 487 (1923)",
+        "note": "Delta lambda = (2h/mc) sin^2(theta/2): twice the 90 deg shift only at 180 deg, 4.853 pm, the end of the range; Compton measured up to 135 deg",
+        "grade": "documented"
+      },
+      {
+        "id": "heavy",
+        "key": "ch06.challenge.heavy",
+        "type": "unshiftedDominates",
+        "source": "Clark & Duane, Proc. Natl. Acad. Sci. 9, 413-424 (1923)",
+        "note": "with lead the unshifted line outweighs the shifted one: today's physics, Clark & Duane read on OCR",
+        "grade": "documented"
+      }
+    ]
+  },
+  "then": [
+    {
+      "id": "thomson",
+      "key": "ch06.then.thomson",
+      "hypothesis": "thomson",
+      "source": "Compton, Phys. Rev. 21, 485 (1923)",
+      "note": "«This failure makes it appear improbable that a satisfactory explanation ... can be reached on the basis of the classical electrodynamics»",
+      "grade": "documented"
+    },
+    {
+      "id": "compton",
+      "key": "ch06.then.compton",
+      "hypothesis": "compton",
+      "source": "Compton, Phys. Rev. 21, 501 (1923)",
+      "note": "«can leave but little doubt that the scattering of X-rays is a quantum phenomenon»; «not a single adjustable constant»",
+      "grade": "documented"
+    }
+  ],
+  "openProblem": {
+    "key": "ch06.openProblem",
+    "source": "Compton, Phys. Rev. 21, 483-502 (1923); Compton, Phys. Rev. 22, 409-413 (1923); Compton & Simon, Phys. Rev. 26, 289-299 (1925)",
+    "view": "then",
+    "note": "unshifted part «puzzling» (22, 413); «the difficult question of the relation between interference and the quantum theory» (21, 502): the shift is measured by diffraction on a crystal; BKS question settled in 1925",
+    "grade": "documented"
+  },
+  "nextQuestion": {
+    "key": "ch06.nextQuestion",
+    "source": "de Broglie, Ann. de Phys. (10) 3, 22-128 (1925)",
+    "note": "the question is the lead's bridge; no intention of de Broglie to answer Compton is claimed",
+    "grade": "documented"
+  },
+  "formulas": [
+    {
+      "id": "thomson",
+      "text": "λ′ = λ₀",
+      "source": "Compton, Phys. Rev. 21, 485 (1923); Debye, Phys. Z. 24, 161 (1923)",
+      "note": "Thomson scattering by a free electron at rest; intensity (1 + cos²θ)/2",
+      "grade": "documented"
+    },
+    {
+      "id": "compton",
+      "text": "λ′ − λ₀ = (h/mc)(1 − cos θ)",
+      "source": "Compton, Phys. Rev. 22, 409 (1923)",
+      "note": "eq. 1, h/mc = 0.0242 A; in 21 p. 487 eq. 5 as lambda0 + (2h/mc) sin^2(theta/2). Debye writes it in dimensionless frequencies, Phys. Z. 24, 162, with 0.0243e-8 cm; his p. 165 «0.0234 A» is a misprint, not used",
+      "grade": "documented"
+    }
+  ]
+}
