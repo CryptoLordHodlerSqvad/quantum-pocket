@@ -26,6 +26,13 @@ test('the boot style block sits in <head> and covers leaving and reduced motion'
   assert.ok(style.includes(":root[data-motion='reduce'] .boot-steps span"));
 });
 
+test('#boot carries the padding and .boot-header does not', () => {
+  const boot = html.slice(html.indexOf('#boot {'), html.indexOf('}', html.indexOf('#boot {')));
+  const header = html.slice(html.indexOf('.boot-header {'), html.indexOf('}', html.indexOf('.boot-header {')));
+  assert.ok(boot.includes('padding: calc(env(safe-area-inset-top) + 16px)'));
+  assert.ok(!header.includes('padding'));
+});
+
 test('index.html keeps exactly two script tags: import map and main.js', () => {
   assert.equal(html.split('<script').length - 1, 2);
 });
