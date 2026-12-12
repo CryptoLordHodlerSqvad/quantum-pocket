@@ -69,12 +69,14 @@ export function createStageView({ win, element, benchScene, reducedMotion, butto
 
   function onTurn(dx) {
     stopAnimation();
+    forgetTap();
     view = turn(view, dx);
     apply();
   }
 
   function onPinch(ratio, mx, my) {
     stopAnimation();
+    forgetTap();
     const { left, top, width, height } = element.getBoundingClientRect();
     view = pinch(view, ratio, unit((mx - left) / width), unit((my - top) / height));
     apply();
