@@ -80,6 +80,9 @@ export const kind = Object.freeze({
       y: point.value,
     })),
   judge: judgeChapter,
+  domain: (chapter) => [chapter.experiment.temperatures[0], chapter.experiment.temperatures.at(-1)],
+  range: () => [0, 1.8],
+  thumbKeys: Object.freeze({ x: 'chapter.thumbX', y: 'chapter.thumbY' }),
 });
 
 function judgeChapter(chapter, points, formula) {

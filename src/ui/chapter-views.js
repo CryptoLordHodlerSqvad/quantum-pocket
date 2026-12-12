@@ -1,12 +1,12 @@
 import { createChart } from './chart.js';
 import { lawCurve } from '../chapters/ch01.js';
+import { kindOf } from '../chapters/kinds.js';
 import { moreButton } from './more.js';
 import { stepFor, createAxisPredict } from './predict-axis.js';
 
 const THUMB = {
   width: 320,
   height: 120,
-  y: [0, 1.8],
   margin: { left: 4, right: 4, top: 20, bottom: 20 },
 };
 
@@ -78,19 +78,20 @@ export function ghostOf(chapter, prediction) {
 }
 
 function curveThumb(doc, t, chapter, hypothesis, size, points = []) {
-  const { experiment } = chapter;
-  const temperatures = experiment.temperatures;
+  const kind = kindOf(chapter);
   const chart = createChart({
     doc,
-    x: [temperatures[0], temperatures.at(-1)],
+    x: kind.domain(chapter),
+    y: kind.range(chapter),
     ...size,
-    labels: { x: t('chapter.thumbX'), y: t('chapter.thumbY') },
+    labels: { x: t(kind.thumbKeys.x), y: t(kind.thumbKeys.y) },
     decorative: true,
     className: 'chart chart-thumb',
   });
-  chart.setCurve(hypothesis.id, curveData(experiment, hypothesis.formula, temperatures), 'curve-hypothesis');
+  const curve = kind.curve(chapter, hypothesis.formula);
+  if (curve.length > 0) chart.setCurve(hypothesis.id, curve, 'curve-hypothesis');
   for (const point of points) {
-    chart.addPoint({ x: point.temperature, y: point.value, sigma: point.sigma });
+    chart.addPoint({ x: point.x, y: point.y, sigma: point.sigma });
   }
   return chart.element;
 }
