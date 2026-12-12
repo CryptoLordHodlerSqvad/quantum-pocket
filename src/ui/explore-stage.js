@@ -2,10 +2,17 @@ import { createExploreScene } from '../render/explore-scene.js';
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
-export function createExploreStage({ doc, canvas, scene, camera, requestRender }) {
+export function createExploreStage({
+  doc,
+  canvas,
+  scene,
+  camera,
+  requestRender,
+  createScene = createExploreScene,
+}) {
   const element = doc.createElement('div');
   element.className = 'explore-stage';
-  const exploreScene = createExploreScene({ scene, camera, requestRender });
+  const exploreScene = createScene({ scene, camera, requestRender });
   const win = doc.defaultView;
   let shown = false;
   let observer = null;
