@@ -12,8 +12,9 @@ import { createNotebookView } from './notebook.js';
 import { createAid } from './aid-view.js';
 import { screenState } from './chapter-state.js';
 import { createChapterIdle } from './chapter-idle.js';
+import { createDetails } from './details/details.js';
 
-const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {} };
+const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {}, stamp() {} };
 
 export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d }) {
   const section = element(doc, 'section', 'chapter');
@@ -47,7 +48,8 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
 
   const aid = createAid({ doc, t, chapter, tried, seed, refresh: render });
   const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
-  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid };
+  const details = createDetails({ doc, sound, win: doc.defaultView });
+  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details };
   const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay };
 
   function pushEntry(state) {
@@ -150,8 +152,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       pushed = 0;
       restarting = false;
       tried.splice(0, tried.length, ...(snapshot?.tried ?? []));
-      aid.reset();
-      run.reset();
+      for (const part of [aid, run, details]) part.reset();
       if (snapshot) explore.restore(snapshot);
       bench.restore(snapshot);
       if (snapshot) notes.restore(snapshot);

@@ -42,6 +42,22 @@ export function pointsText(t, shown, total) {
   return t('chapter.points', { params: { count: shown, total } });
 }
 
+export function pointsInto(node, t, shown, total, roll = false) {
+  const text = pointsText(t, shown, total);
+  const digits = String(shown);
+  const at = text.indexOf(digits);
+  if (at < 0) {
+    node.textContent = text;
+    return;
+  }
+  const doc = node.ownerDocument;
+  const digit = element(doc, 'span', null, roll ? 'count-digit roll' : 'count-digit');
+  digit.textContent = digits;
+  const reel = element(doc, 'span', null, 'count-reel');
+  reel.append(digit);
+  node.replaceChildren(text.slice(0, at), reel, text.slice(at + digits.length));
+}
+
 export function curveData(experiment, lawName, temperatures) {
   return lawCurve(lawName, experiment, temperatures).map(({ temperature, value }) => ({
     x: temperature,
@@ -91,7 +107,9 @@ function hypothesisCard(context, hypothesis, points) {
   body.textContent = t(hypothesis.key, { params });
   const source = element(doc, 'p', null, 'chapter-source');
   source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
-  card.append(title, body, curveThumb(doc, chapter, hypothesis, THUMB, points), source);
+  const thumb = curveThumb(doc, chapter, hypothesis, THUMB, points);
+  context.details.thumb(thumb, hypothesis.id);
+  card.append(title, body, thumb, source);
   if (discarded) {
     const stamp = element(doc, 'p', null, 'chapter-stamp');
     stamp.textContent = t('chapter.notHolds');
@@ -107,7 +125,11 @@ function choiceButton(context, choice) {
   node.type = 'button';
   node.dataset.choice = choice.id;
   const hypothesis = chapter.hypotheses.find((h) => h.id === choice.hypothesis);
-  if (hypothesis) node.append(curveThumb(doc, chapter, hypothesis, THUMB));
+  if (hypothesis) {
+    const thumb = curveThumb(doc, chapter, hypothesis, THUMB);
+    context.details.thumb(thumb, `choice:${choice.id}`);
+    node.append(thumb);
+  }
   const label = element(doc, 'span');
   label.textContent = text(t, choice);
   node.append(label);
@@ -115,23 +137,27 @@ function choiceButton(context, choice) {
   return node;
 }
 
-export function readView({ doc, t, chapter, depth, picker }) {
+export function readView({ doc, t, chapter, depth, picker, details }) {
   const view = element(doc, 'div');
   const intro = element(doc, 'p', 'chapter-intro');
   intro.textContent = text(t, chapter.intro);
+  const picked = depth();
   const more = moreButton({
     doc,
     t,
     paragraph: intro,
     key: chapter.intro.key,
     params: chapter.intro.params,
-    depth: depth(),
+    depth: picked,
     source: chapter.intro.source,
   });
   const problem = element(doc, 'h2', 'chapter-problem');
   problem.textContent = text(t, chapter.problem);
-  view.append(intro, more, problem);
-  if (depth() === null) view.prepend(picker.cards());
+  if (picked === null) {
+    view.append(picker.cards(), intro, more, problem);
+  } else {
+    view.append(details.year(chapter), intro, more, problem);
+  }
   return view;
 }
 

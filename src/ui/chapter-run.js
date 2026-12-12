@@ -1,6 +1,6 @@
 import { natureChart, natureView, verdictView, verdictState } from './chapter-result.js';
 import { createFrameLoop } from './chapter-clock.js';
-import { roundTo, pointsText } from './chapter-views.js';
+import { roundTo, pointsInto } from './chapter-views.js';
 import { measurePoints, judge } from '../chapters/ch01.js';
 
 const POINT_INTERVAL = 700;
@@ -58,7 +58,7 @@ export function createRun({ doc, t, chapter, seed, isVisible, onDone, depth, sou
     run.chart.addPoint({ x: point.temperature, y: point.value, sigma: point.sigma });
     run.measured.push(roundTo(point.value, 4));
     run.shown += 1;
-    doc.getElementById('chapter-count').textContent = pointsText(t, run.shown, total);
+    pointsInto(doc.getElementById('chapter-count'), t, run.shown, total, true);
   }
 
   function finish() {

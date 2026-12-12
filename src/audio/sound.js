@@ -77,5 +77,8 @@ export function createSound({ AudioContextClass }) {
     thud() {
       play([{ type: 'sine', freq: 110, start: 0, dur: 0.15, peak: PEAK }]);
     },
+    stamp() {
+      play([{ type: 'sine', freq: 140, start: 0, dur: 0.08, peak: SOFT_PEAK }]);
+    },
   };
 }
