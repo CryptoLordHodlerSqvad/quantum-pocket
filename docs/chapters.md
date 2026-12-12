@@ -159,8 +159,10 @@ recalls...").
 
 ### 8. Schrödinger and Born
 - The probability rule, the most cited sentence of quantum mechanics, enters in a note added in proof to Born's
-  1926 article: in the text probability is proportional to the wave function, in the note to its square. Source:
-  Z. Phys. 37, 863. **Documented**, to be read on the original before quoting it word for word.
+  1926 article: in the text the wave function determines the probability, in the note the probability is
+  proportional to its square. Born writes of collisions; the probability density of position is Pauli's (October
+  1926, Z. Phys. 41, 83). Source: Z. Phys. 37, 863. **Documented**, read in translation only: paraphrased, never
+  quoted word for word until read on the original.
 - Schrödinger works on the equation during the 1925 Christmas holidays in Arosa; on 27 December he writes to Wien
   that he is optimistic about the hydrogen atom, and wants more mathematics. Source: DSB and arXiv:2601.05337,
   fragments. The letter's existence **documented**, its text **to verify**.

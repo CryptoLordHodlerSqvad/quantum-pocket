@@ -1,0 +1,161 @@
+{
+  "ch08.title": "Zurich and Göttingen, 1926: where is the electron?",
+  "ch08.intro": {
+    "explorer": "In 1926 Schrödinger finds an equation for the electron of the atom: Bohr's energies come out by themselves, with no added rules. But what does his function describe? He thinks of a smeared charge, Born of a probability.",
+    "enthusiast": "In January 1926 Schrödinger, in Zurich, sends the Annalen a wave equation for the hydrogen atom. Bohr's energies come out the way the nodes of a vibrating string do, with no rules about whole numbers. The question remains: what is the wave function? In June Schrödinger reads it as a smeared electric charge; four days later Born, in Göttingen, ties it to a probability.",
+    "researcher": "At the end of January 1926 the Annalen der Physik receive from Zurich Schrödinger's first paper, Quantisierung als Eigenwertproblem. A stationary wave equation for the hydrogen atom, derived from a variational problem, gives Bohr's eigenvalues: the integers arise like the number of nodes of a string. In this part the function is real and has no precise physical meaning yet. In June, in the fourth part, Schrödinger reads it as a density of electric charge. Four days later Born, in Göttingen, in a note on collisions, gives it a meaning of probability. Two different readings of the same function."
+  },
+  "ch08.problem": "If you measure where the electron is, what do you find?",
+  "ch08.instrument.manyAtoms": "Many hydrogen atoms, all in the same state",
+  "ch08.instrument.oneAtom": "A single atom, measured again and again",
+  "ch08.instrument.positionDetector": "Position detector, one point per atom",
+  "ch08.instrument.trackingCamera": "Camera that follows the electron",
+  "ch08.hint.oneAtom": {
+    "explorer": "After the first measurement the atom is no longer as before. To see what the state is like you need a new atom for each point, always prepared the same way.",
+    "enthusiast": "A position measurement changes the state of the atom: measuring it again no longer tells what the starting state was like. Each point must come from a different atom, prepared in the same state as the others.",
+    "researcher": "After a position measurement the atom is no longer in the starting state. To sample the distribution of that state you need many copies prepared the same way: one point per copy, never two measurements on the same atom."
+  },
+  "ch08.hint.trackingCamera": {
+    "explorer": "There is no path to film. Each measurement gives one point only, and the next point comes from another atom.",
+    "enthusiast": "In the lowest state the electron has no trajectory to follow. A position measurement gives a point; the cloud is built from many points taken on different atoms, never by joining the points into a trail.",
+    "researcher": "A stationary state has no trajectory: its density does not change in time. A position measurement returns a point. The figure comes from accumulating outcomes on different atoms, and joining the points into a path would invent a motion the theory does not contain."
+  },
+  "ch08.hypothesis.ring": {
+    "explorer": "Bohr, 1913: the electron goes round a circle of fixed radius. Every measurement finds it at the same distance from the nucleus.",
+    "enthusiast": "In Bohr's 1913 model the electron of the lowest state is on a circular orbit of fixed radius. If you measure its distance from the nucleus, you always find the same: no measurement falls farther out or closer in.",
+    "researcher": "In 1913 Bohr fixes for the lowest state a circular orbit whose radius comes from the charge and mass of the electron and Planck's constant. Sommerfeld adds ellipses, but for the lowest state the circle stays. Every distance measurement would give the same value. As a formula: {formula}."
+  },
+  "ch08.hypothesis.charge": {
+    "explorer": "Schrödinger, 1926: the electron is a charge smeared around the nucleus, like a still mist. There are no points: there is more charge in some places and less in others.",
+    "enthusiast": "For Schrödinger, in June 1926, his function describes an electric charge smeared through space. In a stationary state the charge stands still, and that explains why the atom does not radiate. A measurement would find a piece of charge in every region, not a whole electron at a point.",
+    "researcher": "In the fourth part, received in June 1926, Schrödinger computes the density of electricity from the function times its conjugate and takes it as real, electrodynamically active. With a single eigenstate the distribution is static: the ground state does not radiate, a solution he calls astonishingly simple. There are no points: the fraction beyond a radius is a fraction of charge. As a formula: {formula}."
+  },
+  "ch08.hypothesis.dots": {
+    "explorer": "Born for collisions, Pauli for positions, 1926: the function says how likely it is to find the electron in a place. Each measurement finds it whole, at a single point, and the points pile up.",
+    "enthusiast": "Born, in 1926, ties the wave function to a probability: he does it for collisions, and the square appears in a note. Pauli, in October, says it for positions. Each measurement finds the whole electron at a point; where the function is large the points are dense, where it is small they are sparse.",
+    "researcher": "Born, in his June 1926 note on collisions, writes that the function of the scattered wave determines the probability of a direction; in a note added in proof he specifies that its square is what counts. Pauli, in October, extends the rule to coordinates: the squared modulus of the function, times the volume element, is the probability of finding the system there. Each measurement gives a whole electron at a point; the average over many measurements equals Schrödinger's charge fraction. As a formula: {formula}."
+  },
+  "ch08.choice.ring": "All on the circle",
+  "ch08.choice.smear": "A mist with no points",
+  "ch08.choice.dots": "Scattered points, dense near the nucleus",
+  "ch08.choice.unknown": "I don't know",
+  "ch08.predict.axis": {
+    "explorer": "You measure where the electron is on {count} atoms. In how many measurements do you find it farther than {radius} picometres from the nucleus?",
+    "enthusiast": "On {count} hydrogen atoms in the lowest state you measure the distance of the electron from the nucleus. {radius} picometres is the radius of Bohr's orbit. In how many measurements out of {count} do you find it farther out?",
+    "researcher": "On {count} hydrogen atoms in the ground state you measure the position of the electron. The Bohr radius is {radius} picometres, and it is also the most probable distance. In how many measurements out of {count} is the electron beyond that radius?"
+  },
+  "ch08.hint.ring": {
+    "explorer": "Look at the points: they are not on a circle. Some are close to the nucleus, many farther out. No fixed orbit.",
+    "enthusiast": "The points do not all fall at the same distance: they are scattered, dense near the nucleus and sparser and sparser outside. More than half fall beyond the Bohr radius. A fixed orbit would put them all on a circle.",
+    "researcher": "The distribution of distances is not a single peak: it is broad, with its maximum right at the Bohr radius but with much probability beyond. A circular orbit would give every measurement at the same radius, which the points refute."
+  },
+  "ch08.hint.charge": {
+    "explorer": "Look at how they arrive: one whole point at a time, never a bit of mist. The mist shows only when the points are many.",
+    "enthusiast": "The final shape looks like a mist, but it is built from whole points, one per measurement. A detector counts whole electrons, never fractions. What Schrödinger called a smeared charge is the average of many measurements.",
+    "researcher": "The average density equals Schrödinger's smeared charge, but each measurement records a whole electron at a single position, never a fraction of charge. The mist is a statistic of outcomes, not an object present in every atom."
+  },
+  "ch08.wonder": {
+    "explorer": "The electron has no orbit. Each measurement finds it at a point, and after many atoms the points draw a cloud. In the lowest state the cloud is denser near the nucleus.",
+    "enthusiast": "Each point is a measurement on a different atom. No point says where the electron was before: together they say how likely it is to find it in each place. More than half the measurements fall beyond the Bohr radius, even though it is the most probable distance.",
+    "researcher": "Each point is the outcome of a position measurement on a different copy of the same state. The density of the points follows the square of the wave function. In the ground state the most probable distance is the Bohr radius, but the distribution is skewed and more than half the measurements fall beyond it. The angular momentum of the ground state is zero, not Bohr's."
+  },
+  "ch08.modern": {
+    "explorer": "Measuring the electron one atom at a time is an ideal experiment, not one of 1926. Real experiments, much later, measure other things and agree with the equation.",
+    "enthusiast": "Nobody measures the position of the hydrogen electron atom by atom with this precision: it is an ideal experiment. Real experiments, since 1981, measure the distribution of the electron's velocities or photograph the nodes of excited states, and they agree with Schrödinger.",
+    "researcher": "This lab is an ideal experiment: nobody measures the position of the hydrogen electron atom by atom to the picometre. Lohmann and Weigold, in 1981, measured the momentum distribution of the electron in the ground state; Stodolna and colleagues, in 2013, saw the nodes of excited states of hydrogen in an electric field. Both agree with Schrödinger's equation."
+  },
+  "ch08.colour": {
+    "explorer": "The colour of the points is not measured: it is the sign of the function computed at that point.",
+    "enthusiast": "The two colours of the points do not come from the measurement, which only says where. They are the sign of the wave function computed there: it changes across a node. Changing all the signs together does not change the state.",
+    "researcher": "A position measurement returns only the point. The colour is the sign of the wave function computed at that point, a label of the theory: it changes across a nodal surface, but the global sign is a convention, because the function and its opposite describe the same state."
+  },
+  "ch08.anecdote.arosa": {
+    "explorer": "On {letterDay} December 1925 Schrödinger writes from Arosa, in the mountains, to the physicist Wien. A month later his first paper on the hydrogen atom reaches the journal.",
+    "enthusiast": "Schrödinger spends the Christmas holidays of 1925 in Arosa, in Switzerland. On {letterDay} December he writes from there to Wilhelm Wien. On {receivedDay} January 1926 the Annalen der Physik receive from Zurich his first paper on the hydrogen atom.",
+    "researcher": "On {letterDay} December 1925 Schrödinger writes from Arosa to Wilhelm Wien, editor of the Annalen der Physik. The letter is a fixed point for dating the work; we do not quote it here, because we have not read it. On {receivedDay} January 1926 the journal receives from Zurich the first part of Quantisierung als Eigenwertproblem."
+  },
+  "ch08.anecdote.debye": {
+    "explorer": "Bloch recalls that Debye found electron waves without an equation childish. A few weeks later Schrödinger speaks again: he has found the equation.",
+    "enthusiast": "Felix Bloch, then a student in Zurich, recalls a colloquium: Debye asks Schrödinger to present de Broglie's ideas, then says that talking about waves without a wave equation is childish. A few weeks later Schrödinger opens another colloquium saying he has found one. Bloch warns that he does not give the exact words.",
+    "researcher": "Felix Bloch, fifty years later, recalls that Debye asked Schrödinger to report on de Broglie's thesis and then found that way of talking rather childish: to deal properly with waves one needs a wave equation. A few weeks later Schrödinger began another colloquium announcing he had found one. Bloch makes clear he does not vouch for the words; Debye, years later, did not remember the episode."
+  },
+  "ch08.anecdote.string": {
+    "explorer": "Schrödinger writes that the whole numbers of the atom arise like the nodes of a vibrating string. The empty shells of the cloud are those nodes.",
+    "enthusiast": "On the first page of 1926 Schrödinger promises a theory in which whole numbers are no longer mentioned: they come out by themselves, like the number of nodes of a vibrating string. Further on he counts the nodal spheres of the function: they are the empty shells you see in the cloud.",
+    "researcher": "Schrödinger opens the paper saying that in the new rule the words whole numbers no longer appear: integrality arises naturally, like the number of nodes of a vibrating string. Further on he writes that the radial quantum number counts exactly the nodal spheres. Mind the notation: his l is our principal number and his n the azimuthal one, the opposite of today."
+  },
+  "ch08.anecdote.footnote": {
+    "explorer": "The most cited rule of quantum mechanics enters in a footnote. Born adds it while correcting the proofs: what counts is the square of the function.",
+    "enthusiast": "In the text of his paper on collisions Born writes that the function determines the probability. Correcting the proofs he adds a note: on closer thought, the probability is proportional to the square. It is the rule you use in this chapter.",
+    "researcher": "In his June 1926 paper on collisions Born writes that the function of the scattered wave determines the probability that the electron leaves in a given direction. In a note added in proof he specifies that, on more careful consideration, the probability is proportional to the square of that function. We give it in paraphrase, from a translation: the German original has not been read."
+  },
+  "ch08.anecdote.fourDays": {
+    "explorer": "Two readings of the same function reach the journals four days apart, in June 1926: charge for Schrödinger, probability for Born.",
+    "enthusiast": "The paper in which Schrödinger reads the function as electric charge reaches the Annalen on {charge} June 1926. The note in which Born ties it to a probability reaches the Zeitschrift für Physik on {probability} June 1926. Four days.",
+    "researcher": "Schrödinger's fourth part, with the charge density, is received by the Annalen der Physik on {charge} June 1926; Born's note on collisions, with the probability, by the Zeitschrift für Physik on {probability} June. Two opposite interpretations of the same function, four days apart."
+  },
+  "ch08.anecdote.boat": {
+    "explorer": "Bloch recalls a boat trip on the lake of Zurich: Hückel writes a rhyme. Erwin computes a lot with his wave function, but what can it be?",
+    "enthusiast": "In the summer of 1926, Bloch tells, students and teachers take a boat trip on the lake of Zurich. Erich Hückel writes a verse: Erwin with his wave function already computes many things; one would just like to know what one should imagine by it.",
+    "researcher": "Felix Bloch recalls a boat trip on the lake of Zurich in the summer of 1926 and a verse by Erich Hückel, in German: with his wave function Erwin already computes many things; one would really like to know what one should imagine by it. It is the question of the chapter, in rhyme, written while Schrödinger and Born gave two different answers."
+  },
+  "ch08.history.equation": {
+    "explorer": "January 1926: Schrödinger finds the equation of the hydrogen atom. Bohr's energies come out by themselves, without imposing them.",
+    "enthusiast": "In January 1926 Schrödinger, in Zurich, writes a wave equation for the hydrogen atom. For the bound electron, acceptable solutions exist only for certain energies, and they are Bohr's. He acknowledges his debt to de Broglie, but he looks for standing waves, not travelling ones.",
+    "researcher": "The first part of Quantisierung als Eigenwertproblem, received in January 1926, replaces the quantum rules with an eigenvalue problem: for negative energies, those of the bound electron, finite and continuous solutions exist only at Bohr's levels; for positive ones every value is allowed, the continuous spectrum. Schrödinger credits the idea to de Broglie, but his is a standing wave. In the February additions in proof he requires the integral of the square of the function to be one, without yet saying what it is."
+  },
+  "ch08.history.bornRule": {
+    "explorer": "Born, in 1926, says the wave function gives probabilities and writes that he is tempted to give up determinism in the world of atoms.",
+    "enthusiast": "Born studies collisions between electrons and atoms. The function does not say where the electron will go, but how likely each direction is. He himself writes that he tends to give up determinism in the atomic world. In the autumn Pauli uses the same rule for positions.",
+    "researcher": "In the June note and the long July 1926 paper Born treats collisions: the function of the scattered wave does not fix the outcome, it fixes its probability, and he says he tends to give up determinism in the atomic world. In October Pauli, in a letter to Heisenberg and then in a paper, applies the rule to coordinates: the squared modulus of the function is the probability density of the position."
+  },
+  "ch08.history.nobel": {
+    "explorer": "Schrödinger receives the Nobel prize in 1933, with Dirac. Born receives it much later, in 1954, precisely for the statistical reading of the wave function.",
+    "enthusiast": "The 1933 Nobel prize in physics goes to Schrödinger and Dirac, for new productive forms of atomic theory. Born has to wait until 1954: half the prize, for his research in quantum mechanics and especially for the statistical interpretation of the wave function. Twenty-eight years after the note.",
+    "researcher": "Nobel prize in physics 1933: Schrödinger and Dirac, for the discovery of new productive forms of atomic theory. Nobel prize in physics 1954: half to Born, for fundamental research in quantum mechanics, especially for the statistical interpretation of the wavefunction; the other half to Bothe. Twenty-eight years pass between the note in proof and the prize."
+  },
+  "ch08.history.cat": {
+    "explorer": "In 1935 Schrödinger invents the cat shut in a box, alive and dead together. Not to explain the theory: to show how absurd it becomes if taken literally.",
+    "enthusiast": "In 1935 Schrödinger writes that one can construct quite burlesque cases: a cat shut in a steel chamber with a diabolical device. A function that mixes the living and the dead cat cannot be a picture of reality. It is a criticism, not an example. In the same article he uses the word Verschränkung: entanglement.",
+    "researcher": "In his 1935 essay on the present situation in quantum mechanics Schrödinger grants that the cloud of electricity around the nucleus is a convenient picture, but raises serious doubts when the indeterminacy reaches things visible to the eye. Then he builds, in his words, a quite burlesque case: the cat in a steel chamber, alive and dead smeared in equal parts in the function. It is a criticism of taking that model as reality. A few pages later he calls Verschränkung the link between the predictions for two bodies: we will meet it again as entanglement."
+  },
+  "ch08.ladder.point": {
+    "explorer": "Look at how the points fall: all at the same distance, or scattered? Look for the drawing with the same shape.",
+    "enthusiast": "An orbit puts every point at the same distance; a smeared charge would give no points; a probability gives scattered points. Compare the points with each drawing.",
+    "researcher": "One prediction gives a single radius, one a continuous density with no point outcomes, one point outcomes distributed according to a density. Compare the histogram of distances with each."
+  },
+  "ch08.ladder.idle": {
+    "explorer": "Look at the drawings under the cards: a circle, a mist or many points?",
+    "enthusiast": "A circle, a mist with no points or scattered points: which do you expect?",
+    "researcher": "Fixed radius, continuous charge or point outcomes: which do you expect?"
+  },
+  "ch08.ladder.askName": "Pauli",
+  "ch08.ladder.ask": {
+    "explorer": "You need many atoms all in the same state, and a detector that says where it finds the electron. One atom for each point.",
+    "enthusiast": "Prepare many hydrogen atoms in the same state and measure the position of the electron on each, only once. The accumulated points show the distribution.",
+    "researcher": "The distribution of a state is sampled on many copies prepared the same way, with a single position measurement per copy. No trajectory: only accumulated outcomes."
+  },
+  "ch08.ladder.askBy": "Pauli, 1926",
+  "ch08.depthSample": {
+    "explorer": "The electron does not go round an orbit: each measurement finds it somewhere else.",
+    "enthusiast": "The points of the measurements pile up into a cloud, dense near the nucleus.",
+    "researcher": "The probability density of the position is the square of the wave function."
+  },
+  "ch08.then.ring": "In 1913 Bohr put the electron on a fixed circle.",
+  "ch08.then.charge": "In 1926 Schrödinger saw a smeared, still electric charge.",
+  "ch08.then.dots": "In 1926 Born tied the wave function to a probability.",
+  "ch08.nextQuestion": "What are the negative energies of a relativistic equation?",
+  "ch08.openProblem": {
+    "explorer": "Schrödinger's equation ignores relativity. Schrödinger knows it: the relativistic version he tries gives wrong results. Another equation is needed.",
+    "enthusiast": "The 1926 equation is not relativistic, and Schrödinger says so from the first page. The relativistic problem, he writes, gives half quantum numbers where there should be none, and he postpones the full version. In 1928 Dirac writes a relativistic equation for the electron, and negative energies come out of it too.",
+    "researcher": "Schrödinger treats the non-relativistic, unperturbed atom. Done with the same rule, the relativistic Kepler problem leads, he writes, strangely to half-integer partial quanta; in the fourth part he sets aside the relativistic and magnetic formulation, still imperfect. In 1928 Dirac finds a relativistic equation for the electron that gives the fine structure, but also admits states of negative energy: what they are remains open."
+  },
+  "ch08.explore.explain": {
+    "explorer": "Change level and shape. Each point is a measurement on a different atom. Look for the empty shells: there the probability vanishes and the points disappear.",
+    "enthusiast": "Each point is a position measurement on a different atom, never the path of an electron. Going up in level, empty shells appear, where the points thin out until they vanish: they are the nodes Schrödinger counted. With other shapes the cloud stops being round.",
+    "researcher": "Each point is a measurement outcome on a copy of the state, sampled exactly from the square of the function. The radial nodes are as many as the level minus the shape minus one: spheres where the density vanishes. The orbitals are real, and the orientation is the index of the real orbital. The colour is the computed sign of the function, not a result of the measurement."
+  },
+  "ch08.challenge.emptyShell": "Find the state with an empty shell inside the cloud.",
+  "ch08.challenge.twoNodes": "Find an orbital with two empty shells.",
+  "ch08.challenge.notRound": "Find a cloud that is not round."
+}

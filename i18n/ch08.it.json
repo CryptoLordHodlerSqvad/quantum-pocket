@@ -1,0 +1,161 @@
+{
+  "ch08.title": "Zurigo e Gottinga, 1926: dove sta l'elettrone?",
+  "ch08.intro": {
+    "explorer": "Nel 1926 Schrödinger trova un'equazione per l'elettrone dell'atomo: le energie di Bohr escono da sole, senza regole aggiunte. Ma che cosa descrive la sua funzione? Lui pensa a una carica spalmata, Born a una probabilità.",
+    "enthusiast": "A gennaio del 1926 Schrödinger, a Zurigo, manda agli Annalen un'equazione d'onda per l'atomo di idrogeno. Le energie di Bohr escono come escono i nodi di una corda che vibra, senza regole sui numeri interi. Resta la domanda: che cos'è la funzione d'onda? A giugno Schrödinger la legge come una carica elettrica spalmata; quattro giorni dopo Born, a Gottinga, la lega a una probabilità.",
+    "researcher": "A fine gennaio 1926 gli Annalen der Physik ricevono da Zurigo il primo articolo di Schrödinger, Quantisierung als Eigenwertproblem. Un'equazione d'onda stazionaria per l'atomo di idrogeno, ricavata da un problema variazionale, dà gli autovalori di Bohr: gli interi nascono come il numero dei nodi di una corda. In questa parte la funzione è reale e non ha ancora un significato fisico preciso. A giugno, nella quarta parte, Schrödinger la legge come densità di carica elettrica. Quattro giorni dopo Born, a Gottinga, in una nota sugli urti, le dà un significato di probabilità. Sono due letture diverse della stessa funzione."
+  },
+  "ch08.problem": "Se misuri dove sta l'elettrone, che cosa trovi?",
+  "ch08.instrument.manyAtoms": "Tanti atomi di idrogeno, tutti nello stesso stato",
+  "ch08.instrument.oneAtom": "Un atomo solo, misurato più volte",
+  "ch08.instrument.positionDetector": "Rivelatore di posizione, un punto per atomo",
+  "ch08.instrument.trackingCamera": "Cinepresa che segue l'elettrone",
+  "ch08.hint.oneAtom": {
+    "explorer": "Dopo la prima misura l'atomo non è più come prima. Per vedere come è fatto lo stato serve un atomo nuovo per ogni punto, preparato sempre allo stesso modo.",
+    "enthusiast": "Una misura di posizione cambia lo stato dell'atomo: misurarlo di nuovo non dice più com'era lo stato di partenza. Ogni punto deve venire da un atomo diverso, preparato nello stesso stato degli altri.",
+    "researcher": "Dopo una misura di posizione l'atomo non è più nello stato di partenza. Per campionare la distribuzione di quello stato servono tante copie preparate allo stesso modo: un punto per copia, mai due misure sullo stesso atomo."
+  },
+  "ch08.hint.trackingCamera": {
+    "explorer": "Non c'è un percorso da filmare. Ogni misura dà un punto solo, e il punto dopo viene da un altro atomo.",
+    "enthusiast": "Nello stato più basso l'elettrone non ha una traiettoria da seguire. Una misura di posizione dà un punto; la nuvola si costruisce con tanti punti presi su atomi diversi, mai unendo i punti in una scia.",
+    "researcher": "Uno stato stazionario non ha una traiettoria: la sua densità non cambia nel tempo. Una misura di posizione restituisce un punto. La figura nasce dall'accumulo di esiti su atomi diversi, e unire i punti in un percorso sarebbe inventare un moto che la teoria non contiene."
+  },
+  "ch08.hypothesis.ring": {
+    "explorer": "Bohr, 1913: l'elettrone gira su un cerchio di raggio fisso. Ogni misura lo trova alla stessa distanza dal nucleo.",
+    "enthusiast": "Nel modello di Bohr del 1913 l'elettrone dello stato più basso sta su un'orbita circolare di raggio fissato. Se misuri la sua distanza dal nucleo, la trovi sempre uguale: nessuna misura cade più lontano o più vicino.",
+    "researcher": "Nel 1913 Bohr fissa per lo stato più basso un'orbita circolare il cui raggio viene dalla carica e dalla massa dell'elettrone e dalla costante di Planck. Sommerfeld aggiunge le ellissi, ma per lo stato più basso resta il cerchio. Ogni misura di distanza darebbe lo stesso valore. Come formula: {formula}."
+  },
+  "ch08.hypothesis.charge": {
+    "explorer": "Schrödinger, 1926: l'elettrone è una carica spalmata intorno al nucleo, come una nebbia ferma. Non ci sono punti: c'è più carica in certi posti e meno in altri.",
+    "enthusiast": "Per Schrödinger, nel giugno 1926, la sua funzione descrive una carica elettrica spalmata nello spazio. In uno stato stazionario la carica sta ferma, e così si capisce perché l'atomo non irraggia. Una misura troverebbe un pezzo di carica in ogni regione, non un elettrone intero in un punto.",
+    "researcher": "Nella quarta parte, ricevuta nel giugno 1926, Schrödinger calcola la densità di elettricità dal prodotto della funzione per la sua coniugata e la considera reale, elettrodinamicamente attiva. Con un solo autostato la distribuzione è statica: lo stato fondamentale non irraggia, una soluzione che lui chiama sorprendentemente semplice. Non ci sono punti: la frazione oltre un raggio è una frazione di carica. Come formula: {formula}."
+  },
+  "ch08.hypothesis.dots": {
+    "explorer": "Born per gli urti, Pauli per le posizioni, 1926: la funzione dice quanto è probabile trovare l'elettrone in un posto. Ogni misura lo trova intero, in un punto solo, e i punti si accumulano.",
+    "enthusiast": "Born, nel 1926, lega la funzione d'onda a una probabilità: lo fa per gli urti, e il quadrato compare in una nota. Pauli, in ottobre, lo dice per le posizioni. Ogni misura trova l'elettrone intero in un punto; dove la funzione è grande i punti sono fitti, dove è piccola sono radi.",
+    "researcher": "Born, nella nota del giugno 1926 sugli urti, scrive che la funzione dell'onda diffusa determina la probabilità di una direzione; in una nota aggiunta in bozza precisa che conta il suo quadrato. Pauli, in ottobre, estende la regola alle coordinate: il modulo quadro della funzione, per l'elemento di volume, è la probabilità di trovare il sistema lì. Ogni misura dà un elettrone intero in un punto; la media su tante misure coincide con la frazione di carica di Schrödinger. Come formula: {formula}."
+  },
+  "ch08.choice.ring": "Tutte sul cerchio",
+  "ch08.choice.smear": "Una nebbia senza punti",
+  "ch08.choice.dots": "Punti sparsi, fitti vicino al nucleo",
+  "ch08.choice.unknown": "Non lo so",
+  "ch08.predict.axis": {
+    "explorer": "Misuri dove sta l'elettrone su {count} atomi. In quante misure lo trovi più lontano di {radius} picometri dal nucleo?",
+    "enthusiast": "Su {count} atomi di idrogeno nello stato più basso misuri la distanza dell'elettrone dal nucleo. {radius} picometri è il raggio dell'orbita di Bohr. In quante misure su {count} lo trovi più lontano?",
+    "researcher": "Su {count} atomi di idrogeno nello stato fondamentale misuri la posizione dell'elettrone. Il raggio di Bohr è {radius} picometri, ed è anche la distanza più probabile. In quante misure su {count} l'elettrone è oltre quel raggio?"
+  },
+  "ch08.hint.ring": {
+    "explorer": "Guarda i punti: non stanno su un cerchio. Alcuni sono vicini al nucleo, molti più lontani. Nessuna orbita fissa.",
+    "enthusiast": "I punti non cadono tutti alla stessa distanza: sono sparsi, fitti vicino al nucleo e sempre più radi fuori. Più di metà cadono oltre il raggio di Bohr. Un'orbita fissa li metterebbe tutti su un cerchio.",
+    "researcher": "La distribuzione delle distanze non è un picco solo: è larga, con il massimo proprio al raggio di Bohr ma con molta probabilità oltre. Un'orbita circolare darebbe ogni misura allo stesso raggio, cosa che i punti smentiscono."
+  },
+  "ch08.hint.charge": {
+    "explorer": "Guarda come arrivano: un punto intero alla volta, mai un pezzetto di nebbia. La nebbia si vede solo quando i punti sono tanti.",
+    "enthusiast": "La forma finale somiglia a una nebbia, ma si costruisce con punti interi, uno per misura. Un rivelatore conta elettroni interi, mai frazioni. Quello che Schrödinger chiamava carica spalmata è la media di tante misure.",
+    "researcher": "La densità media coincide con la carica spalmata di Schrödinger, ma ogni misura registra un elettrone intero in una posizione sola, mai una frazione di carica. La nebbia è una statistica di esiti, non un oggetto presente in ogni atomo."
+  },
+  "ch08.wonder": {
+    "explorer": "L'elettrone non ha un'orbita. Ogni misura lo trova in un punto, e dopo tanti atomi i punti disegnano una nuvola. Nello stato più basso la nuvola è più fitta vicino al nucleo.",
+    "enthusiast": "Ogni punto è una misura su un atomo diverso. Nessun punto dice dove l'elettrone stava prima: insieme dicono quanto è probabile trovarlo in ogni posto. Più di metà delle misure cade oltre il raggio di Bohr, che pure è la distanza più probabile.",
+    "researcher": "Ogni punto è l'esito di una misura di posizione su una copia diversa dello stesso stato. La densità dei punti segue il quadrato della funzione d'onda. Nello stato fondamentale la distanza più probabile è il raggio di Bohr, ma la distribuzione è asimmetrica e più di metà delle misure cade oltre. Il momento angolare dello stato fondamentale è zero, non quello di Bohr."
+  },
+  "ch08.modern": {
+    "explorer": "Misurare l'elettrone un atomo alla volta è un esperimento ideale, non del 1926. Gli esperimenti veri, molto dopo, misurano altre cose e danno ragione all'equazione.",
+    "enthusiast": "Nessuno misura la posizione dell'elettrone dell'idrogeno atomo per atomo con questa precisione: è un esperimento ideale. Esperimenti veri, dal 1981, misurano la distribuzione delle velocità dell'elettrone o fotografano i nodi di stati eccitati, e concordano con Schrödinger.",
+    "researcher": "Questo laboratorio è un esperimento ideale: nessuno misura la posizione dell'elettrone dell'idrogeno atomo per atomo al picometro. Lohmann e Weigold, nel 1981, hanno misurato la distribuzione dell'impulso dell'elettrone nello stato fondamentale; Stodolna e colleghi, nel 2013, hanno visto i nodi di stati eccitati dell'idrogeno in un campo elettrico. Entrambi concordano con l'equazione di Schrödinger."
+  },
+  "ch08.colour": {
+    "explorer": "Il colore dei punti non è misurato: è il segno della funzione calcolata in quel punto.",
+    "enthusiast": "I due colori dei punti non vengono dalla misura, che dice solo dove. Sono il segno della funzione d'onda calcolata lì: cambia attraverso un nodo. Cambiare tutti i segni insieme non cambia lo stato.",
+    "researcher": "Una misura di posizione restituisce solo il punto. Il colore è il segno della funzione d'onda calcolata in quel punto, un'etichetta della teoria: cambia attraversando una superficie nodale, ma il segno globale è una convenzione, perché la funzione e la sua opposta descrivono lo stesso stato."
+  },
+  "ch08.anecdote.arosa": {
+    "explorer": "Il {letterDay} dicembre 1925 Schrödinger scrive da Arosa, in montagna, al fisico Wien. Un mese dopo il suo primo articolo sull'atomo di idrogeno arriva alla rivista.",
+    "enthusiast": "Schrödinger passa le vacanze di Natale del 1925 ad Arosa, in Svizzera. Il {letterDay} dicembre scrive da lì a Wilhelm Wien. Il {receivedDay} gennaio 1926 gli Annalen der Physik ricevono da Zurigo il suo primo articolo sull'atomo di idrogeno.",
+    "researcher": "Il {letterDay} dicembre 1925 Schrödinger scrive da Arosa a Wilhelm Wien, direttore degli Annalen der Physik. La lettera è un punto fermo per datare il lavoro; qui non la citiamo, perché non l'abbiamo letta. Il {receivedDay} gennaio 1926 la rivista riceve da Zurigo la prima parte di Quantisierung als Eigenwertproblem."
+  },
+  "ch08.anecdote.debye": {
+    "explorer": "Bloch ricorda che Debye trovava infantili le onde dell'elettrone senza un'equazione. Poche settimane dopo Schrödinger torna a parlarne: l'equazione l'ha trovata.",
+    "enthusiast": "Felix Bloch, allora studente a Zurigo, ricorda un seminario: Debye chiede a Schrödinger di presentare le idee di de Broglie, poi dice che parlare di onde senza un'equazione d'onda è infantile. Poche settimane dopo Schrödinger apre un altro seminario dicendo di averne trovata una. Bloch avverte che non riporta le parole esatte.",
+    "researcher": "Felix Bloch, cinquant'anni dopo, ricorda che Debye chiese a Schrödinger di esporre la tesi di de Broglie e poi trovò quel modo di parlare piuttosto infantile: per trattare bene le onde serve un'equazione d'onda. Qualche settimana dopo Schrödinger iniziò un altro seminario annunciando di averla trovata. Bloch precisa che non garantisce le parole; Debye, anni dopo, non ricordava l'episodio."
+  },
+  "ch08.anecdote.string": {
+    "explorer": "Schrödinger scrive che i numeri interi dell'atomo nascono come i nodi di una corda che vibra. I gusci vuoti della nuvola sono quei nodi.",
+    "enthusiast": "Nella prima pagina del 1926 Schrödinger promette una teoria in cui non si parla più di numeri interi: escono da soli, come il numero dei nodi di una corda che vibra. Più avanti conta le sfere nodali della funzione: sono i gusci vuoti che vedi nella nuvola.",
+    "researcher": "Schrödinger apre l'articolo dicendo che nella nuova regola non compare più la parola numeri interi: l'interezza nasce in modo naturale, come il numero dei nodi di una corda vibrante. Più avanti scrive che il numero quantico radiale conta esattamente le sfere nodali. Attenzione alla notazione: la sua l è il nostro numero principale e la sua n quello azimutale, al contrario di oggi."
+  },
+  "ch08.anecdote.footnote": {
+    "explorer": "La regola più citata della meccanica quantistica entra in una nota a piè di pagina. Born la aggiunge correggendo le bozze: conta il quadrato della funzione.",
+    "enthusiast": "Nel testo del suo articolo sugli urti Born scrive che la funzione determina la probabilità. Correggendo le bozze aggiunge una nota: a pensarci meglio, la probabilità è proporzionale al quadrato. È la regola che usi in questo capitolo.",
+    "researcher": "Nell'articolo del giugno 1926 sugli urti Born scrive che la funzione dell'onda diffusa determina la probabilità che l'elettrone esca in una certa direzione. In una nota aggiunta in bozza precisa che, a un esame più accurato, la probabilità è proporzionale al quadrato di quella funzione. La riportiamo in parafrasi, da una traduzione: l'originale tedesco non è stato letto."
+  },
+  "ch08.anecdote.fourDays": {
+    "explorer": "Due letture della stessa funzione arrivano alle riviste a quattro giorni di distanza, nel giugno 1926: carica per Schrödinger, probabilità per Born.",
+    "enthusiast": "Il lavoro in cui Schrödinger legge la funzione come carica elettrica arriva agli Annalen il {charge} giugno 1926. La nota in cui Born la lega a una probabilità arriva alla Zeitschrift für Physik il {probability} giugno 1926. Quattro giorni.",
+    "researcher": "La quarta parte di Schrödinger, con la densità di carica, è ricevuta dagli Annalen der Physik il {charge} giugno 1926; la nota di Born sugli urti, con la probabilità, dalla Zeitschrift für Physik il {probability} giugno. Due interpretazioni opposte della stessa funzione, a quattro giorni l'una dall'altra."
+  },
+  "ch08.anecdote.boat": {
+    "explorer": "Bloch ricorda una gita in barca sul lago di Zurigo: Hückel scrive una filastrocca. Erwin calcola tanto con la sua funzione d'onda, ma che cosa sarà mai?",
+    "enthusiast": "Nell'estate del 1926, racconta Bloch, studenti e docenti fanno una gita in barca sul lago di Zurigo. Erich Hückel scrive una strofa: Erwin con la sua funzione d'onda calcola già tante cose; si vorrebbe solo sapere che cosa ci si deve immaginare.",
+    "researcher": "Felix Bloch ricorda una gita in barca sul lago di Zurigo nell'estate del 1926 e una strofa di Erich Hückel, in tedesco: con la sua funzione d'onda Erwin calcola già molte cose; si vorrebbe proprio sapere che cosa ci si deve immaginare. È la domanda del capitolo, in rima, scritta mentre Schrödinger e Born davano due risposte diverse."
+  },
+  "ch08.history.equation": {
+    "explorer": "Gennaio 1926: Schrödinger trova l'equazione dell'atomo di idrogeno. Le energie di Bohr escono da sole, senza imporle.",
+    "enthusiast": "Nel gennaio 1926 Schrödinger, a Zurigo, scrive un'equazione d'onda per l'atomo di idrogeno. Per l'elettrone legato le soluzioni accettabili esistono solo per certe energie, e sono quelle di Bohr. Riconosce il debito con de Broglie, ma lui cerca onde stazionarie, non onde che viaggiano.",
+    "researcher": "La prima parte di Quantisierung als Eigenwertproblem, ricevuta a gennaio 1926, sostituisce le regole di quantizzazione con un problema agli autovalori: per le energie negative, quelle dell'elettrone legato, soluzioni finite e continue esistono solo ai livelli di Bohr; per le positive ogni valore è ammesso, lo spettro continuo. Schrödinger riconosce l'idea a de Broglie, ma la sua è un'onda stazionaria. Nelle aggiunte in bozza di febbraio impone che l'integrale del quadrato della funzione valga uno, senza ancora dire che cosa sia."
+  },
+  "ch08.history.bornRule": {
+    "explorer": "Born, nel 1926, dice che la funzione d'onda dà probabilità e scrive di essere tentato di abbandonare il determinismo nel mondo degli atomi.",
+    "enthusiast": "Born studia gli urti fra elettroni e atomi. La funzione non dice dove andrà l'elettrone, ma quanto è probabile ogni direzione. Lui stesso scrive di essere incline ad abbandonare il determinismo nel mondo atomico. In autunno Pauli usa la stessa regola per le posizioni.",
+    "researcher": "Nella nota di giugno e nell'articolo lungo di luglio 1926 Born tratta gli urti: la funzione dell'onda diffusa non fissa l'esito, ne fissa la probabilità, e lui si dice incline ad abbandonare il determinismo nel mondo atomico. In ottobre Pauli, in una lettera a Heisenberg e poi in un articolo, applica la regola alle coordinate: il modulo quadro della funzione è la densità di probabilità della posizione."
+  },
+  "ch08.history.nobel": {
+    "explorer": "Schrödinger riceve il premio Nobel nel 1933, con Dirac. Born lo riceve molto più tardi, nel 1954, proprio per la lettura statistica della funzione d'onda.",
+    "enthusiast": "Il premio Nobel per la fisica del 1933 va a Schrödinger e Dirac, per nuove forme produttive della teoria atomica. Born deve aspettare il 1954: metà premio, per le sue ricerche sulla meccanica quantistica e in particolare per l'interpretazione statistica della funzione d'onda. Ventotto anni dopo la nota.",
+    "researcher": "Nobel per la fisica 1933: Schrödinger e Dirac, per la scoperta di nuove forme produttive della teoria atomica. Nobel per la fisica 1954: metà a Born, per la ricerca fondamentale in meccanica quantistica, in particolare per l'interpretazione statistica della funzione d'onda; l'altra metà a Bothe. Fra la nota in bozza e il premio passano ventotto anni."
+  },
+  "ch08.history.cat": {
+    "explorer": "Nel 1935 Schrödinger inventa il gatto chiuso in una scatola, vivo e morto insieme. Non per spiegare la teoria: per mostrare quanto diventa assurda se la si prende alla lettera.",
+    "enthusiast": "Nel 1935 Schrödinger scrive che si possono costruire casi del tutto burleschi: un gatto chiuso in una camera d'acciaio con un congegno infernale. Una funzione che mescola il gatto vivo e quello morto non può essere un'immagine della realtà. È una critica, non un esempio. Nello stesso articolo usa la parola Verschränkung: entanglement.",
+    "researcher": "Nel saggio del 1935 sulla situazione della meccanica quantistica Schrödinger ammette che la nuvola di elettricità intorno al nucleo è un'immagine comoda, ma solleva seri dubbi quando l'indeterminazione arriva a cose visibili. Poi costruisce, parole sue, un caso del tutto burlesco: il gatto in una camera d'acciaio, vivo e morto spalmati in parti uguali nella funzione. È una critica a prendere quel modello come realtà. Poche pagine dopo chiama Verschränkung il legame fra le previsioni su due corpi: lo ritroveremo come entanglement."
+  },
+  "ch08.ladder.point": {
+    "explorer": "Guarda come cadono i punti: tutti alla stessa distanza, oppure sparsi? Cerca il disegno con la stessa forma.",
+    "enthusiast": "Un'orbita mette ogni punto alla stessa distanza; una carica spalmata non darebbe punti; una probabilità dà punti sparsi. Confronta i punti con ogni disegno.",
+    "researcher": "Una previsione dà un raggio solo, una dà una densità continua senza esiti puntuali, una dà esiti puntuali distribuiti secondo una densità. Confronta l'istogramma delle distanze con ciascuna."
+  },
+  "ch08.ladder.idle": {
+    "explorer": "Guarda i disegni sotto le carte: un cerchio, una nebbia o tanti punti?",
+    "enthusiast": "Un cerchio, una nebbia senza punti o punti sparsi: quale ti aspetti?",
+    "researcher": "Raggio fisso, carica continua o esiti puntuali: quale ti aspetti?"
+  },
+  "ch08.ladder.askName": "Pauli",
+  "ch08.ladder.ask": {
+    "explorer": "Servono tanti atomi tutti nello stesso stato, e un rivelatore che dica dove trova l'elettrone. Un atomo per ogni punto.",
+    "enthusiast": "Prepara tanti atomi di idrogeno nello stesso stato e misura su ognuno la posizione dell'elettrone, una volta sola. I punti accumulati mostrano la distribuzione.",
+    "researcher": "La distribuzione di uno stato si campiona su tante copie preparate allo stesso modo, con una sola misura di posizione per copia. Nessuna traiettoria: solo esiti accumulati."
+  },
+  "ch08.ladder.askBy": "Pauli, 1926",
+  "ch08.depthSample": {
+    "explorer": "L'elettrone non gira su un'orbita: ogni misura lo trova in un punto diverso.",
+    "enthusiast": "I punti delle misure si accumulano in una nuvola, fitta vicino al nucleo.",
+    "researcher": "La densità di probabilità della posizione è il quadrato della funzione d'onda."
+  },
+  "ch08.then.ring": "Nel 1913 Bohr metteva l'elettrone su un cerchio fisso.",
+  "ch08.then.charge": "Nel 1926 Schrödinger vedeva una carica elettrica spalmata e ferma.",
+  "ch08.then.dots": "Nel 1926 Born legava la funzione d'onda a una probabilità.",
+  "ch08.nextQuestion": "Che cosa sono le energie negative di un'equazione relativistica?",
+  "ch08.openProblem": {
+    "explorer": "L'equazione di Schrödinger ignora la relatività. Schrödinger lo sa: la versione relativistica che prova dà risultati sbagliati. Serve un'altra equazione.",
+    "enthusiast": "L'equazione del 1926 non è relativistica, e Schrödinger lo dichiara dalla prima pagina. Il problema relativistico, scrive, dà mezzi numeri quantici dove non dovrebbero esserci, e la versione completa la rimanda. Nel 1928 Dirac scrive un'equazione relativistica per l'elettrone, e ne escono anche energie negative.",
+    "researcher": "Schrödinger tratta l'atomo non relativistico e imperturbato. Fatto con la stessa regola, il problema di Keplero relativistico porta, scrive, stranamente a quanti parziali seminteri; nella quarta parte rinuncia alla formulazione relativistica e magnetica, ancora imperfetta. Nel 1928 Dirac trova un'equazione relativistica per l'elettrone che dà la struttura fine, ma ammette anche stati a energia negativa: che cosa siano resta aperto."
+  },
+  "ch08.explore.explain": {
+    "explorer": "Cambia livello e forma. Ogni punto è una misura su un atomo diverso. Cerca i gusci vuoti: lì la probabilità si annulla e i punti spariscono.",
+    "enthusiast": "Ogni punto è una misura di posizione su un atomo diverso, mai il percorso di un elettrone. Salendo di livello compaiono gusci vuoti, dove i punti si diradano fino a sparire: sono i nodi che Schrödinger contava. Con forme diverse la nuvola smette di essere rotonda.",
+    "researcher": "Ogni punto è un esito di misura su una copia dello stato, campionato in modo esatto dal quadrato della funzione. I nodi radiali sono tanti quanti il livello meno la forma meno uno: sfere dove la densità si annulla. Gli orbitali sono reali, e l'orientamento è l'indice dell'orbitale reale. Il colore è il segno calcolato della funzione, non un risultato della misura."
+  },
+  "ch08.challenge.emptyShell": "Trova lo stato con un guscio vuoto dentro la nuvola.",
+  "ch08.challenge.twoNodes": "Trova un orbitale con due gusci vuoti.",
+  "ch08.challenge.notRound": "Trova una nuvola che non è rotonda."
+}
