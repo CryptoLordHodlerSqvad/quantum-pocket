@@ -255,11 +255,13 @@ layers:
         label: Motore qubit
         runtime: telefono
         status: planned
-        description: "Vettore di stato a n qubit (#15, decisione 09/12: pronto per i computer quantistici): 2ⁿ ampiezze complesse in Float64Array, porte a un qubit su qualunque qubit, porte controllate, Born, misura proiettiva di un qubit con il caso a contatore, matrice densità ridotta in sola lettura. qubit.js è la vista n = 1 (polarizzatori, Stern-Gerlach). Poi due qubit, Bell, Mach-Zehnder (#16)."
+        description: "Vettore di stato a n qubit (#15): ampiezze complesse, porte singole e controllate, misura di un qubit col caso a contatore. Viste: qubit.js n = 1 (polarizzatori, Stern-Gerlach), qubit2.js n = 2 (#16: coppia (|HH⟩ + |VV⟩)/√2, E = cos 2(a − b)). bell.js: S di CHSH esatto e stimato da coppie misurate con barra d'errore (capitolo 10). Mach-Zehnder col capitolo 11."
         files:
           - { path: src/engine/complex.js, optional: true }
           - { path: src/engine/statevector.js, optional: true }
           - { path: src/engine/qubit.js, optional: true }
+          - { path: src/engine/qubit2.js, optional: true }
+          - { path: src/engine/bell.js, optional: true }
       - id: motore-atomo
         type: tool
         label: Materia e luce

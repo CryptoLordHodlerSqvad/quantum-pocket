@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ghostOf } from '../../src/ui/chapter-views.js';
-import { sameCurve, legendsView } from '../../src/ui/chapter-result.js';
+import { legendsView } from '../../src/ui/chapter-result.js';
+import { sameCurve } from '../../src/ui/nature-rules.js';
 
 const ch01 = JSON.parse(readFileSync('data/chapters/ch01.json', 'utf8'));
 

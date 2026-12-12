@@ -2,6 +2,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const MARGIN = { left: 48, bottom: 44, top: 24, right: 8 };
 const POINT_RADIUS = 4;
 const TICK_LENGTH = 4;
+export const CHART_WIDTH = 320;
 
 export function scale([d0, d1], [r0, r1]) {
   return (v) => r0 + ((v - d0) * (r1 - r0)) / (d1 - d0);
@@ -61,7 +62,7 @@ export function createChart({
   doc,
   x: [x0, x1],
   y: [y0, y1],
-  width = 320,
+  width = CHART_WIDTH,
   height = 200,
   labels = null,
   decorative = false,
