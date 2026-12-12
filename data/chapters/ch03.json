@@ -1,0 +1,446 @@
+{
+  "id": "ch03",
+  "year": 1911,
+  "engine": "classical",
+  "title": {
+    "key": "ch03.title",
+    "source": "Rutherford, Phil. Mag. 21, 669-688 (1911); Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch03.intro",
+    "source": "Thomson, Phil. Mag. 7, 237-265 (1904); Rutherford, Phil. Mag. 21, 669-688 (1911)",
+    "grade": "documented",
+    "view": "then",
+    "note": "Thomson p. 237 first sentence: corpuscles on rotating rings inside a uniform positive sphere; Rutherford p. 670 on why alpha scattering; Geiger's most probable angle 0.87 deg for 0.00004 cm of gold, p. 669"
+  },
+  "problem": {
+    "key": "ch03.problem",
+    "source": "Rutherford, Phil. Mag. 21, 669-688 (1911)",
+    "grade": "documented",
+    "view": "then",
+    "note": "p. 670"
+  },
+  "instruments": [
+    {
+      "id": "radium-c",
+      "slot": "source",
+      "key": "ch03.instrument.radiumC",
+      "right": true,
+      "source": "Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+      "grade": "documented",
+      "note": "radium C deposited on a small glass tube, homogeneous source, pp. 611-613; for the angle law they used a thin tube of purified radium emanation, pp. 607-608"
+    },
+    {
+      "id": "gold-foil",
+      "slot": "sample",
+      "key": "ch03.instrument.goldFoil",
+      "right": true,
+      "source": "Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+      "grade": "documented",
+      "note": "air equivalent 1 mm, actual thickness 2.1e-5 cm, p. 622"
+    },
+    {
+      "id": "zinc-sulphide-screen",
+      "slot": "detector",
+      "key": "ch03.instrument.screen",
+      "right": true,
+      "source": "Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+      "grade": "documented",
+      "note": "screen and microscope on a graduated platform turning around fixed source and foil, fig. 1 p. 607; 5 to 150 deg, p. 608; the screen responds to about 85% of alphas, p. 622"
+    },
+    {
+      "id": "vacuum-box",
+      "slot": "accessory",
+      "key": "ch03.instrument.vacuum",
+      "right": true,
+      "source": "Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+      "grade": "documented",
+      "note": "evacuated metal box, charcoal cooled by liquid air, pp. 606 and 613"
+    },
+    {
+      "id": "platinum-plate",
+      "slot": "sample",
+      "key": "ch03.instrument.platinum",
+      "right": false,
+      "hint": "ch03.hint.platinum",
+      "source": "Geiger & Marsden, Proc. R. Soc. A 82, 495-500 (1909); Rutherford, Phil. Mag. 21, 669-688 (1911); Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+      "grade": "documented",
+      "note": "the 1909 thick reflector; the theory needs a foil thin enough for one large deflection only, Rutherford p. 675; thick foils slow the alphas, 1913 p. 616"
+    },
+    {
+      "id": "electroscope",
+      "slot": "detector",
+      "key": "ch03.instrument.electroscope",
+      "right": false,
+      "hint": "ch03.hint.electroscope",
+      "source": "Rutherford, Phil. Mag. 21, 669-688 (1911); Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+      "grade": "documented",
+      "note": "Crowther measured beta scattering electrically, Rutherford p. 684; the source also gives beta and gamma rays, 1913 p. 608. Why it fails here is the reviewer's inference: a total current, not the few counts per minute at large angles; the hint is not attributed to a text"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "thomson",
+      "key": "ch03.hypothesis.thomson",
+      "person": "J. J. Thomson",
+      "year": 1910,
+      "formula": "thomson",
+      "source": "Thomson, Phil. Mag. 7, 237-265 (1904); Rutherford, Phil. Mag. 21, 669-688 (1911)",
+      "grade": "documented",
+      "view": "then",
+      "note": "compound scattering as Rutherford reports it, pp. 669-670 and 679; Thomson's scattering theory in Proc. Camb. Phil. Soc. 15 (1910), cited by Rutherford p. 669, not read. Beyond 90 deg: vanishingly small, never zero"
+    },
+    {
+      "id": "rutherford",
+      "key": "ch03.hypothesis.rutherford",
+      "person": "Ernest Rutherford",
+      "year": 1911,
+      "formula": "rutherford",
+      "source": "Rutherford, Phil. Mag. 21, 669-688 (1911)",
+      "grade": "documented",
+      "view": "then",
+      "note": "central charge, sign left open, p. 671 and p. 688; eq. 5 p. 674"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "small",
+        "key": "ch03.choice.small",
+        "hypothesis": "thomson"
+      },
+      {
+        "id": "back",
+        "key": "ch03.choice.back",
+        "hypothesis": "rutherford"
+      },
+      {
+        "id": "unknown",
+        "key": "ch03.choice.unknown",
+        "hypothesis": null
+      }
+    ],
+    "axis": {
+      "key": "ch03.predict.axis",
+      "quantity": "beyond90PerMillion",
+      "min": 0,
+      "max": 20,
+      "start": 10,
+      "steps": {
+        "enthusiast": 1,
+        "researcher": 0.5
+      },
+      "source": "Rutherford, Phil. Mag. 21, 674 (1911), eq. 3, on the 1913 gold foil (Phil. Mag. 25, 622): Rutherford 8.5 per million beyond 90 deg (about 9 with recoil and energy loss), Thomson about 1e-5100 per alpha (practically zero, never 0). In the design's unit, per 10 000, Rutherford would be 0.085, below one step. Values computed by Ymir, 12/12/2026",
+      "params": {
+        "thickness": 210
+      }
+    }
+  },
+  "experiment": {
+    "alphaCharge": 2,
+    "nuclearCharge": 79,
+    "energyMeV": 7.687,
+    "thickness": 2.1e-05,
+    "atomsPerCm3": 5.907e+22,
+    "collisionDiameter": 2.96e-12,
+    "beyond": {
+      "angle": 90,
+      "fraction": 8.53e-06
+    },
+    "multipleWidth": 0.83,
+    "angles": [
+      5,
+      7.5,
+      10,
+      15,
+      22.5,
+      30,
+      37.5,
+      45,
+      60,
+      75,
+      105,
+      120,
+      135,
+      150
+    ],
+    "measured": {
+      "series": "gold, 0.3 cm air equivalent, first series of Table II",
+      "angles": [
+        15,
+        22.5,
+        30,
+        37.5,
+        45,
+        60,
+        75,
+        105,
+        120,
+        135,
+        150
+      ],
+      "counts": [
+        132000,
+        27300,
+        7800,
+        3300,
+        1435,
+        477,
+        211,
+        69.5,
+        51.9,
+        43.0,
+        33.1
+      ],
+      "source": "Geiger & Marsden, Phil. Mag. 25, 610 (1913)",
+      "grade": "documented",
+      "note": "Table II; relative numbers of scintillations reduced to a common scale (not per minute: at most 90 a minute could be counted, p. 608), used for the shape only (N sin^4(phi/2) between 27.5 and 39.6), never compared in absolute value with the simulated foil: that series used 0.3 cm air equivalent of gold, the simulated foil is the 1 mm one of p. 622; counts corrected for decay, natural effect and diaphragm"
+    },
+    "noise": "poisson",
+    "source": "Rutherford, Phil. Mag. 21, 669-688 (1911); Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+    "grade": "documented",
+    "note": "engine uses today's values: Po-214 (RaC') alphas 7.687 MeV, Z = 79; 1913 used v = 2.06e9 cm/s and charge about A/2. b = zZe^2/E = 29.6 fm; fraction beyond phi = (pi/4) n t b^2 cot^2(phi/2); counts compared per same solid angle, not per ring. Thomson width 0.83 deg from Geiger's 1 deg 40 min at 0.76 cm air scaled with sqrt(t), Rutherford p. 682; must be computed in logarithms. Beyond 90 deg: 1 alpha in about 117 000"
+  },
+  "anecdotes": [
+    {
+      "id": "platinum",
+      "key": "ch03.anecdote.platinum",
+      "params": {
+        "ratio": 8000
+      },
+      "source": "Geiger & Marsden, Proc. R. Soc. A 82, 495-500 (1909); Rutherford, Phil. Mag. 21, 680 (1911)",
+      "grade": "documented",
+      "note": "about 1 in 8000 reflected by a thick platinum plate of about 1 cm2, radium C source; 1909 read on an OCR transcription, confirmed by Rutherford p. 680",
+      "at": "read"
+    },
+    {
+      "id": "young-marsden",
+      "key": "ch03.anecdote.youngMarsden",
+      "params": {
+        "age": 20
+      },
+      "source": "Rutherford, in Needham & Pagel (eds.), Background to Modern Science, 68-69 (1938)",
+      "grade": "told",
+      "note": "dialogue p. 68, lecture of 1936; Marsden born 19 Feb. 1889 (Who Was Who; Fleming, Biogr. Mem. Fellows R. Soc. 17, 462-496, 1971)",
+      "at": "bench"
+    },
+    {
+      "id": "counting",
+      "key": "ch03.anecdote.counting",
+      "params": {
+        "low": 5,
+        "high": 90,
+        "total": 100000
+      },
+      "source": "Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+      "grade": "documented",
+      "note": "5 to 90 scintillations per minute, p. 608; over 100 000 counted, p. 606. Dark adaptation of the eyes not found in the sources read: left out",
+      "at": "bench"
+    },
+    {
+      "id": "surprising",
+      "key": "ch03.anecdote.surprising",
+      "source": "Geiger & Marsden, Proc. R. Soc. A 82, 495-500 (1909)",
+      "grade": "documented",
+      "translation": true,
+      "note": "«it seems surprising that some of the α-particles ... can be turned within a layer of 6 × 10⁻⁵ cm. of gold through an angle of 90°, and even more»; OCR transcription",
+      "at": "verdict",
+      "hypothesis": "thomson"
+    },
+    {
+      "id": "shell",
+      "key": "ch03.anecdote.shell",
+      "params": {
+        "inches": 15
+      },
+      "source": "Rutherford, in Needham & Pagel (eds.), Background to Modern Science, 68-69 (1938)",
+      "grade": "told",
+      "translation": true,
+      "note": "pp. 68-69; Cambridge lecture of 1936, written up by J. A. Ratcliffe from shorthand notes, published after Rutherford's death (1937)",
+      "at": "verdict",
+      "hypothesis": "rutherford"
+    },
+    {
+      "id": "helium",
+      "key": "ch03.anecdote.helium",
+      "params": {
+        "charge": 100,
+        "atoms": 49
+      },
+      "source": "Rutherford, Phil. Mag. 21, 688 (1911)",
+      "grade": "documented",
+      "translation": true,
+      "at": "history"
+    }
+  ],
+  "history": [
+    {
+      "id": "article",
+      "key": "ch03.history.article",
+      "source": "Rutherford, Phil. Mag. 21, 669-688 (1911)",
+      "grade": "documented",
+      "view": "then",
+      "note": "communicated in February 1911 to the Manchester Literary and Philosophical Society, p. 669 note; signed April 1911, p. 688; central charge within 1e-12 cm, p. 671; Geiger's first check 30-150 deg, p. 675"
+    },
+    {
+      "id": "confirmation",
+      "key": "ch03.history.confirmation",
+      "params": {
+        "total": 100000,
+        "range": 250000
+      },
+      "source": "Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+      "grade": "documented",
+      "view": "then",
+      "note": "Summary p. 623: angle law 5-150 deg with counts from 1 to 250 000, thickness, square of atomic weight, 1/v^4 over a factor 10, central charge about half the atomic weight"
+    },
+    {
+      "id": "not-said",
+      "key": "ch03.history.notSaid",
+      "source": "Rutherford, Phil. Mag. 21, 669-688 (1911); Bohr, Phil. Mag. 26, 1-25 (1913)",
+      "grade": "documented",
+      "view": "then",
+      "note": "sign open p. 688, «for convenience» p. 671; the word nucleus absent in 1911, present in Bohr 1913; stability «need not be considered at this stage» p. 671"
+    }
+  ],
+  "explore": {
+    "metals": [
+      {
+        "id": "gold",
+        "key": "ch03.explore.metal.gold",
+        "Z": 79
+      },
+      {
+        "id": "platinum",
+        "key": "ch03.explore.metal.platinum",
+        "Z": 78
+      },
+      {
+        "id": "tin",
+        "key": "ch03.explore.metal.tin",
+        "Z": 50
+      },
+      {
+        "id": "silver",
+        "key": "ch03.explore.metal.silver",
+        "Z": 47
+      },
+      {
+        "id": "copper",
+        "key": "ch03.explore.metal.copper",
+        "Z": 29
+      },
+      {
+        "id": "aluminium",
+        "key": "ch03.explore.metal.aluminium",
+        "Z": 13
+      }
+    ],
+    "energy": {
+      "start": 7.7,
+      "min": 2.5,
+      "max": 7.7,
+      "step": 0.1
+    },
+    "angle": {
+      "start": 45,
+      "values": [
+        5,
+        7.5,
+        10,
+        15,
+        22.5,
+        30,
+        37.5,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150
+      ]
+    },
+    "source": "Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+    "grade": "documented",
+    "note": "metals of Tables IV-VI, mica absorbers of Table VII (range 5.5 to 1.04 cm, 1/v^4 from 1 to 9.22); counts per atom go as Z^2 (today), the 1913 reading was A^2; Rutherford formula without recoil, to be said for aluminium at large angles",
+    "challenges": [
+      {
+        "id": "back",
+        "key": "ch03.challenge.back",
+        "type": "beyondAngle",
+        "angle": 90,
+        "source": "Rutherford, Phil. Mag. 21, 669-688 (1911)",
+        "grade": "documented"
+      },
+      {
+        "id": "slower",
+        "key": "ch03.challenge.slower",
+        "type": "countRatio",
+        "ratio": 4,
+        "source": "Geiger & Marsden, Phil. Mag. 25, 620 (1913)",
+        "grade": "documented",
+        "note": "Table VII: 5 mica sheets, 1/v^4 = 4.32, N from 24.7 to 101 per minute; counts go as 1/E^2, recognised at E <= E0/2"
+      },
+      {
+        "id": "thousandth",
+        "key": "ch03.challenge.thousandth",
+        "type": "angleRatio",
+        "reference": 15,
+        "ratio": 0.001,
+        "source": "Geiger & Marsden, Phil. Mag. 25, 610 (1913)",
+        "grade": "documented",
+        "note": "cosec^4(phi/2) below 3.445 above 94.5 deg; with these angles first at 105 deg (7.3e-4); at 90 deg still 1.16e-3"
+      }
+    ]
+  },
+  "then": [
+    {
+      "id": "thomson",
+      "key": "ch03.then.thomson",
+      "hypothesis": "thomson",
+      "source": "Rutherford, Phil. Mag. 21, 669-688 (1911); Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+      "grade": "documented",
+      "note": "«vanishingly small», Rutherford p. 669 and 1913 p. 605"
+    },
+    {
+      "id": "rutherford",
+      "key": "ch03.then.rutherford",
+      "hypothesis": "rutherford",
+      "source": "Rutherford, Phil. Mag. 21, 669-688 (1911)",
+      "grade": "documented",
+      "note": "eq. 5 p. 674"
+    }
+  ],
+  "openProblem": {
+    "key": "ch03.openProblem",
+    "source": "Rutherford, Phil. Mag. 21, 669-688 (1911); Bohr, Phil. Mag. 26, 1-25 (1913)",
+    "grade": "documented",
+    "translation": true,
+    "view": "then",
+    "note": "Rutherford leaves stability aside, p. 671; the radiating electron is Bohr's 1913 argument, introduction and sec. 1, not Rutherford's"
+  },
+  "nextQuestion": {
+    "key": "ch03.nextQuestion",
+    "source": "Bohr, Phil. Mag. 26, 1-25 (1913)",
+    "grade": "documented"
+  },
+  "formulas": [
+    {
+      "id": "thomson",
+      "text": "p = e^(−φ²/θₜ²)",
+      "source": "Rutherford, Phil. Mag. 21, 669-688 (1911)",
+      "grade": "documented",
+      "note": "probability of compound scattering beyond phi, p. 679; average deflexion after m encounters √m·θ, p. 670"
+    },
+    {
+      "id": "rutherford",
+      "text": "y = ntb²·Q·cosec⁴(φ/2) / 16r²",
+      "source": "Rutherford, Phil. Mag. 21, 669-688 (1911)",
+      "grade": "documented",
+      "note": "eq. 5 p. 674, b = 2NeE/mu², where E is the alpha's charge (2e), Ne the central charge, m and u the alpha's mass and speed: b = zZe²/(kinetic energy), the experiment's collisionDiameter (head-on closest approach, cm); phi is the deflexion angle (today θ)"
+    }
+  ]
+}

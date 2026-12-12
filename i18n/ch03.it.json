@@ -1,0 +1,142 @@
+{
+  "ch03.title": "Manchester, 1911: dentro l'atomo",
+  "ch03.intro": {
+    "explorer": "Nel 1904 Thomson immagina l'atomo come una sfera di carica positiva con dentro gli elettroni, su anelli. A Manchester Rutherford, Geiger e Marsden lo esplorano sparandoci contro particelle alfa, velocissime e pesanti.",
+    "enthusiast": "Per Thomson l'atomo è una sfera di elettricità positiva distribuita in modo uniforme, con gli elettroni disposti su anelli che ruotano. Le particelle alfa, atomi di elio con due cariche, attraversano gli atomi. Geiger vede che una lamina d'oro sottile le devia appena: l'angolo più probabile è sotto un grado. Dal modo in cui deviano si può capire com'è fatto l'atomo.",
+    "researcher": "Thomson (1904) studia anelli di corpuscoli negativi dentro una sfera di elettricità positiva uniforme. Le particelle alfa, atomi di elio con due cariche espulsi dalle sostanze radioattive, attraversano la materia: per Rutherford la diffusione di particelle cariche veloci è uno dei metodi più promettenti per capire la costituzione dell'atomo, e il conteggio delle scintillazioni permette di contare le alfa una per una. Geiger misura che in una lamina d'oro sottilissima l'angolo di deviazione più probabile è inferiore a un grado."
+  },
+  "ch03.problem": "Com'è fatto dentro un atomo, se gli spari contro particelle alfa?",
+  "ch03.instrument.radiumC": "Radio C su un tubicino",
+  "ch03.instrument.goldFoil": "Lamina d'oro sottilissima",
+  "ch03.instrument.screen": "Schermo al solfuro di zinco e microscopio",
+  "ch03.instrument.vacuum": "Scatola sotto vuoto",
+  "ch03.instrument.platinum": "Lastra spessa di platino",
+  "ch03.instrument.electroscope": "Elettroscopio",
+  "ch03.hint.platinum": {
+    "explorer": "Qualche alfa torna, ma non sai da quanto in profondità né a che velocità. Serve una lamina sottile.",
+    "enthusiast": "In una lastra spessa le alfa rallentano e possono deviare più volte: non sai da che profondità tornano. La teoria vuole una lamina così sottile che una grande deviazione avvenga una volta sola.",
+    "researcher": "Con una lastra spessa la velocità cala lungo il cammino e la probabilità di un secondo urto grande non è più trascurabile: il conteggio non si confronta con una teoria dell'urto singolo. Serve una lamina sottile, di spessore noto."
+  },
+  "ch03.hint.electroscope": {
+    "explorer": "L'elettroscopio misura la carica di tutto quello che arriva insieme. Qui ti serve contare le alfa una per una.",
+    "enthusiast": "L'elettroscopio misura una corrente totale, e la sorgente manda anche raggi beta e gamma. Agli angoli grandi arrivano poche alfa al minuto: bisogna contarle una per una.",
+    "researcher": "Un elettroscopio somma la ionizzazione di tutto ciò che arriva, compresi beta e gamma della sorgente. Agli angoli grandi il segnale è di poche alfa al minuto: serve un metodo che conti le singole particelle, come le scintillazioni."
+  },
+  "ch03.hypothesis.thomson": {
+    "explorer": "Thomson: ogni atomo devia l'alfa di pochissimo. Tante piccole deviazioni a caso si sommano, e quasi mai arrivano a farla tornare indietro.",
+    "enthusiast": "Nell'atomo di Thomson la carica è sparsa in tutta la sfera, e un atomo solo devia un'alfa di pochissimo. Dopo centinaia di atomi le piccole deviazioni si sommano a caso. Superare novanta gradi non è impossibile, ma la probabilità è piccolissima.",
+    "researcher": "Diffusione composta, come la riporta Rutherford: la deviazione in un singolo atomo è piccola, e dopo m incontri la deviazione media cresce come radice di m. La probabilità di superare un angolo cala come un esponenziale del quadrato dell'angolo: oltre novanta gradi è «vanishingly small», piccolissima ma non nulla. In formula: {formula}."
+  },
+  "ch03.hypothesis.rutherford": {
+    "explorer": "Rutherford: al centro dell'atomo c'è una carica concentrata in un punto minuscolo. Un'alfa che le passa vicino viene deviata molto, a volte all'indietro, con un urto solo.",
+    "enthusiast": "Rutherford, nel 1911: al centro dell'atomo c'è una carica grande, chiusa in una regione minuscola. Un'alfa che ci passa vicino subisce un solo urto grande. I conteggi calano con l'angolo, ma non vanno mai a zero, neanche all'indietro.",
+    "researcher": "Una carica centrale ±Ne, circondata da una carica opposta distribuita in una sfera: il segno non conta per la diffusione e Rutherford lo assume positivo «per comodità». L'alfa descrive un'iperbole e la deviazione dipende dalla distanza a cui passa dal centro. Le scintillazioni per unità di superficie dello schermo vanno come la cosecante alla quarta della metà dell'angolo. In formula: {formula}."
+  },
+  "ch03.choice.small": "Tutte deviate di pochissimo",
+  "ch03.choice.back": "Qualcuna torna indietro",
+  "ch03.choice.unknown": "Non lo so",
+  "ch03.predict.axis": {
+    "explorer": "Spari un milione di alfa contro una lamina d'oro spessa {thickness} nanometri. Quante tornano indietro, oltre novanta gradi?",
+    "enthusiast": "Spari un milione di alfa contro una lamina d'oro spessa {thickness} nanometri. Quante vengono deviate oltre novanta gradi?",
+    "researcher": "Su un milione di alfa del radio C contro una lamina d'oro di {thickness} nanometri, come quella di Geiger e Marsden nel 1913, quante vengono deviate oltre novanta gradi?"
+  },
+  "ch03.anecdote.platinum": {
+    "explorer": "Nel 1909 Geiger e Marsden puntano le alfa su una lastra spessa di platino: circa una su {ratio} torna dalla parte da cui è venuta. Non era la lamina d'oro.",
+    "enthusiast": "Nel 1909 Geiger e Marsden puntano le alfa del radio C su una lastra spessa di platino: in tre misure circa una su {ratio} torna dalla parte della sorgente. La famosa una su {ratio} è del platino, non della lamina d'oro.",
+    "researcher": "Nel 1909 Geiger e Marsden puntano le alfa del radio C su un riflettore spesso di platino: in tre determinazioni circa una su {ratio} torna indietro. Notano che è un effetto di volume, non di superficie. La famosa una su {ratio} è del platino spesso, non della lamina d'oro."
+  },
+  "ch03.anecdote.youngMarsden": {
+    "explorer": "Rutherford lo racconta nel 1936: Geiger gli chiede una piccola ricerca per il giovane Marsden, che nel 1909 compie {age} anni. «Perché non vede se qualche alfa viene deviata di un angolo grande?» Rutherford non ci credeva.",
+    "enthusiast": "Rutherford lo racconta nel 1936: Geiger gli chiede una piccola ricerca per il giovane Marsden, che nel 1909 compie {age} anni, che sta imparando i metodi radioattivi. «Perché non vede se qualche alfa viene deviata di un angolo grande?» E aggiunge: in confidenza, non credevo che succedesse.",
+    "researcher": "Rutherford lo racconta in una lezione del 1936: Geiger gli chiede se il giovane Marsden, che nel 1909 compie {age} anni, che sta addestrando ai metodi radioattivi, non debba cominciare una piccola ricerca. «Perché non vede se qualche alfa può essere deviata di un angolo grande?» E aggiunge: in confidenza, non credevo che lo sarebbero state."
+  },
+  "ch03.anecdote.counting": {
+    "explorer": "Le alfa si contano a occhio: ogni alfa fa un lampo minuscolo sullo schermo, visto al microscopio. Sotto {low} lampi al minuto o sopra {high} non si conta con sicurezza.",
+    "enthusiast": "Le alfa si contano a occhio, un lampo alla volta sullo schermo al solfuro di zinco, guardando nel microscopio. Geiger e Marsden scrivono che non si contano con sicurezza meno di {low} o più di {high} lampi al minuto. In tutto ne contano più di {total}.",
+    "researcher": "Le alfa si contano a occhio: scintillazioni sullo schermo al solfuro di zinco, al microscopio. Geiger e Marsden scrivono che non si possono contare con sicurezza più di {high} scintillazioni al minuto, né meno di circa {low}: la sorgente e gli angoli vanno scelti per stare in quell'intervallo. In tutto ne contano più di {total}."
+  },
+  "ch03.anecdote.surprising": {
+    "explorer": "Già nel 1909 Geiger e Marsden scrivono che sembra sorprendente: in uno strato d'oro sottilissimo alcune alfa vengono girate di novanta gradi, e anche di più.",
+    "enthusiast": "Già nel 1909 Geiger e Marsden scrivono che sembra sorprendente: in uno strato d'oro sottilissimo alcune alfa vengono girate di novanta gradi, e anche di più. Con tante piccole deviazioni a caso non dovrebbe succedere quasi mai.",
+    "researcher": "Già nel 1909 Geiger e Marsden scrivono: «sembra sorprendente che alcune delle particelle alfa, come mostra l'esperimento, possano essere girate di un angolo di novanta gradi, e anche di più», dentro uno strato d'oro sottilissimo. La sorpresa è scritta allora; la spiegazione arriva solo nel 1911."
+  },
+  "ch03.anecdote.shell": {
+    "explorer": "Rutherford racconta, nel 1936: era come sparare una granata da {inches} pollici contro un foglio di carta velina e vedersela tornare addosso. Ma l'alfa non tocca niente: la devia la carica.",
+    "enthusiast": "Rutherford racconta, in una lezione del 1936: Geiger arriva tutto eccitato, sono riusciti a vedere alfa che tornano indietro. «Era quasi incredibile come sparare una granata da {inches} pollici contro un foglio di carta velina e vedersela tornare addosso». Ripensandoci, capisce che serve un urto solo.",
+    "researcher": "Rutherford racconta, in una lezione del 1936 pubblicata nel 1938 dagli appunti stenografici: Geiger arriva eccitato, alcune alfa tornano indietro. «Era quasi incredibile come sparare una granata da {inches} pollici contro un foglio di carta velina e vedersela tornare addosso». Ripensandoci, quella diffusione all'indietro doveva essere il risultato di un urto singolo. È un ricordo di ventisette anni dopo: il calcolo arriva nel 1911."
+  },
+  "ch03.anecdote.helium": {
+    "explorer": "Per l'oro Rutherford stima una carica centrale di circa {charge} cariche elementari: quella di {atoms} atomi di elio con due cariche ciascuno. Forse una coincidenza, scrive, ma suggestiva.",
+    "enthusiast": "Per l'oro Rutherford stima una carica centrale di circa {charge} cariche elementari, quanto {atoms} atomi di elio con due cariche ciascuno. «Può essere solo una coincidenza», scrive, ma è suggestiva: le sostanze radioattive espellono proprio atomi di elio carichi.",
+    "researcher": "Per l'oro Rutherford stima una carica centrale di circa {charge} cariche elementari, quanto {atoms} atomi di elio con due cariche ciascuno. «Può essere solo una coincidenza, ma è certamente suggestivo», scrive, visto che le sostanze radioattive espellono atomi di elio con due cariche. Oggi la carica del nucleo d'oro è settantanove."
+  },
+  "ch03.history.article": {
+    "explorer": "Nel 1911 Rutherford pubblica la sua idea: la carica dell'atomo è concentrata in una regione minuscola al centro, e da lì vengono le grandi deviazioni.",
+    "enthusiast": "Nel febbraio 1911 Rutherford presenta l'idea a Manchester; l'articolo esce a maggio. La carica centrale sta in una regione molto più piccola dell'atomo, e la formula dice come i conteggi calano con l'angolo. Geiger ha già fatto un primo controllo, in buon accordo.",
+    "researcher": "Nel febbraio 1911 Rutherford presenta la teoria alla Manchester Literary and Philosophical Society; l'articolo esce sul Philosophical Magazine di maggio. La carica centrale è concentrata in una sfera molto più piccola dell'atomo e vale circa cento cariche per l'oro, proporzionale al peso atomico. Rutherford cita un primo controllo di Geiger fra trenta e centocinquanta gradi, «in substantial agreement», e l'atomo «saturniano» di Nagaoka."
+  },
+  "ch03.history.confirmation": {
+    "explorer": "Nel 1913 Geiger e Marsden contano più di {total} lampi e confermano la formula di Rutherford dagli angoli piccoli fino a quelli all'indietro.",
+    "enthusiast": "Nel 1913 Geiger e Marsden contano più di {total} lampi. La formula di Rutherford regge su tutti gli angoli misurati, con conteggi che cambiano di un fattore {range}. I conteggi crescono con lo spessore della lamina e calano con la velocità delle alfa.",
+    "researcher": "Nel 1913 Geiger e Marsden contano più di {total} scintillazioni e verificano cinque leggi: la dipendenza dall'angolo, con conteggi che variano di un fattore {range}; la proporzionalità allo spessore; il quadrato del peso atomico, dal carbonio all'oro; l'inverso della quarta potenza della velocità; una carica centrale pari a circa metà del peso atomico. Al centro dell'atomo, scrivono, c'è una carica elettrica intensa e molto concentrata."
+  },
+  "ch03.history.notSaid": {
+    "explorer": "Rutherford nel 1911 non dice se la carica centrale sia positiva o negativa, non la chiama nucleo e non dice come si muovono gli elettroni.",
+    "enthusiast": "Nel 1911 Rutherford non sa se la carica centrale sia positiva o negativa: la sceglie positiva per comodità. Non usa la parola nucleo, che si trova in Bohr nel 1913. E non dice dove stanno gli elettroni né come si muovono.",
+    "researcher": "Cosa l'articolo del 1911 non dice. Il segno: non c'è ancora una prova per decidere se la carica centrale sia positiva o negativa, e anche Geiger e Marsden nel 1913 scrivono «positiva o negativa». La parola nucleo: nell'articolo c'è solo «central charge»; nucleo si legge in Bohr, nel 1913. Gli elettroni: nessuna orbita. La stabilità dell'atomo, scrive, per ora non va considerata."
+  },
+  "ch03.hint.thomson": {
+    "explorer": "Guarda gli angoli grandi: i lampi diminuiscono, ma non spariscono. Per Thomson lì non dovrebbe arrivare praticamente nulla.",
+    "enthusiast": "Guarda gli angoli grandi: i conteggi calano, ma restano. Con tante piccole deviazioni a caso, a centocinquanta gradi non arriverebbe praticamente nulla.",
+    "researcher": "Agli angoli grandi i conteggi calano come la cosecante alla quarta e non spariscono; la diffusione composta di Thomson li fa cadere come un esponenziale del quadrato dell'angolo, praticamente a zero."
+  },
+  "ch03.wonder": {
+    "explorer": "Le alfa che tornano non sono la somma di tanti piccoli colpi: è un urto solo, contro una carica chiusa in un punto migliaia di volte più piccolo dell'atomo.",
+    "enthusiast": "Le alfa che tornano indietro non sommano tante piccole deviazioni: subiscono un urto solo, vicino a una carica concentrata. Nel 1913 Geiger e Marsden la stimano almeno tremila volte più piccola dell'atomo. Il resto dell'atomo, per le alfa, è quasi trasparente.",
+    "researcher": "Le deviazioni grandi vengono da un urto singolo: la carica centrale sta in una sfera di raggio inferiore a circa tre per dieci alla meno dodici centimetri, contro circa dieci alla meno otto per l'atomo. Oggi sappiamo che il nucleo dell'oro è circa ventimila volte più piccolo dell'atomo."
+  },
+  "ch03.ladder.point": {
+    "explorer": "Ripensa a cosa hai visto agli angoli grandi: i lampi c'erano o no? Cerca il disegno con la stessa forma.",
+    "enthusiast": "A piccoli angoli le due idee si somigliano: a distinguerle sono gli angoli grandi. Lì i tuoi conteggi c'erano? Cerca il disegno che li lascia arrivare.",
+    "researcher": "Le due previsioni si separano agli angoli grandi: una cade come un esponenziale del quadrato dell'angolo, l'altra come la cosecante alla quarta. Confronta i conteggi oltre novanta gradi con ogni disegno."
+  },
+  "ch03.ladder.idle": {
+    "explorer": "Guarda i disegni sotto le carte: dove ti aspetti i lampi?",
+    "enthusiast": "Un disegno resta tutto in avanti, l'altro arriva fino all'indietro: quale ti aspetti?",
+    "researcher": "Coda esponenziale o coda in cosecante alla quarta: quale ti aspetti?"
+  },
+  "ch03.ladder.askName": "Geiger",
+  "ch03.ladder.ask": {
+    "explorer": "L'effetto è piccolissimo: serve una sorgente di alfa molto intensa e stretta. E le alfa devono viaggiare nel vuoto.",
+    "enthusiast": "La difficoltà principale è la sorgente: per un effetto così piccolo serve una sorgente di alfa molto intensa e stretta. E il cammino delle alfa deve stare nel vuoto, altrimenti l'aria le assorbe e le devia.",
+    "researcher": "La difficoltà principale degli esperimenti è stata la necessità di una sorgente di alfa molto intensa e stretta, per la piccolezza dell'effetto di diffusione. È inoltre necessario che il cammino delle alfa sia in una camera vuota, per evitare le complicazioni dovute all'assorbimento e alla diffusione dell'aria."
+  },
+  "ch03.ladder.askBy": "Geiger e Marsden, 1913",
+  "ch03.depthSample": {
+    "explorer": "Quasi tutte le alfa attraversano l'oro dritte; poche tornano indietro.",
+    "enthusiast": "I conteggi calano in fretta con l'angolo, ma non arrivano mai a zero, neppure all'indietro.",
+    "researcher": "Il numero di scintillazioni per unità di superficie va come la cosecante alla quarta della metà dell'angolo di deviazione."
+  },
+  "ch03.then.thomson": "Nel 1909 chi seguiva Thomson aspettava deviazioni di un grado circa.",
+  "ch03.then.rutherford": "Nel 1911 la formula di Rutherford dava conteggi mai a zero.",
+  "ch03.nextQuestion": "Perché l'atomo non collassa, e manda solo certe righe di luce?",
+  "ch03.openProblem": {
+    "explorer": "Rutherford non dice dove stanno gli elettroni. Fermi cadrebbero sulla carica centrale; se girano, per la fisica di allora dovrebbero perdere energia e cadere. E perché l'atomo manda luce solo di certi colori?",
+    "enthusiast": "Rutherford mette da parte la stabilità dell'atomo e non dice dove stanno gli elettroni. Fermi, cadrebbero sulla carica centrale. Se girano intorno, l'elettromagnetismo classico li fa irraggiare: perdono energia e si avvicinano sempre più al centro. Lo scrive Bohr nel 1913. E un atomo del genere dovrebbe dare uno spettro continuo, non le righe nette dell'idrogeno.",
+    "researcher": "Nel 1911 Rutherford scrive che la stabilità dell'atomo per ora non va considerata, e non dice come si muovono gli elettroni. Fermi, cadrebbero sulla carica centrale; in moto, l'elettromagnetismo classico li fa irraggiare. Bohr nel 1913 lo dice chiaro: l'elettrone si avvicinerebbe al nucleo descrivendo orbite sempre più piccole. Parla di difficoltà serie dovute all'apparente instabilità del sistema di elettroni, che il modello di Thomson evitava di proposito. E resta da spiegare perché l'idrogeno emette righe nette, come quelle di Balmer."
+  },
+  "ch03.explore.explain": {
+    "explorer": "Cambia il metallo, la velocità delle alfa e l'angolo del rivelatore. Le alfa lente e i metalli pesanti vengono deviati di più.",
+    "enthusiast": "Il rivelatore conta i lampi a un angolo. Con un metallo più pesante la carica centrale è più grande e i conteggi crescono; con alfa più lente crescono anche, perché la repulsione ha più tempo per agire e le alfa meno slancio. Agli angoli grandi i conteggi calano in fretta, ma non spariscono.",
+    "researcher": "I conteggi per unità di superficie dello schermo seguono la formula di Rutherford: crescono col quadrato della carica centrale, calano col quadrato dell'energia delle alfa, e vanno come la cosecante alla quarta della metà dell'angolo. Nel 1913 Geiger e Marsden leggevano il quadrato del peso atomico; oggi sappiamo che conta il numero atomico. Per l'alluminio agli angoli grandi la formula senza rinculo è approssimata."
+  },
+  "ch03.explore.metal.gold": "Oro",
+  "ch03.explore.metal.platinum": "Platino",
+  "ch03.explore.metal.tin": "Stagno",
+  "ch03.explore.metal.silver": "Argento",
+  "ch03.explore.metal.copper": "Rame",
+  "ch03.explore.metal.aluminium": "Alluminio",
+  "ch03.challenge.back": "Fai tornare indietro un'alfa, oltre novanta gradi.",
+  "ch03.challenge.slower": "Rallenta le alfa finché i lampi diventano quattro volte tanti.",
+  "ch03.challenge.thousandth": "Trova l'angolo con meno di un millesimo dei lampi a quindici gradi."
+}

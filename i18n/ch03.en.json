@@ -1,0 +1,142 @@
+{
+  "ch03.title": "Manchester, 1911: inside the atom",
+  "ch03.intro": {
+    "explorer": "In 1904 Thomson pictures the atom as a sphere of positive charge with the electrons inside, on rings. In Manchester Rutherford, Geiger and Marsden probe it by firing alpha particles at it, very fast and heavy.",
+    "enthusiast": "For Thomson the atom is a sphere of uniformly spread positive electricity, with the electrons arranged on rotating rings. Alpha particles, helium atoms carrying two charges, pass through atoms. Geiger sees that a thin gold foil barely deflects them: the most probable angle is below one degree. From the way they are deflected one can learn how the atom is made.",
+    "researcher": "Thomson (1904) studies rings of negative corpuscles inside a sphere of uniform positive electricity. Alpha particles, helium atoms with two charges expelled by radioactive matter, pass through matter: for Rutherford the scattering of fast charged particles is one of the most promising ways to learn the constitution of the atom, and the scintillation method lets one count alphas one by one. Geiger measures that in a very thin gold foil the most probable angle of deflection is below one degree."
+  },
+  "ch03.problem": "What is inside an atom, if you fire alpha particles at it?",
+  "ch03.instrument.radiumC": "Radium C on a small tube",
+  "ch03.instrument.goldFoil": "Very thin gold foil",
+  "ch03.instrument.screen": "Zinc sulphide screen and microscope",
+  "ch03.instrument.vacuum": "Evacuated box",
+  "ch03.instrument.platinum": "Thick platinum plate",
+  "ch03.instrument.electroscope": "Electroscope",
+  "ch03.hint.platinum": {
+    "explorer": "Some alphas come back, but you cannot tell from what depth or at what speed. You need a thin foil.",
+    "enthusiast": "In a thick plate the alphas slow down and can be deflected more than once: you cannot tell from what depth they return. The theory wants a foil so thin that a large deflection happens only once.",
+    "researcher": "In a thick plate the speed drops along the path and the chance of a second large encounter is no longer negligible: the count cannot be compared with a single-collision theory. You need a thin foil of known thickness."
+  },
+  "ch03.hint.electroscope": {
+    "explorer": "The electroscope measures the charge of everything arriving at once. Here you need to count the alphas one by one.",
+    "enthusiast": "The electroscope measures a total current, and the source also sends beta and gamma rays. At large angles only a few alphas arrive per minute: they must be counted one by one.",
+    "researcher": "An electroscope adds up the ionisation of everything that arrives, including the source's beta and gamma rays. At large angles the signal is a few alphas per minute: you need a method that counts single particles, like scintillations."
+  },
+  "ch03.hypothesis.thomson": {
+    "explorer": "Thomson: each atom deflects the alpha very slightly. Many small random deflections add up, and almost never turn it back.",
+    "enthusiast": "In Thomson's atom the charge is spread through the whole sphere, and one atom deflects an alpha very slightly. After hundreds of atoms the small deflections add up at random. Going beyond ninety degrees is not impossible, but the probability is tiny.",
+    "researcher": "Compound scattering, as Rutherford reports it: the deflection in a single atom is small, and after m encounters the average deflection grows as the square root of m. The probability of exceeding an angle falls as an exponential of the square of the angle: beyond ninety degrees it is «vanishingly small», tiny but not zero. As a formula: {formula}."
+  },
+  "ch03.hypothesis.rutherford": {
+    "explorer": "Rutherford: at the centre of the atom a charge is packed into a tiny spot. An alpha passing close to it is deflected a lot, sometimes backwards, in a single collision.",
+    "enthusiast": "Rutherford, in 1911: at the centre of the atom there is a large charge, packed into a tiny region. An alpha passing close to it undergoes one large collision. The counts fall with the angle, but never reach zero, not even backwards.",
+    "researcher": "A central charge ±Ne, surrounded by an opposite charge spread through a sphere: the sign does not matter for scattering, and Rutherford takes it as positive «for convenience». The alpha follows a hyperbola and its deflection depends on how close it passes to the centre. The scintillations per unit area of the screen go as the fourth power of the cosecant of half the angle. As a formula: {formula}."
+  },
+  "ch03.choice.small": "All deflected very slightly",
+  "ch03.choice.back": "Some come back",
+  "ch03.choice.unknown": "I don't know",
+  "ch03.predict.axis": {
+    "explorer": "You fire a million alphas at a gold foil {thickness} nanometres thick. How many come back, beyond ninety degrees?",
+    "enthusiast": "You fire a million alphas at a gold foil {thickness} nanometres thick. How many are deflected beyond ninety degrees?",
+    "researcher": "Out of a million radium C alphas on a gold foil of {thickness} nanometres, like Geiger and Marsden's in 1913, how many are deflected beyond ninety degrees?"
+  },
+  "ch03.anecdote.platinum": {
+    "explorer": "In 1909 Geiger and Marsden aim the alphas at a thick platinum plate: about one in {ratio} comes back the way it came. It was not the gold foil.",
+    "enthusiast": "In 1909 Geiger and Marsden aim radium C alphas at a thick platinum plate: in three measurements about one in {ratio} comes back towards the source. The famous one in {ratio} belongs to platinum, not to the gold foil.",
+    "researcher": "In 1909 Geiger and Marsden aim radium C alphas at a thick platinum reflector: in three determinations about one in {ratio} is turned back. They note it is a volume effect, not a surface one. The famous one in {ratio} belongs to thick platinum, not to the gold foil."
+  },
+  "ch03.anecdote.youngMarsden": {
+    "explorer": "Rutherford tells it in 1936: Geiger asks him for a small research for young Marsden, who turns {age} in 1909. «Why not let him see if any alphas can be scattered through a large angle?» Rutherford did not believe it.",
+    "enthusiast": "Rutherford tells it in 1936: Geiger asks for a small research for young Marsden, who turns {age} in 1909, who is learning radioactive methods. «Why not let him see if any alphas can be scattered through a large angle?» And he adds: in confidence, I did not believe they would be.",
+    "researcher": "Rutherford tells it in a 1936 lecture: Geiger asks whether young Marsden, who turns {age} in 1909, whom he is training in radioactive methods, ought to begin a small research. «Why not let him see if any α particles can be scattered through a large angle?» And he adds: I may tell you in confidence that I did not believe that they would be."
+  },
+  "ch03.anecdote.counting": {
+    "explorer": "The alphas are counted by eye: each one makes a tiny flash on the screen, seen through a microscope. Below {low} flashes a minute or above {high}, counting is not reliable.",
+    "enthusiast": "The alphas are counted by eye, one flash at a time on the zinc sulphide screen, looking through the microscope. Geiger and Marsden write that fewer than {low} or more than {high} flashes a minute cannot be counted with certainty. In all they count more than {total}.",
+    "researcher": "The alphas are counted by eye: scintillations on the zinc sulphide screen, through a microscope. Geiger and Marsden write that it is not possible to count with certainty more than {high} scintillations a minute, or fewer than about {low}: source and angles must be chosen to stay in that range. In all they count more than {total}."
+  },
+  "ch03.anecdote.surprising": {
+    "explorer": "Already in 1909 Geiger and Marsden write that it seems surprising: in a very thin layer of gold some alphas are turned through ninety degrees, and even more.",
+    "enthusiast": "Already in 1909 Geiger and Marsden write that it seems surprising: in a very thin layer of gold some alphas are turned through ninety degrees, and even more. With many small random deflections it should almost never happen.",
+    "researcher": "Already in 1909 Geiger and Marsden write: «it seems surprising that some of the α-particles, as the experiment shows, can be turned within a layer» of gold «through an angle of» ninety degrees, «and even more». The surprise is written down then; the explanation comes only in 1911."
+  },
+  "ch03.anecdote.shell": {
+    "explorer": "Rutherford recalls, in 1936: it was like firing a {inches}-inch shell at a piece of tissue paper and having it come back and hit you. But the alpha touches nothing: the charge deflects it.",
+    "enthusiast": "Rutherford recalls, in a 1936 lecture: Geiger comes in great excitement, they have seen alphas coming backwards. «It was almost as incredible as if you fired a {inches}-inch shell at a piece of tissue paper and it came back and hit you.» On reflection, he realises it takes a single collision.",
+    "researcher": "Rutherford recalls, in a 1936 lecture published in 1938 from shorthand notes: Geiger comes in excited, some alphas come backwards. «It was almost as incredible as if you fired a {inches}-inch shell at a piece of tissue paper and it came back and hit you.» On consideration, that backward scattering had to be the result of a single collision. It is a memory twenty-seven years later: the calculation comes in 1911."
+  },
+  "ch03.anecdote.helium": {
+    "explorer": "For gold Rutherford estimates a central charge of about {charge} elementary charges: that of {atoms} helium atoms with two charges each. Maybe a coincidence, he writes, but suggestive.",
+    "enthusiast": "For gold Rutherford estimates a central charge of about {charge} elementary charges, as much as {atoms} helium atoms with two charges each. «This may be only a coincidence», he writes, but it is suggestive: radioactive matter expels exactly charged helium atoms.",
+    "researcher": "For gold Rutherford estimates a central charge of about {charge} elementary charges, as much as {atoms} helium atoms with two charges each. «This may be only a coincidence, but it is certainly suggestive», he writes, given that radioactive matter expels helium atoms carrying two unit charges. Today the charge of the gold nucleus is seventy-nine."
+  },
+  "ch03.history.article": {
+    "explorer": "In 1911 Rutherford publishes his idea: the atom's charge is packed into a tiny region at the centre, and the large deflections come from there.",
+    "enthusiast": "In February 1911 Rutherford presents the idea in Manchester; the article comes out in May. The central charge sits in a region much smaller than the atom, and the formula says how the counts fall with the angle. Geiger has already made a first check, in good agreement.",
+    "researcher": "In February 1911 Rutherford presents the theory to the Manchester Literary and Philosophical Society; the article appears in the May Philosophical Magazine. The central charge is packed into a sphere much smaller than the atom and is about a hundred charges for gold, proportional to the atomic weight. Rutherford cites a first check by Geiger between thirty and a hundred and fifty degrees, «in substantial agreement», and Nagaoka's «Saturnian» atom."
+  },
+  "ch03.history.confirmation": {
+    "explorer": "In 1913 Geiger and Marsden count more than {total} flashes and confirm Rutherford's formula from small angles all the way to the backward ones.",
+    "enthusiast": "In 1913 Geiger and Marsden count more than {total} flashes. Rutherford's formula holds at every angle measured, with counts changing by a factor of {range}. The counts grow with the foil's thickness and fall with the alphas' speed.",
+    "researcher": "In 1913 Geiger and Marsden count more than {total} scintillations and verify five laws: the dependence on angle, with counts varying by a factor of {range}; proportionality to thickness; the square of the atomic weight, from carbon to gold; the inverse fourth power of the velocity; a central charge about half the atomic weight. At the centre of the atom, they write, there is an intense, highly concentrated electrical charge."
+  },
+  "ch03.history.notSaid": {
+    "explorer": "In 1911 Rutherford does not say whether the central charge is positive or negative, does not call it a nucleus and does not say how the electrons move.",
+    "enthusiast": "In 1911 Rutherford does not know whether the central charge is positive or negative: he takes it as positive for convenience. He does not use the word nucleus, which appears in Bohr in 1913. And he does not say where the electrons are or how they move.",
+    "researcher": "What the 1911 article does not say. The sign: there is no evidence yet to decide whether the central charge is positive or negative, and in 1913 Geiger and Marsden still write «positive or negative». The word nucleus: the article only has «central charge»; nucleus is in Bohr, in 1913. The electrons: no orbits. The stability of the atom, he writes, need not be considered at this stage."
+  },
+  "ch03.hint.thomson": {
+    "explorer": "Look at the large angles: the flashes get fewer, but they do not vanish. For Thomson practically nothing should arrive there.",
+    "enthusiast": "Look at the large angles: the counts fall, but they remain. With many small random deflections, practically nothing would arrive at a hundred and fifty degrees.",
+    "researcher": "At large angles the counts fall as the fourth power of the cosecant and do not vanish; Thomson's compound scattering makes them drop as an exponential of the square of the angle, practically to zero."
+  },
+  "ch03.wonder": {
+    "explorer": "The alphas that come back are not the sum of many small knocks: it is one collision, with a charge packed into a spot thousands of times smaller than the atom.",
+    "enthusiast": "The alphas that come back do not add up many small deflections: they undergo one collision, close to a concentrated charge. In 1913 Geiger and Marsden estimate it at least three thousand times smaller than the atom. The rest of the atom is almost transparent to the alphas.",
+    "researcher": "The large deflections come from a single collision: the central charge sits in a sphere of radius below about three times ten to the minus twelve centimetres, against about ten to the minus eight for the atom. Today we know the gold nucleus is about twenty thousand times smaller than the atom."
+  },
+  "ch03.ladder.point": {
+    "explorer": "Think back to what you saw at the large angles: were there flashes or not? Look for the drawing with the same shape.",
+    "enthusiast": "At small angles the two ideas look alike: the large angles tell them apart. Were your counts there? Look for the drawing that lets them arrive.",
+    "researcher": "The two predictions part at large angles: one falls as an exponential of the square of the angle, the other as the fourth power of the cosecant. Compare the counts beyond ninety degrees with each drawing."
+  },
+  "ch03.ladder.idle": {
+    "explorer": "Look at the drawings under the cards: where do you expect the flashes?",
+    "enthusiast": "One drawing stays all forward, the other reaches backwards: which do you expect?",
+    "researcher": "Exponential tail or fourth-power cosecant tail: which do you expect?"
+  },
+  "ch03.ladder.askName": "Geiger",
+  "ch03.ladder.ask": {
+    "explorer": "The effect is tiny: you need a very intense, narrow source of alphas. And the alphas must travel in a vacuum.",
+    "enthusiast": "The main difficulty is the source: for such a small effect you need a very intense, narrow source of alphas. And the alphas' path must be in a vacuum, or the air absorbs and deflects them.",
+    "researcher": "The main difficulty of the experiments has arisen from the necessity of using a very intense and narrow source of alphas, owing to the smallness of the scattering effect. It is further necessary that the path of the alphas should be in an evacuated chamber, to avoid complications due to the absorption and scattering of the air."
+  },
+  "ch03.ladder.askBy": "Geiger and Marsden, 1913",
+  "ch03.depthSample": {
+    "explorer": "Almost all alphas go straight through the gold; a few come back.",
+    "enthusiast": "The counts fall quickly with the angle, but never reach zero, not even backwards.",
+    "researcher": "The number of scintillations per unit area goes as the fourth power of the cosecant of half the deflection angle."
+  },
+  "ch03.then.thomson": "In 1909 Thomson's followers expected deflections of about a degree.",
+  "ch03.then.rutherford": "In 1911 Rutherford's formula gave counts that never reach zero.",
+  "ch03.nextQuestion": "Why doesn't the atom collapse, and why only certain lines of light?",
+  "ch03.openProblem": {
+    "explorer": "Rutherford does not say where the electrons are. At rest they would fall onto the central charge; moving, the physics of the time says they should lose energy and fall. And why does the atom give only certain colours?",
+    "enthusiast": "Rutherford sets the atom's stability aside and does not say where the electrons are. At rest, they would fall onto the central charge. If they circle around, classical electromagnetism makes them radiate: they lose energy and draw closer and closer to the centre. Bohr writes it in 1913. And such an atom should give a continuous spectrum, not the sharp lines of hydrogen.",
+    "researcher": "In 1911 Rutherford writes that the stability of the atom need not be considered at this stage, and does not say how the electrons move. At rest, they would fall onto the central charge; in motion, classical electromagnetism makes them radiate. Bohr says it plainly in 1913: the electron would approach the nucleus describing orbits of smaller and smaller dimensions. He speaks of serious difficulties arising from the apparent instability of the system of electrons, which Thomson's model purposely avoided. And it remains to explain why hydrogen emits sharp lines, like Balmer's."
+  },
+  "ch03.explore.explain": {
+    "explorer": "Change the metal, the alphas' speed and the detector's angle. Slow alphas and heavy metals are deflected more.",
+    "enthusiast": "The detector counts the flashes at one angle. With a heavier metal the central charge is larger and the counts grow; with slower alphas they grow too, because the repulsion has more time to act and the alphas less momentum. At large angles the counts fall quickly, but they do not vanish.",
+    "researcher": "The counts per unit area of screen follow Rutherford's formula: they grow with the square of the central charge, fall with the square of the alphas' energy, and go as the fourth power of the cosecant of half the angle. In 1913 Geiger and Marsden read the square of the atomic weight; today we know the atomic number is what counts. For aluminium at large angles the formula without recoil is approximate."
+  },
+  "ch03.explore.metal.gold": "Gold",
+  "ch03.explore.metal.platinum": "Platinum",
+  "ch03.explore.metal.tin": "Tin",
+  "ch03.explore.metal.silver": "Silver",
+  "ch03.explore.metal.copper": "Copper",
+  "ch03.explore.metal.aluminium": "Aluminium",
+  "ch03.challenge.back": "Make an alpha come back, beyond ninety degrees.",
+  "ch03.challenge.slower": "Slow the alphas until the flashes are four times as many.",
+  "ch03.challenge.thousandth": "Find where flashes drop below a thousandth of those at fifteen degrees."
+}

@@ -11,6 +11,7 @@ major when an old save no longer loads.
 ### Added
 
 - Engines for chapters 2 and 6: photoelectric effect (maximum energy, threshold, Millikan's line of slope h/e, Poisson emission times with no charging delay) and Compton scattering (shift (h/mc)(1 − cos θ), mass as a parameter) (#129).
+- Chapter 3 content, Rutherford 1909-1913: data file and Italian and English texts at three depths, from Thomson 1904, Geiger and Marsden 1909 and 1913 and Rutherford 1911. Thomson as compound scattering (beyond ninety degrees tiny, never zero), the one in 8000 on the 1909 platinum plate, the 15-inch shell as Rutherford recalls it in 1936; the prediction is alphas beyond ninety degrees per million (Rutherford about 8.5 on the 1913 gold foil); the engine parameters and the 1913 Table II counts are in the data for the bench and explore of #43 (#40).
 
 ### Changed
 
