@@ -31,6 +31,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Phone checklist (`docs/phone-checklist.md`) with the first run on emulated phones: start times on a normal and a slow phone, empty and full cache; e2e for the app in the background and back, for the audio started by the first tap and for the action buttons above the bottom safe area (#38).
 - E2E: chapter 1 played end to end at the three depths on WebKit and Chromium, in Italian and English, with a reload halfway, Play again and the progress file; the gap sentence is compared with the engine output (#36).
 - Settings: "Your progress" saves the chapter progress to a .json file and loads it on another phone or browser; before replacing it shows where the file is and where you are, and asks; a broken file, one from another game or chapter, one over 16 KB or with unknown values, and one from a newer version are refused with a message and change nothing (#24).
 - Home: a finished chapter stays "Finished" after a visit to explore; "Play again" at the end of "How it went" replays it from the first stage and keeps it finished, with the explore challenges and the notebook (#251).
