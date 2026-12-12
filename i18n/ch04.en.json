@@ -67,7 +67,7 @@
   "ch04.anecdote.notObserved": {
     "explorer": "Bohr writes in 1913 that other series of hydrogen lines should exist, also in the far ultraviolet. As far as he knows, nobody has seen them yet.",
     "enthusiast": "In 1913 Bohr writes that the series ending on the lowest state, in the far ultraviolet, and those in the farther infrared are not observed, but their existence may be expected. Paschen's, in the near infrared, had already been seen.",
-    "researcher": "Bohr in 1913: the series ending on the first state, and those ending on the fourth and fifth, \"are not observed, but the existence of which may be expected\". The series ending on the third, in the infrared, has already been observed by Paschen, \"previously suspected by Ritz\". Bohr presents it as a prediction."
+    "researcher": "Bohr in 1913: the series ending on the first state, and those ending on the fourth and fifth, \"are not observed, but the existence of which may be expected\". The series ending on the third, in the infrared, has already been observed by Paschen, \"previously suspected by Ritz\". The unobserved series he presents as a prediction."
   },
   "ch04.history.article": {
     "explorer": "In July 1913 Bohr's paper comes out. From the charge and mass of the electron and Planck's constant he computes the constant of Balmer's formula, almost right.",
