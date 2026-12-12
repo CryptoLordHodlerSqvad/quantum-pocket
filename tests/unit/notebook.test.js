@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   createNotebook,
+  knownNotebook,
   pageId,
   pages,
   unlockedBy,
@@ -61,4 +62,16 @@ test('pages lists every anecdote with its found flag and step', () => {
   assert.equal(entries.length, 8);
   assert.deepEqual(entries.map((entry) => entry.found), [false, false, true, false, false, false, false, false]);
   assert.deepEqual(entries.map((entry) => entry.step), [1, 2, 2, 2, 2, 3, 3, 3]);
+});
+
+test('knownNotebook keeps each known page once and drops the rest', () => {
+  const crafted = Array.from({ length: 10000 }, (_, i) => `ch01/fake-${i}`);
+  const saved = {
+    found: ['ch01/infinity', 'ch01/infinity', 'ch99/beckmann', ...crafted, 'ch01/beckmann'],
+    seen: [...crafted, 'ch01/infinity'],
+  };
+  assert.deepEqual(knownNotebook(saved, [ch01]), {
+    found: ['ch01/infinity', 'ch01/beckmann'],
+    seen: ['ch01/infinity'],
+  });
 });

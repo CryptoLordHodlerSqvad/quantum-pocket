@@ -8,7 +8,7 @@ export function basisRotation(theta) {
   return rotationY(2 * theta);
 }
 
-function copyState(state) {
+export function copyState(state) {
   return { n: state.n, amps: Float64Array.from(state.amps) };
 }
 
