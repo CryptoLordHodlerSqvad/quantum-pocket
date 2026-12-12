@@ -1,5 +1,6 @@
 import { BoxGeometry, DoubleSide, Group, SphereGeometry } from 'three';
 import { COLOURS, discGeometry, part } from './bench-models.js';
+import { detectorStations } from './detector-path.js';
 
 const HALF_PI = Math.PI / 2;
 const BEAM_Y = 0.22;
@@ -8,33 +9,37 @@ const WALL_THICKNESS = 0.03;
 const CASE_LENGTH = 1.4;
 const CASE_WIDTH = 1;
 const FLOOR_THICKNESS = 0.02;
-const PLATE_X = [0.25, 0.5, 0.75, 1.0];
-const PLATE_Z = 0.12;
-const PLATE_TILT = 0.7;
+const SCREEN_X = -0.07;
 const PLATE_Y = 0.17;
-const MIRROR_X = 1.0;
 const MIRROR_Y = 0.2;
 const MIRROR_RADIUS = 0.3;
 const MIRROR_CAP = 0.45;
-const PILE_X = 1.05;
 const PILE_Y = 0.12;
-const PILE_Z = -0.33;
 const PILE_FACE_X = 0.065;
-const PILE_TURN = -Math.atan2(0.33, 0.25);
+
+const BUILDERS = Object.freeze({
+  plate: buildPlate,
+  mirror: buildMirror,
+  thermopile: buildThermopile,
+});
 
 export function buildDetector(track) {
   const group = new Group();
   group.add(buildCase(track));
   group.add(buildEntrance(track));
-  PLATE_X.forEach((x, index) => group.add(buildPlate(track, x, index)));
-  group.add(buildMirror(track));
-  group.add(buildThermopile(track));
+  group.add(buildScreen(track));
+  for (const station of detectorStations()) group.add(BUILDERS[station.kind](track, station));
   return group;
 }
 
-function placed(mesh, x, y, z) {
-  mesh.position.set(x, y, z);
-  return mesh;
+function placed(object, x, y, z) {
+  object.position.set(x, y, z);
+  return object;
+}
+
+function turned(object, yaw) {
+  object.rotation.y = yaw;
+  return object;
 }
 
 function wall(track, width, height, depth, x, y, z) {
@@ -63,27 +68,30 @@ function buildEntrance(track) {
   return placed(hole, -0.02, BEAM_Y, 0);
 }
 
-function buildPlate(track, x, index) {
-  const side = index % 2 === 0 ? 1 : -1;
+function buildScreen(track) {
+  const screen = part(track, new BoxGeometry(0.02, 0.16, 0.16), COLOURS.metal);
+  return placed(screen, SCREEN_X, BEAM_Y, 0);
+}
+
+function buildPlate(track, { at: [x, z], yaw }) {
   const plate = part(track, new BoxGeometry(0.02, 0.22, 0.18), COLOURS.crystal);
-  plate.rotation.y = side * PLATE_TILT;
-  return placed(plate, x, PLATE_Y, side * PLATE_Z);
+  return placed(turned(plate, yaw), x, PLATE_Y, z);
 }
 
-function buildMirror(track) {
+function buildMirror(track, { at: [x, z], yaw }) {
   const geometry = new SphereGeometry(MIRROR_RADIUS, 16, 4, 0, Math.PI * 2, 0, MIRROR_CAP);
-  const mirror = part(track, geometry, COLOURS.mirror);
-  mirror.userData.solid.side = DoubleSide;
-  mirror.rotation.z = -HALF_PI;
-  return placed(mirror, MIRROR_X, MIRROR_Y, 0);
+  const dish = part(track, geometry, COLOURS.mirror);
+  dish.userData.solid.side = DoubleSide;
+  dish.rotation.z = HALF_PI;
+  const group = new Group();
+  group.add(placed(dish, MIRROR_RADIUS, 0, 0));
+  return placed(turned(group, yaw), x, MIRROR_Y, z);
 }
 
-function buildThermopile(track) {
+function buildThermopile(track, { at: [x, z], yaw }) {
   const group = new Group();
-  const body = part(track, new BoxGeometry(0.12, 0.2, 0.1), COLOURS.metal);
-  group.add(placed(body, 0, 0, 0));
+  group.add(part(track, new BoxGeometry(0.12, 0.2, 0.1), COLOURS.metal));
   const face = part(track, new BoxGeometry(0.01, 0.12, 0.08), COLOURS.black);
   group.add(placed(face, PILE_FACE_X, 0, 0));
-  group.rotation.y = PILE_TURN;
-  return placed(group, PILE_X, PILE_Y, PILE_Z);
+  return placed(turned(group, yaw), x, PILE_Y, z);
 }

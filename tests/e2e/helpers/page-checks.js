@@ -53,9 +53,9 @@ export async function expectStaticFrame(page, ms = 1000) {
   expect(await readFrame(page)).toBe(before);
 }
 
-export async function settledFrame(page) {
+export async function settledFrame(page, rounds = 30) {
   let previous = await readFrame(page);
-  for (;;) {
+  for (let round = 0; round < rounds; round++) {
     await page.waitForTimeout(300);
     await page.evaluate(() => new Promise((resolve) => {
       let left = 3;
@@ -70,4 +70,5 @@ export async function settledFrame(page) {
     if (next === previous) return next;
     previous = next;
   }
+  throw new Error(`frame still moving after ${rounds} rounds`);
 }

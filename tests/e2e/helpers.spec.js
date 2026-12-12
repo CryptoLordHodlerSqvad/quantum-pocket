@@ -7,6 +7,7 @@ import {
   expectNoHorizontalScroll,
   setTextScale,
   expectStaticFrame,
+  settledFrame,
 } from './helpers/page-checks.js';
 
 test.describe('helpers pass on a clean page', () => {
@@ -54,5 +55,10 @@ test.describe('helpers fail on a broken page', () => {
   test('a moving frame is reported on bad.html', async ({ page }) => {
     await page.goto('tests/e2e/fixtures/bad.html');
     await expect(expectStaticFrame(page)).rejects.toThrow();
+  });
+
+  test('a frame that never settles is reported on bad.html', async ({ page }) => {
+    await page.goto('tests/e2e/fixtures/bad.html');
+    await expect(settledFrame(page, 3)).rejects.toThrow('frame still moving after 3 rounds');
   });
 });
