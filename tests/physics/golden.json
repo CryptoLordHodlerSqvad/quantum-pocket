@@ -636,7 +636,7 @@
       "tolerance": {
         "relative": 1e-06
       },
-      "source": "Rutherford 1911 p. 674 eq. (3), (pi/4) n t b^2 cot^2(phi/2); foil: Geiger-Marsden, Phil. Mag. 25, 604 (1913), p. 622 (n 5.907e22 cm^-3, t 2.1e-5 cm): 1 alpha in about 117 000"
+      "source": "Rutherford 1911 p. 674 eq. (3), (pi/4) n t b^2 cot^2(phi/2); t 2.1e-5 cm from Geiger-Marsden, Phil. Mag. 25, 604 (1913), p. 622; n 5.907e22 cm^-3 from today's density of gold 19.32 g/cm^3: 1 alpha in about 117 000"
     },
     "thomson_log10_beyond_90": {
       "value": -5106.380176246683,
@@ -684,6 +684,149 @@
         "relative": 1e-09
       },
       "source": "Larmor, Phil. Mag. 44, 503 (1897), radiated power; circular orbit shrinking from a_0, tau = a_0^3/(4 r_e^2 c); modern estimate, not in Bohr 1913"
+    }
+  },
+  "stern_gerlach": {
+    "trace_separation": {
+      "cases": [
+        {
+          "speed": 660,
+          "value": 0.14561956297147405
+        },
+        {
+          "speed": 543,
+          "value": 0.21513344671467122
+        }
+      ],
+      "unit": "mm",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "Gerlach & Stern, Z. Phys. 9, 349 (1922), fig. 5; delta z = mu_B G L^2/(m v^2), deflection inside the 3.5 cm magnet; G 10 T/cm Friedrich & Herschbach, Phys. Today 56(12), 53 (2003) p. 56; 660 m/s Stern 1920 (p. 54), 543 m/s = sqrt(3kT/m) at 1273 K; one speed, no Maxwell"
+    },
+    "band_density_660": {
+      "value": 6.86720918257318,
+      "unit": "1/mm",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "Stern, Z. Phys. 7, 249 (1921) p. 250: precession keeps the angle; isotropic moment mu_B gives cos theta uniform, deflection uniform in [-s/2, s/2], density 1/s; one speed (Maxwell speeds densest in the middle, not modelled); 1/s at 660 m/s"
+    }
+  },
+  "classical_wave": {
+    "charging_time": {
+      "cases": [
+        {
+          "energy": 4e-12,
+          "intensity": 1,
+          "cross_section": 1e-15,
+          "value": 4000
+        },
+        {
+          "energy": 4e-12,
+          "intensity": 0.3333333333333333,
+          "cross_section": 1e-15,
+          "value": 12000
+        }
+      ],
+      "unit": "s",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Millikan, Phys. Rev. 7, 355 (1916) p. 385: candle at 3 m 1 erg s^-1 cm^-2, atom 1e-15 cm^2, h nu at 5000 A 4e-12 erg; t = E/(I sigma) = 4000 s; less than a third of the candle's energy lies below 5000 A, so 'at least 12,000 seconds or 4 hours': a lower bound (3.3 h)"
+    }
+  },
+  "cloud_chamber": {
+    "rest_energy_electron": {
+      "value": 0.51099895069,
+      "unit": "MeV",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "CODATA 2022 (NIST): m_e c^2 0.51099895069 MeV"
+    },
+    "rest_energy_proton": {
+      "value": 938.27208943,
+      "unit": "MeV",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "CODATA 2022 (NIST): m_p c^2 938.27208943 MeV"
+    },
+    "anderson": {
+      "cases": [
+        {
+          "h_rho": 210000,
+          "momentum": 62.95641618,
+          "electron_kinetic": 62.44749101021005,
+          "proton_kinetic": 2.1097607465999317
+        },
+        {
+          "h_rho": 75000,
+          "momentum": 22.48443435,
+          "electron_kinetic": 21.979241331863435,
+          "proton_kinetic": 0.26936601636293744
+        }
+      ],
+      "unit": "MeV/c, MeV",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "Anderson, Phys. Rev. 43, 491 (1933) fig. 1 p. 492: Hrho 2.1e5 and 7.5e4 G cm; p = Hrho/K, K = 1e12/c; T = sqrt(p^2+m^2) - m, CODATA 2022"
+    },
+    "radius": {
+      "momentum": 63,
+      "field": 15000,
+      "value": 14.009691998322385,
+      "unit": "cm",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "r[cm] = K p[MeV/c]/B[G]; 15 000 gauss, Anderson 1933 p. 491"
+    }
+  },
+  "range_air": {
+    "csda": {
+      "cases": [
+        {
+          "kinetic": 0.12,
+          "value": 0.0002119
+        },
+        {
+          "kinetic": 0.27,
+          "value": 0.000463
+        },
+        {
+          "kinetic": 0.45,
+          "value": 0.000883
+        },
+        {
+          "kinetic": 0.7,
+          "value": 0.001661
+        },
+        {
+          "kinetic": 1.5,
+          "value": 0.005479
+        },
+        {
+          "kinetic": 3,
+          "value": 0.01737
+        }
+      ],
+      "unit": "g/cm^2",
+      "tolerance": {
+        "relative": 0.02
+      },
+      "source": "NIST PSTAR (ICRU 49), Air, Dry (near sea level), CSDA g/cm^2, read 2026-12-12; off-grid points vs log-log interpolation"
+    },
+    "anderson_proton": {
+      "h_rho": 75000,
+      "value": 0.38330331427053677,
+      "unit": "cm",
+      "tolerance": {
+        "relative": 0.02
+      },
+      "source": "Anderson 1933 p. 491 note 1: about 5 mm from R ~ v^3; PSTAR CSDA at 0.2694 MeV 4.618e-4 g/cm^2 / 1.20479e-3 g/cm^3 = 0.383 cm"
     }
   }
 }

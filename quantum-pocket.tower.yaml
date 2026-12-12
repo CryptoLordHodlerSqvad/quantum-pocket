@@ -246,10 +246,14 @@ layers:
         label: Formule epoca
         runtime: telefono
         status: planned
-        description: "#14, capitoli 3 e 4. scattering.js: Rutherford (b = zZe²/E, frazione oltre φ (π/4)ntb²cot²(φ/2), 1/sin⁴(φ/2), campionamento inverso col caso a contatore) e Thomson come diffusione composta gaussiana solo in logaritmi (mai 0, mai NaN). bohr.js: orbite n²a₀/Z, velocità αcZ/n, caduta a spirale r³ = r₀³ − 4r_e²ct; livelli in hydrogen.js. Il resto (Stern-Gerlach, onda classica, camera a nebbia): #298."
+        description: "Le formule d'epoca, mai la natura di un esperimento quantistico. #14: Rutherford e Thomson (scattering.js), orbite e caduta a spirale (bohr.js). #298: banda classica di Stern-Gerlach a velocità unica, tempo di accumulo dell'onda E/(Iσ), traccia r = p/(eB) con impulso relativistico, range del protone in aria dalla tabella PSTAR."
         files:
           - { path: src/engine/scattering.js, optional: true }
           - { path: src/engine/bohr.js, optional: true }
+          - { path: src/engine/stern-gerlach.js, optional: true }
+          - { path: src/engine/classical-wave.js, optional: true }
+          - { path: src/engine/cloud-chamber.js, optional: true }
+          - { path: src/engine/range-air.js, optional: true }
       - id: motore-quantistico
         type: tool
         label: Motore qubit
