@@ -42,7 +42,7 @@ function bars(doc, t, axis, reference, temperature) {
   return { node, guessFill: guessBar.fill };
 }
 
-function rangeInput(doc, axis, step, current) {
+export function rangeInput(doc, axis, step, current) {
   const range = element(doc, 'input');
   range.id = 'predict-range';
   range.type = 'range';

@@ -3,6 +3,7 @@ import { lawCurve } from '../chapters/ch01.js';
 import { kindOf } from '../chapters/kinds.js';
 import { moreButton } from './more.js';
 import { stepFor, createAxisPredict } from './predict-axis.js';
+import { createEnergyPredict } from './ch02-predict.js';
 
 const THUMB = {
   width: 320,
@@ -182,7 +183,9 @@ export function predictView(context) {
   const { doc, t, chapter } = context;
   const depth = context.depth();
   if (stepFor(chapter.prediction.axis, depth) !== null) {
-    return createAxisPredict({ doc, t, chapter, depth, onPick: context.onPick }).element;
+    const create =
+      typeof chapter.prediction.axis.wavelength === 'number' ? createEnergyPredict : createAxisPredict;
+    return create({ doc, t, chapter, depth, onPick: context.onPick }).element;
   }
   const view = element(doc, 'div');
   const prompt = element(doc, 'p');
