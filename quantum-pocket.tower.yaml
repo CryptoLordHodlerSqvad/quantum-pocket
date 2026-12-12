@@ -406,9 +406,11 @@ layers:
         label: Guscio pagina
         runtime: telefono
         status: active
-        description: "#2. index.html con una sola import map, three.js 0.187.0 copiata in vendor con VERSION e sha256, contenitore 100svh, viewport-fit=cover, area sicura in basso, touch-action none solo sul canvas, bottone fisso che non copre il focus, gancio di test window.__game in sola lettura, percorsi tutti relativi."
+        description: "#2. index.html con una sola import map, three.js 0.187.0 copiata in vendor con VERSION e sha256, contenitore 100svh, viewport-fit=cover, area sicura in basso, touch-action none solo sul canvas, bottone fisso che non copre il focus, gancio di test window.__game in sola lettura, percorsi tutti relativi. #284: #boot (HTML e CSS) dal primo disegno, tolto da home.show()."
         files:
           - { path: index.html, optional: true }
+          - { path: src/ui/boot.js, optional: true }
+          - { path: src/ui/home.js, optional: true }
           - { path: css/base.css, optional: true }
           - { path: src/main.js, optional: true }
           - { path: src/ui/shell.js, optional: true }

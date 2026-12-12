@@ -3,6 +3,7 @@ import { createTimeline } from './timeline.js';
 import { element, button } from './chapter-views.js';
 import { SUPPORTED } from '../i18n/lang.js';
 import { chapterStatus } from '../state/progress.js';
+import { dismissBoot } from './boot.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -75,6 +76,7 @@ export function createHome({ doc, t, chapter, lang, chooseLang, shell, hasLab, o
     menu.hidden = false;
     timeline.update(snapshot);
     shell.setMainAction(t(mainActionKey(snapshot)), openChapter);
+    dismissBoot(doc);
   }
 
   function hide() {
