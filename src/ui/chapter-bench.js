@@ -1,6 +1,6 @@
 import { element } from './chapter-views.js';
 import { railSlots, canPlace, openPlaces, place, removeInstrument, slotOf, isReady, restoreBench } from '../game/bench.js';
-import { hintOf } from '../game/bench-hint.js';
+import { fittingInstrument, hintOf } from '../game/bench-hint.js';
 import { createBenchStage } from './bench-stage.js';
 import { attachDrawerDrag } from './bench-drag-view.js';
 import { markSlot, markIdle, railView, drawerView } from './bench-parts.js';
@@ -105,7 +105,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   }
 
   function hintFor(slot) {
-    const item = instruments.find((candidate) => candidate.slot === slot);
+    const item = fittingInstrument(instruments, slot);
     hinted = item?.id ?? null;
     if (item) message = t('bench.firstTap', { params: { instrument: nameOf(item) } });
   }

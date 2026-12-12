@@ -1,11 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import { screen } from './helpers/game.js';
 
 test.use({ reducedMotion: 'no-preference' });
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
 
 test('the motion switch follows the phone while the sheet is open', async ({ page }) => {
   const errors = trackConsoleErrors(page);

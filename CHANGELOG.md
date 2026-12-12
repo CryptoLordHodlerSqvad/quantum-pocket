@@ -34,6 +34,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Bench: with reduced motion the instrument named after a tap on an empty place has a dashed outline around it, so it no longer looks picked and does not change size; that first tap names the instrument that fits the experiment when a chapter has a wrong one for the same place (#170).
 - Axis prediction: the reading shows two decimals at every depth, as the result legend and "How it went" do; a saved prediction outside the axis is brought back inside it when the chapter resumes (#234).
 - Chapter hypotheses: with text at 200% the idle hint line no longer pushes the first card down when it appears, because the line keeps room for it from the start; the curves on the cards are drawn with 64 samples, so Wien's no longer shows corners (#209).
 - Progress file: a second tap on Replace while the page reloads no longer shows "Saving does not work on this phone"; the first replace already saved (#265).

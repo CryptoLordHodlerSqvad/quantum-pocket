@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
-import { screen, expectStage } from './helpers/explore.js';
 import {
   expectNoConsoleErrors,
   expectTargetsAtLeast,
   trackConsoleErrors,
 } from './helpers/page-checks.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
+import { screen, expectStage } from './helpers/game.js';
 
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
 

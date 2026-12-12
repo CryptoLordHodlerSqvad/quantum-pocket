@@ -24,9 +24,11 @@ test('.bench-slot and .bench-tool have a fixed 4.5rem height', () => {
   assert.ok(!ruleBody(benchCss, '.bench-tool').includes('min-height'));
 });
 
-test('reduced motion keeps the hint visible as a solid border', () => {
+test('reduced motion shows the drawer hint as a dashed outline that leaves the border alone', () => {
   const body = ruleBody(benchCss, ":root[data-motion='reduce'] .bench-tool.hint");
-  assert.ok(body.includes('border: 3px solid var(--accent)'));
+  assert.ok(body.includes('outline: 2px dashed var(--accent)'));
+  assert.ok(body.includes('outline-offset: 2px'));
+  assert.ok(!body.includes('border'));
 });
 
 test('#bench-status is visually hidden with clip-path but kept for screen readers', () => {
@@ -55,4 +57,8 @@ test('the drawer title is visually hidden with the status', () => {
 test('mounted names are clamped and the hint reserves two lines', () => {
   assert.ok(ruleBody(benchCss, '.bench-tool.mounted .bench-tool-name').includes('-webkit-line-clamp: 2'));
   assert.ok(ruleBody(benchCss, '#chapter .bench-hint').includes('min-height: 39px'));
+});
+
+test('the status is styled by its id only: no dead .bench-status class rule', () => {
+  assert.ok(!benchCss.includes('.bench-status'));
 });

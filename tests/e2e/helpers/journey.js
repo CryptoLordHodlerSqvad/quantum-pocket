@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 import { assembleBench } from './bench.js';
-import { advance, expectStage } from './explore.js';
+import { advance } from './explore.js';
+import { expectStage } from './game.js';
 import { gapParams } from './gap.js';
 
 function readJson(name, lang) {

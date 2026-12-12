@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
-import { screen, expectStage } from './helpers/explore.js';
 import {
   expectNoConsoleErrors,
   trackConsoleErrors,
 } from './helpers/page-checks.js';
+import { screen, expectStage } from './helpers/game.js';
 
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
 

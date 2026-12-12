@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { advance, expectStage, screen } from './helpers/explore.js';
+import { advance } from './helpers/explore.js';
 import { waitForGame } from './helpers/journey.js';
 import { expectNoConsoleErrors, setTextScale, trackConsoleErrors } from './helpers/page-checks.js';
+import { screen, expectStage } from './helpers/game.js';
 
 const firstCardTop = (page) => page.locator('.chapter-card').first().evaluate((node) => node.getBoundingClientRect().top);
 
