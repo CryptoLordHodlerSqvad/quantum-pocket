@@ -147,6 +147,8 @@
   "ch02.light.violet": "Luce viola, debolissima",
   "ch02.phase.none": "{light}: nessun elettrone",
   "ch02.phase.first": "{light}: primo elettrone",
+  "ch02.phase.end.one": "{light}: {count} elettrone",
+  "ch02.phase.end.other": "{light}: {count} elettroni",
   "ch02.electrons.one": "{count} elettrone",
   "ch02.electrons.other": "{count} elettroni",
   "ch02.predict.value": "{value} eV",

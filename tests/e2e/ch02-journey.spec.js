@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { advance, expectStage, screen } from './helpers/explore.js';
-import { waitForGame } from './helpers/journey.js';
+import { chapterAction, uiTexts, waitForGame } from './helpers/journey.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 
 const DEPTHS = ['explorer', 'enthusiast'];
@@ -128,3 +128,42 @@ for (const depth of DEPTHS) {
     expectNoConsoleErrors(errors);
   });
 }
+
+test('chapter 2 at the researcher depth resumes halfway after a reload', async ({ page }) => {
+  test.setTimeout(120000);
+  const errors = trackConsoleErrors(page);
+
+  await openChapterFromHome(page);
+  await page.tap('[data-depth="researcher"]');
+  await page.tap('#chapter-action');
+  await expectStage(page, 'hypotheses');
+  await page.tap('.chapter-card[data-hypothesis="wave"] button');
+  await expectStage(page, 'bench');
+  await assembleLithiumBench(page);
+  await page.tap('#chapter-action');
+  await expectStage(page, 'predict');
+  await expectNoAxeViolations(page);
+  await page.tap('#predict-lock');
+  await expectStage(page, 'nature');
+  await advance(page, 4600);
+  expect(await screen(page)).toMatchObject({ light: 'green', electrons: 0 });
+  await expectNoAxeViolations(page);
+  await advance(page, 4500);
+  await expectStage(page, 'verdict');
+  await expect(page.locator('#chapter-gap')).toHaveText(await expectedGapInPage(page, 'researcher'));
+  await page.tap('#chapter-action');
+  await expectStage(page, 'hypotheses');
+
+  await page.reload();
+  await waitForGame(page);
+  const ui = uiTexts(await page.evaluate(() => document.documentElement.lang));
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(ui, 'action.resume', 1916));
+  await page.tap('#main-action');
+  await expectStage(page, 'hypotheses');
+  const resumed = await screen(page);
+  expect(resumed.chapter).toBe('ch02');
+  expect(resumed.tried).toContain('wave');
+  await expect(page.locator('.chapter-card[data-hypothesis="wave"]')).toHaveClass(/discarded/);
+  await expect(page.locator('.depth-card')).toHaveCount(0);
+  expectNoConsoleErrors(errors);
+});

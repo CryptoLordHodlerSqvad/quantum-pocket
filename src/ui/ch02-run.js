@@ -25,9 +25,15 @@ function idleRun() {
   };
 }
 
-function setLive(doc, text) {
+function announce(doc, lines) {
   const live = doc.getElementById('ch02-live');
-  if (live) live.textContent = text;
+  live?.replaceChildren(
+    ...lines.map((line) => {
+      const node = doc.createElement('p');
+      node.textContent = line;
+      return node;
+    }),
+  );
 }
 
 export function createLightRun({ doc, t, chapter, seed, isVisible, onDone, depth, sound }) {
@@ -80,7 +86,7 @@ export function createLightRun({ doc, t, chapter, seed, isVisible, onDone, depth
     run.light = light;
     run.count = 0;
     doc.getElementById('chapter-count')?.replaceWith(lightRow(doc, t, light, 0));
-    setLive(doc, lightName(light));
+    return lightName(light);
   }
 
   function showCount() {
@@ -88,6 +94,7 @@ export function createLightRun({ doc, t, chapter, seed, isVisible, onDone, depth
     if (!node) return;
     node.textContent = t('ch02.electrons', { params: { count: run.count } });
     node.classList.remove('flash');
+    void node.offsetWidth;
     node.classList.add('flash');
   }
 
@@ -95,9 +102,7 @@ export function createLightRun({ doc, t, chapter, seed, isVisible, onDone, depth
     run.count += 1;
     sound.tick(Math.min(1, run.count / ELECTRONS_FULL));
     showCount();
-    if (run.count === 1) {
-      setLive(doc, t('ch02.phase.first', { params: { light: lightName(run.light) } }));
-    }
+    return run.count === 1 ? t('ch02.phase.first', { params: { light: lightName(run.light) } }) : null;
   }
 
   function endLight(index) {
@@ -105,9 +110,10 @@ export function createLightRun({ doc, t, chapter, seed, isVisible, onDone, depth
     showLight(run.chart, point);
     run.shown += 1;
     run.measured.push(roundTo(point.y, 4));
-    if (run.count === 0) {
-      setLive(doc, t('ch02.phase.none', { params: { light: lightName(point) } }));
-    }
+    const light = lightName(point);
+    return run.count === 0
+      ? t('ch02.phase.none', { params: { light } })
+      : t('ch02.phase.end', { params: { light, count: run.count } });
   }
 
   function finish() {
@@ -123,16 +129,20 @@ export function createLightRun({ doc, t, chapter, seed, isVisible, onDone, depth
     if (holds) setTimeout(() => sound.chime(), CHIME_DELAY);
     else sound.thud();
     onDone(run.verdict);
+    return null;
   }
 
   function advance(ms) {
     if (!running()) return;
     run.clock += ms;
+    const lines = [];
     while (run.next < run.events.length && run.events[run.next].at <= run.clock) {
       const event = run.events[run.next];
       run.next += 1;
-      handlers[event.type](event.index);
+      const line = handlers[event.type](event.index);
+      if (line) lines.push(line);
     }
+    if (lines.length > 0) announce(doc, lines);
   }
 
   function state() {

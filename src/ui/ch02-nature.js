@@ -121,7 +121,7 @@ function legends({ doc, t, chapter, chosen, ghost }) {
 
 export function natureView({ doc, t, chapter, chart, chosen, ghost, light, count }) {
   const view = element(doc, 'div', 'chapter-nature');
-  const live = element(doc, 'p', 'ch02-live', 'visually-hidden');
+  const live = element(doc, 'div', 'ch02-live', 'visually-hidden');
   live.setAttribute('aria-live', 'polite');
   live.setAttribute('aria-atomic', 'true');
   view.append(

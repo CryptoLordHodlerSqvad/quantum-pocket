@@ -1,12 +1,13 @@
 import { createChart, niceTicks } from './chart.js';
+import { formatNumber } from '../i18n/format.js';
 import { energyAt, frequencyTHz, thresholdTHz, workFunctionOf } from '../chapters/ch02.js';
 
 const Y_RANGE = Object.freeze([0, 3.5]);
 const X_TICK = 200;
 const Y_MAX_TICK = 3;
 
-function ticksOf(values) {
-  return values.map((value) => ({ value, label: String(value) }));
+function ticksOf(lang, values) {
+  return values.map((value) => ({ value, label: formatNumber(lang, value) }));
 }
 
 function drawCurves(chart, chapter, metal, seen) {
@@ -37,15 +38,16 @@ function drawNow(chart, chapter, metal, thz) {
 }
 
 export function millikanChart({ doc, t, chapter, metal, seen, thz }) {
-  const { min, max, step } = chapter.explore.frequency;
+  const { min, max } = chapter.explore.frequency;
+  const lang = doc.documentElement.lang;
   const chart = createChart({
     doc,
     x: [min, max],
     y: Y_RANGE,
     labels: { x: t('ch02.axisX'), y: t('ch02.axisY') },
     ticks: {
-      x: ticksOf(niceTicks(min, max, X_TICK)),
-      y: ticksOf(niceTicks(0, Y_MAX_TICK, 1)),
+      x: ticksOf(lang, niceTicks(min, max, X_TICK)),
+      y: ticksOf(lang, niceTicks(0, Y_MAX_TICK, 1)),
     },
   });
   drawCurves(chart, chapter, metal, seen);

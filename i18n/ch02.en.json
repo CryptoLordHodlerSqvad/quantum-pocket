@@ -147,6 +147,8 @@
   "ch02.light.violet": "Violet light, very faint",
   "ch02.phase.none": "{light}: no electrons",
   "ch02.phase.first": "{light}: first electron",
+  "ch02.phase.end.one": "{light}: {count} electron",
+  "ch02.phase.end.other": "{light}: {count} electrons",
   "ch02.electrons.one": "{count} electron",
   "ch02.electrons.other": "{count} electrons",
   "ch02.predict.value": "{value} eV",

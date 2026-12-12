@@ -7,6 +7,7 @@ import { SPEED_OF_LIGHT } from '../engine/constants.js';
 import { uniform } from '../engine/rng.js';
 
 export const TERA = 1e12;
+const NANO = 1e-9;
 export const CHART_X_MIN = 400;
 export const CHART_X_MAX = 800;
 
@@ -139,7 +140,7 @@ export function workFunctionOf(chapter, metal) {
 }
 
 export function wavelengthNm(thz) {
-  return 299792.458 / thz;
+  return SPEED_OF_LIGHT / (thz * TERA) / NANO;
 }
 
 export function challengesDone({ chapter, thz, metal, seen }) {
