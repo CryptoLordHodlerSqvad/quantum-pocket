@@ -1,0 +1,157 @@
+{
+  "ch10.title": "Orsay, 1982: Bell's wall",
+  "ch10.intro": {
+    "explorer": "In 1935 Einstein, Podolsky and Rosen write that quantum mechanics is incomplete. Thirty years later Bell finds a way to test it with a measurement. It takes pairs of photons and two distant polarizers.",
+    "enthusiast": "In 1935 Einstein, Podolsky and Rosen describe two particles that have interacted and then separate: measuring one, the other can be predicted with certainty without touching it. They conclude that the wave function does not tell everything. In 1964 John Bell shows the question can be settled by experiment: every local theory has a limit that quantum mechanics goes beyond.",
+    "researcher": "Einstein, Podolsky and Rosen give a criterion: if, without disturbing a system, a quantity can be predicted with certainty, an element of reality corresponds to it. With two particles correlated in position and momentum, and assuming that a measurement here changes nothing over there, they conclude that the quantum description is not complete, and that a complete theory is possible. Bohr replies that the criterion is ambiguous. The question has no decisive test until 1964, when Bell rewrites it as a measurable property of correlations: every local theory with additional parameters obeys an inequality that quantum mechanics violates."
+  },
+  "ch10.problem": "Do photon pairs follow instructions written when they set off?",
+  "ch10.instrument.cascade": "Calcium atoms excited by two lasers",
+  "ch10.instrument.polarizers": "Two polarizers with two outputs",
+  "ch10.instrument.photomultipliers": "Photomultipliers and a coincidence counter",
+  "ch10.instrument.lamp": "Incandescent light bulb",
+  "ch10.instrument.plate": "Photographic plate",
+  "ch10.instrument.mirror": "Half-silvered mirror",
+  "ch10.hint.lamp": {
+    "explorer": "A light bulb sends out photons independently of each other. You need a source that makes them in pairs, from the same atom.",
+    "enthusiast": "A hot filament emits independent photons: no pairs, no correlation to measure. In the calcium cascade one atom emits two photons one after the other, green and violet, with linked polarizations.",
+    "researcher": "A thermal source emits independent photons: with today's model the correlation would be zero at every angle. The calcium cascade, from a level with zero angular momentum to another with zero angular momentum through an intermediate one, emits two photons in a shared polarization state: it is the source of Freedman and Clauser and of Aspect."
+  },
+  "ch10.hint.plate": {
+    "explorer": "The plate tells where light lands, not when. To know which two photons belong to the same pair you need the moment each one arrives.",
+    "enthusiast": "A photographic plate collects light for hours and records no time. To pair the photons you need fast detectors and a circuit that counts only arrivals on the two sides that are almost simultaneous.",
+    "researcher": "The plate integrates with no time resolution: it cannot say which photon on the left belongs to which on the right. Freedman and Clauser counted coincidences in a window of a few nanoseconds, with less than one true pair per second, and subtracted the accidental coincidences."
+  },
+  "ch10.hint.mirror": {
+    "explorer": "A half-silvered mirror splits the light in half, but it does not look at polarization. It has no angle to turn.",
+    "enthusiast": "A half-silvered mirror sends half the light one way and half the other, whatever the polarization. This experiment needs a polarizer: an axis you turn to a chosen angle.",
+    "researcher": "A non-polarizing beam splitter divides intensity with no reference axis: it defines no setting to vary. The inequality compares correlations at four pairs of polarizer angles; Aspect used two-output polarizing cubes, which he called optical analogues of Stern and Gerlach's filters."
+  },
+  "ch10.hypothesis.local": {
+    "explorer": "Every local theory: the two photons leave with their instructions already written, like two gloves in two boxes. Bell finds the limit of these theories: S never passes the wall.",
+    "enthusiast": "Bell, in 1964, does not defend this idea: he finds its limit. If each photon carries instructions for every angle, and the result on one side does not depend on how the other polarizer is turned, the correlations have a ceiling. In the 1969 form, with four pairs of angles, the ceiling is called S.",
+    "researcher": "The rule Bell derives for every local theory with additional parameters: the result on one side depends on the shared parameter and on that side's setting, never on the other's. Bell writes his inequality in 1964 assuming perfect anticorrelation; Clauser, Horne, Shimony and Holt in 1969 bring it to the form with four correlations, suited to real detectors. It is the hypothesis of Einstein's programme, not a formula of Einstein's. As a formula: {formula}."
+  },
+  "ch10.hypothesis.quantum": {
+    "explorer": "Quantum mechanics: the pair has one shared state, and neither photon has one of its own. With the right angles S passes the wall.",
+    "enthusiast": "For quantum mechanics the pair has a single shared state. The correlation depends on the difference between the two polarizer angles, as the cosine of twice the difference. Clauser, Horne, Shimony and Holt calculate that with four well-chosen angles S goes beyond the local limit, and propose how to test it.",
+    "researcher": "For the polarization state of the cascade the correlation is the cosine of twice the difference between the angles. At the optimal angles the combination S exceeds the limit of every local theory, up to two times the square root of two. Clauser, Horne, Shimony and Holt turn it into a test with real detectors and propose extending Kocher and Commins's experiment on the calcium cascade. As a formula: {formula}."
+  },
+  "ch10.choice.below": "S stays below the wall",
+  "ch10.choice.above": "S passes the wall",
+  "ch10.choice.unknown": "I don't know",
+  "ch10.predict.axis": {
+    "explorer": "The wall is at {wall}. What will S be with Aspect's angles?",
+    "enthusiast": "Four combinations of the angles {a}, {aPrime}, {b} and {bPrime} degrees. The wall of local theories is at {wall}. What will S be?",
+    "researcher": "Polarizers at {a} and {aPrime} degrees on one side, {b} and {bPrime} on the other; local bound {wall}. What value of S does Aspect measure?"
+  },
+  "ch10.anecdote.newspaper": {
+    "explorer": "On {day} May 1935 the New York Times runs \"Einstein Attacks Quantum Theory\". The paper comes out in the journal only on {published} May. Einstein complains: the news came out without his permission.",
+    "enthusiast": "The news arrives before the paper: on {day} May 1935 the New York Times runs \"Einstein Attacks Quantum Theory\", and the Physical Review publishes it on {published} May. Einstein tells the newspaper the news was given without his authority and that he disapproves of announcements in the press.",
+    "researcher": "On {day} May 1935, eleven days before the journal, the New York Times runs \"Einstein Attacks Quantum Theory\". Einstein has a statement printed: the information was given without his authority, and he deprecates any advance announcement of such matters in the secular press. The leak is attributed to Podolsky. The paper appears in the Physical Review on {published} May."
+  },
+  "ch10.anecdote.letter": {
+    "explorer": "Einstein is not happy with the paper. He writes to Schrödinger that Podolsky wrote it, and that the important idea got lost.",
+    "enthusiast": "On {day} June 1935 Einstein writes to Schrödinger: Podolsky wrote the paper \"for reasons of language\", after many discussions, and the essential thing was smothered by erudition.",
+    "researcher": "On {day} June 1935 Einstein writes to Schrödinger that, for reasons of language, the paper was written by Podolsky after several discussions, and that it did not come out as he wanted: the essential point is smothered by erudition."
+  },
+  "ch10.anecdote.hours": {
+    "explorer": "Freedman and Clauser count pairs for about {hours} hours. Their polarizers are stacks of {plates} tilted glass plates.",
+    "enthusiast": "In 1972 the pairs counted are very few, less than one a second. Freedman and Clauser measure for about {hours} hours, with polarizers made of {plates} thin glass plates near Brewster's angle, mounted on hinged frames that fold out of the beam.",
+    "researcher": "Between a tenth and three tenths of a coincidence per second with the polarizers removed, with the lamp fading during a run: automatic cycles, about {hours} hours of integration. The polarizers are piles of {plates} thin glass plates near Brewster's angle, on hinged frames, turned in steps by a Geneva mechanism."
+  },
+  "ch10.anecdote.nuts": {
+    "explorer": "Clauser recalls that everyone told him he was crazy to do this experiment.",
+    "enthusiast": "Clauser recalls fifty years later: everybody told him he was totally nuts, and Feynman threw him back out instantly. He was not happy with the results, but that is what the data said.",
+    "researcher": "In his Nobel interview Clauser recalls: everybody told him he was \"totally nuts\" to do it, and Feynman threw him back out instantly. On the results: he was not very happy about them, but that was what the data kept telling him. It is a memory from half a century later."
+  },
+  "ch10.anecdote.journal": {
+    "explorer": "Bell publishes in a new journal that will last only a few years. In the first years almost nobody cites him.",
+    "enthusiast": "Bell's paper comes out in Physics, a brand new journal that will close after a few years. Anderson, one of its founders, recalls that they paid authors {cents} cents a word. In its first {years} years the paper gets fewer than {citations} citations.",
+    "researcher": "Physics, founded by Matthias and Anderson, lives from 1964 to 1968. Anderson recalls that the editors paid {cents} cents a word and that a paper came in from a man neither of them had heard of, John Bell. Fewer than {citations} citations in the first {years} years. Why Bell chose that journal, no source says."
+  },
+  "ch10.anecdote.brandeis": {
+    "explorer": "Bell writes the first version of his paper during a stay in the United States, away from his work at CERN.",
+    "enthusiast": "Bell works at CERN on particle physics. He writes the first draft of the paper on leave, during a stay at Brandeis University.",
+    "researcher": "Bell signs the paper \"on leave of absence from SLAC and CERN\", supported by the U.S. Atomic Energy Commission. In the acknowledgements he writes that the first draft was written during a stay at Brandeis University, and thanks colleagues there and at the University of Wisconsin."
+  },
+  "ch10.anecdote.archive": {
+    "explorer": "The copy of the 1972 paper you can read online comes from a CIA archive, declassified in 2001.",
+    "enthusiast": "Anyone looking for Freedman and Clauser's paper online today finds a copy with a stamp on every page: approved for release in 2001, CIA archive. Why it was there, nobody knows.",
+    "researcher": "The readable online copy of the 1972 paper carries on every page the CIA declassification stamp, March 2001, with the number of an archive collection. Why the agency kept it is not documented."
+  },
+  "ch10.anecdote.nobel": {
+    "explorer": "In 2022 Aspect, Clauser and Zeilinger receive the Nobel Prize, {years} years after Bell's paper. Bell had died in 1990.",
+    "enthusiast": "The 2022 Nobel Prize in Physics goes to Aspect, Clauser and Zeilinger, for experiments with entangled photons. It comes {years} years after Bell's paper; Bell had died in 1990, and the prize is not awarded posthumously.",
+    "researcher": "October 2022: Nobel Prize to Aspect, Clauser and Zeilinger for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science. {years} years after the paper; Bell, who died in 1990, could not receive it."
+  },
+  "ch10.history.epr": {
+    "explorer": "1935: Einstein, Podolsky and Rosen say quantum theory does not describe everything. Bohr replies a few months later: for him their criterion of reality is ambiguous. Nobody thinks of an experiment.",
+    "enthusiast": "May 1935: Einstein, Podolsky and Rosen use two correlated particles to argue that the wave function is incomplete. In July Bohr sends his reply, with the same title: their criterion of reality is ambiguous, and the quantum description is complete within its scope. Schrödinger, the same year, names this link \"Verschränkung\", in English entanglement.",
+    "researcher": "The EPR paper, received in March and published in May 1935, uses position and momentum of two particles, not spin or polarization, and does not speak of hidden variables. Bohr replies in the October Physical Review: the criterion of reality contains an essential ambiguity when applied to quantum phenomena, and complementarity makes the description complete within its scope. Bohr proposes no experiment. Schrödinger coins \"Verschränkung\". The phrase about \"spooky\" action at a distance is Einstein's, in a 1947 letter to Born, not in the EPR paper."
+  },
+  "ch10.history.bell": {
+    "explorer": "1964: Bell finds a limit that local theories cannot exceed and quantum mechanics can. In 1969 four physicists make it measurable in the laboratory.",
+    "enthusiast": "Bell starts from the spin version of the paradox. He proves that every theory with local additional parameters gives correlations with a ceiling, and that quantum mechanics goes beyond it. He does not say hidden variables are impossible: they must be non-local. In 1969 Clauser, Horne, Shimony and Holt write the form suited to a real experiment.",
+    "researcher": "Bell, in 1964: a hidden-variable theory already exists, Bohm's of 1952, but it is grossly non-local. Bell proves that every such theory reproducing quantum mechanics must be, and writes that experiments with the settings changed while the particles are in flight would be crucial. In 1969 Clauser, Horne, Shimony and Holt generalize the theorem to realizable experiments, with imperfect detectors, and propose the calcium cascade of Kocher and Commins."
+  },
+  "ch10.history.tests": {
+    "explorer": "1972: Freedman and Clauser run the first test and the local theory loses. Ten years later, in Orsay, Aspect measures S well above the wall, then changes the angles while the photons fly.",
+    "enthusiast": "The first test is Freedman and Clauser's, in Berkeley, in 1972: the inequality is violated, in agreement with quantum mechanics. In 1982 Aspect, Grangier and Roger, in Orsay, measure S clearly above the wall, close to the prediction. In December Aspect, Dalibard and Roger change the polarizer settings while the photons are in flight.",
+    "researcher": "Freedman and Clauser, 1972: after about two hundred hours of counting, their form of the inequality is violated by many standard deviations. Aspect, Grangier and Roger, July 1982: with two-output polarizers S exceeds the wall by tens of standard deviations, in agreement with the prediction for the real apparatus. December 1982: acousto-optic switches choose the polarizer while the photons travel, faster than the time light takes between the two sides. Aspect himself writes that the switching is quasiperiodic, not random."
+  },
+  "ch10.history.loopholeFree": {
+    "explorer": "2015: three groups, in Delft, Vienna and Boulder, close the two remaining loopholes together. The wall still holds: local theories are not enough.",
+    "enthusiast": "Two loopholes remained: detectors lost almost all photons, and the sides were not always far enough apart. In 2015 in Delft, with electron spins in diamonds more than a kilometre apart, and in Vienna and Boulder, with photons and superconducting detectors, they close them together.",
+    "researcher": "Until 2015 every test left at least one loophole open: detection, with efficiencies of a thousandth, or locality. In Delft Hensen and colleagues use electron spins in colour centres of diamond over a kilometre apart: S above two with a few hundred trials and a large error. In Vienna and Boulder tests with photons and high-efficiency detectors, on another inequality, give much sharper violations. The freedom to choose the settings can be pushed back, not closed by principle."
+  },
+  "ch10.hint.local": {
+    "explorer": "Watch the estimate of S: after many pairs it settles above the wall. Instructions written at the start could not get there.",
+    "enthusiast": "The estimate of S swings at first and then settles above the wall, with its whole error bar above. No theory in which each photon carries its own instructions can get there.",
+    "researcher": "The estimate of S converges to a value many error bars above the local limit. A model in which the result on each side depends only on a shared parameter and the local setting cannot exceed the limit, whatever the distribution of the parameters."
+  },
+  "ch10.wonder": {
+    "explorer": "Each side alone looks like a coin toss. Yet, comparing the two records, S settles above the wall. No message passes: the surprise is only in the comparison.",
+    "enthusiast": "Looking at one polarizer alone you see nothing strange: half pass, half do not, at any angle. The strangeness appears only when the two records are compared: S swings, then settles above the wall, near two times the square root of two. No message passes from one side to the other.",
+    "researcher": "The statistics of each side do not depend on the other side's setting: no message can pass, and the records are compared afterwards, at ordinary speed. The correlations, though, exceed the limit of every local model. S does not grow with the counts: it is an average that settles, with an error that falls as one over the square root of the number of pairs. Real experiments stay below the ideal value."
+  },
+  "ch10.ladder.point": {
+    "explorer": "Watch where S settles: below or above the wall?",
+    "enthusiast": "Follow the estimate of S with its error bar: when it stops swinging, is it all below the wall or all above?",
+    "researcher": "One prediction keeps S within the local limit, the other takes it beyond. Compare the settled value and its error bar with the wall."
+  },
+  "ch10.ladder.idle": {
+    "explorer": "One card keeps S below the wall, the other takes it above. Which do you choose?",
+    "enthusiast": "Instructions written at the start or a shared state of the pair: which do you expect?",
+    "researcher": "Local limit or quantum violation: which do you expect?"
+  },
+  "ch10.ladder.askName": "Aspect",
+  "ch10.ladder.ask": {
+    "explorer": "You need pairs of photons born together, two polarizers to turn and detectors that say when each photon arrives.",
+    "enthusiast": "Aspect excites calcium atoms with two lasers: each atom emits two photons. Each one goes through a two-output polarizer, and a counter records the pairs that arrive together.",
+    "researcher": "You need a source of pairs with correlated polarizations, the calcium cascade, adjustable polarizers on each side, photomultipliers and a coincidence circuit with a window of a few nanoseconds."
+  },
+  "ch10.ladder.askBy": "Aspect, 1982",
+  "ch10.depthSample": {
+    "explorer": "Each side alone is a coin, but together they pass the wall.",
+    "enthusiast": "The pair's correlations exceed the limit of every local theory.",
+    "researcher": "Violating the inequality rules out local hidden-variable models."
+  },
+  "ch10.then.local": "In 1982 local theories stayed below a wall already passed.",
+  "ch10.then.quantum": "In 1982 the quantum prediction matched the measurement.",
+  "ch10.nextQuestion": "Does a single photon, without a partner, interfere?",
+  "ch10.openProblem": {
+    "explorer": "Questions remain. Can we be sure the choice of angles is really free? And what does it mean for a pair to have a shared state?",
+    "enthusiast": "In 1982 Aspect writes that two loopholes remain: the detectors lose almost all photons, and the polarizers stand still. He tackles the second in December; the first stays open until 2015. And the violation says what fails, local theories, but not which interpretation is right.",
+    "researcher": "Aspect closes the July paper with two loopholes open: the low efficiency of the detectors and the static polarizers, for which he announces an experiment with variable analyzers. Both fall together only in 2015. A third, the freedom to choose the settings, can only be pushed further back in time. And the violation rules out local realism without choosing among the interpretations of quantum mechanics."
+  },
+  "ch10.explore.explain": {
+    "explorer": "Turn the two polarizers. With equal angles the results always match; one side alone stays a coin. Look for the angles that take S highest.",
+    "enthusiast": "The correlation depends only on the difference between the angles: maximum with parallel polarizers, opposite at ninety degrees. Each side alone gives half and half, at any angle. S combines four correlations: with the right angles it passes the wall.",
+    "researcher": "For the cascade state the correlation is the cosine of twice the difference between the angles. The marginal probabilities stay at one half for every setting. S adds four correlations with one minus sign; the maximum, two times the square root of two, comes with one side's settings forty-five degrees apart and the other's, also forty-five degrees apart, shifted by twenty-two and a half degrees. The value is an estimate with its error."
+  },
+  "ch10.challenge.sameAngle": "Find the angles where both sides always give the same result.",
+  "ch10.challenge.oneSide": "Turn one side alone and check: half the photons always pass.",
+  "ch10.challenge.beatWall": "Take the estimate of S above the wall, beyond its error.",
+  "ch10.challenge.maximum": "Find the angles that give the highest S."
+}
