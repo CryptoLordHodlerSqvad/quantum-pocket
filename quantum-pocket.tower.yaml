@@ -451,9 +451,18 @@ layers:
         label: E2E telefono
         runtime: server
         status: active
-        description: "#5. Playwright su WebKit (iPhone) e Chromium (Pixel), tocco, it e en, server statico avviato e fermato dal check. Sentinella webgl2 non nulla su entrambi in Actions; aiuti axe wcag2aa, frame fermo, zero errori in console, comandi da 44 px, riflusso a 320 px, testo al 200%."
+        description: "#5. Playwright su WebKit (iPhone) e Chromium (Pixel), tocco, it e en, server statico avviato e fermato dal check. Sentinella webgl2 non nulla su entrambi in Actions; aiuti axe wcag2aa, frame fermo (settledFrame: fermo per 300 ms e per tre fotogrammi del browser, così un primo disegno lento sotto carico non lo inganna), zero errori in console, comandi da 44 px, riflusso a 320 px, testo al 200%."
         files:
           - { path: playwright.config.js, optional: true }
+      - id: giri-capitolo
+        type: guard
+        label: Giri capitolo 1
+        runtime: server
+        status: planned
+        description: "#36. Un giro intero per profondità, WebKit e Chromium, it ed en, solo tocchi: Wien scartato, ricarica a metà (ipotesi, Wien scartato, banco montato), Planck, esplora, storia, esporta, Gioca da capo, importa. #chapter-gap uguale al testo calcolato in Node dal motore (seme 7). Job full."
+        files:
+          - { path: tests/e2e/ch01-journey.spec.js, optional: true }
+          - { path: tests/e2e/helpers/journey.js, optional: true }
       - id: ci
         type: guard
         label: CI sulle PR
@@ -505,6 +514,7 @@ layers:
       - "guscio -> schermata-qubit: Qubit"
       - "laboratorio -> i18n: testi [call]"
       - "check-veloce -> e2e: --full"
+      - "e2e -> giri-capitolo: capitolo 1 da capo a fondo"
       - "ci -> check-veloce: ogni PR"
       - "ci -> e2e: check required"
       - "rilascio -> build: tag su main"
@@ -536,3 +546,4 @@ links:
   - { from: fondamenta.ci, to: sviluppo.check, label: lo esegue su ogni PR }
   - { from: fondamenta.deploy, to: sviluppo.pubblicato, label: "Pages dalla v1.0" }
   - { from: fondamenta.i18n, to: scienza.testi, kind: data, label: legge i testi }
+  - { from: fondamenta.giri-capitolo, to: capitolo.mappa, label: gioca il capitolo 1 }
