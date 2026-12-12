@@ -3,6 +3,7 @@ import { ELEMENTARY_CHARGE, PLANCK_CONSTANT } from './constants.js';
 export const PLANCK_OVER_CHARGE = PLANCK_CONSTANT / ELEMENTARY_CHARGE;
 
 const MAX_EXPECTED_EVENTS = 100000;
+const THRESHOLD_RELATIVE_TOLERANCE = 1e-12;
 
 function assertFinite(...values) {
   for (const v of values) {
@@ -40,6 +41,7 @@ export function maxKineticEnergy(frequency, workFunctionEv) {
   assertFrequency(frequency);
   assertWorkFunction(workFunctionEv);
   const kinetic = frequency * PLANCK_OVER_CHARGE - workFunctionEv;
+  if (Math.abs(kinetic) <= THRESHOLD_RELATIVE_TOLERANCE * workFunctionEv) return 0;
   return kinetic < 0 ? null : kinetic;
 }
 
