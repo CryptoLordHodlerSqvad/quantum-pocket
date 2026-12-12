@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ghostOf } from '../../src/ui/chapter-views.js';
+import { ghostOf, restoredPrediction } from '../../src/ui/chapter-views.js';
 import { sameCurve, legendsView } from '../../src/ui/chapter-result.js';
 
 const ch01 = JSON.parse(readFileSync('data/chapters/ch01.json', 'utf8'));
@@ -37,4 +37,17 @@ test('legendsView shows the mark legend with two decimals', () => {
   assert.equal(nodes.length, 2);
   assert.equal(nodes[1].className, 'legend-ghost');
   assert.match(nodes[1].textContent, /"value":"1,40"/);
+});
+
+test('a restored numeric prediction is clamped to the axis', () => {
+  assert.equal(restoredPrediction(ch01, 5), 1.7);
+  assert.equal(restoredPrediction(ch01, -1), 0);
+  assert.equal(restoredPrediction(ch01, 1.4), 1.4);
+});
+
+test('a restored choice id or null passes through, a number without an axis is dropped', () => {
+  assert.equal(restoredPrediction(ch01, 'line'), 'line');
+  assert.equal(restoredPrediction(ch01, null), null);
+  const noAxis = { ...ch01, prediction: { choices: ch01.prediction.choices } };
+  assert.equal(restoredPrediction(noAxis, 1.4), null);
 });
