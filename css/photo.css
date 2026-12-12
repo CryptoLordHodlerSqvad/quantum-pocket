@@ -1,0 +1,8 @@
+.light-row { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.light-swatch { width: 24px; height: 24px; border-radius: 4px; flex: none; }
+[data-light="red"] { background: #d7263d; }
+[data-light="green"] { background: #2e9e44; }
+[data-light="violet"] { background: #7b3fe4; }
+.light-count { margin-left: auto; font-size: 28px; font-variant-numeric: tabular-nums; }
+.chart-miss { fill: none; stroke: var(--text); stroke-width: 2; }
+.legend-miss::before { content: '×'; margin-right: 6px; }
