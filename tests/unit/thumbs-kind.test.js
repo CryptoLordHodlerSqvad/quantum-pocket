@@ -27,8 +27,8 @@ describe('chapter kinds describe their thumbnails', () => {
 
 describe('hypothesis thumbnails go through the chapter kind', () => {
   test('curveThumb reads the kind and no longer the chapter 1 curve', async () => {
-    const source = await readText('../../src/ui/curve-thumb.js');
-    const start = source.indexOf('function curveThumb');
+    const source = await readText('../../src/ui/thumbs.js');
+    const start = source.indexOf('export function curveThumb');
     const end = source.indexOf('\n}\n', start);
     const body = source.slice(start, end);
     assert.ok(body.includes('kindOf(chapter)'));
