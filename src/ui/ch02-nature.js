@@ -6,7 +6,7 @@ import { formatNumber } from '../i18n/format.js';
 import { moreButton } from './more.js';
 import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
-import { natureHeight, sameCurve } from './chapter-result.js';
+import { natureHeight, sameCurve } from './nature-rules.js';
 
 const MARK_HALF_SPAN = 20;
 const CROSS = 0.1;
