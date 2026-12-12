@@ -1,14 +1,7 @@
-import { createChart } from './chart.js';
 import { lawCurve } from '../chapters/ch01.js';
 import { moreButton } from './more.js';
 import { stepFor, createAxisPredict } from './predict-axis.js';
-
-const THUMB = {
-  width: 320,
-  height: 120,
-  y: [0, 1.8],
-  margin: { left: 4, right: 4, top: 20, bottom: 20 },
-};
+import { thumbChart, unknownThumb } from './thumbs.js';
 
 export function element(doc, tag, id, className) {
   const node = doc.createElement(tag);
@@ -77,17 +70,10 @@ export function ghostOf(chapter, prediction) {
   return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
 }
 
-function curveThumb(doc, t, chapter, hypothesis, size, points = []) {
+function curveThumb(doc, t, chapter, hypothesis, points = []) {
   const { experiment } = chapter;
   const temperatures = experiment.temperatures;
-  const chart = createChart({
-    doc,
-    x: [temperatures[0], temperatures.at(-1)],
-    ...size,
-    labels: { x: t('chapter.thumbX'), y: t('chapter.thumbY') },
-    decorative: true,
-    className: 'chart chart-thumb',
-  });
+  const chart = thumbChart(doc, t, temperatures);
   chart.setCurve(hypothesis.id, curveData(experiment, hypothesis.formula, temperatures), 'curve-hypothesis');
   for (const point of points) {
     chart.addPoint({ x: point.temperature, y: point.value, sigma: point.sigma });
@@ -109,7 +95,7 @@ function hypothesisCard(context, hypothesis, points) {
   body.textContent = t(hypothesis.key, { params });
   const source = element(doc, 'p', null, 'chapter-source');
   source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
-  const thumb = curveThumb(doc, t, chapter, hypothesis, THUMB, points);
+  const thumb = curveThumb(doc, t, chapter, hypothesis, points);
   context.details.thumb(thumb, hypothesis.id);
   card.append(title, body, thumb, source);
   if (discarded) {
@@ -126,12 +112,12 @@ function choiceButton(context, choice) {
   const node = element(doc, 'button', null, 'chapter-choice');
   node.type = 'button';
   node.dataset.choice = choice.id;
-  const hypothesis = chapter.hypotheses.find((h) => h.id === choice.hypothesis);
-  if (hypothesis) {
-    const thumb = curveThumb(doc, t, chapter, hypothesis, THUMB);
-    context.details.thumb(thumb, `choice:${choice.id}`);
-    node.append(thumb);
-  }
+  const hypothesis = hypothesisOf(chapter, choice.hypothesis);
+  const thumb = hypothesis
+    ? curveThumb(doc, t, chapter, hypothesis)
+    : unknownThumb(doc, t, chapter.experiment.temperatures);
+  context.details.thumb(thumb, `choice:${choice.id}`);
+  node.append(thumb);
   const label = element(doc, 'span');
   label.textContent = text(t, choice);
   node.append(label);

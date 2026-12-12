@@ -38,3 +38,21 @@ test('predict: each choice chart fills its card', async ({ page }) => {
   }
   expectNoConsoleErrors(errors);
 });
+
+test('predict: the explorer "I don\'t know" has a drawing as large as the other two (#235)', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await reachPredict(page);
+
+  const unknown = page.locator('.chapter-choice[data-choice="unknown"] .chart-thumb');
+  await expect(unknown.locator('.chart-curves path')).toHaveCount(1);
+  const sizes = await page.locator('.chapter-choice .chart-thumb').evaluateAll((thumbs) =>
+    thumbs.map((thumb) => {
+      const { width, height } = thumb.getBoundingClientRect();
+      return { width: Math.round(width), height: Math.round(height) };
+    }),
+  );
+  expect(sizes).toHaveLength(3);
+  expect(sizes[2]).toEqual(sizes[0]);
+  expect(sizes[2]).toEqual(sizes[1]);
+  expectNoConsoleErrors(errors);
+});
