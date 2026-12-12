@@ -122,3 +122,18 @@ test('a target without setPointerCapture does not throw', () => {
   target.fire('pointermove', { clientX: 40, clientY: 0 });
   assert.deepEqual(turns, [10]);
 });
+
+test('after a pinch, the finger left on the glass neither pinches nor turns until every finger is up', () => {
+  const { target, turns, pinches } = setup();
+  target.fire('pointerdown', { pointerId: 1, clientX: 0, clientY: 0 });
+  target.fire('pointerdown', { pointerId: 2, clientX: 100, clientY: 0 });
+  target.fire('pointermove', { pointerId: 2, clientX: 200, clientY: 0 });
+  target.fire('pointerup', { pointerId: 2, clientX: 200, clientY: 0 });
+  target.fire('pointermove', { pointerId: 1, clientX: 60, clientY: 0 });
+  target.fire('pointerup', { pointerId: 1, clientX: 60, clientY: 0 });
+  target.fire('pointerdown', { pointerId: 3, clientX: 0, clientY: 0 });
+  target.fire('pointermove', { pointerId: 3, clientX: 30, clientY: 0 });
+  target.fire('pointermove', { pointerId: 3, clientX: 40, clientY: 0 });
+  assert.equal(pinches.length, 1);
+  assert.deepEqual(turns, [10]);
+});
