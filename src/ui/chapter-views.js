@@ -1,16 +1,8 @@
-import { createChart } from './chart.js';
 import { lawCurve } from '../chapters/ch01.js';
-import { evenGrid } from '../chapters/spectrum.js';
 import { moreButton } from './more.js';
 import { stepFor, clampToAxis, createAxisPredict } from './predict-axis.js';
-
-const THUMB = {
-  width: 320,
-  height: 120,
-  y: [0, 1.8],
-  margin: { left: 4, right: 4, top: 20, bottom: 20 },
-};
-const THUMB_SAMPLES = 64;
+import { createEnergyPredict } from './ch02-predict.js';
+import { THUMB, curveThumb } from './curve-thumb.js';
 
 export function element(doc, tag, id, className) {
   const node = doc.createElement(tag);
@@ -83,25 +75,6 @@ export function ghostOf(chapter, prediction) {
   }
   const choice = chapter.prediction.choices.find((c) => c.id === prediction);
   return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
-}
-
-function curveThumb(doc, t, chapter, hypothesis, size, points = []) {
-  const { experiment } = chapter;
-  const temperatures = experiment.temperatures;
-  const chart = createChart({
-    doc,
-    x: [temperatures[0], temperatures.at(-1)],
-    ...size,
-    labels: { x: t('chapter.thumbX'), y: t('chapter.thumbY') },
-    decorative: true,
-    className: 'chart chart-thumb',
-  });
-  const grid = evenGrid(temperatures[0], temperatures.at(-1), THUMB_SAMPLES);
-  chart.setCurve(hypothesis.id, curveData(experiment, hypothesis.formula, grid), 'curve-hypothesis');
-  for (const point of points) {
-    chart.addPoint({ x: point.temperature, y: point.value, sigma: point.sigma });
-  }
-  return chart.element;
 }
 
 function hypothesisCard(context, hypothesis, points) {
@@ -190,7 +163,8 @@ export function predictView(context) {
   const { doc, t, chapter } = context;
   const depth = context.depth();
   if (stepFor(chapter.prediction.axis, depth) !== null) {
-    return createAxisPredict({ doc, t, chapter, depth, onPick: context.onPick }).element;
+    const predict = typeof chapter.prediction.axis?.wavelength === 'number' ? createEnergyPredict : createAxisPredict;
+    return predict({ doc, t, chapter, depth, onPick: context.onPick }).element;
   }
   const view = element(doc, 'div');
   const prompt = element(doc, 'p');

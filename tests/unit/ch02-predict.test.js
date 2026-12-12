@@ -72,10 +72,10 @@ test('the value starts at 1.5 and a plus tap gives 1.6 eV', () => {
   assert.equal(predict.value(), 1.5);
   find(predict.element, 'predict-more').click();
   assert.equal(predict.value(), 1.6);
-  assert.equal(find(predict.element, 'predict-value').textContent, '1,6 eV');
+  assert.equal(find(predict.element, 'predict-value').textContent, '1,60 eV');
   assert.equal(
     find(predict.element, 'predict-range').getAttribute('aria-valuetext'),
-    '1,6 eV con la luce viola',
+    '1,60 eV con la luce viola',
   );
 });
 

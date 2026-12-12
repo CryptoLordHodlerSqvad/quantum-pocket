@@ -74,8 +74,8 @@ export const kind = Object.freeze({
         Object.freeze({ ...point, x: point.temperature, y: point.value }),
       ),
     ),
-  curve: (chapter, formula) =>
-    lawCurve(formula, chapter.experiment, chapter.experiment.temperatures).map((point) => ({
+  curve: (chapter, formula, xs = chapter.experiment.temperatures) =>
+    lawCurve(formula, chapter.experiment, xs).map((point) => ({
       x: point.temperature,
       y: point.value,
     })),

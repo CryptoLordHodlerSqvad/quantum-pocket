@@ -27,12 +27,19 @@ describe('chapter kinds describe their thumbnails', () => {
 
 describe('hypothesis thumbnails go through the chapter kind', () => {
   test('curveThumb reads the kind and no longer the chapter 1 curve', async () => {
-    const source = await readText('../../src/ui/chapter-views.js');
+    const source = await readText('../../src/ui/curve-thumb.js');
     const start = source.indexOf('function curveThumb');
     const end = source.indexOf('\n}\n', start);
     const body = source.slice(start, end);
     assert.ok(body.includes('kindOf(chapter)'));
-    assert.ok(body.includes('kind.curve(chapter, hypothesis.formula)'));
+    assert.ok(body.includes('kind.curve(chapter, hypothesis.formula'));
     assert.ok(!body.includes('curveData('));
+  });
+
+  test('chapter 1 curve takes the sample temperatures it is given', () => {
+    const points = ch01Kind.curve(ch01, 'planck', [500, 600]);
+    assert.equal(points.length, 2);
+    assert.equal(points[0].x, 500);
+    assert.equal(points[1].x, 600);
   });
 });
