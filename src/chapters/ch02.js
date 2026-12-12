@@ -118,6 +118,7 @@ const VISIBLE_STOPS = Object.freeze([
   [580, [0xff, 0xff, 0x00]],
   [645, [0xff, 0x00, 0x00]],
   [700, [0xff, 0x00, 0x00]],
+  [750, [0x80, 0x00, 0x00]],
 ]);
 
 function hexChannel(value) {
@@ -151,10 +152,14 @@ export function challengesDone({ chapter, thz, metal, seen }) {
   return explore.challenges.filter((c) => satisfied[c.type]).map((c) => c.id);
 }
 
-export function beamColour(thz, visible = [400, 700]) {
+export function beamColour(thz, visible = [400, 750]) {
   const nm = wavelengthNm(thz);
   if (nm < visible[0] || nm > visible[1]) return null;
   return interpolateStops(nm);
+}
+
+export function isUltraviolet(thz) {
+  return wavelengthNm(thz) < 400;
 }
 
 export const kind = Object.freeze({

@@ -2,6 +2,7 @@ import {
   beamColour,
   challengesDone,
   energyAt,
+  isUltraviolet,
   wavelengthNm,
   workFunctionOf,
 } from '../chapters/ch02.js';
@@ -59,7 +60,7 @@ export function createPhotoExplore({ doc, t, chapter, onChange, depth, sound, st
       }),
     );
     nodes.value.textContent = valueText();
-    nodes.invisible.hidden = colour !== null;
+    nodes.invisible.hidden = !isUltraviolet(thz);
     for (const node of nodes.metals) {
       node.setAttribute('aria-pressed', String(node.dataset.metal === metal));
     }

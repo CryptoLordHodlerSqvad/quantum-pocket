@@ -22,7 +22,10 @@ test('beamColour gives red for 623.5 nm', () => {
 
 test('beamColour is null outside the visible range', () => {
   assert.equal(beamColour(1000), null);
-  assert.equal(beamColour(420), null);
+  const deepRed = beamColour(420);
+  assert.ok(parseInt(deepRed.slice(1, 3), 16) >= 0x80);
+  assert.ok(parseInt(deepRed.slice(1, 3), 16) <= 0xff);
+  assert.equal(deepRed.slice(3, 7), '0000');
 });
 
 test('the photo explore scene hides the beam and disposes its resources', async () => {
