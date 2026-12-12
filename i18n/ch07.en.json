@@ -33,7 +33,7 @@
   },
   "ch07.hypothesis.debroglie": {
     "explorer": "De Broglie: the electron has a wave. The rows of atoms in the crystal send it back like a grating, and the waves add up only at certain angles. The faster the electron, the shorter the wave.",
-    "enthusiast": "For de Broglie every electron has a wave, as long as Planck's constant divided by the momentum. The rows of atoms on the crystal's surface act as a grating: waves sent back by neighbouring rows add up only where the path difference is one wavelength. Change the voltage, the wave changes, and the peak moves.",
+    "enthusiast": "For de Broglie every electron has a wave whose length is Planck's constant divided by the momentum. The rows of atoms on the crystal's surface act as a grating: waves sent back by neighbouring rows add up only where the path difference is one wavelength. Change the voltage, the wave changes, and the peak moves.",
     "researcher": "De Broglie gives the electron a wave of length h/p; accelerated through a voltage V, its momentum is the square root of two m e V. On the crystal face the rows of atoms form a plane grating: the first maximum falls where the row spacing times the sine of the angle equals one wavelength. For electrons of a few tens of volts the wave is about a tenth of a billionth of a metre, like the distance between atoms. As a formula: {formula}."
   },
   "ch07.choice.fixed": "Fixed peaks, at the same angle for every voltage",

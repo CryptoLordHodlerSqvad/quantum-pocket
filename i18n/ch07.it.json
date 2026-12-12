@@ -33,7 +33,7 @@
   },
   "ch07.hypothesis.debroglie": {
     "explorer": "De Broglie: l'elettrone ha un'onda. Le file di atomi del cristallo la rimandano indietro come un reticolo, e le onde si rinforzano solo a certi angoli. Più veloce l'elettrone, più corta l'onda.",
-    "enthusiast": "Per de Broglie ogni elettrone ha un'onda, lunga quanto la costante di Planck divisa per la quantità di moto. Le file di atomi sulla superficie del cristallo fanno da reticolo: le onde rimandate da file vicine si sommano solo dove la differenza di cammino è una lunghezza d'onda. Cambiando la tensione cambia l'onda, e il picco si sposta.",
+    "enthusiast": "Per de Broglie ogni elettrone ha un'onda, con lunghezza pari alla costante di Planck divisa per la quantità di moto. Le file di atomi sulla superficie del cristallo fanno da reticolo: le onde rimandate da file vicine si sommano solo dove la differenza di cammino è una lunghezza d'onda. Cambiando la tensione cambia l'onda, e il picco si sposta.",
     "researcher": "De Broglie associa all'elettrone un'onda con lunghezza h/p; accelerato da una tensione V, la quantità di moto è la radice di due m e V. Sulla faccia del cristallo le file di atomi formano un reticolo piano: il primo massimo cade dove il passo fra le file per il seno dell'angolo è una lunghezza d'onda. Con elettroni da poche decine di volt l'onda è circa un decimo di miliardesimo di metro, come la distanza fra gli atomi. In formula: {formula}."
   },
   "ch07.choice.fixed": "Picchi fissi, allo stesso angolo per ogni tensione",
