@@ -74,7 +74,11 @@
   "action.chapter": "{action}: {year}",
   "explore.colder": "Più freddo",
   "explore.hotter": "Più caldo",
-  "explore.temperature": "Corpo nero ideale a {value} K",
+  "explore.temperature": {
+    "explorer": "Corpo nero ideale a {value} K",
+    "enthusiast": "Corpo nero ideale a {value} K ({celsius} °C)",
+    "researcher": "Corpo nero ideale a {value} K ({celsius} °C)"
+  },
   "explore.axisX": "Lunghezza d'onda in μm",
   "explore.axisY": "Rispetto al picco",
   "explore.planck": "Planck",
