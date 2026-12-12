@@ -106,7 +106,7 @@ export function createPhotoExplore({ doc, t, chapter, onChange, depth, sound, st
     const higher = button(doc, '+', () => setThz(thz + frequency.step));
     higher.id = 'explore-higher';
     higher.setAttribute('aria-label', t('ch02.explore.higher'));
-    nodes.frequency = rangeInput(doc, frequency, setThz);
+    nodes.frequency = rangeInput(doc, frequency, frequency.step, setThz);
     nodes.frequency.id = 'explore-frequency';
     nodes.frequency.setAttribute('aria-label', t('ch02.explore.frequency'));
     const row = element(doc, 'div', null, 'explore-row');
