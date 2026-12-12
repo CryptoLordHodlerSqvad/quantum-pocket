@@ -2,6 +2,7 @@ import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { assertRelative } from '../helpers/assert.js';
 import { createStream } from '../../src/engine/rng.js';
 import {
   classicalBandDensity,
@@ -22,17 +23,6 @@ const SEED = 1;
 const HITS = 100000;
 const SEPARATION_660_M = 1.4561956e-4;
 const MIN_P = golden.thresholds.min_p_value.value;
-
-/**
- * Asserts a float within a relative tolerance of the expected value.
- * @param {number} actual
- * @param {number} expected
- * @param {number} relative
- */
-function assertRelative(actual, expected, relative) {
-  const bound = relative * Math.abs(expected);
-  assert.ok(Math.abs(actual - expected) <= bound, `${actual} vs ${expected} (bound ${bound})`);
-}
 
 /**
  * Separation in metres for a given speed, with the chapter 5 apparatus.

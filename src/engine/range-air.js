@@ -1,12 +1,9 @@
-/**
- * Proton range in dry air near sea level, from the NIST PSTAR table (chapter 9).
- * Kinetic energies in MeV, ranges in g/cm^2 in the table and in cm in the result.
- */
-
+/** NIST density of dry air near sea level, about 20 C and 1 atm, in g/cm^3. */
 export const AIR_DENSITY_G_PER_CM3 = 1.20479e-3;
 
 /**
- * NIST PSTAR, Air, Dry (near sea level), CSDA range (physics.nist.gov/PhysRefData/Star/Text/PSTAR.html).
+ * NIST PSTAR, Air, Dry (near sea level), CSDA range (physics.nist.gov/PhysRefData/Star/Text/PSTAR.html):
+ * rows of [kinetic energy in MeV, range in g/cm^2].
  */
 export const PROTON_CSDA_AIR = Object.freeze(
   [

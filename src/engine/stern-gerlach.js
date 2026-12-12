@@ -1,9 +1,3 @@
-/**
- * Classical expectation of the Stern-Gerlach trace at a single speed, never the nature of the experiment:
- * each atom carries a moment of one magneton at a random orientation, so cos(theta) is uniform in [-1, 1]
- * and the deflection fills a uniform band.
- */
-
 const MAX_HITS = 10000000;
 
 function assertPositive(values) {
@@ -25,7 +19,9 @@ export function traceSeparation({ moment, gradient, length, mass, speed }) {
 }
 
 /**
- * Deflection of one atom from the centre of the band, (2u - 1) s / 2.
+ * Deflection of one atom from the centre of the band, (2u - 1) s / 2: the classical expectation at one speed,
+ * never the nature of the experiment. A moment of one magneton at a random orientation makes cos(theta)
+ * uniform in [-1, 1], so the deflection fills a uniform band.
  * @param {number} u uniform in [0, 1), the draw that maps to cos(theta)
  * @param {number} separation from traceSeparation, > 0
  * @returns {number} same unit as the separation

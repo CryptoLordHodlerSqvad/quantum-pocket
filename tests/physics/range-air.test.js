@@ -2,6 +2,7 @@ import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { assertRelative } from '../helpers/assert.js';
 import { PROTON_REST_ENERGY_MEV, kineticFromMomentum, momentumFromRigidity } from '../../src/engine/cloud-chamber.js';
 import { AIR_DENSITY_G_PER_CM3, PROTON_CSDA_AIR, protonRangeAirCm } from '../../src/engine/range-air.js';
 
@@ -11,17 +12,6 @@ const R = golden.range_air;
 
 const RELATIVE_EXACT = 1e-12;
 const LOG_SPACED_STEPS = 50;
-
-/**
- * Asserts a float within a relative tolerance of the expected value.
- * @param {number} actual
- * @param {number} expected
- * @param {number} relative
- */
-function assertRelative(actual, expected, relative) {
-  const bound = relative * Math.abs(expected);
-  assert.ok(Math.abs(actual - expected) <= bound, `${actual} vs ${expected} (bound ${bound})`);
-}
 
 describe('proton CSDA range in air against PSTAR', () => {
   for (const c of R.csda.cases) {

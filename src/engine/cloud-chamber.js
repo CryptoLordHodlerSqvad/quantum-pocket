@@ -1,10 +1,6 @@
 import { ELECTRON_MASS, ELEMENTARY_CHARGE, PROTON_ELECTRON_MASS_RATIO, SPEED_OF_LIGHT } from './constants.js';
 
-/**
- * Classical (relativistic) track of a charged particle in a cloud chamber, the physics of chapter 9.
- * Momenta are in MeV/c, energies in MeV, fields in gauss, radii in cm.
- */
-
+/** K = 1e12/c, the rigidity H rho in gauss cm of a unit charge with 1 MeV/c of momentum (about 3335.6). */
 export const RIGIDITY_CM_GAUSS_PER_MEV = 1e12 / SPEED_OF_LIGHT;
 export const ELECTRON_REST_ENERGY_MEV = (ELECTRON_MASS * SPEED_OF_LIGHT ** 2) / ELEMENTARY_CHARGE / 1e6;
 export const PROTON_REST_ENERGY_MEV = ELECTRON_REST_ENERGY_MEV * PROTON_ELECTRON_MASS_RATIO;
