@@ -1,0 +1,125 @@
+{
+  "ch02.title": "Chicago, 1916: la luce che strappa elettroni",
+  "ch02.intro": {
+    "explorer": "Nel 1887 Hertz si accorge che la luce ultravioletta aiuta le scintille a saltare. Poi si scopre che la luce strappa elettroni ai metalli. Einstein, nel 1905, fa una previsione precisa. A Chicago Millikan la mette alla prova.",
+    "enthusiast": "Hertz nel 1887 vede che la luce ultravioletta allunga le scintille: il vetro ferma l'effetto, il quarzo no. Lenard nel 1902 trova che la velocità degli elettroni strappati non dipende da quanta luce arriva. Einstein nel 1905 prevede di più: l'energia degli elettroni cresce in linea retta con la frequenza della luce, con la stessa pendenza per ogni metallo. A Chicago Millikan lo mette alla prova.",
+    "researcher": "Hertz (1887) descrive senza teoria l'effetto dell'ultravioletto sulla scintilla; Lenard (1902) misura una velocità massima degli elettroni indipendente dall'intensità, ma non ne trova la legge con la frequenza. Einstein (1905) prevede che il potenziale d'arresto sia lineare nella frequenza, con una pendenza che non dipende dalla sostanza, e che l'intensità cambi solo il numero degli elettroni. Millikan, a Chicago, prepara superfici di sodio e litio rase nel vuoto, misura il potenziale di contatto e pubblica nel 1916."
+  },
+  "ch02.problem": "Luce rossa fortissima sul litio: ne escono elettroni?",
+  "ch02.instrument.mercuryLamp": "Lampada a mercurio e monocromatore",
+  "ch02.instrument.lithium": "Cilindro di litio raso nel vuoto",
+  "ch02.instrument.collector": "Collettore ed elettrometro",
+  "ch02.hypothesis.wave": {
+    "explorer": "Onda: la luce porta energia distribuita ovunque. Più luce, più energia agli elettroni; con luce debole bisogna aspettare che l'energia si accumuli.",
+    "enthusiast": "Per la teoria di Maxwell l'energia della luce è distribuita sul fronte d'onda. Una luce più intensa dovrebbe dare elettroni più veloci, e una luce debole dovrebbe farli uscire solo dopo un tempo di carica, qualunque sia il colore.",
+    "researcher": "Con l'energia distribuita in modo continuo sul fronte d'onda, un atomo raccoglie solo la luce che cade sulla sua piccola sezione. Millikan nel 1916 stima il tempo di carica per una candela campione a qualche metro: ore, prima di accumulare l'energia di un elettrone. L'energia dipenderebbe dall'intensità, non dalla frequenza. In formula: {formula}."
+  },
+  "ch02.hypothesis.einstein": {
+    "explorer": "Einstein: la luce arriva in quanti, ognuno con energia che dipende dal colore. Se un quanto non basta a liberare l'elettrone, non esce niente, per quanta luce arrivi.",
+    "enthusiast": "Einstein nel 1905: la luce è fatta di quanti di energia proporzionale alla frequenza, e ogni quanto cede tutto a un elettrone. Per uscire l'elettrone spende un lavoro fisso. Sotto una frequenza minima non esce nulla; sopra, l'energia massima cresce in linea retta con la frequenza. L'intensità cambia solo quanti elettroni escono.",
+    "researcher": "Einstein (1905): ogni quanto cede la sua energia a un elettrone, che spende un lavoro P caratteristico del solido per uscire. Il potenziale d'arresto è lineare nella frequenza, con una pendenza che non dipende dalla sostanza; la distribuzione delle velocità non dipende dall'intensità, il numero di elettroni le è proporzionale. Einstein stima il potenziale per l'ultravioletto e trova l'accordo con Lenard entro un ordine di grandezza. In formula: {formula}."
+  },
+  "ch02.choice.none": "No, nemmeno uno, per quanto aspetti",
+  "ch02.choice.later": "Sì, dopo un po' di attesa",
+  "ch02.choice.unknown": "Non lo so",
+  "ch02.predict.axis": {
+    "explorer": "Luce viola sul litio: quanta energia al massimo avranno gli elettroni?",
+    "enthusiast": "Luce viola a {wavelength} nanometri sul litio, che chiede {workFunction} elettronvolt per liberare un elettrone. Quanta energia al massimo avranno gli elettroni, in elettronvolt?",
+    "researcher": "Riga del mercurio a {wavelength} nanometri sul litio della figura nove di Millikan, lavoro di estrazione {workFunction} elettronvolt, senza potenziale di contatto. Quanto vale l'energia cinetica massima, in elettronvolt?"
+  },
+  "ch02.anecdote.habicht": {
+    "explorer": "Nel maggio 1905 Einstein scrive all'amico Habicht che il suo lavoro sulla radiazione e l'energia della luce è «molto rivoluzionario». È l'unico dei lavori di quell'anno che descrive così.",
+    "enthusiast": "Nel maggio 1905 Einstein scrive all'amico Habicht che il suo lavoro sulla radiazione e l'energia della luce è «molto rivoluzionario». È l'unico dei lavori di quell'anno che descrive così, relatività compresa.",
+    "researcher": "Nel maggio 1905 Einstein scrive all'amico Habicht che il suo lavoro sulla radiazione e l'energia della luce è «molto rivoluzionario». È l'unico dei lavori di quell'anno che descrive così, relatività compresa."
+  },
+  "ch02.anecdote.gas": {
+    "explorer": "La serie di misure migliore sul sodio non viene dal vuoto più spinto: viene da un tubo con un po' di gas, dove la superficie restava stabile per ore.",
+    "enthusiast": "La serie migliore sul sodio Millikan non la prende nel vuoto più spinto, ma con {pressure} millimetri di gas nel tubo: lì il potenziale di contatto della superficie restava costante per ore.",
+    "researcher": "La serie migliore sul sodio Millikan non la prende nel vuoto più spinto, ma con {pressure} millimetri di gas nel tubo: lì il potenziale di contatto della superficie restava costante per ore, mentre una superficie vecchia di qualche ora dava correnti centinaia di volte più piccole di una appena rasata."
+  },
+  "ch02.anecdote.machineShop": {
+    "explorer": "Millikan chiama il suo apparato «un'officina nel vuoto»: un coltello mosso da calamite esterne rade il metallo dentro il tubo, così la superficie è sempre nuova.",
+    "enthusiast": "Millikan chiama il suo apparato «un'officina nel vuoto»: una ruota porta i cilindri di metallo, un coltello mosso da elettromagneti esterni ne rade un truciolo sottile dentro il tubo. I tubi li costruisce il meccanico Julius Pearson; quello in foto è il nono.",
+    "researcher": "Millikan chiama il suo apparato «un'officina nel vuoto»: una ruota porta i cilindri di metallo, un coltello mosso da elettromagneti esterni ne rade un truciolo di spessore regolabile, che cadendo aiuta a togliere l'ossigeno rimasto. I tubi li costruisce il meccanico Julius Pearson; quello in foto è il nono."
+  },
+  "ch02.anecdote.potassium": {
+    "explorer": "Sulla ruota c'erano tre metalli: sodio, potassio e litio. Del potassio non ci sono dati: un incidente lo ha impedito.",
+    "enthusiast": "Sulla ruota c'erano tre metalli: sodio, potassio e litio. Millikan pubblica solo sodio e litio: un incidente ha impedito di includere i dati sul potassio.",
+    "researcher": "Sulla ruota c'erano tre metalli: sodio, potassio e litio. Millikan pubblica solo sodio e litio: un incidente ha impedito di includere i dati sul potassio."
+  },
+  "ch02.anecdote.fourHours": {
+    "explorer": "Millikan fa il conto: con la luce di una candela a {distance} metri, un atomo dovrebbe raccogliere energia per almeno {hours} ore. Invece l'elettrone parte appena si accende la luce.",
+    "enthusiast": "Millikan fa il conto: con la luce di una candela campione a {distance} metri, un atomo dovrebbe raccogliere energia per almeno {hours} ore prima di liberare un elettrone. «Eppure si osserva che il corpuscolo schizza fuori nell'istante in cui si accende la luce.»",
+    "researcher": "Millikan fa il conto: con la luce di una candela campione a {distance} metri, un atomo dovrebbe raccogliere energia per almeno {hours} ore prima di liberare un elettrone. «Eppure si osserva che il corpuscolo schizza fuori nell'istante in cui si accende la luce.»"
+  },
+  "ch02.anecdote.reckless": {
+    "explorer": "Millikan conferma la formula di Einstein, ma nella stessa pagina chiama l'idea dei quanti di luce un'ipotesi «audace, per non dire temeraria».",
+    "enthusiast": "Millikan conferma la formula di Einstein, ma nella prima pagina dello stesso articolo chiama l'idea di un corpuscolo di luce di energia hν un'ipotesi «audace, per non dire temeraria»: va contro l'interferenza della luce.",
+    "researcher": "Nella prima pagina dell'articolo che conferma l'equazione, Millikan parla dell'ipotesi «audace, per non dire temeraria» di un corpuscolo di luce elettromagnetico di energia hν. I motivi, nella stessa pagina: un disturbo localizzato contraddice l'idea stessa di disturbo elettromagnetico, e non spiega l'interferenza."
+  },
+  "ch02.anecdote.lawrenceBeams": {
+    "explorer": "Nel 1928 Lawrence e Beams illuminano una fotocellula con lampi brevissimi: gli elettroni partono entro qualche miliardesimo di secondo.",
+    "enthusiast": "Nel 1928 Lawrence e Beams illuminano una fotocellula con lampi brevissimi, aperti e chiusi da un otturatore elettrico: gli elettroni partono entro qualche miliardesimo di secondo. Nessun tempo di carica si vede.",
+    "researcher": "Nel 1928 Lawrence e Beams illuminano idruro di potassio con lampi di un centomilionesimo di secondo, tagliati da una cella di Kerr: l'emissione comincia entro qualche miliardesimo di secondo. Esclude l'accumulo classico di energia; da solo non prova il quanto di luce."
+  },
+  "ch02.anecdote.autobiography": {
+    "explorer": "Millikan ricorda, nell'autobiografia del 1950, di aver dato la prova sperimentale del fotone. Nel 1916 aveva scritto il contrario.",
+    "enthusiast": "Millikan ricorda, nell'autobiografia del 1950, di aver dato la prova sperimentale dell'esistenza del fotone: così, scrive, gli era sembrato. Nel 1916 aveva confermato l'equazione e chiamato insostenibile la teoria.",
+    "researcher": "Millikan ricorda, nell'autobiografia del 1950, un capitolo intitolato alla prova sperimentale dell'esistenza del fotone: i suoi dati avrebbero provato «semplicemente e irrefutabilmente, pensavo» il passaggio diretto di hν all'elettrone. Nel 1916 aveva confermato l'equazione e chiamato insostenibile la teoria."
+  },
+  "ch02.anecdote.nobel": {
+    "explorer": "Einstein riceve il Nobel per la fisica del 1921, consegnato nel 1922, soprattutto per la legge dell'effetto fotoelettrico. Non per la relatività.",
+    "enthusiast": "Einstein riceve il Nobel per la fisica del 1921, consegnato nel 1922, «per i suoi servizi alla fisica teorica, e specialmente per la scoperta della legge dell'effetto fotoelettrico». Non per la relatività, di cui però parla nella sua lezione Nobel.",
+    "researcher": "Einstein riceve il Nobel per la fisica del 1921, consegnato nel 1922, «per i suoi servizi alla fisica teorica, e specialmente per la scoperta della legge dell'effetto fotoelettrico». Non per la relatività, di cui però parla nella sua lezione Nobel."
+  },
+  "ch02.history.hertz": {
+    "explorer": "Nel 1887 Hertz chiude la scintilla in una scatola e la scintilla si accorcia: le mancava la luce di un'altra scintilla. Il vetro ferma l'effetto, il quarzo no: è l'ultravioletto.",
+    "enthusiast": "Nel 1887 Hertz, studiando le onde elettriche, chiude la scintilla in un involucro e vede che si accorcia: le mancava la luce della scintilla principale. Il vetro ferma l'effetto, il cristallo di rocca no: è la luce ultravioletta. Hertz descrive i fatti senza proporre una teoria.",
+    "researcher": "Nel 1887 Hertz, studiando le onde elettriche, chiude la scintilla in un involucro e vede che si accorcia: le mancava la luce della scintilla principale. Il vetro ferma l'effetto, il cristallo di rocca no: è la luce ultravioletta. Hertz descrive i fatti senza proporre una teoria."
+  },
+  "ch02.history.lenard": {
+    "explorer": "Nel 1902 Lenard trova che gli elettroni escono con la stessa velocità anche con molta più luce. Non trova però la legge con il colore della luce.",
+    "enthusiast": "Nel 1902 Lenard trova che gli elettroni escono con la stessa velocità anche con molta più luce: moltiplica l'intensità per {factor} e la velocità cresce meno del {change} per cento. Non trova la legge con la frequenza. La sua spiegazione: la luce fa solo da innesco, l'energia sta già negli atomi.",
+    "researcher": "Nel 1902 Lenard trova che le velocità iniziali degli elettroni non dipendono dall'intensità: con l'arco a carbone moltiplica l'intensità per {factor} e la velocità cresce meno del {change} per cento. Luci diverse danno velocità diverse, ma la legge con la frequenza non la trova. Propone che la luce faccia solo da innesco e che l'energia venga da moti già presenti negli atomi."
+  },
+  "ch02.history.untenable": {
+    "explorer": "Millikan verifica la formula di Einstein con ogni prova possibile. Ma la teoria dei quanti di luce, scrive, gli sembra insostenibile.",
+    "enthusiast": "Millikan conclude che l'equazione di Einstein prevede esattamente ogni risultato osservato. La teoria dei quanti di luce che c'è dietro, invece, gli sembra «del tutto insostenibile», e crede che lo stesso Einstein non la sostenga più.",
+    "researcher": "Millikan conclude che l'equazione di Einstein, sottoposta a prove molto severe, prevede esattamente ogni risultato osservato. La teoria semicorpuscolare che c'è dietro gli sembra invece «del tutto insostenibile»; per lui è una forma della teoria dei fili d'etere di J. J. Thomson, e crede che lo stesso Einstein non la sostenga più."
+  },
+  "ch02.history.planckH": {
+    "explorer": "Dalla pendenza della retta Millikan ricava direttamente la costante di Planck.",
+    "enthusiast": "Dalla pendenza della retta Millikan ricava la costante di Planck con una precisione di circa lo {millikan} per cento. Il valore di Planck del 1900 era vicino, ma incerto almeno dell'{planck} per cento.",
+    "researcher": "Dalla pendenza della retta Millikan ricava la costante di Planck con una precisione di circa lo {millikan} per cento; il valore di Planck del 1900 era incerto almeno dell'{planck} per cento. Rispetto al valore di oggi il suo h è un po' basso, quasi tutto per la carica dell'elettrone che usa, non per la retta."
+  },
+  "ch02.challenge.threshold": "Trova il colore sotto cui il litio non dà elettroni.",
+  "ch02.challenge.slope": "Cambia metallo e confronta la pendenza della retta.",
+  "ch02.then.wave": "Nel 1916 la teoria ondulatoria prevedeva un tempo di carica.",
+  "ch02.then.einstein": "Nel 1916 l'equazione di Einstein dava una retta per ogni metallo.",
+  "ch02.wonder": {
+    "explorer": "La luce rossa, per quanto forte, non stacca nemmeno un elettrone. Una luce viola debolissima li stacca subito, pochi e a caso. Conta il colore, non la quantità di luce.",
+    "enthusiast": "Sotto una certa frequenza nessun elettrone esce, per quanta luce arrivi. Sopra, gli elettroni escono subito, senza tempo di carica, e la loro energia massima cresce con la frequenza. L'intensità cambia solo quanti ne escono.",
+    "researcher": "Sotto la frequenza di soglia la corrente è nulla a ogni intensità di lampada; sopra, l'emissione comincia senza ritardo misurabile, in istanti casuali, e il potenziale d'arresto cresce in linea retta con la frequenza. La pendenza è h/e, la stessa per sodio e litio."
+  },
+  "ch02.hint.wave": {
+    "explorer": "Guarda la luce rossa: hai aspettato, ma non è uscito niente. Poi la viola, debolissima, li ha staccati subito.",
+    "enthusiast": "Con la luce rossa non è uscito niente nemmeno aspettando, con la viola debole gli elettroni sono usciti subito: conta la frequenza, non l'energia accumulata.",
+    "researcher": "Nessun tempo di carica: sotto soglia la corrente resta zero, sopra soglia il primo elettrone può arrivare al primo istante. L'intensità decide il ritmo, la frequenza l'energia."
+  },
+  "ch02.depthSample": {
+    "explorer": "La luce rossa, anche fortissima, non stacca elettroni dal litio; quella viola sì.",
+    "enthusiast": "L'energia massima degli elettroni strappati dalla luce cresce in linea retta con la frequenza, non con l'intensità.",
+    "researcher": "Il potenziale d'arresto è lineare nella frequenza, con pendenza h/e indipendente dal metallo."
+  },
+  "ch02.explore.explain": {
+    "explorer": "Cambia il colore della luce: sotto la soglia non esce niente, sopra gli elettroni escono con un'energia che cresce col colore. Prova anche un altro metallo.",
+    "enthusiast": "Ogni punto è una riga del mercurio. L'energia massima degli elettroni sta su una retta: tocca lo zero alla frequenza di soglia, e la sua pendenza è la costante di Planck. Cambiando metallo la retta si sposta, ma resta parallela.",
+    "researcher": "Il grafico mostra l'energia cinetica massima contro la frequenza, senza potenziale di contatto, come Millikan sposta la sua retta. La pendenza è h, che in elettronvolt è lo stesso numero dell'h/e di Millikan; l'intercetta, cambiata di segno, è il lavoro di estrazione, che cambia col metallo e anche con l'età della superficie. I volt misurati davvero includevano il potenziale di contatto fra metallo e collettore."
+  },
+  "ch02.openProblem": {
+    "explorer": "Millikan ha confermato l'equazione, ma non ci crede: un quanto di luce non spiega come la luce faccia le frange d'interferenza. Serve un esperimento in cui il quanto urti un elettrone.",
+    "enthusiast": "L'equazione è esatta, ma la teoria sembra impossibile: un quanto di luce concentrato in un punto non spiega l'interferenza, che la teoria ondulatoria spiega benissimo. Millikan cerca altrove: oscillatori dentro gli atomi che accumulano energia e poi la liberano. La risposta arriverà dagli urti fra raggi X ed elettroni.",
+    "researcher": "Nel 1916 l'equazione è esatta e la teoria insostenibile: un disturbo localizzato contraddice l'interferenza. Millikan propone che l'energia venga da oscillatori atomici che la caricano e poi esplodono, senza riuscire a renderne conto. Il quanto di luce diventerà credibile solo quando si vedrà rimbalzare su un elettrone, con energia e quantità di moto conservate urto per urto."
+  },
+  "ch02.nextQuestion": "Com'è fatto l'atomo da cui la luce strappa l'elettrone?"
+}
