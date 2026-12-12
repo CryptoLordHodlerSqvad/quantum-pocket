@@ -77,14 +77,12 @@ test('the group is labelled and holds five buttons in order', () => {
   for (const button of group.children) assert.equal(button.type, 'button');
 });
 
-test('icon buttons hold a hidden svg, text buttons hold their sign', () => {
+test('every button holds a hidden svg', () => {
   const { left, out, right, zoomIn, reset } = setup();
-  for (const button of [left, right, reset]) {
+  for (const button of [left, out, right, zoomIn, reset]) {
     assert.equal(svgOf(button).attributes['aria-hidden'], 'true');
     assert.equal(svgOf(button).attributes['stroke'], 'currentColor');
   }
-  assert.equal(out.textContent, '\u2212');
-  assert.equal(zoomIn.textContent, '+');
   assert.equal(reset.hidden, true);
 });
 
@@ -119,4 +117,15 @@ test('the group pointerdown stops propagation', () => {
   let stopped = false;
   group.dispatch('pointerdown', { stopPropagation: () => (stopped = true) });
   assert.equal(stopped, true);
+});
+
+test('turn, zoom and reset icons share one 24 px size and stroke, with no text sign (#229)', () => {
+  const { group } = setup();
+  const svgs = group.children.map(svgOf);
+  for (const svg of svgs) {
+    assert.equal(svg.attributes.width, '24');
+    assert.equal(svg.attributes.height, '24');
+    assert.equal(svg.attributes['stroke-width'], svgs[0].attributes['stroke-width']);
+  }
+  for (const button of group.children) assert.equal(button.textContent, '');
 });

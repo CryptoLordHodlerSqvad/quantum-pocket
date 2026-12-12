@@ -9,21 +9,23 @@ const SVG_ATTRS = {
   focusable: 'false',
   fill: 'none',
   stroke: 'currentColor',
-  'stroke-width': '2.25',
+  'stroke-width': '2.5',
   'stroke-linecap': 'round',
   'stroke-linejoin': 'round',
 };
 const ICONS = {
   left: ['M19 16a7 7 0 0 0-14 0', 'M2 13l3 3 3-3'],
+  out: ['M5 12h14'],
   right: ['M5 16a7 7 0 0 1 14 0', 'M16 13l3 3 3-3'],
+  in: ['M5 12h14', 'M12 5v14'],
   reset: ['M5 12a7 7 0 1 0 2.05-4.95', 'M7 3.5v4h4'],
 };
 const BUTTONS = [
-  { kind: 'left', className: 'bench-turn-left', icon: 'left' },
-  { kind: 'out', className: 'bench-zoom-out', text: '\u2212' },
-  { kind: 'right', className: 'bench-turn-right', icon: 'right' },
-  { kind: 'in', className: 'bench-zoom-in', text: '+' },
-  { kind: 'reset', className: 'bench-reset', icon: 'reset', hidden: true },
+  { kind: 'left', className: 'bench-turn-left' },
+  { kind: 'out', className: 'bench-zoom-out' },
+  { kind: 'right', className: 'bench-turn-right' },
+  { kind: 'in', className: 'bench-zoom-in' },
+  { kind: 'reset', className: 'bench-reset', hidden: true },
 ];
 
 function createIcon(doc, paths) {
@@ -43,8 +45,7 @@ function createButton(doc, labels, spec, onPress) {
   button.className = `bench-view-btn ${spec.className}`;
   button.setAttribute('aria-label', labels[spec.kind]);
   button.setAttribute('data-view', spec.kind);
-  if (spec.text) button.textContent = spec.text;
-  if (spec.icon) button.append(createIcon(doc, ICONS[spec.icon]));
+  button.append(createIcon(doc, ICONS[spec.kind]));
   if (spec.hidden) button.hidden = true;
   button.addEventListener('click', () => {
     if (button.getAttribute('aria-disabled') === 'true') return;

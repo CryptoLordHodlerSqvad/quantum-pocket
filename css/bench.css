@@ -2,7 +2,7 @@
 .bench-body { display: flex; flex-direction: column; gap: 8px; }
 .bench-stage { position: relative; flex: 0 0 auto; height: clamp(128px, 100svh - 512px, 320px); overflow: hidden; background: var(--bg); touch-action: pan-y; }
 .bench-view { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.bench-view-btn { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; font-size: 28px; line-height: 1; color: var(--text); background: var(--bg); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); pointer-events: auto; }
+.bench-view-btn { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; color: var(--text); background: var(--bg); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); pointer-events: auto; }
 .bench-view-btn[hidden] { display: none; }
 .bench-turn-left { left: 4px; bottom: 60px; }
 .bench-zoom-out { left: 4px; bottom: 4px; }

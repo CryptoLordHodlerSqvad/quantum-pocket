@@ -32,6 +32,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Chapter 1 bench: the − and + view buttons are drawn as 24 px icons with the same stroke as the turn and reset arrows, so all five read with the same weight in light and dark on any phone font (#229).
 - Progress file: a second tap on Replace while the page reloads no longer shows "Saving does not work on this phone"; the first replace already saved (#265).
 - Progress file: a file that puts an instrument in a bench place that is not its own is refused as invalid, instead of loading with that place silently empty (#266).
 - E2E: the bench double tap sends its two taps through CDP with their own timestamps 120 ms apart, so a loaded machine no longer stretches the gap past the 300 ms window; a new case checks that two taps 475 ms apart leave the view turned (#279).
