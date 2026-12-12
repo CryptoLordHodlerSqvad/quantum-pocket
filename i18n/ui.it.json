@@ -142,7 +142,7 @@
   "explore.colourLimit": "Corpo nero ideale: colore calcolato, approssimato per lo schermo.",
   "explore.challengeOf": "Sfida {n} di {total}: {text}",
   "explore.challengeDone": "Fatta: {text}",
-  "explore.challengesAll": "Tutte e tre le sfide fatte",
+  "explore.challengesAll": "Tutte le sfide fatte",
   "explore.slider": "Temperatura",
   "explore.atMark": "{value}. Riferimento: {mark}",
   "timeline.new": "{total} tappe",

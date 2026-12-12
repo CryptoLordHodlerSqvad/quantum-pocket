@@ -1,6 +1,6 @@
 {
   "chapters": [
     { "id": "ch01" },
-    { "id": "ch02", "coming": true }
+    { "id": "ch02" }
   ]
 }
