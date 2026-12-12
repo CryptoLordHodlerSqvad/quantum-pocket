@@ -41,6 +41,8 @@ export function isSnapshot(value) {
   );
 }
 
+const CHAPTER_ID = /^ch\d{2}$/;
+
 const isNotebook = (value) =>
   value !== null && typeof value === 'object' && isStrings(value.found) && isStrings(value.seen);
 
@@ -56,16 +58,33 @@ function parseProgress(raw) {
   return cleanProgress(parsed);
 }
 
-export function cleanProgress(parsed) {
-  const { stage, hypothesis, tried, temperature, challenges } = parsed.snapshot;
+function cleanSnapshot(source) {
+  const { stage, hypothesis, tried, temperature, challenges } = source;
   const snapshot = { stage, hypothesis, tried: [...tried], temperature, challenges: [...challenges] };
-  if ('prediction' in parsed.snapshot) snapshot.prediction = parsed.snapshot.prediction;
-  if ('bench' in parsed.snapshot) snapshot.bench = { ...parsed.snapshot.bench };
-  if ('finished' in parsed.snapshot) snapshot.finished = parsed.snapshot.finished;
-  const progress = { version: PROGRESS_VERSION, chapter: parsed.chapter, snapshot };
-  if (isNotebook(parsed.notebook)) {
-    progress.notebook = { found: [...parsed.notebook.found], seen: [...parsed.notebook.seen] };
+  if ('prediction' in source) snapshot.prediction = source.prediction;
+  if ('bench' in source) snapshot.bench = { ...source.bench };
+  if ('finished' in source) snapshot.finished = source.finished;
+  return snapshot;
+}
+
+const cleanNotebook = (source) => ({ found: [...source.found], seen: [...source.seen] });
+
+function cleanOthers(value, chapter) {
+  const others = {};
+  if (value === null || typeof value !== 'object') return others;
+  for (const [id, entry] of Object.entries(value)) {
+    if (!CHAPTER_ID.test(id) || id === chapter || !isSnapshot(entry?.snapshot)) continue;
+    others[id] = { snapshot: cleanSnapshot(entry.snapshot) };
+    if (isNotebook(entry.notebook)) others[id].notebook = cleanNotebook(entry.notebook);
   }
+  return others;
+}
+
+export function cleanProgress(parsed) {
+  const progress = { version: PROGRESS_VERSION, chapter: parsed.chapter, snapshot: cleanSnapshot(parsed.snapshot) };
+  if (isNotebook(parsed.notebook)) progress.notebook = cleanNotebook(parsed.notebook);
+  const others = cleanOthers(parsed.others, parsed.chapter);
+  if (Object.keys(others).length > 0) progress.others = others;
   return progress;
 }
 
@@ -78,10 +97,31 @@ export function loadProgress(storage) {
   }
 }
 
-export function saveProgress(storage, chapter, snapshot, notebook) {
+export function snapshotOf(progress, id) {
+  return progress.chapter === id ? progress.snapshot : progress.others?.[id]?.snapshot ?? null;
+}
+
+export function notebookOf(progress, id) {
+  return progress.chapter === id ? progress.notebook : progress.others?.[id]?.notebook;
+}
+
+export function withChapter(progress, id, snapshot, notebook) {
+  const others = { ...progress.others };
+  delete others[id];
+  if (progress.chapter !== null && progress.chapter !== id && progress.snapshot !== null) {
+    others[progress.chapter] = { snapshot: progress.snapshot };
+    if (progress.notebook !== undefined) others[progress.chapter].notebook = progress.notebook;
+  }
+  const next = { version: PROGRESS_VERSION, chapter: id, snapshot, others };
+  if (notebook !== undefined) next.notebook = notebook;
+  return next;
+}
+
+export function saveProgress(storage, chapter, snapshot, notebook, others) {
   try {
     const payload = { version: PROGRESS_VERSION, chapter, snapshot };
     if (notebook !== undefined) payload.notebook = notebook;
+    if (others && Object.keys(others).length > 0) payload.others = others;
     const data = JSON.stringify(payload);
     storage.setItem(PROGRESS_KEY, data);
     return true;
