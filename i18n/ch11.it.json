@@ -1,0 +1,170 @@
+{
+  "ch11.title": "Orsay, 1986: un quanto alla volta",
+  "ch11.intro": {
+    "explorer": "Nel 1909 Taylor fotografa l'ombra di un ago con una luce debolissima: le frange restano. Ma una luce debole non prova che arrivi un fotone alla volta. Nel 1986, a Orsay, qualcuno ci riesce davvero.",
+    "enthusiast": "Nel 1909 J. J. Thomson pensa che con una luce debolissima le frange cambierebbero. Il giovane Taylor prova: luce di una fiamma attenuata, esposizioni di mesi, frange nitide come sempre. Ma la luce di una fiamma, anche attenuata, nei conteggi si comporta come un'onda classica. Nel 1986 Grangier, Roger e Aspect costruiscono una sorgente che dà davvero un fotone solo.",
+    "researcher": "Nel 1909 Taylor, presentato da J. J. Thomson, fotografa la diffrazione di un ago con luce attenuata da vetri affumicati: Thomson pensava che l'energia viaggiasse in unità indivisibili e che a intensità bassissima la diffrazione sarebbe cambiata. Non cambia. Per decenni questo e altri esperimenti vengono letti come interferenza di un fotone singolo, ma la luce termica attenuata ha le stesse statistiche di un'onda classica. Nel 1986 Grangier, Roger e Aspect, all'Institut d'Optique di Orsay, usano una cascata atomica: il primo fotone annuncia il secondo, e solo in quella finestra si conta. Poi mandano quei fotoni in un interferometro."
+  },
+  "ch11.problem": "Un quanto solo, mandato da solo, fa ancora interferenza?",
+  "ch11.instrument.cascade": "Atomi in cascata con fotone di annuncio",
+  "ch11.instrument.interferometer": "Interferometro di Mach-Zehnder con lamina nel braccio",
+  "ch11.instrument.counters": "Due fotomoltiplicatori alle due uscite",
+  "ch11.instrument.lamp": "Fiamma attenuata con vetri affumicati",
+  "ch11.instrument.plate": "Lastra fotografica",
+  "ch11.hint.lamp": {
+    "explorer": "Le frange le dà, come a Taylor. Ma una luce debole si comporta come un'onda debole: non prova che arrivi un quanto solo. Serve una sorgente che annunci ogni fotone.",
+    "enthusiast": "La fiamma attenuata dà frange, come nel 1909. Il guaio è un altro: la luce di una fiamma, per quanto debole, ha le stesse statistiche di un'onda classica. Due rivelatori dopo un divisore scattano insieme quanto prevede un'onda. Serve una sorgente in cui un primo fotone annunci il secondo.",
+    "researcher": "Con luce caotica, anche molto attenuata, le coincidenze dietro un divisore di fascio rispettano il limite classico: il rapporto α di Grangier, Roger e Aspect resta almeno uno. Le frange ci sono, ma non dicono nulla sul quanto. Nella cascata atomica la rivelazione del primo fotone apre una finestra breve, e dentro la finestra due fotoni insieme sono molto improbabili."
+  },
+  "ch11.hint.plate": {
+    "explorer": "Questo interferometro non disegna frange su uno schermo. Ha due uscite, e conta quanti fotoni escono da una e quanti dall'altra.",
+    "enthusiast": "Un Mach-Zehnder ha due uscite. Ogni fotone ne fa scattare una sola, e cambiando la differenza di cammino i conteggi delle due uscite salgono e scendono a turno. Una lastra sommerebbe tutto e non mostrerebbe che ogni fotone va da una parte sola.",
+    "researcher": "L'interferenza in un Mach-Zehnder si legge nei conteggi delle due uscite, che oscillano in opposizione al variare della fase. Una lastra integra l'intensità: perde proprio l'informazione che conta qui, cioè che ogni fotone annunciato fa scattare un solo rivelatore."
+  },
+  "ch11.hint.einstein": {
+    "explorer": "Gira la lamina: le oscillazioni si abbassano. La strada scritta nel fotone non lascia le frange intatte.",
+    "enthusiast": "Con la lamina girata, la polarizzazione del fotone dice da quale braccio è passato, anche se nessuno la legge. E più lo dice bene, più le oscillazioni si abbassano. Avere la strada e le frange piene insieme non si può.",
+    "researcher": "Il marcatore non tocca il cammino, cambia solo la polarizzazione in un braccio. Basta questo: più gli stati di polarizzazione dei due bracci sono distinguibili, più la visibilità scende, come |cos φ|. Leggere la strada lasciando le frange piene, come proponeva Einstein, è escluso dalla relazione di Englert."
+  },
+  "ch11.hypothesis.einstein": {
+    "explorer": "Einstein, racconta Bohr, propone un trucco: capire da che parte è passata la particella e vedere comunque le frange. Se si può, il marcatore non cambia niente.",
+    "enthusiast": "Bohr racconta che nel 1927 Einstein propose di leggere da quale fenditura passa la particella dal piccolo colpo che dà al diaframma attraversato prima, e di vedere nello stesso tempo le frange. Applicato qui: la lamina scrive la strada nel fotone, e le oscillazioni restano piene.",
+    "researcher": "Nel suo racconto del 1949 Bohr scrive che Einstein, nel 1927, suggerì di controllare l'impulso trasferito al primo diaframma per decidere da quale fenditura fosse passato l'elettrone prima di arrivare alla lastra, senza perdere l'interferenza. Nei verbali stampati del congresso Solvay la scena non c'è: è un ricordo di Bohr. Applicata al marcatore: la strada si legge e la visibilità resta piena. In formula: {formula}."
+  },
+  "ch11.hypothesis.woottersZurek": {
+    "explorer": "Wootters e Zurek: più la strada è scritta bene, più le frange calano. Ma calano piano: anche sapendo parecchio, le frange restano quasi piene.",
+    "enthusiast": "Nel 1979 Wootters e Zurek fanno il conto per una strada nota solo in parte. Risultato: le frange calano con continuità, non tutte insieme, e restano sorprendentemente nette anche quando la strada è nota abbastanza bene. Lo presentano come una forma quantitativa della complementarità di Bohr.",
+    "researcher": "Wootters e Zurek, nel 1979, trattano un'informazione sul cammino incompleta e trovano che la figura resta sorprendentemente netta anche quando le traiettorie sono determinate con buona precisione. Il passaggio fra i due estremi di Bohr è continuo. Con un marcatore puro che ruota la polarizzazione di un angolo φ in un braccio, la visibilità vale {formula}; la distinguibilità del cammino è |sin φ|."
+  },
+  "ch11.choice.full": "Oscillazioni piene, come senza lamina",
+  "ch11.choice.shrinks": "Oscillazioni più basse, ma non spente",
+  "ch11.choice.unknown": "Non lo so",
+  "ch11.predict.axis": {
+    "explorer": "La lamina ruota la polarizzazione in un braccio di {angle} gradi. Quanto restano alte le oscillazioni, da zero a uno?",
+    "enthusiast": "In un braccio la lamina ruota la polarizzazione di {angle} gradi. Il cammino non cambia. Quanto vale la visibilità delle oscillazioni, da zero (piatte) a uno (piene)?",
+    "researcher": "Marcatore puro: polarizzazione ruotata di {angle} gradi in un solo braccio. Visibilità definita come massimo meno minimo diviso massimo più minimo dei conteggi di un'uscita al variare della fase. Che valore prevedi?"
+  },
+  "ch11.anecdote.thomson": {
+    "explorer": "L'idea messa alla prova era di J. J. Thomson: pensava che con una luce debolissima le frange sarebbero cambiate. Fu lui a presentare l'articolo di Taylor.",
+    "enthusiast": "Nell'articolo del 1909 Taylor scrive che J. J. Thomson immaginava l'energia della luce in unità indivisibili, e suggeriva che con una luce tanto debole le frange sarebbero cambiate. Fu Thomson a presentare l'articolo alla Società filosofica di Cambridge, a gennaio.",
+    "researcher": "Taylor apre l'articolo con la teoria di Thomson: l'energia distribuita in modo non uniforme sul fronte d'onda, in unità indivisibili. Thomson suggeriva che, riducendo l'intensità fino ad avere poche unità alla volta su una zona di Huygens, i fenomeni ordinari di diffrazione sarebbero cambiati. L'articolo è comunicato da Thomson stesso. Che fosse stato lui a dare a Taylor l'esperimento lo dicono ricostruzioni successive, non l'articolo."
+  },
+  "ch11.anecdote.threeMonths": {
+    "explorer": "La foto più lunga di Taylor durò {hours} ore, circa {months} mesi. Tanto debole era la luce.",
+    "enthusiast": "Un ago, una fiamma a gas dietro una fenditura, vetri affumicati. L'esposizione più lunga durò {hours} ore, circa {months} mesi: come la luce di una candela lontana più di un miglio.",
+    "researcher": "Taylor fotografa l'ombra di un ago illuminato da una fenditura davanti a una fiamma a gas, con schermi di vetro affumicato tarati annerendo lastre allo stesso grado. L'esposizione più lunga fu di {hours} ore, circa {months} mesi: equivale a una candela a poco più di un miglio."
+  },
+  "ch11.anecdote.sameSource": {
+    "explorer": "La sorgente di fotoni è la stessa dei test di Bell di Aspect del capitolo prima.",
+    "enthusiast": "Per avere fotoni uno alla volta, Grangier, Roger e Aspect usano la cascata atomica già costruita per i loro test di Bell del 1981. Scrivono solo: descritta altrove.",
+    "researcher": "La cascata radiativa a due fotoni, eccitata da due laser, è quella descritta altrove, cioè nell'articolo di Aspect, Grangier e Roger del 1981 sui test di Bell. La stessa sorgente serve prima per i test di Bell e poi per il fotone singolo."
+  },
+  "ch11.anecdote.fiveTimes": {
+    "explorer": "Un'onda classica avrebbe fatto scattare insieme i due rivelatori almeno {expected} volte. Scattarono insieme {found} volte.",
+    "enthusiast": "Dietro il divisore di fascio, un'onda classica divisa in due avrebbe dato almeno {expected} scatti in coincidenza in qualche ora di misura. Grangier, Roger e Aspect ne contano {found}: cinque volte meno del minimo classico.",
+    "researcher": "Con i loro conteggi la teoria classica imponeva almeno {expected} coincidenze fra i due lati del divisore nell'intera misura. Ne trovano {found}. Il rapporto α viene ben sotto uno, con una violazione del limite classico di più di tredici deviazioni standard. Il fotone non si divide sul divisore."
+  },
+  "ch11.anecdote.farApart": {
+    "explorer": "Nell'esperimento di Tonomura, fra un elettrone e il successivo ci sono in media {km} chilometri. Ogni elettrone arriva da solo.",
+    "enthusiast": "Tonomura calcola che, con il suo fascio, fra un elettrone e il successivo ci sono in media {km} chilometri, in un apparato lungo {metres} metri. Il successivo non è ancora uscito dal catodo quando il precedente è già arrivato.",
+    "researcher": "Con il fascio usato da Tonomura, la distanza media fra due elettroni successivi è di {km} chilometri, contro un apparato di {metres} metri dalla sorgente allo schermo. Scrivono che l'elettrone successivo non è ancora prodotto dal catodo quando il precedente è già stato rivelato: due elettroni dentro insieme sono molto improbabili."
+  },
+  "ch11.anecdote.borrowedMicroscope": {
+    "explorer": "Il gruppo di Bologna filmò le frange su un microscopio prestato da un istituto di anatomia di Milano.",
+    "enthusiast": "Nei ringraziamenti, Merli, Missiroli e Pozzi ringraziano l'Istituto di Anatomia Umana di Milano: il microscopio con l'intensificatore d'immagine era suo. E ringraziano Lucio Morettini per le riprese.",
+    "researcher": "Nei ringraziamenti dell'articolo del 1976 il microscopio elettronico con intensificatore d'immagine risulta dell'Istituto di Anatomia Umana di Milano, dei professori Bairati. Un esperimento di fisica di Bologna, fatto su uno strumento di anatomia di Milano, con l'assistenza cinematografica di Lucio Morettini."
+  },
+  "ch11.anecdote.film": {
+    "explorer": "Dal lavoro di Bologna nacque un film del CNR, premiato a un festival del film scientifico a Bruxelles.",
+    "enthusiast": "Il CNR ne fece un film, Interferenza di elettroni, con la regia di Lucio Morettini. Nel 1976 vinse il primo premio per la fisica al festival internazionale del film scientifico di Bruxelles.",
+    "researcher": "Le riprese di Bologna diventano un film del CNR, Interferenza di elettroni, regia di Lucio Morettini, primo premio nella sezione di fisica al festival internazionale del film scientifico di Bruxelles del 1976. È questo film, non l'articolo, che Tonomura citerà nel 1989."
+  },
+  "ch11.anecdote.whoFirst": {
+    "explorer": "Nel 2002 i lettori di Physics World votano questo l'esperimento più bello della fisica. Chi l'ha fatto per primo? Bologna, prima di Tonomura.",
+    "enthusiast": "Nel 2002 un sondaggio di Physics World mette al primo posto l'interferenza di elettroni uno alla volta. Seguono lettere: per Bologna il primato è loro, e Tonomura li aveva citati solo per il film. Tonomura risponde che la novità sua era registrare l'accumulo.",
+    "researcher": "Tonomura e colleghi citano il film di Bologna e quello di Lichte a Tubinga, ma non l'articolo del 1976. Il loro elemento nuovo, dichiarato, è un contatore di posizione che registra l'accumulo. Nel 2002 i lettori di Physics World votano l'esperimento come il più bello, notando che non porta il nome di nessuno; nel 2003 arrivano le lettere sul primato, una anche dei bolognesi."
+  },
+  "ch11.anecdote.inventedDialogue": {
+    "explorer": "Si trova spesso un dialogo fra Bohr ed Einstein alla lavagna su questo esperimento. È inventato: lo dicono gli stessi autori che l'hanno scritto.",
+    "enthusiast": "Nel 1994 Englert, Scully e Walther aprono un articolo divulgativo con Bohr ed Einstein alla lavagna che discutono di frange e cammini. Lo chiamano loro stessi una trascrizione immaginaria. Il dibattito vero lo conosciamo dal racconto di Bohr del 1949.",
+    "researcher": "Il dialogo fra Bohr ed Einstein sulla lavagna, spesso citato, viene da un articolo divulgativo di Englert, Scully e Walther del 1994, che lo dichiarano una trascrizione immaginaria. Della fenditura che rincula sappiamo dal racconto di Bohr del 1949, ventidue anni dopo i fatti."
+  },
+  "ch11.anecdote.noKick": {
+    "explorer": "Le frange calano anche senza dare alcun colpo al fotone: basta che la strada resti scritta da qualche parte.",
+    "enthusiast": "Nel 1991 Scully, Englert e Walther propongono un marcatore che registra il cammino di un atomo senza dargli un colpo. Secondo loro le frange spariscono lo stesso: aggirano l'indeterminazione di Heisenberg, non la complementarità. Altri obiettano che un piccolo trasferimento d'impulso c'è sempre.",
+    "researcher": "Scully, Englert e Walther propongono nel 1991 cavità che registrano il cammino di un atomo senza un colpo apprezzabile: le frange spariscono comunque, e loro scrivono che così si aggira la relazione di Heisenberg ma non la complementarità. Storey, Tan, Collett e Walls obiettano nel 1994 che un trasferimento d'impulso c'è sempre. Dürr, Nonn e Rempe, nel 1998 con atomi, vedono le frange sparire per la correlazione col marcatore, non per un colpo casuale. Qui la lamina tocca solo la polarizzazione."
+  },
+  "ch11.history.taylor": {
+    "explorer": "Taylor, 1909: con luce debolissima le frange restano nitide. Di fotoni non parla.",
+    "enthusiast": "Nel 1909 Taylor scrive che in nessun caso le frange perdono nitidezza. Ne ricava solo un limite all'energia delle unità di Thomson: di fotoni, e di un quanto alla volta, non parla.",
+    "researcher": "In nessun caso, scrive Taylor, la nitidezza della figura diminuisce. La conclusione è prudente: un limite superiore all'energia delle unità indivisibili di Thomson. La lettura come interferenza del fotone singolo arriva dopo, e Grangier, Roger e Aspect mostrano nel 1986 perché non regge: la luce termica attenuata resta classica nelle sue statistiche."
+  },
+  "ch11.history.clauser": {
+    "explorer": "Nel 1974 Clauser mostra che i fotoni di una cascata atomica non si comportano come un'onda classica.",
+    "enthusiast": "Nel 1974 John Clauser conta coincidenze fra fotomoltiplicatori sui fotoni di una cascata atomica. Il risultato va contro ogni teoria in cui la probabilità di un clic segue l'intensità di un'onda classica.",
+    "researcher": "Clauser, nel 1974, misura coincidenze fra fotomoltiplicatori sui fotoni di una cascata e le trova incompatibili con le teorie semiclassiche, in cui la probabilità di fotoemissione è proporzionale all'intensità classica del campo. Grangier, Roger e Aspect lo citano fra gli esperimenti precedenti con effetti non classici."
+  },
+  "ch11.history.bolognaTonomura": {
+    "explorer": "Bologna, 1974, e Tonomura, 1989: elettroni che arrivano uno o pochi alla volta, e punto dopo punto si formano le frange.",
+    "enthusiast": "Nel 1974 Merli, Missiroli e Pozzi, a Bologna, abbassano la corrente di un microscopio elettronico finché sullo schermo arrivano uno o pochi elettroni per volta: le frange si formano dai lampi di singoli elettroni. Nel 1989 Tonomura, alla Hitachi, rifà l'esperimento contando ogni elettrone. Nessuno dei due usa due fenditure: usano un biprisma.",
+    "researcher": "Merli, Missiroli e Pozzi, articolo ricevuto nel 1974 e uscito nel 1976: a bassa densità di corrente l'immagine si costruisce dai lampi distribuiti a caso di singoli elettroni. Tonomura e colleghi, 1989: emissione di campo, conteggio di posizione, figure dopo poche decine e dopo decine di migliaia di elettroni. Tutti e due con un biprisma: un filo carico fra due piastre piega l'una verso l'altra le due parti dell'onda che gli passano ai lati, e queste si sovrappongono. Le fenditure vere, con molti elettroni insieme, sono di Jönsson nel 1961."
+  },
+  "ch11.history.englert": {
+    "explorer": "Nel 1996 Englert scrive la regola: più la strada è distinguibile, meno le frange sono visibili, senza bisogno di nessun colpo.",
+    "enthusiast": "Nel 1996 Berthold-Georg Englert dimostra una disuguaglianza fra la visibilità delle frange e la distinguibilità dei cammini: la somma dei loro quadrati non supera uno. Nella dimostrazione, scrive, la relazione di indeterminazione di Heisenberg non compare in nessuna forma.",
+    "researcher": "Englert, 1996: la somma dei quadrati di visibilità e distinguibilità non supera uno, con l'uguaglianza per gli stati puri del marcatore. Nella dimostrazione la relazione di Heisenberg non entra in alcuna forma: la perdita di frange viene dalla correlazione con il marcatore. Un risultato simile era di Jaeger, Shimony e Vaidman nel 1995."
+  },
+  "ch11.history.eraser": {
+    "explorer": "Si può mettere un filtro dopo l'interferometro e ritrovare le oscillazioni in una parte dei fotoni. Il totale però resta com'era.",
+    "enthusiast": "La gomma quantistica: un polarizzatore dopo l'interferometro divide i fotoni in due gruppi, e in ciascun gruppo le oscillazioni tornano piene, sfasate fra loro. Sommati, i due gruppi ridanno il totale di prima. Non si cancella il passato: si scelgono sottoinsiemi.",
+    "researcher": "Schwindt, Kwiat ed Englert, 1999: un analizzatore a quarantacinque gradi dopo l'interferometro separa frange e antifrange, sfasate di mezzo periodo, in due sottoinsiemi. Il totale dei conteggi non cambia. Scrivono che l'essenziale della gomma quantistica non è distruggere l'informazione sul cammino, ma smistare i fotoni in sottoinsiemi: le oscillazioni tornano anche quando informazione da cancellare non ce n'era."
+  },
+  "ch11.history.snapshot": {
+    "explorer": "Nel 2011, a una conferenza, {people} specialisti rispondono a un questionario sui fondamenti della teoria, misura compresa. Le risposte non vanno d'accordo.",
+    "enthusiast": "Luglio 2011, Traunkirchen: {people} partecipanti a una conferenza sui fondamenti rispondono a domande sulla meccanica quantistica. Sul problema della misura le risposte si dividono: chi lo chiama un falso problema, chi lo dice risolto, chi una difficoltà seria.",
+    "researcher": "Schlosshauer, Kofler e Zeilinger interrogano {people} partecipanti di una conferenza a Traunkirchen, nel 2011, con risposte multiple ammesse. Sul problema della misura le opinioni si dividono fra falso problema, risolto dalla decoerenza, risolto in altro modo e difficoltà grave. Concludono che sulle domande essenziali non si è raggiunto un consenso."
+  },
+  "ch11.wonder": {
+    "explorer": "Ogni fotone fa scattare un rivelatore solo. Ma girando la lamina le oscillazioni calano: la strada ora è scritta nel fotone stesso, e nessuno la sta guardando.",
+    "enthusiast": "I fotoni arrivano uno alla volta, ognuno in un rivelatore solo, eppure i conteggi oscillano con la fase come un'onda. Le frange calano perché l'informazione sul cammino ora è scritta nel fotone stesso, nella sua polarizzazione. Nessuno la legge, nessuno colpisce il fotone.",
+    "researcher": "Ogni fotone annunciato fa scattare una sola uscita, e la probabilità di quale oscilla con la differenza di cammino: le due strade contribuiscono entrambe alla probabilità. Il marcatore non tocca il cammino: l'informazione sul cammino ora è scritta nel fotone stesso, e la visibilità scende come il modulo del prodotto scalare fra le due polarizzazioni. Il marcatore del gioco è dell'esperimento del 1999; il fotone singolo è quello del 1986."
+  },
+  "ch11.ladder.point": {
+    "explorer": "Ripensa alla lamina: girandola poco, le oscillazioni crollavano o calavano piano?",
+    "enthusiast": "Con la lamina appena girata, la strada è scritta solo un poco. Le oscillazioni spariscono subito o calano piano piano?",
+    "researcher": "Una carta lascia la visibilità piena per ogni angolo, l'altra la fa scendere come il coseno dell'angolo. Confronta con quello che hai misurato a mezza strada."
+  },
+  "ch11.ladder.idle": {
+    "explorer": "Guarda i disegni sotto le carte: le oscillazioni restano piene o si abbassano?",
+    "enthusiast": "Un disegno ha le oscillazioni sempre piene, l'altro più basse: quale ti aspetti?",
+    "researcher": "Visibilità piena o visibilità che dipende dall'angolo: quale ti aspetti?"
+  },
+  "ch11.ladder.askName": "Grangier, Roger e Aspect",
+  "ch11.ladder.ask": {
+    "explorer": "Serve una sorgente che annunci ogni fotone, un interferometro a due bracci e due rivelatori.",
+    "enthusiast": "Una cascata atomica manda due fotoni: il primo annuncia il secondo. Il secondo entra in un interferometro a due bracci, e due rivelatori contano alle due uscite solo nella finestra aperta dall'annuncio.",
+    "researcher": "Una cascata radiativa a due fotoni: la rivelazione del primo apre una finestra breve per il secondo. Il secondo attraversa un Mach-Zehnder con una differenza di cammino regolabile, e due fotomoltiplicatori contano alle uscite solo dentro la finestra."
+  },
+  "ch11.ladder.askBy": "Grangier, Roger e Aspect, 1986",
+  "ch11.depthSample": {
+    "explorer": "Le oscillazioni calano perché la strada è scritta nel fotone.",
+    "enthusiast": "La visibilità scende con continuità man mano che il cammino diventa distinguibile.",
+    "researcher": "Visibilità e distinguibilità rispettano la disuguaglianza di Englert, con l'uguaglianza per marcatori puri."
+  },
+  "ch11.then.einstein": "Nel 1927 Einstein voleva leggere la strada e tenere le frange.",
+  "ch11.then.woottersZurek": "Nel 1979 la visibilità cala con continuità col cammino noto.",
+  "ch11.nextQuestion": "La teoria dice quanti fotoni vanno da ogni parte, non quale. Perché?",
+  "ch11.openProblem": {
+    "explorer": "Ogni fotone fa scattare un rivelatore solo, e la teoria dice solo con che probabilità quale. Perché proprio quello? Su questo i fisici non sono ancora d'accordo.",
+    "enthusiast": "La meccanica quantistica prevede con precisione quanti fotoni usciranno da una parte e quanti dall'altra. Non dice quale uscita sceglierà il prossimo, né che cosa succede fra la sorgente e il clic. È il problema della misura, e le interpretazioni sono diverse.",
+    "researcher": "Ogni fotone fa scattare un solo rivelatore e la teoria fornisce soltanto la probabilità di quale. Che cosa decida l'esito singolo, e che cosa sia lo stato prima del clic, non ha una risposta condivisa: è il problema della misura. Il collasso dei manuali, i molti mondi, l'onda pilota, la decoerenza come parte del quadro: le interpretazioni danno le stesse previsioni e raccontano storie diverse. Un sondaggio del 2011 fra specialisti lo conferma."
+  },
+  "ch11.explore.explain": {
+    "explorer": "Gira la lamina con il cursore. Più la ruoti, più la strada è scritta nel fotone e più le oscillazioni si abbassano. Nessuno guarda il fotone.",
+    "enthusiast": "Il cursore ruota la polarizzazione in un solo braccio. Il cammino non cambia: cambia solo quanto le due strade sono distinguibili. La visibilità cala con continuità, la distinguibilità cresce, e la somma dei loro quadrati resta uno. L'informazione sul cammino è scritta nel fotone stesso.",
+    "researcher": "Il cursore è l'angolo φ fra le polarizzazioni dei due bracci: visibilità |cos φ|, distinguibilità |sin φ|, uguaglianza di Englert per un marcatore puro. Nella realtà una lamina a mezz'onda ruota la polarizzazione del doppio del proprio angolo. Con un polarizzatore a quarantacinque gradi dopo l'interferometro il totale non cambia; le oscillazioni piene tornano solo nei sottoinsiemi selezionati dopo."
+  },
+  "ch11.challenge.half": "Trova l'angolo che dimezza la visibilità.",
+  "ch11.challenge.threeInFour": "Indovina la strada tre volte su quattro e guarda le frange.",
+  "ch11.challenge.dark": "Spegni del tutto le oscillazioni."
+}
