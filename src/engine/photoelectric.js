@@ -2,6 +2,8 @@ import { ELEMENTARY_CHARGE, PLANCK_CONSTANT } from './constants.js';
 
 export const PLANCK_OVER_CHARGE = PLANCK_CONSTANT / ELEMENTARY_CHARGE;
 
+const MAX_EXPECTED_EVENTS = 100000;
+
 function assertFinite(...values) {
   for (const v of values) {
     if (!Number.isFinite(v)) throw new RangeError(`expected a finite number, got ${v}`);
@@ -49,4 +51,32 @@ export function maxKineticEnergy(frequency, workFunctionEv) {
  */
 export function stoppingPotential(frequency, workFunctionEv) {
   return maxKineticEnergy(frequency, workFunctionEv);
+}
+
+function assertEmission(rate, duration) {
+  assertFinite(rate, duration);
+  if (rate < 0 || duration < 0) throw new RangeError(`rate and duration must be >= 0, got ${rate}, ${duration}`);
+  if (rate * duration > MAX_EXPECTED_EVENTS) {
+    throw new RangeError(`expected events ${rate * duration} exceed ${MAX_EXPECTED_EVENTS}`);
+  }
+}
+
+/**
+ * Instants of a Poisson process at constant rate, in seconds, in [0, duration), increasing.
+ * Each gap is -ln(1 - u) / rate with u the uniform draw of the stream at index i.
+ * @param {{ at(i: number): number }} stream uniform draws in [0, 1)
+ * @param {number} rate events per second, 0 for none
+ * @param {number} duration window in seconds
+ * @returns {number[]}
+ */
+export function emissionTimes(stream, rate, duration) {
+  assertEmission(rate, duration);
+  const times = [];
+  let t = 0;
+  for (let i = 0; rate > 0; i += 1) {
+    t += -Math.log1p(-stream.at(i)) / rate;
+    if (t >= duration) break;
+    times.push(t);
+  }
+  return times;
 }
