@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createViewButtons } from '../../src/ui/bench-view-buttons.js';
-import { homeView, YAW_MAX, ZOOM_MAX } from '../../src/ui/bench-view.js';
+import { VIEW_BUTTONS, createViewButtons } from '../../src/ui/bench-view-buttons.js';
+import { homeView, viewLimits, YAW_MAX, ZOOM_MAX } from '../../src/ui/bench-view.js';
 
 const LABELS = {
   group: 'Bench view',
@@ -119,4 +119,11 @@ test('the group pointerdown stops propagation', () => {
   let stopped = false;
   group.dispatch('pointerdown', { stopPropagation: () => (stopped = true) });
   assert.equal(stopped, true);
+});
+
+test('every limited kind has a button with a step, and reset has none', () => {
+  const kinds = Object.keys(viewLimits(homeView()));
+  for (const kind of kinds) assert.equal(typeof VIEW_BUTTONS.find((spec) => spec.kind === kind).step, 'function');
+  assert.equal(VIEW_BUTTONS.find((spec) => spec.kind === 'reset').step, undefined);
+  assert.equal(VIEW_BUTTONS.length, kinds.length + 1);
 });

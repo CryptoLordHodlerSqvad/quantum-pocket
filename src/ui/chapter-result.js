@@ -3,8 +3,9 @@ import { celsius } from '../chapters/ch01.js';
 import { element, roundTo, pointsInto, curveData } from './chapter-views.js';
 import { formatNumber } from '../i18n/format.js';
 import { moreButton } from './more.js';
-import { formatTimes } from './predict-axis.js';
+import { formatTimes, GUESS_DECIMALS } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
+import { sameCurve, natureHeight } from './nature-rules.js';
 
 const MARK_HALF_SPAN = 90;
 
@@ -12,18 +13,6 @@ const NATURE_Y = [0, 1.8];
 const NATURE_Y_TICKS = [0, 0.5, 1, 1.5];
 const NATURE_X_STEP = 400;
 const KELVIN = 273.15;
-const NATURE_HEIGHT = 240;
-const NATURE_HEIGHT_TALL = 300;
-const TALL_VIEWPORT = 760;
-
-export function sameCurve(chosen, ghost) {
-  return Boolean(ghost) && ghost.formula === chosen.formula;
-}
-
-export function natureHeight(viewportHeight) {
-  return viewportHeight >= TALL_VIEWPORT ? NATURE_HEIGHT_TALL : NATURE_HEIGHT;
-}
-
 export function verdictState({ holds, worst }) {
   return {
     holds,
@@ -86,7 +75,7 @@ export function legendsView({ doc, t, chosen, ghost }) {
   const ghostLegend = element(doc, 'p', null, 'legend-ghost');
   ghostLegend.textContent = ghost.mark
     ? t('chapter.ghostMark', {
-        params: { value: formatTimes(doc.documentElement.lang, ghost.mark.value, 2) },
+        params: { value: formatTimes(doc.documentElement.lang, ghost.mark.value, GUESS_DECIMALS) },
       })
     : t('chapter.ghost');
   return [legend, ghostLegend];

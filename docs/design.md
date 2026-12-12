@@ -133,6 +133,11 @@ Prediction form chapter by chapter. All **[physics]**.
   ("Challenge 1 of 3: ..."; on success "Done: ..." with a green border until the next change), then the − slider +
   row with 48 px buttons. Spectrum graph, the note on the calculated colour and Rubens and Kurlbaum's limit (1747 K),
   the explanation and the challenge list stay below the fold. Without WebGL the box holds a CSS disc in the colour.
+- Steps and units per depth (#236): slider and − + step by 100 K for the explorer, 50 K for the enthusiast and 10 K
+  for the researcher (`explore.steps` of the chapter file; every step starts on the grid, lights every mark and
+  reaches every challenge). The explorer keeps "Ideal black body at T K", its words being the marks; enthusiast and
+  researcher read "Ideal black body at T K (T °C)", the °C of the prediction axis. A change of depth snaps the
+  temperature to the new step.
 - Marks (#240, physics reviewer and designer): above the slider track, a decorative row (aria-hidden, 18 px) of three
   18 px SVG icons in `--text-2` with a 2×7 px tick: candle flame 1900 K and incandescent bulb 2800 K (colour temperatures, approximate), Sun's surface 5772 K (effective temperature)
   (values, sources and grades in `explore.marks` of the chapter file). Not targets: the slider and − + stay the only

@@ -6,12 +6,12 @@ export function textNode(doc, tag, text, id = null, className = null) {
   return node;
 }
 
-export function rangeInput(doc, explore, onValue) {
+export function rangeInput(doc, explore, step, onValue) {
   const range = element(doc, 'input', 'explore-temperature');
   range.type = 'range';
   range.min = String(explore.min);
   range.max = String(explore.max);
-  range.step = String(explore.step);
+  range.step = String(step);
   range.addEventListener('input', () => onValue(Number(range.value)));
   return range;
 }

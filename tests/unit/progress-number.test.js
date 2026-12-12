@@ -30,3 +30,11 @@ test('a non-finite prediction written raw makes the snapshot invalid', () => {
   assert.equal(loaded.chapter, null);
   assert.equal(loaded.snapshot, null);
 });
+
+test('a prediction that parses to Infinity makes the snapshot invalid', () => {
+  const raw = `{"version":1,"chapter":"ch01","snapshot":{${JSON.stringify(snapshot).slice(1, -1)},"prediction":1e400}}`;
+  assert.equal(JSON.parse(raw).snapshot.prediction, Infinity);
+  const loaded = loadProgress(fakeStorage({ [PROGRESS_KEY]: raw }));
+  assert.equal(loaded.chapter, null);
+  assert.equal(loaded.snapshot, null);
+});

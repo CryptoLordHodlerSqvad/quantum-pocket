@@ -1,21 +1,11 @@
 import { unlockedBy, passedBy, pages } from '../game/notebook.js';
 import { element } from './chapter-views.js';
+import { sourcedEntry, note } from './sourced-entry.js';
 
 const HIDDEN_STAGES = new Set(['hypotheses', 'predict', 'nature']);
 
-function note(doc, label) {
-  const node = element(doc, 'p', null, 'chapter-note');
-  node.textContent = label;
-  return node;
-}
-
 function foundPage(doc, t, anecdote) {
-  const article = element(doc, 'article', null, 'notebook-page');
-  const body = element(doc, 'p');
-  body.textContent = t(anecdote.key, { params: anecdote.params ?? {} });
-  const source = element(doc, 'p', null, 'chapter-source');
-  source.textContent = t('chapter.source', { params: { source: anecdote.source } });
-  article.append(body, source);
+  const article = sourcedEntry(doc, t, 'notebook-page', anecdote);
   if (anecdote.grade === 'told') article.append(note(doc, t('chapter.told')));
   if (anecdote.translation) article.append(note(doc, t('chapter.translated')));
   return article;
@@ -56,6 +46,7 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   panel.hidden = true;
   const title = element(doc, 'h2', 'notebook-title');
   title.tabIndex = -1;
+  title.textContent = t('notebook.open');
   const count = element(doc, 'p', 'notebook-count');
   const head = element(doc, 'div', null, 'notebook-head');
   head.append(title, count);
@@ -67,6 +58,8 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   closeButton.type = 'button';
   closeButton.textContent = t('action.close');
   closeButton.addEventListener('click', onDismiss);
+  foot.append(closeButton);
+  panel.append(head, list, foot);
   doc.getElementById('app').append(panel);
 
   function refresh() {
@@ -80,14 +73,11 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
     const entries = pages(chapter, notebook);
     const seen = new Set(notebook.data().seen);
     const fresh = entries.findIndex((page) => page.found && !seen.has(page.id));
-    title.textContent = t('notebook.open');
     count.textContent = t('notebook.count', {
       params: { found: entries.filter((page) => page.found).length, total: entries.length },
     });
     const items = entries.map((page) => pageNode(doc, t, page));
     list.replaceChildren(...items);
-    foot.replaceChildren(closeButton);
-    panel.replaceChildren(head, list, foot);
     panel.hidden = false;
     notebook.markSeen();
     refresh();

@@ -7,7 +7,10 @@
     "scope_radiation": "radiation (#13, black body): values approved by the physics reviewer on 2026-12-09 (recomputed by hand to 1e-8; wording of the Wien and reference sources corrected)",
     "scope_photoelectric_compton": "photoelectric and Compton (#129): values approved by the physics reviewer on 2026-12-12 (recomputed by hand; constants checked on NIST CODATA 2022; sources read on Einstein 1905 scan, Compton 1923 scan, Lawrence & Beams abstract; wording of the Einstein, Compton and threshold sources corrected)",
     "scope_scattering_bohr": "scattering and Bohr (#14, chapters 3 and 4): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; sources read on Rutherford 1911 pp. 671-683 and Bohr 1913 pp. 2-5 scans)",
-    "scope_classical_rest": "Stern-Gerlach band, wave charging time, cloud chamber and range in air (#298, chapters 2, 5 and 9): plan, values and code approved by the physics reviewer on 2026-12-12 (recomputed by hand; Millikan 1916 p. 385 and Anderson 1933 checked on the vault source notes; PSTAR table read by the lead; one speed for the band by decision)"
+    "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)",
+    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only)",
+    "scope_interferometer": "interferometer (#325, chapter 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; Grangier-Roger-Aspect 1986 scan and Schwindt-Kwiat-Englert arXiv quant-ph/9908072 preprint read in full on 2026-12-12, journal pages of SKE not seen; Englert 1996 abstract only; this review checked them through the reviewer's source cards, not a new reading; Poisson alpha = 1 derived, not cited; GRA pages and wording of the duality and alpha sources corrected; code review of PR #328 on 2026-12-12: interferometer.js, anticorrelation.js and their tests read against these values, no new source read)",
+    "scope_classical_rest": "Stern-Gerlach band, wave charging time, cloud chamber and range in air (#298, chapters 2, 5 and 9): values and code approved on 2026-12-12 by the lead acting as physics reviewer (every value recomputed at 60 digits from CODATA 2022 by another route; Millikan 1916 p. 385 read on the Caltech scan; Anderson 1933 pp. 491-493 and Friedrich & Herschbach 2003 pp. 54 and 56 read; PSTAR dry air fetched from NIST on 2026-12-12, the 13 table rows and 6 off-grid points match; one speed for the band by decision)"
   },
   "constants": {
     "rydberg_energy": {
@@ -687,6 +690,283 @@
       "source": "Larmor, Phil. Mag. 44, 503 (1897), radiated power; circular orbit shrinking from a_0, tau = a_0^3/(4 r_e^2 c); modern estimate, not in Bohr 1913"
     }
   },
+  "waves": {
+    "debroglie_54V": {
+      "value": 1.668954345745935e-10,
+      "unit": "m",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "de Broglie, Ann. de Phys. 3, 22 (1925): lambda = h / sqrt(2 m e V), non-relativistic; h^2/(2 m e) = 150.412 A^2 V; Davisson & Germer, Phys. Rev. 30, 724 (1927)"
+    },
+    "crystal_peak": {
+      "cases": [
+        {
+          "voltage": 40,
+          "value": 64.4129416438876
+        },
+        {
+          "voltage": 54,
+          "value": 50.91921183779726
+        },
+        {
+          "voltage": 66,
+          "value": 44.59988556749515
+        }
+      ],
+      "unit": "deg",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "asin(lambda / d) with d = 2.15 A, Davisson & Germer, Phys. Rev. 30, 724 (1927); measured 60, 50 and 40 deg (p. 717, Table I p. 722)"
+    },
+    "first_order_threshold": {
+      "value": 32.53911624487811,
+      "unit": "V",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "lambda = d = 2.15 A: no first-order beam below, Davisson & Germer, Phys. Rev. 30, 724 (1927) (32.5 V)"
+    },
+    "angular_spread_54V": {
+      "cases": [
+        {
+          "sigmaNm": 0.2,
+          "value": 3.8047596695100347
+        },
+        {
+          "sigmaNm": 1,
+          "value": 0.7609519339020071
+        },
+        {
+          "sigmaNm": 5,
+          "value": 0.1521903867804014
+        }
+      ],
+      "unit": "deg",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "derived from the equality case of Kennard, Z. Phys. 44, 326 (1927): sigma_x the standard deviation of |psi|^2 at a Gaussian aperture, sigma_theta = sigma_p / p = lambda / (4 pi sigma_x) at 54 V"
+    },
+    "slit_first_minimum_1nm": {
+      "value": 9.607361853626813,
+      "unit": "deg",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "sharp-edged slit, sin theta = lambda / a with a = 1 nm at 54 V (ch07 explore, comparison only)"
+    },
+    "uncertainty_product": {
+      "value": 5.272859088230782e-35,
+      "unit": "J s",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Kennard, Z. Phys. 44, 326 (1927): sigma_x sigma_p = hbar / 2 for the minimum-uncertainty Gaussian; hbar from CODATA 2022"
+    }
+  },
+  "bell": {
+    "chsh_ideal": {
+      "value": 2.8284271247461903,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "CHSH S = E(a,b) - E(a,b') + E(a',b) + E(a',b') at a = 0, a' = 45, b = 22.5, b' = 67.5 deg with E = cos 2(a - b): S = 2 sqrt 2, also the Tsirelson bound (Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969); Aspect, Grangier, Roger, PRL 49, 91 (1982), p. 91; Tsirelson, Lett. Math. Phys. 4, 93 (1980))"
+    },
+    "local_bound": {
+      "value": 2,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "every local theory gives |S| <= 2 (Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969)); in the engine a product state never exceeds it"
+    },
+    "correlation": {
+      "cases": [
+        {
+          "deltaDeg": 0,
+          "value": 1
+        },
+        {
+          "deltaDeg": 22.5,
+          "value": 0.7071067811865476
+        },
+        {
+          "deltaDeg": 45,
+          "value": 0
+        },
+        {
+          "deltaDeg": 67.5,
+          "value": -0.7071067811865476
+        },
+        {
+          "deltaDeg": 90,
+          "value": -1
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "pair state (|HH> + |VV>)/sqrt 2 of the calcium cascade, ideal polarizers at a and b, deltaDeg = a - b: E = P(++) + P(--) - P(+-) - P(-+) = cos 2(a - b) (Aspect, Grangier, Roger, PRL 49, 91 (1982), p. 91)"
+    },
+    "one_side_pass": {
+      "value": 0.5,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "each side alone passes half of the photons at every angle and whatever the other side does (no-signaling); measured 0.497 and 0.499 by Freedman and Clauser, PRL 28, 938 (1972), note 12"
+    }
+  },
+  "interferometer": {
+    "fringe": {
+      "cases": [
+        {
+          "markerDeg": 0,
+          "phaseDeg": 0,
+          "value": 1.0
+        },
+        {
+          "markerDeg": 0,
+          "phaseDeg": 90,
+          "value": 0.5
+        },
+        {
+          "markerDeg": 0,
+          "phaseDeg": 180,
+          "value": 0.0
+        },
+        {
+          "markerDeg": 45,
+          "phaseDeg": 0,
+          "value": 0.8535533905932737
+        },
+        {
+          "markerDeg": 45,
+          "phaseDeg": 90,
+          "value": 0.5
+        },
+        {
+          "markerDeg": 45,
+          "phaseDeg": 180,
+          "value": 0.1464466094067262
+        },
+        {
+          "markerDeg": 60,
+          "phaseDeg": 0,
+          "value": 0.75
+        },
+        {
+          "markerDeg": 90,
+          "phaseDeg": 0,
+          "value": 0.5
+        },
+        {
+          "markerDeg": 90,
+          "phaseDeg": 180,
+          "value": 0.49999999999999994
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "one photon in an ideal Mach-Zehnder (50/50 splitters), phase phaseDeg added in arm b, polarization in arm b turned by markerDeg: P(D1) = (1 + cos phi cos dphi)/2, which is (1 + V cos dphi)/2 with V = |cos phi| for phi in [0, 90]; beyond 90 the fringes shift by pi (derived for the game; marker as in Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999), where a half-wave plate at theta turns the polarization by phi = 2 theta, note 11)"
+    },
+    "visibility": {
+      "cases": [
+        {
+          "markerDeg": 0,
+          "value": 1.0
+        },
+        {
+          "markerDeg": 30,
+          "value": 0.8660254037844387
+        },
+        {
+          "markerDeg": 45,
+          "value": 0.7071067811865476
+        },
+        {
+          "markerDeg": 60,
+          "value": 0.5000000000000001
+        },
+        {
+          "markerDeg": 90,
+          "value": 6.123233995736766e-17
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "pure polarization marker at angle phi: V = |<chi_a|chi_b>| = |cos phi|; V = 0 at 90 deg (Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999)); ch11.json experiment.visibilityIdeal = 0.707 at phiDeg = 45"
+    },
+    "distinguishability": {
+      "cases": [
+        {
+          "markerDeg": 0,
+          "value": 0.0
+        },
+        {
+          "markerDeg": 30,
+          "value": 0.49999999999999994
+        },
+        {
+          "markerDeg": 45,
+          "value": 0.7071067811865475
+        },
+        {
+          "markerDeg": 60,
+          "value": 0.8660254037844386
+        },
+        {
+          "markerDeg": 90,
+          "value": 1.0
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "which-path distinguishability of a pure marker: D = sqrt(1 - |<chi_a|chi_b>|^2) = |sin phi| (Englert, Phys. Rev. Lett. 77, 2154 (1996); Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999))"
+    },
+    "duality_sum": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "V^2 + D^2 <= 1 (Englert, Phys. Rev. Lett. 77, 2154 (1996)), with equality for a pure marker (Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999), eq. 1); they measured the mean of V^2 + K^2 = 0.976 +- 0.017, with K = 2L - 1 from the likelihood L of guessing the path right and D the maximum of K"
+    },
+    "classical_alpha_bound": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "alpha = P_c / (P_t P_r) for gated counts behind one beam splitter: every classical wave gives alpha >= 1 by the Cauchy-Schwarz inequality (Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), eqs. 5-7, p. 175)"
+    },
+    "poisson_alpha": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "attenuated laser light with Poisson photon number: the two outputs are independent Poisson variables, P_t = P_r = 1 - exp(-mu eta/2), P_c = P_t P_r and alpha = 1 at every mean mu and efficiency eta (standard coherent-state result, derived here; it sits on the classical bound alpha >= 1 of Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), eq. 7, p. 175)"
+    },
+    "single_photon_alpha": {
+      "value": 0,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "exactly one photon per gate: it is counted on one side only, P_c = 0 and alpha = 0 (Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), quantum prediction eq. 8, p. 176, in the limit of no second cascade inside the window); measured 0.18 +- 0.06, p. 177"
+    }
+  },
   "stern_gerlach": {
     "trace_separation": {
       "cases": [
@@ -827,7 +1107,7 @@
       "tolerance": {
         "relative": 0.02
       },
-      "source": "Anderson 1933 p. 491 note 1: about 5 mm from R ~ v^3; PSTAR CSDA at 0.2694 MeV 4.618e-4 g/cm^2 / 1.20479e-3 g/cm^3 = 0.383 cm"
+      "source": "Anderson 1933 p. 491 note 1: about 5 mm in air S.T.P. from R ~ v^3; PSTAR CSDA at 0.2694 MeV 4.618e-4 g/cm^2 / 1.20479e-3 g/cm^3 (NIST dry air, about 20 C) = 0.383 cm; 0.357 cm at 0 C"
     }
   }
 }
