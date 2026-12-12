@@ -38,3 +38,40 @@ export function crystalPeakColatitude(voltage, spacing) {
   const ratio = deBroglieWavelength(voltage) / spacing;
   return ratio > 1 ? null : Math.asin(ratio);
 }
+
+export const FWHM_TO_SIGMA = 1 / (2 * Math.sqrt(2 * Math.LN2));
+
+function assertCollectorInputs(colatitude, voltage, model) {
+  if (!(colatitude >= 0 && colatitude <= Math.PI / 2)) {
+    throw new RangeError(`colatitude must be in [0, PI/2], got ${colatitude}`);
+  }
+  if (!Number.isFinite(model.peakToBackground) || model.peakToBackground < 1) {
+    throw new RangeError(`peakToBackground must be finite and >= 1, got ${model.peakToBackground}`);
+  }
+  assertPositive({
+    voltage,
+    spacing: model.spacing,
+    peakWidth: model.peakWidth,
+    centerVoltage: model.centerVoltage,
+    sigmaVoltage: model.sigmaVoltage,
+  });
+}
+
+/**
+ * Relative collector current of a crystal bench: a cos(colatitude) background plus a Gaussian beam at the
+ * first-order peak, weighted in voltage by a Gaussian envelope. A game model: every number comes in through `model`.
+ * @param {number} colatitude radians in [0, PI/2], measured from the incident beam
+ * @param {number} voltage accelerating potential in volts, > 0
+ * @param {{ spacing: number, peakWidth: number, centerVoltage: number, sigmaVoltage: number, peakToBackground: number }} model
+ *   spacing in metres, peakWidth as full width at half maximum in radians, voltages in volts, peakToBackground >= 1
+ * @returns {number} relative current
+ */
+export function collectorCurve(colatitude, voltage, model) {
+  assertCollectorInputs(colatitude, voltage, model);
+  const background = Math.cos(colatitude);
+  const peakAngle = crystalPeakColatitude(voltage, model.spacing);
+  if (peakAngle === null) return background;
+  const envelope = Math.exp(-((voltage - model.centerVoltage) ** 2) / (2 * model.sigmaVoltage ** 2));
+  const shape = Math.exp(-((colatitude - peakAngle) ** 2) / (2 * (model.peakWidth * FWHM_TO_SIGMA) ** 2));
+  return background + (model.peakToBackground - 1) * Math.cos(peakAngle) * envelope * shape;
+}
