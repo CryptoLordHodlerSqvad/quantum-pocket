@@ -283,7 +283,8 @@ listed variants apply.
 3. **Introduction**: the year appears like a date stamp, with a soft thud, once the depth is chosen (#37).
 4. **Introduction**: a detail of the image (the pipe, the notebook, the plate) glints every 5 s: it is the first
    anecdote.
-5. **Hypotheses** (dropped, #37): the cards are a vertical list, not a carousel: no swipe to give friction to.
+5. **Hypotheses** (waiting for James's decision in #26: a column or swipeable cards): if the cards scroll
+   sideways, swiping between them has slight friction and a snap when the card centres.
 6. **Hypotheses**: the small prediction graph draws itself left to right in 0.6 s when the card comes into view, once per session (#37).
 7. **Bench**: the picked instrument lifts 2 virtual cm, with a widening shadow; placed, it drops with a minimal
    bounce and a metallic click (wood for wooden instruments).
