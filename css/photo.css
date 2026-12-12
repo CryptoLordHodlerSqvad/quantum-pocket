@@ -9,3 +9,7 @@
 .light-count.flash { animation: light-flash 300ms ease-out; }
 @keyframes light-flash { from { color: var(--accent); } }
 :root[data-motion='reduce'] .light-count.flash { animation: none; }
+#explore-metals { display: flex; gap: 8px; margin: 8px 0; }
+#explore-metals button { min-height: 48px; flex: 1; }
+#explore-metals button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.explore-now { stroke: var(--accent); stroke-width: 2; }
