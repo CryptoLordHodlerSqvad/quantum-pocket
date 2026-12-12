@@ -125,9 +125,9 @@ function hexChannel(value) {
   return Math.round(value).toString(16).padStart(2, '0');
 }
 
-function interpolateStops(nm) {
+export function interpolateStops(nm) {
   let index = 0;
-  while (nm > VISIBLE_STOPS[index + 1][0]) index += 1;
+  while (index < VISIBLE_STOPS.length - 2 && nm > VISIBLE_STOPS[index + 1][0]) index += 1;
   const [from, low] = VISIBLE_STOPS[index];
   const [to, high] = VISIBLE_STOPS[index + 1];
   const t = (nm - from) / (to - from);
