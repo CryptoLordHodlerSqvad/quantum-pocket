@@ -8,7 +8,7 @@
 .bench-zoom-out { left: 4px; bottom: 4px; }
 .bench-turn-right { right: 4px; bottom: 60px; }
 .bench-zoom-in { right: 4px; bottom: 4px; }
-.bench-reset { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); min-height: 48px; }
+.bench-reset { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); }
 .bench-view-btn[aria-disabled='true'], .bench-view-btn[aria-disabled='true']:active { color: var(--text-2); background: var(--bg); border: 2px dashed var(--line); box-shadow: none; }
 .bench-view-btn:focus-visible { outline-offset: 1px; }
 .bench-stage #scene { position: absolute; inset: 0; width: 100%; height: 100%; }

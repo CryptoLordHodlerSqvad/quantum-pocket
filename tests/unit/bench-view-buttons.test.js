@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createViewButtons } from '../../src/ui/bench-view-buttons.js';
-import { homeView, YAW_MAX, ZOOM_MAX } from '../../src/ui/bench-view.js';
+import { VIEW_BUTTONS, createViewButtons } from '../../src/ui/bench-view-buttons.js';
+import { homeView, viewLimits, YAW_MAX, ZOOM_MAX } from '../../src/ui/bench-view.js';
 
 const LABELS = {
   group: 'Bench view',
@@ -128,4 +128,11 @@ test('turn, zoom and reset icons share one 24 px size and stroke, with no text s
     assert.equal(svg.attributes['stroke-width'], svgs[0].attributes['stroke-width']);
   }
   for (const button of group.children) assert.equal(button.textContent, '');
+});
+
+test('every limited kind has a button with a step, and reset has none', () => {
+  const kinds = Object.keys(viewLimits(homeView()));
+  for (const kind of kinds) assert.equal(typeof VIEW_BUTTONS.find((spec) => spec.kind === kind).step, 'function');
+  assert.equal(VIEW_BUTTONS.find((spec) => spec.kind === 'reset').step, undefined);
+  assert.equal(VIEW_BUTTONS.length, kinds.length + 1);
 });

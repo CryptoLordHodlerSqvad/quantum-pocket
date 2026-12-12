@@ -255,7 +255,7 @@ layers:
         label: Motore qubit
         runtime: telefono
         status: planned
-        description: "Vettore di stato a n qubit (#15): ampiezze complesse, porte singole e controllate, misura di un qubit col caso a contatore. Viste: qubit.js n = 1 (polarizzatori, Stern-Gerlach), qubit2.js n = 2 (#16: coppia (|HH⟩ + |VV⟩)/√2, E = cos 2(a − b)). bell.js: S di CHSH esatto e stimato da coppie misurate con barra d'errore (capitolo 10). Mach-Zehnder col capitolo 11."
+        description: "Vettore di stato a n qubit (#15): ampiezze complesse, porte singole e controllate, misura di un qubit col caso a contatore. Viste: qubit.js n = 1 (polarizzatori, Stern-Gerlach), qubit2.js n = 2 (#16: coppia (|HH⟩ + |VV⟩)/√2, E = cos 2(a − b)). bell.js: S di CHSH esatto e stimato da coppie misurate con barra d'errore (capitolo 10). Mach-Zehnder e anticorrelazione nel nodo Interferometro (#325)."
         files:
           - { path: src/engine/complex.js, optional: true }
           - { path: src/engine/statevector.js, optional: true }
@@ -298,6 +298,15 @@ layers:
         description: "#19, capitoli 7 e 11. waves.js: λ = h/√(2meV), picco asin(λ/d) (null sotto 32,5 V), curva del collettore del banco come modello di gioco dai dati di ch07, fenditura gaussiana σθ = λ/(4πσx) con σxσp = ħ/2 e colpi dal caso a contatore, primo minimo della fenditura netta, frange del biprisma λL/d che si accumulano. λ relativistica e sinc²: issue a parte."
         files:
           - { path: src/engine/waves.js, optional: true }
+      - id: motore-interferometro
+        type: tool
+        label: Interferometro
+        runtime: telefono
+        status: planned
+        description: "#325, capitolo 11. interferometer.js: Mach-Zehnder come vista a 2 qubit (cammino, polarizzazione) sul vettore di stato, marcatore φ nel braccio b, P(D1) = (1 + cos φ cos Δφ)/2, V e D dal vettore di stato, un clic per fotone. anticorrelation.js: α = P_c/(P_t P_r) dopo un divisore 50/50, esatto dal numero di fotoni (singolo 0, Poisson 1) e stimato dai conteggi."
+        files:
+          - { path: src/engine/interferometer.js, optional: true }
+          - { path: src/engine/anticorrelation.js, optional: true }
       - id: caso
         type: tool
         label: Caso con seme
@@ -329,6 +338,8 @@ layers:
       - "caso -> motore-classico: eventi [data]"
       - "caso -> motore-quanti-luce: istanti di emissione [data]"
       - "caso -> motore-onde: colpi sullo schermo [data]"
+      - "caso -> motore-interferometro: clic e finestre [data]"
+      - "motore-quantistico -> motore-interferometro: vettore di stato [call]"
       - motore-quantistico -> disegno-3d [data]
       - motore-atomo -> disegno-3d [data]
 
@@ -563,10 +574,12 @@ links:
   - { from: capitolo.esito, to: motori.motore-classico, kind: call, label: ipotesi scelta }
   - { from: motori.motore-classico, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: capitolo.esito, to: motori.motore-quantistico, kind: call, label: natura }
+  - { from: capitolo.esito, to: motori.motore-interferometro, kind: call, label: "natura, capitolo 11" }
   - { from: capitolo.esito, to: motori.motore-atomo, kind: call, label: natura }
   - { from: motori.disegno-3d, to: capitolo.esplora, label: oggetto 3D }
   - { from: motori.disegno-3d, to: capitolo.scelta, label: banco 3D }
   - { from: motori.motore-quantistico, to: scienza.test-fisici, kind: data, label: provato da }
+  - { from: motori.motore-interferometro, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: motori.motore-atomo, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: motori.motore-radiazione, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: capitolo.esito, to: motori.motore-radiazione, kind: call, label: "natura, capitolo 1" }

@@ -1,4 +1,4 @@
-import { isChanged, viewLimits } from './bench-view.js';
+import { isChanged, turnStep, viewLimits, zoomStep } from './bench-view.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const SVG_ATTRS = {
@@ -20,11 +20,11 @@ const ICONS = {
   in: ['M5 12h14', 'M12 5v14'],
   reset: ['M5 12a7 7 0 1 0 2.05-4.95', 'M7 3.5v4h4'],
 };
-const BUTTONS = [
-  { kind: 'left', className: 'bench-turn-left' },
-  { kind: 'out', className: 'bench-zoom-out' },
-  { kind: 'right', className: 'bench-turn-right' },
-  { kind: 'in', className: 'bench-zoom-in' },
+export const VIEW_BUTTONS = [
+  { kind: 'left', className: 'bench-turn-left', step: (v) => turnStep(v, -1) },
+  { kind: 'out', className: 'bench-zoom-out', step: (v) => zoomStep(v, -1) },
+  { kind: 'right', className: 'bench-turn-right', step: (v) => turnStep(v, 1) },
+  { kind: 'in', className: 'bench-zoom-in', step: (v) => zoomStep(v, 1) },
   { kind: 'reset', className: 'bench-reset', hidden: true },
 ];
 
@@ -62,16 +62,15 @@ export function createViewButtons(doc, labels, onPress) {
   element.setAttribute('aria-label', labels.group);
   element.addEventListener('pointerdown', (event) => event.stopPropagation());
   const buttons = {};
-  for (const spec of BUTTONS) {
+  for (const spec of VIEW_BUTTONS) {
     buttons[spec.kind] = createButton(doc, labels, spec, onPress);
     element.append(buttons[spec.kind]);
   }
 
   function update(view) {
-    const limits = viewLimits(view);
     buttons.reset.hidden = !isChanged(view);
-    for (const kind of ['left', 'right', 'out', 'in']) {
-      buttons[kind].setAttribute('aria-disabled', String(limits[kind]));
+    for (const [kind, blocked] of Object.entries(viewLimits(view))) {
+      buttons[kind].setAttribute('aria-disabled', String(blocked));
     }
   }
 

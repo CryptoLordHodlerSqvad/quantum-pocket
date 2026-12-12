@@ -3,7 +3,7 @@ import { celsius } from '../chapters/ch01.js';
 import { element, roundTo, pointsInto, curveData } from './chapter-views.js';
 import { formatNumber } from '../i18n/format.js';
 import { moreButton } from './more.js';
-import { formatTimes } from './predict-axis.js';
+import { formatTimes, GUESS_DECIMALS } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { sameCurve, natureHeight } from './nature-rules.js';
 
@@ -75,7 +75,7 @@ export function legendsView({ doc, t, chosen, ghost }) {
   const ghostLegend = element(doc, 'p', null, 'legend-ghost');
   ghostLegend.textContent = ghost.mark
     ? t('chapter.ghostMark', {
-        params: { value: formatTimes(doc.documentElement.lang, ghost.mark.value, 2) },
+        params: { value: formatTimes(doc.documentElement.lang, ghost.mark.value, GUESS_DECIMALS) },
       })
     : t('chapter.ghost');
   return [legend, ghostLegend];
