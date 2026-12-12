@@ -133,8 +133,26 @@ function interpolateStops(nm) {
   return `#${low.map((c, i) => hexChannel(c + (high[i] - c) * t)).join('')}`;
 }
 
+export function workFunctionOf(chapter, metal) {
+  return chapter.explore.metals.find((m) => m.id === metal).workFunction;
+}
+
+export function wavelengthNm(thz) {
+  return 299792.458 / thz;
+}
+
+export function challengesDone({ chapter, thz, metal, seen }) {
+  const { explore } = chapter;
+  const threshold = thresholdTHz(workFunctionOf(chapter, 'lithium'));
+  const satisfied = {
+    threshold: metal === 'lithium' && Math.abs(thz - threshold) <= explore.frequency.step,
+    sameSlope: seen.size === 2,
+  };
+  return explore.challenges.filter((c) => satisfied[c.type]).map((c) => c.id);
+}
+
 export function beamColour(thz, visible = [400, 700]) {
-  const nm = 299792.458 / thz;
+  const nm = wavelengthNm(thz);
   if (nm < visible[0] || nm > visible[1]) return null;
   return interpolateStops(nm);
 }
