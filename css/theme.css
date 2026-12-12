@@ -76,12 +76,11 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
 .chapter-choice { color: var(--text); border-color: var(--line); border-radius: 14px; padding: 12px; gap: 8px; font-weight: 400; }
 .chapter-choice:active:not(:disabled) svg * { stroke: var(--bg); }
 
-.chapter-card, .chapter-history, .chapter-anecdote {
+.chapter-card, .chapter-history {
   background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
   padding: 16px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
 }
-.chapter-history, .chapter-anecdote { margin: 0 0 16px; }
-.chapter-anecdote { border-left: 4px solid var(--accent); }
+.chapter-history { margin: 0 0 16px; }
 .discarded { opacity: 1; }
 .chapter-card.discarded { border-style: dashed; }
 
