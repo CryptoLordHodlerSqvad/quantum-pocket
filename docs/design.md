@@ -280,11 +280,11 @@ listed variants apply.
    endless loop that starts by itself breaks WCAG 2.2.2). Reduced motion: fixed lit border. Only with two chapters (#249).
 2. **Timeline**: chapters not yet played show their question in grey; when the previous one ends, the question
    colours with a wave from the top.
-3. **Introduction**: the year appears like a date stamp, with a soft thud.
+3. **Introduction**: the year appears like a date stamp, with a soft thud, once the depth is chosen (#37).
 4. **Introduction**: a detail of the image (the pipe, the notebook, the plate) glints every 5 s: it is the first
    anecdote.
-5. **Hypotheses**: swiping between cards has slight friction and a snap when the card centres.
-6. **Hypotheses**: the small prediction graph draws itself left to right in 0.6 s when the card reaches the centre.
+5. **Hypotheses** (dropped, #37): the cards are a vertical list, not a carousel: no swipe to give friction to.
+6. **Hypotheses**: the small prediction graph draws itself left to right in 0.6 s when the card comes into view, once per session (#37).
 7. **Bench**: the picked instrument lifts 2 virtual cm, with a widening shadow; placed, it drops with a minimal
    bounce and a metallic click (wood for wooden instruments).
 8. **Bench**: the rotation ring ticks at each step; at 0° and 90° a lower tick.
@@ -292,10 +292,10 @@ listed variants apply.
    error message.
 10. **Bench**: when the setup is complete, the source lights up (filament, lamp, radium source with its period
     symbol) and the **Ready** button colours.
-11. **Predict**: the locked prediction becomes a pencil drawing on the detector, like a note: the ghost.
+11. **Predict**: the locked prediction becomes a pencil drawing on the detector, like a note: the ghost. Chapter 1 (#37): the ghost and the chosen curve draw themselves left to right in 0.6 s before the first point; the pencil look is still open.
 12. **Nature answers**: the first 10 events each have a sound, with a pitch depending on position (left low, right
     high); then the sound becomes a rustle growing with the pace, like a Geiger counter.
-13. **Nature answers**: the numeric counter turns like a mechanical counter of the time.
+13. **Nature answers**: the numeric counter turns like a mechanical counter of the time (#37: the new digit rolls in from below).
 14. **Does not hold**: the stamp falls on the hypothesis card with a sharp knock; the card keeps the stamp, it does
     not disappear.
 15. **Holds**: half a second of total silence, then the moment of wonder. The silence before the discovery is the
