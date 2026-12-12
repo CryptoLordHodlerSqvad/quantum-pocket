@@ -189,7 +189,7 @@ export function predictView(context) {
   }
   const view = element(doc, 'div');
   const prompt = element(doc, 'p');
-  prompt.textContent = t('chapter.predict');
+  prompt.textContent = t(chapter.prediction.prompt ?? 'chapter.predict');
   view.append(prompt, ...chapter.prediction.choices.map((choice) => choiceButton(context, choice)));
   return view;
 }
