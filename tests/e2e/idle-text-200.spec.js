@@ -21,6 +21,13 @@ for (const depth of ['explorer', 'enthusiast', 'researcher']) {
     await advance(page, 21000);
     expect((await screen(page)).idle).toBe(true);
     expect(await firstCardTop(page)).toBe(before);
+    const fit = await page.locator('#chapter-aid-line').evaluate((node) => ({
+      overflow: node.scrollWidth - node.clientWidth,
+      right: node.getBoundingClientRect().right,
+      edge: document.querySelector('#chapter').getBoundingClientRect().right,
+    }));
+    expect(fit.overflow).toBeLessThanOrEqual(0);
+    expect(fit.right).toBeLessThanOrEqual(fit.edge);
     expectNoConsoleErrors(errors);
   });
 }
