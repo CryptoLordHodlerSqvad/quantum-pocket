@@ -1,8 +1,4 @@
-import { expect } from '@playwright/test';
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
+import { expectStage, screen } from './game.js';
 
 export async function assembleBench(page) {
   if (!(await screen(page)).bench.ready) {
@@ -12,5 +8,5 @@ export async function assembleBench(page) {
     await page.tap('[data-slot="detector"]');
   }
   await page.tap('#chapter-action');
-  await expect.poll(async () => (await screen(page)).stage).toBe('predict');
+  await expectStage(page, 'predict');
 }

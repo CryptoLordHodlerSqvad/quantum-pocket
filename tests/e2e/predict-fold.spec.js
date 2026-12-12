@@ -1,16 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { assembleBench } from './helpers/bench.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import { screen, expectStage } from './helpers/game.js';
 
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
-
-async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
-}
 
 async function reachPredict(page, depth) {
   await page.goto('./?seed=7');

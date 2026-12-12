@@ -1,10 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { CAMERA_DISTANCE, CAMERA_FOV } from '../../src/render/camera-view.js';
 import { trackConsoleErrors, expectNoConsoleErrors } from './helpers/page-checks.js';
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
+import { screen } from './helpers/game.js';
 
 async function framingError(page) {
   const { n, viewWidth } = await screen(page);

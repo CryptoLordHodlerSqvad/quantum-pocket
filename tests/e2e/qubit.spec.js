@@ -7,13 +7,10 @@ import {
   trackConsoleErrors,
 } from './helpers/page-checks.js';
 import { binomialSigma, expectWithinSigma } from '../helpers/stats.js';
+import { screen } from './helpers/game.js';
 
 const HUNDRED = /Measure a hundred|Misura cento/;
 const RESET = /Reset|Azzera/;
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
 
 async function openQubit(page) {
   await page.tap('#qubit-entry');

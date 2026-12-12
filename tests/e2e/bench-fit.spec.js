@@ -1,26 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import { reachBench } from './helpers/game.js';
 
 const ui = (lang) => JSON.parse(readFileSync(new URL(`../../i18n/ui.${lang}.json`, import.meta.url), 'utf8'));
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
-
-async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
-}
-
-async function reachBench(page) {
-  await page.tap('#chapter-entry');
-  await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
-  await expectStage(page, 'read');
-  await page.tap('#chapter-action');
-  await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
-  await expectStage(page, 'bench');
-}
 
 async function readFit(page) {
   return page.evaluate(() => {

@@ -1,17 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { DOUBLE_TAP_MAX_MS } from '../../src/ui/bench-stage-view.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
-import {
-  HOME_YAW,
-  doubleTap,
-  emptyPoint,
-  pinch,
-  reachBench,
-  screen,
-  swipe,
-  turnBench,
-  view,
-} from './helpers/view.js';
+import { HOME_YAW, doubleTap, emptyPoint, pinch, swipe, turnBench, view } from './helpers/view.js';
+import { screen, reachBench } from './helpers/game.js';
 
 const SKIP_REASON = 'touch gestures are dispatched through the Chromium CDP';
 

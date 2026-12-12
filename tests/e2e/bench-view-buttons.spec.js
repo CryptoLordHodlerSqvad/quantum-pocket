@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
-import { HOME_YAW, reachBench, view } from './helpers/view.js';
+import { HOME_YAW, view } from './helpers/view.js';
+import { reachBench } from './helpers/game.js';
 
 const TURN_STEP = 15;
 const TAP_WAIT_MS = 250;

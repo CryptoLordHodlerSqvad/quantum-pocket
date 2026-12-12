@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { assembleBench } from './helpers/bench.js';
-import { advance, expectStage } from './helpers/explore.js';
+import { advance } from './helpers/explore.js';
 import { predict, waitForGame } from './helpers/journey.js';
 import { expectNoConsoleErrors, setTextScale, trackConsoleErrors } from './helpers/page-checks.js';
+import { expectStage } from './helpers/game.js';
 
 async function expectInside(page) {
   const outside = await page.evaluate(() => {

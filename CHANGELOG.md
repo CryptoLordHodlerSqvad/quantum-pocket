@@ -38,6 +38,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Bench: with reduced motion the instrument named after a tap on an empty place has a dashed outline around it, so it no longer looks picked and does not change size; that first tap names the instrument that fits the experiment when a chapter has a wrong one for the same place (#170).
 - Chapter 1 bench: the − and + view buttons are drawn as 24 px icons with the same stroke as the turn and reset arrows, so all five read with the same weight in light and dark on any phone font (#229).
 - Chapter 1 bench: an empty tap, a quick turn or pinch and another empty tap no longer count as a double tap, so the view stays where the finger left it instead of jumping home (#217).
 - Axis prediction: the reading shows two decimals at every depth, as the result legend and "How it went" do; a saved prediction outside the axis is brought back inside it when the chapter resumes (#234).

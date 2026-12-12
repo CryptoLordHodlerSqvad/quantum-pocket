@@ -7,18 +7,11 @@ import {
   expectTargetsAtLeast,
   trackConsoleErrors,
 } from './helpers/page-checks.js';
+import { screen, expectStage } from './helpers/game.js';
 
 function readI18n(file, lang) {
   const url = new URL(`../../i18n/${file}.${lang}.json`, import.meta.url);
   return JSON.parse(readFileSync(url, 'utf8'));
-}
-
-async function screen(page) {
-  return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
-}
-
-async function expectStage(page, stage) {
-  await expect.poll(async () => (await screen(page)).stage).toBe(stage);
 }
 
 async function expectScreen(page, name) {
