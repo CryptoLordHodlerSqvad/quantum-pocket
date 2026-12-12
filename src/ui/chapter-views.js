@@ -42,6 +42,22 @@ export function pointsText(t, shown, total) {
   return t('chapter.points', { params: { count: shown, total } });
 }
 
+export function pointsInto(node, t, shown, total, roll = false) {
+  const text = pointsText(t, shown, total);
+  const digits = String(shown);
+  const at = text.indexOf(digits);
+  if (at < 0) {
+    node.textContent = text;
+    return;
+  }
+  const doc = node.ownerDocument;
+  const digit = element(doc, 'span', null, roll ? 'count-digit roll' : 'count-digit');
+  digit.textContent = digits;
+  const reel = element(doc, 'span', null, 'count-reel');
+  reel.append(digit);
+  node.replaceChildren(text.slice(0, at), reel, text.slice(at + digits.length));
+}
+
 export function curveData(experiment, lawName, temperatures) {
   return lawCurve(lawName, experiment, temperatures).map(({ temperature, value }) => ({
     x: temperature,

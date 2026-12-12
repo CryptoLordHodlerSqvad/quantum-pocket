@@ -1,6 +1,6 @@
 import { createChart, niceTicks } from './chart.js';
 import { celsius } from '../chapters/ch01.js';
-import { element, roundTo, pointsText, curveData } from './chapter-views.js';
+import { element, roundTo, pointsInto, curveData } from './chapter-views.js';
 import { formatNumber } from '../i18n/format.js';
 import { moreButton } from './more.js';
 import { formatTimes } from './predict-axis.js';
@@ -96,7 +96,8 @@ export function natureView({ doc, t, chapter, chart, chosen, ghost, shown }) {
   const view = element(doc, 'div', 'chapter-nature');
   const count = element(doc, 'p', 'chapter-count');
   count.setAttribute('aria-live', 'polite');
-  count.textContent = pointsText(t, shown, chapter.experiment.temperatures.length);
+  pointsInto(count, t, shown, chapter.experiment.temperatures.length);
+  count.setAttribute('aria-atomic', 'true');
   view.append(chart.element, ...legendsView({ doc, t, chosen, ghost }), count);
   return view;
 }
