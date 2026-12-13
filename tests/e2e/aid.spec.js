@@ -32,6 +32,14 @@ async function pickChoice(page, id) {
 }
 
 async function failWien(page) {
+  const discarded = await page
+    .locator('.chapter-card[data-hypothesis="wien"]')
+    .evaluate((node) => node.classList.contains('discarded'));
+  if (discarded) {
+    await page.tap('.chapter-card[data-hypothesis="wien"] button');
+    await expectStage(page, 'hypotheses');
+    return;
+  }
   await testHypothesis(page, 'wien');
   await pickChoice(page, 'flat');
   await advance(page, 20000);
@@ -69,13 +77,6 @@ test('aid ladder: a line, Rubens, then Show me, and the right hypothesis still w
   await expect(page.locator('.chapter-card[data-hypothesis="wien"]')).toHaveClass(/discarded/);
 
   await page.tap('.chapter-card[data-hypothesis="wien"] button');
-  await expectStage(page, 'bench');
-  expect((await screen(page)).bench.ready).toBe(true);
-  await assembleBench(page);
-  await pickChoice(page, 'flat');
-  await advance(page, 20000);
-  expect((await screen(page)).verdict.holds).toBe(false);
-  await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
 
   expect((await screen(page)).aid.level).toBe(2);
@@ -92,7 +93,7 @@ test('aid ladder: a line, Rubens, then Show me, and the right hypothesis still w
   await failWien(page);
   expect((await screen(page)).aid.level).toBe(3);
   await expect(page.locator('#aid-show')).toBeVisible();
-  await expect(page.locator('.chapter-card .chart-thumb .chart-point')).toHaveCount(0);
+  await expect(page.locator('.chapter-card:not(.discarded) .chart-thumb .chart-point')).toHaveCount(0);
   await page.tap('#aid-show');
   expect((await screen(page)).aid.shown).toBe(true);
   await expect(page.locator('#aid-shown')).toBeVisible();

@@ -61,7 +61,7 @@ export function ghostOf(chapter, prediction) {
   return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
 }
 
-function hypothesisCard(context, hypothesis, points) {
+function hypothesisCard(context, hypothesis) {
   const { doc, t, chapter, tried, onTest } = context;
   const discarded = tried.includes(hypothesis.id);
   const card = element(doc, 'article', null, discarded ? 'chapter-card discarded' : 'chapter-card');
@@ -75,15 +75,17 @@ function hypothesisCard(context, hypothesis, points) {
   body.textContent = t(hypothesis.key, { params });
   const source = element(doc, 'p', null, 'chapter-source');
   source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
-  const thumb = curveThumb(doc, t, chapter, hypothesis, points);
+  const thumb = curveThumb(doc, t, chapter, hypothesis, context.aid.points(hypothesis.id));
   context.details.thumb(thumb, hypothesis.id);
   card.append(title, body, thumb, source);
   if (discarded) {
     const stamp = element(doc, 'p', null, 'chapter-stamp');
     stamp.textContent = t('chapter.notHolds');
-    card.append(stamp);
+    const tested = element(doc, 'p', null, 'chapter-tested');
+    tested.textContent = t('chapter.tested');
+    card.append(stamp, tested);
   }
-  card.append(button(doc, t('action.test'), () => onTest(hypothesis.id)));
+  card.append(button(doc, t(discarded ? 'action.testAgain' : 'action.test'), () => (discarded ? context.aid.retest(hypothesis.id) : onTest(hypothesis.id))));
   return card;
 }
 
@@ -152,13 +154,12 @@ export function readView({ doc, t, chapter, depth, picker, details }) {
 
 export function hypothesesView(context) {
   const { doc, chapter } = context;
-  const points = context.aid.points();
   const view = element(doc, 'div');
   const cards = element(doc, 'div', 'chapter-cards');
   cards.append(
     ...chapter.hypotheses
       .filter((hypothesis) => hypothesis.view === 'then')
-      .map((hypothesis) => hypothesisCard(context, hypothesis, points)),
+      .map((hypothesis) => hypothesisCard(context, hypothesis)),
   );
   const character = characterView(context);
   view.append(context.aid.view(), cards, ...(character ? [character] : []));
