@@ -3,6 +3,7 @@ import { photoelectricBench } from './ch02-photoelectric.js';
 import { scatteringBench } from './ch03-scattering.js';
 import { spectrumBench } from './ch04-spectrum.js';
 import { sternGerlachBench } from './ch05-stern-gerlach.js';
+import { diffractionBench } from './ch07-diffraction.js';
 
 const BENCH_MODELS = Object.freeze({
   radiation: blackbodyBench,
@@ -10,6 +11,7 @@ const BENCH_MODELS = Object.freeze({
   scattering: scatteringBench,
   hydrogen: spectrumBench,
   'stern-gerlach': sternGerlachBench,
+  waves: diffractionBench,
 });
 
 export function benchModelsFor(engine) {
