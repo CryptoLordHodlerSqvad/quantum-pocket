@@ -91,7 +91,7 @@ describe('loadRegistry', () => {
   test('playable chapters load in order and coming ones make no request', async () => {
     const { fetchFn, requests } = fakeFetch(realFiles());
     const registry = await loadRegistry(fetchFn);
-    assert.equal(registry.length, 9);
+    assert.equal(registry.length, 10);
     assert.equal(registry[0].id, 'ch01');
     assert.equal(registry[0].coming, false);
     assert.equal(registry[0].chapter.id, 'ch01');
@@ -112,6 +112,8 @@ describe('loadRegistry', () => {
     assert.equal(registry[7].coming, false);
     assert.equal(registry[8].chapter.id, 'ch09');
     assert.equal(registry[8].coming, false);
+    assert.equal(registry[9].chapter.id, 'ch10');
+    assert.equal(registry[9].coming, false);
 
     const fakeIndex = { chapters: [{ id: 'ch01' }, { id: 'ch02', coming: true }] };
     const files = { ...realFiles(), 'chapters/index.json': fakeIndex };

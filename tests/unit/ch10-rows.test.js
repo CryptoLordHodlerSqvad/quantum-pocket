@@ -126,9 +126,9 @@ test('css/bell.css styles the wall, the crack and the flashes', () => {
   assert.ok(css.includes('.ch10-flash.on::before'));
 });
 
-test('index.html links bell.css after diffraction.css', () => {
+test('index.html links bell.css right after cloud-chamber.css, in chapter order', () => {
   const html = read('index.html');
-  const diffraction = html.indexOf('href="./css/diffraction.css"');
-  assert.ok(diffraction >= 0);
-  assert.ok(html.slice(diffraction).split('\n')[1].includes('href="./css/bell.css"'));
+  const chamber = html.indexOf('href="./css/cloud-chamber.css"');
+  assert.ok(chamber >= 0);
+  assert.ok(html.slice(chamber).split('\n')[1].includes('href="./css/bell.css"'));
 });
