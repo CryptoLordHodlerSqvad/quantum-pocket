@@ -454,5 +454,77 @@
       "grade": "documented",
       "note": "eq. 5 p. 674, b = 2NeE/mu², where E is the alpha's charge (2e), Ne the central charge, m and u the alpha's mass and speed: b = zZe²/(kinetic energy), the experiment's collisionDiameter (head-on closest approach, cm); phi is the deflexion angle (today θ)"
     }
-  ]
+  ],
+  "characters": {
+    "screen": "hypotheses",
+    "speaker": "geiger",
+    "name": "ch03.characters.geiger.name",
+    "portrait": "ch03.characters.geiger.portrait",
+    "line": {
+      "key": "ch03.characters.line",
+      "register": "reconstructed",
+      "source": "Rutherford, in Needham & Pagel (eds.), Background to Modern Science, 68 (1938); Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+      "note": "Geiger asking for a research for Marsden, whom he was training in radioactive methods, is Rutherford's recollection, p. 68; that counts at large angles are few under either model follows from both formulas of this chapter. Tone reconstructed (lead, 13/12/2026)"
+    },
+    "quote": {
+      "key": "ch03.characters.quote",
+      "by": "ch03.characters.quoteBy",
+      "register": "quoted",
+      "year": 1936,
+      "source": "Rutherford, in Needham & Pagel (eds.), Background to Modern Science, 68 (1938)",
+      "grade": "told",
+      "note": "Rutherford's answer to Geiger, Cambridge lecture of 1936, written up by J. A. Ratcliffe and published in 1938; same words as ch03.anecdote.youngMarsden"
+    },
+    "answers": [
+      {
+        "id": "longer",
+        "key": "ch03.characters.answer.longer",
+        "reply": {
+          "key": "ch03.characters.reply.longer",
+          "params": {
+            "low": 5,
+            "high": 90
+          },
+          "register": "reconstructed",
+          "source": "Geiger & Marsden, Phil. Mag. 25, 608 (1913)",
+          "note": "5 to 90 scintillations per minute, as in ch03.anecdote.counting"
+        }
+      },
+      {
+        "id": "source",
+        "key": "ch03.characters.answer.source",
+        "reply": {
+          "key": "ch03.characters.reply.source",
+          "register": "reconstructed",
+          "source": "Geiger & Marsden, Phil. Mag. 25, 604 (1913)",
+          "note": "the opening of the paper, as in ch03.ladder.ask"
+        }
+      }
+    ],
+    "sketch": {
+      "viewBox": "0 0 96 96",
+      "paths": [
+        "M35 40C35 26 42 18 51 18C61 18 68 26 67 40C67 51 62 58 56 62C53 64 49 64 46 62C40 58 35 51 35 40",
+        "M35 37C35 25 42 16 52 16C62 16 68 24 67 36",
+        "M44 18C42 24 39 29 35.5 33",
+        "M44 18C50 23 58 25 67 27",
+        "M48 19.5C53 22 59 23 64 23M41 24C39 27 37.5 30 36.5 33",
+        "M35 41C32 40 31 45 34.5 48",
+        "M67 41C70 40 71 45 67.5 48",
+        "M41 36L47.5 35M54.5 35L61 36",
+        "M42.5 40.5C44 39.6 46 39.6 47.5 40.5M54.5 40.5C56 39.6 58 39.6 59.5 40.5",
+        "M51 40.5C50 45.5 49 48.5 50.5 49.6C51.5 50.2 52.8 50 53.6 49.4",
+        "M42.5 55.5C45 51.5 49 51.5 51 52.8C53 51.5 57 51.5 59.5 55.5",
+        "M44.5 54L45 56M47 53L47.4 55.6M49 52.8L49.3 55M53 52.8L52.7 55M55 53L54.6 55.6M57.5 54L57 56",
+        "M48 59C50 59.6 52 59.6 54 59",
+        "M38.5 47L40 50M39.5 51.5L41 54.5M63.5 47L62 50",
+        "M46 62L46 67M56 62L56 67",
+        "M41.5 67L51 73.5L60.5 67M41.5 67L45.5 63.5M60.5 67L56.5 63.5",
+        "M49.5 73.5L51 72L52.5 73.5L51.9 84L51 86L50.1 84Z",
+        "M16 96C18 81 28 72 41.5 67M86 96C84 81 74 72 60.5 67",
+        "M41.5 67L46 81L39.5 96M60.5 67L56 81L62.5 96",
+        "M25 86L28 90M30 82L33 86M72 82L69 86M77 86L74 90"
+      ]
+    }
+  }
 }

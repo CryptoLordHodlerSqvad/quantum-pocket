@@ -1,4 +1,5 @@
 import { SLOTS } from '../game/bench.js';
+import { checkCharacters } from './characters.js';
 
 export const GRADES = Object.freeze(['documented', 'told']);
 export const VIEWS = Object.freeze(['then', 'today']);
@@ -185,6 +186,7 @@ export function validateChapter(chapter, dictionaries) {
     ...checkExperiment(node.experiment),
     ...checkList('anecdotes', node.anecdotes, checkAnecdote(hypothesisIds), 0),
     ...checkList('history', node.history, checkItem, 0),
+    ...(node.characters === undefined ? [] : checkCharacters(node.characters, node.id, dictionaries)),
     ...checkKeys(keyedNodes(node), node.id, dictionaries),
   ];
 }

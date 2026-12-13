@@ -208,12 +208,15 @@ layers:
         label: Scala degli aiuti
         runtime: telefono
         status: planned
-        description: "Aiuti sulla schermata ipotesi (#32): livello = esiti inutili, max 3; riga, «Chiedi a Rubens», «Fammi vedere». #201 da fermo, 20 s senza azioni (chapter-idle.js): sul banco pulsano i posti liberi, sulle ipotesi la riga passa al livello 1. Fermo fuori tappa, con pagina nascosta o pannello aperto."
+        description: "Aiuti sulla schermata ipotesi (#32): livello = esiti inutili, max 3; riga, «Chiedi a Rubens», «Fammi vedere». #201 da fermo, 20 s senza azioni (chapter-idle.js): sul banco pulsano i posti liberi, sulle ipotesi la riga passa al livello 1. Fermo fuori tappa, con pagina nascosta o pannello aperto. #370 personaggi: Geiger sulle ipotesi del cap. 3."
         files:
           - { path: src/game/aid-ladder.js, optional: true }
           - { path: src/ui/aid-view.js, optional: true }
           - { path: src/ui/chapter-idle.js, optional: true }
           - { path: src/ui/idle-timer.js, optional: true }
+          - { path: src/ui/character-view.js, optional: true }
+          - { path: src/state/characters.js, optional: true }
+          - { path: css/characters.css, optional: true }
       - id: esplora
         type: process
         label: Esplora in 3D

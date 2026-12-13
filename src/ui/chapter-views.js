@@ -2,25 +2,10 @@ import { lawCurve } from '../chapters/ch01.js';
 import { moreButton } from './more.js';
 import { stepFor, clampToAxis } from './predict-axis.js';
 import { curveThumb, unknownThumb } from './thumbs.js';
+import { characterView } from './character-view.js';
+import { element, button, text } from './view-parts.js';
 
-export function element(doc, tag, id, className) {
-  const node = doc.createElement(tag);
-  if (id) node.id = id;
-  if (className) node.className = className;
-  return node;
-}
-
-export function button(doc, label, onTap) {
-  const node = element(doc, 'button');
-  node.type = 'button';
-  node.textContent = label;
-  node.addEventListener('click', onTap);
-  return node;
-}
-
-export function text(t, item) {
-  return t(item.key, { params: item.params ?? {} });
-}
+export { element, button, text } from './view-parts.js';
 
 function formulaText(chapter, id) {
   const formula = (chapter.formulas ?? []).find((entry) => entry.id === id);
@@ -175,7 +160,8 @@ export function hypothesesView(context) {
       .filter((hypothesis) => hypothesis.view === 'then')
       .map((hypothesis) => hypothesisCard(context, hypothesis, points)),
   );
-  view.append(context.aid.view(), cards);
+  const character = characterView(context);
+  view.append(context.aid.view(), cards, ...(character ? [character] : []));
   return view;
 }
 

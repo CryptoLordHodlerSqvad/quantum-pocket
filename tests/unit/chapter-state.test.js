@@ -23,7 +23,7 @@ function fixture() {
 
 test('screenState keeps the key order of the chapter state', () => {
   const { result } = fixture();
-  assert.deepEqual(Object.keys(result), ['chapter', 'stage', 'hypothesis', 'prediction', 'tried', 'points', 'total', 'paused', 'measured', 'verdict', 'explore', 'bench', 'aid', 'notebook', 'idle']);
+  assert.deepEqual(Object.keys(result), ['chapter', 'stage', 'hypothesis', 'prediction', 'tried', 'points', 'total', 'paused', 'measured', 'verdict', 'explore', 'bench', 'aid', 'notebook', 'idle', 'characters']);
 });
 
 test('screenState carries the chapter, run, notebook and aid values', () => {
