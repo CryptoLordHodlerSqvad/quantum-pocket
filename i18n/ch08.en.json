@@ -188,5 +188,6 @@
   "ch08.explore.noShell": "{name}: no empty shell",
   "ch08.explore.shells.one": "{name}: one empty shell, at {radii} pm",
   "ch08.explore.shells.other": "{name}: {count} empty shells, at {radii} pm",
-  "ch08.explore.noCloud": "This device cannot draw the cloud."
+  "ch08.explore.noCloud": "This device cannot draw the cloud.",
+  "ch08.outcome": "Beyond {radius} pm you predicted {predicted} of {count}; measured {measured} ± {error}."
 }

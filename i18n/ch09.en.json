@@ -202,5 +202,6 @@
   "ch09.explore.momentum": "Momentum",
   "ch09.explore.less": "Less momentum",
   "ch09.explore.more": "More momentum",
-  "ch09.explore.momentumText": "{value} MeV/c"
+  "ch09.explore.momentumText": "{value} MeV/c",
+  "ch09.outcome": "Above the plate you predicted {predicted} cm of track; measured {measured} cm."
 }

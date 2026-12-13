@@ -184,5 +184,6 @@
   "ch05.explore.remove": "Togli l'ultimo magnete",
   "ch05.explore.keep": "Solo il fascio in alto o a destra prosegue nel magnete successivo.",
   "ch05.explore.last.z": "Ultimo magnete, verticale: {plus} in alto, {minus} in basso",
-  "ch05.explore.last.x": "Ultimo magnete, orizzontale: {plus} a destra, {minus} a sinistra"
+  "ch05.explore.last.x": "Ultimo magnete, orizzontale: {plus} a destra, {minus} a sinistra",
+  "ch05.outcome": "Larghezza della traccia: avevi previsto {predicted} mm; misurata {measured} mm."
 }

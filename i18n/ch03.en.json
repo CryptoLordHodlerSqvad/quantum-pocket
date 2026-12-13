@@ -214,5 +214,6 @@
     "explorer": "Yes: the effect is tiny, so we need a very intense, narrow source. And the alphas must fly in a vacuum, or the air absorbs and deflects them.",
     "enthusiast": "Right, that is the main difficulty: for so small an effect the source must be very intense and narrow. And the alphas must travel in an evacuated chamber, or the air absorbs and scatters them.",
     "researcher": "That is the main difficulty: owing to the smallness of the effect, the source must be very intense and narrow. And the path of the alphas must be in an evacuated chamber, to avoid absorption and scattering by the air."
-  }
+  },
+  "ch03.outcome": "Beyond ninety degrees you predicted {predicted} per million; measured {measured} ± {error}."
 }

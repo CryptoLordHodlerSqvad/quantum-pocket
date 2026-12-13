@@ -188,5 +188,6 @@
   "ch08.explore.noShell": "{name}: nessun guscio vuoto",
   "ch08.explore.shells.one": "{name}: un guscio vuoto, a {radii} pm",
   "ch08.explore.shells.other": "{name}: {count} gusci vuoti, a {radii} pm",
-  "ch08.explore.noCloud": "Questo dispositivo non può disegnare la nuvola."
+  "ch08.explore.noCloud": "Questo dispositivo non può disegnare la nuvola.",
+  "ch08.outcome": "Oltre {radius} pm avevi previsto {predicted} su {count}; misurati {measured} ± {error}."
 }

@@ -178,5 +178,6 @@
   "ch06.explore.targets": "Target",
   "ch06.explore.angleText": "{value} degrees",
   "ch06.explore.smaller": "Smaller angle",
-  "ch06.explore.larger": "Larger angle"
+  "ch06.explore.larger": "Larger angle",
+  "ch06.outcome": "At {angle}° you predicted the peak at {predicted} pm; measured {measured} pm."
 }

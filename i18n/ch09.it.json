@@ -202,5 +202,6 @@
   "ch09.explore.momentum": "Impulso",
   "ch09.explore.less": "Meno impulso",
   "ch09.explore.more": "Più impulso",
-  "ch09.explore.momentumText": "{value} MeV/c"
+  "ch09.explore.momentumText": "{value} MeV/c",
+  "ch09.outcome": "Sopra la lastra avevi previsto {predicted} cm di traccia; misurati {measured} cm."
 }

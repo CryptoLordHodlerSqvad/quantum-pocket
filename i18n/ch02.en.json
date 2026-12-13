@@ -171,5 +171,6 @@
   "ch02.thumbX": "Frequency",
   "ch02.thumbY": "Energy",
   "ch02.explore.lower": "Lower frequency",
-  "ch02.explore.higher": "Higher frequency"
+  "ch02.explore.higher": "Higher frequency",
+  "ch02.outcome": "With violet light you predicted {predicted} eV; measured {measured} eV."
 }

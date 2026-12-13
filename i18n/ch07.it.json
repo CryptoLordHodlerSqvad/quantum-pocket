@@ -181,5 +181,6 @@
   "ch07.explore.slit": "Larghezza della fenditura",
   "ch07.explore.slitText": "{value} nanometri",
   "ch07.explore.narrower": "Fenditura più stretta",
-  "ch07.explore.wider": "Fenditura più larga"
+  "ch07.explore.wider": "Fenditura più larga",
+  "ch07.outcome": "A {voltage} V avevi previsto il picco a {predicted}°; misurato {measured}°."
 }

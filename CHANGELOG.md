@@ -10,7 +10,7 @@ major when an old save no longer loads.
 
 ### Changed
 
-- The verdict compares your prediction with what was measured, it is asked once per play and survives a reload, and the question says it asks what you expect (#398).
+- In every chapter the verdict compares your prediction with what was measured, it is asked once per play and survives a reload, and the question says it asks what you expect (#398).
 - Hypotheses: a card that does not hold shows your measured points on its drawing from the first failure and says it was already tested; testing it again skips the bench and the measurement, gives the same verdict at once and moves the help on; after a failure the header reads Stage 2 of 3: the test, as on the bench (#397).
 - Bench: the "First tap" line goes away as soon as an instrument is picked, and tapping a place that does not fit the instrument in hand shows one short line with its place, in every chapter (#396).
 - How it went: the main action at the bottom now goes Forward in time to the next chapter, and Play again is the smaller button on the page; when the next chapter is not ready yet, the main action leads back to the timeline (#399).
