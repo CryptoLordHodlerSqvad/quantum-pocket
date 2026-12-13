@@ -146,12 +146,60 @@
     "researcher": "Aspect closes the July paper with two loopholes open: the low efficiency of the detectors and the static polarizers, for which he announces an experiment with variable analyzers. Both fall together only in 2015. A third, the freedom to choose the settings, can only be pushed further back in time. And the violation rules out local realism without choosing among the interpretations of quantum mechanics."
   },
   "ch10.explore.explain": {
-    "explorer": "Turn the two polarizers. With equal angles the results always match; one side alone stays a coin. Look for the angles that take S highest.",
+    "explorer": "Turn the two polarizers. With equal angles the results always match; one side alone stays a coin. Look for the angles that take S furthest beyond a wall.",
     "enthusiast": "The correlation depends only on the difference between the angles: maximum with parallel polarizers, opposite at ninety degrees. Each side alone gives half and half, at any angle. S combines four correlations: with the right angles it passes the wall.",
-    "researcher": "For the cascade state the correlation is the cosine of twice the difference between the angles. The marginal probabilities stay at one half for every setting. S adds four correlations with one minus sign; the maximum, two times the square root of two, comes with one side's settings forty-five degrees apart and the other's, also forty-five degrees apart, shifted by twenty-two and a half degrees. The value is an estimate with its error."
+    "researcher": "For the cascade state the correlation is the cosine of twice the difference between the angles. The marginal probabilities stay at one half for every setting. S adds four correlations with one minus sign; the maximum, two times the square root of two, comes with one side's settings forty-five degrees apart and the other's, also forty-five degrees apart, shifted by twenty-two and a half degrees. Here S is the ideal value, with no losses: a real measurement gives an estimate with its error."
   },
   "ch10.challenge.sameAngle": "Find the angles where both sides always give the same result.",
   "ch10.challenge.oneSide": "Turn one side alone and check: half the photons always pass.",
-  "ch10.challenge.beatWall": "Take the estimate of S above the wall, beyond its error.",
-  "ch10.challenge.maximum": "Find the angles that give the highest S."
+  "ch10.challenge.beatWall": "Take S beyond one of the two walls.",
+  "ch10.challenge.maximum": "Find the angles that take S furthest beyond a wall.",
+  "ch10.predict.prompt": "Where does S settle: below the wall or above?",
+  "ch10.predict.value": "S = {value}",
+  "ch10.predict.valueText": "S equal to {value}",
+  "ch10.ghostMark": "Your prediction: S = {value}",
+  "ch10.predictionMark": "For S you predicted {value}",
+  "ch10.thumbX": "Pairs",
+  "ch10.thumbY": "S",
+  "ch10.axisX": "Pairs measured (log scale)",
+  "ch10.axisY": "Estimate of S",
+  "ch10.wall": "Thick line: the wall, the limit {wall} of every local theory",
+  "ch10.curve.local": "Limit of every local theory",
+  "ch10.curve.quantum": "Quantum mechanics",
+  "ch10.pairs.one": "{count} pair",
+  "ch10.pairs.other": "{count} pairs",
+  "ch10.estimate": "S = {s} ± {error}",
+  "ch10.estimate.none": "S: too few pairs yet",
+  "ch10.sides": "Each side alone: left {left}% pass, right {right}%",
+  "ch10.left": "Left",
+  "ch10.right": "Right",
+  "ch10.phase.start": "Pairs: left polarizer at {a}° and {aPrime}°, right at {b}° and {bPrime}°",
+  "ch10.phase.crack": "The wall cracks: S = {s} ± {error}, error bar all above",
+  "ch10.phase.end": "{count} pairs: S = {s} ± {error}",
+  "ch10.gap.local": {
+    "explorer": "The estimate of S settled at {s} ± {error}, well above the wall.",
+    "enthusiast": "The estimate of S settled at {s} ± {error}: {sigmas} error bars above the wall.",
+    "researcher": "Final estimate S = {s} ± {error}, {sigmas} standard errors above the local bound {wall}."
+  },
+  "ch10.gap.quantum": {
+    "explorer": "The estimate of S settled at {s} ± {error}, far from the quantum value {ideal}.",
+    "enthusiast": "The estimate of S settled at {s} ± {error}: {sigmas} error bars from the quantum value {ideal}.",
+    "researcher": "Final estimate S = {s} ± {error}, {sigmas} standard errors from the ideal quantum value {ideal}."
+  },
+  "ch10.hint.quantum": {
+    "explorer": "This time the count ended far from the quantum value: a rare fluctuation of a finite number of pairs.",
+    "enthusiast": "A finite number of pairs gives an estimate that fluctuates. This time it ended unusually far from the quantum value: a very rare case.",
+    "researcher": "The final estimate lies beyond the allowed number of standard errors from the ideal value: a fluctuation of a finite sample, very rare with this many pairs."
+  },
+  "ch10.explore.left": "Left polarizer",
+  "ch10.explore.right": "Right polarizer",
+  "ch10.explore.leftLess": "Left polarizer, smaller angle",
+  "ch10.explore.leftMore": "Left polarizer, larger angle",
+  "ch10.explore.rightLess": "Right polarizer, smaller angle",
+  "ch10.explore.rightMore": "Right polarizer, larger angle",
+  "ch10.explore.angleText": "{value} degrees",
+  "ch10.explore.settings": "Solid line: first setting. Dashed line: second setting, {second}° further on.",
+  "ch10.explore.same": "Solid lines: same result on both sides in {percent}% of pairs",
+  "ch10.explore.s": "S = {s}, ideal value without losses",
+  "ch10.explore.walls": "Local theories stay between the two walls, from {low} to {high}."
 }
