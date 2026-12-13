@@ -182,6 +182,6 @@ export function predictView(context) {
   note.textContent = t('chapter.predictNote');
   if (stepFor(chapter.prediction.axis, depth) === null) return choiceView(context, note);
   const view = context.createPredict({ doc, t, chapter, depth, onPick: context.onPick }).element;
-  view.prepend(note);
+  view.append(note);
   return view;
 }
