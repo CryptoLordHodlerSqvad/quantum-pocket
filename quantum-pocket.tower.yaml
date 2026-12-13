@@ -95,12 +95,13 @@ layers:
           - { path: src/render/scenes/ch04-spectrum.js, optional: true }
           - { path: src/render/scenes/ch05-stern-gerlach.js, optional: true }
           - { path: src/render/scenes/ch06-compton.js, optional: true }
+          - { path: src/render/scenes/ch08-orbitals.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
         runtime: telefono
         status: planned
-        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Ogni capitolo dà il suo modulo di previsione e il testo del segno (createPredict, markText in chapter-kinds.js, #43, #44, #49); il cap. 5 usa quelli comuni, segno in mm (#48). Dettagli: docs/design.md Screen 4."
+        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Ogni capitolo dà il suo modulo di previsione e il testo del segno (createPredict, markText in chapter-kinds.js, #43, #44, #49); il cap. 5 usa quelli comuni, segno in mm (#48); il cap. 8 ha tre ipotesi, «Non lo so» è una riga di testo sotto i disegni, e la miniatura di Born sono i punti attesi (thumbPoints del tipo, #53). Dettagli: docs/design.md Screen 4."
         files:
           - { path: src/ui/chapter-views.js, optional: true }
           - { path: src/ui/predict-axis.js, optional: true }
@@ -114,12 +115,14 @@ layers:
           - { path: src/ui/chapter-kinds.js, optional: true }
           - { path: src/ui/ch04-predict.js, optional: true }
           - { path: src/ui/ch06-predict.js, optional: true }
+          - { path: src/ui/ch08-predict.js, optional: true }
+          - { path: src/ui/thumbs.js, optional: true }
       - id: esito
         type: decision
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni, righe e livelli (#44). Cap. 5: 240 atomi d'argento dal motore qubit, due tracce a labbra, la lastra si sviluppa (#48). Cap. 6: 41 letture dello spettrometro a 90°, tre angoli alla meraviglia (#49). Dettagli: docs/design.md Screen 5."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni, righe e livelli (#44). Cap. 5: 240 atomi d'argento dal motore qubit, due tracce a labbra, la lastra si sviluppa (#48). Cap. 6: 41 letture dello spettrometro a 90°, tre angoli alla meraviglia (#49). Cap. 8: 100 misure di posizione sullo stato fondamentale, punti impilati per distanza dal nucleo, conteggio oltre 53 pm contro cerchio, carica spalmata e probabilità (#53). Dettagli: docs/design.md Screen 5."
         files:
           - { path: src/chapters/ch01.js, optional: true }
           - { path: src/ui/chapter-run.js, optional: true }
@@ -140,13 +143,16 @@ layers:
           - { path: src/ui/ch06-run.js, optional: true }
           - { path: src/ui/ch06-nature.js, optional: true }
           - { path: src/ui/ch06-angles.js, optional: true }
+          - { path: src/ui/ch08-run.js, optional: true }
+          - { path: src/ui/ch08-nature.js, optional: true }
+          - { path: css/orbitals.css, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
       - id: tipo-capitolo
         type: tool
         label: Tipo di capitolo
         runtime: telefono
         status: planned
-        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno, righe di Balmer (#44); ch05.js stern-gerlach, non qubit come i cap. 10 e 11: atomi misurati dal motore qubit (#48); ch06.js Compton, due righe dal motore (#49)."
+        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno, righe di Balmer (#44); ch05.js stern-gerlach, non qubit come i cap. 10 e 11: atomi misurati dal motore qubit (#48); ch06.js Compton, due righe dal motore (#49); ch08.js orbitale: misure di posizione dal campionatore esatto, giudizio sul conteggio oltre 53 pm (#53)."
         files:
           - { path: src/chapters/kinds.js, optional: true }
           - { path: src/chapters/ch01.js, optional: true }
@@ -161,6 +167,8 @@ layers:
           - { path: data/chapters/ch05.json, optional: true }
           - { path: src/chapters/ch06.js, optional: true }
           - { path: data/chapters/ch06.json, optional: true }
+          - { path: src/chapters/ch08.js, optional: true }
+          - { path: data/chapters/ch08.json, optional: true }
       - id: aiuti
         type: process
         label: Scala degli aiuti
@@ -177,7 +185,7 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). Cap. 3 in 2D: apparato dall'alto (#43). Cap. 4 in 2D: scala del salto (#44). Cap. 5 in 2D: fino a tre magneti in fila, divisione di ciascuno dal motore qubit (#48). Cap. 6 in 2D: spettro, quadrante dell'angolo, cinque bersagli (#49). Dettagli: docs/design.md Screen 6."
+        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). Cap. 3 in 2D: apparato dall'alto (#43). Cap. 4 in 2D: scala del salto (#44). Cap. 5 in 2D: fino a tre magneti in fila, divisione di ciascuno dal motore qubit (#48). Cap. 6 in 2D: spettro, quadrante dell'angolo, cinque bersagli (#49). Cap. 8 in 3D: nuvola dell'orbitale campionata nel worker del lab (da 150 a 400 mila punti), pulsanti per girarla e sezione per il nucleo che mostra i gusci vuoti, livello, forma e orientamento con − e +, tre sfide (#53). Dettagli: docs/design.md Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
@@ -198,6 +206,10 @@ layers:
           - { path: src/chapters/ch06-explore.js, optional: true }
           - { path: src/ui/ch06-explore.js, optional: true }
           - { path: src/ui/ch06-dial.js, optional: true }
+          - { path: src/chapters/ch08-explore.js, optional: true }
+          - { path: src/ui/ch08-explore.js, optional: true }
+          - { path: src/ui/ch08-sampler.js, optional: true }
+          - { path: src/render/cloud-scene.js, optional: true }
           - { path: css/compton.css, optional: true }
       - id: storia-vera
         type: output
@@ -329,7 +341,7 @@ layers:
         label: Materia e luce
         runtime: telefono
         status: planned
-        description: "Idrogenoide esatto (#18): R_nl normalizzata, orbitali REALI dichiarati (m è l'indice dell'orbitale reale), energie e righe con massa ridotta, campionamento di r e degli angoli col caso a contatore. Soglia del visibile nei dati (#113). Poi radiazione (#13) e onde (#19). Capitoli e motori: docs/chapters.md."
+        description: "Idrogenoide esatto (#18): R_nl normalizzata, orbitali REALI dichiarati (m è l'indice dell'orbitale reale), energie e righe con massa ridotta, campionamento di r e degli angoli col caso a contatore, probabilità di 1s oltre un raggio in forma chiusa (#53). Soglia del visibile nei dati (#113). Poi radiazione (#13) e onde (#19). Capitoli e motori: docs/chapters.md."
         files:
           - { path: src/engine/constants.js, optional: true }
           - { path: src/engine/special-functions.js, optional: true }
@@ -383,7 +395,7 @@ layers:
         label: Disegno 3D
         runtime: telefono
         status: planned
-        description: "Un contesto WebGL, disegno su richiesta, tetto ai pixel, un tracker per schermata, calcolo nei worker (#27). Camera unica FOV 30 a distanza 4,64 (#246). Banco (#29, #171): creato all'ingresso e smaltito all'uscita, inquadrato sugli angoli allo yaw corrente, zoom come ritaglio della camera tolto all'uscita, tocchi ≥48 px. Senza WebGL niente lab né riquadro."
+        description: "Un contesto WebGL, disegno su richiesta, tetto ai pixel, un tracker per schermata, calcolo nei worker (#27). Camera unica FOV 30 a distanza 4,64 (#246). Banco (#29, #171): creato all'ingresso e smaltito all'uscita, inquadrato sugli angoli allo yaw corrente, zoom come ritaglio della camera tolto all'uscita, tocchi ≥48 px. Piani di taglio locali accesi nel renderer: la sezione della nuvola (#53). Senza WebGL niente lab né riquadro."
         files:
           - { path: src/render/renderer.js, optional: true }
           - { path: src/render/on-demand.js, optional: true }
@@ -520,7 +532,7 @@ layers:
         label: Lab orbitali
         runtime: telefono
         status: planned
-        description: "#119. Schermata fuori dai capitoli: n, l, m con i pulsanti ±, nuvola di punti da |ψ|² esatto campionata nel worker (un punto = una misura su un atomo diverso), rotazione col dito attorno agli assi dello schermo (e coi pulsanti), worker fermato alla chiusura, testo alle tre profondità con numeri dal motore. Indietro torna al guscio."
+        description: "#119. Schermata fuori dai capitoli: n, l, m con i pulsanti ±, nuvola di punti da |ψ|² esatto campionata nel worker (un punto = una misura su un atomo diverso), rotazione col dito attorno agli assi dello schermo (e coi pulsanti), worker fermato alla chiusura, testo alle tre profondità con numeri dal motore. Indietro torna al guscio. La nuvola e il worker servono anche l'esplora del cap. 8 (sezione per il nucleo, #53)."
         files:
           - { path: src/ui/lab.js, optional: true }
           - { path: src/render/orbital-cloud.js, optional: true }
@@ -630,6 +642,8 @@ layers:
 links:
   - { from: motori.motore-quantistico, to: fondamenta.schermata-qubit, kind: data, label: probabilità e misure }
   - { from: motori.motore-atomo, to: fondamenta.laboratorio, kind: data, label: campioni nel worker }
+  - { from: motori.motore-atomo, to: capitolo.esplora, kind: data, label: "campioni nel worker, capitolo 8" }
+  - { from: motori.disegno-3d, to: capitolo.esplora, label: "nuvola di punti, capitolo 8" }
   - { from: motori.disegno-3d, to: fondamenta.laboratorio, label: nuvola di punti }
   - { from: sviluppo.pubblicato, to: capitolo.mappa, label: link pubblico }
   - { from: sviluppo.base-james, to: motori.motore-atomo, label: idrogenoide }

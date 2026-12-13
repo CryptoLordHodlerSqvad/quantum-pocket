@@ -125,6 +125,7 @@
       "min": 0,
       "max": 100,
       "start": 50,
+      "decimals": 0,
       "steps": {
         "enthusiast": 5,
         "researcher": 1
@@ -155,13 +156,17 @@
       "min": 150000,
       "max": 400000
     },
+    "distance": {
+      "max": 400,
+      "bin": 10
+    },
     "bohrRadiusPm": 52.9177,
     "beyondFraction": 0.6767,
     "node2sPm": 105.89,
     "inside2sNodeFraction": 0.0527,
     "source": "Schrödinger, Ann. Phys. 79, 361-376 (1926)",
     "grade": "documented",
-    "note": "engine with today's constants (CODATA); node 2s at 2a: 105.893 pm reduced mass, 105.835 infinite mass (golden.json). Most probable radius 52.92 and mean radius 79.4 in golden.json are at infinite mass (52.95 and 79.42 with reduced mass): say which. Only 5.3 % of 2s points fall inside the node: about 5 in 100, the shell needs hundreds of points. The density vanishes at the node sphere: say «the points thin out and vanish near 106 pm», never «no point ever lands» as if a surface could be hit. Position measurement atom by atom is an ideal modern experiment. The colour by sign of psi in the lab is not a measured result: the global sign is a convention"
+    "note": "engine with today's constants (CODATA); node 2s at 2a: 105.893 pm reduced mass, 105.835 infinite mass (golden.json). Most probable radius 52.92 and mean radius 79.4 in golden.json are at infinite mass (52.95 and 79.42 with reduced mass): say which. Only 5.3 % of 2s points fall inside the node: about 5 in 100, the shell needs hundreds of points. The density vanishes at the node sphere: say «the points thin out and vanish near 106 pm», never «no point ever lands» as if a surface could be hit. Position measurement atom by atom is an ideal modern experiment. The colour by sign of psi in the lab is not a measured result: the global sign is a convention. Nature: the first 100 position measurements of the 1s state, drawn as dots piled in 10 pm bins from 0 to 400 pm (beyond 400 pm: 3.6e-5 per measurement, not drawn but counted). Explore samples 150 000 to 400 000 points in the worker, growing with n"
   },
   "anecdotes": [
     {
@@ -262,7 +267,12 @@
   ],
   "explore": {
     "orbitals": {
-      "maxN": 4
+      "maxN": 4,
+      "start": {
+        "n": 1,
+        "l": 0,
+        "m": 0
+      }
     },
     "source": "Schrödinger, Ann. Phys. 79, 371 (1926)",
     "grade": "documented",

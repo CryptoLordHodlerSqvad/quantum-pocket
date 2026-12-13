@@ -125,8 +125,8 @@
     "researcher": "One prediction gives a single radius, one a continuous density with no point outcomes, one point outcomes distributed according to a density. Compare the histogram of distances with each."
   },
   "ch08.ladder.idle": {
-    "explorer": "Look at the drawings under the cards: a circle, a mist or many points?",
-    "enthusiast": "A circle, a mist with no points or scattered points: which do you expect?",
+    "explorer": "Look at the drawings under the cards: all at one distance, a smooth mist or many points?",
+    "enthusiast": "One distance only, a mist with no points or scattered points: which do you expect?",
     "researcher": "Fixed radius, continuous charge or point outcomes: which do you expect?"
   },
   "ch08.ladder.askName": "Pauli",
@@ -151,11 +151,41 @@
     "researcher": "Schrödinger treats the non-relativistic, unperturbed atom. Done with the same rule, the relativistic Kepler problem leads, he writes, strangely to half-integer partial quanta; in the fourth part he sets aside the relativistic and magnetic formulation, still imperfect. In 1928 Dirac finds a relativistic equation for the electron that gives the fine structure, but also admits states of negative energy: what they are remains open."
   },
   "ch08.explore.explain": {
-    "explorer": "Change level and shape. Each point is a measurement on a different atom. Look for the empty shells: there the probability vanishes and the points disappear.",
-    "enthusiast": "Each point is a position measurement on a different atom, never the path of an electron. Going up in level, empty shells appear, where the points thin out until they vanish: they are the nodes Schrödinger counted. With other shapes the cloud stops being round.",
-    "researcher": "Each point is a measurement outcome on a copy of the state, sampled exactly from the square of the function. The radial nodes are as many as the level minus the shape minus one: spheres where the density vanishes. The orbitals are real, and the orientation is the index of the real orbital. The colour is the computed sign of the function, not a result of the measurement."
+    "explorer": "Change level and shape. Each point is a measurement on a different atom. With Slice you see inside: look for the empty shells, where the points thin out and vanish.",
+    "enthusiast": "Each point is a position measurement on a different atom, never the path of an electron. Going up in level, empty shells appear, where the points thin out until they vanish: they are the nodes Schrödinger counted. Slice keeps only the points near a plane through the nucleus, so the shells show. With other shapes the cloud stops being round.",
+    "researcher": "Each point is a measurement outcome on a copy of the state, sampled exactly from the square of the function. The radial nodes are as many as the level minus the shape minus one: spheres where the density vanishes. In the whole cloud the points in front and behind hide them; Slice keeps only the outcomes near a plane through the nucleus. The orbitals are real, and the orientation is the index of the real orbital. The colour is the computed sign of the function, not a result of the measurement."
   },
   "ch08.challenge.emptyShell": "Find the state with an empty shell inside the cloud.",
   "ch08.challenge.twoNodes": "Find an orbital with two empty shells.",
-  "ch08.challenge.notRound": "Find a cloud that is not round."
+  "ch08.challenge.notRound": "Find a cloud that is not round.",
+  "ch08.thumbX": "Distance",
+  "ch08.thumbY": "Measurements",
+  "ch08.axisX": "Distance from the nucleus in pm",
+  "ch08.axisY": "Measurements every {bin} pm",
+  "ch08.predict.value": "Farther out: {value}",
+  "ch08.predict.valueText": "Farther than the Bohr radius: {value}",
+  "ch08.ghostMark": "Your prediction: {value} in {count} beyond {radius} pm",
+  "ch08.predictionMark": "You predicted {value} in {count} beyond {radius} pm",
+  "ch08.measured.one": "{count} measurement, {beyond} beyond {radius} pm",
+  "ch08.measured.other": "{count} measurements, {beyond} beyond {radius} pm",
+  "ch08.radiusLine": "Dotted line: {radius} pm from the nucleus",
+  "ch08.phase.start": "First measurement: {distance} pm from the nucleus",
+  "ch08.phase.end": "{count} measurements: {beyond} beyond {radius} pm",
+  "ch08.gap.ring": {
+    "explorer": "{beyond} measurements out of {count} find the electron farther than {radius} picometres. If it went round a circle, none would.",
+    "enthusiast": "Out of {count} measurements, {beyond} fall farther than {radius} pm and the others closer in. Bohr's circle has a radius of {orbit} pm: every measurement would land there, none beyond.",
+    "researcher": "{beyond} of {count} distances exceed {radius} pm, spread from near the nucleus to far out. Bohr's orbit, of radius {orbit} pm, would give the same distance every time and none beyond {radius} pm."
+  },
+  "ch08.gap.charge": {
+    "explorer": "Each measurement finds the whole electron at one point: {beyond} beyond {radius} picometres, {within} closer in. Never a bit of mist.",
+    "enthusiast": "Each of the {count} measurements finds one whole electron at a single point: {beyond} beyond {radius} pm, {within} closer in. A smeared charge would put {percent} of the electron beyond {radius} pm in every atom, every time.",
+    "researcher": "Every outcome is one whole electron at one position: {beyond} of {count} beyond {radius} pm, {within} within. A static charge density would put the fraction {percent} beyond {radius} pm in each atom; no detector records a fraction of an electron."
+  },
+  "ch08.expected": "On average the equation gives {expected} in {count} beyond {radius} pm.",
+  "ch08.explore.slice": "Slice",
+  "ch08.explore.sliceNote": "Slice through the nucleus: points within {half} pm of the plane",
+  "ch08.explore.noShell": "{name}: no empty shell",
+  "ch08.explore.shells.one": "{name}: one empty shell, at {radii} pm",
+  "ch08.explore.shells.other": "{name}: {count} empty shells, at {radii} pm",
+  "ch08.explore.noCloud": "This device cannot draw the cloud."
 }

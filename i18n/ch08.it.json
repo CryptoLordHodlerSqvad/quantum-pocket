@@ -125,8 +125,8 @@
     "researcher": "Una previsione dà un raggio solo, una dà una densità continua senza esiti puntuali, una dà esiti puntuali distribuiti secondo una densità. Confronta l'istogramma delle distanze con ciascuna."
   },
   "ch08.ladder.idle": {
-    "explorer": "Guarda i disegni sotto le carte: un cerchio, una nebbia o tanti punti?",
-    "enthusiast": "Un cerchio, una nebbia senza punti o punti sparsi: quale ti aspetti?",
+    "explorer": "Guarda i disegni sotto le carte: tutte alla stessa distanza, una nebbia liscia o tanti punti?",
+    "enthusiast": "Una distanza sola, una nebbia senza punti o punti sparsi: quale ti aspetti?",
     "researcher": "Raggio fisso, carica continua o esiti puntuali: quale ti aspetti?"
   },
   "ch08.ladder.askName": "Pauli",
@@ -151,11 +151,41 @@
     "researcher": "Schrödinger tratta l'atomo non relativistico e imperturbato. Fatto con la stessa regola, il problema di Keplero relativistico porta, scrive, stranamente a quanti parziali seminteri; nella quarta parte rinuncia alla formulazione relativistica e magnetica, ancora imperfetta. Nel 1928 Dirac trova un'equazione relativistica per l'elettrone che dà la struttura fine, ma ammette anche stati a energia negativa: che cosa siano resta aperto."
   },
   "ch08.explore.explain": {
-    "explorer": "Cambia livello e forma. Ogni punto è una misura su un atomo diverso. Cerca i gusci vuoti: lì la probabilità si annulla e i punti spariscono.",
-    "enthusiast": "Ogni punto è una misura di posizione su un atomo diverso, mai il percorso di un elettrone. Salendo di livello compaiono gusci vuoti, dove i punti si diradano fino a sparire: sono i nodi che Schrödinger contava. Con forme diverse la nuvola smette di essere rotonda.",
-    "researcher": "Ogni punto è un esito di misura su una copia dello stato, campionato in modo esatto dal quadrato della funzione. I nodi radiali sono tanti quanti il livello meno la forma meno uno: sfere dove la densità si annulla. Gli orbitali sono reali, e l'orientamento è l'indice dell'orbitale reale. Il colore è il segno calcolato della funzione, non un risultato della misura."
+    "explorer": "Cambia livello e forma. Ogni punto è una misura su un atomo diverso. Con Sezione vedi dentro: cerca i gusci vuoti, dove i punti si diradano e spariscono.",
+    "enthusiast": "Ogni punto è una misura di posizione su un atomo diverso, mai il percorso di un elettrone. Salendo di livello compaiono gusci vuoti, dove i punti si diradano fino a sparire: sono i nodi che Schrödinger contava. Sezione tiene solo i punti vicini a un piano che passa per il nucleo, così i gusci si vedono. Con forme diverse la nuvola smette di essere rotonda.",
+    "researcher": "Ogni punto è un esito di misura su una copia dello stato, campionato in modo esatto dal quadrato della funzione. I nodi radiali sono tanti quanti il livello meno la forma meno uno: sfere dove la densità si annulla. Nella nuvola intera i punti davanti e dietro li nascondono; Sezione tiene solo gli esiti vicini a un piano che passa per il nucleo. Gli orbitali sono reali, e l'orientamento è l'indice dell'orbitale reale. Il colore è il segno calcolato della funzione, non un risultato della misura."
   },
   "ch08.challenge.emptyShell": "Trova lo stato con un guscio vuoto dentro la nuvola.",
   "ch08.challenge.twoNodes": "Trova un orbitale con due gusci vuoti.",
-  "ch08.challenge.notRound": "Trova una nuvola che non è rotonda."
+  "ch08.challenge.notRound": "Trova una nuvola che non è rotonda.",
+  "ch08.thumbX": "Distanza",
+  "ch08.thumbY": "Misure",
+  "ch08.axisX": "Distanza dal nucleo in pm",
+  "ch08.axisY": "Misure ogni {bin} pm",
+  "ch08.predict.value": "Più lontano: {value}",
+  "ch08.predict.valueText": "Oltre il raggio di Bohr: {value}",
+  "ch08.ghostMark": "La tua previsione: {value} su {count} oltre {radius} pm",
+  "ch08.predictionMark": "Avevi previsto {value} su {count} oltre {radius} pm",
+  "ch08.measured.one": "{count} misura, {beyond} oltre {radius} pm",
+  "ch08.measured.other": "{count} misure, {beyond} oltre {radius} pm",
+  "ch08.radiusLine": "Linea punteggiata: {radius} pm dal nucleo",
+  "ch08.phase.start": "Prima misura: {distance} pm dal nucleo",
+  "ch08.phase.end": "{count} misure: {beyond} oltre {radius} pm",
+  "ch08.gap.ring": {
+    "explorer": "{beyond} misure su {count} trovano l'elettrone più lontano di {radius} picometri. Se girasse su un cerchio, nessuna.",
+    "enthusiast": "Su {count} misure, {beyond} cadono più lontano di {radius} pm e le altre più vicino. Il cerchio di Bohr ha raggio {orbit} pm: ogni misura cadrebbe lì, nessuna oltre.",
+    "researcher": "{beyond} distanze su {count} superano {radius} pm, sparse da vicino al nucleo fino a lontano. L'orbita di Bohr, di raggio {orbit} pm, darebbe ogni volta la stessa distanza e nessuna oltre {radius} pm."
+  },
+  "ch08.gap.charge": {
+    "explorer": "Ogni misura trova l'elettrone intero in un punto: {beyond} oltre {radius} picometri, {within} più vicino. Mai un pezzetto di nebbia.",
+    "enthusiast": "Ognuna delle {count} misure trova un elettrone intero in un punto solo: {beyond} oltre {radius} pm, {within} più vicino. Una carica spalmata metterebbe il {percent} dell'elettrone oltre {radius} pm in ogni atomo, ogni volta.",
+    "researcher": "Ogni esito è un elettrone intero in una posizione sola: {beyond} su {count} oltre {radius} pm, {within} entro. Una densità di carica statica metterebbe la frazione {percent} oltre {radius} pm in ogni atomo; nessun rivelatore registra una frazione di elettrone."
+  },
+  "ch08.expected": "In media l'equazione ne dà {expected} su {count} oltre {radius} pm.",
+  "ch08.explore.slice": "Sezione",
+  "ch08.explore.sliceNote": "Sezione per il nucleo: i punti entro {half} pm dal piano",
+  "ch08.explore.noShell": "{name}: nessun guscio vuoto",
+  "ch08.explore.shells.one": "{name}: un guscio vuoto, a {radii} pm",
+  "ch08.explore.shells.other": "{name}: {count} gusci vuoti, a {radii} pm",
+  "ch08.explore.noCloud": "Questo dispositivo non può disegnare la nuvola."
 }
