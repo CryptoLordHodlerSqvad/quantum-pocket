@@ -759,7 +759,7 @@ listed variants apply.
    anecdote.
 5. **Hypotheses** (waiting for James's decision in #26: a column or swipeable cards): if the cards scroll
    sideways, swiping between them has slight friction and a snap when the card centres.
-6. **Hypotheses**: the small prediction graph draws itself left to right in 0.6 s when the card comes into view, once per session (#37). Until then it shows only its axes, so a capture taken before a card has been on screen shows empty graphs: the curve is there from the first visit, computed by the chapter's engine (#395).
+6. **Hypotheses**: the small prediction graph draws itself left to right in 0.6 s when the card comes into view, once per session (#37). Every card has its curve from the first visit, computed by the chapter's engine; the wipe starts when 60 % of the graph is on screen, so a full-page capture taken at once shows the graphs further down with axes only (#395).
 7. **Bench**: the picked instrument lifts 2 virtual cm, with a widening shadow; placed, it drops with a minimal
    bounce and a metallic click (wood for wooden instruments).
 8. **Bench**: the rotation ring ticks at each step; at 0° and 90° a lower tick.
