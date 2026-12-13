@@ -8,6 +8,8 @@
   --no: #b3261e;
   --yes: #1e6b3a;
   --line: #7d838c;
+  --paper: #f1ece0;
+  --ink: #2a2723;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
   --fs-s: 0.8125rem;
@@ -27,6 +29,8 @@
     --no: #ff8a80;
     --yes: #6fcf8f;
     --line: #6b7079;
+    --paper: #1d2024;
+    --ink: #d8d2c4;
   }
 }
 

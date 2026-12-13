@@ -67,5 +67,6 @@ test('screenState carries the run extras after verdict, in order', () => {
   assert.deepEqual(Object.keys(result), [
     'chapter', 'stage', 'hypothesis', 'prediction', 'tried', 'points', 'total', 'paused',
     'measured', 'verdict', 'fired', 'back', 'explore', 'bench', 'aid', 'notebook', 'idle',
+    'characters',
   ]);
 });
