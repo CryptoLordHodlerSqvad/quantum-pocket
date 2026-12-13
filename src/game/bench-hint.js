@@ -1,7 +1,7 @@
-export function hintOf({ ready, selected, note, answer = null }) {
+export function hintOf({ ready, selected, note, answer = null, misplaced = null }) {
   if (answer !== null) return answer;
   if (ready) return { key: 'bench.hintReady' };
-  if (selected) return { key: 'bench.hintPlace' };
+  if (selected) return misplaced ?? { key: 'bench.hintPlace' };
   if (note) return note;
   return { key: 'bench.hint' };
 }

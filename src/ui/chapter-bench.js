@@ -15,6 +15,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   let message = '';
   let note = null;
   let answer = null;
+  let misplaced = null;
   let idle = false;
   const status = element(doc, 'p', 'bench-status');
   status.setAttribute('aria-live', 'polite');
@@ -35,7 +36,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   const byId = (id) => instruments.find((item) => item.id === id);
   const nameOf = (item) => t(item.key);
   const slotName = (slot) => t(`bench.slot.${slot}`);
-  const currentHint = () => hintOf({ ready: isReady(bench, places), selected, note, answer });
+  const currentHint = () => hintOf({ ready: isReady(bench, places), selected, note, answer, misplaced });
   const hintText = () => {
     const { key, params } = currentHint();
     return t(key, { params });
@@ -77,17 +78,19 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     }
     for (const node of root.querySelectorAll('.bench-slot')) markSlot(node, byId(selected), node.dataset.slot);
     root.querySelector('.bench-hint').textContent = hintText();
+    if (status.textContent !== message) status.textContent = message;
     stage?.show(bench, litPlaces());
   }
 
   function pickForDrag(id) {
     selected = id;
-    hinted = null;
+    hinted = null; message = ''; misplaced = null;
     mark();
   }
 
   function tapTool(id) {
     const slot = slotOf(bench, id);
+    message = ''; misplaced = null;
     if (slot !== null) {
       selected = null;
       hinted = null;
@@ -114,19 +117,25 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   }
 
   function placeSelected(picked, slot, byDrag) {
-    if (!canPlace(picked, slot)) return;
+    if (!canPlace(picked, slot)) return misplace(picked);
     bench = place(bench, picked, slot);
     selected = null;
     answer = null;
+    misplaced = null;
     note = byDrag ? null : { key: 'bench.hintDrag' };
     sound.tick(0.5);
     message = t('bench.placed', { params: { slot: slotName(slot), instrument: nameOf(picked) } });
   }
 
+  function misplace(picked) {
+    misplaced = { key: 'bench.itsPlace', params: { slot: slotName(picked.slot) } };
+    message = t(misplaced.key, { params: misplaced.params });
+  }
+
   function takeOut(slot) {
     const item = byId(bench[slot]);
     bench = removeInstrument(bench, item.id);
-    answer = null;
+    answer = null; misplaced = null;
     note = { key: 'bench.hintRemoved', params: { slot: slotName(slot) } };
     message = t('bench.removed', { params: { instrument: nameOf(item) } });
   }
@@ -182,7 +191,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     restore(snapshot) {
       bench = restoreBench(snapshot?.bench, instruments);
       selected = null;
-      hinted = null; note = null; answer = null;
+      hinted = null; note = null; answer = null; misplaced = null;
       message = '';
       idle = false;
     },
