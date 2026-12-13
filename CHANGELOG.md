@@ -16,6 +16,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Fonts of the new look, served from the game itself and available offline: Newsreader for text, IBM Plex Mono (as QP Mono) for labels, Caveat for handwritten notes, under the SIL Open Font License; no screen uses them yet (#372).
 - Look: the four environments of the new look (Story, Laboratory, Measurement, Notebook) as light and dark colour sets that pass AA contrast; no screen wears them yet (#371).
 - Prototype of the historical characters on chapter 3's hypotheses screen: Hans Geiger, in an ink sketch, talks to the player as a collaborator in one exchange (a line, two answers, a reply, change answer); Rutherford's recalled words in a solid box with source and year, reconstructed lines in dashed balloons, a one-line legend; the choice changes no physics and no score and survives a reload (#370).
 - Forward in time on the history screen opens the next chapter; after chapter 11, the last, an end-of-game line replaces it and the main action leads back to the timeline (#362).

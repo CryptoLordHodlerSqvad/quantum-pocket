@@ -1,6 +1,45 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dismissBoot } from '../../src/ui/boot.js';
+import { dismissBoot, declareFonts } from '../../src/ui/boot.js';
+
+function fakeFontDoc({ withTemplate = true } = {}) {
+  const head = { appended: [] };
+  head.append = (node) => head.appended.push(node);
+  let attached = withTemplate;
+  const template = {
+    removed: 0,
+    content: { cloneNode: () => ({ clone: true }) },
+    remove() {
+      this.removed += 1;
+      attached = false;
+    },
+  };
+  const doc = {
+    head,
+    getElementById: (id) => (attached && id === 'font-faces' ? template : null),
+  };
+  return { doc, head, template };
+}
+
+test('declareFonts appends the font faces to head once and removes the template', () => {
+  const { doc, head, template } = fakeFontDoc();
+  declareFonts(doc);
+  assert.deepEqual(head.appended, [{ clone: true }]);
+  assert.equal(template.removed, 1);
+});
+
+test('declareFonts adds nothing on a second call', () => {
+  const { doc, head } = fakeFontDoc();
+  declareFonts(doc);
+  declareFonts(doc);
+  assert.equal(head.appended.length, 1);
+});
+
+test('declareFonts leaves a document without the template unchanged', () => {
+  const { doc, head } = fakeFontDoc({ withTemplate: false });
+  assert.doesNotThrow(() => declareFonts(doc));
+  assert.equal(head.appended.length, 0);
+});
 
 function fakeDoc({ withBoot = true, motion } = {}) {
   const classes = new Set();
