@@ -133,7 +133,8 @@ This repo's: `bash-3-2`, `file-size`, and the coding standards (#457): `code-sta
 coder and the reviewer on every run so code is written and judged by the same rules (a finding cites the rule), and
 `tests`, named on the `Skills:` line of a step that adds or changes a test (the unattended lead's planner adds it
 itself to a step whose `Files:` names a test, when the project has the file); `web-game-style` and `web-game-a11y` (#367), named on the `Skills:` line of a step and of the review brief
-when it touches CSS, a DOM screen, a control or an animation (the graphics work of #364); `design` goes to the architect: data
+when it touches CSS, a DOM screen, a control or an animation (the graphics work of #364), not defaults: with the two defaults they fill 11 of the 12 KB per run, and an engine
+or data step would pay for rules it cannot break; `design` goes to the architect: data
 shape first, two shapes compared, vertical steps with their test. The lead keeps them: a rule comes from the
 principles the maintainer works by or from a real failure, named by issue; it leaves once a test, a lint or `steps.sh`
 enforces it; when a review or a red step shows a mistake no rule covers, the lead adds one at the issue close.
