@@ -10,7 +10,8 @@
     "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)",
     "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only)",
     "scope_interferometer": "interferometer (#325, chapter 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; Grangier-Roger-Aspect 1986 scan and Schwindt-Kwiat-Englert arXiv quant-ph/9908072 preprint read in full on 2026-12-12, journal pages of SKE not seen; Englert 1996 abstract only; this review checked them through the reviewer's source cards, not a new reading; Poisson alpha = 1 derived, not cited; GRA pages and wording of the duality and alpha sources corrected; code review of PR #328 on 2026-12-12: interferometer.js, anticorrelation.js and their tests read against these values, no new source read)",
-    "scope_classical_rest": "Stern-Gerlach band, cloud chamber and range in air (#298, chapters 5 and 9): values and code approved on 2026-12-12 by the lead acting as physics reviewer (every value recomputed at 60 digits from CODATA 2022 by another route; Millikan 1916 p. 385 read on the Caltech scan; Anderson 1933 pp. 491-493 and Friedrich & Herschbach 2003 pp. 54 and 56 read; PSTAR dry air fetched from NIST on 2026-12-12, the 13 table rows and 6 off-grid points match; one speed for the band by decision)"
+    "scope_classical_rest": "Stern-Gerlach band, cloud chamber and range in air (#298, chapters 5 and 9): values and code approved on 2026-12-12 by the lead acting as physics reviewer (every value recomputed at 60 digits from CODATA 2022 by another route; Millikan 1916 p. 385 read on the Caltech scan; Anderson 1933 pp. 491-493 and Friedrich & Herschbach 2003 pp. 54 and 56 read; PSTAR dry air fetched from NIST on 2026-12-12, the 13 table rows and 6 off-grid points match; one speed for the band by decision)",
+    "scope_chapter5_bench": "Stern-Gerlach bench (#48, chapter 5): the unpolarised beam on the qubit engine approved on 2026-12-13 by the lead acting as physics reviewer (P(up) = cos^2(theta/2) = (1 + cos theta)/2 for a moment at polar angle theta, recomputed in closed form and on the engine at cos theta = -1, -0.5, 0, 0.5, 1; its average over cos theta uniform in [-1, 1] is 1/2 by integration; trace separations 0.14562 and 0.21513 mm recomputed as 2 * (1/2) (mu_B G / m) (L / v)^2)"
   },
   "constants": {
     "rydberg_energy": {
@@ -992,6 +993,14 @@
         "relative": 1e-9
       },
       "source": "Stern, Z. Phys. 7, 249 (1921) p. 250: precession keeps the angle; isotropic moment mu_B gives cos theta uniform, deflection uniform in [-s/2, s/2], density 1/s; one speed (Maxwell speeds densest in the middle, not modelled); 1/s at 660 m/s"
+    },
+    "unpolarised_up": {
+      "value": 0.5,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "an atom leaving the oven with its moment at a random orientation (cos theta uniform in [-1, 1], as for the classical band) and measured along the field: up with probability cos^2(theta/2) = (1 + cos theta)/2, whose average is 1/2, so the unpolarised beam splits half and half into the two traces (Sakurai, Modern Quantum Mechanics, sec. 1.1; Gerlach & Stern, Z. Phys. 9, 349 (1922): two traces, no undeflected atoms)"
     }
   },
   "cloud_chamber": {

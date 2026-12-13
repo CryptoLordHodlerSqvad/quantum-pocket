@@ -1,0 +1,19 @@
+.chart-silver .chart-point circle { fill: var(--text-2); }
+.chart-silver.developed .chart-point circle { fill: var(--text); transition: fill 1.2s ease-in; }
+:root[data-motion='reduce'] .chart-silver.developed .chart-point circle { transition: none; }
+.chart-silver .curve-hypothesis.band { stroke-width: 1; }
+#ch05-separation { margin: 4px 0; font-variant-numeric: tabular-nums; }
+#explore-box:has(.ch05-drawing) { height: auto; }
+#explore-drawing .ch05-drawing { width: 100%; max-width: 360px; height: auto; display: block; }
+.ch05-beam { stroke: var(--accent); stroke-width: 2; }
+.ch05-stop { stroke: var(--text); stroke-width: 3; }
+.ch05-magnet { fill: none; stroke: var(--text); stroke-width: 2; }
+.ch05-axis { stroke: var(--text); stroke-width: 2; }
+.ch05-oven { fill: var(--text-2); }
+.ch05-drawing text { fill: var(--text); font-size: 13px; }
+#ch05-add { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+#ch05-add-label { flex-basis: 100%; margin: 0; }
+#ch05-add button { min-height: 48px; flex: 1 1 10em; }
+#ch05-remove { min-height: 48px; width: 100%; margin: 0 0 8px; }
+#ch05-add button[aria-disabled='true'], #ch05-remove[aria-disabled='true'] { color: var(--text-2); background: var(--bg); border: 2px dashed var(--line); box-shadow: none; }
+#ch05-keep { margin: 0 0 8px; font-size: 14px; color: var(--text-2); }

@@ -81,7 +81,7 @@ Prediction form chapter by chapter. All **[physics]**.
 | 2 | Energy growing with intensity and arriving late (wave); energy growing with frequency, nothing below a threshold (Einstein); I don't know | Maximum electron energy at a given frequency, in eV |
 | 3 | No alpha beyond 90° (Thomson); some come back (central charge); I don't know | Alphas beyond 90° per million (Rutherford 8.5 on the 1913 foil; per 10 000 it would be 0.085, below one step) |
 | 4 | Continuous rainbow (classical); separate lines (Bohr); I don't know | Position of the next line, in nm |
-| 5 | Continuous smear (classical); two traces (Bohr, m = 0 excluded); I don't know | Where atoms accumulate on the plate, in mm from the centre |
+| 5 | Continuous smear (classical); two traces (Bohr, m = 0 excluded); I don't know | Distance between the outer edges of the trace at its widest point, in mm (0-0.3, steps 0.02 and 0.01, start 0.1; engine 0.15 at 660 m/s, fig. 5 of 1922: 0.20). It separates the shape, not the hypotheses |
 | 6 | Peak in the same place (classical); shifted peak (bouncing quantum); I don't know | Scattered wavelength at the chosen angle, in pm |
 | 7 | Scattering without peaks (classical); a peak at a precise angle (wave); I don't know | Peak angle, in degrees |
 | 8 | Flat ring orbit (Bohr-Sommerfeld); spherical cloud (Schrödinger); I don't know | Out of 100 position measurements in the ground state, how many fall farther than 53 pm (the Bohr radius). Bohr: none, all on the ring; Schrödinger: 68 (1 − 5e⁻²) |
@@ -152,6 +152,23 @@ Prediction form chapter by chapter. All **[physics]**.
   a0/μ from the engine up to the upper level, the jump as an arrow, labelled "Bohr model, 1913", with the orbits
   text; a third tap goes back to the ladder, another line opens its ladder. `aria-pressed` on the line buttons; one
   polite live line says what is shown. Franck and Hertz stay text: no simulation.
+- Chapter 5 (#48, lead acting as physics reviewer 13/12/2026, essential version): engine key `stern-gerlach` (the
+  registries are keyed by engine, and chapters 10 and 11 say `qubit`); no 3D on this screen. The plate is a chart: along the slit −0.6 to +0.6 mm left to right, deflection −0.15 to +0.15 mm upwards. 240 silver atoms
+  (`experiment.atoms`), one at a time with a tick: the first 10 every 300 ms, then one every 25 ms. Each atom leaves
+  the oven with a random orientation (cos θ uniform, as for the classical band) and the qubit engine measures it
+  along the field: up with probability (1 + cos θ)/2, so half and half. It lands at a random point along the slit, on
+  its trace at plus or minus half the separation: the engine's 0.146 mm at 660 m/s at the widest point, falling as
+  1 − (2x/1.1 mm)² along the 1.1 mm trace, so the two traces close at the ends like lips. The lips are a drawing of
+  fig. 5: only the widest point is computed; attraction and repulsion are drawn equal; one speed, no beam width.
+  Until the last atom the deposit is pale (`--text-2`); then the plate develops (section 5, detail 17): the points
+  darken to `--text` in 1.2 s (instant with reduced motion), "Plate developed" replaces the count line and the
+  verdict comes 1.2 s later. Bohr's prediction is the outline of the two lips, the classical one the same lens
+  filled with vertical hatching (the uniform band); the prediction mark is a dashed vertical segment at the centre,
+  from −value/2 to +value/2. After the verdict, under the chart, "Widest point: traces 0.15 mm apart" from the
+  engine. `aria-live` at the first atom of each trace and at the development, never per tick. Judge: Bohr holds when
+  no atom lies strictly between the two traces, the classical card only if some do. Gap text: the atoms, how many
+  up and down, none in between. Prediction (Screen 4): the explorer chooses between the hatched lens and the two
+  lips on the same axes; enthusiast and researcher place a mark in mm.
 - Outcome:
   - **does not hold**: the hypothesis card gets the "does not hold" stamp with the gap visible, and a hint
     arrives; back to the hypotheses (the stamped card stays), with the bench still mounted. In chapter 1, where
@@ -228,12 +245,27 @@ Prediction form chapter by chapter. All **[physics]**.
   `nearSeriesLimit` with a Balmer line within 5 nm of the engine's limit 364.71 nm (from n = 18). Cut for later: a 3D
   atom, a spectrum strip per series, line intensities.
 
+- Chapter 5 (#48, lead acting as physics reviewer 13/12/2026, essential version): 2D, a present-day experiment
+  (`view: today`). The box holds a schematic of magnets in a row, left to right: the oven, then each magnet as a box
+  with its axis drawn (vertical or horizontal) and its two output beams labelled with the engine's percentages; the
+  up (or right) beam goes on, the other ends on a stop. Under the box: "Only the up or right beam goes on to the next
+  magnet." Below: the readout of the last magnet ("Last magnet, horizontal: 50% right, 50% left"), the challenge
+  strip, an "Add a magnet" group of two 48 px buttons (Vertical magnet, Horizontal magnet) and a 48 px "Remove last
+  magnet" button; from one magnet (the vertical one of 1922, the start) to three, with the buttons `aria-disabled`
+  at the limits. The first magnet receives the unpolarised beam, half and half as an equal mixture of up and down on
+  the engine; each next magnet receives the up (or right) state of the one before and splits it on the qubit engine
+  (P = cos²(Δ/2), Δ the angle between the two axes: 1 or 1/2 here). Challenges of type `sequence` are done when the
+  row equals their magnets: z-z (all up), z-x (half), z-x-z (half down again). Cut for later: a 3D view, the tilted
+  magnet at researcher depth (P = cos²(θ/2)), atoms one at a time in explore.
+
 **Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
 - The true story in cards: who, when, the first page of the article in facsimile, what changed afterwards. The
   player's predictions beside those of the time ("You predicted X; in 19xx those who held hypothesis Y expected
   Z", with source; **every sentence from the chapter data file, none invented**).
 - The chapter's anecdotes: those found are notebook pages; those not found are silhouettes that open here with a
   tap. None stays unreachable.
+- Chapter 5 (#48): the chapter's `epilogue` (1925: Pauli, Uhlenbeck and Goudsmit; 1927, Fraser) as text with its
+  source under the heading "Epilogue", after the open problem and before the next question. Not playable.
 - At the bottom: **the problem that remained open**, which is the next chapter's question. Button: **Forward in
   time**.
 
@@ -283,6 +315,10 @@ Prediction form chapter by chapter. All **[physics]**.
   model, wrong ones too, so the bench shows what was mounted. **Ready** with all three mounted; with a wrong
   instrument (lamp, lens) Ready answers with that instrument's hint of the time in the bench hint line and the bench
   stays: no prediction and no run on an unsuitable setup. Ask and Show me on the bench come later.
+- Chapter 5 (#48, lead 13/12/2026): the same rail, three places. Source x −1.2: the silver oven with its slits;
+  sample x 0: the knife-edge magnet (a triangular pole over a grooved one) or the flat-pole magnet (two parallel flat
+  poles, wrong); detector x 1.1: the glass plate or the zinc sulphide screen (wrong). Each instrument has its own
+  model. **Ready** with all three; a wrong instrument answers with its hint of the time and the bench stays.
 
 ### One event at a time
 

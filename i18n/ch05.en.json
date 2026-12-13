@@ -126,9 +126,9 @@
   },
   "ch05.ladder.askName": "Gerlach",
   "ch05.ladder.ask": {
-    "explorer": "You need a beam of silver atoms from an oven, a magnetic field that changes a lot from point to point, and a glass where the atoms stop.",
-    "enthusiast": "The beam leaves a silver oven and passes through narrow slits. Then it runs beside a magnetic knife edge, where the field changes a lot, and condenses on a glass plate.",
-    "researcher": "A silver beam from an oven, collimated by two platinum diaphragms; a magnet with a knife-edge pole, because a strong gradient is needed; a glass plate at the end of the knife edge, on which the atoms condense."
+    "explorer": "On the glass the beam has split in two, and not one atom is left in the middle. For us it is direct proof that an atom in the field points only a few ways.",
+    "enthusiast": "After hours of beam, the silver on the glass shows two separate traces and not a single atom that went straight. We see in it direct experimental evidence of space quantization.",
+    "researcher": "The beam splits into two discrete beams, and we find no undeflected atoms. We regard this as direct experimental evidence of space quantization in the magnetic field."
   },
   "ch05.ladder.askBy": "Gerlach, 1922",
   "ch05.depthSample": {
@@ -158,5 +158,31 @@
   "ch05.explore.magnet.x": "Horizontal magnet",
   "ch05.challenge.zThenZ": "Send the up atoms into the same magnet.",
   "ch05.challenge.zThenX": "Send the up atoms into a sideways magnet.",
-  "ch05.challenge.zxz": "Go back to the vertical magnet after the sideways one."
+  "ch05.challenge.zxz": "Go back to the vertical magnet after the sideways one.",
+  "ch05.thumbX": "Along the slit",
+  "ch05.thumbY": "Deflection",
+  "ch05.axisX": "Along the slit in mm",
+  "ch05.axisY": "Deflection in mm",
+  "ch05.predict.prompt": "What will the plate show?",
+  "ch05.predict.value": "{value} mm",
+  "ch05.predict.valueText": "Outer edges {value} mm apart",
+  "ch05.ghostMark": "Your prediction: {value} mm",
+  "ch05.predictionMark": "For the width of the trace you predicted {value} mm",
+  "ch05.atoms.one": "{count} atom",
+  "ch05.atoms.other": "{count} atoms",
+  "ch05.developed": "Plate developed",
+  "ch05.phase.upper": "First atom on the upper trace",
+  "ch05.phase.lower": "First atom on the lower trace",
+  "ch05.phase.end": "Plate developed: {upper} up, {lower} down, none in between",
+  "ch05.separation": "Widest point: traces {value} mm apart",
+  "ch05.gap": {
+    "explorer": "Atoms: {count}. {upper} went up and {lower} went down: two traces, and not one atom in between.",
+    "enthusiast": "Atoms on the plate: {count}, {upper} on the upper trace and {lower} on the lower. Between the two traces, none.",
+    "researcher": "Atoms: {count}; {upper} deflected up, {lower} down, none undeflected and none in between. The classical band would have put nearly all of them between the two traces."
+  },
+  "ch05.explore.add": "Add a magnet",
+  "ch05.explore.remove": "Remove last magnet",
+  "ch05.explore.keep": "Only the up or right beam goes on to the next magnet.",
+  "ch05.explore.last.z": "Last magnet, vertical: {plus} up, {minus} down",
+  "ch05.explore.last.x": "Last magnet, horizontal: {plus} right, {minus} left"
 }
