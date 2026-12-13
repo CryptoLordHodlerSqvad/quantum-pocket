@@ -17,8 +17,8 @@ test('main.js stays within the 200 line guard', async () => {
 
 test('chapter screen wires the end case to the timeline and forwards to history', async () => {
   const source = await readFile(new URL('../../src/ui/chapter-screen.js', import.meta.url), 'utf8');
-  assert.ok(source.includes("toTimeline: forward.kind === 'end' ? exit : null"));
-  assert.ok(source.includes('markText, forward, onForward })'));
+  assert.ok(source.includes("toTimeline: forward.kind === 'open' ? null : exit"));
+  assert.ok(source.includes('markText, forward, onReplay: replay })'));
   assert.ok(source.includes("forward = { kind: 'coming' }"));
 });
 

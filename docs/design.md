@@ -519,12 +519,15 @@ the Plate style, dark in both themes (#361, #364).
   tap. None stays unreachable.
 - Chapter 5 (#48): the chapter's `epilogue` (1925: Pauli, Uhlenbeck and Goudsmit; 1927, Fraser) as text with its
   source under the heading "Epilogue", after the open problem and before the next question. Not playable.
-- At the bottom: **the problem that remained open**, which is the next chapter's question. Button: **Forward in
-  time**, by the next entry of `data/chapters/index.json` (#362):
-  - a playable chapter: the button opens it, as its timeline card does;
-  - an entry marked `coming`: the button is disabled, with "The next chapter is coming soon.";
-  - no next entry (chapter 11, the last): no button and no "coming soon", but an end-of-game line (`chapter.end`,
-    three depths), and the main action leads back to the timeline (`action.timeline`) instead of Play again.
+- At the bottom: **the problem that remained open**, which is the next chapter's question. The main action of
+  the screen follows the next entry of `data/chapters/index.json` (#362, #399):
+  - a playable chapter: the main action is **Forward in time** and opens it, as its timeline card does;
+  - an entry marked `coming`: "The next chapter is coming soon." under the question, and the main action leads back
+    to the timeline (`action.timeline`): a disabled main action would leave the player nothing to tap;
+  - no next entry (chapter 11, the last): an end-of-game line (`chapter.end`, three depths), and the main action
+    leads back to the timeline.
+  - In every case **Play again** is a secondary button on the page, after the question, never the main action
+    (#399: players tapped replay by mistake when it was the big bottom button).
 
 ## 2. The 3D bench
 

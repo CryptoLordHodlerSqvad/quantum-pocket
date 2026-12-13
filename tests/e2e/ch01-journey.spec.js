@@ -81,12 +81,12 @@ for (const depth of DEPTHS) {
     await expectStage(page, 'explore');
     await page.tap('#chapter-action');
     await expectStage(page, 'history');
-    await expect(page.locator('#chapter-action')).toHaveText(ui['action.replay']);
+    await expect(page.locator('#chapter-action')).toHaveText(ui['action.forward']);
 
     const file = test.info().outputPath(TEST_FILE);
     await exportProgress(page, file);
 
-    await page.tap('#chapter-action');
+    await page.tap('#chapter-replay');
     await expectStage(page, 'read');
     expect((await screen(page)).tried).toEqual([]);
 

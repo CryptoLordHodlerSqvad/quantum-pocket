@@ -30,7 +30,7 @@ async function replayToRead(page) {
   await expectStage(page, 'explore');
   await page.tap('#chapter-action');
   await expectStage(page, 'history');
-  await page.tap('#chapter-action');
+  await page.tap('#chapter-replay');
   await expectStage(page, 'read');
 }
 

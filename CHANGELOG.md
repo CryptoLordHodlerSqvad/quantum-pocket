@@ -11,6 +11,7 @@ major when an old save no longer loads.
 ### Changed
 
 - Bench: the "First tap" line goes away as soon as an instrument is picked, and tapping a place that does not fit the instrument in hand shows one short line with its place, in every chapter (#396).
+- How it went: the main action at the bottom now goes Forward in time to the next chapter, and Play again is the smaller button on the page; when the next chapter is not ready yet, the main action leads back to the timeline (#399).
 
 ### Added
 
