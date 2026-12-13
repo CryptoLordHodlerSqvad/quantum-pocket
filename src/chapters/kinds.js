@@ -2,8 +2,15 @@ import { kind as radiation } from './ch01.js';
 import { kind as photoelectric } from './ch02.js';
 import { kind as scattering } from './ch03.js';
 import { kind as hydrogen } from './ch04.js';
+import { kind as sternGerlach } from './ch05.js';
 
-const KINDS = Object.freeze({ radiation, photoelectric, scattering, hydrogen });
+const KINDS = Object.freeze({
+  radiation,
+  photoelectric,
+  scattering,
+  hydrogen,
+  'stern-gerlach': sternGerlach,
+});
 
 export function kindOf(chapter) {
   if (!Object.hasOwn(KINDS, chapter.engine)) {
