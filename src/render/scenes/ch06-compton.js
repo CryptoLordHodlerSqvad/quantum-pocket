@@ -30,7 +30,7 @@ function buildTube(track) {
   group.add(
     at(glass(track, bulbGeometry, COLOURS.crystal, 0.3), 0, BEAM_Y),
     at(part(track, targetGeometry, COLOURS.metal), 0.12, BEAM_Y),
-    at(part(track, new CylinderGeometry(0.02, 0.02, 0.24, 8), COPPER), 0.2, BEAM_Y + 0.16),
+    at(part(track, new CylinderGeometry(0.02, 0.02, 0.12, 8), COPPER), 0.2, BEAM_Y + 0.12),
     at(part(track, new BoxGeometry(0.04, 0.2, 0.04), COLOURS.metal), -0.16, 0.1),
     at(part(track, new BoxGeometry(0.04, 0.2, 0.04), COLOURS.metal), 0.16, 0.1),
   );

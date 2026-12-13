@@ -18,6 +18,13 @@ test('chapter 6 bench returns source, sample and detector targets with wrong-ins
   assert.match(source, /'glass-prism': prism/);
 });
 
+test('chapter 6 cooling pipe stops below the bench frame top', async () => {
+  const source = await readFile(SCENE, 'utf8');
+  assert.match(source, /new CylinderGeometry\(0\.02, 0\.02, 0\.12, 8\)/);
+  assert.match(source, /BEAM_Y \+ 0\.12/);
+  assert.doesNotMatch(source, /0\.02, 0\.02, 0\.24/);
+});
+
 test('chapter 6 bench hides the wrong-instrument models by default', async () => {
   const source = await readFile(SCENE, 'utf8');
   assert.match(source, /lamp\.visible = false/);

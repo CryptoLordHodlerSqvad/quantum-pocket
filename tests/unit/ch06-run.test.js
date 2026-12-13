@@ -149,6 +149,20 @@ test('a tap on 135 degrees replaces the chart and tells the peak of that angle',
   assert.ok(oldChart.replacedBy);
 });
 
+test('after a Compton verdict the picker follows the stamp in the view', () => {
+  const { run } = runWith('compton');
+  run.advance(10000);
+  const children = run.view().children;
+  const stamp = children.findIndex((node) => node.className.includes('chapter-stamp'));
+  assert.equal(children[stamp + 1].id, 'ch06-angles-box');
+});
+
+test('after a Thomson verdict the view has no picker', () => {
+  const { run } = runWith('thomson');
+  run.advance(10000);
+  assert.equal(findAll(run.view(), (node) => node.id === 'ch06-angles-box').length, 0);
+});
+
 test('pausing stops the clock; reset brings the angle back to 90 and the peak to null', () => {
   const { run } = runWith('compton');
   run.advance(3000);

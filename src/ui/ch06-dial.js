@@ -1,4 +1,4 @@
-import { DEG } from '../chapters/ch03.js';
+import { DEG } from '../chapters/ch06.js';
 import { svgElement } from './chart.js';
 
 const CENTRE = { x: 48, y: 48 };

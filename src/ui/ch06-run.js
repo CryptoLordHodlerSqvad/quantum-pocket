@@ -97,9 +97,8 @@ export function createScanRun({ doc, t, chapter, seed, isVisible, onDone, depth,
   function view() {
     const { chart, chosen, ghost, verdict } = run;
     if (!verdict) return natureView({ doc, t, chart, chosen, ghost, count: run.shown, decimals });
-    const result = verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth, decimals });
-    if (verdict.holds) result.append(pickerView());
-    return result;
+    const picker = verdict.holds ? pickerView() : null;
+    return verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth, decimals, picker });
   }
 
   function showCount() {

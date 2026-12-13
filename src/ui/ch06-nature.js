@@ -133,12 +133,14 @@ function gapParts({ doc, t, chapter, chosen, verdict }) {
   return [stamp, gap, hint];
 }
 
-export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth, decimals }) {
+export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth, decimals, picker = null }) {
   const view = element(doc, 'div');
   view.append(chart.element, ...legends({ doc, t, chosen, ghost, decimals }));
-  const parts = verdict.holds
-    ? holdsParts({ doc, t, chapter, depth })
-    : gapParts({ doc, t, chapter, chosen, verdict });
-  view.append(...parts);
+  if (verdict.holds) {
+    const [stamp, ...rest] = holdsParts({ doc, t, chapter, depth });
+    view.append(stamp, ...(picker ? [picker] : []), ...rest);
+  } else {
+    view.append(...gapParts({ doc, t, chapter, chosen, verdict }));
+  }
   return view;
 }

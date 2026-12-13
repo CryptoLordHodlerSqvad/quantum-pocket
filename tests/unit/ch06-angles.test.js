@@ -106,6 +106,14 @@ test('compton.css gives the angle buttons a 48 px minimum target', () => {
   assert.match(css, /\.ch06-angle \{[^}]*min-height: 48px;/);
 });
 
+test('compton.css lays the angle and target buttons out as wrapping grids without word breaks', () => {
+  const css = readFileSync(new URL('../../css/compton.css', import.meta.url), 'utf8');
+  assert.match(css, /#ch06-angles \{[^}]*grid-template-columns: repeat\(auto-fit, minmax\(/);
+  assert.match(css, /#explore-targets \{[^}]*grid-template-columns: repeat\(auto-fit, minmax\(/);
+  assert.doesNotMatch(css, /overflow-wrap: anywhere/);
+  assert.match(css, /#explore-box\.ch06-box \{ height: auto; \}/);
+});
+
 test('index.html loads compton.css right after spectrum.css', () => {
   const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   const spectrum = html.indexOf('href="./css/spectrum.css"');

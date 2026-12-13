@@ -137,6 +137,51 @@ test('verdictView that holds shows the wonder and the unshifted line, and no gap
   assert.equal(findById(view, 'chapter-gap'), null);
 });
 
+test('verdictView that holds places the picker after the stamp, or after it only when given', () => {
+  const doc = fakeDocument();
+  const chart = spectrumChart({ doc, t, chapter, chosen: compton, ghost: null });
+  const picker = fakeElement('div');
+  picker.id = 'ch06-angles-box';
+  const options = {
+    doc,
+    t,
+    chapter,
+    chart,
+    chosen: compton,
+    ghost: null,
+    verdict: { holds: true, peak: 73.2, shift: 2.4, lambda0: 70.8 },
+    depth: () => 'explorer',
+    decimals: 1,
+  };
+  const withPicker = verdictView({ ...options, picker }).children;
+  const stamp = withPicker.findIndex((node) => node.className === 'chapter-stamp holds');
+  assert.equal(withPicker[stamp + 1], picker);
+  assert.equal(withPicker[stamp + 2].textContent, 'ch06.wonder{}');
+  const without = verdictView(options).children;
+  const bare = without.findIndex((node) => node.className === 'chapter-stamp holds');
+  assert.equal(without[bare + 1].textContent, 'ch06.wonder{}');
+});
+
+test('verdictView that does not hold leaves a given picker out of the view', () => {
+  const doc = fakeDocument();
+  const chart = spectrumChart({ doc, t, chapter, chosen: thomson, ghost: null });
+  const picker = fakeElement('div');
+  picker.id = 'ch06-angles-box';
+  const view = verdictView({
+    doc,
+    t,
+    chapter,
+    chart,
+    chosen: thomson,
+    ghost: null,
+    verdict: { holds: false, peak: 73.2, shift: 2.4, lambda0: 70.8 },
+    depth: () => 'explorer',
+    decimals: 1,
+    picker,
+  });
+  assert.equal(findById(view, 'ch06-angles-box'), null);
+});
+
 test('scanChart adds all 41 readings at once', () => {
   const chart = scanChart({
     doc: fakeDocument(),

@@ -1,5 +1,5 @@
-#ch06-angles { display: flex; gap: 8px; margin: 8px 0; }
-.ch06-angle { flex: 1; min-height: 48px; min-width: 48px; }
+#ch06-angles { display: grid; grid-template-columns: repeat(auto-fit, minmax(4em, 1fr)); gap: 8px; margin: 8px 0; }
+.ch06-angle { min-height: 48px; min-width: 48px; }
 .ch06-angle[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
 #ch06-shift { font-variant-numeric: tabular-nums; }
 .ch06-readout { display: flex; align-items: center; gap: 8px; min-height: 56px; }
@@ -12,7 +12,8 @@
 .ch06-block { fill: var(--text); }
 .ch06-arm { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
 .ch06-head { fill: var(--accent); }
-#explore-box .chart-explore { display: block; width: 100%; height: 100%; }
-#explore-targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-#explore-targets button { flex: 1 1 30%; min-height: 48px; overflow-wrap: anywhere; }
+#explore-box.ch06-box { height: auto; }
+#explore-box .chart-explore { display: block; width: 100%; height: auto; }
+#explore-targets { display: grid; grid-template-columns: repeat(auto-fit, minmax(6em, 1fr)); gap: 8px; margin: 8px 0; }
+#explore-targets button { min-height: 48px; }
 #explore-targets button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
