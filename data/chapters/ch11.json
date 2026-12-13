@@ -83,7 +83,7 @@
       "note": "Bohr 1949, twenty-two years later: «Einstein suggested that a control of the momentum transfer would permit a closer analysis of the phenomenon and, in particular, to decide through which of the two slits the electron had passed before arriving at the plate». Recalled by Bohr: the momentum is the one given to the FIRST diaphragm (single slit) before the two slits, not to the plate. Bacciagaluppi & Valentini, Quantum Theory at the Crossroads (2009), ch. 12 publisher summary: «no record of any such debate appears in the published proceedings». Page of the passage not checked (text read on marxists.org). Bohr is NOT the losing card: his either/or is about complete path knowledge, where V = 0 is right"
     },
     {
-      "id": "wootters-zurek",
+      "id": "woottersZurek",
       "key": "ch11.hypothesis.woottersZurek",
       "person": "William Wootters, Wojciech Zurek",
       "year": 1979,
@@ -105,7 +105,7 @@
       {
         "id": "shrinks",
         "key": "ch11.choice.shrinks",
-        "hypothesis": "wootters-zurek"
+        "hypothesis": "woottersZurek"
       },
       {
         "id": "unknown",
@@ -399,9 +399,9 @@
       "grade": "told"
     },
     {
-      "id": "wootters-zurek",
+      "id": "woottersZurek",
       "key": "ch11.then.woottersZurek",
-      "hypothesis": "wootters-zurek",
+      "hypothesis": "woottersZurek",
       "source": "Wootters & Zurek, Phys. Rev. D 19, 473-484 (1979)",
       "grade": "documented"
     }
