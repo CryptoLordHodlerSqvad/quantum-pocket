@@ -111,6 +111,13 @@ test('index.html declares exactly nine font faces with swap and existing files',
   assert.deepEqual(new Set(targets), new Set(FONT_FILES.map(relative)));
 });
 
+test('index.html keeps every font face inside the inert font-faces template', () => {
+  const template = html.match(/<template id="font-faces">([\s\S]*?)<\/template>/);
+  assert.ok(template, 'missing template#font-faces');
+  assert.equal((template[1].match(/@font-face/g) ?? []).length, FONT_FACE_COUNT);
+  assert.equal(html.replace(template[0], '').includes('@font-face'), false);
+});
+
 test('index.html has no external font, import or font preload', () => {
   for (const banned of ['fonts.googleapis', 'http', '@import']) assert.equal(html.includes(banned), false, banned);
   const preloads = html.match(/<link[^>]*rel=["']preload["'][^>]*>/g) ?? [];

@@ -61,6 +61,18 @@ test('the loading state shows before the game runs and goes away after', async (
   expectNoConsoleErrors(errors);
 });
 
+test('the font faces are declared once the game runs', async ({ page }) => {
+  const release = await holdModules(page);
+  await openHeld(page);
+  await expect(page.locator('#font-faces')).toHaveCount(1);
+
+  release();
+  await expect(page.locator('#chapter-entry')).toBeVisible({ timeout: 30000 });
+  await expect(page.locator('#font-faces')).toHaveCount(0);
+  const families = await page.evaluate(() => [...document.fonts].map((face) => face.family));
+  expect(families.some((family) => family.includes('Newsreader'))).toBe(true);
+});
+
 test('with reduced motion the indicator does not animate and leaves at once', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const release = await holdModules(page);
