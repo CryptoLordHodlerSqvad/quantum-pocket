@@ -60,7 +60,7 @@ issue instead. Text, data, YAML and docs belong to the lead.
    in parallel and be rebased in after (exclude a symlinked `node_modules` in `.git/info/exclude`).
 8. **Check it live.** Green is not done. See [Live check](#live-check).
 9. **Pull request** to `dev`, closing the issue, with a line under `Unreleased` in `CHANGELOG.md` for anything a
-   player sees. Open it as a draft as soon as the branch is pushed so the `full` CI job runs while you check, and
+   player sees. Open it as a draft as soon as the branch is pushed so the CI `e2e` jobs run while you check, and
    mark it ready when your own check is over.
 10. **Review and security** on the final commit. See [Review and security](#review-and-security).
 11. **Fix steps** for the findings you keep (a new task folder), then pack and run both passes again: any new
@@ -106,7 +106,7 @@ After each UI step and before the pull request:
 - Build first (`node scripts/build.mjs dist`), then run the e2e files the change touches on **both** WebKit and
   Chromium (`npx playwright test <files>`); the layout ones fail first on the iPhone 13 profile (664 px high).
   When behaviour changes, `grep` the changed state in all of `tests/e2e`, or run the full suite: locally it takes
-  hours on a small machine, so the CI `full` job is usually the proof.
+  hours on a small machine, so the CI `e2e` jobs are usually the proof.
 - A throwaway Playwright script (copied into the worktree, run, removed at once: the coder sees stray files) that
   plays the screen with taps, prints the state and takes screenshots of **every screen touched, with panels and
   sheets open**, on both phone profiles, both languages, light and dark. Look at each one. Chromium needs the
@@ -202,6 +202,8 @@ hold a merge: they become issues. A playable chapter now beats a polished one la
 - e2e under local load fail on timing (`expectStaticFrame` on the bench, double tap, 30 s webServer timeouts with
   load above 4). Before blaming the branch, run the same test alone and on `dev` with the same load. In CI, a job
   `cancelled` with exit 143 and no red test was stopped from outside: `gh run rerun --failed`, then the gate.
+- The CI suite runs as eight `e2e` jobs (project and shard) and the `full` job that needs them. A flaky leg, like
+  the webkit-it axe contrast of #282, is rerun alone with `gh run rerun <run> --failed`; the others keep their result.
 - Stale test servers on ports 4173 and 4174 make Playwright fail with `EADDRINUSE`: stop them by port. A copied
   Playwright config on other ports needs `node scripts/build.mjs dist` first. `pkill -f <pattern>` can kill your
   own shell: use `fuser -k <port>/tcp`.
