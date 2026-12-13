@@ -6,6 +6,7 @@ import { moreButton } from './more.js';
 import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
+import { outcomeLine } from './outcome-line.js';
 
 const X_TICK = 50;
 
@@ -113,9 +114,10 @@ function gapParts({ doc, t, chapter, chosen, verdict }) {
 export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth, decimals }) {
   const view = element(doc, 'div');
   view.append(chart.element, ...legends({ doc, t, chosen, ghost, decimals }));
-  const parts = verdict.holds
+  const line = outcomeLine({ doc, t, chapter, outcome: verdict.outcome });
+  const [stamp, ...rest] = verdict.holds
     ? holdsParts({ doc, t, chapter, depth })
     : gapParts({ doc, t, chapter, chosen, verdict });
-  view.append(...parts);
+  view.append(stamp, ...(line ? [line] : []), ...rest);
   return view;
 }

@@ -1,4 +1,5 @@
-import { judge, atomTimes, points, SLOW_ATOMS, DEVELOP_MS } from '../chapters/ch05.js';
+import { answer, judge, atomTimes, points, SLOW_ATOMS, DEVELOP_MS } from '../chapters/ch05.js';
+import { outcomeOf } from '../chapters/outcome.js';
 import { createFrameLoop } from './chapter-clock.js';
 import { roundTo } from './chapter-views.js';
 import { plateChart, natureView, verdictView } from './ch05-nature.js';
@@ -108,7 +109,18 @@ export function createSilverRun({ doc, t, chapter, seed, isVisible, onDone, dept
 
   function finish() {
     const { holds, worst } = judge(chapter, run.atoms, run.chosen.formula);
-    run.verdict = { holds, count: worst.count, upper: worst.upper, lower: worst.lower };
+    run.verdict = {
+      holds,
+      count: worst.count,
+      upper: worst.upper,
+      lower: worst.lower,
+      outcome: outcomeOf({
+        chapter,
+        ghost: run.ghost,
+        answer: answer(chapter, run.atoms),
+        holdsFor: (h) => judge(chapter, run.atoms, h.formula).holds,
+      }),
+    };
     if (holds) setTimeout(() => sound.chime(), CHIME_DELAY);
     else sound.thud();
     onDone(run.verdict);

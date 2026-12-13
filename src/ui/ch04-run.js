@@ -1,4 +1,5 @@
-import { judge, photonTimes, points, SLOW_PHOTONS, VERDICT_MS } from '../chapters/ch04.js';
+import { answer, judge, photonTimes, points, SLOW_PHOTONS, VERDICT_MS } from '../chapters/ch04.js';
+import { outcomeOf } from '../chapters/outcome.js';
 import { createFrameLoop } from './chapter-clock.js';
 import { roundTo } from './chapter-views.js';
 import { formatTimes } from './predict-axis.js';
@@ -119,7 +120,17 @@ export function createSpectrumRun({ doc, t, chapter, visible, seed, isVisible, o
 
   function finish() {
     const { holds, worst } = judge(chapter, run.photons, run.chosen.formula);
-    run.verdict = { holds, count: worst.count, lines: worst.lines };
+    run.verdict = {
+      holds,
+      count: worst.count,
+      lines: worst.lines,
+      outcome: outcomeOf({
+        chapter,
+        ghost: run.ghost,
+        answer: answer(chapter, run.photons),
+        holdsFor: (h) => judge(chapter, run.photons, h.formula).holds,
+      }),
+    };
     if (holds) setTimeout(() => sound.chime(), CHIME_DELAY);
     else sound.thud();
     onDone(run.verdict);

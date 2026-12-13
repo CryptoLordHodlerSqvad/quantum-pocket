@@ -122,7 +122,7 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
     separationLine(doc, t, chapter),
   );
   const parts = verdict.holds
-    ? holdsParts({ doc, t, chapter, depth })
+    ? holdsParts({ doc, t, chapter, depth, outcome: verdict.outcome })
     : gapParts({
         doc,
         t,
@@ -131,6 +131,7 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
         gap: t('ch05.gap', {
           params: { count: verdict.count, upper: verdict.upper, lower: verdict.lower },
         }),
+        outcome: verdict.outcome,
       });
   view.append(...parts);
   return view;
