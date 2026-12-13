@@ -54,31 +54,14 @@ export function rangeInput(doc, axis, step, current) {
   return range;
 }
 
-export function createAxisPredict({ doc, t, chapter, depth, onPick }) {
-  const axis = chapter.prediction.axis;
-  const step = stepFor(axis, depth);
-  const lang = doc.documentElement.lang;
-  const reference = Math.round(celsius(chapter.experiment.reference));
-  const temperature = Math.round(celsius(axis.temperature));
-  const room = Math.round(celsius(chapter.experiment.thermopile));
+export function markControls({ doc, t, chapter, axis, step, onPick, show }) {
   let current = axis.start;
-
-  const view = element(doc, 'div', 'predict-axis');
-  const question = element(doc, 'p', 'predict-question');
-  question.textContent = t(axis.key, { depth, params: { reference, temperature, room } });
-  const chart = bars(doc, t, axis, reference, temperature);
-  const readout = element(doc, 'p', 'predict-value');
   const range = rangeInput(doc, axis, step, current);
 
   const set = (value) => {
     current = snapValue(axis, step, value);
-    const formatted = formatTimes(lang, current, GUESS_DECIMALS);
-    chart.guessFill.style.height = `${(100 * current) / axis.max}%`;
-    readout.textContent = t('predict.times', { params: { value: formatted } });
     range.value = String(current);
-    const valueText = t('predict.valueText', { params: { value: formatted, reference } });
-    range.setAttribute('aria-valuetext', valueText);
-    range.setAttribute('aria-label', valueText);
+    show(current, range);
   };
 
   const less = button(doc, '−', () => set(current - step));
@@ -100,6 +83,33 @@ export function createAxisPredict({ doc, t, chapter, depth, onPick }) {
   unknown.className = 'more';
 
   set(axis.start);
-  view.append(question, chart.node, readout, row, lock, unknown);
-  return { element: view, value: () => current };
+  return { nodes: [row, lock, unknown], value: () => current };
+}
+
+export function createAxisPredict({ doc, t, chapter, depth, onPick }) {
+  const axis = chapter.prediction.axis;
+  const step = stepFor(axis, depth);
+  const lang = doc.documentElement.lang;
+  const reference = Math.round(celsius(chapter.experiment.reference));
+  const temperature = Math.round(celsius(axis.temperature));
+  const room = Math.round(celsius(chapter.experiment.thermopile));
+
+  const view = element(doc, 'div', 'predict-axis');
+  const question = element(doc, 'p', 'predict-question');
+  question.textContent = t(axis.key, { depth, params: { reference, temperature, room } });
+  const chart = bars(doc, t, axis, reference, temperature);
+  const readout = element(doc, 'p', 'predict-value');
+
+  const show = (current, range) => {
+    const formatted = formatTimes(lang, current, GUESS_DECIMALS);
+    chart.guessFill.style.height = `${(100 * current) / axis.max}%`;
+    readout.textContent = t('predict.times', { params: { value: formatted } });
+    const valueText = t('predict.valueText', { params: { value: formatted, reference } });
+    range.setAttribute('aria-valuetext', valueText);
+    range.setAttribute('aria-label', valueText);
+  };
+
+  const controls = markControls({ doc, t, chapter, axis, step, onPick, show });
+  view.append(question, chart.node, readout, ...controls.nodes);
+  return { element: view, value: controls.value };
 }
