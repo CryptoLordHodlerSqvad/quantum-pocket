@@ -49,7 +49,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
   const details = createDetails({ doc, sound, win: doc.defaultView });
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict };
-  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay };
+  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => bench.answerUnsuitable() || goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay };
 
   function pushEntry(state) {
     push(state);

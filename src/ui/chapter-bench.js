@@ -1,6 +1,6 @@
 import { element } from './chapter-views.js';
 import { railSlots, canPlace, openPlaces, place, removeInstrument, slotOf, isReady, restoreBench } from '../game/bench.js';
-import { fittingInstrument, hintOf } from '../game/bench-hint.js';
+import { fittingInstrument, hintOf, unsuitableHint } from '../game/bench-hint.js';
 import { createBenchStage } from './bench-stage.js';
 import { attachDrawerDrag } from './bench-drag-view.js';
 import { markSlot, markIdle, railView, drawerView } from './bench-parts.js';
@@ -14,6 +14,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   let hinted = null;
   let message = '';
   let note = null;
+  let answer = null;
   let idle = false;
   const status = element(doc, 'p', 'bench-status');
   status.setAttribute('aria-live', 'polite');
@@ -34,7 +35,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   const byId = (id) => instruments.find((item) => item.id === id);
   const nameOf = (item) => t(item.key);
   const slotName = (slot) => t(`bench.slot.${slot}`);
-  const currentHint = () => hintOf({ ready: isReady(bench, places), selected, note });
+  const currentHint = () => hintOf({ ready: isReady(bench, places), selected, note, answer });
   const hintText = () => {
     const { key, params } = currentHint();
     return t(key, { params });
@@ -116,6 +117,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     if (!canPlace(picked, slot)) return;
     bench = place(bench, picked, slot);
     selected = null;
+    answer = null;
     note = byDrag ? null : { key: 'bench.hintDrag' };
     sound.tick(0.5);
     message = t('bench.placed', { params: { slot: slotName(slot), instrument: nameOf(picked) } });
@@ -124,6 +126,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   function takeOut(slot) {
     const item = byId(bench[slot]);
     bench = removeInstrument(bench, item.id);
+    answer = null;
     note = { key: 'bench.hintRemoved', params: { slot: slotName(slot) } };
     message = t('bench.removed', { params: { instrument: nameOf(item) } });
   }
@@ -152,6 +155,14 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     ready() {
       return isReady(bench, places);
     },
+    answerUnsuitable() {
+      answer = unsuitableHint(bench, instruments, places);
+      if (answer) {
+        message = t(answer.key);
+        draw();
+      }
+      return answer !== null;
+    },
     leave() {
       detachDrag?.();
       detachDrag = null;
@@ -171,7 +182,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     restore(snapshot) {
       bench = restoreBench(snapshot?.bench, instruments);
       selected = null;
-      hinted = null; note = null;
+      hinted = null; note = null; answer = null;
       message = '';
       idle = false;
     },
