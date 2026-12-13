@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Chapter 4 playable, essential version: bench with hydrogen tube, grating and plate camera (an incandescent lamp or a simple lens answers with its hint of the time); nature as 60 photons on a plate from 380 to 700 nm, all on the Balmer lines of the engine, four visible and three in the near ultraviolet; prediction of the fourth line in nm; a tap on a line shows the level ladder, a second tap the orbits labelled "Bohr model, 1913"; explore of the jumps between levels with three challenges; Franck and Hertz as text only (#44).
 - Chapter 2 playable, essential version: bench with mercury lamp, lithium tube and collector; nature light after light (red and green at full intensity give no electrons, very faint violet frees them at once at Poisson instants), maximum energy against frequency with Einstein's line from the threshold; prediction in eV; explore with Millikan's line for lithium and sodium and two challenges. The chapter screen picks its physics by engine, and the save keeps every chapter (#42).
 - Classical engines for chapters 3 and 4: Rutherford single scattering (collision diameter, fraction beyond an angle, 1/sin⁴ per solid angle, sampled deflections), Thomson compound scattering in logarithms, Bohr orbits and the classical spiral fall (#14).
 - Classical engines for chapters 5 and 9: the Stern-Gerlach trace separation and the classical uniform band at one speed, the cloud-chamber track r = p/eB with relativistic momentum, and the proton range in air from the NIST PSTAR table (#298).
