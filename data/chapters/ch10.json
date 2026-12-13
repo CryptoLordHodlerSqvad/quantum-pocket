@@ -384,7 +384,7 @@
         "type": "sBeyond",
         "threshold": 2.8,
         "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
-        "note": "done when |S| >= 2.8: with steps of 7.5 deg only b - a = 22.5 or 112.5 (|S| = 2 sqrt 2 = 2.83, the quantum maximum); the next values are 2.73. Aspect measured 2.697 ± 0.015 at the optimal angles: real polarizers and detectors stay below the ideal",
+        "note": "done when |S| > 2.8: with steps of 7.5 deg only b - a = 22.5 or 112.5 (|S| = 2 sqrt 2 = 2.83, the quantum maximum); the next values are 2.73. Aspect measured 2.697 ± 0.015 at the optimal angles: real polarizers and detectors stay below the ideal",
         "grade": "documented"
       }
     ]

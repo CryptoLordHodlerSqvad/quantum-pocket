@@ -419,7 +419,7 @@ Prediction form chapter by chapter. All **[physics]**.
   7.5° (start 0° and 67.5°: S = 0); below the fold the gauge caption, the explanation and the challenge list.
   Challenges: `correlation` done when the same result comes in every pair at a and b (b = a); `singleSide` when
   exactly one side has left its start angle (both still pass one half); `sBeyond` 2 when |S| > 2 (b − a strictly
-  between 0° and 45°, or between 90° and 135°); `sBeyond` 2.8 when |S| ≥ 2.8 (only b − a = 22.5° or 112.5°, |S| =
+  between 0° and 45°, or between 90° and 135°); `sBeyond` 2.8 when |S| > 2.8 (only b − a = 22.5° or 112.5°, |S| =
   2.83; the neighbouring steps give 2.73). None is done at the start. Cut for later: four free settings, a sampled
   estimate in explore, the local (gloves) model's correlation as a comparison, the December 1982 switches.
 
