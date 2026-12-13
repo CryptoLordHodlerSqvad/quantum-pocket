@@ -56,7 +56,20 @@ for f in $tmp/*.ttf; do
 done
 ```
 
-Then move each woff2 into its family's folder.
+Then move each woff2 into its family's folder. SHA-256 of the committed files (`sha256sum -c` from this folder):
+
+```
+f07131a6af81073bdbe3479ee677d0e4274a4faa82b1325bd483e6f83c60af07  caveat-2.000/caveat-500.woff2
+63ef995da6d6bdc9a53242d037c71338d78981ee2cecf190c1bf4134fe7ad092  caveat-2.000/caveat-600.woff2
+3c70d32b1fe0e80405f62355b131f2e38d04e2e1fc26aa939ffd5482e2fac2d0  ibm-plex-mono-2.3/ibm-plex-mono-500.woff2
+9781e36b0f795189ce694d25e4476b827293f8e177d4b435fcafff860b2a2af5  ibm-plex-mono-2.3/ibm-plex-mono-600.woff2
+d451371a6a30ef4a16f52697184b2dcb230b928f1eca3b382377c645aa66de0b  newsreader-1.003/newsreader-400.woff2
+20b21caca038577e9f1d6750152adb20796f1ae6d423c2646e0423dab79e1cf0  newsreader-1.003/newsreader-600.woff2
+0e2a7b62512d2a64beb5ba748726d31996274289139d5a6d7d4cd678d8ab2d8c  newsreader-1.003/newsreader-italic-400.woff2
+1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b  caveat-2.000/OFL.txt
+7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da  ibm-plex-mono-2.3/OFL.txt
+fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8  newsreader-1.003/OFL.txt
+```
 
 IBM Plex Mono carries the Reserved Font Name "Plex" (see its `OFL.txt`): under OFL condition 3 a subset is a
 Modified Version and may not use that name, so the step above renames the family in the font's name table to
