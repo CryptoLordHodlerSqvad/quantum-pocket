@@ -19,7 +19,7 @@ import { seedFrom } from './state/seed.js';
 import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
 import { createChapterScreen } from './ui/chapter-screen.js';
-import { loadRegistry, mergeDictionaries } from './chapters/registry.js';
+import { forwardOf, loadRegistry, mergeDictionaries } from './chapters/registry.js';
 import { knownNotebook } from './game/notebook.js';
 import { tryCreateRenderer } from './render/renderer.js';
 
@@ -73,6 +73,8 @@ async function start() {
       visible,
       colours,
       names,
+      forward: forwardOf(registry, CHAPTER),
+      onForward: (id) => reopenChapter(id),
       onChange: save,
       stage3d: gl && { canvas: shell.canvas, scene: gl.scene, camera: gl.camera, requestRender: gl.requestRender, reducedMotion: () => motion.reduced() },
     }),
@@ -107,7 +109,7 @@ async function start() {
     openQubit: () => openScreen('qubit'),
     openLab: () => openScreen('lab'),
   });
-  let current = null, reopening = false, held = false;
+  let current = null, reopening = false, held = false, reopenTarget;
   function save() {
     if (current !== 'chapter' || held) return;
     const snapshot = screens.chapter.snapshot();
@@ -131,7 +133,7 @@ async function start() {
     reopenChapter();
   }
 
-  function reopenChapter() { reopening = true; screens.chapter.exit(); }
+  function reopenChapter(chapter) { reopening = true; reopenTarget = chapter; screens.chapter.exit(); }
   function switchChapter(id) { route.replace({ screen: 'shell', resume: 'chapter', chapter: id }); location.reload(); }
   function replaceProgress(next) { if (held) return true; const merged = withChapter(progress, next.chapter, next.snapshot, next.notebook); if (!saveProgress(storage, next.chapter, next.snapshot, next.notebook, merged.others)) return false; held = true; reopenChapter(); return true; }
 
@@ -150,7 +152,7 @@ async function start() {
   }
 
   function onState(state) {
-    if (!screens[state.screen] && reopening) { route.replace({ screen: 'shell', resume: 'chapter' }); return location.reload(); }
+    if (!screens[state.screen] && reopening) { route.replace({ screen: 'shell', resume: 'chapter', chapter: reopenTarget }); return location.reload(); }
     if (!screens[state.screen]) return showShell();
     if (state.screen === current) return screens[current].navigate?.(state);
     openScreen(state.screen, state.screen === 'chapter' ? savedChapter() : null, false);
