@@ -3,6 +3,7 @@ import { kind as photoelectric } from './ch02.js';
 import { kind as scattering } from './ch03.js';
 import { kind as hydrogen } from './ch04.js';
 import { kind as sternGerlach } from './ch05.js';
+import { kind as waves } from './ch07.js';
 
 const KINDS = Object.freeze({
   radiation,
@@ -10,6 +11,7 @@ const KINDS = Object.freeze({
   scattering,
   hydrogen,
   'stern-gerlach': sternGerlach,
+  waves,
 });
 
 export function kindOf(chapter) {
