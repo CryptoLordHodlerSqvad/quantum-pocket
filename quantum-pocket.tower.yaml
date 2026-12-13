@@ -133,6 +133,7 @@ layers:
           - { path: src/ui/ch04-ladder.js, optional: true }
           - { path: src/ui/ch05-run.js, optional: true }
           - { path: src/ui/ch05-nature.js, optional: true }
+          - { path: src/ui/verdict-parts.js, optional: true }
           - { path: css/stern-gerlach.css, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
       - id: tipo-capitolo
