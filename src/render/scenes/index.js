@@ -1,7 +1,12 @@
 import { blackbodyBench } from './ch01-blackbody.js';
 import { photoelectricBench } from './ch02-photoelectric.js';
+import { spectrumBench } from './ch04-spectrum.js';
 
-const BENCH_MODELS = Object.freeze({ radiation: blackbodyBench, photoelectric: photoelectricBench });
+const BENCH_MODELS = Object.freeze({
+  radiation: blackbodyBench,
+  photoelectric: photoelectricBench,
+  hydrogen: spectrumBench,
+});
 
 export function benchModelsFor(engine) {
   if (!Object.hasOwn(BENCH_MODELS, engine)) throw new RangeError(`no bench models for engine ${engine}`);
