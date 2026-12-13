@@ -105,6 +105,7 @@ layers:
           - { path: src/ui/chapter-history.js, optional: true }
           - { path: src/state/progress.js, optional: true }
           - { path: src/ui/ch03-predict.js, optional: true }
+          - { path: src/ui/value-predict.js, optional: true }
           - { path: data/chapters/ch01.json, optional: true }
       - id: esito
         type: decision
@@ -121,6 +122,7 @@ layers:
           - { path: src/ui/ch03-run.js, optional: true }
           - { path: src/ui/ch03-nature.js, optional: true }
           - { path: src/ui/ch03-tracks.js, optional: true }
+          - { path: css/scatter.css, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
       - id: tipo-capitolo
         type: tool
@@ -165,6 +167,7 @@ layers:
           - { path: data/physics/blackbody-colors.json, optional: true }
           - { path: src/chapters/ch03-explore.js, optional: true }
           - { path: src/ui/ch03-explore.js, optional: true }
+          - { path: src/ui/ch03-explore-parts.js, optional: true }
       - id: storia-vera
         type: output
         label: Com'è andata
