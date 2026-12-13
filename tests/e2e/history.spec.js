@@ -38,7 +38,7 @@ test('history shows the prediction, the open problem and the next question', asy
   await expect(page.locator('#chapter-your-prediction')).toContainText(texts['ch01.choice.line']);
   await expect(page.locator('.chapter-then-item')).toHaveCount(2);
   await expect(page.locator('#chapter-next')).toHaveText(texts['ch01.nextQuestion']);
-  await expect(page.locator('#chapter-forward')).toBeDisabled();
+  await expect(page.locator('#chapter-forward')).toBeEnabled();
   await expect(page.locator('.chapter-history')).toHaveCount(3);
   await expect(page.locator('.chapter-anecdote')).toHaveCount(0);
   await expectNoAxeViolations(page);

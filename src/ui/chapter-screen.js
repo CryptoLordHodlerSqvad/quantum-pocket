@@ -15,7 +15,7 @@ import { createDetails } from './details/details.js';
 
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {}, stamp() {} };
 
-export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d, names }) {
+export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d, names, forward = { kind: 'coming' }, onForward }) {
   const { createRun, createExplore, createPredict, markText } = uiFor(chapter);
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
@@ -49,7 +49,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
   const details = createDetails({ doc, sound, win: doc.defaultView });
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict };
-  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => bench.answerUnsuitable() || goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay };
+  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => bench.answerUnsuitable() || goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay, toTimeline: forward.kind === 'end' ? exit : null };
 
   function pushEntry(state) {
     push(state);
@@ -129,7 +129,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
     if (stage === 'predict') return predictView(context);
     if (stage === 'nature' || stage === 'verdict') return run.view();
     if (stage === 'explore') return explore.view();
-    return historyView({ doc, t, chapter, prediction, depth, markText });
+    return historyView({ doc, t, chapter, prediction, depth, markText, forward, onForward });
   }
 
   function updateMain() {

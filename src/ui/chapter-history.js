@@ -18,11 +18,13 @@ export function chapterMark(t, chapter, value, lang) {
   return t(`${chapter.id}.predictionMark`, { params: { value: formatTimes(lang, value, GUESS_DECIMALS) } });
 }
 
-export function historyView({ doc, t, chapter, prediction, depth, markText }) {
+const COMING = Object.freeze({ kind: 'coming' });
+
+export function historyView({ doc, t, chapter, prediction, depth, markText, forward = COMING, onForward = () => {} }) {
   const view = element(doc, 'div');
   view.append(thenSection(doc, t, chapter, prediction, markText));
   view.append(...chapter.history.map((item) => sourcedEntry(doc, t, 'chapter-history', item)));
-  view.append(openSection(doc, t, chapter, depth));
+  view.append(openSection(doc, t, chapter, depth, forward, onForward));
   return view;
 }
 
@@ -50,7 +52,7 @@ function predictionMarkNote(doc, t, chapter, prediction, markText) {
   return node;
 }
 
-function openSection(doc, t, chapter, depth) {
+function openSection(doc, t, chapter, depth, forward, onForward) {
   const section = element(doc, 'section', null, 'chapter-open');
   const heading = element(doc, 'h2');
   heading.textContent = t('chapter.openProblem');
@@ -61,14 +63,27 @@ function openSection(doc, t, chapter, depth) {
   if (chapter.openProblem.translation) item.append(note(doc, t('chapter.translated')));
   const next = element(doc, 'h3', 'chapter-next');
   next.textContent = t(chapter.nextQuestion.key);
-  const forward = element(doc, 'button', 'chapter-forward');
-  forward.type = 'button';
-  forward.disabled = true;
-  forward.textContent = t('action.forward');
-  const soon = element(doc, 'p');
-  soon.textContent = t('chapter.comingSoon');
-  section.append(heading, item, ...epilogueParts(doc, t, chapter, depth), next, forward, soon);
+  section.append(heading, item, ...epilogueParts(doc, t, chapter, depth), next, ...forwardParts(doc, t, forward, onForward));
   return section;
+}
+
+function forwardParts(doc, t, forward, onForward) {
+  if (forward.kind === 'end') {
+    const end = element(doc, 'p', 'chapter-end');
+    end.textContent = t('chapter.end');
+    return [end];
+  }
+  const button = element(doc, 'button', 'chapter-forward');
+  button.type = 'button';
+  button.textContent = t('action.forward');
+  if (forward.kind === 'coming') {
+    button.disabled = true;
+    const soon = element(doc, 'p');
+    soon.textContent = t('chapter.comingSoon');
+    return [button, soon];
+  }
+  button.addEventListener('click', () => onForward(forward.id));
+  return [button];
 }
 
 function epilogueParts(doc, t, chapter, depth) {

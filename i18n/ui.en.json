@@ -98,6 +98,12 @@
   "action.forward": "Forward in time",
   "action.replay": "Play again",
   "chapter.comingSoon": "The next chapter is coming soon.",
+  "action.timeline": "Back to timeline",
+  "chapter.end": {
+    "explorer": "This was the last chapter: the journey ends here. Every chapter stays on the timeline, to play again.",
+    "enthusiast": "This was the last chapter: the journey through the experiments ends here. Every chapter stays on the timeline, to play again or at another depth.",
+    "researcher": "This was the last chapter: the journey ends with the question above, still open. Every chapter stays on the timeline, to play again at another depth or with other hypotheses."
+  },
   "settings.sound": "Sound",
   "settings.title": "Settings",
   "settings.motion": "Reduce motion",
