@@ -3,6 +3,10 @@ import { uniform } from '../engine/rng.js';
 
 export const PLATE_TOP = 1.2;
 export const LINE_TOLERANCE_NM = 1e-9;
+export const SLOW_PHOTONS = 10;
+export const SLOW_MS = 300;
+export const FAST_MS = 100;
+export const VERDICT_MS = 700;
 
 export function plateLines(chapter) {
   const { series, plate } = chapter.experiment;
@@ -58,6 +62,14 @@ export function judge(chapter, measured, formula) {
       between,
     },
   };
+}
+
+export function photonTimes(count) {
+  return Array.from({ length: count }, (_, i) =>
+    i < SLOW_PHOTONS
+      ? (i + 1) * SLOW_MS
+      : SLOW_PHOTONS * SLOW_MS + (i + 1 - SLOW_PHOTONS) * FAST_MS,
+  );
 }
 
 export function total(chapter) {
