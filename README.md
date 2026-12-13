@@ -7,6 +7,9 @@ answers, one event at a time, computed by an exact engine.
 
 **Play:** https://cryptolordhodlersqvad.github.io/quantum-pocket/
 
+The link always serves the latest work merged on `dev`; each release is a `vX.Y.Z` tag on `main` with its GitHub
+Release.
+
 **In italiano.** Un gioco per telefono che ripercorre la storia della meccanica quantistica in undici
 esperimenti: in ogni capitolo monti l'apparato dell'epoca, scegli un'ipotesi, fai una previsione e vedi cosa
 risponde la natura.
