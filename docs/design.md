@@ -119,7 +119,7 @@ Prediction form chapter by chapter. All **[physics]**.
 | A number, ch11 | V and its error from all the photons, the estimate the judge uses | `ch11.outcome` + within or outside |
 | Any prediction, ch02 to ch09 | not yet: the second pull request wires their runs and each kind's `answer` | no line |
 
-  "Within" is computed: |predicted − measured| ≤ the 1σ error shown, on the unrounded values; numbers are shown
+  "Within" is computed: |predicted − measured| ≤ the 1σ error shown, on the values rounded to the decimals shown (plus 1e-9 for float noise), so the line never contradicts its own figures; numbers are shown
   with the axis decimals (two where the axis gives none) through `Intl.NumberFormat`. Chapter 1 asks at 1,400 °C,
   a temperature Rubens and Kurlbaum measured, and the comparison is made there; the gap line under a refuted card
   names the point of largest disagreement (the hottest, 1,474 °C), and says so ("Largest gap at ...").
