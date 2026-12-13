@@ -117,8 +117,8 @@ Prediction form chapter by chapter. All **[physics]**.
   wavelength 380-700 nm left to right, height along the slit upwards (no unit). 60 photons from the engine, one at a
   time with a tick: the first 10 every 300 ms, then every 100 ms, the verdict 700 ms after the last. Each lands at
   the vacuum wavelength of a Balmer line n = 3-9 from the engine (four visible, three in the near ultraviolet), at a
-  random height. Every line gets the same share of photons: the model gives no intensities (Bohr's open problem), so
-  the game invents none. Bohr's prediction is a thin vertical line at each engine line, the classical one a flat line
+  random height. Each photon picks its line with the same probability (the counts vary with the seed): the model
+  gives no intensities (Bohr's open problem), so the game invents none. Bohr's prediction is a thin vertical line at each engine line, the classical one a flat line
   across the plate (light at every wavelength); the mark of the prediction axis is a dashed vertical line. Above the
   plate "60 photons"; `aria-live` at the first photon of each line ("Line at 656.5 nm") and at the end, never per
   tick. Judge: Bohr holds when no photon falls between the lines, the classical card only if some do (a continuous

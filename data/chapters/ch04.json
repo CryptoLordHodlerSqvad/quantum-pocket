@@ -176,7 +176,7 @@
     },
     "source": "Balmer, Ann. Phys. 25, 80-87 (1885); Bohr, Phil. Mag. 26, 1-25 (1913)",
     "grade": "documented",
-    "note": "engine uses today's constants (CODATA 2022) and reduced mass, vacuum wavelengths; historical values in air. Levels E_n = -13.598/n^2 eV; photon 6 -> 2 is 3.022 eV; Balmer limit 364.71 nm in vacuum (364.60 in air). Game choices (lead and physics review, 13/12/2026): the plate spans 380-700 nm, Balmer n = 3-9 from the engine (four visible lines and three in the near ultraviolet, as Huggins's plates recorded); 60 photons, every line the same share, because the model gives no intensities (open problem) and the game invents none",
+    "note": "engine uses today's constants (CODATA 2022) and reduced mass, vacuum wavelengths; historical values in air. Levels E_n = -13.598/n^2 eV; photon 6 -> 2 is 3.022 eV; Balmer limit 364.71 nm in vacuum (364.60 in air). Game choices (lead and physics review, 13/12/2026): the plate spans 380-700 nm, Balmer n = 3-9 from the engine (four visible lines and three in the near ultraviolet, as Huggins's plates recorded); 60 photons, each on a line picked with the same probability, because the model gives no intensities (open problem) and the game invents none",
     "plate": {
       "min": 380,
       "max": 700
