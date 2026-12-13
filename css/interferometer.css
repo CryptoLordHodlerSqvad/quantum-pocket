@@ -17,3 +17,14 @@
 .ch11-screen { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
 .ch11-screen-bg { fill: var(--bg); stroke: var(--text-2); stroke-width: 1; }
 .ch11-dots { fill: none; stroke: var(--text); stroke-width: 1.2; stroke-linecap: round; }
+#explore-box.ch11-box { height: auto; }
+#explore-box.ch11-box #explore-drawing { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 8px; }
+.ch11-arms { flex: 0 0 88px; width: 88px; height: 88px; }
+.ch11-arm { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ch11-arm.a { stroke: var(--text-2); }
+.ch11-arm.b { stroke: var(--accent); }
+.ch11-centre { fill: var(--text); }
+.ch11-chart { flex: 1 1 200px; min-width: 0; display: block; width: 100%; height: auto; }
+#explore-angle { flex: 1; width: 100%; min-height: 48px; }
+#explore-angle-less, #explore-angle-more { min-width: 48px; min-height: 48px; font-size: 26px; line-height: 1; padding: 0; }
+#ch11-plate, #ch11-guess { margin: 4px 0; font-variant-numeric: tabular-nums; }
