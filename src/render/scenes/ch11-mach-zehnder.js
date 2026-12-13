@@ -13,11 +13,9 @@ const QUARTER_TURN = Math.PI / 4;
 const BEAM_Y = 0.3;
 const ARM_Z = 0.12;
 const CORNER_X = 0.22;
-const LASER = 0x6a4cff;
 const SPLITTER = 0xcfe8ff;
 const PLATE = 0x9fd8c4;
 const CATHODE = 0xd9a066;
-const DISPLAY = 0x7fd36b;
 const FILM = 0x2b2b2b;
 const FLAME = 0xffa54a;
 const SMOKE = 0x3a3a3a;
@@ -49,17 +47,13 @@ function groupAt(x, children) {
 
 function buildStand(track, x, z, top) {
   const post = placed(track, new CylinderGeometry(0.012, 0.012, top - 0.02, 8), COLOURS.metal, x, 0.02 + (top - 0.02) / 2, z);
-  const base = placed(track, new BoxGeometry(0.08, 0.02, 0.08), COLOURS.metal, x, 0.01, z);
-  return [post, base];
+  return [post];
 }
 
 function buildCascade(track) {
   const chamber = placed(track, new BoxGeometry(0.3, 0.3, 0.4), COLOURS.metal, 0, 0.19);
   const window = placed(track, discGeometry(0.04, 16), COLOURS.black, 0.151, BEAM_Y, -ARM_Z);
-  const lasers = [-0.1, 0.1].flatMap((z) => [
-    placed(track, new BoxGeometry(0.22, 0.08, 0.08), COLOURS.case, -0.27, BEAM_Y, z),
-    placed(track, discGeometry(0.025, 12), LASER, -0.159, BEAM_Y, z),
-  ]);
+  const lasers = [-0.1, 0.1].map((z) => placed(track, new BoxGeometry(0.22, 0.08, 0.08), COLOURS.case, -0.27, BEAM_Y, z));
   return groupAt(-1.2, [chamber, window, ...lasers]);
 }
 
@@ -99,9 +93,7 @@ function buildTube(track, z) {
 }
 
 function buildCounters(track) {
-  const counter = placed(track, new BoxGeometry(0.14, 0.1, 0.36), COLOURS.case, 0.3, 0.05);
-  const displays = [-ARM_Z, ARM_Z].map((z) => placed(track, new BoxGeometry(0.004, 0.04, 0.08), DISPLAY, 0.228, 0.06, z));
-  return groupAt(1.1, [...buildTube(track, -ARM_Z), ...buildTube(track, ARM_Z), counter, ...displays]);
+  return groupAt(1.1, [...buildTube(track, -ARM_Z), ...buildTube(track, ARM_Z)]);
 }
 
 function buildPlate(track) {
