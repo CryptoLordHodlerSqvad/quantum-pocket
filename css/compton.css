@@ -1,0 +1,4 @@
+#ch06-angles { display: flex; gap: 8px; margin: 8px 0; }
+.ch06-angle { flex: 1; min-height: 48px; min-width: 48px; }
+.ch06-angle[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+#ch06-shift { font-variant-numeric: tabular-nums; }
