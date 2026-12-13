@@ -911,8 +911,8 @@ Only some environments add: `--mark` (Laboratory: the instrument in hand, 3:1 on
 
 Shared by the four environments (not by today's palette): `--radius: 4px`, `--accent-press: #0a1a3f`,
 `--shadow: 2px 3px 0 var(--shade)` for cards, `--shadow-button: 3px 4px 0 var(--shade)` for the main action.
-Fonts (#372): the four scopes set `--font` to Newsreader (titles and text) and `--font-mono` to IBM Plex Mono
-(labels, years, sources); `:root` keeps today's system faces until the screens switch. `--font-hand` (Caveat) is
+Fonts (#372): the four scopes set `--font` to Newsreader (titles and text) and `--font-mono` to IBM Plex Mono,
+declared as `QP Mono` because the OFL reserves the name "Plex" for unmodified files (labels, years, sources); `:root` keeps today's system faces until the screens switch. `--font-hand` (Caveat) is
 global and only the notes use it. The files are in `vendor/fonts/` (woff2, subset, OFL), declared in `index.html`
 with `font-display: swap` so their `./vendor/` paths resolve from the page in both the source tree and the build.
 Each face falls back first to a local face sized to its metrics (`size-adjust`, ascent and descent overrides on
