@@ -68,11 +68,15 @@ export function distanceChart({ doc, t, chapter, chosen, ghost }) {
   return chart;
 }
 
-export function countRow(doc, t, { count, beyond, radius }) {
-  const row = element(doc, 'p', 'chapter-count');
-  row.textContent = t(pluralKey(doc.documentElement.lang, 'ch08.measured', count), {
+export function countText(doc, t, { count, beyond, radius }) {
+  return t(pluralKey(doc.documentElement.lang, 'ch08.measured', count), {
     params: { count, beyond, radius },
   });
+}
+
+export function countRow(doc, t, { count, beyond, radius }) {
+  const row = element(doc, 'p', 'chapter-count');
+  row.textContent = countText(doc, t, { count, beyond, radius });
   return row;
 }
 

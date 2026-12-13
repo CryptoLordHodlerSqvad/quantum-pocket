@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CURVE_SAMPLES } from '../../src/chapters/ch08.js';
-import { distanceChart, natureView, verdictView } from '../../src/ui/ch08-nature.js';
+import { countText, distanceChart, natureView, verdictView } from '../../src/ui/ch08-nature.js';
 
 globalThis.requestAnimationFrame ??= () => 0;
 
@@ -139,6 +139,18 @@ test('natureView uses the singular and plural count rows', () => {
   assert.equal(
     findById(many, 'chapter-count').textContent,
     `ch08.measured.other${JSON.stringify({ count: 37, beyond: 25, radius })}`,
+  );
+});
+
+test('countText picks the singular or the plural key with its params', () => {
+  const doc = fakeDocument();
+  assert.equal(
+    countText(doc, t, { count: 1, beyond: 1, radius: 53 }),
+    `ch08.measured.one${JSON.stringify({ count: 1, beyond: 1, radius: 53 })}`,
+  );
+  assert.equal(
+    countText(doc, t, { count: 37, beyond: 25, radius: 53 }),
+    `ch08.measured.other${JSON.stringify({ count: 37, beyond: 25, radius: 53 })}`,
   );
 });
 

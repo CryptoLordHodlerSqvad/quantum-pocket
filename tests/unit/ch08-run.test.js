@@ -178,3 +178,9 @@ test('pausing stops the clock; reset brings points to 0 and the verdict to null'
   assert.equal(run.state().points, 0);
   assert.equal(run.state().verdict, null);
 });
+
+test('the run builds the count line with countText and no pluralKey of its own', () => {
+  const text = readFileSync(new URL('../../src/ui/ch08-run.js', import.meta.url), 'utf8');
+  assert.ok(text.includes('countText('));
+  assert.ok(!text.includes('pluralKey'));
+});

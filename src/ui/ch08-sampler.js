@@ -23,11 +23,6 @@ export function createCloudSampler({ onBatch, createWorker = defaultWorker }) {
       requestId += 1;
       ensureWorker().postMessage({ id: requestId, n, l, m, seed, count, batch: BATCH });
     },
-    stop() {
-      if (worker === null) return;
-      requestId += 1;
-      worker.postMessage({ id: requestId, stop: true });
-    },
     dispose() {
       requestId += 1;
       if (worker === null) return;

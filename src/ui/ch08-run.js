@@ -2,9 +2,8 @@ import { photonTimes, VERDICT_MS } from '../chapters/ch04.js';
 import { judge, measure, stack } from '../chapters/ch08.js';
 import { createFrameLoop } from './chapter-clock.js';
 import { roundTo } from './chapter-views.js';
-import { pluralKey } from '../i18n/format.js';
 import { formatTimes } from './predict-axis.js';
-import { DOT_RADIUS, distanceChart, natureView, verdictView } from './ch08-nature.js';
+import { DOT_RADIUS, countText, distanceChart, natureView, verdictView } from './ch08-nature.js';
 
 const CHIME_DELAY = 500;
 
@@ -83,9 +82,7 @@ export function createOrbitalRun({ doc, t, chapter, seed, isVisible, onDone, dep
     const node = doc.getElementById('chapter-count');
     const { shown, beyond } = run;
     if (node) {
-      node.textContent = t(pluralKey(lang(), 'ch08.measured', shown), {
-        params: { count: shown, beyond, radius },
-      });
+      node.textContent = countText(doc, t, { count: shown, beyond, radius });
     }
   }
 

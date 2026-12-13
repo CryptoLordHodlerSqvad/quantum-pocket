@@ -70,14 +70,18 @@ test('only batches of the current request reach onBatch', () => {
   assert.deepEqual(received, [1, 2]);
 });
 
-test('stop posts a stop request and drops the batches of the stopped sample', () => {
+test('dispose drops the batches of the disposed sample', () => {
   const { workers, received, sampler } = setup();
   sampler.sample(request);
   sampler.sample(request);
-  sampler.stop();
-  assert.deepEqual(workers[0].messages.at(-1), { id: 3, stop: true });
+  sampler.dispose();
   workers[0].emit({ id: 2 });
   assert.deepEqual(received, []);
+});
+
+test('the sampler has no stop member', () => {
+  const { sampler } = setup();
+  assert.equal('stop' in sampler, false);
 });
 
 test('dispose terminates the worker once and the next sample makes a new one', () => {
