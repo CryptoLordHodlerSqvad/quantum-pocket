@@ -43,9 +43,25 @@ fonttools varLib.instancer -q "$src/Caveat[wght].ttf" wght=500 -o $tmp/caveat-50
 fonttools varLib.instancer -q "$src/Caveat[wght].ttf" wght=600 -o $tmp/caveat-600.ttf
 cp "$src/IBMPlexMono-Medium.ttf" $tmp/ibm-plex-mono-500.ttf
 cp "$src/IBMPlexMono-SemiBold.ttf" $tmp/ibm-plex-mono-600.ttf
+for f in $tmp/ibm-plex-mono-*.ttf; do
+  fonttools_python=$(head -1 "$(command -v pyftsubset)" | sed 's/^#!//')
+  "$fonttools_python" -I -c 'import sys; from fontTools.ttLib import TTFont; f = TTFont(sys.argv[1])
+for r in f["name"].names:
+    if r.nameID in (1, 3, 4, 6, 16, 17, 21): r.string = r.toUnicode().replace("IBM Plex Mono", "QP Mono").replace("IBMPlexMono", "QPMono")
+f.save(sys.argv[1])' "$f"
+done
 for f in $tmp/*.ttf; do
-  pyftsubset "$f" --unicodes="$U" --layout-features=$F --no-hinting --desubroutinize --flavor=woff2 --output-file="$out/$(basename "$f" .ttf).woff2"
+  case $f in *caveat*) f_=${F/calt,/};; *) f_=$F;; esac
+  pyftsubset "$f" --unicodes="$U" --layout-features=$f_ --no-hinting --desubroutinize --flavor=woff2 --output-file="$out/$(basename "$f" .ttf).woff2"
 done
 ```
 
 Then move each woff2 into its family's folder.
+
+IBM Plex Mono carries the Reserved Font Name "Plex" (see its `OFL.txt`): under OFL condition 3 a subset is a
+Modified Version and may not use that name, so the step above renames the family in the font's name table to
+`QP Mono` and the game declares it under that name. Copyright (name 0) and trademark (name 7) notices stay as they
+are. Newsreader and Caveat declare no Reserved Font Name and keep theirs.
+
+Caveat drops its contextual alternates (`calt`): they cost 43.5 KB of its 100.6 KB (now 28,408 and 28,664 bytes),
+and side by side at 13, 17 and 20 px, the sizes of the pencil notes, the notes read the same with and without them.
