@@ -1,0 +1,30 @@
+.chart-clicks .curve-trace { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; }
+.chart-clicks .curve-trace.d2 { stroke-dasharray: 2 3; }
+.chart-clicks .curve-hypothesis, .chart-clicks .curve-ghost { stroke-width: 1.5; }
+#ch11-clicks { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.ch11-cell { display: inline-flex; align-items: center; gap: 6px; }
+.ch11-cell::before { content: ''; flex: none; width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--text); border-radius: 4px; }
+.ch11-cell.on::before { background: var(--accent); border-color: var(--accent); }
+#ch11-traces { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0; margin: 4px 0; }
+#ch11-traces li::before { content: ''; display: inline-block; width: 24px; margin-right: 6px; vertical-align: middle; border-top: 2px solid var(--text); }
+#ch11-traces li.ch11-trace-2::before { border-top-style: dotted; }
+#ch11-estimate { margin: 4px 0; font-variant-numeric: tabular-nums; }
+#ch11-electrons { margin: 12px 0; }
+#ch11-electrons-prompt { margin: 0 0 4px; font-weight: 600; }
+#ch11-frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(7em, 1fr)); gap: 8px; margin: 8px 0; }
+.ch11-frame { min-height: 48px; min-width: 48px; }
+.ch11-frame[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ch11-screen { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+.ch11-screen-bg { fill: var(--bg); stroke: var(--text-2); stroke-width: 1; }
+.ch11-dots { fill: none; stroke: var(--text); stroke-width: 1.2; stroke-linecap: round; }
+#explore-box.ch11-box { height: auto; }
+#explore-box.ch11-box #explore-drawing { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 8px; }
+.ch11-arms { flex: 0 0 88px; width: 88px; height: 88px; }
+.ch11-arm { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ch11-arm.a { stroke: var(--text-2); }
+.ch11-arm.b { stroke: var(--accent); }
+.ch11-centre { fill: var(--text); }
+.ch11-chart { flex: 1 1 200px; min-width: 0; display: block; width: 100%; height: auto; }
+#explore-angle { flex: 1; width: 100%; min-height: 48px; }
+#explore-angle-less, #explore-angle-more { min-width: 48px; min-height: 48px; font-size: 26px; line-height: 1; padding: 0; }
+#ch11-plate, #ch11-guess { margin: 4px 0; font-variant-numeric: tabular-nums; }

@@ -1,7 +1,7 @@
 {
   "id": "ch11",
   "year": 1986,
-  "engine": "qubit",
+  "engine": "interferometer",
   "title": {
     "key": "ch11.title",
     "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986)",
@@ -83,7 +83,7 @@
       "note": "Bohr 1949, twenty-two years later: «Einstein suggested that a control of the momentum transfer would permit a closer analysis of the phenomenon and, in particular, to decide through which of the two slits the electron had passed before arriving at the plate». Recalled by Bohr: the momentum is the one given to the FIRST diaphragm (single slit) before the two slits, not to the plate. Bacciagaluppi & Valentini, Quantum Theory at the Crossroads (2009), ch. 12 publisher summary: «no record of any such debate appears in the published proceedings». Page of the passage not checked (text read on marxists.org). Bohr is NOT the losing card: his either/or is about complete path knowledge, where V = 0 is right"
     },
     {
-      "id": "wootters-zurek",
+      "id": "woottersZurek",
       "key": "ch11.hypothesis.woottersZurek",
       "person": "William Wootters, Wojciech Zurek",
       "year": 1979,
@@ -95,6 +95,7 @@
     }
   ],
   "prediction": {
+    "prompt": "ch11.predict.prompt",
     "choices": [
       {
         "id": "full",
@@ -104,7 +105,7 @@
       {
         "id": "shrinks",
         "key": "ch11.choice.shrinks",
-        "hypothesis": "wootters-zurek"
+        "hypothesis": "woottersZurek"
       },
       {
         "id": "unknown",
@@ -122,6 +123,7 @@
         "enthusiast": 0.05,
         "researcher": 0.01
       },
+      "decimals": 2,
       "params": {
         "angle": 45
       },
@@ -134,6 +136,13 @@
     "phiDeg": 45,
     "visibilityIdeal": 0.707,
     "intrinsicVisibility": 0.987,
+    "run": {
+      "steps": 48,
+      "stepsPerWavelength": 24,
+      "photonsPerStep": 40,
+      "sigmas": 5,
+      "note": "game choices (lead acting as physics reviewer, 13/12/2026): the plate at phiDeg, the path difference scanned in 48 steps of 1/24 wavelength (0 to 1 23/24 wavelengths: two whole periods, so the least-squares sums are exact), 40 photons a step, 1920 heralded photons from the interferometer engine (detectPhotons, photon i at step floor(i/40) drawing from event i of the physics stream; GRA scanned 256 steps of lambda/50 at 1 s a step, 15 scans). Pace of chapter 3: the last photon at about 11 s. Visibility from the counts by least squares on the known phase, V = sum (n1 - n2) cos dphi / sum n cos^2 dphi, standard error sqrt(sum n cos^2 dphi (1 - V^2 cos^2 dphi)) / sum n cos^2 dphi, 0.0255 at V = |cos 45|. Judge: a card holds when |V - its V| <= sigmas x error (Einstein V = 1, Wootters-Zurek the engine's |cos phi|). Seeds 1-20000 (scratch script on the engine): mean 0.7069, spread 0.0254 (predicted 0.0255); Wootters-Zurek always holds (worst 3.98 errors), Einstein never (best 8.66 errors); every step count between 0 and 40"
+    },
     "gra": {
       "alpha": 0.18,
       "alphaError": 0.06,
@@ -169,9 +178,10 @@
       "magnification": 2000,
       "wireVolts": 10,
       "frames": [10, 100, 3000, 20000, 70000],
+      "fringesShown": 5,
       "source": "Tonomura, Endo, Matsuda, Kawasaki & Ezawa, Am. J. Phys. 57, 117-120 (1989)",
       "grade": "documented",
-      "note": "field-emission tip, 50 kV, lambda 0.054 Angstrom (eq. 7, relativistic); 1e3 electrons/s, 1.5 m source to screen, mean gap 150 km between successive electrons, packet about 1 micron; fringes in about 20 min; spacing 7000 Angstrom magnified 2000 times = 1.4 mm; wire at 10 V between two grounded plates (Mollenstedt & Duker 1956); fig. 5 at 10, 100, 3000, 20 000, 70 000 electrons (pp. 118-120). A biprism, not two slits: Tonomura writes «a kind of two-slit interference experiment». |psi|^2 = 4 cos^2(k_x x), eq. 4. Waves engine for #58"
+      "note": "field-emission tip, 50 kV, lambda 0.054 Angstrom (eq. 7, relativistic); 1e3 electrons/s, 1.5 m source to screen, mean gap 150 km between successive electrons, packet about 1 micron; fringes in about 20 min; spacing 7000 Angstrom magnified 2000 times = 1.4 mm; wire at 10 V between two grounded plates (Mollenstedt & Duker 1956); fig. 5 at 10, 100, 3000, 20 000, 70 000 electrons (pp. 118-120). A biprism, not two slits: Tonomura writes «a kind of two-slit interference experiment». |psi|^2 = 4 cos^2(k_x x), eq. 4. Waves engine for #58: the moment of wonder shows the five frames of fig. 5 (caption read on the scan, p. 120, on 13/12/2026), each electron at x from biprismHit with the period as unit and ideal visibility 1, five periods across (fringesShown: «approximately 70 000, i.e., 14 000 electrons per fringe», p. 120), y uniform along the wire from the effects stream"
     },
     "bologna": {
       "plateSeconds": [10, 100],
@@ -338,11 +348,12 @@
       "start": 0,
       "min": 0,
       "max": 90,
+      "step": 1,
       "unit": "deg"
     },
     "source": "Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999); Englert, Phys. Rev. Lett. 77, 2154-2157 (1996)",
     "grade": "documented",
-    "note": "continuous slider, not a switch: V = |cos phi|, D = |sin phi|, L = (1 + D)/2 (SKE: K = 2L - 1). Qubit engine for the Mach-Zehnder. Quantum eraser only at researcher depth: polarizer at 45 degrees after the interferometer, the total does not change; full oscillations return only in the subsets selected afterwards. No eyes, characters, «hit» sounds or graphics",
+    "note": "continuous slider, not a switch: V = |cos phi|, D = |sin phi|, L = (1 + D)/2 (SKE: K = 2L - 1). Qubit engine for the Mach-Zehnder. Quantum eraser only at researcher depth: polarizer at 45 degrees after the interferometer, the total does not change; full oscillations return only in the subsets selected afterwards. No eyes, characters, «hit» sounds or graphics. Game rules (lead acting as physics reviewer, 13/12/2026): one slider in steps of 1 degree; a challenge is done when the plate angle is within toleranceDeg of its phiDeg, and the unit tests check that the engine gives its visibility or guess there (V from 0.47 to 0.53 at 58-62, L from 0.735 to 0.765 at 28-32, V = 0 only at 90). The eraser stays in the researcher texts, not a mechanic",
     "challenges": [
       {
         "id": "half",
@@ -372,7 +383,7 @@
         "type": "visibilityTarget",
         "visibility": 0,
         "phiDeg": 90,
-        "toleranceDeg": 2,
+        "toleranceDeg": 0,
         "source": "Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999)",
         "grade": "documented",
         "note": "V = 0 at phi = 90: the path is fully written in the polarization. Measured V > 4.4 % there"
@@ -388,9 +399,9 @@
       "grade": "told"
     },
     {
-      "id": "wootters-zurek",
+      "id": "woottersZurek",
       "key": "ch11.then.woottersZurek",
-      "hypothesis": "wootters-zurek",
+      "hypothesis": "woottersZurek",
       "source": "Wootters & Zurek, Phys. Rev. D 19, 473-484 (1979)",
       "grade": "documented"
     }

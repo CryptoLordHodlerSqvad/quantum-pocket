@@ -53,6 +53,9 @@ function realFiles() {
     'chapters/ch10.json': readJson('data/chapters/ch10.json'),
     'i18n/ch10.it.json': readJson('i18n/ch10.it.json'),
     'i18n/ch10.en.json': readJson('i18n/ch10.en.json'),
+    'chapters/ch11.json': readJson('data/chapters/ch11.json'),
+    'i18n/ch11.it.json': readJson('i18n/ch11.it.json'),
+    'i18n/ch11.en.json': readJson('i18n/ch11.en.json'),
   };
 }
 
@@ -69,6 +72,7 @@ describe('readRegistry', () => {
       { id: 'ch08', coming: false },
       { id: 'ch09', coming: false },
       { id: 'ch10', coming: false },
+      { id: 'ch11', coming: false },
     ]);
   });
 
@@ -91,7 +95,7 @@ describe('loadRegistry', () => {
   test('playable chapters load in order and coming ones make no request', async () => {
     const { fetchFn, requests } = fakeFetch(realFiles());
     const registry = await loadRegistry(fetchFn);
-    assert.equal(registry.length, 10);
+    assert.equal(registry.length, 11);
     assert.equal(registry[0].id, 'ch01');
     assert.equal(registry[0].coming, false);
     assert.equal(registry[0].chapter.id, 'ch01');
@@ -114,6 +118,8 @@ describe('loadRegistry', () => {
     assert.equal(registry[8].coming, false);
     assert.equal(registry[9].chapter.id, 'ch10');
     assert.equal(registry[9].coming, false);
+    assert.equal(registry[10].chapter.id, 'ch11');
+    assert.equal(registry[10].coming, false);
 
     const fakeIndex = { chapters: [{ id: 'ch01' }, { id: 'ch02', coming: true }] };
     const files = { ...realFiles(), 'chapters/index.json': fakeIndex };

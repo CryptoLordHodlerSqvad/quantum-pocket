@@ -8,6 +8,7 @@ import { diffractionBench } from './ch07-diffraction.js';
 import { orbitalBench } from './ch08-orbitals.js';
 import { cloudChamberBench } from './ch09-cloud-chamber.js';
 import { bellBench } from './ch10-bell.js';
+import { machZehnderBench } from './ch11-mach-zehnder.js';
 
 const BENCH_MODELS = Object.freeze({
   radiation: blackbodyBench,
@@ -20,6 +21,7 @@ const BENCH_MODELS = Object.freeze({
   orbital: orbitalBench,
   classical: cloudChamberBench,
   bell: bellBench,
+  interferometer: machZehnderBench,
 });
 
 export function benchModelsFor(engine) {

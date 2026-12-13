@@ -7,7 +7,7 @@
   },
   "ch11.problem": "Un quanto solo, mandato da solo, fa ancora interferenza?",
   "ch11.instrument.cascade": "Atomi in cascata con fotone di annuncio",
-  "ch11.instrument.interferometer": "Interferometro di Mach-Zehnder con lamina nel braccio",
+  "ch11.instrument.interferometer": "Mach-Zehnder con una lamina in un braccio",
   "ch11.instrument.counters": "Due fotomoltiplicatori alle due uscite",
   "ch11.instrument.lamp": "Fiamma attenuata con vetri affumicati",
   "ch11.instrument.plate": "Lastra fotografica",
@@ -23,7 +23,7 @@
   },
   "ch11.hint.einstein": {
     "explorer": "Gira la lamina: le oscillazioni si abbassano. La strada scritta nel fotone non lascia le frange intatte.",
-    "enthusiast": "Con la lamina girata, la polarizzazione del fotone dice da quale braccio è passato, anche se nessuno la legge. E più lo dice bene, più le oscillazioni si abbassano. Avere la strada e le frange piene insieme non si può.",
+    "enthusiast": "Con la lamina girata, la polarizzazione del fotone dice, almeno in parte, da quale braccio è passato, anche se nessuno la legge. E più lo dice bene, più le oscillazioni si abbassano. Avere la strada e le frange piene insieme non si può.",
     "researcher": "Il marcatore non tocca il cammino, cambia solo la polarizzazione in un braccio. Basta questo: più gli stati di polarizzazione dei due bracci sono distinguibili, più la visibilità scende, come |cos φ|. Leggere la strada lasciando le frange piene, come proponeva Einstein, è escluso dalla relazione di Englert."
   },
   "ch11.hypothesis.einstein": {
@@ -166,5 +166,52 @@
   },
   "ch11.challenge.half": "Trova l'angolo che dimezza la visibilità.",
   "ch11.challenge.threeInFour": "Indovina la strada tre volte su quattro e guarda le frange.",
-  "ch11.challenge.dark": "Spegni del tutto le oscillazioni."
+  "ch11.challenge.dark": "Spegni del tutto le oscillazioni.",
+  "ch11.predict.prompt": "Con la lamina girata, quanto restano alte le oscillazioni?",
+  "ch11.predict.value": "V = {value}",
+  "ch11.predict.valueText": "Visibilità {value}",
+  "ch11.ghostMark": "La tua previsione: V = {value}",
+  "ch11.predictionMark": "Per la visibilità avevi previsto {value}",
+  "ch11.thumbX": "Differenza di cammino",
+  "ch11.thumbY": "Scatti di un rivelatore",
+  "ch11.axisX": "Differenza di cammino in lunghezze d'onda",
+  "ch11.axisY": "Scatti per passo",
+  "ch11.photons.one": "{count} fotone",
+  "ch11.photons.other": "{count} fotoni",
+  "ch11.detector": "Rivelatore {n}",
+  "ch11.clicks": "Rivelatore {n}: {count}",
+  "ch11.phase.start": "Fotoni uno alla volta; lamina a {angle} gradi in un braccio",
+  "ch11.phase.end": "{count} fotoni: visibilità {v} ± {error}",
+  "ch11.estimate": "Visibilità dai conteggi: {v} ± {error}",
+  "ch11.gap.einstein": {
+    "explorer": "Le oscillazioni sono arrivate a una visibilità di {v} ± {error}: meno che piene.",
+    "enthusiast": "Dai conteggi la visibilità è {v} ± {error}: {sigmas} barre d'errore sotto le oscillazioni piene della proposta di Einstein.",
+    "researcher": "Visibilità ai minimi quadrati {v} ± {error}, {sigmas} errori standard sotto uno, il valore che la proposta richiede."
+  },
+  "ch11.gap.woottersZurek": {
+    "explorer": "La visibilità è venuta {v} ± {error}, lontano da {ideal}.",
+    "enthusiast": "Dai conteggi la visibilità è {v} ± {error}: {sigmas} barre d'errore dal valore {ideal} di Wootters e Zurek.",
+    "researcher": "Visibilità ai minimi quadrati {v} ± {error}, {sigmas} errori standard da |cos φ| = {ideal}."
+  },
+  "ch11.hint.woottersZurek": {
+    "explorer": "Questa volta il conteggio è finito lontano dal valore atteso: una fluttuazione rara di un numero finito di fotoni.",
+    "enthusiast": "Un numero finito di fotoni dà una visibilità che fluttua. Questa volta è finita insolitamente lontano dal valore atteso: un caso rarissimo.",
+    "researcher": "La visibilità dai conteggi sta oltre il numero ammesso di errori standard da |cos φ|: una fluttuazione di un campione finito, rarissima con tanti fotoni."
+  },
+  "ch11.electrons.prompt": "Ora elettroni, uno alla volta, attraverso un biprisma.",
+  "ch11.electrons.count.one": "{count} elettrone",
+  "ch11.electrons.count.other": "{count} elettroni",
+  "ch11.electrons.shown.one": "{count} elettrone sullo schermo",
+  "ch11.electrons.shown.other": "{count} elettroni sullo schermo",
+  "ch11.electrons.caption": "Ogni punto è un elettrone. Conteggi della figura di Tonomura, 1989.",
+  "ch11.explore.arms": "Frecce: la polarizzazione nei due bracci.",
+  "ch11.explore.angle": "Angolo della lamina",
+  "ch11.explore.less": "Angolo minore",
+  "ch11.explore.more": "Angolo maggiore",
+  "ch11.explore.angleText.one": "{count} grado",
+  "ch11.explore.angleText.other": "{count} gradi",
+  "ch11.explore.plate": "Lamina a {angle}°",
+  "ch11.explore.value": "Visibilità {v}, distinguibilità {d}, V² + D² = {sum}",
+  "ch11.explore.guess": "Strada indovinata dalla polarizzazione: giusta il {percent}% delle volte al massimo",
+  "ch11.explore.axisY": "Probabilità"
 }
