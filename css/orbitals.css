@@ -14,3 +14,5 @@
 .ch08-steps button[aria-disabled='true'] { opacity: 0.4; }
 .legend-radius::before { content: ''; display: inline-block; width: 28px; margin-right: 8px; vertical-align: middle; border-top: 2px dotted var(--text-2); }
 #chapter .legend-radius { font-size: var(--fs-s); margin: 0 0 4px; }
+#explore-box.ch08-box:has(#ch08-no-cloud) { height: auto; }
+#explore-box.ch08-box #ch08-no-cloud { margin: 0; padding: 16px; color: #e8e6e1; font-size: var(--fs-m); }

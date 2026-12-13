@@ -33,6 +33,7 @@ export function createOrbitalExplore({
   const cloud = stage3d
     ? createCloudView({ doc, chapter, stage3d, seed, onPoints: showPoints })
     : null;
+  points.hidden = !cloud;
   const noCloud = cloud ? null : textNode(doc, 'p', t('ch08.explore.noCloud'), 'ch08-no-cloud', 'explore-note');
   const turns = cloud
     ? turnRow(doc, t, { onTurn: (sign) => cloud.turn(sign), onSlice: toggleSlice })

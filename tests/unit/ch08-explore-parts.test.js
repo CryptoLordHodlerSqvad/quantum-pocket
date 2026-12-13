@@ -164,6 +164,13 @@ test('the no-cloud note is built once, so a second view keeps one paragraph', ()
   assert.equal(source.split('ch08-no-cloud').length - 1, 1);
 });
 
+test('the orbital CSS lets the no-cloud line replace the fixed box height', () => {
+  const css = readFileSync(new URL('../../css/orbitals.css', import.meta.url), 'utf8');
+  for (const text of [':has(#ch08-no-cloud)', '#ch08-no-cloud { margin: 0; padding: 16px; color: #e8e6e1;']) {
+    assert.ok(css.includes(text), text);
+  }
+});
+
 test('the orbital CSS has the dark box, the 48 px targets and the row layout', () => {
   const css = readFileSync(new URL('../../css/orbitals.css', import.meta.url), 'utf8');
   for (const text of ['#121417', '.ch08-row', 'min-height: 48px']) {
