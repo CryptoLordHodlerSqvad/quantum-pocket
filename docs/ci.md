@@ -11,8 +11,8 @@
 - `check-fast.yml` runs `scripts/check.sh --fast` on pull requests to `dev`.
 - `check.yml` runs the browser suite on pull requests to `dev` as eight `e2e` jobs, one per Playwright project and
   shard (`scripts/check.sh --full --project=<p> --shard=<i>/2`; `check.sh` passes extra arguments to
-  `playwright test`). The suite took 42 minutes on the two workers of a single runner (#408); split over eight
-  runners each job takes a few minutes. Eight jobs leave room under the 20 concurrent jobs of a free account for
+  `playwright test`). The suite took 43 minutes on the two workers of a single runner; split over eight runners
+  each job takes 6 to 8 minutes, about one of setup and the rest Playwright on two workers (#408). Eight jobs leave room under the 20 concurrent jobs of a free account for
   a second pull request. The last job, `full`, needs them all and fails unless every one passed: `full` and
   `fast` are the required status checks on `dev` and the names `tools/squad/gate.mjs` reads. Browsers are cached
   by Playwright version. A failed job is run again alone with `gh run rerun <run> --failed` (or "Re-run failed
