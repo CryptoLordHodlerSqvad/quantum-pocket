@@ -321,7 +321,7 @@
       "max": 100,
       "step": 0.5
     },
-    "radiusTolerance": 0.01,
+    "radiusTolerance": 0.005,
     "challenges": [
       {
         "id": "half-field",

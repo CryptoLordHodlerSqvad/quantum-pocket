@@ -369,9 +369,10 @@ Prediction form chapter by chapter. All **[physics]**.
   steps of 0.5 (start 22.5, the photograph's upper half; from 15 MeV/c a proton has 0.12 MeV, inside the table).
   Readout "Radius 5.0 cm, kinetic energy 21.99 MeV", then "The proton stops after 0.38 cm of air." or "The track
   leaves the chamber." Challenges (texts quote their parameters): `radius` done when the field equals the
-  challenge's and the radius is within 1 % (`explore.radiusTolerance`) of `radiusCm` (7500 G: 10 cm at 22.5 MeV/c;
-  2000 G: 105 cm at 63 MeV/c); `match` done for a proton at the challenge's field with the radius within 1 % of
-  `radiusCm` (14 cm at 15 000 G: 63 MeV/c, 2.11 MeV against the positron's 62.4). None is done at the start. Cut for
+  challenge's and the radius is within 0.5 % (`explore.radiusTolerance`) of `radiusCm` (7500 G: 10 cm at 22.5 MeV/c;
+  2000 G: 105 cm at 63 MeV/c); `match` done for a proton at the challenge's field with the radius within 0.5 % of
+  `radiusCm` (14 cm at 15 000 G: 63 MeV/c, 2.11 MeV against the positron's 62.4). The momentum step of 0.5 MeV/c
+  moves the radius by at least 0.8 %, so exactly one setting meets each challenge. None is done at the start. Cut for
   later: the lead plate and the loss in it, a 3D chamber, the non-relativistic radius at researcher depth.
 
 **Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
