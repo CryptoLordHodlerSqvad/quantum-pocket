@@ -1,0 +1,5 @@
+.chart-silver .chart-point circle { fill: var(--text-2); }
+.chart-silver.developed .chart-point circle { fill: var(--text); transition: fill 1.2s ease-in; }
+:root[data-motion='reduce'] .chart-silver.developed .chart-point circle { transition: none; }
+.chart-silver .curve-hypothesis.band { stroke-width: 1; }
+#ch05-separation { margin: 4px 0; font-variant-numeric: tabular-nums; }
