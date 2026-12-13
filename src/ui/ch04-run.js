@@ -3,6 +3,8 @@ import { createFrameLoop } from './chapter-clock.js';
 import { roundTo } from './chapter-views.js';
 import { formatTimes } from './predict-axis.js';
 import { plateChart, natureView, verdictView } from './ch04-nature.js';
+import { linePicker } from './ch04-lines.js';
+import { nextDrawing } from '../chapters/ch04-levels.js';
 
 const CHIME_DELAY = 500;
 
@@ -19,6 +21,7 @@ function idleRun() {
     chart: null,
     chosen: null,
     ghost: null,
+    picked: { line: null, drawing: null },
   };
 }
 
@@ -33,7 +36,7 @@ function announce(doc, lines) {
   );
 }
 
-export function createSpectrumRun({ doc, t, chapter, seed, isVisible, onDone, depth, sound }) {
+export function createSpectrumRun({ doc, t, chapter, visible, seed, isVisible, onDone, depth, sound }) {
   const decimals = chapter.prediction.axis.decimals;
   const lang = () => doc.documentElement.lang;
   let run = idleRun();
@@ -66,12 +69,27 @@ export function createSpectrumRun({ doc, t, chapter, seed, isVisible, onDone, de
     loop.schedule();
   }
 
+  function pickerView() {
+    const picker = linePicker({
+      doc,
+      t,
+      chapter,
+      visible,
+      picked: run.picked,
+      onPick: (n) => {
+        run.picked = nextDrawing(run.picked, n);
+        picker.update(run.picked);
+      },
+    });
+    return picker.element;
+  }
+
   function view() {
     const { chart, chosen, ghost, verdict } = run;
-    if (verdict) {
-      return verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth, decimals });
-    }
-    return natureView({ doc, t, chart, chosen, ghost, count: run.shown, decimals });
+    if (!verdict) return natureView({ doc, t, chart, chosen, ghost, count: run.shown, decimals });
+    const result = verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth, decimals });
+    if (verdict.holds) result.append(pickerView());
+    return result;
   }
 
   function showCount() {
@@ -126,6 +144,8 @@ export function createSpectrumRun({ doc, t, chapter, seed, isVisible, onDone, de
       verdict: run.verdict,
       photons: run.shown,
       lines: [...run.seen].sort((a, b) => a - b),
+      line: run.picked.line,
+      drawing: run.picked.drawing,
     };
   }
 

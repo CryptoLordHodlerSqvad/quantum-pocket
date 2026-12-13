@@ -4,3 +4,8 @@
 .ladder-jump { stroke: var(--accent); stroke-width: 2; fill: var(--accent); }
 .orbit-nucleus { fill: var(--text); }
 .ch04-drawing text { fill: var(--text); font-size: 12px; }
+#ch04-lines { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.ch04-line { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; gap: 8px; }
+.ch04-line[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ch04-swatch { width: 16px; height: 16px; border-radius: 3px; flex: none; }
+.ch04-swatch.uv { background: var(--text-2); }

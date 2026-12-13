@@ -34,3 +34,9 @@ export function orbitRadii(upper) {
     return { n, pm, r: pm / outer };
   });
 }
+
+/** Picker state after a tap on line n: a new line opens its ladder, the same line toggles ladder and orbits. */
+export function nextDrawing(picked, n) {
+  if (picked.line !== n) return { line: n, drawing: 'ladder' };
+  return { line: n, drawing: picked.drawing === 'ladder' ? 'orbits' : 'ladder' };
+}
