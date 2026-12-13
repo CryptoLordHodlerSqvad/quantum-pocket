@@ -56,16 +56,30 @@ export async function expectInside(page) {
 }
 
 export async function expectNoClippedLabels(page) {
-  const clipped = await page.evaluate(() =>
-    [...document.querySelectorAll('#chapter button')]
+  const clipped = await page.evaluate(() => {
+    const labelFailures = (button) => {
+      const frame = button.getBoundingClientRect();
+      const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+      const failures = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent.trim();
+        if (!text) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const box = range.getBoundingClientRect();
+        if (box.right > frame.right + 1 || box.left < frame.left - 1) {
+          failures.push(
+            `${button.outerHTML.slice(0, 80)} text="${text}" right=${box.right} buttonRight=${frame.right}`,
+          );
+        }
+      }
+      return failures;
+    };
+    return [...document.querySelectorAll('#chapter button')]
       .filter((button) => button.getClientRects().length > 0)
       .filter((button) => !button.closest('[hidden]'))
-      .filter((button) => button.scrollWidth > button.clientWidth + 1)
-      .map(
-        (button) =>
-          `${button.outerHTML.slice(0, 80)} scrollWidth=${button.scrollWidth} clientWidth=${button.clientWidth}`,
-      ),
-  );
+      .flatMap(labelFailures);
+  });
   expect(clipped).toEqual([]);
 }
 
