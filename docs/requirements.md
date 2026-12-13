@@ -102,7 +102,8 @@ are what follows from it.
 > that is pleasant to play, not a lesson."
 
 The owner's brief and the answers to its five open points are in #364. They widen the audience of 8 December
-(curious people who know nothing) to a second audience that already knows the physics.
+(curious people who know nothing) to a second audience that replays the experiments for passion, revision or
+fun.
 
 - **Chapter order.** Explorer: the chronological order is recommended, step by step. Enthusiast and researcher:
   all chapters open.
