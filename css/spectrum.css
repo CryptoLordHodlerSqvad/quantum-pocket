@@ -12,4 +12,10 @@
 #explore-series { display: flex; gap: 8px; margin: 8px 0; }
 #explore-series button { min-height: 48px; flex: 1; }
 #explore-series button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
-#explore-colour { display: inline-block; width: 24px; height: 24px; border-radius: 4px; }
+#explore-drawing { height: 100%; display: flex; align-items: center; justify-content: center; }
+#explore-drawing .ch04-drawing { max-height: 100%; }
+.ch04-readout { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 48px; margin: 0 0 8px; }
+.ch04-readout p { margin: 0; }
+.ch04-swatch[hidden] { display: none; }
+#explore-upper { flex: 1; width: 100%; min-height: 48px; }
+#explore-lower, #explore-higher { min-width: 48px; min-height: 48px; font-size: 26px; line-height: 1; padding: 0; }

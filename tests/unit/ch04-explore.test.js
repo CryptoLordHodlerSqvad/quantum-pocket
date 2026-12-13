@@ -145,3 +145,36 @@ test('the root holds the Franck and Hertz entry', () => {
   const { root } = start();
   assert.ok(find(root, (node) => node.className === 'explore-franck-hertz'));
 });
+
+test('the colour square is a small swatch and the old furnace disc is gone', () => {
+  const { root } = start();
+  const swatch = byId(root, 'ch04-colour');
+  assert.ok(swatch);
+  assert.equal(swatch.className, 'ch04-swatch');
+  assert.equal(byId(root, 'explore-colour'), null);
+});
+
+test('the explore box holds only the drawing', () => {
+  const { root } = start();
+  const box = byId(root, 'explore-box');
+  assert.equal(box.children.length, 1);
+  assert.equal(box.children[0].id, 'explore-drawing');
+});
+
+test('the readout sits right after the box and holds the value and the region', () => {
+  const { root } = start();
+  const box = byId(root, 'explore-box');
+  const readout = root.children[root.children.indexOf(box) + 1];
+  assert.equal(readout.className, 'ch04-readout');
+  assert.ok(byId(readout, 'explore-value'));
+  assert.ok(byId(readout, 'explore-region'));
+});
+
+test('the swatch shows for a visible line and the region text for an invisible one', () => {
+  const { root } = start();
+  assert.equal(byId(root, 'ch04-colour').hidden, false);
+  assert.equal(byId(root, 'explore-region').hidden, true);
+  find(root, (node) => node.dataset.series === 'lyman').click();
+  assert.equal(byId(root, 'ch04-colour').hidden, true);
+  assert.equal(byId(root, 'explore-region').hidden, false);
+});

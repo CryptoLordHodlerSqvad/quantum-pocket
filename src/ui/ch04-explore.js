@@ -88,15 +88,15 @@ export function createLevelsExplore({ doc, t, chapter, onChange, depth, sound, v
   }
 
   function view() {
-    const colour = element(doc, 'span', 'explore-colour');
+    const colour = element(doc, 'span', 'ch04-colour', 'ch04-swatch');
     colour.setAttribute('aria-hidden', 'true');
     const value = element(doc, 'p', 'explore-value');
     const region = element(doc, 'p', 'explore-region');
     const drawing = element(doc, 'div', 'explore-drawing');
-    const label = element(doc, 'div', null, 'explore-label');
-    label.append(value, colour, region);
+    const readout = element(doc, 'div', null, 'ch04-readout');
+    readout.append(value, colour, region);
     const box = element(doc, 'div', 'explore-box');
-    box.append(drawing, label);
+    box.append(drawing);
     const group = seriesGroup(doc, t, explore.series, setSeries);
     const slider = sliderRow(doc, t, upperBounds(chapter, lower), {
       onStep: (step) => setUpper(upper + step),
@@ -123,6 +123,7 @@ export function createLevelsExplore({ doc, t, chapter, onChange, depth, sound, v
     const root = element(doc, 'div', 'chapter-explore');
     root.append(
       box,
+      readout,
       strip.element,
       group.element,
       slider.element,
