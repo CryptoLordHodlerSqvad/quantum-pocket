@@ -1,11 +1,11 @@
 #character { display: grid; gap: 8px; margin: 16px 0 0; }
 .character-head { display: flex; align-items: center; gap: 12px; }
-.character-portrait { flex: 0 0 64px; width: 64px; height: 64px; background: var(--paper); border: 1px solid var(--line); border-radius: 50%; }
-.character-portrait path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.character-portrait { flex: 0 0 64px; width: 64px; height: 64px; background: var(--surface); border: 1px solid var(--line); border-radius: 50%; }
+.character-portrait path { fill: none; stroke: var(--text); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 #chapter #character p:not(#character-player) { margin: 0; }
 #chapter #character-name { font-weight: 700; }
-.character-balloon { background: var(--paper); color: var(--text); border: 2px dashed var(--line); border-radius: var(--radius); padding: 10px 12px; overflow-wrap: anywhere; }
-#chapter #character-player { margin: 0 0 0 32px; padding: 10px 12px; border-radius: var(--radius); background: var(--paper); color: var(--text); font-weight: 700; overflow-wrap: anywhere; }
+.character-balloon { background: var(--surface); color: var(--text); border: 2px dashed var(--line); border-radius: var(--radius); padding: 10px 12px; overflow-wrap: anywhere; }
+#chapter #character-player { margin: 0 0 0 32px; padding: 10px 12px; border-radius: var(--radius); background: var(--surface); color: var(--text); font-weight: 700; overflow-wrap: anywhere; }
 .character-quote { margin: 0; padding: 10px 12px; border: 2px solid var(--text); border-radius: 4px; overflow-wrap: anywhere; }
 .character-quote blockquote { margin: 0 0 4px; font-style: italic; }
 .character-answers { display: grid; gap: 8px; }

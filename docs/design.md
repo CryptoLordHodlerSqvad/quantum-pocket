@@ -875,5 +875,74 @@ Same everywhere:
 - fonts vendored in the repository, no CDN, inside the 1.5 MB budget; with reduced motion stamps and balloons
   appear without movement.
 
-The styles are theme variables in `css/theme.css`, so a screen picks its environment and never a colour.
+The styles are theme variables (#371), so a screen picks its environment and never a colour.
+
+### Tokens
+
+- **Scope.** A screen root picks its environment with one attribute, `data-style="story|lab|plate|notes"`. The
+  attribute sets token overrides on that element, nothing else: the components read the same `var(--x)` in every
+  environment, so a button keeps one shape and size everywhere. The attribute goes on a screen root, never on `<html>`, where the later `:root` palette would win. With no attribute a screen keeps today's palette
+  (the `:root` values of `css/theme.css`), until #373-#377 switch each screen.
+- **Files.** `css/theme.css` holds the global tokens and today's palette in `:root`, light and dark;
+  `css/environments.css` holds the four scopes (the 199-line guard keeps them out of `theme.css`).
+- **Dark.** `prefers-color-scheme: dark` swaps each scope's values. The game has no theme switch of its own yet.
+  Measurement has one set for both themes.
+- **Contrast.** Every pair below reaches WCAG AA in each environment and theme (4.5:1 for text, 3:1 for
+  `--line` and for the focus ring); `tests/unit/theme-contrast.test.js` reads the CSS and checks them.
+- Data colours (spectral lines, ψ sign, temperature colour) stay computed by the engines, never tokens.
+
+Every environment defines, light and dark:
+
+| Token | Role | Pairs checked |
+|---|---|---|
+| `--bg` | ground of the screen | |
+| `--surface` | card, balloon, panel, counter cell (was `--paper`) | |
+| `--text` | text and ink drawings (the portrait stroke, was `--ink`) | on `--bg`, `--surface` |
+| `--text-2` | secondary text, sources | on `--bg`, `--surface` |
+| `--line` | borders that carry meaning, dividers | on `--bg`, `--surface` (3:1) |
+| `--accent` | buttons, links, focus ring, the player's curve | on `--bg`, `--surface` |
+| `--on-accent` | text on a filled accent button | on `--accent` |
+| `--yes`, `--no` | the "Holds" / "Does not hold" stamps | on `--bg`, `--surface` |
+| `--grid`, `--grid-v`, `--grid-size` | paper pattern: line colour, vertical line colour (none on ruled paper), step | decorative |
+| `--shade` | colour of the hard offset shadow | decorative |
+
+Only some environments add: `--mark` (Laboratory: the instrument in hand, 3:1 on `--bg`), `--cover`, `--tab`,
+`--margin`, `--tape` (Notebook: cover, inactive tab with `--text` on it, red margin, tape).
+
+Shared by the four environments (not by today's palette): `--radius: 4px`, `--accent-press: #0a1a3f`,
+`--shadow: 2px 3px 0 var(--shade)` for cards, `--shadow-button: 3px 4px 0 var(--shade)` for the main action.
+Fonts (`--font`, `--font-mono`, `--font-hand`) are global tokens (#372).
+
+| Token | Story light | Story dark | Lab light | Lab dark | Plate (both) | Notes light | Notes dark |
+|---|---|---|---|---|---|---|---|
+| `--bg` | #f4eedd | #1a1d22 | #10366b | #0a1f3d | #0b0c0e | #fbf5e1 | #1f2228 |
+| `--surface` | #fbf7ea | #23272e | #0c2b57 | #071830 | #1a1c20 | #ffffff | #282c33 |
+| `--text` | #1d2530 | #ece6d6 | #eef4ff | #e6eefc | #ece7dc | #1d2530 | #ece6d6 |
+| `--text-2` | #414a57 | #b9b3a4 | #c4d6f5 | #b4c8ea | #b9b3a6 | #414a57 | #b9b3a4 |
+| `--line` | #918972 | #7e8794 | #7fa0d6 | #6f90c6 | #8f8a7e | #918972 | #7e8794 |
+| `--accent` | #1e4f8f | #8fb4ea | #71a2e1 | #6d9de0 | #5b93e0 | #1e4f8f | #8fb4ea |
+| `--on-accent` | #ffffff | #10233f | #0c2b57 | #071830 | #0b0c0e | #ffffff | #10233f |
+| `--yes` | #1e6b3a | #7fcf98 | #8fe0a8 | #84d79d | #6fcf8f | #1e6b3a | #7fcf98 |
+| `--no` | #b3261e | #ff8f86 | #ffaca5 | #ff9f97 | #ff8a80 | #b3261e | #ff8f86 |
+| `--grid` | #cfd8d2 | #2a3038 | #1d4682 | #13305a | transparent | #b9c9dc | #333b47 |
+| `--grid-v` | = `--grid` | = `--grid` | = `--grid` | = `--grid` | transparent | transparent | transparent |
+| `--grid-size` | 16px | 16px | 20px | 20px | 20px | 28px | 28px |
+| `--shade` | #d9d1ba | #0d0f12 | #0c2b57 | #04101f | #000000 | #d9d1ba | #101216 |
+| extra | | | `--mark` #ffd65a | `--mark` #f2c94c | | cover #22344f, tab #c9bf9f, margin #c9584f, tape #e6d58a | cover #101a2b, tab #4a4535, margin #e07a70, tape #8f8350 |
+
+Changed from the owner's mockups, to reach AA (contrast in brackets):
+
+- Story card border #a9a391 (2.2:1 on the paper) becomes `--line` #918972 (3.0 on `--bg`, 3.3 on `--surface`).
+- Ink blue #1e4f8f on the Laboratory blue is 1.5:1 and on the Plate black 2.4:1: the accent there is the same ink
+  lightened, #71a2e1 on Lab (4.5 on `--bg`) and #5b93e0 on the Plate (6.2 on `--bg`, 5.4 on the cell); the dark
+  themes of Story and Notes use #8fb4ea (8.0 and 7.5).
+- The mockups' yes/no greens and reds sit on light paper: on the dark grounds they are lightened (table).
+- Plate border #3a3d44 (1.7:1) is not a token: borders that carry meaning use `--line` #8f8a7e (5.7:1). The
+  Plate digit #f3ead2 folds into `--text`, the counter cell #1a1c20 is `--surface`, the plate glass
+  #050506 / #0d0e11 waits for the Measurement screens (#376).
+- Story muted #5a626d folds into `--text-2` #414a57; the Story margin line waits for #373.
+
+Dark variants: Story is the same squared notebook at night (warm charcoal paper, faint grid, cream ink);
+Laboratory is a deeper cyanotype with the same white line and a slightly warmer yellow; Notes keeps the blue cover
+and red margin around a charcoal ruled page. They wait for the design reviewer's approval on the screenshots of #371.
 

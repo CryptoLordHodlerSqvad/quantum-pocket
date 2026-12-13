@@ -185,8 +185,8 @@ test('index.html loads the character stylesheet right before the explore styles'
   );
 });
 
-test('theme.css defines the paper and ink tokens in both schemes', () => {
+test('theme.css defines the surface token in both schemes and characters.css no longer reads paper or ink', () => {
   const css = load('css/theme.css');
-  assert.equal(css.match(/--paper:/g).length, 2);
-  assert.equal(css.match(/--ink:/g).length, 2);
+  assert.equal(css.match(/--surface:/g).length, 2);
+  assert.ok(!/--paper|--ink/.test(load('css/characters.css')));
 });

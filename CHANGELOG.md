@@ -16,6 +16,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Look: the four environments of the new look (Story, Laboratory, Measurement, Notebook) as light and dark colour sets that pass AA contrast; no screen wears them yet (#371).
 - Prototype of the historical characters on chapter 3's hypotheses screen: Hans Geiger, in an ink sketch, talks to the player as a collaborator in one exchange (a line, two answers, a reply, change answer); Rutherford's recalled words in a solid box with source and year, reconstructed lines in dashed balloons, a one-line legend; the choice changes no physics and no score and survives a reload (#370).
 - Forward in time on the history screen opens the next chapter; after chapter 11, the last, an end-of-game line replaces it and the main action leads back to the timeline (#362).
 - Chapter 3 playable, essential version: bench with radium C, gold foil, zinc sulphide screen and the evacuated box (thick platinum plate and electroscope as wrong instruments); nature fires a million alphas through the 1913 foil with automatic acceleration that stops at every alpha coming back beyond ninety degrees, tracks drawn in 2D and declared a drawing, alphas per million beyond each angle on a log scale with Rutherford's and Thomson's curves; the verdict counts the alphas beyond ninety degrees and gives the ratio to Thomson as a power of ten from the engine; prediction in alphas per million; explore in 2D with six metals, the alpha energy, the screen angle and three challenges (#43).
