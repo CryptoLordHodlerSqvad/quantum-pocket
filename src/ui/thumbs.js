@@ -29,7 +29,7 @@ export function curveThumb(doc, t, chapter, hypothesis, points = []) {
   const kind = kindOf(chapter);
   const chart = thumbChart(doc, t, chapter);
   const [from, to] = kind.domain(chapter);
-  const curve = kind.curve(chapter, hypothesis.formula, evenGrid(from, to, THUMB_SAMPLES));
+  const curve = kind.curve(chapter, hypothesis.formula, evenGrid(from, to, THUMB_SAMPLES), hypothesis.id);
   if (curve.length) chart.setCurve(hypothesis.id, curve, 'curve-hypothesis');
   for (const point of points) {
     chart.addPoint({ x: point.x, y: point.y, sigma: point.sigma });
