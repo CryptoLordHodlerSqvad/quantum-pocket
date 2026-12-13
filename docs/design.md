@@ -730,7 +730,8 @@ thing for itself. The drive comes from autonomy, competence and relatedness. Ins
   without changing the general choice. At researcher depth the tap opens the paragraph's source.
 - **Formulas** (owner, 13/12/2026): never for the explorer; for the enthusiast only on request, inside "Tell me
   more"; always visible for the researcher. Each chapter adds one formula card to the notebook: the formula as its
-  author wrote it, its symbols, the experiment that tested it, the source.
+  author wrote it, its symbols, the experiment that tested it, the source; the explorer's card says the
+  idea in words, without the formula.
 - **For the expert**: quantitative predictions, a way to skip the story, historical data beside the engine's
   (#364, to be specified in its issue).
 - **What changes besides text**: the form of the prediction (three drawings for the explorer, a mark on an axis
