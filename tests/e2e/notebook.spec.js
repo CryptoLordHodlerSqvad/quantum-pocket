@@ -95,7 +95,8 @@ test('a verdict unlocks its page and it survives a reload', async ({ page }) => 
   await page.tap('#chapter-entry');
   await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
   expect((await screen(page)).notebook.found).toEqual(['ch01/beckmann', 'ch01/rock-salt-plate', 'ch01/infinity', 'ch01/wien-necessary']);
-  await expect(page.locator('#notebook-open')).toBeHidden();
+  await expectStage(page, 'bench');
+  expect((await screen(page)).prediction).not.toBeNull();
   expectNoConsoleErrors(errors);
 });
 

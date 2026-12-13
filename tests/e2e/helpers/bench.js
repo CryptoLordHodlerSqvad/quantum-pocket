@@ -1,4 +1,4 @@
-import { expectStage, screen } from './game.js';
+import { expectAsked, screen } from './game.js';
 
 export async function assembleBench(page) {
   if (!(await screen(page)).bench.ready) {
@@ -8,5 +8,5 @@ export async function assembleBench(page) {
     await page.tap('[data-slot="detector"]');
   }
   await page.tap('#chapter-action');
-  await expectStage(page, 'predict');
+  await expectAsked(page);
 }

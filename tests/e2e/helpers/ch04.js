@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 import { advance } from './explore.js';
-import { expectStage, screen } from './game.js';
+import { expectAsked, expectStage, screen } from './game.js';
 import { waitForGame } from './journey.js';
 
 export async function settleStamp(page) {
@@ -31,6 +31,7 @@ export async function assembleHydrogenBench(page) {
 }
 
 export async function predictWith(page, depth, choice) {
+  if ((await screen(page)).stage === 'nature') return;
   if (depth === 'explorer') {
     await page.tap(`[data-choice="${choice}"]`);
     return;
@@ -43,7 +44,7 @@ export async function reachPrediction(page, hypothesis) {
   await expectStage(page, 'bench');
   if (!(await screen(page)).bench.ready) await assembleHydrogenBench(page);
   await page.tap('#chapter-action');
-  await expectStage(page, 'predict');
+  await expectAsked(page);
 }
 
 export async function playFromPrediction(page, depth, choice) {

@@ -12,3 +12,4 @@
 #predict-less, #predict-more { min-width: 48px; min-height: 48px; padding: 0; font-size: 24px; }
 #predict-lock { width: 100%; min-height: var(--main-action-min); font-size: var(--fs-l); font-weight: 700; color: var(--bg); background: var(--accent); border-color: var(--accent); }
 #predict-unknown { align-self: center; }
+#chapter #chapter-predict-note { margin: 0; font-size: var(--fs-s); color: var(--text-2); }
