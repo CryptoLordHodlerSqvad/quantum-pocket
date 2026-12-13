@@ -1,1 +1,14 @@
 .curve-radius { stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 2 3; fill: none; }
+
+#explore-box.ch08-box, #explore-box.ch08-box .explore-stage { background: #121417; }
+.ch08-turns { display: flex; justify-content: center; gap: 8px; margin: 0 0 8px; }
+.ch08-turns button, .ch08-steps button { min-width: 48px; min-height: 48px; }
+#explore-slice[aria-pressed='true'] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.ch08-readout { margin: 0 0 8px; }
+.ch08-readout p { margin: 0 0 4px; font-variant-numeric: tabular-nums; }
+.ch08-readout #explore-value { font-weight: 600; }
+.ch08-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+.ch08-label { flex: 1 1 8em; overflow-wrap: anywhere; }
+.ch08-steps { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.ch08-value { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+.ch08-steps button[aria-disabled='true'] { opacity: 0.4; }
