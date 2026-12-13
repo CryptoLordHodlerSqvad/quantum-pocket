@@ -83,6 +83,7 @@ export const kind = Object.freeze({
   total,
   points,
   curve,
+  thumbCurve: (chapter, id) => hypothesisPath(chapter, id),
   judge,
   domain: () => [-VIEW_HALF_CM * THUMB_ASPECT, VIEW_HALF_CM * THUMB_ASPECT],
   range: () => [-VIEW_HALF_CM, VIEW_HALF_CM],

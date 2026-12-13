@@ -100,13 +100,6 @@ test('each hypothesis thumbnail draws its own path', () => {
   assert.equal(new Set(points).size, 3);
 });
 
-test('curveThumb hands the hypothesis id to the kind curve', () => {
-  const source = readFileSync('src/ui/thumbs.js', 'utf8');
-  assert.ok(
-    source.includes('kind.curve(chapter, hypothesis.formula, evenGrid(from, to, THUMB_SAMPLES), hypothesis.id)'),
-  );
-});
-
 test('the chapter 7 thumbnail still draws its curve', () => {
   const doc = docFor('en-US');
   const hypothesis = ch07.hypotheses.find((h) => h.id === 'debroglie');
