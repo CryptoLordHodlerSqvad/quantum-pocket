@@ -67,6 +67,17 @@ function openSection(doc, t, chapter, depth) {
   forward.textContent = t('action.forward');
   const soon = element(doc, 'p');
   soon.textContent = t('chapter.comingSoon');
-  section.append(heading, item, next, forward, soon);
+  section.append(heading, item, ...epilogueParts(doc, t, chapter, depth), next, forward, soon);
   return section;
+}
+
+function epilogueParts(doc, t, chapter, depth) {
+  if (!chapter.epilogue) return [];
+  const title = element(doc, 'h3', null, 'chapter-epilogue-title');
+  title.textContent = t('chapter.epilogue');
+  const item = sourcedEntry(doc, t, 'chapter-epilogue', chapter.epilogue);
+  const { key, source } = chapter.epilogue;
+  const [body] = item.children;
+  body.after(moreButton({ doc, t, paragraph: body, key, source, depth: depth() }));
+  return [title, item];
 }

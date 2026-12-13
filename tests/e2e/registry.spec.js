@@ -43,13 +43,14 @@ async function chapterLabel(page, key, year) {
   return dict['action.chapter'].replace('{action}', dict[key]).replace('{year}', String(year));
 }
 
-test('registry: ch01, ch02, ch03, ch04 and ch06 are built from the index', async ({ page }) => {
+test('registry: ch01 to ch06 are built from the index', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await openHome(page);
-  await expect(page.locator('.timeline-card')).toHaveCount(5);
+  await expect(page.locator('.timeline-card')).toHaveCount(6);
   await expect(page.locator('#chapter-entry-ch02')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch03')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch04')).toHaveCount(1);
+  await expect(page.locator('#chapter-entry-ch05')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch06')).toHaveCount(1);
   await expect(page.locator('.timeline-next')).toHaveCount(0);
   await expect(page.locator('#chapter-entry')).toHaveClass(/recommended/);

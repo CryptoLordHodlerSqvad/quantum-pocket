@@ -1,7 +1,7 @@
 {
   "id": "ch05",
   "year": 1922,
-  "engine": "qubit",
+  "engine": "stern-gerlach",
   "title": {
     "key": "ch05.title",
     "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
@@ -74,7 +74,7 @@
     {
       "id": "classical",
       "key": "ch05.hypothesis.classical",
-      "person": "Larmor, as Stern stated it",
+      "person": "Joseph Larmor, Otto Stern",
       "year": 1921,
       "formula": "classical",
       "source": "Stern, Z. Phys. 7, 249-253 (1921)",
@@ -85,7 +85,7 @@
     {
       "id": "bohr",
       "key": "ch05.hypothesis.bohr",
-      "person": "Otto Stern, from Bohr's model",
+      "person": "Niels Bohr, Otto Stern",
       "year": 1921,
       "formula": "bohr",
       "source": "Stern, Z. Phys. 7, 249-253 (1921); Sommerfeld, Phys. Z. 17, 491-507 (1916); Debye, Phys. Z. 17, 507-512 (1916)",
@@ -116,7 +116,7 @@
       "key": "ch05.predict.axis",
       "quantity": "traceSeparationMm",
       "min": 0,
-      "max": 0.5,
+      "max": 0.3,
       "start": 0.1,
       "steps": {
         "enthusiast": 0.02,
@@ -125,8 +125,9 @@
       "params": {
         "length": 3.5
       },
-      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922), fig. 5: outer edges b = 0.20 mm, inner edges a = 0.11 mm, at the widest point. The axis does not separate the hypotheses (the classical band reaches the same maximum if the atom carries one magneton): it separates the shape. Engine: delta z = mu_B G L^2 / (m v^2), G = 1000 T/m, L = 0.035 m, m(Ag) = 1.791e-25 kg: 0.146 mm at 660 m/s, 0.215 mm at 543 m/s. Values computed by Ymir, 12/12/2026"
-    }
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922), fig. 5: outer edges b = 0.20 mm, inner edges a = 0.11 mm, at the widest point. The axis does not separate the hypotheses (the classical band reaches the same maximum if the atom carries one magneton): it separates the shape. Engine: delta z = mu_B G L^2 / (m v^2), G = 1000 T/m, L = 0.035 m, m(Ag) = 1.791e-25 kg: 0.146 mm at 660 m/s, 0.215 mm at 543 m/s. Values computed by Ymir, 12/12/2026; range 0-0.3 so every mark falls on the plate, drawn from -0.15 to +0.15 mm (lead acting as physics reviewer, 13/12/2026, recomputed: 0.14562 mm at 660 m/s)"
+    },
+    "prompt": "ch05.predict.prompt"
   },
   "experiment": {
     "ovenCelsius": 1000,
@@ -142,7 +143,8 @@
     "bohrMagnetonJoulePerTesla": 9.274e-24,
     "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
     "grade": "documented",
-    "note": "read in Bauer's English translation, arXiv:2301.11343: length 1.1 mm, a = 0.11, b = 0.20 mm (fig. 5, tr. p. 4), 8 hours, vacuum 1e-5 mm Hg, no undeflected atoms, attraction slightly stronger than repulsion, deflected bands wider than the undeflected image because of the speed distribution (tr. p. 4-5). The two traces close at the ends like lips (the field falls away from the edge, SB16 fig. 4): not two parallel lines. Oven 1000 C, gradient 10 T/cm, field 0.1 T from Friedrich & Herschbach 2003 p. 56; 660 m/s is Stern's 1920 speed for silver (FH03 p. 54). A uniform classical band holds only for one speed (#48)"
+    "note": "read in Bauer's English translation, arXiv:2301.11343: length 1.1 mm, a = 0.11, b = 0.20 mm (fig. 5, tr. p. 4), 8 hours, vacuum 1e-5 mm Hg, no undeflected atoms, attraction slightly stronger than repulsion, deflected bands wider than the undeflected image because of the speed distribution (tr. p. 4-5). The two traces close at the ends like lips (the field falls away from the edge, SB16 fig. 4): not two parallel lines. Oven 1000 C, gradient 10 T/cm, field 0.1 T from Friedrich & Herschbach 2003 p. 56; 660 m/s is Stern's 1920 speed for silver (FH03 p. 54). A uniform classical band holds only for one speed (#48). Game choices (lead acting as physics reviewer, 13/12/2026): 240 atoms, each from the oven with a random orientation (cos theta uniform) measured along the field by the qubit engine, up with probability (1 + cos theta)/2, so half and half; every atom lands on its trace at plus or minus half the engine separation at 660 m/s, one speed, no beam width. The lips are drawn: along the 1.1 mm trace the separation falls as 1 - (2x/1.1 mm)^2 and closes at the ends, as on fig. 5; only the widest point is computed. Attraction and repulsion are drawn equal",
+    "atoms": 240
   },
   "anecdotes": [
     {
@@ -361,5 +363,10 @@
       "grade": "documented",
       "note": "mu one magneton, only parallel or opposed to the field"
     }
-  ]
+  ],
+  "ladder": {
+    "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+    "grade": "documented",
+    "note": "ch05.ladder.ask paraphrases the article's result (Bauer's translation, arXiv:2301.11343, tr. p. 4-5): two separate beams, no undeflected atoms, direct experimental proof of space quantization; in Gerlach's voice because note 5 says he did the final experiments alone. The earlier text was about the bench, while the aid ladder runs on the hypotheses screen (lead acting as physics reviewer, 13/12/2026)"
+  }
 }

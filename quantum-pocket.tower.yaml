@@ -73,7 +73,7 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore monta l'esperimento sulla rotaia DOM (tocco o trascinamento, #171) e guarda la scena 3D (#29, #211); guida a fasi (#179). «Pronto» con ogni posto del capitolo pieno; modelli 3D per capitolo in scenes/ (#42, #43). #44: ogni strumento col suo modello; un montaggio inadatto dà l'indizio dell'epoca e resta sul banco. Dettagli: docs/design.md §2."
+        description: "Il giocatore monta l'esperimento sulla rotaia DOM (tocco o trascinamento, #171) e guarda la scena 3D (#29, #211); guida a fasi (#179). «Pronto» con ogni posto pieno; modelli 3D per capitolo in scenes/, uno per strumento (#42-#44, #48). Un montaggio inadatto dà l'indizio dell'epoca e resta sul banco (#44). Dettagli: docs/design.md §2."
         files:
           - { path: src/game/bench.js, optional: true }
           - { path: src/game/bench-hint.js, optional: true }
@@ -93,13 +93,14 @@ layers:
           - { path: src/render/scenes/ch03-scattering.js, optional: true }
           - { path: src/render/scenes/index.js, optional: true }
           - { path: src/render/scenes/ch04-spectrum.js, optional: true }
+          - { path: src/render/scenes/ch05-stern-gerlach.js, optional: true }
           - { path: src/render/scenes/ch06-compton.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
         runtime: telefono
         status: planned
-        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Ogni capitolo dà il suo modulo di previsione e il testo del segno (createPredict, markText in chapter-kinds.js, #43, #44, #49). Dettagli: docs/design.md Screen 4."
+        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Ogni capitolo dà il suo modulo di previsione e il testo del segno (createPredict, markText in chapter-kinds.js, #43, #44, #49); il cap. 5 usa quelli comuni, segno in mm (#48). Dettagli: docs/design.md Screen 4."
         files:
           - { path: src/ui/chapter-views.js, optional: true }
           - { path: src/ui/predict-axis.js, optional: true }
@@ -118,7 +119,7 @@ layers:
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti, giudizio a 4σ (#130, #31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa, tracce 2D (#43). Cap. 4: 60 fotoni sulla lastra; tocco su una riga, scala dei livelli; secondo tocco, orbite (#44). Cap. 6: 41 letture dello spettrometro a 90°, giudica la lettura più alta; alla meraviglia la riga non spostata e tre angoli, 45°, 90°, 135° (#49). Dettagli: docs/design.md Screen 5."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni, righe e livelli (#44). Cap. 5: 240 atomi d'argento dal motore qubit, due tracce a labbra, la lastra si sviluppa (#48). Cap. 6: 41 letture dello spettrometro a 90°, tre angoli alla meraviglia (#49). Dettagli: docs/design.md Screen 5."
         files:
           - { path: src/chapters/ch01.js, optional: true }
           - { path: src/ui/chapter-run.js, optional: true }
@@ -132,6 +133,10 @@ layers:
           - { path: src/ui/ch04-run.js, optional: true }
           - { path: src/ui/ch04-nature.js, optional: true }
           - { path: src/ui/ch04-ladder.js, optional: true }
+          - { path: src/ui/ch05-run.js, optional: true }
+          - { path: src/ui/ch05-nature.js, optional: true }
+          - { path: src/ui/verdict-parts.js, optional: true }
+          - { path: css/stern-gerlach.css, optional: true }
           - { path: src/ui/ch06-run.js, optional: true }
           - { path: src/ui/ch06-nature.js, optional: true }
           - { path: src/ui/ch06-angles.js, optional: true }
@@ -141,7 +146,7 @@ layers:
         label: Tipo di capitolo
         runtime: telefono
         status: planned
-        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione, curve di Rutherford e Thomson (#43); ch04.js idrogeno, righe di Balmer, fotoni, scala dei livelli e orbite dal motore (#44); ch06.js Compton, letture dello spettrometro sulle due righe del motore, peso della riga non spostata dal motore (#49)."
+        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno, righe di Balmer (#44); ch05.js stern-gerlach, non qubit come i cap. 10 e 11: atomi misurati dal motore qubit (#48); ch06.js Compton, due righe dal motore (#49)."
         files:
           - { path: src/chapters/kinds.js, optional: true }
           - { path: src/chapters/ch01.js, optional: true }
@@ -152,6 +157,8 @@ layers:
           - { path: src/ui/chapter-kinds.js, optional: true }
           - { path: src/chapters/ch04.js, optional: true }
           - { path: data/chapters/ch04.json, optional: true }
+          - { path: src/chapters/ch05.js, optional: true }
+          - { path: data/chapters/ch05.json, optional: true }
           - { path: src/chapters/ch06.js, optional: true }
           - { path: data/chapters/ch06.json, optional: true }
       - id: aiuti
@@ -170,7 +177,7 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio, cursore in THz (#42). Cap. 3 in 2D: apparato dall'alto, metallo, energia e angolo dello schermo (#43). Cap. 4 in 2D: scala del salto, livelli di arrivo e di partenza, Franck e Hertz solo testo (#44). Cap. 6 in 2D: spettro delle due righe, quadrante con l'angolo del rilevatore, cinque bersagli (#49). Dettagli: docs/design.md Screen 6."
+        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). Cap. 3 in 2D: apparato dall'alto (#43). Cap. 4 in 2D: scala del salto (#44). Cap. 5 in 2D: fino a tre magneti in fila, divisione di ciascuno dal motore qubit (#48). Cap. 6 in 2D: spettro, quadrante dell'angolo, cinque bersagli (#49). Dettagli: docs/design.md Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
@@ -185,6 +192,9 @@ layers:
           - { path: src/ui/ch03-explore.js, optional: true }
           - { path: src/ui/ch03-explore-parts.js, optional: true }
           - { path: src/ui/ch04-explore.js, optional: true }
+          - { path: src/chapters/ch05-explore.js, optional: true }
+          - { path: src/ui/ch05-explore.js, optional: true }
+          - { path: src/ui/ch05-chain.js, optional: true }
           - { path: src/chapters/ch06-explore.js, optional: true }
           - { path: src/ui/ch06-explore.js, optional: true }
           - { path: src/ui/ch06-dial.js, optional: true }
@@ -194,7 +204,7 @@ layers:
         label: Com'è andata
         runtime: telefono
         status: planned
-        description: "Com'è andata davvero: chi, quando, l'articolo, cosa cambiò dopo; chicche nel taccuino (#34), ognuna con fonte. #251: «Gioca da capo» torna a read; restano finito, esplora e taccuino. #256: riavvolge le voci di history del capitolo (history.go(-pushed), poi replaceState a read): l'Indietro del telefono da read torna alla home."
+        description: "Com'è andata davvero: chi, quando, l'articolo, cosa cambiò dopo; chicche nel taccuino (#34), ognuna con fonte. «Gioca da capo» torna a read e riavvolge le voci di history del capitolo (#251, #256): l'Indietro da read torna alla home. L'epilogo del capitolo, solo testo, dopo il problema aperto (#48)."
         files:
           - { path: src/ui/chapter-history.js, optional: true }
           - { path: src/ui/chapter-screen.js, optional: true }
@@ -636,7 +646,9 @@ links:
   - { from: motori.motore-radiazione, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: capitolo.esito, to: motori.motore-radiazione, kind: call, label: "natura, capitolo 1" }
   - { from: capitolo.tipo-capitolo, to: motori.motore-quanti-luce, kind: call, label: "natura, capitolo 2" }
-  - { from: capitolo.tipo-capitolo, to: motori.motore-classico, kind: call, label: "natura, capitolo 3" }
+  - { from: capitolo.tipo-capitolo, to: motori.motore-classico, kind: call, label: "natura, capitoli 3 e 5" }
+  - { from: capitolo.tipo-capitolo, to: motori.motore-quantistico, kind: call, label: "natura, capitolo 5" }
+  - { from: capitolo.esplora, to: motori.motore-quantistico, kind: call, label: "magneti in fila, capitolo 5" }
   - { from: scienza.test-fisici, to: sviluppo.check, label: fa parte del check }
   - { from: scienza.errore-fisica, to: sviluppo.squad, label: passo di correzione }
   - { from: scienza.chi-rivede, to: sviluppo.merge, label: "fisica ok" }
