@@ -14,6 +14,9 @@ import { createLinePredict, lineMark } from './ch04-predict.js';
 import { createSilverRun } from './ch05-run.js';
 import { createMagnetsExplore } from './ch05-explore.js';
 import { createValuePredict } from './value-predict.js';
+import { createScanRun } from './ch06-run.js';
+import { createComptonExplore } from './ch06-explore.js';
+import { createPeakPredict } from './ch06-predict.js';
 
 const KINDS = Object.freeze({
   radiation: Object.freeze({ createRun, createExplore, createPredict: createAxisPredict, markText: radiationMark }),
@@ -21,6 +24,7 @@ const KINDS = Object.freeze({
   scattering: Object.freeze({ createRun: createScatterRun, createExplore: createScatterExplore, createPredict: createScatterPredict, markText: scatterMark }),
   hydrogen: Object.freeze({ createRun: createSpectrumRun, createExplore: createLevelsExplore, createPredict: createLinePredict, markText: lineMark }),
   'stern-gerlach': Object.freeze({ createRun: createSilverRun, createExplore: createMagnetsExplore, createPredict: createValuePredict, markText: chapterMark }),
+  compton: Object.freeze({ createRun: createScanRun, createExplore: createComptonExplore, createPredict: createPeakPredict, markText: lineMark }),
 });
 
 export function uiFor(chapter) {

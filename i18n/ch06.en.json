@@ -121,9 +121,9 @@
   },
   "ch06.ladder.askName": "Compton",
   "ch06.ladder.ask": {
-    "explorer": "You need X-rays, a light target to scatter them and an instrument that measures their wavelength.",
-    "enthusiast": "Compton scatters the X-rays of a molybdenum tube on a graphite block and measures the wavelength of the scattered rays with a crystal spectrometer.",
-    "researcher": "You need an X-ray source with a sharp line, a light scatterer with loosely bound electrons and a Bragg spectrometer with ionization chamber to measure the scattered wavelength at a given angle."
+    "explorer": "My hypothesis: an X-ray quantum spends all its energy and momentum on one electron. The electron recoils, and the quantum that leaves has less energy: a longer wavelength.",
+    "enthusiast": "I suggest that an X-ray quantum, when it is scattered, spends all its energy and momentum on one particular electron, which recoils. The scattered quantum is left with less energy, so its wavelength is longer, and more so the larger the angle.",
+    "researcher": "My hypothesis: when an X-ray quantum is scattered, it spends all its energy and momentum on one particular electron, which scatters it in a definite direction and recoils. The scattered quantum loses the kinetic energy of the recoil, so its wavelength grows with the angle, and the formula contains no adjustable constant."
   },
   "ch06.ladder.askBy": "Compton, 1923",
   "ch06.depthSample": {
@@ -151,5 +151,32 @@
   "ch06.explore.target.lead": "Lead",
   "ch06.challenge.rightAngle": "Find the angle where the shift equals Compton's length.",
   "ch06.challenge.double": "Find the angle where the shift is twice that at ninety degrees.",
-  "ch06.challenge.heavy": "Find a target where the unshifted line wins."
+  "ch06.challenge.heavy": "At ninety degrees, find a target where the unshifted line wins.",
+  "ch06.thumbX": "Wavelength",
+  "ch06.thumbY": "Intensity",
+  "ch06.axisX": "Wavelength in pm",
+  "ch06.axisY": "Intensity",
+  "ch06.predict.prompt": "Where will the scattered peak be?",
+  "ch06.predict.value": "{value} pm",
+  "ch06.predict.valueText": "Scattered peak at {value} pm",
+  "ch06.ghostMark": "Your prediction: {value} pm",
+  "ch06.predictionMark": "For the scattered peak you predicted {value} pm",
+  "ch06.readings.one": "{count} reading",
+  "ch06.readings.other": "{count} readings",
+  "ch06.phase.start": "Spectrometer at {angle} degrees, from {min} to {max} pm",
+  "ch06.phase.end": "Highest reading at {peak} pm",
+  "ch06.gap": {
+    "explorer": "The highest reading is at {peak} pm, {shift} pm beyond the {lambda0} pm of the X-rays that arrive. A wave that only shakes the electron would have left it at {lambda0} pm.",
+    "enthusiast": "The spectrometer finds its highest reading at {peak} pm: {shift} pm longer than the {lambda0} pm of the molybdenum line. In Thomson's theory the electron radiates at the frequency of the wave that drives it, so the scattered peak should have stayed at {lambda0} pm.",
+    "researcher": "Highest reading at {peak} pm, {shift} pm above the incident {lambda0} pm, far beyond the spread of the readings. Thomson scattering by a free electron at rest keeps the frequency: the whole scattered peak should sit on the incident line at every angle. A small unshifted line is there, but the main peak has moved."
+  },
+  "ch06.angles.prompt": "Turn the detector to another angle.",
+  "ch06.angleButton": "{angle}°",
+  "ch06.detectorAngle": "Detector angle",
+  "ch06.shiftValue": "{angle}°: shift {shift} pm, scattered line at {line} pm",
+  "ch06.showing": "At {angle} degrees: highest reading at {peak} pm",
+  "ch06.explore.targets": "Target",
+  "ch06.explore.angleText": "{value} degrees",
+  "ch06.explore.smaller": "Smaller angle",
+  "ch06.explore.larger": "Larger angle"
 }

@@ -169,6 +169,27 @@ Prediction form chapter by chapter. All **[physics]**.
   no atom lies strictly between the two traces, the classical card only if some do. Gap text: the atoms, how many
   up and down, none in between. Prediction (Screen 4): the explorer chooses between the hatched lens and the two
   lips on the same axes; enthusiast and researcher place a mark in mm.
+- Chapter 6 (#49, lead acting as physics reviewer 13/12/2026, essential version): no 3D on this screen. The
+  spectrometer stands at 90° from the beam (the prediction's angle) and scans the wavelength from 69 to 77 pm in
+  steps of 0.2 pm: 41 readings, one intensity value each, as Compton measured (section 2). The first 10 every 300 ms
+  with a tick (pitch from the position on the scan), then every 100 ms, the verdict 700 ms after the last, as chapter
+  4. Each reading is the engine's spectrum of graphite at that angle: the unshifted line at λ0 = 70.8 pm and the
+  shifted line at the engine's λ′ (73.23 pm at 90°), each a Gaussian of σ 0.3 pm and the same width, so that heights
+  compare weights; the weight of the unshifted line is the engine's `unshiftedFraction` (Thomas-Fermi atom, 12 % for
+  graphite at 90°); a flat background of 0.08 and seeded Gaussian noise of 0.015 of a whole line (Compton's points are
+  "a little erratic"). Chart: intensity (no unit) against wavelength in pm, 69-77; the chosen hypothesis's curve is
+  one whole line on the background, at λ0 for Thomson, at λ′ for Compton (his free electron gives no unshifted line:
+  the measurement shows a small one, which the wonder explains); the ghost is the other drawing's curve or the axis
+  mark as a dashed vertical line. Count row "41 readings"; `aria-live` at the first reading ("Spectrometer at 90
+  degrees, from 69 to 77 pm") and at the last ("Highest reading at 73.2 pm"), never per reading. Judge: a hypothesis
+  holds when the highest reading falls within 0.5 pm of its line (λ0 for Thomson, λ′ for Compton). Gap text: the
+  peak, its distance from λ0, and λ0.
+- Chapter 6, moment of wonder (#49): when Compton holds, right under the stamp (so the chart stays in sight on a
+  phone) "Turn the detector to another angle." and three 48 px buttons 45°, 90°, 135° (`experiment.angles`, the
+  November 1923 angles; `aria-pressed`, 90° at first; two per row when large text needs it); then the wonder text and
+  the unshifted line in one paragraph (`ch06.unshifted`, today's view). A tap redraws the chart at once
+  with the 41 readings of that angle (same seed, no animation) and Compton's line at the new λ′, and one line from
+  the engine reads "135°: shift 4.14 pm, scattered line at 74.94 pm"; one polite live line says the highest reading.
 - Chapter 7 (#50, lead acting as physics reviewer 13/12/2026, essential version): no 3D on this screen. The event is
   a reading of the collector as Davisson and Germer took it, not a single electron: the engine's `collectorCurve` is
   a relative current, and a beam 25° wide moving a few degrees cannot be located from a few hundred electrons. The
@@ -288,6 +309,19 @@ Prediction form chapter by chapter. All **[physics]**.
   (P = cos²(Δ/2), Δ the angle between the two axes: 1 or 1/2 here). Challenges of type `sequence` are done when the
   row equals their magnets: z-z (all up), z-x (half), z-x-z (half down again). Cut for later: a 3D view, the tilted
   magnet at researcher depth (P = cos²(θ/2)), atoms one at a time in explore.
+- Chapter 6 (#49, lead 13/12/2026, essential version): 2D, no 3D scene. The box holds the spectrum chart (69-77 pm):
+  the engine's two lines at the chosen angle and target, each of σ 0.3 pm, heights the weights, on the background,
+  no noise, redrawn only on a change; the box is as tall as the chart. Under the box one row: a small top-view dial (decorative: the beam from the
+  left, the block, the dashed half circle, ticks at 45°, 90°, 135°, the detector arm at the angle) and the readout
+  from the engine, "90°: shift 2.43 pm, scattered line at 73.23 pm". Below: the challenge strip; a "Target" group of
+  five 48 px buttons in rows of three, one per row with large text (graphite, aluminium, copper, silver, lead; Z from the data; `aria-pressed`;
+  start graphite); − slider + for the detector angle, 0-180°, step 15, start 45 (at 90° a challenge would be done before any
+  move). Below the fold: the explanation and
+  the challenge list. Challenges: `shiftEqualsComptonWavelength` done when the engine's shift equals its Compton
+  wavelength (90°); `shiftRatio` when the shift is twice the shift at 90° (180°); `unshiftedDominates` when, at 90°,
+  the unshifted weight is above one half (copper 0.67, silver 0.82, lead 0.92; graphite 0.12, aluminium 0.33). The
+  target changes only the weight of the unshifted line, never where the shifted one falls. Cut for later: the bench
+  spectrometer turning in 3D, the broadening of the shifted line, the cloud chamber of Compton and Simon.
 - Chapter 7 (#50, lead acting as physics reviewer 13/12/2026, essential version): 2D, a present-day thought
   experiment (de Broglie's "small opening" of 1923, Kennard's Gaussian of 1927). The box holds the screen 10 cm
   behind a Gaussian slit (`explore.screenCm`), seen face on: x the position on the screen in mm, −20 to 20
@@ -366,6 +400,12 @@ Prediction form chapter by chapter. All **[physics]**.
   sample x 0: the knife-edge magnet (a triangular pole over a grooved one) or the flat-pole magnet (two parallel flat
   poles, wrong); detector x 1.1: the glass plate or the zinc sulphide screen (wrong). Each instrument has its own
   model. **Ready** with all three; a wrong instrument answers with its hint of the time and the bench stays.
+- Chapter 6 (#49, lead 13/12/2026): the same rail, three places. Source x −1.2: the molybdenum X-ray tube, a glass
+  tube with its water-cooled target (or a sodium lamp, wrong); sample x 0: the graphite block on a post; detector: the
+  calcite spectrometer with its ionization chamber and two slits on an arm turned 90° from the beam, behind the block
+  (or a glass prism on the same arm, wrong). Each instrument has its own model. **Ready** with all three; a wrong
+  instrument answers with its hint and the bench stays. On the bench the arm stays at 90°, the angle of the
+  prediction: the detector turns at the moment of wonder and in explore. Ask and Show me on the bench come later.
 - Chapter 7 (#50, lead 13/12/2026): the same rail, three places; the electrons travel left to right and come back.
   Source x −1.2: the electron gun, a box with the hot filament and a tube pointing at the crystal; sample x 0: the
   nickel single crystal, a small bright block on a holder with its face towards the gun, or the block of ordinary
@@ -390,7 +430,7 @@ What "an event" is chapter by chapter, and the moment of wonder. All **[physics]
 | 3 | Rutherford 1909-1913 | An alpha particle: a thin track, the flash on the zinc sulphide screen | After thousands of almost straight tracks (deflected by a degree or two), one comes back towards the source: with a thin foil the bounce is rarer than one in a thousand, so acceleration is needed. The tracks are a graphic rendering: Geiger and Marsden saw only the flashes on the screen. The camera follows it. The shell-and-tissue-paper sentence comes afterwards, as "Rutherford recalls" (said years later). |
 | 4 | Bohr 1913-1914 | A photon reaching the spectroscope plate | The hydrogen spectrum is not a rainbow: in the visible four thin lines accumulate (656, 486, 434, 410 nm), exactly where the formula puts them; the plate records others in the near ultraviolet. Tap on a line: first the **level ladder** E_n = −13.6 eV/n² with the jump that produces it (values still right today, up to fine structure); only then, with a second tap, the circular orbits labelled "Bohr model, 1913". |
 | 5 | Stern and Gerlach 1922 | A silver atom landing on the plate | Every atom ends up above or below, never in between. The continuous smear predicted by classical physics does not form: two traces. No "discovery of spin". Non-playable 1925 epilogue: spin (Uhlenbeck and Goudsmit) and exclusion (Pauli) close the open problem. |
-| 6 | Compton 1923 | A measurement point as Compton took it: the detector at a fixed scattering angle, the crystal spectrometer on one wavelength, one intensity value. Molybdenum Kα X-rays (70.8 pm), graphite target, calcite crystal spectrometer selecting a wavelength at each reflection angle (Phys. Rev. 21, 483, fig. 4); ionization-chamber detector, to verify on Phys. Rev. 22, 409. In the May 1923 article the X-ray spectrum is measured only at 90° (70.8 → 73.0 pm; theory 73.2): 45°, 90° and 135° are in the November 1923 article, Phys. Rev. 22, 409 | The scattered X-ray peak is not where the incoming one was: it has shifted. The player rotates the detector and the shift grows with the angle, Δλ = (h/mc)(1 − cos θ), h/mc = 2.43 pm: 0.71 pm at 45°, 2.43 at 90°, 4.14 at 135°; change the target and the shifted peak stays put, while the weight of the unshifted line changes, higher for heavy targets. The shifted peak is also broader, and grows relative to the other towards large angles (Phys. Rev. 22, 409). The unshifted line in one sentence: "Some rays bounce off electrons tightly bound to their atom: then the whole atom recoils, tens of thousands of times heavier than an electron, and the shift becomes too small to see." That is today's explanation; Compton's 1923 explanation is to be read on the original. |
+| 6 | Compton 1923 | A measurement point as Compton took it: the detector at a fixed scattering angle, the crystal spectrometer on one wavelength, one intensity value. Molybdenum Kα X-rays (70.8 pm), graphite target, calcite crystal spectrometer selecting a wavelength at each reflection angle (Phys. Rev. 21, 483, fig. 4); ionization-chamber detector (Phys. Rev. 22, 410-411). In the May 1923 article the X-ray spectrum is measured only at 90° (70.8 → 73.0 pm; theory 73.2): 45°, 90° and 135° are in the November 1923 article, Phys. Rev. 22, 409 | The scattered X-ray peak is not where the incoming one was: it has shifted. The player rotates the detector and the shift grows with the angle, Δλ = (h/mc)(1 − cos θ), h/mc = 2.43 pm: 0.71 pm at 45°, 2.43 at 90°, 4.14 at 135°; change the target and the shifted peak stays put, while the weight of the unshifted line changes, higher for heavy targets. The shifted peak is also broader, and grows relative to the other towards large angles (Phys. Rev. 22, 409). The unshifted line in one sentence: "Some rays bounce off electrons tightly bound to their atom: then the whole atom recoils, tens of thousands of times heavier than an electron, and the shift becomes too small to see." That is today's explanation; Compton's 1923 explanation is to be read on the original. |
 | 7 | de Broglie, Davisson and Germer 1924-1927 | A reading of the collector current at one angle, as Davisson and Germer took it (a beam of very many electrons) | Reading after reading the collector sweeps from 20° to 90° and a peak rises near 50° at 54 V, as for a wave. Then the voltage changes and the peak moves: 45° at 64 V, near 58° at 44 V; far from 54 V it weakens, because the crystal diffracts in three dimensions and not like a flat grating (Phys. Rev. 30, 717 and 729). At the moment of wonder the player moves the voltage. In "explore": the single slit; narrowing it, the pattern widens as a property of the state: first minimum at sin θ = λ/a. The link with σx·σp ≥ ħ/2 (Kennard 1927) holds as an idea, but for a sharp-edged slit the pattern's σp is infinite: if the product is shown in numbers at researcher depth, the slit must be Gaussian. No microscope, no "measurement that disturbs": Heisenberg's microscope appears only in "how it went", as his reasoning criticised by Bohr. |
 | 8 | Schrödinger and Born 1926 | A position measurement on a different atom | The orbital cloud builds point by point. Switching to 2s an empty shell appears inside the cloud: a small cloud near the nucleus, then a spherical surface at 106 pm (2 Bohr radii) where no point ever lands, then the outer cloud. Not a hollow ball: the centre is full. Point-by-point position measurement is a modern experiment, not one of 1926: say so. |
 | 9 | Anderson 1932 | A track in the cloud chamber | A track curving the "wrong" way and curving more after the lead plate: it goes that way and has positive charge; a proton with that curvature would stop after half a centimetre, the track goes more than five. In 1933 Anderson could say: mass less than twenty times the electron's; "equal" is today's knowledge. Dirac enters as a hypothesis in play from 1931, with his 1930 mistake (protons). |
@@ -405,8 +445,7 @@ Physics risks applied above:
   point and the next.
 - Chapter 4: levels first, then orbits as the 1913 model; chapter 8 corrects them.
 - Chapter 1: the event is a measurement point, not a photon.
-- Still to read on the original: Compton, Phys. Rev. 22, 409 (detector and the 1923 explanation of the unshifted
-  line); Davisson and Germer, the peak's trend with voltage.
+- Still to read on the original: Davisson and Germer, the peak's trend with voltage.
 
 ## 3. Anecdotes, rewards, reasons to come back
 

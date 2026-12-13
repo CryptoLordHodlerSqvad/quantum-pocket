@@ -121,9 +121,9 @@
   },
   "ch06.ladder.askName": "Compton",
   "ch06.ladder.ask": {
-    "explorer": "Servono raggi X, un bersaglio leggero che li diffonda e uno strumento che misuri la loro lunghezza d'onda.",
-    "enthusiast": "Compton diffonde i raggi X di un tubo al molibdeno su un blocco di grafite e misura la lunghezza d'onda dei raggi diffusi con uno spettrometro a cristallo.",
-    "researcher": "Serve una sorgente di raggi X con una riga netta, un diffusore leggero con elettroni poco legati e uno spettrometro di Bragg con camera di ionizzazione per misurare la lunghezza d'onda diffusa a un angolo dato."
+    "explorer": "La mia ipotesi: un quanto di raggi X spende tutta la sua energia e il suo impulso su un solo elettrone. L'elettrone rincula, e il quanto che esce ha meno energia: una lunghezza d'onda più lunga.",
+    "enthusiast": "Suppongo che un quanto di raggi X, quando viene diffuso, spenda tutta la sua energia e il suo impulso su un elettrone particolare, che rincula. Al quanto diffuso resta meno energia, quindi la sua lunghezza d'onda è più lunga, tanto più quanto più grande è l'angolo.",
+    "researcher": "La mia ipotesi: quando un quanto di raggi X viene diffuso, spende tutta la sua energia e il suo impulso su un elettrone particolare, che lo diffonde in una direzione definita e rincula. Il quanto diffuso perde l'energia cinetica del rinculo, quindi la sua lunghezza d'onda cresce con l'angolo, e la formula non contiene alcuna costante aggiustabile."
   },
   "ch06.ladder.askBy": "Compton, 1923",
   "ch06.depthSample": {
@@ -151,5 +151,32 @@
   "ch06.explore.target.lead": "Piombo",
   "ch06.challenge.rightAngle": "Trova l'angolo dove lo spostamento vale la lunghezza di Compton.",
   "ch06.challenge.double": "Trova l'angolo dove lo spostamento è il doppio che a novanta gradi.",
-  "ch06.challenge.heavy": "Trova un bersaglio dove vince la riga non spostata."
+  "ch06.challenge.heavy": "A novanta gradi, trova un bersaglio dove vince la riga non spostata.",
+  "ch06.thumbX": "Lunghezza d'onda",
+  "ch06.thumbY": "Intensità",
+  "ch06.axisX": "Lunghezza d'onda in pm",
+  "ch06.axisY": "Intensità",
+  "ch06.predict.prompt": "Dove sarà il picco diffuso?",
+  "ch06.predict.value": "{value} pm",
+  "ch06.predict.valueText": "Picco diffuso a {value} pm",
+  "ch06.ghostMark": "La tua previsione: {value} pm",
+  "ch06.predictionMark": "Per il picco diffuso avevi previsto {value} pm",
+  "ch06.readings.one": "{count} lettura",
+  "ch06.readings.other": "{count} letture",
+  "ch06.phase.start": "Spettrometro a {angle} gradi, da {min} a {max} pm",
+  "ch06.phase.end": "Lettura più alta a {peak} pm",
+  "ch06.gap": {
+    "explorer": "La lettura più alta è a {peak} pm, {shift} pm oltre i {lambda0} pm dei raggi X che arrivano. Un'onda che fa solo vibrare l'elettrone l'avrebbe lasciata a {lambda0} pm.",
+    "enthusiast": "Lo spettrometro trova la lettura più alta a {peak} pm: {shift} pm più lunga dei {lambda0} pm della riga del molibdeno. Nella teoria di Thomson l'elettrone irraggia alla frequenza dell'onda che lo muove, quindi il picco diffuso sarebbe dovuto restare a {lambda0} pm.",
+    "researcher": "Lettura più alta a {peak} pm, {shift} pm sopra i {lambda0} pm incidenti, ben oltre la dispersione delle letture. La diffusione di Thomson su un elettrone libero e fermo conserva la frequenza: l'intero picco diffuso dovrebbe stare sulla riga incidente a ogni angolo. Una piccola riga non spostata c'è, ma il picco principale si è mosso."
+  },
+  "ch06.angles.prompt": "Ruota il rilevatore a un altro angolo.",
+  "ch06.angleButton": "{angle}°",
+  "ch06.detectorAngle": "Angolo del rilevatore",
+  "ch06.shiftValue": "{angle}°: spostamento {shift} pm, riga diffusa a {line} pm",
+  "ch06.showing": "A {angle} gradi: lettura più alta a {peak} pm",
+  "ch06.explore.targets": "Bersaglio",
+  "ch06.explore.angleText": "{value} gradi",
+  "ch06.explore.smaller": "Angolo minore",
+  "ch06.explore.larger": "Angolo maggiore"
 }
