@@ -26,7 +26,7 @@ are what follows from it.
 - Public repository on CryptoLordHodlerSqvad, published on GitHub Pages.
 - Italian and English with real i18n: one file per language, keys checked by a test.
 - Audience: curious people who know nothing about quantum physics. Content real and accurate, physical and
-  historical, with sources.
+  historical, with sources. Widened on 13 December to a second audience (below).
 - UX and UI matter: stages of a few minutes, one hand, resume where you left off.
 
 ## Genre: a historical video game (9 December 2026)
@@ -94,6 +94,33 @@ are what follows from it.
 - Intermediate milestones close with a `vX.Y.0-rc.N` tag on `dev`, without deploy. Semantic versions, GitHub
   releases and `CHANGELOG.md`.
 - **Publication only at v1.0 without bugs**: no Pages before then.
+
+## Graphics and audiences (13 December 2026)
+
+> "Two audiences, same content: complete beginners who want to understand how quantum physics was born and
+> works, and students, teachers and professionals who replay the experiments for passion, revision or fun. A game
+> that is pleasant to play, not a lesson."
+
+The owner's brief and the answers to its five open points are in #364. They widen the audience of 8 December
+(curious people who know nothing) to a second audience that already knows the physics.
+
+- **Chapter order.** Explorer: the chronological order is recommended, step by step. Enthusiast and researcher:
+  all chapters open.
+- **Formulas.** Explorer: never. Enthusiast: on request, inside "Tell me more". Researcher: always visible.
+- **Characters.** The historical characters talk to the player, who is their collaborator: they explain reasons,
+  ask questions, suggest. The starting model is the existing "Ask" help (Geiger in chapter 3).
+- **Poetic licence** on tone (jokes, character, encouragement), never on facts: no wrong physics, no discovery
+  credited to someone else, no forbidden metaphor.
+- **Two registers.** A dashed border marks a reconstructed line; a solid border marks real words, with source and
+  year.
+- **Four environments, four styles** (story, laboratory, measurement, notebook), with what stays the same
+  everywhere. Details in [design.md](design.md#7-look-four-environments).
+- **Screens.** Comfortable on Android and iPhone, about 360 to 430 px wide.
+- **Building the experiment.** Two views with a Schematic / 3D switch: a 2D technical schematic and a 3D scene of
+  the same bench. The bench opens on the schematic and remembers the last choice. Final goal: every chapter in 2D
+  and 3D.
+- **Explore** stays in the Plate style (dark), as decided in #361.
+- **To confirm on the chapter 3 prototype:** portraits as a sober ink sketch; one exchange per screen.
 
 ## Out of scope
 

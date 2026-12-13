@@ -27,6 +27,11 @@ button offers the next stage.
   you heat it more?": not the "ultraviolet catastrophe", a name from 1911).
 - Fixed at the bottom: **Resume** with the precise point ("Rutherford, the bench"). All chapters can be opened; the
   recommended next one is highlighted.
+- Order per depth (owner, 13/12/2026, #364): the explorer is led through the chronological order step by step,
+  with the next chapter recommended; enthusiast and researcher find all chapters open, in any order. Still open:
+  whether the explorer's later chapters are only advised or locked, and what the bottom button becomes when there
+  is no single next chapter. A player who jumps ahead reads one line on the intro: "here we take X as known, from
+  chapter N".
 - Finished chapters: tap to go back to "explore"; they stay finished after visiting explore again. "Play again" at the bottom of "How it went" replays from stage 1 and keeps the chapter finished, the explore challenges and the notebook; while replaying the card reads "Again, stage N of 3" with all three segments full (#251).
 
 **Screen 1. Introduction and problem** (30-45 s, reading and one tap)
@@ -38,7 +43,8 @@ button offers the next stage.
 
 **Screen 2. Hypotheses and hints** (60-90 s, horizontal swipe between cards, tap to choose)
 - The hypotheses of the time are **person cards**: portrait, name, year, the idea in one sentence, and a real
-  sentence of the time with its source in small print. Under each card a small hand-drawn graph of **what that
+  sentence of the time with its source in small print. The people of the chapter talk to the player as their
+  collaborator (section 3, Characters). Under each card a small hand-drawn graph of **what that
   hypothesis predicts** (for Thomson: many small deflections, almost none beyond 90°).
 - Hints and thought experiments are notes pinned to the card that suggested them; they open with a tap, one at a
   time.
@@ -339,7 +345,8 @@ Prediction form chapter by chapter. All **[physics]**.
 
 ### Stage 3: explore and find out how it went (2-4 min)
 
-**Screen 6. Explore in 3D** (60-180 s, one finger to rotate the object, large sliders at the bottom)
+**Screen 6. Explore in 3D** (60-180 s, one finger to rotate the object, large sliders at the bottom). It stays in
+the Plate style, dark in both themes (#361, #364).
 - The chapter's object fills the top two thirds; at the bottom 2-3 sliders (never more than three visible at once).
 - Against aimless wandering: **three short optional challenges** in a strip above the sliders ("Find an orbital
   with two nodes", "Make the two detectors' counts flat", "Get S above 2.7"). Each is recognised by itself when the
@@ -521,6 +528,17 @@ Prediction form chapter by chapter. All **[physics]**.
 
 ## 2. The 3D bench
 
+### Schematic and 3D
+
+- The bench has two views of the same rail and the same instruments: a **2D technical schematic** (white line
+  drawing on blue, labels in the typewriter face) and the **3D scene**. A two-button switch, Schematic / 3D, sits
+  under the view (owner, 13/12/2026, #364).
+- The bench **opens on the schematic** and remembers the last choice of the player, across chapters and reloads.
+- Picking, placing, removing and Ready work the same in both views; the instrument in hand is yellow in both.
+  The view gestures and buttons below belong to the 3D view only.
+- Every schematic is checked by the physics reviewer: it is a drawing of a real apparatus. Final goal: every
+  chapter in 2D and 3D.
+
 ### Choose, place, rotate
 
 - **The bench is a rail with fixed slots**: source, sample or slit, detector, plus a slot for the accessory
@@ -659,6 +677,21 @@ Physics risks applied above:
   "Stern recalls...". The legends in [chapters.md](chapters.md#legends-not-to-use) stay out, or enter as declared
   legends ("It is often said that... In fact...").
 
+### Characters
+
+- The historical people of each chapter talk to the player, who is their **collaborator**: they explain their
+  reasons, ask questions, suggest. The model is the existing "Ask" help on the bench (Geiger in chapter 3). The
+  player's role is written chapter by chapter.
+- **Poetic licence** on tone (jokes, character, encouragement), never on facts: no wrong physics, no discovery
+  credited to someone else, no forbidden metaphor.
+- **Two registers**, never mixed: a balloon with a **dashed border** is a reconstructed line; a box with a
+  **solid border** holds real words, with source and year (a recollection says so: "Rutherford recalls it in
+  1936"). A one-line legend says what the borders mean.
+- Lines live in `i18n/`, Italian and English, three depths, each marked reconstructed or quoted with its source.
+- To confirm in front of the chapter 3 prototype (hypotheses screen): portraits as a **sober ink sketch**, and
+  **one exchange per screen** (a line, the player's answer, the reply). Whether to extend to every chapter is
+  decided after the prototype.
+
 ### Rewards
 
 No points, coins, stars or lives announced in advance: expected rewards tied to the task reduce the will to do the
@@ -695,6 +728,11 @@ thing for itself. The drive comes from autonomy, competence and relatedness. Ins
   three choices. The change applies at once, the position in the chapter stays.
 - **More on one point**: on **every paragraph** a "Tell me more" tap shows that paragraph at the next depth,
   without changing the general choice. At researcher depth the tap opens the paragraph's source.
+- **Formulas** (owner, 13/12/2026): never for the explorer; for the enthusiast only on request, inside "Tell me
+  more"; always visible for the researcher. Each chapter adds one formula card to the notebook: the formula as its
+  author wrote it, its symbols, the experiment that tested it, the source.
+- **For the expert**: quantitative predictions, a way to skip the story, historical data beside the engine's
+  (#364, to be specified in its issue).
 - **What changes besides text**: the form of the prediction (three drawings for the explorer, a mark on an axis
   with units for enthusiast and researcher) and the units of the sliders. The loop stays the same.
 
@@ -737,8 +775,8 @@ listed variants apply.
     type.
 21. **Notebook**: collected pages turn with the thumb, with a fold shadow.
 22. **Resume halfway**: on reopening, one line, "You were at Rutherford's bench", and the bench as it was.
-23. **Everywhere** (deferred): long press on a term (photon, spin, node) opens a one-line definition at the chosen
-    depth.
+23. **Everywhere**: a tap on a term marked `*term*` (photon, spin, node) opens a one-line definition at the chosen
+    depth. Was deferred; brought forward for the explorer (#364).
 24. **First opening**: no tutorial. The first chapter is the tutorial: the drawer has only two instruments, both
     right.
 
@@ -747,6 +785,9 @@ listed variants apply.
 ### Budget
 
 - **Reference**: a mid-range Android 3-4 years old and an iPhone 4-5 years old.
+- **Screens**: comfortable from 360 to 430 px wide (Android such as Samsung and Nothing Phone, iPhone), still
+  usable at 320 px with text at 200%. No fixed widths, no fixed heights on text, safe areas respected, targets at
+  least 44 px (the main button keeps 56 px).
 - **Touch response**: something visible within 100 ms; input handling within 50 ms.
 - **Frames**: 60 per second while dragging or while the experiment happens, about 10 ms of code per frame.
   Acceptable to drop to 30 in "explore" with 100 thousand points, never below.
@@ -800,3 +841,26 @@ broken cases. Not worth the risk.
 - Scalable text (relative units), contrast 4.5:1 even in sunlight (light backgrounds on reading screens).
 - Every outcome also has a text description for screen readers ("312 atoms above, 298 below, none in between").
 - Portrait screen. In landscape the game stays portrait in the centre.
+
+## 7. Look: four environments
+
+Owner, 13/12/2026 (#364). Mockups at 390 px on the owner's private canvas; their texts are placeholders, not facts.
+
+| Environment | Where | Style |
+|---|---|---|
+| Story | home, intro, hypotheses, characters, "How it went" | Notebook: light squared paper, years as ink stamps, speech balloons, pencil notes |
+| Laboratory | building the bench | Cyanotype: white drawing on blue, the instrument in hand in yellow; Schematic and 3D views |
+| Measurement | "Nature answers", "Explore" | Plate: black ground, sharp dots, digit counter |
+| Notebook | notes, anecdotes, formula cards | Ruled page with a red margin on a blue cover, tabs per person, cards with tape |
+
+Same everywhere:
+
+- one typeface for titles and text; a typewriter face for labels, years and sources; handwriting only for notes;
+- buttons of one shape and size; ink blue as the accent; the "Holds" / "Does not hold" stamps;
+- light and dark themes for Story, Laboratory and Notebook; Measurement is dark in both;
+- data dots stay sharp: no glow, no blur, no bloom (detail 17 and the chapter rules above still hold);
+- fonts vendored in the repository, no CDN, inside the 1.5 MB budget; with reduced motion stamps and balloons
+  appear without movement.
+
+The styles are theme variables in `css/theme.css`, so a screen picks its environment and never a colour.
+
