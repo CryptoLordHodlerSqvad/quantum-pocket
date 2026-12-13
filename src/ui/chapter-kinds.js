@@ -17,6 +17,8 @@ import { createValuePredict } from './value-predict.js';
 import { createScanRun } from './ch06-run.js';
 import { createComptonExplore } from './ch06-explore.js';
 import { createPeakPredict } from './ch06-predict.js';
+import { createCollectorRun } from './ch07-run.js';
+import { createSlitExplore } from './ch07-explore.js';
 import { createOrbitalRun } from './ch08-run.js';
 import { createOrbitalExplore } from './ch08-explore.js';
 import { countMark } from './ch08-predict.js';
@@ -28,6 +30,7 @@ const KINDS = Object.freeze({
   hydrogen: Object.freeze({ createRun: createSpectrumRun, createExplore: createLevelsExplore, createPredict: createLinePredict, markText: lineMark }),
   'stern-gerlach': Object.freeze({ createRun: createSilverRun, createExplore: createMagnetsExplore, createPredict: createValuePredict, markText: chapterMark }),
   compton: Object.freeze({ createRun: createScanRun, createExplore: createComptonExplore, createPredict: createPeakPredict, markText: lineMark }),
+  waves: Object.freeze({ createRun: createCollectorRun, createExplore: createSlitExplore, createPredict: createValuePredict, markText: lineMark }),
   orbital: Object.freeze({ createRun: createOrbitalRun, createExplore: createOrbitalExplore, createPredict: createValuePredict, markText: countMark }),
 });
 

@@ -101,8 +101,8 @@
   },
   "ch07.wonder": {
     "explorer": "Gli elettroni escono dal cristallo come un'onda da un reticolo: il picco cade proprio all'angolo che dà l'onda di de Broglie.",
-    "enthusiast": "Il picco sta dove le onde rimandate dalle file di atomi si sommano, e la lunghezza d'onda che serve è proprio quella di de Broglie. Gli elettroni si diffrangono come i raggi X. Qui arrivano uno alla volta per farti vedere il picco crescere; Davisson e Germer misuravano la corrente di moltissimi elettroni.",
-    "researcher": "Con la lunghezza d'onda di de Broglie e il passo delle file di atomi il primo ordine cade a circa un grado dall'angolo misurato. Il picco però è largo, e sta su un fondo di elettroni diffusi. Gli elettroni uno alla volta sono una resa moderna: Davisson e Germer misuravano la corrente di un fascio con moltissimi elettroni."
+    "enthusiast": "Il picco sta dove le onde rimandate dalle file di atomi si sommano, e la lunghezza d'onda che serve è proprio quella di de Broglie. Gli elettroni si diffrangono come i raggi X. Come Davisson e Germer, hai misurato la corrente di moltissimi elettroni, angolo per angolo.",
+    "researcher": "Con la lunghezza d'onda di de Broglie e il passo delle file di atomi il primo ordine cade a circa un grado dall'angolo misurato. Il picco però è largo, e sta su un fondo di elettroni diffusi. Ogni lettura, come per Davisson e Germer, è la corrente di un fascio con moltissimi elettroni."
   },
   "ch07.ladder.point": {
     "explorer": "Ripensa a cosa succedeva cambiando la tensione: il picco restava fermo o si spostava?",
@@ -141,5 +141,45 @@
   },
   "ch07.challenge.halve": "Dimezza la fenditura e guarda quanto si allarga la macchia.",
   "ch07.challenge.oneDegree": "Trova la fenditura che dà una macchia larga un grado.",
-  "ch07.challenge.shorterWave": "Dimezza l'onda dell'elettrone senza toccare la fenditura."
+  "ch07.challenge.shorterWave": "Dimezza l'onda dell'elettrone senza toccare la fenditura.",
+  "ch07.predict.prompt": "Che cosa fa il picco quando cambia la tensione?",
+  "ch07.predict.value": "{value}°",
+  "ch07.predict.valueText": "Picco a {value} gradi dal fascio",
+  "ch07.ghostMark": "La tua previsione: {value}°",
+  "ch07.predictionMark": "Per l'angolo del picco avevi previsto {value}°",
+  "ch07.thumbX": "Tensione",
+  "ch07.thumbY": "Angolo del picco",
+  "ch07.axisX": "Angolo dal fascio in gradi",
+  "ch07.axisY": "Corrente",
+  "ch07.readings.one": "{voltage} V: {count} lettura",
+  "ch07.readings.other": "{voltage} V: {count} letture",
+  "ch07.scan": "{voltage} V",
+  "ch07.phase.start": "Collettore a {voltage} volt, da {min} a {max} gradi",
+  "ch07.phase.end": "{voltage} volt: lettura più alta a {peak} gradi",
+  "ch07.peakAt": "{angle}° a {voltage} V",
+  "ch07.peaks": "Letture più alte: {peaks}",
+  "ch07.gap": {
+    "explorer": "Da una tensione all'altra la lettura più alta si è spostata di {moved}°.",
+    "enthusiast": "Fra una tensione e l'altra la lettura più alta si è spostata fino a {moved}°.",
+    "researcher": "Nelle tre scansioni la lettura più alta si è spostata di {moved}°."
+  },
+  "ch07.hint.debroglie": {
+    "explorer": "A una tensione la lettura più alta è caduta lontano dall'angolo di de Broglie: il fascio è largo e sta su un fondo in discesa.",
+    "enthusiast": "A una tensione la lettura più alta è caduta lontano dall'angolo dell'onda di de Broglie. Il fascio è largo, e il fondo in discesa può spostarne la cima.",
+    "researcher": "A una tensione la lettura più alta cade oltre la tolleranza da arcsin(λ/d). Il fascio è largo e sta su un fondo che cala con l'angolo, e questo sposta il massimo della curva sotto la riga."
+  },
+  "ch07.voltage.prompt": "Cambia la tensione.",
+  "ch07.voltage.label": "Tensione",
+  "ch07.voltage.less": "Tensione più bassa",
+  "ch07.voltage.more": "Tensione più alta",
+  "ch07.voltage.valueText": "{value} volt",
+  "ch07.voltage.value": "{voltage} V: lunghezza d'onda {wavelength} Å, picco a {angle}°",
+  "ch07.voltage.noBeam": "{voltage} V: lunghezza d'onda {wavelength} Å, oltre i {spacing} Å: nessun fascio",
+  "ch07.explore.axisX": "Posizione sullo schermo in mm",
+  "ch07.explore.dots": "Ogni punto è un elettrone; l'altezza serve solo al disegno.",
+  "ch07.explore.value": "Lunghezza d'onda {wavelength} Å, larghezza angolare {spread}°",
+  "ch07.explore.slit": "Larghezza della fenditura",
+  "ch07.explore.slitText": "{value} nanometri",
+  "ch07.explore.narrower": "Fenditura più stretta",
+  "ch07.explore.wider": "Fenditura più larga"
 }
