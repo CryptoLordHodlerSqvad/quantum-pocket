@@ -131,6 +131,7 @@
   "bench.removed": "Tornato nel cassetto: {instrument}.",
   "bench.mounted": "✓ Sul banco",
   "bench.firstTap": "Prima tocca: {instrument}.",
+  "bench.itsPlace": "Il suo posto: {slot}.",
   "bench.slot.sample": "Campione",
   "bench.slot.accessory": "Accessorio",
   "notebook.open": "Taccuino",
