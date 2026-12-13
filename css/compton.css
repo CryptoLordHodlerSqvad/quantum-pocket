@@ -2,3 +2,13 @@
 .ch06-angle { flex: 1; min-height: 48px; min-width: 48px; }
 .ch06-angle[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
 #ch06-shift { font-variant-numeric: tabular-nums; }
+.ch06-readout { display: flex; align-items: center; gap: 8px; min-height: 56px; }
+.ch06-readout #explore-value { flex: 1; }
+.ch06-dial { width: 96px; height: 56px; flex: none; }
+.ch06-beam { stroke: var(--text-2); stroke-width: 2; }
+.ch06-forward { stroke: var(--line); stroke-dasharray: 3 3; }
+.ch06-ring { fill: none; stroke: var(--line); stroke-dasharray: 2 3; }
+.ch06-tick { stroke: var(--text-2); stroke-width: 1.5; }
+.ch06-block { fill: var(--text); }
+.ch06-arm { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.ch06-head { fill: var(--accent); }
