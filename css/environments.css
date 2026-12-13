@@ -1,7 +1,7 @@
 [data-style] {
   --radius: 4px;
   --font: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
-  --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: 'QP Mono', 'QP Mono Fallback', ui-monospace, Menlo, Consolas, monospace;
   --accent-press: #0a1a3f;
   --grid-v: var(--grid);
   --shadow: 2px 3px 0 var(--shade);

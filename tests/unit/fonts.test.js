@@ -134,10 +134,17 @@ test('the shared rule and theme set the families as planned', async () => {
   const [env, theme] = await Promise.all(['css/environments.css', 'css/theme.css'].map((f) => readFile(new URL(f, root), 'utf8')));
   const shared = declarations(env.match(/\[data-style\]\s*\{([^}]*)\}/)[1]);
   assert.ok(shared['--font'].startsWith("'Newsreader'"));
-  assert.ok(shared['--font-mono'].startsWith("'IBM Plex Mono'"));
+  assert.ok(shared['--font-mono'].startsWith("'QP Mono'"));
   const themed = declarations(theme);
   assert.ok(themed['--font-hand'].startsWith("'Caveat'"));
   assert.equal(declarations(theme.match(/:root\s*\{([^}]*)\}/)[1])['--font'].includes('Newsreader'), false);
+});
+
+test('the reserved font name Plex appears in no page or stylesheet', async () => {
+  const cssFiles = (await walk(new URL('css/', root))).filter((u) => u.pathname.endsWith('.css'));
+  const files = [new URL('index.html', root), ...cssFiles];
+  const sources = await Promise.all(files.map((u) => readFile(u, 'utf8')));
+  for (const [i, text] of sources.entries()) assert.equal(text.includes('Plex'), false, files[i].pathname);
 });
 
 test('handwriting is only used by theme.css and notebook.css', async () => {
