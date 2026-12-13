@@ -98,6 +98,12 @@
   "action.forward": "Avanti nel tempo",
   "action.replay": "Gioca da capo",
   "chapter.comingSoon": "Il prossimo capitolo arriva presto.",
+  "action.timeline": "Torna alla cronologia",
+  "chapter.end": {
+    "explorer": "Questo era l'ultimo capitolo: il viaggio finisce qui. Ogni capitolo resta sulla linea del tempo, da rigiocare.",
+    "enthusiast": "Questo era l'ultimo capitolo: il viaggio tra gli esperimenti finisce qui. Ogni capitolo resta sulla linea del tempo, da rigiocare o a un'altra profondità.",
+    "researcher": "Questo era l'ultimo capitolo: il viaggio finisce con la domanda qui sopra, ancora aperta. Ogni capitolo resta sulla linea del tempo, da rigiocare a un'altra profondità o con altre ipotesi."
+  },
   "settings.sound": "Suono",
   "settings.title": "Impostazioni",
   "settings.motion": "Riduci il movimento",

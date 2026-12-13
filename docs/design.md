@@ -513,7 +513,11 @@ Prediction form chapter by chapter. All **[physics]**.
 - Chapter 5 (#48): the chapter's `epilogue` (1925: Pauli, Uhlenbeck and Goudsmit; 1927, Fraser) as text with its
   source under the heading "Epilogue", after the open problem and before the next question. Not playable.
 - At the bottom: **the problem that remained open**, which is the next chapter's question. Button: **Forward in
-  time**.
+  time**, by the next entry of `data/chapters/index.json` (#362):
+  - a playable chapter: the button opens it, as its timeline card does;
+  - an entry marked `coming`: the button is disabled, with "The next chapter is coming soon.";
+  - no next entry (chapter 11, the last): no button and no "coming soon", but an end-of-game line (`chapter.end`,
+    three depths), and the main action leads back to the timeline (`action.timeline`) instead of Play again.
 
 ## 2. The 3D bench
 
