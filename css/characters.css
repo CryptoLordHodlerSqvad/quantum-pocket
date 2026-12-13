@@ -5,7 +5,7 @@
 #chapter #character p:not(#character-player) { margin: 0; }
 #chapter #character-name { font-weight: 700; }
 .character-balloon { background: var(--paper); color: var(--text); border: 2px dashed var(--line); border-radius: var(--radius); padding: 10px 12px; overflow-wrap: anywhere; }
-#chapter #character-player { margin: 0 0 0 32px; }
+#chapter #character-player { margin: 0 0 0 32px; padding: 10px 12px; border-radius: var(--radius); background: var(--paper); color: var(--text); font-weight: 700; overflow-wrap: anywhere; }
 .character-quote { margin: 0; padding: 10px 12px; border: 2px solid var(--text); border-radius: 4px; overflow-wrap: anywhere; }
 .character-quote blockquote { margin: 0 0 4px; font-style: italic; }
 .character-answers { display: grid; gap: 8px; }

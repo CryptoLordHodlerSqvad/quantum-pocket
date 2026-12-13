@@ -49,13 +49,13 @@ function quoteFigure(doc, t, quote) {
   block.append(words);
   const by = element(doc, 'figcaption', null, 'chapter-source');
   by.textContent = t(quote.by);
-  const parts = [label, block, by];
+  const parts = [label, block];
   if (quote.grade !== 'documented') {
     const told = element(doc, 'p', null, 'chapter-source');
     told.textContent = t('chapter.told');
     parts.push(told);
   }
-  figure.append(...parts);
+  figure.append(...parts, by);
   return figure;
 }
 
@@ -77,9 +77,8 @@ function answerButtons(doc, t, answers, onChoose) {
 function exchange(context, id, onChange) {
   const { doc, t, chapter } = context;
   const answer = answerOf(chapter, id);
-  const player = speech(doc, t, t(answer.key));
-  player.id = 'character-player';
-  player.className = 'character-balloon character-player';
+  const player = element(doc, 'p', 'character-player', 'character-player');
+  player.textContent = t(answer.key);
   const replyBox = element(doc, 'div', 'character-reply', 'character-balloon');
   replyBox.setAttribute('tabindex', '-1');
   replyBox.append(speech(doc, t, text(t, answer.reply)));
@@ -96,14 +95,17 @@ export function characterView(context) {
   const section = element(doc, 'section', 'character', 'character');
   section.setAttribute('aria-labelledby', 'character-name');
   const focusIn = (selector) => section.querySelector(selector)?.focus({ preventScroll: true });
+  let current = loadAnswer(storage, chapter);
 
   function choose(id) {
+    current = id;
     saveAnswer(storage, chapter, id);
     draw();
     focusIn('#character-reply');
   }
 
   function change() {
+    current = null;
     saveAnswer(storage, chapter, null);
     draw();
     focusIn(`#character-answer-${characters.answers[0].id}`);
@@ -118,11 +120,10 @@ export function characterView(context) {
     line.append(speech(doc, t, t(characters.line.key)));
     const legend = element(doc, 'p', 'character-legend', 'chapter-source character-legend');
     legend.textContent = t('characters.legend');
-    const id = loadAnswer(storage, chapter);
     const middle =
-      id === null
+      current === null
         ? [answerButtons(doc, t, characters.answers, choose)]
-        : exchange(context, id, change);
+        : exchange(context, current, change);
     section.replaceChildren(head, line, quoteFigure(doc, t, characters.quote), ...middle, legend);
   }
 
