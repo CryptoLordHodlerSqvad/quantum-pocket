@@ -11,10 +11,10 @@ const readJson = (rel) => JSON.parse(fs.readFileSync(`${ROOT}${rel}`, 'utf8'));
 const readText = (rel) => fs.readFileSync(`${ROOT}${rel}`, 'utf8');
 
 describe('chapter 8 is enabled', () => {
-  test('the real index has ch08 playable right after ch06', () => {
+  test('the real index has ch08 playable right after ch07', () => {
     const registry = readRegistry(readJson('data/chapters/index.json'));
     const ids = registry.map((entry) => entry.id);
-    assert.equal(ids.indexOf('ch08'), ids.indexOf('ch06') + 1);
+    assert.equal(ids.indexOf('ch08'), ids.indexOf('ch07') + 1);
     assert.equal(registry[ids.indexOf('ch08')].coming, false);
   });
 

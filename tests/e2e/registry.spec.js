@@ -46,7 +46,7 @@ async function chapterLabel(page, key, year) {
 test('registry: ch01 to ch08 are built from the index', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await openHome(page);
-  await expect(page.locator('.timeline-card')).toHaveCount(7);
+  await expect(page.locator('.timeline-card')).toHaveCount(8);
   await expect(page.locator('#chapter-entry-ch02')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch03')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch04')).toHaveCount(1);
