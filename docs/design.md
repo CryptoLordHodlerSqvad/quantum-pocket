@@ -292,7 +292,7 @@ Prediction form chapter by chapter. All **[physics]**.
   experiment (de Broglie's "small opening" of 1923, Kennard's Gaussian of 1927). The box holds the screen 10 cm
   behind a Gaussian slit (`explore.screenCm`), seen face on: x the position on the screen in mm, −20 to 20
   (`explore.screenHalfWidthMm`), no y axis. 300 electrons (`explore.electrons`) as dots: the position of each from
-  the engine's `gaussianSlitHit` with σθ = λ/(4πσx) (fixed seed, so the same electrons spread or close up as the
+  the engine's `gaussianSlitHit` with σθ = λ/(4πσx) (fixed seed `explore.seed`, so the same electrons spread or close up as the
   sliders move; one missing the screen is not drawn), the height a drawing from the effects stream. Redrawn at once
   on a change, no animation, zero frames when still. Under the box: "Each dot is one electron; the height is only
   for drawing." Then the readout from the engine, "Wavelength 1.67 Å, spread 0.76°" (λ two decimals, σθ in degrees

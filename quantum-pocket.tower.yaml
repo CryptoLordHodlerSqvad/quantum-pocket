@@ -198,6 +198,7 @@ layers:
           - { path: src/ui/ch05-chain.js, optional: true }
           - { path: src/chapters/ch07-explore.js, optional: true }
           - { path: src/ui/ch07-explore.js, optional: true }
+          - { path: src/ui/ch07-slit.js, optional: true }
       - id: storia-vera
         type: output
         label: Com'è andata

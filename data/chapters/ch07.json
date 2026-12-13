@@ -320,9 +320,10 @@
     "screenCm": 10,
     "screenHalfWidthMm": 20,
     "electrons": 300,
+    "seed": 1927,
     "source": "Kennard, Z. Phys. 44, 326-352 (1927); de Broglie, C. R. 177, 549 (1923)",
     "grade": "documented",
-    "note": "Gaussian aperture of width sigma_x, plane wave in: minimum-uncertainty state, sigma_p = hbar/(2 sigma_x), angular spread sigma_theta = lambda/(4 pi sigma_x). At 54 V: 0.2 nm 3.80 deg, 0.5 nm 1.52, 1 nm 0.761, 2 nm 0.380, 5 nm 0.152. Below 0.2 nm the slit is smaller than an atom: a thought experiment, said so. Screen at 10 cm as Thomson and Reid's plate; the drawing shows -20 to 20 mm of it (at 54 V and 1 nm the spot has sigma 1.33 mm; at 20 V and 0.2 nm 11 mm, partly off the drawing; at 300 V and 5 nm 0.11 mm), 300 electrons from a fixed seed (lead, 13/12/2026). Sharp-edged slit only as a comparison: first minimum sin theta = lambda/a (a = 1 nm 9.6 deg), sigma_p not finite. Kennard from metadata only",
+    "note": "Gaussian aperture of width sigma_x, plane wave in: minimum-uncertainty state, sigma_p = hbar/(2 sigma_x), angular spread sigma_theta = lambda/(4 pi sigma_x). At 54 V: 0.2 nm 3.80 deg, 0.5 nm 1.52, 1 nm 0.761, 2 nm 0.380, 5 nm 0.152. Below 0.2 nm the slit is smaller than an atom: a thought experiment, said so. Screen at 10 cm as Thomson and Reid's plate; the drawing shows -20 to 20 mm of it (at 54 V and 1 nm the spot has sigma 1.33 mm; at 20 V and 0.2 nm 11 mm, partly off the drawing; at 300 V and 5 nm 0.11 mm), 300 electrons from the fixed seed (seed, a game choice; lead, 13/12/2026). Sharp-edged slit only as a comparison: first minimum sin theta = lambda/a (a = 1 nm 9.6 deg), sigma_p not finite. Kennard from metadata only",
     "challenges": [
       {
         "id": "halve",
