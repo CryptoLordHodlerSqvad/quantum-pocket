@@ -25,6 +25,8 @@ import { countMark } from './ch08-predict.js';
 import { createTrackRun } from './ch09-run.js';
 import { createTrackExplore } from './ch09-explore.js';
 import { createTrackPredict } from './ch09-predict.js';
+import { createPairRun } from './ch10-run.js';
+import { createBellExplore } from './ch10-explore.js';
 
 const KINDS = Object.freeze({
   radiation: Object.freeze({ createRun, createExplore, createPredict: createAxisPredict, markText: radiationMark }),
@@ -36,6 +38,7 @@ const KINDS = Object.freeze({
   waves: Object.freeze({ createRun: createCollectorRun, createExplore: createSlitExplore, createPredict: createValuePredict, markText: lineMark }),
   orbital: Object.freeze({ createRun: createOrbitalRun, createExplore: createOrbitalExplore, createPredict: createValuePredict, markText: countMark }),
   classical: Object.freeze({ createRun: createTrackRun, createExplore: createTrackExplore, createPredict: createTrackPredict, markText: lineMark }),
+  bell: Object.freeze({ createRun: createPairRun, createExplore: createBellExplore, createPredict: createValuePredict, markText: lineMark }),
 });
 
 export function uiFor(chapter) {

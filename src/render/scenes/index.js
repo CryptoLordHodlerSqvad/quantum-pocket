@@ -7,6 +7,7 @@ import { comptonBench } from './ch06-compton.js';
 import { diffractionBench } from './ch07-diffraction.js';
 import { orbitalBench } from './ch08-orbitals.js';
 import { cloudChamberBench } from './ch09-cloud-chamber.js';
+import { bellBench } from './ch10-bell.js';
 
 const BENCH_MODELS = Object.freeze({
   radiation: blackbodyBench,
@@ -18,6 +19,7 @@ const BENCH_MODELS = Object.freeze({
   waves: diffractionBench,
   orbital: orbitalBench,
   classical: cloudChamberBench,
+  bell: bellBench,
 });
 
 export function benchModelsFor(engine) {

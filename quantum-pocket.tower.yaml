@@ -98,12 +98,13 @@ layers:
           - { path: src/render/scenes/ch07-diffraction.js, optional: true }
           - { path: src/render/scenes/ch08-orbitals.js, optional: true }
           - { path: src/render/scenes/ch09-cloud-chamber.js, optional: true }
+          - { path: src/render/scenes/ch10-bell.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
         runtime: telefono
         status: planned
-        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Modulo e segno per capitolo in chapter-kinds.js (#43, #44, #49); cap. 5 e 7 comuni (#48, #50); cap. 8 tre disegni (#53); cap. 9 tracce (#54). Dettagli: docs/design.md Screen 4."
+        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Modulo e segno per capitolo in chapter-kinds.js (#43, #44, #49); cap. 5 e 7 comuni (#48, #50); cap. 8 tre disegni (#53); cap. 9 tracce (#54); cap. 10 comuni (#57). Dettagli: docs/design.md Screen 4."
         files:
           - { path: src/ui/chapter-views.js, optional: true }
           - { path: src/ui/predict-axis.js, optional: true }
@@ -125,7 +126,7 @@ layers:
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto, indizio e ritorno alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni (#44). Cap. 5: 240 atomi (#48). Cap. 6: 41 letture (#49), cap. 7: 87 (#50). Cap. 8: 100 posizioni (#53). Cap. 9: la foto del 1932 (#54). Dettagli: docs/design.md Screen 5."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto, indizio e ritorno alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni (#44). Cap. 5: 240 atomi (#48). Cap. 6: 41 letture (#49), cap. 7: 87 (#50). Cap. 8: 100 posizioni (#53). Cap. 9: la foto del 1932 (#54). Cap. 10: 2048 coppie, stima di S che si assesta sopra il muro (#57). Dettagli: docs/design.md Screen 5."
         files:
           - { path: src/chapters/ch01.js, optional: true }
           - { path: src/ui/chapter-run.js, optional: true }
@@ -157,13 +158,16 @@ layers:
           - { path: src/ui/ch08-nature.js, optional: true }
           - { path: css/orbitals.css, optional: true }
           - { path: css/cloud-chamber.css, optional: true }
+          - { path: src/ui/ch10-run.js, optional: true }
+          - { path: src/ui/ch10-nature.js, optional: true }
+          - { path: css/bell.css, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
       - id: tipo-capitolo
         type: tool
         label: Tipo di capitolo
         runtime: telefono
         status: planned
-        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno (#44); ch05.js stern-gerlach (#48); ch06.js Compton (#49); ch07.js onde (#50); ch08.js orbitale (#53); ch09.js classico, la traccia di Anderson (#54)."
+        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno (#44); ch05.js stern-gerlach (#48); ch06.js Compton (#49); ch07.js onde (#50); ch08.js orbitale (#53); ch09.js classico, la traccia di Anderson (#54); ch10.js bell, coppie e stima di S (#57)."
         files:
           - { path: src/chapters/kinds.js, optional: true }
           - { path: src/chapters/ch01.js, optional: true }
@@ -186,6 +190,9 @@ layers:
           - { path: src/chapters/ch09.js, optional: true }
           - { path: src/chapters/ch09-track.js, optional: true }
           - { path: data/chapters/ch09.json, optional: true }
+          - { path: src/chapters/ch10.js, optional: true }
+          - { path: src/chapters/ch10-pairs.js, optional: true }
+          - { path: data/chapters/ch10.json, optional: true }
       - id: aiuti
         type: process
         label: Scala degli aiuti
@@ -202,7 +209,7 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). In 2D: cap. 3 apparato dall'alto (#43), cap. 4 scala del salto (#44), cap. 5 magneti (#48), cap. 6 spettro (#49), cap. 7 fenditura (#50), cap. 9 tracce nel campo (#54). In 3D: cap. 8 nuvola dell'orbitale (#53). Dettagli: docs/design.md Screen 6."
+        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). In 2D: cap. 3 apparato dall'alto (#43), cap. 4 scala del salto (#44), cap. 5 magneti (#48), cap. 6 spettro (#49), cap. 7 fenditura (#50), cap. 9 tracce nel campo (#54), cap. 10 due polarizzatori fra due muri (#57). In 3D: cap. 8 nuvola dell'orbitale (#53). Dettagli: docs/design.md Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
@@ -235,6 +242,9 @@ layers:
           - { path: src/ui/ch07-slit.js, optional: true }
           - { path: src/chapters/ch09-explore.js, optional: true }
           - { path: src/ui/ch09-explore.js, optional: true }
+          - { path: src/chapters/ch10-explore.js, optional: true }
+          - { path: src/ui/ch10-explore.js, optional: true }
+          - { path: src/ui/ch10-drawing.js, optional: true }
       - id: storia-vera
         type: output
         label: Com'è andata

@@ -86,7 +86,7 @@ Prediction form chapter by chapter. All **[physics]**.
 | 7 | Peaks fixed at the same angle for every voltage (the transparent directions Davisson and Germer expected); a peak that moves with the voltage (de Broglie); I don't know. Both drawn as the peak's angle against the voltage, 30-70 V: a flat line at 50° and the engine's arcsin(λ/d) | Peak angle at 54 V, in degrees from the incident beam (20-90, steps 5 and 1, start 75; engine 50.9, Table I of Phys. Rev. 30: 50) |
 | 8 | All at one distance (Bohr's circle); a mist with no points (Schrödinger's charge); points piling up, dense near the nucleus (Born); "I don't know" as text (#53) | Out of 100 position measurements in the ground state, how many fall farther than 53 pm (the Bohr radius). Bohr: none, all on the ring; Born: 68 on average (P = 0.676 beyond 53 pm with reduced mass, 1 − 5e⁻² at a0); Schrödinger's charge: no points, 68 % of the charge |
 | 9 | Electron coming down from above like cosmic rays; light positive particle going up; proton (three hypotheses, "I don't know" as text). Each drawing is the track in the chamber as that hypothesis would draw it: the electron curving more below the plate, the positive curving more above and going on, the proton stopping just above the plate. In the photo of 2 August 1932 the track curves more in the upper half: the particle goes up | Visible length of the track above the plate, in cm (0-7, steps 0.5 and 0.1, start 1, one decimal; the question quotes the upper radius from the engine, 5.0 cm). A proton with that curvature would have 0.27 MeV and stop in less than half a centimetre of air (Anderson 1933: about 5 mm; NIST PSTAR today: 0.38 cm); the visible track is 5 cm, at least ten times as much (Anderson, Phys. Rev. 43, 491) |
-| 10 | S below 2 (local); S above 2; I don't know | Value of S, from 0 to 4 (pure number: the axis says so) |
+| 10 | S stays below the wall (local: a flat line at 2, the most any local theory reaches); S passes the wall (quantum: a flat line at the engine's 2√2); I don't know. Both drawn as the estimate of S (0 to 4) against the pairs measured (log scale, 8 to 2048) | Value of S, from 0 to 3 (pure number: the axis says so; steps 0.1 and 0.01, start 0; engine 2.83, Aspect 1982 2.697 ± 0.015) |
 | 11 | Full oscillation; reduced oscillation; vanished oscillation (at the chosen φ) | Oscillation contrast V at the chosen φ, from 0 to 1 |
 
 - Never a freehand curve: it is a path gesture, hard one-handed and excluded by WCAG 2.5.1 as the only way.
@@ -264,6 +264,33 @@ Prediction form chapter by chapter. All **[physics]**.
   texts: for the electron the gain it would need in the lead (40.5 MeV/c), for the proton its kinetic energy
   (0.27 MeV), its range (0.38 cm) and how many times longer the track is (13). No moment-of-wonder control: the
   wonder text alone.
+- Chapter 10 (#57, lead acting as physics reviewer 13/12/2026, essential version): engine key `bell` (bell.js on the
+  qubit engine; chapter 11 keeps `qubit`); no 3D on this screen. The event is a photon pair of the calcium cascade,
+  measured by the engine on the state (|HH⟩ + |VV⟩)/√2: each side passes (+1) or is blocked (−1) at its polarizer.
+  Pair i is measured at setting i mod 4, (a, b), (a, b′), (a′, b), (a′, b′) with a = 0°, a′ = 45°, b = 22.5°, b′ =
+  67.5°, as Aspect cycled four static orientations. 2048 pairs (`experiment.run.pairs`) at the pace of chapter 3: one
+  every 500 ms for the first 10 with a tick (high when the two sides agree, low when they differ), then 10 a second
+  for 2 s, then four times faster every second: the last pair at about 11 s, the verdict 700 ms later. Above the chart
+  the count row ("1024 pairs") and the estimate ("S = 2.81 ± 0.09", "S: too few pairs yet" before 8 pairs); two 24 px
+  cells, Left and Right, lit when the photon of the last pair passed (the two flashes, one per side, decorative); and
+  one line from the counts, "Each side alone: left 49.8% pass, right 50.3%" (the coin). Chart: the estimate of S (0 to
+  4, `run.rangeS`, the positive half of its algebraic range −4 to 4: an estimate of the first rounds below 0 is
+  clipped at the edge of the chart, the row above it gives the number) against the pairs measured on a log scale, 8 to
+  2048, ticks at 8, 32, 128, 512, 2048. The wall S = 2 is a thick line across the chart with its legend ("Thick line:
+  the wall, the limit 2 of every local theory"). The running estimate (the engine's `chshEstimate`, standard error per
+  setting) is a line through every complete round of four from 8 pairs (the engine needs two per setting); at 64, 128,
+  256, 512, 1024 and 2048 pairs (`run.checkpoints`) a point with its error bar stays, the bars shrinking as 1/√N (0.35
+  at 64, 0.06 at 2048; on 20 000 seeds every bar stays inside 0 to 4). At the first checkpoint whose estimate minus
+  its error is above the wall, the wall shows a thin crack at that x (section 5, detail 18; 86 % of seeds at 64 pairs,
+  all by 512). The chosen hypothesis is a flat line: local at 2 (the bound every local theory stays under, not a
+  predicted value), quantum at the engine's 2√2; the legend names them ("Limit of every local theory", "Quantum
+  mechanics"). The ghost is the other card's line, or the prediction mark as a dashed horizontal line. `aria-live` at
+  the first pair ("Pairs: left polarizer at 0° and 45°, right at 22.5° and 67.5°"), at the crack and at the end ("2048
+  pairs: S = 2.81 ± 0.06"), never per pair. Judge on the final estimate, `run.sigmas` = 5: local holds when S − 5 ×
+  error ≤ 2, quantum when |S − 2√2| ≤ 5 × error; on 20 000 seeds quantum always holds (worst 4.4 error bars) and local
+  never (at 4 error bars quantum failed once). Gap text: the final estimate and how many error bars it lies above the
+  wall (local) or from 2√2 (quantum). The moment of wonder is text only: each side alone is a coin, the comparison
+  passes the wall.
 - Outcome:
   - **does not hold**: the hypothesis card gets the "does not hold" stamp with the gap visible, and a hint
     arrives; back to the hypotheses (the stamped card stays), with the bench still mounted. In chapter 1, where
@@ -414,6 +441,22 @@ Prediction form chapter by chapter. All **[physics]**.
   `radiusCm` (14 cm at 15 000 G: 63 MeV/c, 2.11 MeV against the positron's 62.4). The momentum step of 0.5 MeV/c
   moves the radius by at least 0.8 %, so exactly one setting meets each challenge. None is done at the start. Cut for
   later: the lead plate and the loss in it, a 3D chamber, the non-relativistic radius at researcher depth.
+- Chapter 10 (#57, lead acting as physics reviewer 13/12/2026, essential version): 2D, today's ideal values (`view:
+  today`; no losses and no sampling: the estimate that settles is the run's). The box holds one drawing: the source in
+  the middle and a polarizer on each side, a circle with its two settings drawn through it, the first solid and the
+  second, 45° further (`explore.angles.secondDeg`), dashed; under them a gauge of S from −3 to 3 with a wall at −2 and
+  one at 2 (|S| ≤ 2 for every local theory; no quantum state passes 2√2) and the value as a dot; a wall passed shows
+  the crack of the run. Redrawn at once on a change, zero frames when still. Under the box the settings note, the two
+  angles ("Angles: left 0°, right 67.5°"), then three lines from the engine: "Solid lines: same result on both sides
+  in 15% of pairs" (cos²(b − a)), "Each side alone: left 50.0% pass, right 50.0%" (`passProbability`, always one half:
+  the coin) and "S = 0.00, ideal value without losses" (`chshS` at a, a + 45°, b, b + 45°, which is 2√2 sin(2(b − a) +
+  45°)); the challenge strip; two labelled − slider + rows, left polarizer a and right polarizer b, 0-180° in steps of
+  7.5° (start 0° and 67.5°: S = 0); below the fold the gauge caption, the explanation and the challenge list.
+  Challenges: `correlation` done when the same result comes in every pair at a and b (b = a); `singleSide` when
+  exactly one side has left its start angle (both still pass one half); `sBeyond` 2 when |S| > 2 (b − a strictly
+  between 0° and 45°, or between 90° and 135°); `sBeyond` 2.8 when |S| > 2.8 (only b − a = 22.5° or 112.5°, |S| =
+  2.83; the neighbouring steps give 2.73). None is done at the start. Cut for later: four free settings, a sampled
+  estimate in explore, the local (gloves) model's correlation as a comparison, the December 1982 switches.
 
 **Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
 - The true story in cards: who, when, the first page of the article in facsimile, what changed afterwards. The
@@ -494,7 +537,6 @@ Prediction form chapter by chapter. All **[physics]**.
   horizontal glass cylinder with small spheres inside) or a single atom in a ring trap (wrong); detector x 0.9: a flat
   position detector facing the source (or a camera on a post, wrong). Each instrument has its own model. **Ready**
   with both; a wrong instrument answers with its hint and the bench stays. Ask and Show me on the bench come later.
-
 - Chapter 9 (#54, lead 13/12/2026): four places, built around the vertical chamber as in Pasadena. Detector at
   x 0.2: the cloud chamber, a glass drum with its round face towards the viewer on a stand (or, wrong, a zinc
   sulphide screen or a lone Geiger counter on the same stand); sample: the lead plate across the middle of the drum,
@@ -503,6 +545,13 @@ Prediction form chapter by chapter. All **[physics]**.
   with thin rays slanting down towards the chamber. Places overlap, so a tap goes to the place lit for the picked
   instrument. **Ready** with all four; a wrong detector answers with its hint and the bench stays. Ask and Show me on
   the bench come later.
+- Chapter 10 (#57, lead 13/12/2026): the same rail, three places, with the pair's two arms folded side by side along
+  it (in the laboratory the two photons leave in opposite directions; the drawing of explore shows that geometry).
+  Source x −1.2: the calcium cascade, a vacuum chamber with two small lasers aimed at it, or an incandescent lamp
+  (wrong); sample x 0: two polarizing cubes side by side, one per photon, or a single half-silvered mirror (wrong);
+  detector x 1.1: two photomultiplier tubes and the coincidence counter between them, or a photographic plate (wrong).
+  Each instrument has its own model. **Ready** with all three; a wrong instrument answers with its hint and the bench
+  stays. Ask and Show me on the bench come later.
 
 ### One event at a time
 

@@ -1,0 +1,28 @@
+.chart-bell .chart-reference { stroke: var(--text); stroke-width: 5; opacity: 1; }
+.chart-bell .curve-estimate { fill: none; stroke: var(--text-2); stroke-width: 1.5; stroke-linejoin: round; }
+.chart-bell .curve-crack { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linejoin: miter; }
+
+#ch10-estimate, #ch10-sides { margin: 4px 0; font-variant-numeric: tabular-nums; }
+#ch10-pair { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0; }
+.ch10-flash { display: inline-flex; align-items: center; gap: 6px; }
+.ch10-flash::before { content: ''; width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--text); border-radius: 4px; }
+.ch10-flash.on::before { background: var(--accent); border-color: var(--accent); }
+
+#chapter .legend-wall { font-size: var(--fs-s); margin: 8px 0 4px; }
+.legend-wall::before { content: ''; display: inline-block; width: 28px; margin-right: 8px; vertical-align: middle; border-top: 5px solid var(--text); }
+
+#explore-box:has(.ch10-drawing) { height: auto; }
+#explore-drawing .ch10-drawing { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+.ch10-beam { stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.ch10-source, .ch10-value { fill: var(--accent); }
+.ch10-polarizer { fill: none; stroke: var(--text); stroke-width: 2; }
+.ch10-setting { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.ch10-setting.second { stroke-width: 2; stroke-dasharray: 5 4; }
+.ch10-gauge { stroke: var(--text-2); stroke-width: 1.5; }
+.ch10-wall { stroke: var(--text); stroke-width: 5; }
+.ch10-crack { fill: none; stroke: var(--bg); stroke-width: 2; }
+.ch10-drawing text { fill: var(--text); font-size: 12px; }
+.ch10-slider label { display: block; margin: 8px 0 0; }
+#explore-left, #explore-right { flex: 1; width: 100%; min-height: 48px; }
+#explore-left-less, #explore-left-more, #explore-right-less, #explore-right-more { min-width: 48px; min-height: 48px; font-size: 26px; line-height: 1; padding: 0; }
+#ch10-angles, #ch10-same, #ch10-explore-sides, #explore-value { margin: 4px 0; font-variant-numeric: tabular-nums; }

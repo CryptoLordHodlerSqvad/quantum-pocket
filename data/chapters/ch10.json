@@ -1,7 +1,7 @@
 {
   "id": "ch10",
   "year": 1982,
-  "engine": "qubit",
+  "engine": "bell",
   "title": {
     "key": "ch10.title",
     "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
@@ -84,12 +84,12 @@
     {
       "id": "local",
       "key": "ch10.hypothesis.local",
-      "person": "John Bell, for every local theory",
+      "person": "John Bell",
       "year": 1964,
       "formula": "local",
       "source": "Bell, Physics 1, 195-200 (1964); Clauser & Horne & Shimony & Holt, Phys. Rev. Lett. 23, 880-884 (1969)",
       "view": "then",
-      "note": "Bell did not hold this view: he derived the bound that every local theory obeys and showed quantum mechanics violates it (section VI). His 1964 inequality is eq. 15, 1 + P(b,c) >= |P(a,b) - P(a,c)|, with perfect anticorrelation assumed; the form |S| <= 2 is CHSH 1969 (attested in AGR 1982 p. 91). EPR 1935 is the origin of the programme, not of the formula: never «Einstein: S <= 2». The gloves picture may be used for this card only, never as an explanation of entanglement",
+      "note": "person is a name only, the same in every language (the card reads «John Bell, 1964» over a text that says Bell finds the limit, he does not defend it). Bell did not hold this view: he derived the bound that every local theory obeys and showed quantum mechanics violates it (section VI). His 1964 inequality is eq. 15, 1 + P(b,c) >= |P(a,b) - P(a,c)|, with perfect anticorrelation assumed; the form |S| <= 2 is CHSH 1969 (attested in AGR 1982 p. 91). EPR 1935 is the origin of the programme, not of the formula: never «Einstein: S <= 2». The gloves picture may be used for this card only, never as an explanation of entanglement",
       "grade": "documented"
     },
     {
@@ -105,6 +105,7 @@
     }
   ],
   "prediction": {
+    "prompt": "ch10.predict.prompt",
     "choices": [
       {
         "id": "below",
@@ -141,7 +142,7 @@
       },
       "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 93 (1982)",
       "grade": "documented",
-      "note": "local ghost at 2.00, ideal quantum 2.8284 (3 cos 45 - cos 135), historical measurement 2.697 ± 0.015 (AGR eq. 4, p. 93), predicted for the real apparatus 2.70 ± 0.05 (eq. 6). Start at 0, away from both answers. The algebraic maximum of S is 4: max 3 is a game choice. Values by Ymir, 12/12/2026"
+      "note": "local ghost at 2.00, ideal quantum 2.8284 (3 cos 45 - cos 135), historical measurement 2.697 ± 0.015 (AGR eq. 4, p. 93), predicted for the real apparatus 2.70 ± 0.05 (eq. 6). Start at 0, away from both answers. The algebraic maximum of S is 4: max 3 is a game choice (no quantum state exceeds 2 sqrt 2, Tsirelson). Values by Ymir, 12/12/2026"
     }
   },
   "experiment": {
@@ -153,6 +154,23 @@
     },
     "wallS": 2,
     "idealS": 2.8284,
+    "run": {
+      "pairs": 2048,
+      "checkpoints": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "sigmas": 5,
+      "rangeS": [
+        0,
+        4
+      ],
+      "note": "game choices (lead acting as physics reviewer, 13/12/2026): 2048 pairs from the bell engine (measurePair on the cascade state, pair i at setting i mod 4, as AGR cycled four static orientations), paced as chapter 3 (first 10 every 500 ms, then 10 per second, then growing): pair 2048 at about 11 s. The running estimate (chshEstimate, standard error of each setting) is drawn after every complete round of four from the engine minimum (2 pairs per setting); the checkpoints carry error bars (about 2.83/sqrt N: 0.35 at 64, 0.06 at 2048). The wall cracks at the first checkpoint whose S minus its error is above wallS (seeds 1-20000: 86 % at 64 pairs, all by 512). Judge on the final estimate: local holds when S - sigmas x error <= wallS, quantum when |S - 2 sqrt 2| <= sigmas x error; seeds 1-20000 at 5 error bars: quantum always holds (worst 4.42), local never; at 4 one quantum failure (scratch script). rangeS: the chart shows S from 0 to its algebraic maximum 4; seeds 1-20000 keep every checkpoint and its error bar inside it (S - error >= 0.67 at 64 pairs)"
+    },
     "aspect1982": {
       "measuredS": 2.697,
       "errorS": 0.015,
@@ -322,17 +340,16 @@
     "angles": {
       "start": {
         "a": 0,
-        "aPrime": 45,
-        "b": 22.5,
-        "bPrime": 67.5
+        "b": 67.5
       },
       "min": 0,
       "max": 180,
-      "step": 22.5
+      "step": 7.5,
+      "secondDeg": 45
     },
     "source": "Bell, Physics 1, 195-200 (1964); Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
     "grade": "documented",
-    "note": "qubit engine, state (|HH> + |VV>)/sqrt 2, E = cos 2(a - b). For #57: S as an average with an error bar that settles (about 1/sqrt N), never «growing»; one side alone = a coin at every angle (FC note 12); the wall at S = 2 drawn, with a thin crack when the estimate passes it (design.md, 18). The gloves (local) model gives at most 2 (Bell section III, linear correlation)",
+    "note": "qubit engine through bell.js, state (|HH> + |VV>)/sqrt 2, today's ideal values with no losses (no sampling in explore: the estimate that settles is the run's). Two sliders, the left angle a and the right angle b; each polarizer's second setting is secondDeg further (a' = a + 45, b' = b + 45, the optimal spacing), drawn dashed. Then S = 2 sqrt 2 sin(2(b - a) + 45 deg): with steps of 7.5 deg, b - a = 22.5 gives 2.83, 15 and 30 give 2.73, 7.5 and 37.5 give 2.45, 0 and 45 give 2 (on the wall), 112.5 gives -2.83: |S| <= 2 is the bound, so the gauge runs from -3 to 3 with a wall at each of -2 and 2 (no quantum state passes 2 sqrt 2, Tsirelson). Start a = 0, b = 67.5: S = 0, same result in 15 % of pairs, no challenge done. One side alone = a coin at every angle (FC note 12, engine passProbability). The gloves (local) model gives at most 2 (Bell section III, linear correlation)",
     "challenges": [
       {
         "id": "same-angle",
@@ -340,7 +357,7 @@
         "type": "correlation",
         "correlation": 1,
         "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
-        "note": "parallel polarizers: always the same result for the cascade state (fig. 3, R(phi)/R0 maximum at 0, minimum at 90 deg)",
+        "note": "parallel polarizers, b = a: always the same result for the cascade state, P(same) = cos^2(b - a) = 1 (fig. 3 of FC, R(phi)/R0 maximum at 0, minimum at 90 deg)",
         "grade": "documented"
       },
       {
@@ -349,25 +366,25 @@
         "type": "singleSide",
         "probability": 0.5,
         "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 941 (1972)",
-        "note": "note 12: R1/R0 = 0.497, R2/R0 = 0.499; engine passProbability = 1/2 at every angle",
+        "note": "note 12: R1/R0 = 0.497, R2/R0 = 0.499; engine passProbability = 1/2 at every angle. Done when exactly one side has left its start angle (the other untouched) and both sides still pass one half",
         "grade": "documented"
       },
       {
         "id": "beat-wall",
         "key": "ch10.challenge.beatWall",
-        "type": "sAbove",
+        "type": "sBeyond",
         "threshold": 2,
         "source": "Clauser & Horne & Shimony & Holt, Phys. Rev. Lett. 23, 880-884 (1969)",
-        "note": "any settings with a' - a = 45, b - a = 22.5, b' - a = 67.5 deg, rotated together, work; the estimate must be above 2 beyond its error bar",
+        "note": "done when |S| > 2 (ideal, no losses): b - a strictly between 0 and 45 deg, or between 90 and 135, modulo 180",
         "grade": "documented"
       },
       {
         "id": "maximum",
         "key": "ch10.challenge.maximum",
-        "type": "sAbove",
-        "threshold": 2.7,
+        "type": "sBeyond",
+        "threshold": 2.8,
         "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
-        "note": "ideal 2.83 at the optimal angles; 2.7 is Aspect's measured value, reachable only at the optimal angles",
+        "note": "done when |S| > 2.8: with steps of 7.5 deg only b - a = 22.5 or 112.5 (|S| = 2 sqrt 2 = 2.83, the quantum maximum); the next values are 2.73. Aspect measured 2.697 ± 0.015 at the optimal angles: real polarizers and detectors stay below the ideal",
         "grade": "documented"
       }
     ]
