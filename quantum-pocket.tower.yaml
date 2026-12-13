@@ -263,7 +263,7 @@ layers:
         label: Com'è andata
         runtime: telefono
         status: planned
-        description: "Com'è andata davvero: chi, quando, l'articolo, cosa cambiò dopo; chicche nel taccuino (#34), ognuna con fonte. «Gioca da capo» torna a read e riavvolge le voci di history del capitolo (#251, #256): l'Indietro da read torna alla home. L'epilogo del capitolo, solo testo, dopo il problema aperto (#48)."
+        description: "Com'è andata davvero: chi, quando, l'articolo, cosa cambiò dopo; chicche nel taccuino (#34), ognuna con fonte. «Gioca da capo» torna a read e riavvolge le voci di history del capitolo (#251, #256): l'Indietro da read torna alla home. L'epilogo del capitolo, solo testo, dopo il problema aperto (#48). «Avanti nel tempo»: capitolo seguente, `coming` o fine gioco (#362)."
         files:
           - { path: src/ui/chapter-history.js, optional: true }
           - { path: src/ui/chapter-screen.js, optional: true }
