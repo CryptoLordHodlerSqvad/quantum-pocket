@@ -14,9 +14,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
   build:
+    needs: check
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,19 +31,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - id: pw
-        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        id: pw-cache
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
-      - if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: npx --no-install playwright install chromium webkit
-      - run: npx --no-install playwright install-deps chromium webkit
-      - run: bash scripts/check.sh --full
-        env:
-          CI: 'true'
       - if: startsWith(github.ref, 'refs/tags/')
         env:
           TAG: ${{ github.ref_name }}

@@ -9,8 +9,17 @@
 ## Workflows
 
 - `check-fast.yml` runs `scripts/check.sh --fast` on pull requests to `dev`.
-- `check.yml` runs `scripts/check.sh --full` (unit, guards, Playwright on the four phone projects) on pull requests to `dev`; it is the required status check `full` on `dev`; browsers are cached by Playwright version.
-- `matrix.yml` runs the full chapter matrix (`MATRIX=full npx playwright test tests/e2e/matrix.spec.js`: every chapter at every depth on the four projects) on `v*` tags, on demand (`workflow_dispatch`) and on pull requests that change the matrix; the `full` job of `check.yml` runs its reduced slice (one depth per chapter).
+- `check.yml` runs the browser suite on pull requests to `dev` as eight `e2e` jobs, one per Playwright project and
+  shard (`scripts/check.sh --full --project=<p> --shard=<i>/2`; `check.sh` passes extra arguments to
+  `playwright test`). The suite took 42 minutes on the two workers of a single runner (#408); split over eight
+  runners each job takes a few minutes. Eight jobs leave room under the 20 concurrent jobs of a free account for
+  a second pull request. The last job, `full`, needs them all and fails unless every one passed: `full` and
+  `fast` are the required status checks on `dev` and the names `tools/squad/gate.mjs` reads. Browsers are cached
+  by Playwright version. A failed job is run again alone with `gh run rerun <run> --failed` (or "Re-run failed
+  jobs"), which also runs `full` again.
+- `deploy.yml` calls `check.yml` (`workflow_call`) on pushes to `dev` and on release tags, then builds, runs the
+  smoke tests and publishes only if it passed.
+- `matrix.yml` runs the full chapter matrix (`MATRIX=full npx playwright test tests/e2e/matrix.spec.js`: every chapter at every depth on the four projects) on `v*` tags, on demand (`workflow_dispatch`) and on pull requests that change the matrix; the `e2e` jobs of `check.yml` run its reduced slice (one depth per chapter).
 - Actions are pinned by full commit SHA, with the tag as a comment. They are upgraded only to releases at least 14 days old.
 
 ## Browser tests
