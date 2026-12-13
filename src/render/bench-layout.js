@@ -102,3 +102,17 @@ function placeLook(slots, lit, place) {
 export function placeLooks(slots, places, lit = []) {
   return Object.fromEntries(places.map((place) => [place, placeLook(slots, lit, place)]));
 }
+
+/**
+ * Which models to show: a place's own target yields to a variant mounted on it,
+ * and a variant is shown only when some place holds its instrument.
+ */
+export function modelVisibility(slots, places, variantIds) {
+  const mounted = Object.values(slots);
+  return {
+    targets: Object.fromEntries(
+      places.map((place) => [place, !variantIds.includes(slots[place])]),
+    ),
+    variants: Object.fromEntries(variantIds.map((id) => [id, mounted.includes(id)])),
+  };
+}
