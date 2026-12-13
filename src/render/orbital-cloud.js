@@ -1,4 +1,4 @@
-import { Group, Quaternion, Vector3 } from 'three';
+import { Group, Plane, Quaternion, Vector3 } from 'three';
 import { createPointsObject, disposeObject } from './events-object.js';
 
 const HALF_PI = Math.PI / 2;
@@ -17,9 +17,25 @@ export function createOrbitalCloud({ scene, requestRender, max }) {
   group.quaternion.premultiply(yawTurn.setFromAxisAngle(WORLD_Z, OPENING_TILT));
   const cloud = createPointsObject(max);
   group.add(cloud.points);
+  const front = new Plane(new Vector3(0, 0, 1), 0);
+  const back = new Plane(new Vector3(0, 0, -1), 0);
+  let slice = null;
 
   function changed() {
     requestRender();
+  }
+
+  function applySlice() {
+    const material = cloud.points.material;
+    if (slice === null) {
+      material.clippingPlanes = null;
+    } else {
+      front.constant = slice * group.scale.x;
+      back.constant = slice * group.scale.x;
+      material.clippingPlanes = [front, back];
+    }
+    material.needsUpdate = true;
+    changed();
   }
 
   return Object.freeze({
@@ -35,6 +51,7 @@ export function createOrbitalCloud({ scene, requestRender, max }) {
     reset(extent) {
       cloud.reset();
       group.scale.setScalar(1 / extent);
+      if (slice !== null) applySlice();
       changed();
     },
     append(positions, colors) {
@@ -45,6 +62,13 @@ export function createOrbitalCloud({ scene, requestRender, max }) {
       group.quaternion.premultiply(yawTurn.setFromAxisAngle(SCREEN_VERTICAL, dyaw));
       group.quaternion.premultiply(pitchTurn.setFromAxisAngle(SCREEN_HORIZONTAL, dpitch));
       changed();
+    },
+    setSlice(half) {
+      slice = half;
+      applySlice();
+    },
+    slice() {
+      return slice;
     },
     orientation() {
       return group.quaternion.toArray();

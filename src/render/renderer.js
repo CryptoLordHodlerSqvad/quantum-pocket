@@ -8,6 +8,7 @@ const FAR = 1000;
 
 export function createRenderer(canvas, { doc = document, win = window } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: false });
+  renderer.localClippingEnabled = true;
   const scene = new Scene();
   const camera = new PerspectiveCamera(CAMERA_FOV, 1, NEAR, FAR);
   camera.position.z = CAMERA_DISTANCE;

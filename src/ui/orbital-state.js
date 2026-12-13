@@ -16,6 +16,10 @@ export function step(state, key, delta) {
   return clampOrbital({ ...state, [key]: state[key] + delta });
 }
 
+export function cloudExtent(n) {
+  return 4 * n * n + 6;
+}
+
 export function orbitalName({ n, l, m }, names) {
   return `${n}${names.letters[l]}${names.subscripts[`${l},${m}`]}`;
 }

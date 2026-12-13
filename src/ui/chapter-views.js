@@ -120,6 +120,27 @@ function choiceButton(context, choice) {
   return node;
 }
 
+function textChoice(context, choice) {
+  const { doc, t, onPick } = context;
+  const node = element(doc, 'button', null, 'chapter-choice choice-text');
+  node.type = 'button';
+  node.dataset.choice = choice.id;
+  const label = element(doc, 'span');
+  label.textContent = text(t, choice);
+  node.append(label);
+  node.addEventListener('click', () => onPick(choice.id));
+  return node;
+}
+
+function choiceNodes(context, choices) {
+  const named = choices.filter((choice) => choice.hypothesis !== null).length;
+  return choices.map((choice) =>
+    named >= 3 && choice.hypothesis === null
+      ? textChoice(context, choice)
+      : choiceButton(context, choice),
+  );
+}
+
 export function readView({ doc, t, chapter, depth, picker, details }) {
   const view = element(doc, 'div');
   const intro = element(doc, 'p', 'chapter-intro');
@@ -167,6 +188,6 @@ export function predictView(context) {
   const view = element(doc, 'div');
   const prompt = element(doc, 'p');
   prompt.textContent = t(chapter.prediction.prompt ?? 'chapter.predict');
-  view.append(prompt, ...chapter.prediction.choices.map((choice) => choiceButton(context, choice)));
+  view.append(prompt, ...choiceNodes(context, chapter.prediction.choices));
   return view;
 }

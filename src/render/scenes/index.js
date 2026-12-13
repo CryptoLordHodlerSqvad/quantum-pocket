@@ -5,6 +5,7 @@ import { spectrumBench } from './ch04-spectrum.js';
 import { sternGerlachBench } from './ch05-stern-gerlach.js';
 import { comptonBench } from './ch06-compton.js';
 import { diffractionBench } from './ch07-diffraction.js';
+import { orbitalBench } from './ch08-orbitals.js';
 
 const BENCH_MODELS = Object.freeze({
   radiation: blackbodyBench,
@@ -14,6 +15,7 @@ const BENCH_MODELS = Object.freeze({
   'stern-gerlach': sternGerlachBench,
   compton: comptonBench,
   waves: diffractionBench,
+  orbital: orbitalBench,
 });
 
 export function benchModelsFor(engine) {
