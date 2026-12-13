@@ -29,7 +29,6 @@ function magnetNodes(doc, id, x) {
     width: 52,
     height: 40,
     class: 'ch05-magnet',
-    'data-magnet': id,
   });
   return [body, axis];
 }

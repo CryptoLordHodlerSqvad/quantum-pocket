@@ -175,3 +175,16 @@ test('the chain of a single z has no stop', () => {
   const svg = chainSvg(fakeDocument(), chainSplits(chapter, ['z']), 'en');
   assert.equal(ofClass(svg, 'ch05-stop').length, 0);
 });
+
+test('the drawing carries no data-magnet, so the selector names only the buttons', () => {
+  const svg = chainSvg(fakeDocument(), chainSplits(chapter, ['z', 'x', 'z']), 'en');
+  assert.equal(collect(svg, (node) => 'data-magnet' in node.attributes).length, 0);
+
+  const { root } = start();
+  const buttons = collect(root, (node) => node.dataset.magnet !== undefined);
+  assert.deepEqual(
+    buttons.map((node) => node.dataset.magnet),
+    chapter.explore.magnets.map((magnet) => magnet.id),
+  );
+  assert.ok(buttons.every((node) => node.tag === 'button'));
+});

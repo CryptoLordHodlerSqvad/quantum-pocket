@@ -45,11 +45,11 @@ export async function reachPrediction(page, hypothesis) {
 export async function playFromPrediction(page, depth, choice) {
   await predictWith(page, depth, choice);
   await expectStage(page, 'nature');
-  await advance(page, 3050);
+  await advance(page, 3010);
   expect((await screen(page)).atoms).toBe(10);
-  await advance(page, 5700);
+  await advance(page, 5740);
   expect(await screen(page)).toMatchObject({ atoms: 240, developed: true, stage: 'nature' });
-  await advance(page, 1250);
+  await advance(page, 1200);
   await expectStage(page, 'verdict');
 }
 
