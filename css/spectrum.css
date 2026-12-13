@@ -9,3 +9,7 @@
 .ch04-line[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ch04-swatch { width: 16px; height: 16px; border-radius: 3px; flex: none; }
 .ch04-swatch.uv { background: var(--text-2); }
+#explore-series { display: flex; gap: 8px; margin: 8px 0; }
+#explore-series button { min-height: 48px; flex: 1; }
+#explore-series button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+#explore-colour { display: inline-block; width: 24px; height: 24px; border-radius: 4px; }
