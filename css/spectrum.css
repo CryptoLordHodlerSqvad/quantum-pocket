@@ -1,0 +1,6 @@
+.ch04-drawing { width: 100%; max-width: 360px; height: auto; display: block; }
+.ladder-level, .orbit { stroke: var(--text-2); stroke-width: 1; fill: none; }
+.ladder-level.active, .orbit.active { stroke: var(--accent); stroke-width: 2; }
+.ladder-jump { stroke: var(--accent); stroke-width: 2; fill: var(--accent); }
+.orbit-nucleus { fill: var(--text); }
+.ch04-drawing text { fill: var(--text); font-size: 12px; }
