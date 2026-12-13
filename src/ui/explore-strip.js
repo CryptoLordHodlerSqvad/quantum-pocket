@@ -30,7 +30,7 @@ export function createExploreStrip({ doc, t, challenges }) {
       params: {
         n: line.n,
         total: line.total,
-        text: line.challenge ? t(line.challenge.key) : '',
+        text: line.challenge ? t(line.challenge.key, { params: line.challenge.params ?? {} }) : '',
       },
     });
     element.classList.toggle('done', line.done);
