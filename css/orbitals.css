@@ -1,8 +1,10 @@
 .curve-radius { stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 2 3; fill: none; }
 
 #explore-box.ch08-box, #explore-box.ch08-box .explore-stage { background: #121417; }
-.ch08-turns { display: flex; justify-content: center; gap: 8px; margin: 0 0 8px; }
+.ch08-turns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 8px; }
 .ch08-turns button, .ch08-steps button { min-width: 48px; min-height: 48px; }
+.ch08-turns > button { flex: none; }
+#explore-turn-left, #explore-turn-right { padding-inline: 0; }
 #explore-slice[aria-pressed='true'] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
 .ch08-readout { margin: 0 0 8px; }
 .ch08-readout p { margin: 0 0 4px; font-variant-numeric: tabular-nums; }
