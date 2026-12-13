@@ -1,0 +1,12 @@
+.chart-bell .chart-reference { stroke: var(--text); stroke-width: 5; opacity: 1; }
+.chart-bell .curve-estimate { fill: none; stroke: var(--text-2); stroke-width: 1.5; stroke-linejoin: round; }
+.chart-bell .curve-crack { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linejoin: miter; }
+
+#ch10-estimate, #ch10-sides { margin: 4px 0; font-variant-numeric: tabular-nums; }
+#ch10-pair { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0; }
+.ch10-flash { display: inline-flex; align-items: center; gap: 6px; }
+.ch10-flash::before { content: ''; width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--text); border-radius: 4px; }
+.ch10-flash.on::before { background: var(--accent); border-color: var(--accent); }
+
+#chapter .legend-wall { font-size: var(--fs-s); margin: 8px 0 4px; }
+.legend-wall::before { content: ''; display: inline-block; width: 28px; margin-right: 8px; vertical-align: middle; border-top: 5px solid var(--text); }
