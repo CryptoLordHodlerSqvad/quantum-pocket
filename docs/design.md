@@ -85,7 +85,7 @@ Prediction form chapter by chapter. All **[physics]**.
 | 6 | Peak in the same place (classical); shifted peak (bouncing quantum); I don't know | Scattered wavelength at the chosen angle, in pm |
 | 7 | Peaks fixed at the same angle for every voltage (the transparent directions Davisson and Germer expected); a peak that moves with the voltage (de Broglie); I don't know. Both drawn as the peak's angle against the voltage, 30-70 V: a flat line at 50° and the engine's arcsin(λ/d) | Peak angle at 54 V, in degrees from the incident beam (20-90, steps 5 and 1, start 75; engine 50.9, Table I of Phys. Rev. 30: 50) |
 | 8 | Flat ring orbit (Bohr-Sommerfeld); spherical cloud (Schrödinger); I don't know | Out of 100 position measurements in the ground state, how many fall farther than 53 pm (the Bohr radius). Bohr: none, all on the ring; Schrödinger: 68 (1 − 5e⁻²) |
-| 9 | Electron coming down from above like cosmic rays; light positive particle going up; proton (three hypotheses, "I don't know" as text). In the photo of 2 August 1932 the track curves more in the upper half: the particle goes up | Track length above the plate, in cm. A proton with that curvature would have 0.3 MeV and about 0.5 cm range in air; the observed track exceeds 5 cm (Anderson, Phys. Rev. 43, 491) |
+| 9 | Electron coming down from above like cosmic rays; light positive particle going up; proton (three hypotheses, "I don't know" as text). Each drawing is the track in the chamber as that hypothesis would draw it: the electron curving more below the plate, the positive curving more above and going on, the proton stopping just above the plate. In the photo of 2 August 1932 the track curves more in the upper half: the particle goes up | Visible length of the track above the plate, in cm (0-7, steps 0.5 and 0.1, start 1, one decimal; the question quotes the upper radius from the engine, 5.0 cm). A proton with that curvature would have 0.27 MeV and stop in less than half a centimetre of air (Anderson 1933: about 5 mm; NIST PSTAR today: 0.38 cm); the visible track is 5 cm, at least ten times as much (Anderson, Phys. Rev. 43, 491) |
 | 10 | S below 2 (local); S above 2; I don't know | Value of S, from 0 to 4 (pure number: the axis says so) |
 | 11 | Full oscillation; reduced oscillation; vanished oscillation (at the chosen φ) | Oscillation contrast V at the chosen φ, from 0 to 1 |
 
@@ -221,6 +221,27 @@ Prediction form chapter by chapter. All **[physics]**.
   first-order threshold (32.5 V, where λ = d) "30 V: wavelength 2.24 Å, longer than the 2.15 Å between the rows: no
   beam", and the chart shows the background alone. One polite live line says the highest reading. Then the wonder
   text and its "Tell me more".
+- Chapter 9 (#54, lead acting as physics reviewer 13/12/2026, essential version): no 3D on this screen, and the
+  event is the photograph of 2 August 1932 measured as Anderson measured it. A 2D drawing of the chamber, 14 cm
+  across, with the lead plate (6 mm) across the middle and the field into the screen as small crosses; the track
+  appears whole at once (a cloud chamber records it all together), droplets every 0.15 cm with a seeded jitter for
+  the look only. Geometry from the data (`experiment.crossing`, measured by the lead on fig. 1): the straight piece
+  inside the plate crosses its middle line at x −0.5 cm, tilted 12.5° to the right; the lower half, radius 14.0 cm
+  (Hρ 2.1·10⁵ G cm over 15 000 G), runs from the chamber's edge to the plate (6.5 cm); the upper half, radius 5.0 cm,
+  runs 5 cm (`experiment.trackAboveCm`) and fades, as in the photograph, where it leaves the lit layer. A positive
+  charge going up turns left, as in fig. 1. Then three measurements every 900 ms, each a line under the drawing and
+  a polite live line: "Below the plate: radius 14.0 cm", "Above the plate: radius 5.0 cm", "Track above the plate:
+  5.0 cm"; count row "2 measurements on the photograph". The verdict 700 ms after the third. Judge: the exit side is
+  the one with the smaller radius (lead only takes energy away); the electron coming down holds only if the upper
+  radius is the larger; the light positive particle holds if the exit is above and the track above is longer than a
+  proton's range at the upper momentum (range-air engine, 0.38 cm); the proton holds if the exit is above and the
+  track is no longer than that range. The chosen hypothesis is drawn over the photograph as a line: the electron as
+  the track mirrored across the plate (tight below), the positive as the track itself, the proton as the lower half
+  plus 0.38 cm above the plate. The ghost is the other choice's line, or the predicted length as a dashed arc on the
+  upper circle from the plate. After the verdict, "Momentum 63.0 MeV/c below the plate, 22.5 MeV/c above it". Gap
+  texts: for the electron the gain it would need in the lead (40.5 MeV/c), for the proton its kinetic energy
+  (0.27 MeV), its range (0.38 cm) and how many times longer the track is (13). No moment-of-wonder control: the
+  wonder text alone.
 - Outcome:
   - **does not hold**: the hypothesis card gets the "does not hold" stamp with the gap visible, and a hint
     arrives; back to the hypotheses (the stamped card stays), with the bench still mounted. In chapter 1, where
@@ -339,6 +360,20 @@ Prediction form chapter by chapter. All **[physics]**.
   spread halve). None is done at the start. Cut for later: a 3D view, electrons arriving one at a time, the
   sharp-edged slit as a comparison at researcher depth (first minimum sin θ = λ/a), σx·σp in numbers.
 
+- Chapter 9 (#54, lead acting as physics reviewer 13/12/2026, essential version): 2D, today's view. The same drawing
+  of the chamber, without the plate; a positron or a proton (two toggle buttons) enters at the bottom centre going
+  up and turns left in the field into the screen. The track is a circle of radius r = p/eB from the cloud-chamber
+  engine with the relativistic momentum; it ends at the glass or, for a proton, after its range in air (range-air
+  engine; above 5 MeV, outside the table, the range exceeds 34 cm, longer than any path in the chamber). Two
+  labelled − slider + rows: the field 1000-20 000 G in steps of 500 (start 15 000) and the momentum 15-100 MeV/c in
+  steps of 0.5 (start 22.5, the photograph's upper half; from 15 MeV/c a proton has 0.12 MeV, inside the table).
+  Readout "Radius 5.0 cm, kinetic energy 21.99 MeV", then "The proton stops after 0.38 cm of air." or "The track
+  leaves the chamber." Challenges (texts quote their parameters): `radius` done when the field equals the
+  challenge's and the radius is within 1 % (`explore.radiusTolerance`) of `radiusCm` (7500 G: 10 cm at 22.5 MeV/c;
+  2000 G: 105 cm at 63 MeV/c); `match` done for a proton at the challenge's field with the radius within 1 % of
+  `radiusCm` (14 cm at 15 000 G: 63 MeV/c, 2.11 MeV against the positron's 62.4). None is done at the start. Cut for
+  later: the lead plate and the loss in it, a 3D chamber, the non-relativistic radius at researcher depth.
+
 **Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
 - The true story in cards: who, when, the first page of the article in facsimile, what changed afterwards. The
   player's predictions beside those of the time ("You predicted X; in 19xx those who held hypothesis Y expected
@@ -415,6 +450,15 @@ Prediction form chapter by chapter. All **[physics]**.
   has its own model. **Ready** with all three; a wrong instrument answers with its hint and the bench stays. Ask and
   Show me on the bench come later.
 
+- Chapter 9 (#54, lead 13/12/2026): four places, built around the vertical chamber as in Pasadena. Detector at
+  x 0.2: the cloud chamber, a glass drum with its round face towards the viewer on a stand (or, wrong, a zinc
+  sulphide screen or a lone Geiger counter on the same stand); sample: the lead plate across the middle of the drum,
+  seen through the glass; accessory: the electromagnet, two copper coils around the drum, one in front and one
+  behind, the drum visible through their bore; source at x −1.1: the cosmic rays, a dark sky disc high on a post
+  with thin rays slanting down towards the chamber. Places overlap, so a tap goes to the place lit for the picked
+  instrument. **Ready** with all four; a wrong detector answers with its hint and the bench stays. Ask and Show me on
+  the bench come later.
+
 ### One event at a time
 
 Common rule: **an event is a point that appears where nature puts it, with a short flash and a short sound**. The
@@ -433,7 +477,7 @@ What "an event" is chapter by chapter, and the moment of wonder. All **[physics]
 | 6 | Compton 1923 | A measurement point as Compton took it: the detector at a fixed scattering angle, the crystal spectrometer on one wavelength, one intensity value. Molybdenum Kα X-rays (70.8 pm), graphite target, calcite crystal spectrometer selecting a wavelength at each reflection angle (Phys. Rev. 21, 483, fig. 4); ionization-chamber detector (Phys. Rev. 22, 410-411). In the May 1923 article the X-ray spectrum is measured only at 90° (70.8 → 73.0 pm; theory 73.2): 45°, 90° and 135° are in the November 1923 article, Phys. Rev. 22, 409 | The scattered X-ray peak is not where the incoming one was: it has shifted. The player rotates the detector and the shift grows with the angle, Δλ = (h/mc)(1 − cos θ), h/mc = 2.43 pm: 0.71 pm at 45°, 2.43 at 90°, 4.14 at 135°; change the target and the shifted peak stays put, while the weight of the unshifted line changes, higher for heavy targets. The shifted peak is also broader, and grows relative to the other towards large angles (Phys. Rev. 22, 409). The unshifted line in one sentence: "Some rays bounce off electrons tightly bound to their atom: then the whole atom recoils, tens of thousands of times heavier than an electron, and the shift becomes too small to see." That is today's explanation; Compton's 1923 explanation is to be read on the original. |
 | 7 | de Broglie, Davisson and Germer 1924-1927 | A reading of the collector current at one angle, as Davisson and Germer took it (a beam of very many electrons) | Reading after reading the collector sweeps from 20° to 90° and a peak rises near 50° at 54 V, as for a wave. Then the voltage changes and the peak moves: 45° at 64 V, near 58° at 44 V; far from 54 V it weakens, because the crystal diffracts in three dimensions and not like a flat grating (Phys. Rev. 30, 717 and 729). At the moment of wonder the player moves the voltage. In "explore": the single slit; narrowing it, the pattern widens as a property of the state: first minimum at sin θ = λ/a. The link with σx·σp ≥ ħ/2 (Kennard 1927) holds as an idea, but for a sharp-edged slit the pattern's σp is infinite: if the product is shown in numbers at researcher depth, the slit must be Gaussian. No microscope, no "measurement that disturbs": Heisenberg's microscope appears only in "how it went", as his reasoning criticised by Bohr. |
 | 8 | Schrödinger and Born 1926 | A position measurement on a different atom | The orbital cloud builds point by point. Switching to 2s an empty shell appears inside the cloud: a small cloud near the nucleus, then a spherical surface at 106 pm (2 Bohr radii) where no point ever lands, then the outer cloud. Not a hollow ball: the centre is full. Point-by-point position measurement is a modern experiment, not one of 1926: say so. |
-| 9 | Anderson 1932 | A track in the cloud chamber | A track curving the "wrong" way and curving more after the lead plate: it goes that way and has positive charge; a proton with that curvature would stop after half a centimetre, the track goes more than five. In 1933 Anderson could say: mass less than twenty times the electron's; "equal" is today's knowledge. Dirac enters as a hypothesis in play from 1931, with his 1930 mistake (protons). |
+| 9 | Anderson 1932 | A track in the cloud chamber | A track curving the "wrong" way and curving more after the lead plate: it goes that way and has positive charge; a proton with that curvature would stop in less than half a centimetre (0.38 cm from the NIST PSTAR table), the visible track goes on for 5 cm. In 1933 Anderson could say: mass less than twenty times the electron's; "equal" is today's knowledge. Dirac enters as a hypothesis in play from 1931, with his 1930 mistake (protons). |
 | 10 | EPR, Bell, Clauser, Aspect, 2015 | A photon pair: two flashes, one per side | Each side alone looks like a coin toss, always. The estimate of S instead, with its error bar, first swings widely and then settles above the line 2, the wall of every local hidden-variable theory, near 2.83 (2√2) in the ideal case. S does not "grow" with counts: it is an average that stabilises; real experiments stay below 2.83. Looking at one side only, nothing strange is seen: no message passes (no-signaling). |
 | 11 | One quantum at a time 1909-1989 | Light (Grangier, Roger, Aspect): a photon firing **one of the two detectors** of the Mach-Zehnder; no fringe screen, qubit engine. Electrons (Bologna, Tonomura): a point on the screen after the biprism, waves engine. | Photons one at a time, each in one detector only; changing the phase, the two detectors' counts oscillate. The player turns the **path marker** slider: a plate rotating the polarization in one arm only by an angle φ. The path is not touched. The oscillation shrinks continuously: V = \|cos φ\|, D = \|sin φ\| (V² + D² = 1); at 45° reduced to 0.71, at 90° gone. The sentence: "the which-path information is now written in the photon itself". No eyes, characters, sounds or "hit" graphics. For electrons, fringes forming point by point on the screen. |
 

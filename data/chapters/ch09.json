@@ -123,7 +123,7 @@
         "kilovolts": 300,
         "millimetres": 5
       },
-      "note": "PR41 p. 405: «the positives can only be protons» (documented); Millikan's «downward-moving protons» is Anderson's recollection (E&S 1982 p. 13, told). For this photo a proton would go up: with the curvature of the upper half 300 000 volts and a total range of about 5 mm in air (PR43 p. 491, note 1: R proportional to v^3, Rutherford-Chadwick-Ellis p. 294). Reviewer: T = 0.27 MeV for p = 22.5 MeV/c"
+      "note": "PR41 p. 405: «the positives can only be protons» (documented); Millikan's «downward-moving protons» is Anderson's recollection (E&S 1982 p. 13, told). For this photo a proton would go up: with the curvature of the upper half 300 000 volts and a total range of about 5 mm in air (PR43 p. 491, note 1: R proportional to v^3, Rutherford-Chadwick-Ellis p. 294). Reviewer: T = 0.27 MeV for p = 22.5 MeV/c. Today: PSTAR 0.38 cm in dry air (range-air engine)"
     }
   ],
   "prediction": {
@@ -159,10 +159,8 @@
         "enthusiast": 0.5,
         "researcher": 0.1
       },
-      "params": {
-        "radius": 5
-      },
-      "source": "Anderson, Phys. Rev. 43, 491-494 (1933), p. 491: a proton with the curvature of the upper half has a total range of about 5 mm in air; the visible part of the track exceeds 5 cm. Upper half Hrho = 7.5e4 gauss cm, r = 5.0 cm at 15 000 gauss. Axis to half the chamber (14 cm diameter, p. 493). The visible length 5-6 cm is the reviewer's estimate from fig. 1, not a number of the article. Values by Ymir, 12/12/2026"
+      "decimals": 1,
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933), p. 491: a proton with the curvature of the upper half has a total range of about 5 mm in air; the visible part of the track exceeds 5 cm. Upper half Hrho = 7.5e4 gauss cm, r = 5.0 cm at 15 000 gauss. Axis to half the chamber (14 cm diameter, p. 493). The question's radius comes from the engine (Hrho/B = 5.0 cm), not from this file. Visible length: 5 cm (experiment.trackAboveCm). Values by Ymir, 12/12/2026; lead 13/12/2026"
     }
   },
   "experiment": {
@@ -172,19 +170,21 @@
     "chamberDepthCm": 1,
     "hRhoBelowGaussCm": 210000,
     "hRhoAboveGaussCm": 75000,
-    "millionVoltsBelow": 63,
-    "millionVoltsAbove": 23,
-    "radiusBelowCm": 14.0,
-    "radiusAboveCm": 5.0,
-    "protonKilovolts": 300,
-    "protonRangeAirCm": 0.5,
-    "trackAboveMinCm": 5,
-    "positiveTracks": 15,
-    "photographs": 1300,
-    "photoDate": "1932-08-02",
+    "crossing": {
+      "xCm": -0.5,
+      "tiltDeg": 12.5,
+      "note": "where the straight piece of the track inside the plate crosses the plate's middle line (x across the chamber, 0 at its centre, positive to the right of fig. 1), and its tilt from the vertical, positive towards +x. Lead's measurement on fig. 1 (Wikimedia Commons scan of the 1933 figure, 2408 px, read 13/12/2026), scale from the 14 cm effective diameter: circle fits to the two halves give radii 13.5 and 4.92 cm against 14.0 and 5.0 from Hrho/B, which confirms the scale; the lower half reaches the plate at x -0.59 heading 13.0 deg right of vertical, the upper half leaves it at x -0.37 heading 12.3 deg right. With these values the game's upper half ends at (-1.77, 4.91) cm, the photograph's at about (-1.8, 4.9)"
+    },
+    "trackAboveCm": 5,
+    "run": {
+      "stepMs": 900,
+      "dropletSpacingCm": 0.15,
+      "dropletJitterCm": 0.02,
+      "note": "game choices (lead acting as physics reviewer, 13/12/2026): the photograph appears whole, as a cloud chamber records a track all at once, then three measurements on it every stepMs: the radius below the plate, the radius above it, the length of the track above it. The droplets are drawn every dropletSpacingCm along the track with a seeded jitter (effects stream), only for the look; every number comes from Hrho, the field, crossing and trackAboveCm through the cloud-chamber and range-air engines. The lower half is drawn from where it enters the chamber's circle (14 cm) to the plate: 6.53 cm with crossing"
+    },
     "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
     "grade": "documented",
-    "note": "fig. 1 p. 492, photo of {day} August 1932: 63 million volts (Hrho 2.1e5) below, 23 (Hrho 7.5e4) above the 6 mm lead. «Volts» are Hrho x 300, that is pc per unit charge: for an electron about the total energy, kinetic 62.4 and 22.0 MeV (reviewer). Observed loss in lead about 38 MeV (p. 492), Hrho gives 40.5. 15 positive tracks in 1300 photographs (pp. 491, 493). Engine #298: r = p/eB with RELATIVISTIC momentum, r[cm] = 3335.6 p[MeV/c] / B[G]. Proton range in air: the article's 5 mm (from R ~ v^3); a modern table (PSTAR) NOT read, reviewer estimates 3-4 mm: the golden must cite its table"
+    "note": "fig. 1 p. 492, photo of {day} August 1932: 63 million volts (Hrho 2.1e5) below, 23 (Hrho 7.5e4) above the 6 mm lead. «Volts» are Hrho x 300, that is pc per unit charge: for an electron about the total energy, kinetic 62.4 and 22.0 MeV (reviewer). Observed loss in lead about 38 MeV (p. 492), Hrho gives 40.5. 15 positive tracks in 1300 photographs (pp. 491, 493). Engine #298: r = p/eB with RELATIVISTIC momentum, r[cm] = 3335.6 p[MeV/c] / B[G]; radii 14.0 and 5.0 cm are Hrho/B. trackAboveCm: the visible length of the upper half. The article: at least ten times the range of a proton of that curvature, about 5 mm (p. 491, note 1), so at least 5 cm; the lead measured 4.7 cm on fig. 1 from the plate's upper face and 5.0 from its middle, where the track fades (it leaves the illuminated layer, 1 cm deep, p. 493; it would reach the glass after 7.1 cm). Proton range in air: the article's 5 mm (from R ~ v^3, then texts); today NIST PSTAR (range-air engine, re-read on NIST 13/12/2026: 4.618e-4 g/cm^2 at 0.2694 MeV) gives 0.383 cm in dry air at about 20 C, 0.357 cm at 0 C: «less than half a centimetre» holds in 1932 and today, and 5 cm is still at least ten times (13)"
   },
   "anecdotes": [
     {
@@ -215,7 +215,7 @@
       "at": "bench"
     },
     {
-      "id": "one-in-fifty",
+      "id": "fifteen",
       "key": "ch09.anecdote.fifteen",
       "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
       "grade": "documented",
@@ -308,7 +308,20 @@
     "view": "today",
     "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
     "grade": "documented",
-    "note": "classical engine of #298: r = p/eB with relativistic momentum. Reviewer's values: 22.5 MeV/c at 15 000 G gives 5.0 cm, at 7 500 G 10 cm; 63 MeV/c at 2 000 G (Blackett-Occhialini field 2-3 kG) gives 105 cm, almost straight; same radius 14 cm for an electron of 62.4 MeV kinetic and a proton of 2.11 MeV. At 22 MeV the non-relativistic p = sqrt(2mT) = 4.74 MeV/c against 22.5: radius almost five times too small, 8 times at 63 MeV (researcher)",
+    "note": "classical engine of #298: r = p/eB with relativistic momentum. Reviewer's values: 22.5 MeV/c at 15 000 G gives 5.0 cm, at 7 500 G 10 cm; 63 MeV/c at 2 000 G (Blackett-Occhialini field 2-3 kG) gives 105 cm, almost straight; same radius 14 cm for an electron of 62.4 MeV kinetic and a proton of 2.11 MeV. At 22 MeV the non-relativistic p = sqrt(2mT) = 4.74 MeV/c against 22.5: radius almost five times too small, 8 times at 63 MeV (researcher). Explore (lead, 13/12/2026): a positron or a proton enters the chamber at the bottom centre going up, in a field into the screen; the track ends at the glass or, for a proton, after its PSTAR range (above 5 MeV the range exceeds 34 cm, longer than any path in the chamber). Momentum from 15 MeV/c, where a proton has 0.12 MeV, inside the PSTAR table",
+    "fieldGauss": {
+      "start": 15000,
+      "min": 1000,
+      "max": 20000,
+      "step": 500
+    },
+    "momentumMeV": {
+      "start": 22.5,
+      "min": 15,
+      "max": 100,
+      "step": 0.5
+    },
+    "radiusTolerance": 0.01,
     "challenges": [
       {
         "id": "half-field",

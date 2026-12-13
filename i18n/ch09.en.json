@@ -112,9 +112,9 @@
     "researcher": "Lead takes energy away, it does not give it. The upper half has the smaller radius, that is the smaller momentum: it is the exit side. The particle goes up, and with that sense of curvature the charge is positive. An electron coming down would enter with little energy and leave with more: impossible."
   },
   "ch09.hint.proton": {
-    "explorer": "A proton this slow would stop after half a centimetre. The track goes on for more than five.",
-    "enthusiast": "With this curvature a proton would be very slow and would stop in the chamber's air after half a centimetre. The track above the plate is more than five centimetres long and thin like an electron's.",
-    "researcher": "For the same radius a proton has the same momentum but a much lower speed: a few hundred thousand volts and half a centimetre of range in air. The visible track exceeds five centimetres, at least ten times as much, and ionizes little. It is not a proton."
+    "explorer": "A proton this slow would stop in less than half a centimetre. The track goes on for about five.",
+    "enthusiast": "With this curvature a proton would be very slow and would stop in the chamber's air in less than half a centimetre. The track above the plate is about five centimetres long and thin like an electron's.",
+    "researcher": "For the same radius a proton has the same momentum but a much lower speed: a few hundred thousand volts and less than half a centimetre of range in air. The visible track is about five centimetres, at least ten times as much, and ionizes little. It is not a proton."
   },
   "ch09.wonder": {
     "explorer": "The track goes up, it is positive, and it is as light as an electron. It is not a proton. It is a particle nobody had ever seen.",
@@ -153,11 +153,53 @@
     "researcher": "Early in 1933, three questions. Why had nobody ever seen a positive electron, if cosmic rays produce them? Where does it come from: a fragment ejected from the nucleus, as Anderson thinks, or a pair created from energy, as Blackett and Occhialini read it with Dirac's theory? And the mass: Anderson can only say less than twenty electron masses."
   },
   "ch09.explore.explain": {
-    "explorer": "Today: change the field and the energy, and watch how the circle of the track changes.",
+    "explorer": "Today: change the field and the momentum, and watch how the circle of the track changes.",
     "enthusiast": "Today we can compute every track: the radius grows with momentum and shrinks with the field. Try changing one and the other, and put a proton in place of the positron.",
     "researcher": "Today's engine: radius equals momentum over charge times field, with the relativistic momentum. At twenty-two million volts the non-relativistic momentum gives a radius almost five times too small, and the gap grows with energy. For the same radius a proton has the same momentum, but a much smaller kinetic energy."
   },
-  "ch09.challenge.halfField": "Halve the field: how much wider is the track above the plate?",
-  "ch09.challenge.weakField": "In a weak field, the fast track is almost straight.",
-  "ch09.challenge.sameCurvature": "Find the proton that curves like the positron."
+  "ch09.challenge.halfField": "Halve the field to {fieldGauss} gauss: how wide is the track?",
+  "ch09.challenge.weakField": "At {fieldGauss} gauss, a track of {megaElectronVoltsPerC} MeV/c is almost straight.",
+  "ch09.challenge.sameCurvature": "At {fieldGauss} gauss, find the proton with a radius of {radiusCm} cm.",
+  "ch09.predict.value": "{value} cm",
+  "ch09.predict.valueText": "{value} centimetres of track above the plate",
+  "ch09.predictionMark": "For the track above the plate you predicted {value} cm",
+  "ch09.ghostMark": "Your prediction: {value} cm above the plate",
+  "ch09.thumbX": "Across the chamber",
+  "ch09.thumbY": "Height",
+  "ch09.chamber.note": "The field points into the screen. Each dot is a droplet.",
+  "ch09.measured.one": "{count} measurement on the photograph",
+  "ch09.measured.other": "{count} measurements on the photograph",
+  "ch09.phase.photo": "The chamber expands: a track crosses the lead plate.",
+  "ch09.reading.below": "Below the plate: radius {radius} cm",
+  "ch09.reading.above": "Above the plate: radius {radius} cm",
+  "ch09.reading.length": "Track above the plate: {length} cm",
+  "ch09.momenta": "Momentum {below} MeV/c below the plate, {above} MeV/c above it",
+  "ch09.drawn.electron": "Line: the track of an electron coming down",
+  "ch09.drawn.positive": "Line: the track of a light positive particle going up",
+  "ch09.drawn.proton": "Line: the track of a proton",
+  "ch09.gap.electron": {
+    "explorer": "Coming down, it would gain {gain} MeV/c in the lead: {above} above the plate, {below} below it. Lead only takes energy away.",
+    "enthusiast": "If it came down, the particle would enter the lead with {above} MeV/c and leave it with {below}: it would gain {gain} MeV/c in the plate. Lead only takes energy away.",
+    "researcher": "Downward motion means {above} MeV/c before the plate and {below} MeV/c after it, a gain of {gain} MeV/c in the lead. Matter takes energy from a charged particle; it never gives it any."
+  },
+  "ch09.gap.proton": {
+    "explorer": "A proton with this curve would have {kinetic} MeV and stop after {range} cm of air. The track goes on for {length} cm, {times} times as far.",
+    "enthusiast": "With this radius a proton would have only {kinetic} MeV and would stop after {range} cm of air. Above the plate the track is {length} cm long, {times} times as far.",
+    "researcher": "Same radius, same momentum: a proton would have {kinetic} MeV of kinetic energy and a range of {range} cm in air (NIST table). The track above the plate is {length} cm, {times} times longer."
+  },
+  "ch09.explore.note": "Today: a particle enters from below; the field points into the screen.",
+  "ch09.explore.value": "Radius {radius} cm, kinetic energy {kinetic} MeV",
+  "ch09.explore.stops": "The proton stops after {range} cm of air.",
+  "ch09.explore.leaves": "The track leaves the chamber.",
+  "ch09.explore.particle": "Particle",
+  "ch09.explore.positron": "Positron",
+  "ch09.explore.proton": "Proton",
+  "ch09.explore.field": "Magnetic field",
+  "ch09.explore.weaker": "Weaker field",
+  "ch09.explore.stronger": "Stronger field",
+  "ch09.explore.fieldText": "{value} gauss",
+  "ch09.explore.momentum": "Momentum",
+  "ch09.explore.less": "Less momentum",
+  "ch09.explore.more": "More momentum",
+  "ch09.explore.momentumText": "{value} MeV/c"
 }

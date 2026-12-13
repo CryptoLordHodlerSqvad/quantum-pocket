@@ -112,9 +112,9 @@
     "researcher": "Il piombo toglie energia, non la dà. La metà superiore ha il raggio minore, cioè l'impulso minore: è il lato d'uscita. La particella sale, e con quel verso di curvatura la carica è positiva. Un elettrone che scende entrerebbe con poca energia e uscirebbe con molta: impossibile."
   },
   "ch09.hint.proton": {
-    "explorer": "Un protone così lento si fermerebbe dopo mezzo centimetro. La traccia invece va avanti per più di cinque.",
-    "enthusiast": "Con questa curvatura un protone sarebbe lentissimo e si fermerebbe nell'aria della camera dopo mezzo centimetro. La traccia sopra la lastra è lunga più di cinque centimetri e sottile come quella di un elettrone.",
-    "researcher": "A parità di raggio, un protone ha lo stesso impulso ma una velocità molto minore: poche centinaia di migliaia di volt e mezzo centimetro di percorso in aria. La traccia visibile supera i cinque centimetri, almeno dieci volte tanto, e ionizza poco. Non è un protone."
+    "explorer": "Un protone così lento si fermerebbe in meno di mezzo centimetro. La traccia invece va avanti per circa cinque.",
+    "enthusiast": "Con questa curvatura un protone sarebbe lentissimo e si fermerebbe nell'aria della camera in meno di mezzo centimetro. La traccia sopra la lastra è lunga circa cinque centimetri e sottile come quella di un elettrone.",
+    "researcher": "A parità di raggio, un protone ha lo stesso impulso ma una velocità molto minore: poche centinaia di migliaia di volt e meno di mezzo centimetro di percorso in aria. La traccia visibile è di circa cinque centimetri, almeno dieci volte tanto, e ionizza poco. Non è un protone."
   },
   "ch09.wonder": {
     "explorer": "La traccia sale, è positiva ed è leggera come un elettrone. Non è un protone. È una particella che nessuno aveva mai visto.",
@@ -153,11 +153,53 @@
     "researcher": "All'inizio del 1933 tre domande. Perché nessuno aveva mai visto un elettrone positivo, se i raggi cosmici ne producono? Da dove viene: un frammento espulso dal nucleo, come pensa Anderson, o una coppia creata dall'energia, come leggono Blackett e Occhialini con la teoria di Dirac? E la massa: Anderson può dire solo meno di venti masse elettroniche."
   },
   "ch09.explore.explain": {
-    "explorer": "Oggi: cambia il campo e l'energia, e guarda come cambia il cerchio della traccia.",
+    "explorer": "Oggi: cambia il campo e l'impulso, e guarda come cambia il cerchio della traccia.",
     "enthusiast": "Oggi sappiamo calcolare ogni traccia: il raggio cresce con l'impulso e cala con il campo. Prova a cambiare l'uno e l'altro, e a mettere un protone al posto del positrone.",
     "researcher": "Motore di oggi: raggio uguale a impulso diviso carica per campo, con l'impulso relativistico. A ventidue milioni di volt l'impulso non relativistico dà un raggio quasi cinque volte troppo piccolo, e il divario cresce con l'energia. A parità di raggio un protone ha lo stesso impulso, ma un'energia cinetica molto minore."
   },
-  "ch09.challenge.halfField": "Dimezza il campo: quanto si allarga la traccia sopra la lastra?",
-  "ch09.challenge.weakField": "Con un campo debole, la traccia veloce è quasi dritta.",
-  "ch09.challenge.sameCurvature": "Trova il protone che curva come il positrone."
+  "ch09.challenge.halfField": "Dimezza il campo a {fieldGauss} gauss: quanto è larga la traccia?",
+  "ch09.challenge.weakField": "A {fieldGauss} gauss, una traccia di {megaElectronVoltsPerC} MeV/c è quasi dritta.",
+  "ch09.challenge.sameCurvature": "A {fieldGauss} gauss, trova il protone con un raggio di {radiusCm} cm.",
+  "ch09.predict.value": "{value} cm",
+  "ch09.predict.valueText": "{value} centimetri di traccia sopra la lastra",
+  "ch09.predictionMark": "Per la traccia sopra la lastra avevi previsto {value} cm",
+  "ch09.ghostMark": "La tua previsione: {value} cm sopra la lastra",
+  "ch09.thumbX": "Attraverso la camera",
+  "ch09.thumbY": "Altezza",
+  "ch09.chamber.note": "Il campo entra nello schermo. Ogni punto è una goccia.",
+  "ch09.measured.one": "{count} misura sulla fotografia",
+  "ch09.measured.other": "{count} misure sulla fotografia",
+  "ch09.phase.photo": "La camera si espande: una traccia attraversa la lastra di piombo.",
+  "ch09.reading.below": "Sotto la lastra: raggio {radius} cm",
+  "ch09.reading.above": "Sopra la lastra: raggio {radius} cm",
+  "ch09.reading.length": "Traccia sopra la lastra: {length} cm",
+  "ch09.momenta": "Impulso {below} MeV/c sotto la lastra, {above} MeV/c sopra",
+  "ch09.drawn.electron": "Linea: la traccia di un elettrone che scende",
+  "ch09.drawn.positive": "Linea: la traccia di una particella positiva leggera che sale",
+  "ch09.drawn.proton": "Linea: la traccia di un protone",
+  "ch09.gap.electron": {
+    "explorer": "Se scendesse, guadagnerebbe {gain} MeV/c nel piombo: {above} sopra la lastra, {below} sotto. Il piombo toglie soltanto energia.",
+    "enthusiast": "Se scendesse, la particella entrerebbe nel piombo con {above} MeV/c e ne uscirebbe con {below}: guadagnerebbe {gain} MeV/c nella lastra. Il piombo toglie soltanto energia.",
+    "researcher": "Un moto verso il basso vuol dire {above} MeV/c prima della lastra e {below} MeV/c dopo, un guadagno di {gain} MeV/c nel piombo. La materia toglie energia a una particella carica, non gliene dà mai."
+  },
+  "ch09.gap.proton": {
+    "explorer": "Un protone con questa curva avrebbe {kinetic} MeV e si fermerebbe dopo {range} cm d'aria. La traccia va avanti per {length} cm, {times} volte tanto.",
+    "enthusiast": "Con questo raggio un protone avrebbe solo {kinetic} MeV e si fermerebbe dopo {range} cm d'aria. Sopra la lastra la traccia è lunga {length} cm, {times} volte tanto.",
+    "researcher": "Stesso raggio, stesso impulso: un protone avrebbe {kinetic} MeV di energia cinetica e un percorso di {range} cm in aria (tabella NIST). La traccia sopra la lastra è di {length} cm, {times} volte di più."
+  },
+  "ch09.explore.note": "Oggi: una particella entra dal basso; il campo entra nello schermo.",
+  "ch09.explore.value": "Raggio {radius} cm, energia cinetica {kinetic} MeV",
+  "ch09.explore.stops": "Il protone si ferma dopo {range} cm d'aria.",
+  "ch09.explore.leaves": "La traccia esce dalla camera.",
+  "ch09.explore.particle": "Particella",
+  "ch09.explore.positron": "Positrone",
+  "ch09.explore.proton": "Protone",
+  "ch09.explore.field": "Campo magnetico",
+  "ch09.explore.weaker": "Campo più debole",
+  "ch09.explore.stronger": "Campo più forte",
+  "ch09.explore.fieldText": "{value} gauss",
+  "ch09.explore.momentum": "Impulso",
+  "ch09.explore.less": "Meno impulso",
+  "ch09.explore.more": "Più impulso",
+  "ch09.explore.momentumText": "{value} MeV/c"
 }
