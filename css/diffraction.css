@@ -1,0 +1,8 @@
+.chart-collector .curve-scan { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; }
+.chart-collector .curve-scan.scan-1 { stroke-dasharray: 6 4; }
+.chart-collector .curve-scan.scan-2 { stroke-dasharray: 2 3; }
+#ch07-scans { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0; margin: 4px 0; }
+#ch07-scans li::before { content: ''; display: inline-block; width: 24px; margin-right: 6px; vertical-align: middle; border-top: 2px solid var(--text); }
+#ch07-scans li.scan-1::before { border-top-style: dashed; }
+#ch07-scans li.scan-2::before { border-top-style: dotted; }
+#ch07-peaks { margin: 4px 0; font-variant-numeric: tabular-nums; }
