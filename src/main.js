@@ -72,6 +72,7 @@ async function start() {
       replace: (state) => route.replace(state),
       visible,
       colours,
+      names,
       onChange: save,
       stage3d: gl && { canvas: shell.canvas, scene: gl.scene, camera: gl.camera, requestRender: gl.requestRender, reducedMotion: () => motion.reduced() },
     }),

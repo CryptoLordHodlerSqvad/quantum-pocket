@@ -84,7 +84,7 @@ Prediction form chapter by chapter. All **[physics]**.
 | 5 | Continuous smear (classical); two traces (Bohr, m = 0 excluded); I don't know | Distance between the outer edges of the trace at its widest point, in mm (0-0.3, steps 0.02 and 0.01, start 0.1; engine 0.15 at 660 m/s, fig. 5 of 1922: 0.20). It separates the shape, not the hypotheses |
 | 6 | Peak in the same place (classical); shifted peak (bouncing quantum); I don't know | Scattered wavelength at the chosen angle, in pm |
 | 7 | Peaks fixed at the same angle for every voltage (the transparent directions Davisson and Germer expected); a peak that moves with the voltage (de Broglie); I don't know. Both drawn as the peak's angle against the voltage, 30-70 V: a flat line at 50° and the engine's arcsin(λ/d) | Peak angle at 54 V, in degrees from the incident beam (20-90, steps 5 and 1, start 75; engine 50.9, Table I of Phys. Rev. 30: 50) |
-| 8 | Flat ring orbit (Bohr-Sommerfeld); spherical cloud (Schrödinger); I don't know | Out of 100 position measurements in the ground state, how many fall farther than 53 pm (the Bohr radius). Bohr: none, all on the ring; Schrödinger: 68 (1 − 5e⁻²) |
+| 8 | All at one distance (Bohr's circle); a mist with no points (Schrödinger's charge); points piling up, dense near the nucleus (Born); "I don't know" as text (#53) | Out of 100 position measurements in the ground state, how many fall farther than 53 pm (the Bohr radius). Bohr: none, all on the ring; Born: 68 on average (P = 0.676 beyond 53 pm with reduced mass, 1 − 5e⁻² at a0); Schrödinger's charge: no points, 68 % of the charge |
 | 9 | Electron coming down from above like cosmic rays; light positive particle going up; proton (three hypotheses, "I don't know" as text). Each drawing is the track in the chamber as that hypothesis would draw it: the electron curving more below the plate, the positive curving more above and going on, the proton stopping just above the plate. In the photo of 2 August 1932 the track curves more in the upper half: the particle goes up | Visible length of the track above the plate, in cm (0-7, steps 0.5 and 0.1, start 1, one decimal; the question quotes the upper radius from the engine, 5.0 cm). A proton with that curvature would have 0.27 MeV and stop in less than half a centimetre of air (Anderson 1933: about 5 mm; NIST PSTAR today: 0.38 cm); the visible track is 5 cm, at least ten times as much (Anderson, Phys. Rev. 43, 491) |
 | 10 | S below 2 (local); S above 2; I don't know | Value of S, from 0 to 4 (pure number: the axis says so) |
 | 11 | Full oscillation; reduced oscillation; vanished oscillation (at the chosen φ) | Oscillation contrast V at the chosen φ, from 0 to 1 |
@@ -221,6 +221,28 @@ Prediction form chapter by chapter. All **[physics]**.
   first-order threshold (32.5 V, where λ = d) "30 V: wavelength 2.24 Å, longer than the 2.15 Å between the rows: no
   beam", and the chart shows the background alone. One polite live line says the highest reading. Then the wonder
   text and its "Tell me more".
+- Chapter 8 (#53, lead acting as physics reviewer 13/12/2026, essential version): no 3D on this screen. 100
+  position measurements of hydrogen in the ground state (`prediction.axis.params.count`), each on a different atom,
+  from the exact sampler of the atom engine on the seeded physics stream (the stream of the worker: the first 100
+  points of the explore cloud of 1s are these). The chart is the distance from the nucleus, 0-400 pm left to right
+  (`experiment.distance`), and the measurements pile up as dots in 10 pm bins, one dot per measurement, never a line
+  between them; a dotted vertical line at 53 pm (`axis.params.radius`). The first 10 every 300 ms with a tick (pitch
+  from the distance), then every 100 ms, the verdict 700 ms after the last, as chapter 4. The chosen hypothesis's
+  drawing: Bohr's circle is a vertical line at the engine's Bohr radius (52.92 pm); Schrödinger's charge and Born's
+  probability draw the same curve, the expected measurements per bin from the engine (100 × 10 pm × r²R₁₀², reduced
+  mass): the two readings share the density and differ only in what one measurement gives. Thumbnails on the same
+  axes: the line, the curve, and for Born the expected dots without the curve (rounded per bin, 100 in all). The ghost
+  is the other drawing's curve or, for an axis mark, a legend line only (a count has no place on a distance axis).
+  Count row "37 measurements, 25 beyond 53 pm"; `aria-live` at the first measurement ("First measurement: 60.3 pm
+  from the nucleus") and at the last ("100 measurements: 70 beyond 53 pm"), never per tick. Judge: Bohr holds only if
+  every distance is within 0.5 pm of the Bohr radius; Schrödinger's charge only if every atom gave the fraction of
+  the electron beyond 53 pm that the density predicts (0.68), and each outcome is one whole electron, 0 or 1 beyond;
+  Born holds when the count beyond 53 pm is within 4σ of 100 · P(r > 53 pm) = 67.6 (σ 4.7; seeds 1-1000 give 53 to 80).
+  Gap text per hypothesis with the counts. When Born holds: the stamp, the wonder, "On average the equation gives 68 in
+  100 beyond 53 pm" (the engine's 67.6 rounded; `golden.json`) and the modern note (an ideal experiment, not one of
+  1926), each with its "Tell me more". The 2s state and its empty shell are in explore. Prediction (Screen 4): three
+  drawings for three hypotheses, so the explorer's «I don't know» is a line of text under them; enthusiast and
+  researcher place a count from 0 to 100 (steps 5 and 1, start 50).
 - Chapter 9 (#54, lead acting as physics reviewer 13/12/2026, essential version): no 3D on this screen, and the
   event is the photograph of 2 August 1932 measured as Anderson measured it. A 2D drawing of the chamber, 14 cm
   across, with the lead plate (6 mm) across the middle and the field into the screen as small crosses; the track
@@ -359,6 +381,24 @@ Prediction form chapter by chapter. All **[physics]**.
   0.95°); `voltageRatio` when the voltage is `ratio` times the start voltage with the start slit (216 V: λ and the
   spread halve). None is done at the start. Cut for later: a 3D view, electrons arriving one at a time, the
   sharp-edged slit as a comparison at researcher depth (first minimum sin θ = λ/a), σx·σp in numbers.
+- Chapter 8 (#53, lead 13/12/2026, essential version): 3D. The box holds the cloud of the chosen real orbital (n up
+  to 4, l and m clamped as in the lab), sampled from |ψ|² in the lab's worker on the seeded physics stream: 150 000
+  points for n = 1, rising linearly to 400 000 for n = 4 (`experiment.points`), appended in batches of 10 000 so the
+  cloud builds up while the worker samples. Each point is a measurement on a different atom, coloured by the computed
+  sign of ψ (the colour note says it is not measured), never joined by a line. Start 1s. Under the box a row of three
+  48 px buttons: turn left ⟲, Slice (`aria-pressed`), turn right ⟳ (30° about the vertical of the screen, instant).
+  Slice keeps only the points within 0.05 n² Bohr radii of the plane through the nucleus that faces the screen (two
+  clipping planes, so the slice follows a turn): in the whole cloud the points in front and behind hide the nodal
+  spheres (the projected density of 2s only dips from 0.77 to 0.61 at the node), in the slice the density at 2a is
+  zero. Then the readout from the engine, "2s: one empty shell, at 106 pm" (radial nodes × the reduced-mass length
+  unit, no decimals, Intl list), the count of measurements growing while the worker samples, and with the slice on
+  "Slice through the nucleus: points within 11 pm of the plane". Then the challenge strip and three rows Level (n),
+  Shape (l), Orientation (m) with − value + (48 px, `aria-disabled` at the limits). Below the fold: the explanation
+  and the colour note, each with its "Tell me more", and the challenge list. Challenges: `orbital` done at 2s,
+  `radialNodes` with two radial nodes (3s, 4p), `minL` with l of 1 or more. A tap answers within 100 ms while the
+  worker samples. Leaving explore stops the worker and frees the cloud. Without WebGL the box says the device cannot
+  draw the cloud; controls, readout and challenges still work. Cut for later: the 1s/2s switch at the moment of
+  wonder, turning by drag, pitch, a radial histogram in explore.
 
 - Chapter 9 (#54, lead acting as physics reviewer 13/12/2026, essential version): 2D, today's view. The same drawing
   of the chamber, without the plate; a positron or a proton (two toggle buttons) enters at the bottom centre going
@@ -450,6 +490,10 @@ Prediction form chapter by chapter. All **[physics]**.
   electrons it collects come back), or the fluorescent screen (wrong), a green plate on the same arm. Each instrument
   has its own model. **Ready** with all three; a wrong instrument answers with its hint and the bench stays. Ask and
   Show me on the bench come later.
+- Chapter 8 (#53, lead 13/12/2026): two places, as chapter 1. Source x −0.9: many hydrogen atoms in a glass cell (a
+  horizontal glass cylinder with small spheres inside) or a single atom in a ring trap (wrong); detector x 0.9: a flat
+  position detector facing the source (or a camera on a post, wrong). Each instrument has its own model. **Ready**
+  with both; a wrong instrument answers with its hint and the bench stays. Ask and Show me on the bench come later.
 
 - Chapter 9 (#54, lead 13/12/2026): four places, built around the vertical chamber as in Pasadena. Detector at
   x 0.2: the cloud chamber, a glass drum with its round face towards the viewer on a stand (or, wrong, a zinc
@@ -477,7 +521,7 @@ What "an event" is chapter by chapter, and the moment of wonder. All **[physics]
 | 5 | Stern and Gerlach 1922 | A silver atom landing on the plate | Every atom ends up above or below, never in between. The continuous smear predicted by classical physics does not form: two traces. No "discovery of spin". Non-playable 1925 epilogue: spin (Uhlenbeck and Goudsmit) and exclusion (Pauli) close the open problem. |
 | 6 | Compton 1923 | A measurement point as Compton took it: the detector at a fixed scattering angle, the crystal spectrometer on one wavelength, one intensity value. Molybdenum Kα X-rays (70.8 pm), graphite target, calcite crystal spectrometer selecting a wavelength at each reflection angle (Phys. Rev. 21, 483, fig. 4); ionization-chamber detector (Phys. Rev. 22, 410-411). In the May 1923 article the X-ray spectrum is measured only at 90° (70.8 → 73.0 pm; theory 73.2): 45°, 90° and 135° are in the November 1923 article, Phys. Rev. 22, 409 | The scattered X-ray peak is not where the incoming one was: it has shifted. The player rotates the detector and the shift grows with the angle, Δλ = (h/mc)(1 − cos θ), h/mc = 2.43 pm: 0.71 pm at 45°, 2.43 at 90°, 4.14 at 135°; change the target and the shifted peak stays put, while the weight of the unshifted line changes, higher for heavy targets. The shifted peak is also broader, and grows relative to the other towards large angles (Phys. Rev. 22, 409). The unshifted line in one sentence: "Some rays bounce off electrons tightly bound to their atom: then the whole atom recoils, tens of thousands of times heavier than an electron, and the shift becomes too small to see." That is today's explanation; Compton's 1923 explanation is to be read on the original. |
 | 7 | de Broglie, Davisson and Germer 1924-1927 | A reading of the collector current at one angle, as Davisson and Germer took it (a beam of very many electrons) | Reading after reading the collector sweeps from 20° to 90° and a peak rises near 50° at 54 V, as for a wave. Then the voltage changes and the peak moves: 45° at 64 V, near 58° at 44 V; far from 54 V it weakens, because the crystal diffracts in three dimensions and not like a flat grating (Phys. Rev. 30, 717 and 729). At the moment of wonder the player moves the voltage. In "explore": the single slit; narrowing it, the pattern widens as a property of the state: first minimum at sin θ = λ/a. The link with σx·σp ≥ ħ/2 (Kennard 1927) holds as an idea, but for a sharp-edged slit the pattern's σp is infinite: if the product is shown in numbers at researcher depth, the slit must be Gaussian. No microscope, no "measurement that disturbs": Heisenberg's microscope appears only in "how it went", as his reasoning criticised by Bohr. |
-| 8 | Schrödinger and Born 1926 | A position measurement on a different atom | The orbital cloud builds point by point. Switching to 2s an empty shell appears inside the cloud: a small cloud near the nucleus, then a spherical surface at 106 pm (2 Bohr radii) where no point ever lands, then the outer cloud. Not a hollow ball: the centre is full. Point-by-point position measurement is a modern experiment, not one of 1926: say so. |
+| 8 | Schrödinger and Born 1926 | A position measurement on a different atom | The orbital cloud builds point by point. Switching to 2s an empty shell appears inside the cloud: a small cloud near the nucleus, then a spherical surface at 106 pm (2 Bohr radii) where the points thin out and vanish, then the outer cloud (seen in a slice through the nucleus: in the whole cloud the points in front and behind hide it). Not a hollow ball: the centre is full. Point-by-point position measurement is a modern experiment, not one of 1926: say so. |
 | 9 | Anderson 1932 | A track in the cloud chamber | A track curving the "wrong" way and curving more after the lead plate: it goes that way and has positive charge; a proton with that curvature would stop in less than half a centimetre (0.38 cm from the NIST PSTAR table), the visible track goes on for 5 cm. In 1933 Anderson could say: mass less than twenty times the electron's; "equal" is today's knowledge. Dirac enters as a hypothesis in play from 1931, with his 1930 mistake (protons). |
 | 10 | EPR, Bell, Clauser, Aspect, 2015 | A photon pair: two flashes, one per side | Each side alone looks like a coin toss, always. The estimate of S instead, with its error bar, first swings widely and then settles above the line 2, the wall of every local hidden-variable theory, near 2.83 (2√2) in the ideal case. S does not "grow" with counts: it is an average that stabilises; real experiments stay below 2.83. Looking at one side only, nothing strange is seen: no message passes (no-signaling). |
 | 11 | One quantum at a time 1909-1989 | Light (Grangier, Roger, Aspect): a photon firing **one of the two detectors** of the Mach-Zehnder; no fringe screen, qubit engine. Electrons (Bologna, Tonomura): a point on the screen after the biprism, waves engine. | Photons one at a time, each in one detector only; changing the phase, the two detectors' counts oscillate. The player turns the **path marker** slider: a plate rotating the polarization in one arm only by an angle φ. The path is not touched. The oscillation shrinks continuously: V = \|cos φ\|, D = \|sin φ\| (V² + D² = 1); at 45° reduced to 0.71, at 90° gone. The sentence: "the which-path information is now written in the photon itself". No eyes, characters, sounds or "hit" graphics. For electrons, fringes forming point by point on the screen. |

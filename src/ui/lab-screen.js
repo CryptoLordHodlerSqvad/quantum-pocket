@@ -1,5 +1,5 @@
 import { createLab, explainValues } from './lab.js';
-import { INITIAL_STATE, orbitalName } from './orbital-state.js';
+import { INITIAL_STATE, cloudExtent, orbitalName } from './orbital-state.js';
 import { ORBITAL_KIND } from '../engine/hydrogen.js';
 import { createOrbitalCloud } from '../render/orbital-cloud.js';
 
@@ -15,7 +15,7 @@ export function createLabScreen({ doc, t, names, scene, camera, requestRender, c
     type: 'module',
   });
   let requestId = 0;
-  let extent = extentOf(INITIAL_STATE.n);
+  let extent = cloudExtent(INITIAL_STATE.n);
 
   const lab = createLab({
     doc,
@@ -54,10 +54,6 @@ export function createLabScreen({ doc, t, names, scene, camera, requestRender, c
     window.addEventListener('pointercancel', release);
   }
 
-  function extentOf(n) {
-    return 4 * n * n + 6;
-  }
-
   function viewWidth() {
     const halfHeight = camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
     return Math.round(2 * halfHeight * camera.aspect * extent);
@@ -65,7 +61,7 @@ export function createLabScreen({ doc, t, names, scene, camera, requestRender, c
 
   function sample({ n, l, m }) {
     requestId += 1;
-    extent = extentOf(n);
+    extent = cloudExtent(n);
     cloud.reset(extent);
     lab.setPoints(0);
     lab.setViewWidth(viewWidth());
