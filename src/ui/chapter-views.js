@@ -1,7 +1,6 @@
 import { lawCurve } from '../chapters/ch01.js';
 import { moreButton } from './more.js';
-import { stepFor, clampToAxis, createAxisPredict } from './predict-axis.js';
-import { createEnergyPredict } from './ch02-predict.js';
+import { stepFor, clampToAxis } from './predict-axis.js';
 import { curveThumb, unknownThumb } from './thumbs.js';
 
 export function element(doc, tag, id, className) {
@@ -163,8 +162,7 @@ export function predictView(context) {
   const { doc, t, chapter } = context;
   const depth = context.depth();
   if (stepFor(chapter.prediction.axis, depth) !== null) {
-    const build = typeof chapter.prediction.axis.wavelength === 'number' ? createEnergyPredict : createAxisPredict;
-    return build({ doc, t, chapter, depth, onPick: context.onPick }).element;
+    return context.createPredict({ doc, t, chapter, depth, onPick: context.onPick }).element;
   }
   const view = element(doc, 'div');
   const prompt = element(doc, 'p');

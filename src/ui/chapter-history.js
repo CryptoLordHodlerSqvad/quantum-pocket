@@ -4,22 +4,36 @@ import { moreButton } from './more.js';
 import { celsius } from '../chapters/ch01.js';
 import { formatTimes, GUESS_DECIMALS } from './predict-axis.js';
 
-export function historyView({ doc, t, chapter, prediction, depth }) {
+export function radiationMark(t, chapter, value, lang) {
+  return t('chapter.predictionMark', {
+    params: {
+      temperature: Math.round(celsius(chapter.prediction.axis.temperature)),
+      value: formatTimes(lang, value, GUESS_DECIMALS),
+      reference: Math.round(celsius(chapter.experiment.reference)),
+    },
+  });
+}
+
+export function chapterMark(t, chapter, value, lang) {
+  return t(`${chapter.id}.predictionMark`, { params: { value: formatTimes(lang, value, GUESS_DECIMALS) } });
+}
+
+export function historyView({ doc, t, chapter, prediction, depth, markText }) {
   const view = element(doc, 'div');
-  view.append(thenSection(doc, t, chapter, prediction));
+  view.append(thenSection(doc, t, chapter, prediction, markText));
   view.append(...chapter.history.map((item) => sourcedEntry(doc, t, 'chapter-history', item)));
   view.append(openSection(doc, t, chapter, depth));
   return view;
 }
 
-function thenSection(doc, t, chapter, prediction) {
+function thenSection(doc, t, chapter, prediction, markText) {
   const section = element(doc, 'section', null, 'chapter-then');
   const heading = element(doc, 'h2');
   heading.textContent = t('chapter.thenTitle');
   section.append(heading);
   const choice = chapter.prediction.choices.find((c) => c.id === prediction);
   if (choice) section.append(predictionNote(doc, t, choice));
-  if (typeof prediction === 'number') section.append(predictionMarkNote(doc, t, chapter, prediction));
+  if (typeof prediction === 'number') section.append(predictionMarkNote(doc, t, chapter, prediction, markText));
   section.append(...chapter.then.map((item) => sourcedEntry(doc, t, 'chapter-then-item', item)));
   return section;
 }
@@ -30,19 +44,9 @@ function predictionNote(doc, t, choice) {
   return node;
 }
 
-function predictionMarkNote(doc, t, chapter, prediction) {
+function predictionMarkNote(doc, t, chapter, prediction, markText) {
   const node = element(doc, 'p', 'chapter-your-prediction');
-  const value = formatTimes(doc.documentElement.lang, prediction, GUESS_DECIMALS);
-  node.textContent =
-    typeof chapter.prediction.axis.wavelength === 'number'
-      ? t(`${chapter.id}.predictionMark`, { params: { value } })
-      : t('chapter.predictionMark', {
-          params: {
-            temperature: Math.round(celsius(chapter.prediction.axis.temperature)),
-            value,
-            reference: Math.round(celsius(chapter.experiment.reference)),
-          },
-        });
+  node.textContent = markText(t, chapter, prediction, doc.documentElement.lang);
   return node;
 }
 
