@@ -7,8 +7,8 @@ const readSource = (path) => readFile(fileURLToPath(new URL(path, import.meta.ur
 
 describe('chapter 2 is wired to its own prediction, history and bench', () => {
   test('predictView builds the energy axis when the axis has a wavelength', async () => {
-    const source = await readSource('../../src/ui/chapter-views.js');
-    assert.ok(source.includes('createEnergyPredict'));
+    const source = await readSource('../../src/ui/chapter-kinds.js');
+    assert.ok(source.includes('createPredict: createEnergyPredict'));
   });
 
   test('the prediction mark note is keyed by the chapter id', async () => {

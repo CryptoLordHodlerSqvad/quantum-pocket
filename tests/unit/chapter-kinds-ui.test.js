@@ -7,7 +7,7 @@ const screen = readFileSync(new URL('../../src/ui/chapter-screen.js', import.met
 const aid = readFileSync(new URL('../../src/ui/aid-view.js', import.meta.url), 'utf8');
 
 test('chapter-kinds maps the radiation engine to its run and explore screens', () => {
-  assert.ok(kinds.includes('radiation: Object.freeze({ createRun, createExplore })'));
+  assert.ok(kinds.includes('radiation: Object.freeze({ createRun, createExplore, createPredict: createAxisPredict })'));
   assert.ok(kinds.includes('export function uiFor(chapter)'));
   assert.ok(kinds.includes('RangeError'));
 });

@@ -16,7 +16,7 @@ import { createDetails } from './details/details.js';
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {}, stamp() {} };
 
 export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d }) {
-  const { createRun, createExplore } = uiFor(chapter);
+  const { createRun, createExplore, createPredict } = uiFor(chapter);
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
@@ -48,7 +48,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const aid = createAid({ doc, t, chapter, tried, seed, refresh: render });
   const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
   const details = createDetails({ doc, sound, win: doc.defaultView });
-  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details };
+  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict };
   const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay };
 
   function pushEntry(state) {
