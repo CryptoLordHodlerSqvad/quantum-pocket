@@ -8,6 +8,13 @@
 #ch07-peaks { margin: 4px 0; font-variant-numeric: tabular-nums; }
 #ch07-voltage-box { margin: 8px 0; }
 #ch07-voltage-prompt { margin: 0 0 4px; font-weight: 600; }
-#ch07-voltage { flex: 1; width: 100%; min-height: 48px; }
-#ch07-voltage-less, #ch07-voltage-more { min-width: 48px; min-height: 48px; font-size: 26px; line-height: 1; padding: 0; }
+#ch07-voltage, #explore-voltage, #explore-slit { flex: 1; width: 100%; min-height: 48px; }
+#explore-voltage-less, #explore-voltage-more, #explore-slit-less, #explore-slit-more, #ch07-voltage-less, #ch07-voltage-more { min-width: 48px; min-height: 48px; font-size: 26px; line-height: 1; padding: 0; }
 #ch07-voltage-value { margin: 4px 0; font-variant-numeric: tabular-nums; }
+#explore-box:has(.ch07-drawing) { height: auto; }
+#explore-drawing .ch07-drawing { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+.ch07-dot { fill: var(--accent); }
+.ch07-axis { stroke: var(--text); stroke-width: 2; }
+.ch07-drawing text { fill: var(--text); font-size: 12px; }
+#ch07-axis-label { text-align: center; margin: 0 0 4px; }
+.ch07-slider label { display: block; margin: 8px 0 0; }
