@@ -1,9 +1,9 @@
 import { detectorProbability, distinguishability, likelihood, visibility } from '../engine/interferometer.js';
-import { xMax } from './ch11.js';
+import { CURVE_SAMPLES, xMax } from './ch11.js';
 import { DEG } from './ch11-photons.js';
 import { evenGrid } from './spectrum.js';
 
-export const PROBABILITY_SAMPLES = 97;
+export const PROBABILITY_SAMPLES = CURVE_SAMPLES;
 
 const TARGET_TYPES = ['visibilityTarget', 'guessTarget'];
 
