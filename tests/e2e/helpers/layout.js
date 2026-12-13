@@ -55,8 +55,23 @@ export async function expectInside(page) {
   expect(outside).toEqual([]);
 }
 
+export async function expectNoClippedLabels(page) {
+  const clipped = await page.evaluate(() =>
+    [...document.querySelectorAll('#chapter button')]
+      .filter((button) => button.getClientRects().length > 0)
+      .filter((button) => !button.closest('[hidden]'))
+      .filter((button) => button.scrollWidth > button.clientWidth + 1)
+      .map(
+        (button) =>
+          `${button.outerHTML.slice(0, 80)} scrollWidth=${button.scrollWidth} clientWidth=${button.clientWidth}`,
+      ),
+  );
+  expect(clipped).toEqual([]);
+}
+
 export async function expectLayout(page) {
   await expectNoHorizontalScroll(page);
   await expectInside(page);
+  await expectNoClippedLabels(page);
   await expectTargetsAtLeast(page, 44);
 }

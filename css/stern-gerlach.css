@@ -13,7 +13,7 @@
 .ch05-drawing text { fill: var(--text); font-size: 13px; }
 #ch05-add { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 #ch05-add-label { flex-basis: 100%; margin: 0; }
-#ch05-add button { min-height: 48px; flex: 1; }
+#ch05-add button { min-height: 48px; flex: 1 1 10em; }
 #ch05-remove { min-height: 48px; width: 100%; margin: 0 0 8px; }
 #ch05-add button[aria-disabled='true'], #ch05-remove[aria-disabled='true'] { color: var(--text-2); background: var(--bg); border: 2px dashed var(--line); box-shadow: none; }
 #ch05-keep { margin: 0 0 8px; font-size: 14px; color: var(--text-2); }

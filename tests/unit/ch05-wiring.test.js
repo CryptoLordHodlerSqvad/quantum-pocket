@@ -89,6 +89,11 @@ test('the chapter 5 stylesheet has the explore layout and the disabled bench but
   assert.ok(css.includes("#ch05-remove[aria-disabled='true']"));
 });
 
+test('the add-a-magnet buttons wrap to a full row when the text is large', () => {
+  const css = readFileSync('css/stern-gerlach.css', 'utf8');
+  assert.ok(css.includes('#ch05-add button { min-height: 48px; flex: 1 1 10em; }'));
+});
+
 test('the chapter screen stays within 200 lines', () => {
   const screen = readFileSync('src/ui/chapter-screen.js', 'utf8');
   assert.ok(screen.split('\n').length <= 200);
