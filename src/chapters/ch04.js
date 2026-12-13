@@ -1,4 +1,4 @@
-import { HYDROGEN, linesInRange } from '../engine/hydrogen.js';
+import { HYDROGEN, linesInRange, vacuumWavelengthNm } from '../engine/hydrogen.js';
 import { uniform } from '../engine/rng.js';
 
 export const PLATE_TOP = 1.2;
@@ -7,6 +7,12 @@ export const LINE_TOLERANCE_NM = 1e-9;
 export function plateLines(chapter) {
   const { series, plate } = chapter.experiment;
   return Object.freeze(linesInRange(series, plate.min, plate.max, HYDROGEN));
+}
+
+export function axisLines(chapter) {
+  return chapter.prediction.axis.known.map((n) =>
+    vacuumWavelengthNm(n, chapter.experiment.series, HYDROGEN),
+  );
 }
 
 export function points(chapter, seed) {

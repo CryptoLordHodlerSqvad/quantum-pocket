@@ -32,17 +32,21 @@ function predictionNote(doc, t, choice) {
 
 function predictionMarkNote(doc, t, chapter, prediction) {
   const node = element(doc, 'p', 'chapter-your-prediction');
-  const value = formatTimes(doc.documentElement.lang, prediction, GUESS_DECIMALS);
+  const value = formatTimes(
+    doc.documentElement.lang,
+    prediction,
+    chapter.prediction.axis.decimals ?? GUESS_DECIMALS,
+  );
   node.textContent =
-    typeof chapter.prediction.axis.wavelength === 'number'
-      ? t(`${chapter.id}.predictionMark`, { params: { value } })
-      : t('chapter.predictionMark', {
+    typeof chapter.prediction.axis.temperature === 'number'
+      ? t('chapter.predictionMark', {
           params: {
             temperature: Math.round(celsius(chapter.prediction.axis.temperature)),
             value,
             reference: Math.round(celsius(chapter.experiment.reference)),
           },
-        });
+        })
+      : t(`${chapter.id}.predictionMark`, { params: { value } });
   return node;
 }
 
