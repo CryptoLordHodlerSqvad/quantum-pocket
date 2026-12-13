@@ -1,7 +1,7 @@
 {
   "id": "ch03",
   "year": 1911,
-  "engine": "classical",
+  "engine": "scattering",
   "title": {
     "key": "ch03.title",
     "source": "Rutherford, Phil. Mag. 21, 669-688 (1911); Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
@@ -135,9 +135,11 @@
       "params": {
         "thickness": 210
       }
-    }
+    },
+    "prompt": "ch03.predict.prompt"
   },
   "experiment": {
+    "alphas": 1000000,
     "alphaCharge": 2,
     "nuclearCharge": 79,
     "energyMeV": 7.687,
@@ -200,7 +202,12 @@
     "noise": "poisson",
     "source": "Rutherford, Phil. Mag. 21, 669-688 (1911); Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
     "grade": "documented",
-    "note": "engine uses today's values: Po-214 (RaC') alphas 7.687 MeV, Z = 79; 1913 used v = 2.06e9 cm/s and charge about A/2. b = zZe^2/E = 29.6 fm; fraction beyond phi = (pi/4) n t b^2 cot^2(phi/2); counts compared per same solid angle, not per ring. Thomson width 0.83 deg from Geiger's 1 deg 40 min at 0.76 cm air scaled with sqrt(t), Rutherford p. 682; must be computed in logarithms. Beyond 90 deg: 1 alpha in about 117 000"
+    "note": "engine uses today's values: Po-214 (RaC') alphas 7.687 MeV, Z = 79; 1913 used v = 2.06e9 cm/s and charge about A/2. b = zZe^2/E = 29.6 fm; fraction beyond phi = (pi/4) n t b^2 cot^2(phi/2); counts compared per same solid angle, not per ring. Thomson width 0.83 deg from Geiger's 1 deg 40 min at 0.76 cm air scaled with sqrt(t), Rutherford p. 682; must be computed in logarithms. Beyond 90 deg: 1 alpha in about 117 000. alphas: the run fires a million, the unit of the prediction axis; each alpha deflected beyond the smallest of the angles is drawn from the Rutherford law by the engine, one by one (lead, physics review, 13/12/2026)"
+  },
+  "ladder": {
+    "source": "Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+    "grade": "documented",
+    "note": "the opening of the paper: the main difficulty was the very intense and narrow source needed for so small an effect, and the path of the alphas had to be in an evacuated chamber; the researcher text follows the paper's words, explorer and enthusiast paraphrase them (lead, 13/12/2026)"
   },
   "anecdotes": [
     {
