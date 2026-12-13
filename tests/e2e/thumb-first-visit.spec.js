@@ -17,7 +17,7 @@ for (const id of CHAPTER_IDS) {
     await expectStage(page, 'hypotheses');
 
     const cards = page.locator('.chapter-card');
-    await expect(cards).toHaveCount(chapter.hypotheses.length);
+    await expect(cards).toHaveCount(chapter.hypotheses.filter((hypothesis) => hypothesis.view === 'then').length);
 
     for (const thumb of await page.locator('.chapter-card .chart-thumb').all()) {
       await thumb.scrollIntoViewIfNeeded();
