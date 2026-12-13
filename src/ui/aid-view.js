@@ -87,8 +87,16 @@ export function createAid({ doc, t, chapter, tried, seed, refresh }) {
     state() {
       return { level: aidLevel(tried), asked, shown };
     },
-    points() {
-      return shown ? kindOf(chapter).points(chapter, seed) : [];
+    points(id) {
+      return shown || tried.includes(id) ? kindOf(chapter).points(chapter, seed) : [];
+    },
+    retest(id) {
+      tried.push(id);
+      refresh();
+      const line = doc.getElementById('chapter-aid-line');
+      if (line) line.setAttribute('tabindex', '-1');
+      doc.getElementById('chapter-aid')?.scrollIntoView({ block: 'start' });
+      line?.focus({ preventScroll: true });
     },
     view() {
       const level = aidLevel(tried);

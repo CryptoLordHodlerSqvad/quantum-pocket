@@ -116,7 +116,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
     if (stage !== 'explore') explore.leave();
     idle.enter(stage);
     stageBox.replaceChildren(stageView());
-    chapterHeader.update(stage);
+    chapterHeader.update(stage, tried);
     updateMain();
     notes.sync(stage, hypothesis);
     onChange();
