@@ -4,6 +4,12 @@ import { advance } from './explore.js';
 import { expectStage, screen } from './game.js';
 import { waitForGame } from './journey.js';
 
+export async function settleStamp(page) {
+  await page.locator('.chapter-stamp').evaluateAll((nodes) =>
+    Promise.all(nodes.flatMap((node) => node.getAnimations()).map((animation) => animation.finished)),
+  );
+}
+
 export async function openChapter4(page) {
   await page.goto('./?seed=7');
   await waitForGame(page);

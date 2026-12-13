@@ -7,6 +7,7 @@ import {
   playFromPrediction,
   playToVerdict,
   reachPrediction,
+  settleStamp,
 } from './helpers/ch04.js';
 import { chapterAction, uiTexts, waitForGame } from './helpers/journey.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
@@ -45,6 +46,7 @@ for (const depth of DEPTHS) {
     const bohr = await screen(page);
     expect(bohr.verdict.holds).toBe(true);
     expect(bohr.lines).toEqual(await expectedLines(page));
+    await settleStamp(page);
     await expectNoAxeViolations(page);
 
     await page.tap('#chapter-action');

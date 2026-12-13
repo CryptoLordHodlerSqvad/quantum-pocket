@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { expectStage, screen } from './helpers/game.js';
-import { expectedTextInPage, openChapter4, playToVerdict } from './helpers/ch04.js';
+import { expectedTextInPage, openChapter4, playToVerdict, settleStamp } from './helpers/ch04.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 
 async function balmerJumpParams(page) {
@@ -53,6 +53,7 @@ test('a line tap shows the level ladder, a second the Bohr orbits, a third the l
   await expect.poll(async () => (await screen(page)).line).toBe(3);
   expect((await screen(page)).drawing).toBe('ladder');
   await expect(page.locator('.ch04-line[data-line="3"]')).toHaveAttribute('aria-pressed', 'true');
+  await settleStamp(page);
   await expectNoAxeViolations(page);
   expectNoConsoleErrors(errors);
 });
