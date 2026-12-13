@@ -99,7 +99,7 @@ Prediction form chapter by chapter. All **[physics]**.
 - The prediction locks with a tap and becomes a **ghost** on the detector: it stays over the result. This is the
   step that makes people learn (predict before you see).
 - "I don't know" is allowed and not punished: you just watch, and the game notes it without judgement.
-- One line above the choices or the axis says that the question asks what the player expects, not what the
+- One line (above the choices; below the axis controls, which must stay above the fold) says that the question asks what the player expects, not what the
   hypothesis under test says (`chapter.predictNote`).
 - **Asked once per play** (#398). The first locked prediction stands until "Play again": testing another
   hypothesis after a refuted one goes from the bench straight to the measurement with the same ghost, a retest
