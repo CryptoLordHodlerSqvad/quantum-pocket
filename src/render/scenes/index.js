@@ -2,12 +2,14 @@ import { blackbodyBench } from './ch01-blackbody.js';
 import { photoelectricBench } from './ch02-photoelectric.js';
 import { scatteringBench } from './ch03-scattering.js';
 import { spectrumBench } from './ch04-spectrum.js';
+import { comptonBench } from './ch06-compton.js';
 
 const BENCH_MODELS = Object.freeze({
   radiation: blackbodyBench,
   photoelectric: photoelectricBench,
   scattering: scatteringBench,
   hydrogen: spectrumBench,
+  compton: comptonBench,
 });
 
 export function benchModelsFor(engine) {
