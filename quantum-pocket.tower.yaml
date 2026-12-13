@@ -94,12 +94,13 @@ layers:
           - { path: src/render/scenes/index.js, optional: true }
           - { path: src/render/scenes/ch04-spectrum.js, optional: true }
           - { path: src/render/scenes/ch05-stern-gerlach.js, optional: true }
+          - { path: src/render/scenes/ch07-diffraction.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
         runtime: telefono
         status: planned
-        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Ogni capitolo dà il suo modulo di previsione e il testo del segno (createPredict, markText in chapter-kinds.js, #43, #44); il cap. 5 usa quelli comuni, segno in mm (#48). Dettagli: docs/design.md Screen 4."
+        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Modulo e testo del segno per capitolo (createPredict, markText in chapter-kinds.js, #43, #44); i cap. 5 e 7 usano quelli comuni, coi decimali dell'asse (#48, #50). Dettagli: docs/design.md Screen 4."
         files:
           - { path: src/ui/chapter-views.js, optional: true }
           - { path: src/ui/predict-axis.js, optional: true }
@@ -117,7 +118,7 @@ layers:
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni, righe e livelli (#44). Cap. 5: 240 atomi d'argento dal motore qubit, due tracce a labbra, la lastra si sviluppa (#48). Dettagli: docs/design.md Screen 5."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni (#44). Cap. 5: 240 atomi d'argento, due tracce (#48). Cap. 7: 87 letture del collettore a tre tensioni, cursore della tensione (#50). Dettagli: docs/design.md Screen 5."
         files:
           - { path: src/chapters/ch01.js, optional: true }
           - { path: src/ui/chapter-run.js, optional: true }
@@ -135,13 +136,17 @@ layers:
           - { path: src/ui/ch05-nature.js, optional: true }
           - { path: src/ui/verdict-parts.js, optional: true }
           - { path: css/stern-gerlach.css, optional: true }
+          - { path: src/ui/ch07-run.js, optional: true }
+          - { path: src/ui/ch07-nature.js, optional: true }
+          - { path: src/ui/ch07-voltage.js, optional: true }
+          - { path: css/diffraction.css, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
       - id: tipo-capitolo
         type: tool
         label: Tipo di capitolo
         runtime: telefono
         status: planned
-        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno, righe di Balmer (#44); ch05.js stern-gerlach, non qubit come i cap. 10 e 11: atomi misurati dal motore qubit (#48)."
+        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno (#44); ch05.js stern-gerlach, atomi dal motore qubit (#48); ch07.js onde, letture del collettore (#50)."
         files:
           - { path: src/chapters/kinds.js, optional: true }
           - { path: src/chapters/ch01.js, optional: true }
@@ -154,6 +159,9 @@ layers:
           - { path: data/chapters/ch04.json, optional: true }
           - { path: src/chapters/ch05.js, optional: true }
           - { path: data/chapters/ch05.json, optional: true }
+          - { path: src/chapters/ch07.js, optional: true }
+          - { path: src/chapters/ch07-scan.js, optional: true }
+          - { path: data/chapters/ch07.json, optional: true }
       - id: aiuti
         type: process
         label: Scala degli aiuti
@@ -170,7 +178,7 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). Cap. 3 in 2D: apparato dall'alto (#43). Cap. 4 in 2D: scala del salto (#44). Cap. 5 in 2D: fino a tre magneti in fila, divisione di ciascuno dal motore qubit (#48). Dettagli: docs/design.md Screen 6."
+        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). In 2D: cap. 3 apparato dall'alto (#43), cap. 4 scala del salto (#44), cap. 5 magneti in fila (#48), cap. 7 fenditura gaussiana con punti sullo schermo (#50). Dettagli: docs/design.md Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
@@ -188,6 +196,8 @@ layers:
           - { path: src/chapters/ch05-explore.js, optional: true }
           - { path: src/ui/ch05-explore.js, optional: true }
           - { path: src/ui/ch05-chain.js, optional: true }
+          - { path: src/chapters/ch07-explore.js, optional: true }
+          - { path: src/ui/ch07-explore.js, optional: true }
       - id: storia-vera
         type: output
         label: Com'è andata

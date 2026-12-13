@@ -101,8 +101,8 @@
   },
   "ch07.wonder": {
     "explorer": "Electrons leave the crystal like a wave leaving a grating: the peak falls right at the angle de Broglie's wave gives.",
-    "enthusiast": "The peak is where the waves sent back by the rows of atoms add up, and the wavelength it takes is exactly de Broglie's. Electrons diffract like X-rays. Here they arrive one at a time so you can watch the peak grow; Davisson and Germer measured the current of very many electrons.",
-    "researcher": "With de Broglie's wavelength and the spacing of the atom rows, the first order falls within about a degree of the measured angle. The peak is broad, though, and sits on a background of scattered electrons. Electrons one at a time are a modern rendering: Davisson and Germer measured the current of a beam of very many electrons."
+    "enthusiast": "The peak is where the waves sent back by the rows of atoms add up, and the wavelength it takes is exactly de Broglie's. Electrons diffract like X-rays. Like Davisson and Germer, you measured the current of very many electrons, angle by angle.",
+    "researcher": "With de Broglie's wavelength and the spacing of the atom rows, the first order falls within about a degree of the measured angle. The peak is broad, though, and sits on a background of scattered electrons. Each reading, as for Davisson and Germer, is the current of a beam of very many electrons."
   },
   "ch07.ladder.point": {
     "explorer": "Think back to what happened when the voltage changed: did the peak stay put or move?",
@@ -141,5 +141,45 @@
   },
   "ch07.challenge.halve": "Halve the slit and see how much the spot widens.",
   "ch07.challenge.oneDegree": "Find the slit that gives a spot one degree wide.",
-  "ch07.challenge.shorterWave": "Halve the electron's wave without touching the slit."
+  "ch07.challenge.shorterWave": "Halve the electron's wave without touching the slit.",
+  "ch07.predict.prompt": "What happens to the peak when the voltage changes?",
+  "ch07.predict.value": "{value}°",
+  "ch07.predict.valueText": "Peak at {value} degrees from the beam",
+  "ch07.ghostMark": "Your prediction: {value}°",
+  "ch07.predictionMark": "For the angle of the peak you predicted {value}°",
+  "ch07.thumbX": "Voltage",
+  "ch07.thumbY": "Peak angle",
+  "ch07.axisX": "Angle from the beam in degrees",
+  "ch07.axisY": "Current",
+  "ch07.readings.one": "{voltage} V: {count} reading",
+  "ch07.readings.other": "{voltage} V: {count} readings",
+  "ch07.scan": "{voltage} V",
+  "ch07.phase.start": "Collector at {voltage} volts, from {min} to {max} degrees",
+  "ch07.phase.end": "{voltage} volts: highest reading at {peak} degrees",
+  "ch07.peakAt": "{angle}° at {voltage} V",
+  "ch07.peaks": "Highest readings: {peaks}",
+  "ch07.gap": {
+    "explorer": "From one voltage to another the highest reading moved by {moved}°.",
+    "enthusiast": "Between one voltage and the next the highest reading moved by up to {moved}°.",
+    "researcher": "Across the three scans the highest reading moved by {moved}°."
+  },
+  "ch07.hint.debroglie": {
+    "explorer": "At one voltage the highest reading fell far from de Broglie's angle: the beam is broad and sits on a sloping background.",
+    "enthusiast": "At one voltage the highest reading fell far from the angle of de Broglie's wave. The beam is broad, and the sloping background can pull the top of the curve away from it.",
+    "researcher": "At one voltage the highest reading lies beyond the tolerance from arcsin(λ/d). The beam is broad and sits on a background that falls with the angle, which pulls the maximum of the curve below the line."
+  },
+  "ch07.voltage.prompt": "Change the voltage.",
+  "ch07.voltage.label": "Voltage",
+  "ch07.voltage.less": "Lower voltage",
+  "ch07.voltage.more": "Higher voltage",
+  "ch07.voltage.valueText": "{value} volts",
+  "ch07.voltage.value": "{voltage} V: wavelength {wavelength} Å, peak at {angle}°",
+  "ch07.voltage.noBeam": "{voltage} V: wavelength {wavelength} Å, longer than {spacing} Å: no beam",
+  "ch07.explore.axisX": "Position on the screen in mm",
+  "ch07.explore.dots": "Each dot is one electron; the height is only for drawing.",
+  "ch07.explore.value": "Wavelength {wavelength} Å, angular spread {spread}°",
+  "ch07.explore.slit": "Slit width",
+  "ch07.explore.slitText": "{value} nanometres",
+  "ch07.explore.narrower": "Narrower slit",
+  "ch07.explore.wider": "Wider slit"
 }
