@@ -209,6 +209,8 @@ layers:
           - { path: src/chapters/ch08-explore.js, optional: true }
           - { path: src/ui/ch08-explore.js, optional: true }
           - { path: src/ui/ch08-sampler.js, optional: true }
+          - { path: src/ui/ch08-cloud.js, optional: true }
+          - { path: src/ui/ch08-explore-parts.js, optional: true }
           - { path: src/render/cloud-scene.js, optional: true }
           - { path: css/compton.css, optional: true }
       - id: storia-vera
