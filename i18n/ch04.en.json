@@ -62,7 +62,7 @@
   "ch04.anecdote.ionisation": {
     "explorer": "Franck and Hertz find that electrons lose energy in mercury in steps of {voltage} volts. They call it the ionization voltage: they do not think of Bohr.",
     "enthusiast": "In 1914 Franck and Hertz send electrons through mercury vapour: below {voltage} volts they bounce off without losing energy, at {voltage} volts they lose it all. They call it the \"ionization voltage\" and do not cite Bohr. Only later will it be read as a jump between two levels.",
-    "researcher": "Franck and Hertz, in 1914, find that electrons collide elastically with mercury atoms up to {voltage} volts, and beyond that give up that energy; the vapour then emits the ultraviolet line whose quantum is exactly that energy, and from it they derive Planck's constant. They call it \"Ionisierungsspannung\", ionization voltage, and Bohr does not appear in their papers."
+    "researcher": "Franck and Hertz, in 1914, find that electrons collide elastically with mercury atoms up to {voltage} volts, and beyond that give up that energy; the vapour then emits the ultraviolet line whose quantum corresponds to that energy, and from it they derive Planck's constant. They call it \"Ionisierungsspannung\", ionization voltage, and Bohr does not appear in their papers."
   },
   "ch04.anecdote.notObserved": {
     "explorer": "Bohr writes in 1913 that other series of hydrogen lines should exist, also in the far ultraviolet. As far as he knows, nobody has seen them yet.",
@@ -107,7 +107,7 @@
   "ch04.franckHertz": {
     "explorer": "In 1914 Franck and Hertz send electrons through mercury vapour. The electrons lose energy only in packets of {voltage} volts. They read it as ionization.",
     "enthusiast": "Franck and Hertz accelerate electrons in mercury vapour and measure the current that gets past a grid. Below {voltage} volts the collisions are elastic; at {voltage} volts the electrons give up all their energy. They call it the ionization voltage. Later it will be read as a jump between two levels.",
-    "researcher": "A hot platinum wire emits electrons, a grid accelerates them, a plate beyond the grid with a small retarding voltage collects only those with enough energy, in mercury vapour. Below {voltage} volts the collisions are elastic; at {voltage} volts the current drops, and the vapour emits the ultraviolet line whose quantum is exactly that energy. Franck and Hertz call it the ionization voltage and do not cite Bohr: the reading as excitation between stationary states comes later."
+    "researcher": "A hot platinum wire emits electrons, a grid accelerates them, a plate beyond the grid with a small retarding voltage collects only those with enough energy, in mercury vapour. Below {voltage} volts the collisions are elastic; at {voltage} volts the current drops, and the vapour emits the ultraviolet line whose quantum corresponds to that energy. Franck and Hertz call it the ionization voltage and do not cite Bohr: the reading as excitation between stationary states comes later."
   },
   "ch04.ladder.point": {
     "explorer": "Think back to what was on the plate: colours all joined or separate lines? Look for the drawing with the same shape.",
@@ -121,9 +121,9 @@
   },
   "ch04.ladder.askName": "Bohr",
   "ch04.ladder.ask": {
-    "explorer": "The lines of hydrogen come from the gas, with an electric discharge in a vacuum tube. Then the colours must be separated.",
-    "enthusiast": "The spectrum of hydrogen is obtained with an electric discharge in a vacuum tube filled with hydrogen. To measure the lines you must separate their colours and record them.",
-    "researcher": "The line spectrum of hydrogen is observed with an electric discharge in a vacuum tube containing hydrogen. The wavelengths are measured by separating the light by wavelength and recording the lines, in the visible and beyond."
+    "explorer": "I assume the atom has states in which it does not radiate. Light comes out only when it passes from one state to another: one passage, one colour.",
+    "enthusiast": "I assume that the atom stays in stationary states, where it does not radiate, against classical electrodynamics. Light comes out only in the passing from one state to another, as one homogeneous radiation whose energy is Planck's constant times its frequency.",
+    "researcher": "My two assumptions: in the stationary states the equilibrium can be treated by ordinary mechanics, while the passing between two states cannot be treated on that basis; and the passing is followed by the emission of one homogeneous radiation, whose frequency times Planck's constant equals the energy emitted."
   },
   "ch04.ladder.askBy": "Bohr, 1913",
   "ch04.depthSample": {
@@ -140,7 +140,7 @@
     "researcher": "Bohr admits that there can be no mechanical foundation for the stationary states, and that the passing between two states cannot be treated by ordinary mechanics. For atoms with more electrons he gives only qualitative indications, and neutral helium stays out. Nor does he explain how intense the lines are. Seen from today: the angular momentum of the ground state is zero, while for Bohr it is h over two pi; we will see it with Schrödinger."
   },
   "ch04.explore.explain": {
-    "explorer": "Choose the starting state and the arrival state. Each jump is a line: to the first state it falls in the ultraviolet, to the second in the visible, to the third in the infrared.",
+    "explorer": "Choose the starting state and the arrival state. Each jump is a line: to the first state it falls in the ultraviolet, to the second in the visible and just beyond violet, to the third in the infrared.",
     "enthusiast": "Each line is a jump between two levels. The series are split by the arrival level: to the first the far ultraviolet, to the second the visible and near ultraviolet, to the third the infrared. Starting from higher and higher levels the lines crowd towards a limit.",
     "researcher": "The frequency of each line is the difference between two terms, each inversely proportional to the square of the state's number. Fixing the arrival state gives a series, which converges to its limit as the starting state grows. The engine uses today's constants and the reduced mass, and gives wavelengths in vacuum; those measured by Ångström, on which Balmer worked, were in air, slightly shorter."
   },
@@ -149,5 +149,42 @@
   "ch04.explore.series.paschen": "To the third level",
   "ch04.challenge.visible": "Find all the hydrogen lines in the visible.",
   "ch04.challenge.ultraviolet": "Find a Balmer line beyond violet.",
-  "ch04.challenge.limit": "Get close to the limit of the Balmer series."
+  "ch04.challenge.limit": "Get close to the limit of the Balmer series.",
+  "ch04.thumbX": "Wavelength",
+  "ch04.thumbY": "Light",
+  "ch04.axisX": "Wavelength in nm",
+  "ch04.axisY": "Along the slit",
+  "ch04.predict.prompt": "What will the plate show?",
+  "ch04.predict.value": "{value} nm",
+  "ch04.predict.valueText": "Fourth line at {value} nm",
+  "ch04.ghostMark": "Your prediction: {value} nm",
+  "ch04.predictionMark": "For the fourth line you predicted {value} nm",
+  "ch04.photons.one": "{count} photon",
+  "ch04.photons.other": "{count} photons",
+  "ch04.phase.line": "Line at {nm} nm",
+  "ch04.phase.end": "Photons on the plate: {count}; lines: {lines}",
+  "ch04.gap": {
+    "explorer": "Photons: {count}, all on {lines} thin lines and none in between. A rainbow would have spread them over the whole plate.",
+    "enthusiast": "Photons: {count}, all on {lines} sharp lines with darkness between them. An electron spiralling towards the nucleus would radiate at every frequency and leave no gaps on the plate.",
+    "researcher": "Photons: {count}, all on {lines} sharp lines, none in the gaps. Continuous emission over all frequencies, as the classical spiral requires, would have put almost all of them between the lines."
+  },
+  "ch04.lines.prompt": "Tap a line to see where it comes from.",
+  "ch04.line": "{nm} nm",
+  "ch04.lineUltraviolet": "{nm} nm, ultraviolet",
+  "ch04.jump": "From level {upper} to level {lower}: {energy} eV, {nm} nm",
+  "ch04.level": "n = {n}",
+  "ch04.energy": "{energy} eV",
+  "ch04.ladderTitle": "Energy levels",
+  "ch04.orbitsLabel": "Bohr model, 1913",
+  "ch04.showing.ladder": "Energy levels of the line at {nm} nm",
+  "ch04.showing.orbits": "Bohr model, 1913: orbits of the line at {nm} nm",
+  "ch04.explore.arrival": "Arrival level",
+  "ch04.explore.upper": "Starting level",
+  "ch04.explore.lower": "Lower starting level",
+  "ch04.explore.higher": "Higher starting level",
+  "ch04.explore.valueText": "Level {upper}: {nm} nm",
+  "ch04.explore.value": "From {upper} to {lower}: {nm} nm, {energy} eV",
+  "ch04.explore.ultraviolet": "Ultraviolet: invisible light",
+  "ch04.explore.infrared": "Infrared: invisible light",
+  "ch04.franckHertzTitle": "Franck and Hertz, 1914"
 }

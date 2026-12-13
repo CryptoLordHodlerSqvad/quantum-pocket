@@ -131,6 +131,27 @@ Prediction form chapter by chapter. All **[physics]**.
   1913 angle with their Poisson error bars. The verdict is on the count beyond 90°, within 4σ of each hypothesis's
   expected count (Thomson's is about 10^−5100 in a million: one alpha beyond 90° rules it out); the gap names the
   count and the ratio to Thomson as a power of ten from the engine, in words.
+- Chapter 4 (#44, lead and physics review 13/12/2026, essential version): no 3D on this screen. The plate is a chart:
+  wavelength 380-700 nm left to right, height along the slit upwards (no unit). 60 photons from the engine, one at a
+  time with a tick: the first 10 every 300 ms, then every 100 ms, the verdict 700 ms after the last. Each lands at
+  the vacuum wavelength of a Balmer line n = 3-9 from the engine (four visible, three in the near ultraviolet), at a
+  random height. Each photon picks its line with the same probability (the counts vary with the seed): the model
+  gives no intensities (Bohr's open problem), so the game invents none. Bohr's prediction is a thin vertical line at each engine line, the classical one a flat line
+  across the plate (light at every wavelength); the mark of the prediction axis is a dashed vertical line. Above the
+  plate "60 photons"; `aria-live` at the first photon of each line ("Line at 656.5 nm") and at the end, never per
+  tick. Judge: Bohr holds when no photon falls between the lines, the classical card only if some do (a continuous
+  spectrum would put almost all of them there). Gap text: the photon count and the number of lines, none in between.
+  Prediction (Screen 4): the explorer chooses between the two thumbnails on the same axes (flat line, spikes at the
+  lines); enthusiast and researcher place a mark in nm on 380-440 (steps 2 and 0.5, start 430), the question quotes
+  the first three lines from the engine (656.5, 486.3, 434.2 nm), the fourth is 410.3 nm.
+- Chapter 4, moment of wonder (#44): when Bohr holds, under the wonder text "Tap a line" and one 48 px button per
+  line, "656.5 nm" with a colour square (ultraviolet ones grey, "397.1 nm, ultraviolet"). A tap shows the **level
+  ladder** of that line: levels from the engine E_n = −13.6 eV/n² from n = 1 to the line's upper level (at least
+  6), labels on n = 1, n = 2 and the upper level, an arrow from the upper level to 2, then "From level 5 to level 2:
+  2.86 eV, 434.2 nm" and the levels text. A second tap on the same line shows the **orbits**: circles of radius n²
+  a0/μ from the engine up to the upper level, the jump as an arrow, labelled "Bohr model, 1913", with the orbits
+  text; a third tap goes back to the ladder, another line opens its ladder. `aria-pressed` on the line buttons; one
+  polite live line says what is shown. Franck and Hertz stay text: no simulation.
 - Outcome:
   - **does not hold**: the hypothesis card gets the "does not hold" stamp with the gap visible, and a hint
     arrives; back to the hypotheses (the stamped card stays), with the bench still mounted. In chapter 1, where
@@ -196,6 +217,17 @@ Prediction form chapter by chapter. All **[physics]**.
   later: the 3D view with the microscope turning around the foil, the angle-law chart and the 1913 Table II points
   in explore.
 
+- Chapter 4 (#44, lead 13/12/2026, essential version): 2D, no 3D scene. The box holds the level ladder of the
+  current jump (the drawing of the moment of wonder) and a colour square of the line, or "Ultraviolet: invisible
+  light" / "Infrared: invisible light". Below: the challenge strip; an "Arrival level" group of three 48 px buttons
+  (to the first, second, third level, `aria-pressed`, start: second); − slider + for the starting level (arrival + 1
+  to 40, step 1, start 3); the readout "From 5 to 2: 434.2 nm, 2.86 eV" from the engine (vacuum). Below the fold:
+  the explanation, Franck and Hertz 1914 as text with its source (no simulation), the challenge list. Challenges:
+  `visibleLines` done once the four visible Balmer lines (n = 3-6, inside the 400-700 nm of
+  `data/physics/light.json`) have all been shown; `balmerBelowVisible` with a Balmer line below 400 nm (from n = 7);
+  `nearSeriesLimit` with a Balmer line within 5 nm of the engine's limit 364.71 nm (from n = 18). Cut for later: a 3D
+  atom, a spectrum strip per series, line intensities.
+
 **Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
 - The true story in cards: who, when, the first page of the article in facsimile, what changed afterwards. The
   player's predictions beside those of the time ("You predicted X; in 19xx those who held hypothesis Y expected
@@ -246,6 +278,11 @@ Prediction form chapter by chapter. All **[physics]**.
   sample: the gold foil on a frame (x 0); detector: the zinc sulphide screen and its microscope on an arm turned 45°
   around the foil; accessory: the evacuated box's charcoal tube in a Dewar flask of liquid air, behind the foil.
   The thick platinum plate and the electroscope are the wrong ones, with their hints. **Ready** with all four.
+- Chapter 4 (#44, lead 13/12/2026): the same rail, three places. Source x −1.2: hydrogen discharge tube or
+  incandescent lamp; sample x 0: grating or simple lens; detector x 1.1: plate camera. Each instrument has its own
+  model, wrong ones too, so the bench shows what was mounted. **Ready** with all three mounted; with a wrong
+  instrument (lamp, lens) Ready answers with that instrument's hint of the time in the bench hint line and the bench
+  stays: no prediction and no run on an unsuitable setup. Ask and Show me on the bench come later.
 
 ### One event at a time
 

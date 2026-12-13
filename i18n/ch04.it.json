@@ -62,7 +62,7 @@
   "ch04.anecdote.ionisation": {
     "explorer": "Franck e Hertz trovano che gli elettroni perdono energia nel mercurio a salti di {voltage} volt. Lo chiamano potenziale di ionizzazione: non pensano a Bohr.",
     "enthusiast": "Nel 1914 Franck e Hertz lanciano elettroni nel vapore di mercurio: sotto i {voltage} volt rimbalzano senza perdere energia, a {voltage} volt la perdono tutta. Lo chiamano «potenziale di ionizzazione» e non citano Bohr. Solo più tardi si leggerà come un salto fra due livelli.",
-    "researcher": "Franck e Hertz, nel 1914, trovano che gli elettroni urtano gli atomi di mercurio in modo elastico fino a {voltage} volt, e oltre cedono quell'energia; il vapore emette allora la riga ultravioletta il cui quanto vale proprio quell'energia, e ne ricavano la costante di Planck. Lo chiamano «Ionisierungsspannung», potenziale di ionizzazione, e Bohr non compare nei loro articoli."
+    "researcher": "Franck e Hertz, nel 1914, trovano che gli elettroni urtano gli atomi di mercurio in modo elastico fino a {voltage} volt, e oltre cedono quell'energia; il vapore emette allora la riga ultravioletta il cui quanto corrisponde a quell'energia, e ne ricavano la costante di Planck. Lo chiamano «Ionisierungsspannung», potenziale di ionizzazione, e Bohr non compare nei loro articoli."
   },
   "ch04.anecdote.notObserved": {
     "explorer": "Bohr scrive nel 1913 che dovrebbero esistere altre serie di righe dell'idrogeno, anche nell'ultravioletto lontano. Per lui, nessuno le ha ancora viste.",
@@ -107,7 +107,7 @@
   "ch04.franckHertz": {
     "explorer": "Nel 1914 Franck e Hertz lanciano elettroni nel vapore di mercurio. Gli elettroni perdono energia solo a pacchetti di {voltage} volt. Loro lo leggono come ionizzazione.",
     "enthusiast": "Franck e Hertz accelerano elettroni nel vapore di mercurio e misurano la corrente che arriva oltre una griglia. Sotto i {voltage} volt gli urti sono elastici; a {voltage} volt gli elettroni cedono tutta l'energia. Loro lo chiamano potenziale di ionizzazione. Più tardi si leggerà come un salto fra due livelli.",
-    "researcher": "Un filo di platino caldo emette elettroni, una griglia li accelera, un piatto oltre la griglia con una piccola tensione contraria raccoglie solo quelli con energia sufficiente, nel vapore di mercurio. Sotto i {voltage} volt gli urti sono elastici; a {voltage} volt la corrente cade, e il vapore emette la riga ultravioletta il cui quanto vale proprio quell'energia. Franck e Hertz lo chiamano potenziale di ionizzazione e non citano Bohr: la lettura come eccitazione fra stati stazionari arriva dopo."
+    "researcher": "Un filo di platino caldo emette elettroni, una griglia li accelera, un piatto oltre la griglia con una piccola tensione contraria raccoglie solo quelli con energia sufficiente, nel vapore di mercurio. Sotto i {voltage} volt gli urti sono elastici; a {voltage} volt la corrente cade, e il vapore emette la riga ultravioletta il cui quanto corrisponde a quell'energia. Franck e Hertz lo chiamano potenziale di ionizzazione e non citano Bohr: la lettura come eccitazione fra stati stazionari arriva dopo."
   },
   "ch04.ladder.point": {
     "explorer": "Ripensa a cosa c'era sulla lastra: colori tutti attaccati o righe separate? Cerca il disegno con la stessa forma.",
@@ -121,9 +121,9 @@
   },
   "ch04.ladder.askName": "Bohr",
   "ch04.ladder.ask": {
-    "explorer": "Le righe dell'idrogeno vengono dal gas, con una scarica elettrica in un tubo a vuoto. Poi bisogna separare i colori.",
-    "enthusiast": "Lo spettro dell'idrogeno si ottiene con una scarica elettrica in un tubo a vuoto pieno di idrogeno. Per misurare le righe bisogna separarne i colori e registrarle.",
-    "researcher": "Lo spettro a righe dell'idrogeno si osserva con una scarica elettrica in un tubo a vuoto contenente idrogeno. Le lunghezze d'onda si misurano separando la luce secondo la lunghezza d'onda e registrando le righe, nel visibile e oltre."
+    "explorer": "Suppongo che l'atomo abbia stati in cui non irraggia. La luce esce solo quando passa da uno stato a un altro: un passaggio, un colore.",
+    "enthusiast": "Suppongo che l'atomo stia in stati stazionari, nei quali non irraggia, contro l'elettrodinamica classica. La luce esce solo nel passaggio da uno stato a un altro, come un'unica radiazione omogenea la cui energia è la costante di Planck per la frequenza.",
+    "researcher": "Le mie due ipotesi: negli stati stazionari l'equilibrio si può trattare con la meccanica ordinaria, mentre il passaggio fra due stati non si può trattare su quella base; e il passaggio è seguito dall'emissione di un'unica radiazione omogenea, la cui frequenza per la costante di Planck è uguale all'energia emessa."
   },
   "ch04.ladder.askBy": "Bohr, 1913",
   "ch04.depthSample": {
@@ -140,7 +140,7 @@
     "researcher": "Bohr ammette che per gli stati stazionari non può esserci un fondamento meccanico, e che il passaggio fra due stati non si può trattare con la meccanica ordinaria. Per gli atomi con più elettroni dà solo indicazioni qualitative, e l'elio neutro resta fuori. Non spiega nemmeno quanto intense siano le righe. Visto da oggi: il momento angolare dello stato fondamentale è zero, mentre per Bohr vale h su due pi greco; lo vedremo con Schrödinger."
   },
   "ch04.explore.explain": {
-    "explorer": "Scegli lo stato di partenza e quello d'arrivo. Ogni salto è una riga: verso il primo stato cade nell'ultravioletto, verso il secondo nel visibile, verso il terzo nell'infrarosso.",
+    "explorer": "Scegli lo stato di partenza e quello d'arrivo. Ogni salto è una riga: verso il primo stato cade nell'ultravioletto, verso il secondo nel visibile e appena oltre il viola, verso il terzo nell'infrarosso.",
     "enthusiast": "Ogni riga è un salto fra due livelli. Le serie si dividono per il livello d'arrivo: verso il primo l'ultravioletto lontano, verso il secondo il visibile e il vicino ultravioletto, verso il terzo l'infrarosso. Partendo da livelli sempre più alti le righe si stringono verso un limite.",
     "researcher": "La frequenza di ogni riga è la differenza fra due termini, ciascuno inversamente proporzionale al quadrato del numero dello stato. Fissato lo stato d'arrivo si ha una serie, che converge al suo limite quando lo stato di partenza cresce. Il motore usa le costanti di oggi e la massa ridotta, e dà le lunghezze d'onda nel vuoto; quelle misurate da Ångström, su cui lavorava Balmer, erano nell'aria, poco più corte."
   },
@@ -149,5 +149,42 @@
   "ch04.explore.series.paschen": "Verso il terzo livello",
   "ch04.challenge.visible": "Trova tutte le righe dell'idrogeno nel visibile.",
   "ch04.challenge.ultraviolet": "Trova una riga di Balmer oltre il viola.",
-  "ch04.challenge.limit": "Avvicinati al limite della serie di Balmer."
+  "ch04.challenge.limit": "Avvicinati al limite della serie di Balmer.",
+  "ch04.thumbX": "Lunghezza d'onda",
+  "ch04.thumbY": "Luce",
+  "ch04.axisX": "Lunghezza d'onda in nm",
+  "ch04.axisY": "Lungo la fenditura",
+  "ch04.predict.prompt": "Che cosa mostrerà la lastra?",
+  "ch04.predict.value": "{value} nm",
+  "ch04.predict.valueText": "Quarta riga a {value} nm",
+  "ch04.ghostMark": "La tua previsione: {value} nm",
+  "ch04.predictionMark": "Per la quarta riga avevi previsto {value} nm",
+  "ch04.photons.one": "{count} fotone",
+  "ch04.photons.other": "{count} fotoni",
+  "ch04.phase.line": "Riga a {nm} nm",
+  "ch04.phase.end": "Fotoni sulla lastra: {count}; righe: {lines}",
+  "ch04.gap": {
+    "explorer": "Fotoni: {count}, tutti su {lines} righe sottili e nessuno in mezzo. Un arcobaleno li avrebbe sparsi su tutta la lastra.",
+    "enthusiast": "Fotoni: {count}, tutti su {lines} righe nette con il buio fra l'una e l'altra. Un elettrone che scende a spirale verso il nucleo irraggerebbe a ogni frequenza, senza lasciare vuoti sulla lastra.",
+    "researcher": "Fotoni: {count}, tutti su {lines} righe nette, nessuno nei vuoti. Un'emissione continua su tutte le frequenze, come richiede la spirale classica, ne avrebbe messi quasi tutti fra le righe."
+  },
+  "ch04.lines.prompt": "Tocca una riga per vedere da dove viene.",
+  "ch04.line": "{nm} nm",
+  "ch04.lineUltraviolet": "{nm} nm, ultravioletto",
+  "ch04.jump": "Dal livello {upper} al livello {lower}: {energy} eV, {nm} nm",
+  "ch04.level": "n = {n}",
+  "ch04.energy": "{energy} eV",
+  "ch04.ladderTitle": "Livelli di energia",
+  "ch04.orbitsLabel": "Modello di Bohr, 1913",
+  "ch04.showing.ladder": "Livelli di energia della riga a {nm} nm",
+  "ch04.showing.orbits": "Modello di Bohr, 1913: orbite della riga a {nm} nm",
+  "ch04.explore.arrival": "Livello di arrivo",
+  "ch04.explore.upper": "Livello di partenza",
+  "ch04.explore.lower": "Livello di partenza più basso",
+  "ch04.explore.higher": "Livello di partenza più alto",
+  "ch04.explore.valueText": "Livello {upper}: {nm} nm",
+  "ch04.explore.value": "Da {upper} a {lower}: {nm} nm, {energy} eV",
+  "ch04.explore.ultraviolet": "Ultravioletto: luce invisibile",
+  "ch04.explore.infrared": "Infrarosso: luce invisibile",
+  "ch04.franckHertzTitle": "Franck e Hertz, 1914"
 }

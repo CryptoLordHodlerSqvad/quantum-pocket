@@ -6,7 +6,7 @@ import {
   Vector3,
 } from 'three';
 import { blackbodyBench } from './scenes/ch01-blackbody.js';
-import { VIEW_PITCH, VIEW_YAW, frameView, placeLooks } from './bench-layout.js';
+import { VIEW_PITCH, VIEW_YAW, frameView, modelVisibility, placeLooks } from './bench-layout.js';
 import { boxCorners, rotatedBounds } from './bench-bounds.js';
 import { createTracker } from './tracker.js';
 import { ndcToScreen, padRect, rectOf } from './bench-pick.js';
@@ -19,10 +19,16 @@ function forEachMesh(object, callback) {
   });
 }
 
+function setVisible(object, visible) {
+  if (object.visible === visible) return false;
+  object.visible = visible;
+  return true;
+}
+
 function build(scene, models) {
   const tracker = createTracker();
   const group = new Group();
-  const { parts, targets } = models(tracker.track);
+  const { parts, targets, variants = {} } = models(tracker.track);
   group.add(...parts);
   const local = new Box3().setFromObject(group, true);
   const min = local.min.toArray();
@@ -41,6 +47,7 @@ function build(scene, models) {
     ghost: tracker.track(new MeshLambertMaterial({ color: GHOST_COLOUR })),
     lit: tracker.track(new MeshLambertMaterial()),
     targets,
+    variants,
     previousBackground: scene.background,
   };
 }
@@ -55,12 +62,23 @@ export function createBenchScene({ scene, camera, requestRender, models = blackb
   function applySlots() {
     if (!session) return false;
     const looks = placeLooks(slots, places, lit);
+    const shown = modelVisibility(slots, Object.keys(session.targets), Object.keys(session.variants));
     let changed = false;
     for (const [place, instrument] of Object.entries(session.targets)) {
+      changed = setVisible(instrument, shown.targets[place]) || changed;
       forEachMesh(instrument, (mesh) => {
         const next = looks[place] === 'mounted' ? mesh.userData.solid : session[looks[place]];
         if (mesh.material === next) return;
         mesh.material = next;
+        changed = true;
+      });
+    }
+    for (const [id, variant] of Object.entries(session.variants)) {
+      changed = setVisible(variant, shown.variants[id]) || changed;
+      if (!shown.variants[id]) continue;
+      forEachMesh(variant, (mesh) => {
+        if (mesh.material === mesh.userData.solid) return;
+        mesh.material = mesh.userData.solid;
         changed = true;
       });
     }

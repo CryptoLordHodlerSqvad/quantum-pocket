@@ -102,3 +102,13 @@ function placeLook(slots, lit, place) {
 export function placeLooks(slots, places, lit = []) {
   return Object.fromEntries(places.map((place) => [place, placeLook(slots, lit, place)]));
 }
+
+export function modelVisibility(slots, places, variantIds) {
+  const mounted = Object.values(slots);
+  return {
+    targets: Object.fromEntries(
+      places.map((place) => [place, !variantIds.includes(slots[place])]),
+    ),
+    variants: Object.fromEntries(variantIds.map((id) => [id, mounted.includes(id)])),
+  };
+}

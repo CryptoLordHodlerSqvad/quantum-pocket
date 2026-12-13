@@ -29,8 +29,8 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const tried = [];
   let pushed = 0;
   let restarting = false;
-  const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d });
-  const run = createRun({ doc, t, chapter, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
+  const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d, visible });
+  const run = createRun({ doc, t, chapter, visible, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
   const bench = createBenchView({ doc, t, chapter, sound, stage3d, onChange: () => { updateMain(); onChange(); } });
 
   const exit = () => history.go(-(pushed + 1));
@@ -49,7 +49,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
   const details = createDetails({ doc, sound, win: doc.defaultView });
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict };
-  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay };
+  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => bench.answerUnsuitable() || goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay };
 
   function pushEntry(state) {
     push(state);

@@ -121,20 +121,17 @@
         5
       ],
       "next": 6,
-      "min": 360,
+      "min": 380,
       "max": 440,
       "start": 430,
       "steps": {
         "enthusiast": 2,
         "researcher": 0.5
       },
-      "params": {
-        "first": 656.5,
-        "second": 486.3,
-        "third": 434.2
-      },
-      "source": "Engine hydrogen.js with reduced mass, vacuum wavelengths: 656.47, 486.27, 434.17, next 410.29 nm (in air 410.18). The classical card has no value on the axis: its ghost is a continuous band. Values computed by Ymir, 12/12/2026"
-    }
+      "source": "Engine hydrogen.js with reduced mass, vacuum wavelengths: 656.47, 486.27, 434.17 nm, quoted by the question from the engine for the upper levels in known; next 410.29 nm (in air 410.18). The classical card has no value on the axis: its ghost is a continuous band. Values computed by Ymir, 12/12/2026; range 380-440 so the mark falls on the plate (lead and physics review, 13/12/2026)",
+      "decimals": 1
+    },
+    "prompt": "ch04.predict.prompt"
   },
   "experiment": {
     "series": 2,
@@ -179,17 +176,19 @@
     },
     "source": "Balmer, Ann. Phys. 25, 80-87 (1885); Bohr, Phil. Mag. 26, 1-25 (1913)",
     "grade": "documented",
-    "note": "engine uses today's constants (CODATA 2022) and reduced mass, vacuum wavelengths; historical values in air. Levels E_n = -13.598/n^2 eV; photon 6 -> 2 is 3.022 eV; Balmer limit 364.71 nm in vacuum (364.60 in air)"
+    "note": "engine uses today's constants (CODATA 2022) and reduced mass, vacuum wavelengths; historical values in air. Levels E_n = -13.598/n^2 eV; photon 6 -> 2 is 3.022 eV; Balmer limit 364.71 nm in vacuum (364.60 in air). Game choices (lead and physics review, 13/12/2026): the plate spans 380-700 nm, Balmer n = 3-9 from the engine (four visible lines and three in the near ultraviolet, as Huggins's plates recorded); 60 photons, each on a line picked with the same probability, because the model gives no intensities (open problem) and the game invents none",
+    "plate": {
+      "min": 380,
+      "max": 700
+    },
+    "photons": 60
   },
   "levels": {
     "key": "ch04.levels",
-    "params": {
-      "ground": -13.6
-    },
     "source": "Bohr, Phil. Mag. 26, 5 and 9 (1913)",
     "grade": "documented",
     "view": "today",
-    "note": "Bohr: W/e = 13 V for tau = 1, p. 5, energies positive; today E_n = -13.6 eV/n^2, still right up to the fine structure. Shown first, before the orbits (#41, #44)"
+    "note": "Bohr: W/e = 13 V for tau = 1, p. 5, energies positive; today E_n = -13.6 eV/n^2, still right up to the fine structure. Shown first, before the orbits (#41, #44). The ground energy in the text is the engine's energyEv(1), shown to two decimals (lead, 13/12/2026)"
   },
   "orbits": {
     "key": "ch04.orbits",
@@ -408,5 +407,10 @@
       "grade": "documented",
       "note": "n = 2, m = 3, 4, 5, 6; h = 3645.6e-7 mm is Balmer's fundamental number, not Planck's constant"
     }
-  ]
+  ],
+  "ladder": {
+    "source": "Bohr, Phil. Mag. 26, 7 (1913)",
+    "grade": "documented",
+    "note": "ch04.ladder.ask paraphrases Bohr's two principal assumptions, p. 7: the passing between stationary states cannot be treated by ordinary mechanics, and it is followed by one homogeneous radiation with energy h nu (lead and physics review, 13/12/2026; the earlier text was about the bench, while the aid ladder runs on the hypotheses screen)"
+  }
 }
