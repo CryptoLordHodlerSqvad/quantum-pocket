@@ -1,10 +1,13 @@
 [data-style] {
   --radius: 4px;
+  --font: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, Menlo, Consolas, monospace;
   --accent-press: #0a1a3f;
   --grid-v: var(--grid);
   --shadow: 2px 3px 0 var(--shade);
   --shadow-button: 3px 4px 0 var(--shade);
   color: var(--text);
+  font-family: var(--font);
   background-color: var(--bg);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid-v) 1px, transparent 1px);
   background-size: var(--grid-size) var(--grid-size);
