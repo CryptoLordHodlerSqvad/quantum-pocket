@@ -45,13 +45,13 @@ test('history of chapter 10 opens chapter 11', async ({ page }) => {
   await openHistory(page, 'ch10');
 
   await expect(page.locator('#chapter-next')).toBeVisible();
-  await expect(page.locator('#chapter-forward')).toBeEnabled();
-  await expect(page.locator('#chapter-forward')).toHaveText(await uiText(page, 'action.forward'));
+  await expect(page.locator('#chapter-action')).toBeEnabled();
+  await expect(page.locator('#chapter-action')).toHaveText(await uiText(page, 'action.forward'));
   await expect(page.getByText(await uiText(page, 'chapter.comingSoon'), { exact: true })).toHaveCount(0);
   await expect(page.locator('#chapter-end')).toHaveCount(0);
   await expectNoAxeViolations(page);
 
-  await Promise.all([page.waitForEvent('load'), page.tap('#chapter-forward')]);
+  await Promise.all([page.waitForEvent('load'), page.tap('#chapter-action')]);
   await page.waitForFunction(() => Boolean(window.__game));
   await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
   const state = await screen(page);
@@ -79,7 +79,7 @@ test('history of chapter 11 ends the game', async ({ page }) => {
   expectNoConsoleErrors(errors);
 });
 
-test('a coming next entry keeps Forward in time disabled', async ({ page }) => {
+test('a coming next entry leads back to the timeline', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.route('**/data/chapters/index.json', (route) =>
     route.fulfill({
@@ -91,10 +91,10 @@ test('a coming next entry keeps Forward in time disabled', async ({ page }) => {
   await openHome(page);
   await openHistory(page, 'ch01');
 
-  await expect(page.locator('#chapter-forward')).toBeDisabled();
-  await expect(page.locator('#chapter-forward')).toHaveText(await uiText(page, 'action.forward'));
-  await expect(page.locator('#chapter-forward + p')).toHaveText(await uiText(page, 'chapter.comingSoon'));
+  await expect(page.locator('#chapter-forward')).toHaveCount(0);
+  await expect(page.locator('#chapter-coming')).toHaveText(await uiText(page, 'chapter.comingSoon'));
   await expect(page.locator('#chapter-end')).toHaveCount(0);
-  await expect(page.locator('#chapter-action')).toHaveText(await uiText(page, 'action.replay'));
+  await expect(page.locator('#chapter-action')).toHaveText(await uiText(page, 'action.timeline'));
+  await expect(page.locator('#chapter-replay')).toBeVisible();
   expectNoConsoleErrors(errors);
 });
