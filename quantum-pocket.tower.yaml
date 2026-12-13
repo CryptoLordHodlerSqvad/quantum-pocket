@@ -116,6 +116,7 @@ layers:
           - { path: src/ui/chapter-kinds.js, optional: true }
           - { path: src/ui/ch04-predict.js, optional: true }
           - { path: src/ui/ch06-predict.js, optional: true }
+          - { path: src/ui/ch09-predict.js, optional: true }
       - id: esito
         type: decision
         label: Cosa dice natura
@@ -149,6 +150,7 @@ layers:
           - { path: src/ui/ch09-nature.js, optional: true }
           - { path: src/ui/ch09-chamber.js, optional: true }
           - { path: css/diffraction.css, optional: true }
+          - { path: css/cloud-chamber.css, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
       - id: tipo-capitolo
         type: tool
