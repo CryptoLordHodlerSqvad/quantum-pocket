@@ -64,6 +64,13 @@ export function radial(n, l, r) {
   return norm * Math.exp(-rho / 2) * rho ** l * laguerre(n - l - 1, 2 * l + 1, rho);
 }
 
+export function groundProbabilityBeyond(x) {
+  if (!Number.isFinite(x) || x < 0) {
+    throw new RangeError(`x must be a finite number >= 0, got ${x}`);
+  }
+  return Math.exp(-2 * x) * (1 + 2 * x + 2 * x * x);
+}
+
 export function psi(n, l, m, x, y, z) {
   const r = Math.sqrt(x * x + y * y + z * z);
   const cosTheta = r === 0 ? 1 : z / r;
