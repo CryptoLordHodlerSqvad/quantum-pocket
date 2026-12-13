@@ -162,6 +162,7 @@
   "ch08.thumbY": "Misure",
   "ch08.axisX": "Distanza dal nucleo in pm",
   "ch08.axisY": "Misure ogni {bin} pm",
+  "ch08.predict.prompt": "Cosa mostreranno le misure di posizione?",
   "ch08.predict.value": "Più lontano: {value}",
   "ch08.predict.valueText": "Oltre il raggio di Bohr: {value}",
   "ch08.ghostMark": "La tua previsione: {value} su {count} oltre {radius} pm",

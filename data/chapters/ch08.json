@@ -97,6 +97,7 @@
     }
   ],
   "prediction": {
+    "prompt": "ch08.predict.prompt",
     "choices": [
       {
         "id": "ring",

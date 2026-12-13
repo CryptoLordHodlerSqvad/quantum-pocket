@@ -162,6 +162,7 @@
   "ch08.thumbY": "Measurements",
   "ch08.axisX": "Distance from the nucleus in pm",
   "ch08.axisY": "Measurements every {bin} pm",
+  "ch08.predict.prompt": "What will the position measurements show?",
   "ch08.predict.value": "Farther out: {value}",
   "ch08.predict.valueText": "Farther than the Bohr radius: {value}",
   "ch08.ghostMark": "Your prediction: {value} in {count} beyond {radius} pm",
