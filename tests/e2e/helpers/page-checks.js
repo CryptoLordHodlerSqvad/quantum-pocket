@@ -43,6 +43,21 @@ export async function setTextScale(page, factor) {
   }, `${factor * 100}%`);
 }
 
+export async function expectInsideChapter(page) {
+  const outside = await page.evaluate(() => {
+    const chapter = document.querySelector('#chapter');
+    const edge = chapter.getBoundingClientRect().right;
+    const selector = 'button, a, p, h1, h2, h3, span, label, li';
+    return [...chapter.querySelectorAll(selector)]
+      .filter((element) => element.getClientRects().length > 0)
+      .filter((element) => !element.closest('svg, .visually-hidden'))
+      .filter((element) => element.getBoundingClientRect().width > 1)
+      .filter((element) => element.getBoundingClientRect().right > edge + 1)
+      .map((element) => element.outerHTML.slice(0, 80));
+  });
+  expect(outside).toEqual([]);
+}
+
 async function readFrame(page) {
   return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()).render.frame);
 }
