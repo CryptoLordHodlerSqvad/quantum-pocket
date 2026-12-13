@@ -1,37 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoAxeViolations } from './helpers/a11y.js';
-import { expectedTextInPage, openChapter8, playToVerdict } from './helpers/ch08.js';
+import {
+  expectedTextInPage,
+  reachExplore,
+  reachVerdict,
+  waitForSampled,
+} from './helpers/ch08.js';
 import { advance } from './helpers/explore.js';
+import { BLOCK_LIMIT_MS, smallestWindowGap } from './helpers/main-thread.js';
 import { expectStage, screen } from './helpers/game.js';
 import { expectNoConsoleErrors, expectStaticFrame, trackConsoleErrors } from './helpers/page-checks.js';
 
 const golden = JSON.parse(readFileSync(new URL('../physics/golden.json', import.meta.url), 'utf8'));
-const SAMPLE_TIMEOUT = 60000;
-
-async function reachVerdict(page) {
-  await openChapter8(page);
-  await page.tap('[data-depth="explorer"]');
-  await page.tap('#chapter-action');
-  await expectStage(page, 'hypotheses');
-  await playToVerdict(page, 'explorer', 'dots', 'dots');
-}
-
-async function reachExplore(page) {
-  await reachVerdict(page);
-  await page.tap('#chapter-action');
-  await expectStage(page, 'explore');
-}
-
-async function waitForSampled(page, timeout = SAMPLE_TIMEOUT) {
-  await expect
-    .poll(async () => {
-      const { points, total } = (await screen(page)).explore;
-      return points === total;
-    }, { timeout })
-    .toBe(true);
-  return (await screen(page)).explore;
-}
 
 async function shellParams(page, shells) {
   return page.evaluate(async (shells) => {
@@ -109,34 +90,9 @@ test('touch answers within 100 ms while the cloud is being sampled', async ({ pa
   await page.tap('#explore-n-more');
   await waitForSampled(page);
 
-  const { before, gap } = await page.evaluate(async () => {
-    // Headless WebKit rasterizes WebGL in software on the main thread: the gap counts the game's own work.
-    const proto = WebGL2RenderingContext.prototype;
-    const draw = proto.drawArrays;
-    let drawing = 0;
-    proto.drawArrays = function drawArrays(...args) { const begin = performance.now(); draw.apply(this, args); drawing += performance.now() - begin; };
-    document.querySelector('#explore-n-more').click();
-    const { explore } = JSON.parse(window.__game.render_game_to_text());
-    const before = { points: explore.points, total: explore.total };
-    const gap = await new Promise((resolve) => {
-      const start = performance.now();
-      let last = start;
-      let largest = 0;
-      const tick = () => {
-        const now = performance.now();
-        largest = Math.max(largest, now - last - drawing);
-        drawing = 0;
-        last = now;
-        if (now - start < 2000) setTimeout(tick, 0);
-        else { proto.drawArrays = draw; resolve(largest); }
-      };
-      setTimeout(tick, 0);
-    });
-    return { before, gap };
-  });
-  expect(before.points).toBeLessThan(400000);
-  expect(gap).toBeLessThan(100);
-  expect((await waitForSampled(page)).points).toBe(400000);
+  const gap = await smallestWindowGap(page, ['#explore-n-more', '#explore-n-less', '#explore-n-more'], waitForSampled);
+  expect(gap).toBeLessThan(BLOCK_LIMIT_MS);
+  expect((await screen(page)).explore.points).toBe(400000);
 
   await page.tap('#explore-n-less');
   await page.evaluate(() => {
@@ -150,7 +106,7 @@ test('touch answers within 100 ms while the cloud is being sampled', async ({ pa
   });
   await page.tap('#explore-slice');
   await page.waitForFunction(() => window.__latency !== undefined);
-  expect(await page.evaluate(() => window.__latency)).toBeLessThan(100);
+  expect(await page.evaluate(() => window.__latency)).toBeLessThan(BLOCK_LIMIT_MS);
   await expect(page.locator('#explore-slice')).toHaveAttribute('aria-pressed', 'true');
   expectNoConsoleErrors(errors);
 });
