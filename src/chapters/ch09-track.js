@@ -40,7 +40,6 @@ export function protonRangeCm(chapter) {
   return protonRangeAirCm(protonKineticMeV(chapter));
 }
 
-/** Point at arc length s along an arc: start (x, y), unit direction (dx, dy), radius, turn +1 or -1. */
 export function arcPoint(arc, s) {
   const { x, y, dx, dy, radius, turn } = arc;
   const cx = x - turn * radius * dy;
@@ -76,7 +75,6 @@ function bisectExit(arc, inside, outside, wallRadius) {
   return hi;
 }
 
-/** Arc length at which the arc leaves the circle of wallRadius centred on the origin, or null. */
 export function exitLength(arc, wallRadius) {
   const limit = 2 * Math.PI * arc.radius;
   for (let k = 1; k * WALL_STEP_CM <= limit; k += 1) {
