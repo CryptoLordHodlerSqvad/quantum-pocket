@@ -127,6 +127,7 @@
     }
   ],
   "prediction": {
+    "prompt": "ch09.predict.prompt",
     "choices": [
       {
         "id": "electron",

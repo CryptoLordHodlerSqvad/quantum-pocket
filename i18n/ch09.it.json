@@ -160,6 +160,7 @@
   "ch09.challenge.halfField": "Dimezza il campo a {fieldGauss} gauss: quanto è larga la traccia?",
   "ch09.challenge.weakField": "A {fieldGauss} gauss, una traccia di {megaElectronVoltsPerC} MeV/c è quasi dritta.",
   "ch09.challenge.sameCurvature": "A {fieldGauss} gauss, trova il protone con un raggio di {radiusCm} cm.",
+  "ch09.predict.prompt": "Quale traccia ti aspetti sulla fotografia?",
   "ch09.predict.value": "{value} cm",
   "ch09.predict.valueText": "{value} centimetri di traccia sopra la lastra",
   "ch09.predictionMark": "Per la traccia sopra la lastra avevi previsto {value} cm",

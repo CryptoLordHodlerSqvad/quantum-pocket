@@ -160,6 +160,7 @@
   "ch09.challenge.halfField": "Halve the field to {fieldGauss} gauss: how wide is the track?",
   "ch09.challenge.weakField": "At {fieldGauss} gauss, a track of {megaElectronVoltsPerC} MeV/c is almost straight.",
   "ch09.challenge.sameCurvature": "At {fieldGauss} gauss, find the proton with a radius of {radiusCm} cm.",
+  "ch09.predict.prompt": "Which track do you expect on the photograph?",
   "ch09.predict.value": "{value} cm",
   "ch09.predict.valueText": "{value} centimetres of track above the plate",
   "ch09.predictionMark": "For the track above the plate you predicted {value} cm",
