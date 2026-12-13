@@ -174,7 +174,7 @@ export function createChart({
     polyline.setAttribute('points', data.map(scaled).map(({ x, y }) => `${x},${y}`).join(' '));
   }
 
-  function addPoint({ x, y, sigma }) {
+  function addPoint({ x, y, sigma, r = POINT_RADIUS }) {
     const group = svgElement(doc, 'g', { class: 'chart-point' });
     const cx = toX(x);
     group.append(
@@ -185,7 +185,7 @@ export function createChart({
         y2: toY(y + sigma),
         class: 'chart-error',
       }),
-      svgElement(doc, 'circle', { cx, cy: toY(y), r: POINT_RADIUS }),
+      svgElement(doc, 'circle', { cx, cy: toY(y), r }),
     );
     element.append(group);
     points += 1;

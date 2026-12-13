@@ -143,6 +143,8 @@
   text-align: left;
 }
 
+.chapter-choice.choice-text { min-height: 48px; justify-content: center; }
+
 .chapter-choice .chart-thumb,
 .chapter-card .chart-thumb {
   max-width: none;

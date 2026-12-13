@@ -14,7 +14,6 @@ describe('chapter 7 is enabled', () => {
   test('the real index has ch07 playable after ch06', () => {
     const registry = readRegistry(readJson('data/chapters/index.json'));
     const ids = registry.map((entry) => entry.id);
-    assert.ok(ids.includes('ch07'));
     assert.ok(ids.indexOf('ch07') > ids.indexOf('ch06'));
     assert.equal(registry[ids.indexOf('ch07')].coming, false);
   });

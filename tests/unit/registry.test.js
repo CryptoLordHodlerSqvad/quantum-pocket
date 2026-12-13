@@ -44,6 +44,9 @@ function realFiles() {
     'chapters/ch07.json': readJson('data/chapters/ch07.json'),
     'i18n/ch07.it.json': readJson('i18n/ch07.it.json'),
     'i18n/ch07.en.json': readJson('i18n/ch07.en.json'),
+    'chapters/ch08.json': readJson('data/chapters/ch08.json'),
+    'i18n/ch08.it.json': readJson('i18n/ch08.it.json'),
+    'i18n/ch08.en.json': readJson('i18n/ch08.en.json'),
     'chapters/ch10.json': readJson('data/chapters/ch10.json'),
     'i18n/ch10.it.json': readJson('i18n/ch10.it.json'),
     'i18n/ch10.en.json': readJson('i18n/ch10.en.json'),
@@ -60,6 +63,7 @@ describe('readRegistry', () => {
       { id: 'ch05', coming: false },
       { id: 'ch06', coming: false },
       { id: 'ch07', coming: false },
+      { id: 'ch08', coming: false },
       { id: 'ch10', coming: false },
     ]);
   });
@@ -100,7 +104,7 @@ describe('loadRegistry', () => {
     assert.equal(registry[5].coming, false);
     assert.equal(registry[6].chapter.id, 'ch07');
     assert.equal(registry[6].coming, false);
-    assert.equal(registry[7].chapter.id, 'ch10');
+    assert.equal(registry[7].chapter.id, 'ch08');
     assert.equal(registry[7].coming, false);
 
     const fakeIndex = { chapters: [{ id: 'ch01' }, { id: 'ch02', coming: true }] };
