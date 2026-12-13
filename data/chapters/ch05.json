@@ -74,7 +74,7 @@
     {
       "id": "classical",
       "key": "ch05.hypothesis.classical",
-      "person": "Larmor, as Stern stated it",
+      "person": "Joseph Larmor, Otto Stern",
       "year": 1921,
       "formula": "classical",
       "source": "Stern, Z. Phys. 7, 249-253 (1921)",
@@ -85,7 +85,7 @@
     {
       "id": "bohr",
       "key": "ch05.hypothesis.bohr",
-      "person": "Otto Stern, from Bohr's model",
+      "person": "Niels Bohr, Otto Stern",
       "year": 1921,
       "formula": "bohr",
       "source": "Stern, Z. Phys. 7, 249-253 (1921); Sommerfeld, Phys. Z. 17, 491-507 (1916); Debye, Phys. Z. 17, 507-512 (1916)",
