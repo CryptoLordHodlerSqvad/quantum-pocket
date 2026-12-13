@@ -57,6 +57,11 @@ export function distinguishability(marker) {
   return Math.sqrt(Math.max(0, 1 - abs2(overlap)));
 }
 
+/** Probability of guessing the path right with the best measurement of the marker: L = (1 + D) / 2. */
+export function likelihood(marker) {
+  return (1 + distinguishability(marker)) / 2;
+}
+
 /** Click counts: photons detected in total, and how many reached D1 and D2. */
 export function createCounts() {
   return { photons: 0, d1: 0, d2: 0 };
