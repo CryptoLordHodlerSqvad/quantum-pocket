@@ -95,6 +95,7 @@
     }
   ],
   "prediction": {
+    "prompt": "ch07.predict.prompt",
     "choices": [
       {
         "id": "fixed",
@@ -122,6 +123,7 @@
         "enthusiast": 5,
         "researcher": 1
       },
+      "decimals": 0,
       "params": {
         "voltage": 54,
         "spacing": 2.15
@@ -146,6 +148,19 @@
     ],
     "peakWidthDeg": 25,
     "collectorDeg": [20, 90],
+    "run": {
+      "voltages": [54, 64, 44],
+      "scanStepDeg": 2.5,
+      "noise": 0.015,
+      "toleranceDeg": 5,
+      "note": "game choices (lead acting as physics reviewer, 13/12/2026): the collector scans collectorDeg in scanStepDeg at each voltage, the prediction's 54 V first; a reading is the engine's collectorCurve (peakWidthDeg, peakToBackground.clean, envelope, rowSpacingAngstrom) plus seeded Gaussian noise of noise (the background at 0 deg is 1). Judge on the highest reading of each scan: transparent holds when the three sit at the same angle, de Broglie when each is within toleranceDeg of arcsin(lambda/d). Without noise the highest readings are 50, 45 and 57.5 deg; the top of the 44 V curve is at 57.8 deg, pulled 1.5 deg below the line 59.3 by the sloping background. Seeds 1-20000: de Broglie always holds, transparent never (scratch script; at noise 0.03, 7 de Broglie failures). 64 and 44 V: the beam still prominent at 64 V, appearing near 40 V, p. 717; at 40 V the engine curve has no local maximum"
+    },
+    "sweep": {
+      "min": 30,
+      "max": 70,
+      "step": 2,
+      "note": "the voltages of the moment of wonder's slider and the x axis of the explorer's drawings; below 32.5 V (lambda > d) no first-order beam, the chart shows the background alone; the envelope fades the beam out above about 68 V"
+    },
     "peakToBackground": {
       "gassy": 2,
       "clean": 7,
@@ -173,7 +188,7 @@
     },
     "source": "Davisson & Germer, Phys. Rev. 30, 705-740 (1927)",
     "grade": "documented",
-    "note": "electrons one at a time are a modern rendering: DG measured a current of very many electrons (p. 714). Engine: theta(V) = arcsin(lambda(V)/d), lambda = h/sqrt(2 m e V), d = 2.15 Angstrom: 40 V 64.4, 44 V 59.3, 48 V 55.4, 54 V 50.9, 60 V 47.4, 64 V 45.5, 66 V 44.6 degrees; against the data 40 V 60 and 66 V 40 the formula is 4-5 degrees high at the ends, where the peak is a hint on a sloping background (p. 718); DG: V^(1/2) sin theta constant «reasonably well», p. 734. h^2/(2 m e) = 150.41 Angstrom^2 V; background curve smooth as fig. 8, largest near 20 degrees, zero at 90"
+    "note": "DG measured a current of very many electrons (p. 714): the game's nature is readings of that current, angle by angle (run); electrons one at a time come only in explore. Engine: theta(V) = arcsin(lambda(V)/d), lambda = h/sqrt(2 m e V), d = 2.15 Angstrom: 40 V 64.4, 44 V 59.3, 48 V 55.4, 54 V 50.9, 60 V 47.4, 64 V 45.5, 66 V 44.6 degrees; against the data 40 V 60 and 66 V 40 the formula is 4-5 degrees high at the ends, where the peak is a hint on a sloping background (p. 718); DG: V^(1/2) sin theta constant «reasonably well», p. 734. h^2/(2 m e) = 150.41 Angstrom^2 V; background curve smooth as fig. 8, largest near 20 degrees, zero at 90"
   },
   "anecdotes": [
     {
@@ -293,17 +308,22 @@
     "voltage": {
       "start": 54,
       "min": 20,
-      "max": 300
+      "max": 300,
+      "step": 2
     },
     "sigmaNm": {
       "start": 1,
       "min": 0.2,
-      "max": 5
+      "max": 5,
+      "step": 0.1
     },
     "screenCm": 10,
+    "screenHalfWidthMm": 20,
+    "electrons": 300,
+    "seed": 1927,
     "source": "Kennard, Z. Phys. 44, 326-352 (1927); de Broglie, C. R. 177, 549 (1923)",
     "grade": "documented",
-    "note": "Gaussian aperture of width sigma_x, plane wave in: minimum-uncertainty state, sigma_p = hbar/(2 sigma_x), angular spread sigma_theta = lambda/(4 pi sigma_x). At 54 V: 0.2 nm 3.80 deg, 0.5 nm 1.52, 1 nm 0.761, 2 nm 0.380, 5 nm 0.152. Below 0.2 nm the slit is smaller than an atom: a thought experiment, said so. Screen at 10 cm as Thomson and Reid's plate. Sharp-edged slit only as a comparison: first minimum sin theta = lambda/a (a = 1 nm 9.6 deg), sigma_p not finite. Kennard from metadata only",
+    "note": "Gaussian aperture of width sigma_x, plane wave in: minimum-uncertainty state, sigma_p = hbar/(2 sigma_x), angular spread sigma_theta = lambda/(4 pi sigma_x). At 54 V: 0.2 nm 3.80 deg, 0.5 nm 1.52, 1 nm 0.761, 2 nm 0.380, 5 nm 0.152. Below 0.2 nm the slit is smaller than an atom: a thought experiment, said so. Screen at 10 cm as Thomson and Reid's plate; the drawing shows -20 to 20 mm of it (at 54 V and 1 nm the spot has sigma 1.33 mm; at 20 V and 0.2 nm 11 mm, partly off the drawing; at 300 V and 5 nm 0.11 mm), 300 electrons from the fixed seed (seed, a game choice; lead, 13/12/2026). Sharp-edged slit only as a comparison: first minimum sin theta = lambda/a (a = 1 nm 9.6 deg), sigma_p not finite. Kennard from metadata only",
     "challenges": [
       {
         "id": "halve",

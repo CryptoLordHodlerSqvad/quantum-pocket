@@ -83,7 +83,7 @@ Prediction form chapter by chapter. All **[physics]**.
 | 4 | Continuous rainbow (classical); separate lines (Bohr); I don't know | Position of the next line, in nm |
 | 5 | Continuous smear (classical); two traces (Bohr, m = 0 excluded); I don't know | Distance between the outer edges of the trace at its widest point, in mm (0-0.3, steps 0.02 and 0.01, start 0.1; engine 0.15 at 660 m/s, fig. 5 of 1922: 0.20). It separates the shape, not the hypotheses |
 | 6 | Peak in the same place (classical); shifted peak (bouncing quantum); I don't know | Scattered wavelength at the chosen angle, in pm |
-| 7 | Scattering without peaks (classical); a peak at a precise angle (wave); I don't know | Peak angle, in degrees |
+| 7 | Peaks fixed at the same angle for every voltage (the transparent directions Davisson and Germer expected); a peak that moves with the voltage (de Broglie); I don't know. Both drawn as the peak's angle against the voltage, 30-70 V: a flat line at 50° and the engine's arcsin(λ/d) | Peak angle at 54 V, in degrees from the incident beam (20-90, steps 5 and 1, start 75; engine 50.9, Table I of Phys. Rev. 30: 50) |
 | 8 | Flat ring orbit (Bohr-Sommerfeld); spherical cloud (Schrödinger); I don't know | Out of 100 position measurements in the ground state, how many fall farther than 53 pm (the Bohr radius). Bohr: none, all on the ring; Schrödinger: 68 (1 − 5e⁻²) |
 | 9 | Electron coming down from above like cosmic rays; light positive particle going up; proton (three hypotheses, "I don't know" as text). In the photo of 2 August 1932 the track curves more in the upper half: the particle goes up | Track length above the plate, in cm. A proton with that curvature would have 0.3 MeV and about 0.5 cm range in air; the observed track exceeds 5 cm (Anderson, Phys. Rev. 43, 491) |
 | 10 | S below 2 (local); S above 2; I don't know | Value of S, from 0 to 4 (pure number: the axis says so) |
@@ -190,6 +190,37 @@ Prediction form chapter by chapter. All **[physics]**.
   the unshifted line in one paragraph (`ch06.unshifted`, today's view). A tap redraws the chart at once
   with the 41 readings of that angle (same seed, no animation) and Compton's line at the new λ′, and one line from
   the engine reads "135°: shift 4.14 pm, scattered line at 74.94 pm"; one polite live line says the highest reading.
+- Chapter 7 (#50, lead acting as physics reviewer 13/12/2026, essential version): no 3D on this screen. The event is
+  a reading of the collector as Davisson and Germer took it, not a single electron: the engine's `collectorCurve` is
+  a relative current, and a beam 25° wide moving a few degrees cannot be located from a few hundred electrons. The
+  collector scans the colatitude from 20° to 90° in steps of 2.5° (29 readings) at each voltage of `run.voltages`,
+  54 V (the prediction's), then 64 V, then 44 V: 87 readings. Each reading is the engine's current at that angle and
+  voltage (a cos θ background, the first-order beam at arcsin(λ/d) with d = 2.15 Å, 25° wide at half height,
+  7 times the background at 54 V and weakening away from 54 V by a Gaussian of 7 V) plus seeded Gaussian noise of
+  0.015; the noise of a reading depends only on the seed, the voltage and the angle, so the same voltage always
+  gives the same scan. Pace of chapter 4: the first 10 every 300 ms with a tick (pitch from the angle), then every
+  100 ms, the verdict 700 ms after the last. Count row "54 V: 12 readings" (the current scan). Chart: current (no
+  unit, 0 to 5) against the angle from the incident beam in degrees, 20-90; every reading is a point, and the
+  readings of each scan are joined by a line, solid for the first scan, dashed for the second, dotted for the third;
+  under the chart one legend item per scan started ("54 V") with the same line. The chosen hypothesis is drawn as
+  vertical lines: de Broglie one per run voltage at the engine's arcsin(λ/d) (50.9°, 45.5°, 59.3°), the transparent
+  directions one line at 50° (`experiment.peakColatitudeDeg`, the beam Davisson and Germer measured at 54 V, which a
+  fixed direction would keep at every voltage). The ghost is the other drawing's lines, or the prediction mark as a
+  dashed vertical line. `aria-live` at the first reading of each scan ("Collector at 54 volts, from 20 to 90
+  degrees") and at its last ("54 volts: highest reading at 50 degrees"), never per reading. Judge, on the highest
+  reading of each scan (the first one on ties): the transparent directions hold when the three highest readings
+  sit at the same angle; de Broglie holds when each lies within `run.toleranceDeg` (5°) of arcsin(λ/d) at its
+  voltage. 5° is one grid step plus the pull of the sloping background, which moves the top of the 44 V curve to
+  57.8° (the engine's line is at 59.3°); on 20 000 seeds de Broglie always holds and the transparent directions never
+  do. After the verdict, under the chart, "Highest readings: 50° at 54 V, 45° at 64 V and 57.5° at 44 V" (the list
+  through `Intl.ListFormat`). Gap text: how far the highest reading moved from one voltage to another.
+- Chapter 7, moment of wonder (#50): when de Broglie holds, right under the stamp "Change the voltage." and a − slider
+  + for the voltage, 30-70 V in steps of 2 (`experiment.sweep`), 54 at first, 48 px controls. A change redraws the
+  chart at once with the 29 readings at that voltage (same seed, no animation) and de Broglie's line at arcsin(λ/d);
+  the ghost only at 54 V. One line from the engine reads "48 V: wavelength 1.77 Å, peak at 55.4°"; below the
+  first-order threshold (32.5 V, where λ = d) "30 V: wavelength 2.24 Å, longer than the 2.15 Å between the rows: no
+  beam", and the chart shows the background alone. One polite live line says the highest reading. Then the wonder
+  text and its "Tell me more".
 - Outcome:
   - **does not hold**: the hypothesis card gets the "does not hold" stamp with the gap visible, and a hint
     arrives; back to the hypotheses (the stamped card stays), with the bench still mounted. In chapter 1, where
@@ -291,6 +322,22 @@ Prediction form chapter by chapter. All **[physics]**.
   the unshifted weight is above one half (copper 0.67, silver 0.82, lead 0.92; graphite 0.12, aluminium 0.33). The
   target changes only the weight of the unshifted line, never where the shifted one falls. Cut for later: the bench
   spectrometer turning in 3D, the broadening of the shifted line, the cloud chamber of Compton and Simon.
+- Chapter 7 (#50, lead acting as physics reviewer 13/12/2026, essential version): 2D, a present-day thought
+  experiment (de Broglie's "small opening" of 1923, Kennard's Gaussian of 1927). The box holds the screen 10 cm
+  behind a Gaussian slit (`explore.screenCm`), seen face on: x the position on the screen in mm, −20 to 20
+  (`explore.screenHalfWidthMm`), no y axis. 300 electrons (`explore.electrons`) as dots: the position of each from
+  the engine's `gaussianSlitHit` with σθ = λ/(4πσx) (fixed seed `explore.seed`, so the same electrons spread or close up as the
+  sliders move; one missing the screen is not drawn), the height a drawing from the effects stream. Redrawn at once
+  on a change, no animation, zero frames when still. Under the box: "Each dot is one electron; the height is only
+  for drawing." Then the readout from the engine, "Wavelength 1.67 Å, spread 0.76°" (λ two decimals, σθ in degrees
+  two decimals); the challenge strip; two labelled − slider + rows, the voltage 20-300 V in steps of 2 (start 54)
+  and the slit σx 0.2-5 nm in steps of 0.1 (start 1); below the fold the explanation and the challenge list. Below
+  0.2 nm the slit would be smaller than an atom: the slider stops there. Challenges: `spreadRatio` done when the
+  spread divided by the spread at the same voltage with the start slit is within `tolerance` of `ratio` (the slit
+  halved: 0.5 nm); `spreadTarget` when σθ is within `tolerance` degrees of `spreadDeg` (at 54 V, 0.8 nm gives
+  0.95°); `voltageRatio` when the voltage is `ratio` times the start voltage with the start slit (216 V: λ and the
+  spread halve). None is done at the start. Cut for later: a 3D view, electrons arriving one at a time, the
+  sharp-edged slit as a comparison at researcher depth (first minimum sin θ = λ/a), σx·σp in numbers.
 
 **Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
 - The true story in cards: who, when, the first page of the article in facsimile, what changed afterwards. The
@@ -359,6 +406,14 @@ Prediction form chapter by chapter. All **[physics]**.
   (or a glass prism on the same arm, wrong). Each instrument has its own model. **Ready** with all three; a wrong
   instrument answers with its hint and the bench stays. On the bench the arm stays at 90°, the angle of the
   prediction: the detector turns at the moment of wonder and in explore. Ask and Show me on the bench come later.
+- Chapter 7 (#50, lead 13/12/2026): the same rail, three places; the electrons travel left to right and come back.
+  Source x −1.2: the electron gun, a box with the hot filament and a tube pointing at the crystal; sample x 0: the
+  nickel single crystal, a small bright block on a holder with its face towards the gun, or the block of ordinary
+  nickel (wrong), the same block made of small grains of different greys; detector: the Faraday collector, a small
+  double box on an arm pivoting at the crystal and turned back towards the gun, 50° from the incoming beam (the
+  electrons it collects come back), or the fluorescent screen (wrong), a green plate on the same arm. Each instrument
+  has its own model. **Ready** with all three; a wrong instrument answers with its hint and the bench stays. Ask and
+  Show me on the bench come later.
 
 ### One event at a time
 
@@ -376,7 +431,7 @@ What "an event" is chapter by chapter, and the moment of wonder. All **[physics]
 | 4 | Bohr 1913-1914 | A photon reaching the spectroscope plate | The hydrogen spectrum is not a rainbow: in the visible four thin lines accumulate (656, 486, 434, 410 nm), exactly where the formula puts them; the plate records others in the near ultraviolet. Tap on a line: first the **level ladder** E_n = −13.6 eV/n² with the jump that produces it (values still right today, up to fine structure); only then, with a second tap, the circular orbits labelled "Bohr model, 1913". |
 | 5 | Stern and Gerlach 1922 | A silver atom landing on the plate | Every atom ends up above or below, never in between. The continuous smear predicted by classical physics does not form: two traces. No "discovery of spin". Non-playable 1925 epilogue: spin (Uhlenbeck and Goudsmit) and exclusion (Pauli) close the open problem. |
 | 6 | Compton 1923 | A measurement point as Compton took it: the detector at a fixed scattering angle, the crystal spectrometer on one wavelength, one intensity value. Molybdenum Kα X-rays (70.8 pm), graphite target, calcite crystal spectrometer selecting a wavelength at each reflection angle (Phys. Rev. 21, 483, fig. 4); ionization-chamber detector (Phys. Rev. 22, 410-411). In the May 1923 article the X-ray spectrum is measured only at 90° (70.8 → 73.0 pm; theory 73.2): 45°, 90° and 135° are in the November 1923 article, Phys. Rev. 22, 409 | The scattered X-ray peak is not where the incoming one was: it has shifted. The player rotates the detector and the shift grows with the angle, Δλ = (h/mc)(1 − cos θ), h/mc = 2.43 pm: 0.71 pm at 45°, 2.43 at 90°, 4.14 at 135°; change the target and the shifted peak stays put, while the weight of the unshifted line changes, higher for heavy targets. The shifted peak is also broader, and grows relative to the other towards large angles (Phys. Rev. 22, 409). The unshifted line in one sentence: "Some rays bounce off electrons tightly bound to their atom: then the whole atom recoils, tens of thousands of times heavier than an electron, and the shift becomes too small to see." That is today's explanation; Compton's 1923 explanation is to be read on the original. |
-| 7 | de Broglie, Davisson and Germer 1924-1927 | A scattered electron reaching the detector | Electrons fired one at a time, random positions; after a few hundred the peak appears at 50° with 54 V, as for a wave. The player changes the voltage and the peak moves; far from 54 V it weakens, because the crystal diffracts in three dimensions and not like a flat grating (trend with voltage to verify on the figures of Phys. Rev. 30, 705). Electrons one at a time are a modern rendering: Davisson and Germer measured a current. In "explore": the single slit; narrowing it, the pattern widens as a property of the state: first minimum at sin θ = λ/a. The link with σx·σp ≥ ħ/2 (Kennard 1927) holds as an idea, but for a sharp-edged slit the pattern's σp is infinite: if the product is shown in numbers at researcher depth, the slit must be Gaussian. No microscope, no "measurement that disturbs": Heisenberg's microscope appears only in "how it went", as his reasoning criticised by Bohr. |
+| 7 | de Broglie, Davisson and Germer 1924-1927 | A reading of the collector current at one angle, as Davisson and Germer took it (a beam of very many electrons) | Reading after reading the collector sweeps from 20° to 90° and a peak rises near 50° at 54 V, as for a wave. Then the voltage changes and the peak moves: 45° at 64 V, near 58° at 44 V; far from 54 V it weakens, because the crystal diffracts in three dimensions and not like a flat grating (Phys. Rev. 30, 717 and 729). At the moment of wonder the player moves the voltage. In "explore": the single slit; narrowing it, the pattern widens as a property of the state: first minimum at sin θ = λ/a. The link with σx·σp ≥ ħ/2 (Kennard 1927) holds as an idea, but for a sharp-edged slit the pattern's σp is infinite: if the product is shown in numbers at researcher depth, the slit must be Gaussian. No microscope, no "measurement that disturbs": Heisenberg's microscope appears only in "how it went", as his reasoning criticised by Bohr. |
 | 8 | Schrödinger and Born 1926 | A position measurement on a different atom | The orbital cloud builds point by point. Switching to 2s an empty shell appears inside the cloud: a small cloud near the nucleus, then a spherical surface at 106 pm (2 Bohr radii) where no point ever lands, then the outer cloud. Not a hollow ball: the centre is full. Point-by-point position measurement is a modern experiment, not one of 1926: say so. |
 | 9 | Anderson 1932 | A track in the cloud chamber | A track curving the "wrong" way and curving more after the lead plate: it goes that way and has positive charge; a proton with that curvature would stop after half a centimetre, the track goes more than five. In 1933 Anderson could say: mass less than twenty times the electron's; "equal" is today's knowledge. Dirac enters as a hypothesis in play from 1931, with his 1930 mistake (protons). |
 | 10 | EPR, Bell, Clauser, Aspect, 2015 | A photon pair: two flashes, one per side | Each side alone looks like a coin toss, always. The estimate of S instead, with its error bar, first swings widely and then settles above the line 2, the wall of every local hidden-variable theory, near 2.83 (2√2) in the ideal case. S does not "grow" with counts: it is an average that stabilises; real experiments stay below 2.83. Looking at one side only, nothing strange is seen: no message passes (no-signaling). |
