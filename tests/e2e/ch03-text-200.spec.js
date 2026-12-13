@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { advance } from './helpers/explore.js';
 import { expectStage } from './helpers/game.js';
 import {
@@ -10,6 +10,17 @@ import {
   trackConsoleErrors,
 } from './helpers/page-checks.js';
 import { assembleBench, openChapterFromHome } from './helpers/ch03.js';
+
+async function stampLanded(page) {
+  await expect
+    .poll(() =>
+      page
+        .locator('#chapter .chapter-stamp')
+        .first()
+        .evaluate((node) => node.getAnimations().every((animation) => animation.playState === 'finished')),
+    )
+    .toBe(true);
+}
 
 test('chapter 3 stages fit with text at 200% at 320 px', async ({ page }) => {
   test.setTimeout(150000);
@@ -42,6 +53,7 @@ test('chapter 3 stages fit with text at 200% at 320 px', async ({ page }) => {
 
   await advance(page, 60000);
   await expectStage(page, 'verdict');
+  await stampLanded(page);
   await expectInsideChapter(page);
 
   await page.tap('#chapter-action');
@@ -50,7 +62,6 @@ test('chapter 3 stages fit with text at 200% at 320 px', async ({ page }) => {
   await expectStage(page, 'bench');
   await expectInsideChapter(page);
 
-  await assembleBench(page);
   await page.tap('#chapter-action');
   await expectStage(page, 'predict');
   await page.tap('#predict-lock');
@@ -61,6 +72,8 @@ test('chapter 3 stages fit with text at 200% at 320 px', async ({ page }) => {
   await page.tap('#chapter-action');
   await expectStage(page, 'explore');
   await expectInsideChapter(page);
+  await expectNoHorizontalScroll(page);
+  await expectTargetsAtLeast(page);
 
   await page.tap('#chapter-action');
   await expectStage(page, 'history');
