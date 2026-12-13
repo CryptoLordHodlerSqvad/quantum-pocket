@@ -8,6 +8,10 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+### Changed
+
+- How it went: the main action at the bottom now goes Forward in time to the next chapter, and Play again is the smaller button on the page; when the next chapter is not ready yet, the main action leads back to the timeline (#399).
+
 ### Added
 
 - Forward in time on the history screen opens the next chapter; after chapter 11, the last, an end-of-game line replaces it and the main action leads back to the timeline (#362).

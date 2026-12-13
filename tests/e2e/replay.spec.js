@@ -68,8 +68,8 @@ test('play again restarts from the first stage and the home shows the replay', a
   await expectStage(page, 'explore');
   await page.tap('#chapter-action');
   await expectStage(page, 'history');
-  await expect(page.locator('#chapter-action')).toHaveText(dictionary['action.replay']);
-  await page.tap('#chapter-action');
+  await expect(page.locator('#chapter-replay')).toHaveText(dictionary['action.replay']);
+  await page.tap('#chapter-replay');
   await expectStage(page, 'read');
   expect((await gameState(page)).tried).toEqual([]);
 

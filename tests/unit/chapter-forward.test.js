@@ -44,7 +44,7 @@ function fakeDocument() {
 
 const t = (key) => key;
 
-function view(forward, onForward = () => {}) {
+function view(forward, onReplay = () => {}) {
   return historyView({
     doc: fakeDocument(),
     t,
@@ -53,7 +53,7 @@ function view(forward, onForward = () => {}) {
     depth: () => 'explorer',
     markText: chapterMark,
     forward,
-    onForward,
+    onReplay,
   });
 }
 
@@ -84,25 +84,22 @@ test('forwardOf on the real registry', () => {
   assert.deepEqual(forwardOf(registry, 'ch11'), { kind: 'end' });
 });
 
-test('an open forward is an enabled button that reports its target', () => {
-  const calls = [];
-  const root = view({ kind: 'open', id: 'ch06' }, (id) => calls.push(id));
-  const button = byId(root, 'chapter-forward');
-  assert.ok(button);
-  assert.equal(button.disabled, false);
-  assert.equal(button.textContent, 'action.forward');
-  button.listener();
-  assert.deepEqual(calls, ['ch06']);
+test('an open forward has no in-page button and no coming-soon or end line', () => {
+  const root = view({ kind: 'open', id: 'ch06' });
+  assert.equal(byId(root, 'chapter-forward'), undefined);
   assert.equal(hasText(root, 'chapter.comingSoon'), false);
   assert.equal(byId(root, 'chapter-end'), undefined);
+  assert.ok(byId(root, 'chapter-replay'));
 });
 
-test('a coming forward is disabled and shows the coming-soon line', () => {
+test('a coming forward shows the coming-soon line right before replay', () => {
   for (const root of [view({ kind: 'coming' }), view(undefined)]) {
     const section = root.children.find((node) => node.className === 'chapter-open');
-    const at = section.children.indexOf(byId(root, 'chapter-forward'));
-    assert.equal(section.children[at].disabled, true);
-    assert.equal(section.children[at + 1].textContent, 'chapter.comingSoon');
+    const replay = byId(root, 'chapter-replay');
+    const at = section.children.indexOf(replay);
+    assert.equal(byId(root, 'chapter-forward'), undefined);
+    assert.equal(section.children[at - 1].id, 'chapter-coming');
+    assert.equal(section.children[at - 1].textContent, 'chapter.comingSoon');
     assert.equal(byId(root, 'chapter-end'), undefined);
   }
 });
