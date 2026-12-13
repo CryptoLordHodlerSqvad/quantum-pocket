@@ -10,6 +10,7 @@ export const CROSS_CM = 0.18;
 export const DROP_RADIUS = 1.4;
 
 const CENTRE = SIZE / 2;
+const CROSS = CROSS_CM * SCALE;
 const PLATE_EDGE_CM = 7;
 const FIELD_STEPS = Math.floor(FIELD_REACH_CM / FIELD_STEP_CM);
 const FIELD_TICKS = Array.from(
@@ -30,19 +31,19 @@ export function pointsAttr(points) {
 
 function crossLine(doc, { x, y }) {
   return svgElement(doc, 'line', {
-    x1: x - CROSS_CM,
-    y1: y - CROSS_CM,
-    x2: x + CROSS_CM,
-    y2: y + CROSS_CM,
+    x1: x - CROSS,
+    y1: y - CROSS,
+    x2: x + CROSS,
+    y2: y + CROSS,
   });
 }
 
 function crossBar(doc, { x, y }) {
   return svgElement(doc, 'line', {
-    x1: x - CROSS_CM,
-    y1: y + CROSS_CM,
-    x2: x + CROSS_CM,
-    y2: y - CROSS_CM,
+    x1: x - CROSS,
+    y1: y + CROSS,
+    x2: x + CROSS,
+    y2: y - CROSS,
   });
 }
 

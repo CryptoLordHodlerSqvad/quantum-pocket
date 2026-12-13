@@ -171,3 +171,19 @@ test('index.html links cloud-chamber.css after diffraction.css', () => {
   assert.ok(diffraction >= 0);
   assert.ok(html.slice(diffraction).split('\n')[1].includes('./css/cloud-chamber.css'));
 });
+
+test('each field cross spans 0.36 cm, 7.2 SVG units', () => {
+  const { element } = createChamber(doc, chapter, { id: 'x' });
+  const field = find(element, hasClass('ch09-field'));
+  const [first, second] = field.children;
+  const expected = [
+    [first, [26.4, 146.4, 33.6, 153.6]],
+    [second, [26.4, 153.6, 33.6, 146.4]],
+  ];
+  for (const [node, [x1, y1, x2, y2]] of expected) {
+    assert.ok(Math.abs(Number(node.attributes.x1) - x1) < 1e-9);
+    assert.ok(Math.abs(Number(node.attributes.y1) - y1) < 1e-9);
+    assert.ok(Math.abs(Number(node.attributes.x2) - x2) < 1e-9);
+    assert.ok(Math.abs(Number(node.attributes.y2) - y2) < 1e-9);
+  }
+});
