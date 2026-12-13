@@ -6,6 +6,7 @@ import { kind as sternGerlach } from './ch05.js';
 import { kind as compton } from './ch06.js';
 import { kind as waves } from './ch07.js';
 import { kind as orbital } from './ch08.js';
+import { kind as classical } from './ch09.js';
 
 const KINDS = Object.freeze({
   radiation,
@@ -16,6 +17,7 @@ const KINDS = Object.freeze({
   compton,
   waves,
   orbital,
+  classical,
 });
 
 export function kindOf(chapter) {

@@ -36,7 +36,7 @@ export function curveThumb(doc, t, chapter, hypothesis, points = []) {
     }
   } else {
     const [from, to] = kind.domain(chapter);
-    const curve = kind.curve(chapter, hypothesis.formula, evenGrid(from, to, THUMB_SAMPLES));
+    const curve = kind.thumbCurve?.(chapter, hypothesis.id) ?? kind.curve(chapter, hypothesis.formula, evenGrid(from, to, THUMB_SAMPLES));
     if (curve.length) chart.setCurve(hypothesis.id, curve, 'curve-hypothesis');
   }
   for (const point of points) {
