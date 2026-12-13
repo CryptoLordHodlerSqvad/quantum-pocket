@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { expectNoAxeViolations } from './helpers/a11y.js';
+import { waitForGame } from './helpers/journey.js';
 import {
   expectNoConsoleErrors,
   expectNoHorizontalScroll,
@@ -25,6 +26,7 @@ async function buttonBox(page) {
 test('no horizontal scroll at 320 px with text at 200%', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./');
+  await waitForGame(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await setTextScale(page, 2);
   await showButton(page, LONG_LABEL);
@@ -35,6 +37,7 @@ test('no horizontal scroll at 320 px with text at 200%', async ({ page }) => {
 test('no horizontal scroll at 320 px with text at 200%, button hidden', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./');
+  await waitForGame(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await setTextScale(page, 2);
   await page.evaluate(() => {
@@ -48,6 +51,7 @@ test('no horizontal scroll at 320 px with text at 200%, button hidden', async ({
 test('focused element stays above the main button', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./');
+  await waitForGame(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await setTextScale(page, 2);
   await showButton(page, LONG_LABEL);
@@ -71,6 +75,7 @@ test('focused element stays above the main button', async ({ page }) => {
 test('the label fits in the button', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./');
+  await waitForGame(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await setTextScale(page, 2);
   await showButton(page, LONG_LABEL);
@@ -90,6 +95,7 @@ test('the label fits in the button', async ({ page }) => {
 test('the reserve follows the button and shrinks back', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./');
+  await waitForGame(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await setTextScale(page, 2);
   await showButton(page, LONG_LABEL);
@@ -109,6 +115,7 @@ test('the reserve follows the button and shrinks back', async ({ page }) => {
 test('the shell passes axe and the 44 px rule', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./');
+  await waitForGame(page);
   await showButton(page, 'OK');
   await expectNoAxeViolations(page);
   await expectTargetsAtLeast(page);

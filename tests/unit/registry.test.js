@@ -29,14 +29,18 @@ function realFiles() {
     'chapters/ch02.json': readJson('data/chapters/ch02.json'),
     'i18n/ch02.it.json': readJson('i18n/ch02.it.json'),
     'i18n/ch02.en.json': readJson('i18n/ch02.en.json'),
+    'chapters/ch03.json': readJson('data/chapters/ch03.json'),
+    'i18n/ch03.it.json': readJson('i18n/ch03.it.json'),
+    'i18n/ch03.en.json': readJson('i18n/ch03.en.json'),
   };
 }
 
 describe('readRegistry', () => {
-  test('the real index gives ch01 and ch02 playable', () => {
+  test('the real index gives ch01, ch02 and ch03 playable', () => {
     assert.deepEqual(readRegistry(realIndex()), [
       { id: 'ch01', coming: false },
       { id: 'ch02', coming: false },
+      { id: 'ch03', coming: false },
     ]);
   });
 
@@ -59,13 +63,15 @@ describe('loadRegistry', () => {
   test('playable chapters load in order and coming ones make no request', async () => {
     const { fetchFn, requests } = fakeFetch(realFiles());
     const registry = await loadRegistry(fetchFn);
-    assert.equal(registry.length, 2);
+    assert.equal(registry.length, 3);
     assert.equal(registry[0].id, 'ch01');
     assert.equal(registry[0].coming, false);
     assert.equal(registry[0].chapter.id, 'ch01');
     assert.equal(typeof registry[0].dictionaries.it['ch01.title'], 'string');
     assert.equal(registry[1].chapter.id, 'ch02');
     assert.equal(registry[1].coming, false);
+    assert.equal(registry[2].chapter.id, 'ch03');
+    assert.equal(registry[2].coming, false);
 
     const fakeIndex = { chapters: [{ id: 'ch01' }, { id: 'ch02', coming: true }] };
     const files = { ...realFiles(), 'chapters/index.json': fakeIndex };
@@ -92,6 +98,8 @@ describe('mergeDictionaries', () => {
     assert.equal(typeof merged.en['ch01.title'], 'string');
     assert.equal(typeof merged.it['ch02.title'], 'string');
     assert.equal(typeof merged.en['ch02.title'], 'string');
+    assert.equal(typeof merged.it['ch03.title'], 'string');
+    assert.equal(typeof merged.en['ch03.title'], 'string');
   });
 });
 

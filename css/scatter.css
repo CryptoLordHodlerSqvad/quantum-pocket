@@ -1,0 +1,19 @@
+.ch03-view { display: block; width: 100%; max-height: 180px; margin: 0 auto; }
+.ch03-ring { fill: none; stroke: var(--line); stroke-dasharray: 2 3; }
+.ch03-source { fill: var(--text-2); }
+.ch03-foil { stroke: #c9a227; stroke-width: 3; }
+.ch03-track { fill: none; stroke: var(--text-2); stroke-width: 0.6; opacity: 0.7; }
+.ch03-track.back { stroke: var(--accent); stroke-width: 2; opacity: 1; }
+.ch03-dot { fill: var(--text); }
+.ch03-track.flash { animation: ch03-flash 600ms ease-out; }
+@keyframes ch03-flash { from { stroke-width: 5; } }
+:root[data-motion='reduce'] .ch03-track.flash { animation: none; }
+.ch03-note { font-size: 14px; color: var(--text-2); margin: 4px 0; }
+.ch03-count { display: flex; justify-content: space-between; gap: 8px; min-height: 36px; align-items: center; font-variant-numeric: tabular-nums; }
+#explore-metals.ch03-metals { flex-wrap: wrap; }
+#explore-metals.ch03-metals button { flex: 1 1 30%; }
+#explore-box .ch03-view { max-height: none; height: 100%; }
+.ch03-screen { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.ch03-scope { stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+#explore-energy, #explore-angle { flex: 1; width: 100%; min-height: 48px; }
+#explore-slower, #explore-faster, #explore-smaller, #explore-larger { min-width: 48px; min-height: 48px; font-size: 26px; line-height: 1; padding: 0; }

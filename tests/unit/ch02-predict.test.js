@@ -91,10 +91,10 @@ test('lock reports the value and unknown reports unknown', () => {
   assert.equal(picked, 'unknown');
 });
 
-test('predictView dispatches the energy axis to createEnergyPredict', () => {
+test('predictView builds the prediction the chapter kind gives', () => {
   const source = readFileSync('src/ui/chapter-views.js', 'utf8');
   const body = source.slice(source.indexOf('export function predictView'));
-  assert.ok(body.includes('createEnergyPredict'));
+  assert.ok(body.includes('context.createPredict('));
 });
 
 test('the energy axis has no reference bars', () => {

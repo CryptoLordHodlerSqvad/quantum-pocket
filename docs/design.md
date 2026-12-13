@@ -79,7 +79,7 @@ Prediction form chapter by chapter. All **[physics]**.
 |---|---|---|
 | 1 | Points rising in a straight line with temperature; points flattening (Wien); I don't know | Intensity at the new temperature, in multiples of that measured at a reference temperature. Reference high, 1000 °C, as in Rubens and Kurlbaum's graphs, which normalise all curves at 1000 °C; the signal is proportional to the difference between the black body and the thermopile at 20 °C, so near room temperature the ratio loses meaning. Rock salt, 51.2 μm: at 1500 °C Wien gives 1.12 times the value at 1000 °C, Planck 1.52 |
 | 2 | Energy growing with intensity and arriving late (wave); energy growing with frequency, nothing below a threshold (Einstein); I don't know | Maximum electron energy at a given frequency, in eV |
-| 3 | No alpha beyond 90° (Thomson); some come back (central charge); I don't know | Alphas beyond 90° per 10 000 |
+| 3 | No alpha beyond 90° (Thomson); some come back (central charge); I don't know | Alphas beyond 90° per million (Rutherford 8.5 on the 1913 foil; per 10 000 it would be 0.085, below one step) |
 | 4 | Continuous rainbow (classical); separate lines (Bohr); I don't know | Position of the next line, in nm |
 | 5 | Continuous smear (classical); two traces (Bohr, m = 0 excluded); I don't know | Where atoms accumulate on the plate, in mm from the centre |
 | 6 | Peak in the same place (classical); shifted peak (bouncing quantum); I don't know | Scattered wavelength at the chosen angle, in pm |
@@ -113,6 +113,24 @@ Prediction form chapter by chapter. All **[physics]**.
   wave hypothesis draws no K curve (it gives no numerical law) and is judged on the comparison: brighter red gives
   zero, faint violet frees electrons at once. Counting single electrons is a modern rendering: Millikan measured
   currents.
+- Chapter 3 (#43, lead with the physics review 13/12/2026, essential version): no 3D on this screen. A million
+  alphas (`experiment.alphas`) through the 1913 gold foil; every deflection beyond the smallest 1913 angle comes
+  from the engine one alpha at a time (Rutherford single scattering), the other alphas are drawn with the compound
+  width. Above, a 2D top view (decorative): source on the left, gold foil in the centre, the circle where the
+  screen can stand; a thin track and a dot on the circle for every alpha of the first 30, then for one alpha per
+  frame and for every alpha beyond 30°; the last 20 thin tracks stay, the dots stay. An alpha beyond 90° leaves a
+  thicker accent track that stays until the chapter is left (section 5, detail 16). Under the box: "Tracks are a
+  drawing: Geiger and Marsden saw only flashes." Automatic acceleration: one alpha every 500 ms for the first 10 (a
+  tick each), 10 a second for 2 s, then the rate grows four times every second up to the million (about 15.5 s);
+  at every alpha beyond 90° the firing stops, 2 s for the first and 600 ms for the next ones, with a tick.
+  **Pause** stops; the held touch stays in #220. Count row: alphas fired and how many came back. `aria-live` at
+  the first alpha beyond 90° (with its angle) and at the end, never per alpha. Chart: alphas per million beyond the
+  angle (log scale, 0.1 to 100 000) against the deflection angle (0-150°): the chosen hypothesis's curve
+  (Rutherford's N·(π/4)ntb²cot²(φ/2); Thomson's N·e^(−φ²/θₜ²), which falls off the chart before 4°), the
+  prediction ghost as a short mark at 90° or the other drawing's curve; at the end, the measured counts beyond each
+  1913 angle with their Poisson error bars. The verdict is on the count beyond 90°, within 4σ of each hypothesis's
+  expected count (Thomson's is about 10^−5100 in a million: one alpha beyond 90° rules it out); the gap names the
+  count and the ratio to Thomson as a power of ten from the engine, in words.
 - Outcome:
   - **does not hold**: the hypothesis card gets the "does not hold" stamp with the gap visible, and a hint
     arrives; back to the hypotheses (the stamped card stays), with the bench still mounted. In chapter 1, where
@@ -166,6 +184,17 @@ Prediction form chapter by chapter. All **[physics]**.
   called measurements. Challenges: `threshold` done with lithium and the slider within one step of ν0 (597 THz);
   `sameSlope` done once both metals have been chosen. Cut for later: electrons drawn in 3D or 2D, view gestures in
   explore, intensity and stopping-voltage sliders, wavefront thumbnail on the wave card.
+- Chapter 3 (#43, lead 13/12/2026, essential version): the box holds a 2D top view of the 1913 apparatus (source,
+  foil, the screen and microscope at the chosen angle on its circle), redrawn only on a change. Below: the challenge
+  strip, a "Metal" group of six 48 px buttons in rows of three (gold, platinum, tin, silver, copper, aluminium; Z
+  from the data, as many atoms per square centimetre as the gold foil), − slider + for the alpha energy (2.5-7.7
+  MeV, step 0.1) and − slider + for the screen angle over the 1913 angles. One line from the engine: flashes per
+  unit of screen as a multiple of those of gold at 15° with 7.7 MeV alphas (Rutherford per solid angle: Z², 1/E²,
+  cosec⁴(φ/2)). Challenges: `beyondAngle` done with the screen beyond 90°; `countRatio` done when the flashes at
+  the chosen metal and angle are at least four times those at the start energy (3.8 MeV and below); `angleRatio`
+  done when the flashes are below a thousandth of those at 15° with the same metal and energy (from 105°). Cut for
+  later: the 3D view with the microscope turning around the foil, the angle-law chart and the 1913 Table II points
+  in explore.
 
 **Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
 - The true story in cards: who, when, the first page of the article in facsimile, what changed afterwards. The
@@ -213,6 +242,10 @@ Prediction form chapter by chapter. All **[physics]**.
   length 0.6 at y 0.22, `crystal` at opacity 0.3 without depth write, a `metal` disc r 0.12 facing the source, two
   legs), detector (collector and electrometer, x 1.1: `case` box 0.4×0.34×0.3, `crystal` dial r 0.1 with a black
   needle, a black wire to the tube). **Ready** only with all three mounted.
+- Chapter 3 (#43, lead 13/12/2026): four places. Source: radium C on a small glass tube in a lead block (x −1.2);
+  sample: the gold foil on a frame (x 0); detector: the zinc sulphide screen and its microscope on an arm turned 45°
+  around the foil; accessory: the evacuated box's charcoal tube in a Dewar flask of liquid air, behind the foil.
+  The thick platinum plate and the electroscope are the wrong ones, with their hints. **Ready** with all four.
 
 ### One event at a time
 
