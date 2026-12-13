@@ -8,7 +8,7 @@ export function createValuePredict({
   depth,
   onPick,
   params = chapter.prediction.axis.params ?? {},
-  format = (lang, value) => formatTimes(lang, value, GUESS_DECIMALS),
+  format = (lang, value) => formatTimes(lang, value, chapter.prediction.axis.decimals ?? GUESS_DECIMALS),
 }) {
   const axis = chapter.prediction.axis;
   const step = stepFor(axis, depth);
