@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 import { assembleBench } from './bench.js';
 import { advance } from './explore.js';
-import { expectStage } from './game.js';
+import { expectStage, screen } from './game.js';
 import { gapParams } from './gap.js';
 
 function readJson(name, lang) {
@@ -40,6 +40,7 @@ export async function expectedGapInPage(page, lang, hypothesisId, seed) {
 }
 
 export async function predict(page, depth, choice) {
+  if ((await screen(page)).stage === 'nature') return;
   if (depth === 'explorer') {
     await page.tap(`[data-choice="${choice}"]`);
     return;

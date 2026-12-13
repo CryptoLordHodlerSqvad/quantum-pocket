@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 import { DEPTHS } from '../../../src/i18n/t.js';
 import { advance } from './explore.js';
-import { expectStage, screen } from './game.js';
+import { expectAsked, expectStage, screen } from './game.js';
 import { waitForGame } from './journey.js';
 
 const MAX_NATURE_STEPS = 120;
@@ -50,6 +50,7 @@ export async function assembleRightBench(page, chapter) {
 }
 
 export async function predictFor(page, chapter, depth, hypothesisId) {
+  if ((await screen(page)).stage === 'nature') return;
   if (depth !== 'explorer') {
     await page.tap('#predict-lock');
     return;
@@ -72,7 +73,7 @@ export async function playHypothesisRight(page, chapter, depth, id) {
   await expectStage(page, 'bench');
   await assembleRightBench(page, chapter);
   await page.tap('#chapter-action');
-  await expectStage(page, 'predict');
+  await expectAsked(page);
   await predictFor(page, chapter, depth, id);
   await expectStage(page, 'nature');
   await runNature(page);

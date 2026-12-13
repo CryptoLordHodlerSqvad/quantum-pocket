@@ -213,5 +213,6 @@
   "ch11.explore.plate": "Plate at {angle}°",
   "ch11.explore.value": "Visibility {v}, distinguishability {d}, V² + D² = {sum}",
   "ch11.explore.guess": "Path guessed from the polarization: right {percent}% of the time at best",
-  "ch11.explore.axisY": "Probability"
+  "ch11.explore.axisY": "Probability",
+  "ch11.outcome": "You predicted V = {predicted}; measured V = {measured} ± {error}."
 }

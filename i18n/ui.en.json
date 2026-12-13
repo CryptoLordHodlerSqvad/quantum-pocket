@@ -65,7 +65,7 @@
   "chapter.notHolds": "Does not hold",
   "chapter.tested": "Already tested: the points on the drawing are your measurements.",
   "chapter.holds": "Holds",
-  "chapter.gap": "At {temperature} °C measured {measured}, {name} predicts {predicted}.",
+  "chapter.gap": "Largest gap at {temperature} °C: measured {measured}, {name} predicts {predicted}.",
   "chapter.source": "Source: {source}",
   "chapter.told": "A recollection, not a document",
   "chapter.translated": "Translated quotation",
@@ -181,5 +181,11 @@
   "characters.legend": "Dashed border: a reconstructed line. Solid border: real words, with their source.",
   "characters.reconstructed": "Reconstructed line",
   "characters.quoted": "Real words",
-  "action.changeAnswer": "Change answer"
+  "action.changeAnswer": "Change answer",
+  "chapter.predictNote": "Say what you expect, not what the hypothesis under test says.",
+  "chapter.outcome.agrees": "You expected: {choice}. That is what happened.",
+  "chapter.outcome.differs": "You expected: {choice}. It went differently.",
+  "chapter.outcome.unknown": "You said you did not know. Now you have seen it.",
+  "chapter.outcome.within": "Your prediction is inside the error bar.",
+  "chapter.outcome.outside": "Your prediction is outside the error bar."
 }

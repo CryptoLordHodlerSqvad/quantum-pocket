@@ -1,4 +1,5 @@
-import { judge } from '../chapters/ch10.js';
+import { answer, judge } from '../chapters/ch10.js';
+import { outcomeOf } from '../chapters/outcome.js';
 import { SLOW_COUNT, VERDICT_MS, firedAt } from '../chapters/ch03-pace.js';
 import {
   checkpointsOf,
@@ -148,6 +149,7 @@ export function createPairRun({ doc, t, chapter, seed, isVisible, onDone, depth,
       S: roundTo(worst.S, 4),
       error: roundTo(worst.error, 4),
       sigmas: roundTo(worst.sigmas, 2),
+      outcome: outcomeOf({ chapter, ghost: run.ghost, answer: answer(chapter, estimate), holdsFor: (h) => judge(chapter, estimate, h.formula).holds }),
     };
     if (holds) setTimeout(() => sound.chime(), CHIME_DELAY);
     else sound.thud();

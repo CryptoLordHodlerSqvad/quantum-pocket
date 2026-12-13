@@ -26,7 +26,7 @@ async function testHypothesis(page, id) {
 }
 
 async function pickChoice(page, id) {
-  await page.tap(`[data-choice="${id}"]`);
+  if ((await screen(page)).stage === 'predict') await page.tap(`[data-choice="${id}"]`);
   await expectStage(page, 'nature');
 }
 
