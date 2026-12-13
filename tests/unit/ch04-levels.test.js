@@ -98,6 +98,26 @@ test('ladderSvg for 5 to 2 draws six levels and the jump label', () => {
   assert.equal(svg.attributes['aria-label'], expected);
 });
 
+function levelLabelTexts(svg) {
+  return allNodes(svg)
+    .filter((node) => node.tag === 'text')
+    .map((node) => node.textContent)
+    .filter((text) => text.startsWith('ch04.level'));
+}
+
+test('ladderSvg labels the ground level with the two levels of the jump', () => {
+  const svg = ladderSvg(fakeDocument, t, { upper: 5, lower: 2, lang: 'en' });
+  const labels = levelLabelTexts(svg);
+  assert.deepEqual(labels, [1, 2, 5].map((n) => t('ch04.level', { params: { n } })));
+  const energies = allNodes(svg).filter((node) => node.textContent.startsWith('ch04.energy'));
+  assert.equal(energies.length, 3);
+});
+
+test('ladderSvg for 2 to 1 labels levels 1 and 2 only', () => {
+  const svg = ladderSvg(fakeDocument, t, { upper: 2, lower: 1, lang: 'en' });
+  assert.deepEqual(levelLabelTexts(svg), [1, 2].map((n) => t('ch04.level', { params: { n } })));
+});
+
 test('orbitsSvg for 5 to 2 draws five orbits and the label', () => {
   const svg = orbitsSvg(fakeDocument, t, { upper: 5, lower: 2 });
   assert.equal(nodesWithClass(svg, 'orbit').length, 5);

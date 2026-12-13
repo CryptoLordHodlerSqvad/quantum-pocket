@@ -5,7 +5,6 @@ export const LADDER_MIN_TOP = 6;
 
 const GROUND_ENERGY_EV = energyEv(1, HYDROGEN);
 
-/** Levels 1 to max(upper, LADDER_MIN_TOP); height 0 at the ground level, towards 1 at zero energy. */
 export function ladderLevels(upper) {
   const top = Math.max(upper, LADDER_MIN_TOP);
   return Array.from({ length: top }, (_, index) => {
@@ -15,7 +14,6 @@ export function ladderLevels(upper) {
   });
 }
 
-/** The jump from level upper to level lower: energy in eV and vacuum wavelength in nm. */
 export function jumpOf(upper, lower) {
   return {
     upper,
@@ -25,7 +23,6 @@ export function jumpOf(upper, lower) {
   };
 }
 
-/** Bohr orbits n = 1 to upper; r is the radius relative to the orbit upper. */
 export function orbitRadii(upper) {
   const outer = orbitRadiusPm(upper, HYDROGEN);
   return Array.from({ length: upper }, (_, index) => {
@@ -35,14 +32,12 @@ export function orbitRadii(upper) {
   });
 }
 
-/** The explore series with that id; RangeError when unknown. */
 export function seriesOf(chapter, id) {
   const series = chapter.explore.series.find((s) => s.id === id);
   if (!series) throw new RangeError(`unknown series ${id}`);
   return series;
 }
 
-/** Id of the series the experiment shows (its lower level is experiment.series). */
 export function startSeries(chapter) {
   return chapter.explore.series.find((s) => s.lower === chapter.experiment.series).id;
 }
@@ -56,7 +51,6 @@ export function clampUpper(chapter, lower, upper) {
   return Math.min(max, Math.max(min, Math.round(upper)));
 }
 
-/** Where a wavelength in nm falls against the visible range [min, max]. */
 export function regionOf(nm, visible) {
   if (nm < visible[0]) return 'ultraviolet';
   if (nm > visible[1]) return 'infrared';
@@ -74,7 +68,6 @@ const CHALLENGE_TESTS = {
     balmer && nm - vacuumWavelengthNm(Infinity, lower, HYDROGEN) <= challenge.withinNm,
 };
 
-/** Ids of the explore challenges satisfied by the jump upper -> lower. */
 export function challengesDone({ chapter, lower, upper, seen, visible }) {
   const balmer = lower === chapter.experiment.series;
   const nm = vacuumWavelengthNm(upper, lower, HYDROGEN);
@@ -87,7 +80,6 @@ export function challengesDone({ chapter, lower, upper, seen, visible }) {
     .map((challenge) => challenge.id);
 }
 
-/** Picker state after a tap on line n: a new line opens its ladder, the same line toggles ladder and orbits. */
 export function nextDrawing(picked, n) {
   if (picked.line !== n) return { line: n, drawing: 'ladder' };
   return { line: n, drawing: picked.drawing === 'ladder' ? 'orbits' : 'ladder' };

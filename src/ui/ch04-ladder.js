@@ -82,7 +82,7 @@ export function ladderSvg(doc, t, { upper, lower, lang }) {
     );
   }
   const at = (n) => levels.find((level) => level.n === n);
-  for (const n of new Set([upper, lower])) svg.append(...levelLabels(doc, t, lang, at(n)));
+  for (const n of new Set([1, lower, upper])) svg.append(...levelLabels(doc, t, lang, at(n)));
   const fromY = levelY(at(upper).height);
   const toY = levelY(at(lower).height);
   svg.append(
