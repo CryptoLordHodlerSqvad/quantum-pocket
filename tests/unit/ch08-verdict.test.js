@@ -116,6 +116,13 @@ test('orbitals.css styles the radius line', () => {
   assert.ok(css.includes('.curve-radius'));
 });
 
+test('orbitals.css draws the dotted swatch of the radius legend at the chapter font size', () => {
+  const css = readFileSync(new URL('../../css/orbitals.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('.legend-radius::before'));
+  assert.ok(css.includes('dotted'));
+  assert.ok(css.includes('#chapter .legend-radius'));
+});
+
 test('index.html loads orbitals.css right after compton.css', () => {
   const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   const compton = '<link rel="stylesheet" href="./css/compton.css">\n';

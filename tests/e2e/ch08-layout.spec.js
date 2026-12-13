@@ -19,7 +19,7 @@ async function openHypotheses(page, depth) {
 
 async function reachPredict(page, depth) {
   await openHypotheses(page, depth);
-  await page.tap('.chapter-card[data-hypothesis="ring"] button');
+  await page.tap('.chapter-card[data-hypothesis="dots"] button');
   await expectStage(page, 'bench');
   await expectLayout(page);
 
@@ -34,7 +34,7 @@ test('chapter 8 reflows at 320 px with text at 200 % and keeps 44 px targets', a
 
   await page.setViewportSize({ width: 320, height: 640 });
   await reachPredict(page, 'explorer');
-  await expect(page.locator('.chapter-choice[data-choice="unknown"] .choice-text')).toBeVisible();
+  await expect(page.locator('.chapter-choice.choice-text[data-choice="unknown"]')).toBeVisible();
   await expectLayout(page);
 
   await playFromPrediction(page, 'explorer', 'dots');
@@ -72,7 +72,7 @@ test('chapter 8 keeps the focus above the action band and explore stays still', 
   await openHypotheses(page, 'explorer');
   await expectFocusAboveBand(page);
 
-  await page.tap('.chapter-card[data-hypothesis="ring"] button');
+  await page.tap('.chapter-card[data-hypothesis="dots"] button');
   await expectStage(page, 'bench');
   await expectFocusAboveBand(page);
 

@@ -159,6 +159,11 @@ test('the chapter 8 explore screen wires the cloud and its notes', () => {
   }
 });
 
+test('the no-cloud note is built once, so a second view keeps one paragraph', () => {
+  const source = readFileSync(new URL('../../src/ui/ch08-explore.js', import.meta.url), 'utf8');
+  assert.equal(source.split('ch08-no-cloud').length - 1, 1);
+});
+
 test('the orbital CSS has the dark box, the 48 px targets and the row layout', () => {
   const css = readFileSync(new URL('../../css/orbitals.css', import.meta.url), 'utf8');
   for (const text of ['#121417', '.ch08-row', 'min-height: 48px']) {
