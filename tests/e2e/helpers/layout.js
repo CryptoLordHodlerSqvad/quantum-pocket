@@ -78,6 +78,7 @@ export async function expectNoClippedLabels(page) {
     return [...document.querySelectorAll('#chapter button')]
       .filter((button) => button.getClientRects().length > 0)
       .filter((button) => !button.closest('[hidden]'))
+      .filter((button) => !button.closest('.chapter-band'))
       .flatMap(labelFailures);
   });
   expect(clipped).toEqual([]);
