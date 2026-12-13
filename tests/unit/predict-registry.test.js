@@ -13,7 +13,7 @@ test('predictView takes its axis widget from the chapter kind, not the axis shap
 });
 
 test('chapter-screen takes createPredict from uiFor and passes it in the context', () => {
-  assert.ok(screen.includes('createPredict } = uiFor(chapter)'));
+  assert.match(screen, /const \{[^}]*createPredict[^}]*\} = uiFor\(chapter\)/);
   assert.ok(screen.split('\n').some((line) => line.includes('const context =') && line.includes('createPredict')));
 });
 

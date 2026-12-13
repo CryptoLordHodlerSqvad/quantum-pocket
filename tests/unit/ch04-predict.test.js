@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { axisLines } from '../../src/chapters/ch04.js';
-import { createLinePredict } from '../../src/ui/ch04-predict.js';
+import { createLinePredict, lineMark } from '../../src/ui/ch04-predict.js';
 
 function fakeElement(tag) {
   const listeners = {};
@@ -110,8 +110,8 @@ test('the readout uses the ch04 value key', () => {
   );
 });
 
-test('chapter history words the mark with the axis decimals and the generic text only for a temperature axis', () => {
-  const source = readFileSync('src/ui/chapter-history.js', 'utf8');
-  assert.ok(source.includes('axis.decimals ?? GUESS_DECIMALS'));
-  assert.ok(source.includes("typeof chapter.prediction.axis.temperature === 'number'"));
+test('lineMark words the mark with the axis decimals', () => {
+  const text = lineMark(t, chapter, 410.25, 'en');
+  assert.ok(text.includes('ch04.predictionMark'));
+  assert.ok(text.includes('"410.3"'));
 });

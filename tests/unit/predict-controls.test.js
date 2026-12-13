@@ -106,3 +106,22 @@ test('the predict-lock id is set only in predict-axis.js', () => {
   assert.ok(axisSource.includes('predict-lock'));
   assert.ok(!energySource.includes('predict-lock'));
 });
+
+test('value-predict builds its controls with markControls only', () => {
+  const source = readFileSync('src/ui/value-predict.js', 'utf8');
+  assert.ok(source.includes('markControls'));
+  assert.ok(!source.includes('predict-less'));
+  assert.ok(!source.includes('predict-lock'));
+});
+
+test('ch04-predict builds on createValuePredict', () => {
+  const source = readFileSync('src/ui/ch04-predict.js', 'utf8');
+  assert.ok(source.includes('createValuePredict('));
+});
+
+test('every chapter kind entry sets its markText', () => {
+  const kinds = readFileSync('src/ui/chapter-kinds.js', 'utf8');
+  const entries = kinds.split('\n').filter((line) => /^\s+\w+: Object\.freeze\(/.test(line));
+  assert.ok(entries.length > 0);
+  for (const entry of entries) assert.ok(entry.includes('markText:'), entry);
+});

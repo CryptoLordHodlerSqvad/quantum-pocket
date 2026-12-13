@@ -5,7 +5,7 @@ import { screenState } from '../../src/ui/chapter-state.js';
 
 test('the chapter kinds register the hydrogen screens', () => {
   const kinds = readFileSync('src/ui/chapter-kinds.js', 'utf8');
-  assert.ok(kinds.includes('hydrogen: Object.freeze({ createRun: createSpectrumRun, createExplore: createLevelsExplore, createPredict: createLinePredict })'));
+  assert.ok(kinds.includes('hydrogen: Object.freeze({ createRun: createSpectrumRun, createExplore: createLevelsExplore, createPredict: createLinePredict, markText: lineMark })'));
 });
 
 test('the chapter screen passes the visible range to the explore and run screens', () => {

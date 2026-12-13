@@ -10,13 +10,13 @@ import { createScatterPredict, scatterMark } from './ch03-predict.js';
 import { radiationMark, chapterMark } from './chapter-history.js';
 import { createSpectrumRun } from './ch04-run.js';
 import { createLevelsExplore } from './ch04-explore.js';
-import { createLinePredict } from './ch04-predict.js';
+import { createLinePredict, lineMark } from './ch04-predict.js';
 
 const KINDS = Object.freeze({
   radiation: Object.freeze({ createRun, createExplore, createPredict: createAxisPredict, markText: radiationMark }),
   photoelectric: Object.freeze({ createRun: createLightRun, createExplore: createPhotoExplore, createPredict: createEnergyPredict, markText: chapterMark }),
   scattering: Object.freeze({ createRun: createScatterRun, createExplore: createScatterExplore, createPredict: createScatterPredict, markText: scatterMark }),
-  hydrogen: Object.freeze({ createRun: createSpectrumRun, createExplore: createLevelsExplore, createPredict: createLinePredict, markText: chapterMark }),
+  hydrogen: Object.freeze({ createRun: createSpectrumRun, createExplore: createLevelsExplore, createPredict: createLinePredict, markText: lineMark }),
 });
 
 export function uiFor(chapter) {
