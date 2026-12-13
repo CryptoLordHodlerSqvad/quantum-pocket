@@ -533,7 +533,8 @@ the Plate style, dark in both themes (#361, #364).
 - The bench has two views of the same rail and the same instruments: a **2D technical schematic** (white line
   drawing on blue, labels in the typewriter face) and the **3D scene**. A two-button switch, Schematic / 3D, sits
   under the view (owner, 13/12/2026, #364).
-- The bench **opens on the schematic** and remembers the last choice of the player, across chapters and reloads.
+- The first time, the bench **opens on the schematic**; after that it opens on the last view the player chose,
+  across chapters and reloads.
 - Picking, placing, removing and Ready work the same in both views; the instrument in hand is yellow in both.
   The view gestures and buttons below belong to the 3D view only.
 - Every schematic is checked by the physics reviewer: it is a drawing of a real apparatus. Final goal: every
