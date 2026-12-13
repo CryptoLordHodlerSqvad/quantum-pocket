@@ -55,3 +55,11 @@ test('chapter 10 bench builds its meshes through part()', async () => {
   const source = await readFile(SCENE, 'utf8');
   assert.match(source, /part\(/);
 });
+
+test('chapter 10 bench keeps its meshes within the draw-call budget', async () => {
+  const source = await readFile(SCENE, 'utf8');
+  assert.doesNotMatch(source, /LASER/);
+  const stand = source.slice(source.indexOf('function buildStand'));
+  const standBody = stand.slice(0, stand.indexOf('function ', 1));
+  assert.doesNotMatch(standBody, /BoxGeometry/);
+});

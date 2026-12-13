@@ -11,7 +11,6 @@ import { buildLamp } from './ch04-spectrum.js';
 const HALF_PI = Math.PI / 2;
 const BEAM_Y = 0.3;
 const ARM_Z = 0.12;
-const LASER = 0x6a4cff;
 const CUBE = 0xcfe8ff;
 const FACE = 0x5a7a99;
 const CATHODE = 0xd9a066;
@@ -37,16 +36,13 @@ function buildCascade(track) {
   for (const z of [-ARM_Z, ARM_Z]) {
     group.add(placed(track, discGeometry(0.04, 16), COLOURS.black, 0.151, BEAM_Y, z));
     group.add(placed(track, new BoxGeometry(0.22, 0.08, 0.08), COLOURS.case, -0.27, BEAM_Y, z));
-    group.add(placed(track, discGeometry(0.025, 12), LASER, -0.159, BEAM_Y, z));
   }
   return group;
 }
 
 function buildStand(track, z) {
-  const height = BEAM_Y - 0.07;
-  const post = placed(track, new CylinderGeometry(0.012, 0.012, height, 8), COLOURS.metal, 0, height / 2, z);
-  const base = placed(track, new BoxGeometry(0.1, 0.02, 0.1), COLOURS.metal, 0, 0.01, z);
-  return [post, base];
+  const post = placed(track, new CylinderGeometry(0.012, 0.012, BEAM_Y, 8), COLOURS.metal, 0, BEAM_Y / 2, z);
+  return [post];
 }
 
 function buildCube(track, z) {
