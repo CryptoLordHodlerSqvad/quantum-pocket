@@ -112,12 +112,12 @@ Prediction form chapter by chapter. All **[physics]**.
 
 | Prediction | Measured value (engine) | Line |
 |---|---|---|
-| A choice with a hypothesis | that hypothesis judged by the kind's own judge on this run's data | `chapter.outcome.agrees` or `.differs`, with the choice's label |
+| A choice with a hypothesis (ch01, ch10, ch11 in the first PR) | that hypothesis judged by the kind's own judge on this run's data | `chapter.outcome.agrees` or `.differs`, with the choice's label |
 | "I don't know" | none | `chapter.outcome.unknown` |
 | A number, ch01 | the measured point at the axis temperature (1,400 °C) and its σ, the engine's noise | `ch01.outcome` + `chapter.outcome.within` or `.outside` |
 | A number, ch10 | S and its error from all the pairs, the estimate the judge uses | `ch10.outcome` + within or outside |
 | A number, ch11 | V and its error from all the photons, the estimate the judge uses | `ch11.outcome` + within or outside |
-| A number, ch02 to ch09 | not yet: a follow-up pull request adds each kind's `answer` | no line |
+| Any prediction, ch02 to ch09 | not yet: the second pull request wires their runs and each kind's `answer` | no line |
 
   "Within" is computed: |predicted − measured| ≤ the 1σ error shown, on the unrounded values; numbers are shown
   with the axis decimals (two where the axis gives none) through `Intl.NumberFormat`. Chapter 1 asks at 1,400 °C,
