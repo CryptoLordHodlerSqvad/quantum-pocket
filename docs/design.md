@@ -881,7 +881,7 @@ The styles are theme variables (#371), so a screen picks its environment and nev
 
 - **Scope.** A screen root picks its environment with one attribute, `data-style="story|lab|plate|notes"`. The
   attribute sets token overrides on that element, nothing else: the components read the same `var(--x)` in every
-  environment, so a button keeps one shape and size everywhere. With no attribute a screen keeps today's palette
+  environment, so a button keeps one shape and size everywhere. The attribute goes on a screen root, never on `<html>`, where the later `:root` palette would win. With no attribute a screen keeps today's palette
   (the `:root` values of `css/theme.css`), until #373-#377 switch each screen.
 - **Files.** `css/theme.css` holds the global tokens and today's palette in `:root`, light and dark;
   `css/environments.css` holds the four scopes (the 199-line guard keeps them out of `theme.css`).
@@ -944,5 +944,5 @@ Changed from the owner's mockups, to reach AA (contrast in brackets):
 
 Dark variants: Story is the same squared notebook at night (warm charcoal paper, faint grid, cream ink);
 Laboratory is a deeper cyanotype with the same white line and a slightly warmer yellow; Notes keeps the blue cover
-and red margin around a charcoal ruled page. The design reviewer approves them on the screenshots of #371.
+and red margin around a charcoal ruled page. They wait for the design reviewer's approval on the screenshots of #371.
 
