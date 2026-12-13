@@ -133,6 +133,7 @@
   "bench.removed": "Back in the drawer: {instrument}.",
   "bench.mounted": "✓ On the bench",
   "bench.firstTap": "First tap: {instrument}.",
+  "bench.itsPlace": "Its place: {slot}.",
   "bench.slot.sample": "Sample",
   "bench.slot.accessory": "Accessory",
   "notebook.open": "Notebook",
