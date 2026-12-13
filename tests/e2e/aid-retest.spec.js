@@ -42,8 +42,8 @@ async function openHypotheses(page) {
 }
 
 test('a refuted card keeps its points and its button asks for a retest', async ({ page }) => {
-  const ui = await readUi(page);
   await openHypotheses(page);
+  const ui = await readUi(page);
   await failWien(page);
 
   const state = await screen(page);
@@ -85,8 +85,8 @@ test('testing a refuted hypothesis again opens the aid ladder, not the bench', a
 });
 
 test('a refuted card keeps its points after a reload', async ({ page }) => {
-  const ui = await readUi(page);
   await openHypotheses(page);
+  const ui = await readUi(page);
   await failWien(page);
 
   await page.reload();
