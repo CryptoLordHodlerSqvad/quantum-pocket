@@ -48,6 +48,17 @@ export function lawCurve(lawName, experiment, temperatures) {
   }));
 }
 
+export function answer(chapter, points) {
+  const { temperature } = chapter.prediction.axis;
+  const point = points.find((p) => p.temperature === temperature);
+  if (!point) return null;
+  return {
+    value: point.value,
+    error: point.sigma,
+    params: { temperature: Math.round(celsius(temperature)) },
+  };
+}
+
 function scorePoint(point, lawName, experiment) {
   const predicted = ratio(lawName, experiment, point.temperature);
   return {
