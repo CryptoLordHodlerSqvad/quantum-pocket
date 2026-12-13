@@ -138,5 +138,56 @@
   "ch03.explore.metal.aluminium": "Alluminio",
   "ch03.challenge.back": "Fai tornare indietro un'alfa, oltre novanta gradi.",
   "ch03.challenge.slower": "Rallenta le alfa finché i lampi diventano quattro volte tanti.",
-  "ch03.challenge.thousandth": "Trova l'angolo con meno di un millesimo dei lampi a quindici gradi."
+  "ch03.challenge.thousandth": "Trova l'angolo con meno di un millesimo dei lampi a quindici gradi.",
+  "ch03.predict.prompt": "Spari alfa contro una lamina d'oro sottilissima: dove vanno?",
+  "ch03.predict.value": "{value} per milione",
+  "ch03.predict.valueText": "{value} alfa per milione oltre novanta gradi",
+  "ch03.predictionMark": "Avevi previsto {value} alfa per milione oltre novanta gradi",
+  "ch03.ghostMark": "La tua previsione: {value} per milione oltre novanta gradi",
+  "ch03.axisX": "Angolo di deviazione in gradi",
+  "ch03.axisY": "Alfa per milione oltre l'angolo, scala logaritmica",
+  "ch03.thumbX": "Angolo",
+  "ch03.thumbY": "Alfa oltre",
+  "ch03.tracksNote": "Le tracce sono un disegno: Geiger e Marsden vedevano solo lampi.",
+  "ch03.fired.one": "{count} alfa sparata",
+  "ch03.fired.other": "{count} alfa sparate",
+  "ch03.back.one": "{count} tornata indietro",
+  "ch03.back.other": "{count} tornate indietro",
+  "ch03.phase.first": "Un'alfa è tornata indietro, deviata di {angle} gradi.",
+  "ch03.phase.end.one": "{total} alfa sparate: {count} tornata indietro, oltre novanta gradi.",
+  "ch03.phase.end.other": "{total} alfa sparate: {count} tornate indietro, oltre novanta gradi.",
+  "ch03.gap.thomson.one": {
+    "explorer": "{count} alfa su {total} è tornata indietro. Per Thomson praticamente nessuna: il conteggio supera la sua previsione di un fattore che si scrive, circa, con un uno seguito da {zeros} zeri.",
+    "enthusiast": "{count} alfa su {total} è stata deviata oltre novanta gradi. La diffusione composta di Thomson prevede praticamente zero: il conteggio misurato è circa dieci alla {zeros} volte più grande.",
+    "researcher": "{count} alfa su {total} oltre novanta gradi. La diffusione composta dà una frazione di circa dieci alla meno {thomson}: il conteggio misurato è circa dieci alla {zeros} volte più grande, un rapporto che solo i logaritmi possono contenere."
+  },
+  "ch03.gap.thomson.other": {
+    "explorer": "{count} alfa su {total} sono tornate indietro. Per Thomson praticamente nessuna: il conteggio supera la sua previsione di un fattore che si scrive, circa, con un uno seguito da {zeros} zeri.",
+    "enthusiast": "{count} alfa su {total} sono state deviate oltre novanta gradi. La diffusione composta di Thomson prevede praticamente zero: il conteggio misurato è circa dieci alla {zeros} volte più grande.",
+    "researcher": "{count} alfa su {total} oltre novanta gradi. La diffusione composta dà una frazione di circa dieci alla meno {thomson}: il conteggio misurato è circa dieci alla {zeros} volte più grande, un rapporto che solo i logaritmi possono contenere."
+  },
+  "ch03.gap.rutherford": {
+    "explorer": "{count} alfa su {total} sono tornate indietro; la formula di Rutherford ne prevede circa {expected}.",
+    "enthusiast": "{count} alfa su {total} sono state deviate oltre novanta gradi; la formula di Rutherford ne prevede circa {expected}.",
+    "researcher": "{count} alfa su {total} oltre novanta gradi, contro circa {expected} dalla formula di Rutherford: ben oltre la fluttuazione statistica."
+  },
+  "ch03.hint.rutherford": {
+    "explorer": "Le alfa che tornano sono poche e il loro numero cambia per caso, ma un conteggio così lontano dalla formula è molto raro.",
+    "enthusiast": "Con circa nove alfa attese oltre novanta gradi, il conteggio fluttua di circa tre: uno scarto così grande è molto raro.",
+    "researcher": "Il conteggio oltre novanta gradi segue una distribuzione di Poisson attorno al valore atteso: uno scarto oltre quattro deviazioni standard è molto improbabile."
+  },
+  "ch03.metal.group": "Metallo",
+  "ch03.explore.energy": "Energia delle alfa",
+  "ch03.explore.energyText": "{value} MeV",
+  "ch03.explore.slower": "Alfa più lente",
+  "ch03.explore.faster": "Alfa più veloci",
+  "ch03.explore.angle": "Angolo dello schermo",
+  "ch03.explore.angleText": "{value} gradi",
+  "ch03.explore.smaller": "Angolo minore",
+  "ch03.explore.larger": "Angolo maggiore",
+  "ch03.explore.value": {
+    "explorer": "Lampi sullo schermo: {value} volte quelli dell'oro a quindici gradi con le alfa più veloci.",
+    "enthusiast": "Lampi per unità di schermo: {value} volte quelli dell'oro a quindici gradi con alfa da {reference} MeV.",
+    "researcher": "Scintillazioni per unità di angolo solido: {value} volte quelle dell'oro a quindici gradi e {reference} MeV, dalla formula di Rutherford con tanti atomi per centimetro quadrato quanti nella lamina d'oro."
+  }
 }

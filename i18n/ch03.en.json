@@ -138,5 +138,56 @@
   "ch03.explore.metal.aluminium": "Aluminium",
   "ch03.challenge.back": "Make an alpha come back, beyond ninety degrees.",
   "ch03.challenge.slower": "Slow the alphas until the flashes are four times as many.",
-  "ch03.challenge.thousandth": "Find where flashes drop below a thousandth of those at fifteen degrees."
+  "ch03.challenge.thousandth": "Find where flashes drop below a thousandth of those at fifteen degrees.",
+  "ch03.predict.prompt": "You fire alphas at a thin gold foil: where do they go?",
+  "ch03.predict.value": "{value} per million",
+  "ch03.predict.valueText": "{value} alphas per million beyond ninety degrees",
+  "ch03.predictionMark": "You predicted {value} alphas per million beyond ninety degrees",
+  "ch03.ghostMark": "Your prediction: {value} per million beyond ninety degrees",
+  "ch03.axisX": "Deflection angle in degrees",
+  "ch03.axisY": "Alphas per million beyond the angle, log scale",
+  "ch03.thumbX": "Angle",
+  "ch03.thumbY": "Alphas beyond",
+  "ch03.tracksNote": "Tracks are a drawing: Geiger and Marsden saw only flashes.",
+  "ch03.fired.one": "{count} alpha fired",
+  "ch03.fired.other": "{count} alphas fired",
+  "ch03.back.one": "{count} came back",
+  "ch03.back.other": "{count} came back",
+  "ch03.phase.first": "An alpha came back, deflected by {angle} degrees.",
+  "ch03.phase.end.one": "{total} alphas fired: {count} came back, beyond ninety degrees.",
+  "ch03.phase.end.other": "{total} alphas fired: {count} came back, beyond ninety degrees.",
+  "ch03.gap.thomson.one": {
+    "explorer": "{count} alpha out of {total} came back. For Thomson practically none should: the count exceeds his prediction by a factor written, roughly, as a one followed by {zeros} zeros.",
+    "enthusiast": "{count} alpha out of {total} was deflected beyond ninety degrees. Thomson's compound scattering predicts practically zero: the count measured is about ten to the power {zeros} times larger.",
+    "researcher": "{count} alpha in {total} beyond ninety degrees. Compound scattering gives a fraction of about ten to the power minus {thomson}: the measured count is about ten to the power {zeros} times larger, a ratio only logarithms can hold."
+  },
+  "ch03.gap.thomson.other": {
+    "explorer": "{count} alphas out of {total} came back. For Thomson practically none should: the count exceeds his prediction by a factor written, roughly, as a one followed by {zeros} zeros.",
+    "enthusiast": "{count} alphas out of {total} were deflected beyond ninety degrees. Thomson's compound scattering predicts practically zero: the count measured is about ten to the power {zeros} times larger.",
+    "researcher": "{count} alphas in {total} beyond ninety degrees. Compound scattering gives a fraction of about ten to the power minus {thomson}: the measured count is about ten to the power {zeros} times larger, a ratio only logarithms can hold."
+  },
+  "ch03.gap.rutherford": {
+    "explorer": "{count} alphas out of {total} came back; Rutherford's formula expects about {expected}.",
+    "enthusiast": "{count} alphas out of {total} were deflected beyond ninety degrees; Rutherford's formula expects about {expected}.",
+    "researcher": "{count} alphas in {total} beyond ninety degrees, against about {expected} from Rutherford's formula: far outside the statistical fluctuation."
+  },
+  "ch03.hint.rutherford": {
+    "explorer": "Few alphas come back and their number changes by chance, but a count this far from the formula is very rare.",
+    "enthusiast": "With about nine alphas expected beyond ninety degrees, the count fluctuates by about three: a gap this large is very rare.",
+    "researcher": "The count beyond ninety degrees is Poisson-distributed around the expected value: a deviation beyond four standard deviations is very unlikely."
+  },
+  "ch03.metal.group": "Metal",
+  "ch03.explore.energy": "Alpha energy",
+  "ch03.explore.energyText": "{value} MeV",
+  "ch03.explore.slower": "Slower alphas",
+  "ch03.explore.faster": "Faster alphas",
+  "ch03.explore.angle": "Screen angle",
+  "ch03.explore.angleText": "{value} degrees",
+  "ch03.explore.smaller": "Smaller angle",
+  "ch03.explore.larger": "Larger angle",
+  "ch03.explore.value": {
+    "explorer": "Flashes on the screen: {value} times those of gold at fifteen degrees with the fastest alphas.",
+    "enthusiast": "Flashes per unit of screen: {value} times those of gold at fifteen degrees with alphas of {reference} MeV.",
+    "researcher": "Scintillations per unit solid angle: {value} times those of gold at fifteen degrees and {reference} MeV, from Rutherford's formula with as many atoms per square centimetre as the gold foil."
+  }
 }

@@ -16,7 +16,7 @@ import { createDetails } from './details/details.js';
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {}, stamp() {} };
 
 export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d }) {
-  const { createRun, createExplore, createPredict } = uiFor(chapter);
+  const { createRun, createExplore, createPredict, markText } = uiFor(chapter);
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
   const onOpen = () => pushEntry({ screen: 'chapter', stage, panel: 'depth' });
@@ -129,7 +129,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
     if (stage === 'predict') return predictView(context);
     if (stage === 'nature' || stage === 'verdict') return run.view();
     if (stage === 'explore') return explore.view();
-    return historyView({ doc, t, chapter, prediction, depth });
+    return historyView({ doc, t, chapter, prediction, depth, markText });
   }
 
   function updateMain() {

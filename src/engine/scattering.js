@@ -130,6 +130,37 @@ export function deflectionsBetween(stream, count, minAngle, maxAngle, scale) {
 }
 
 /**
+ * Alphas deflected beyond minAngle among count independent alphas, with their index and deflection.
+ * Gaps between hits are geometric with p = rutherfordFractionBeyond(minAngle, scale); each hit is drawn from the
+ * Rutherford law conditioned beyond minAngle. Two stream draws per hit and one per gap, so the cost follows the hits.
+ * @param {{ at(i: number): number }} stream uniform draws in [0, 1)
+ * @param {number} count integer in 0..10 000 000
+ * @param {number} minAngle lower bound in radians, in (0, PI)
+ * @param {number} scale from rutherfordScale
+ * @returns {ReadonlyArray<{ index: number, angle: number }>} indices in [0, count), increasing; angles in radians
+ */
+export function scatteringsBeyond(stream, count, minAngle, scale) {
+  if (!Number.isInteger(count) || count < 0 || count > MAX_DEFLECTIONS) {
+    throw new RangeError(`count must be an integer in 0..${MAX_DEFLECTIONS}, got ${count}`);
+  }
+  const p = rutherfordFractionBeyond(minAngle, scale);
+  if (!(p < 1)) throw new RangeError(`minAngle too small: the fraction beyond it is ${p}`);
+  const logMiss = Math.log1p(-p);
+  const hits = [];
+  let index = -1;
+  let draw = 0;
+  for (;;) {
+    index += 1 + Math.floor(Math.log1p(-stream.at(draw)) / logMiss);
+    draw += 1;
+    if (index >= count) break;
+    const angle = rutherfordAngle(p * (1 - stream.at(draw)), scale);
+    draw += 1;
+    hits.push(Object.freeze({ index, angle }));
+  }
+  return Object.freeze(hits);
+}
+
+/**
  * Compound (Thomson) deflection from a uniform draw: width sqrt(-ln(1 - u)), so that P(angle > phi) = exp(-(phi / width)^2).
  * @param {number} u uniform in [0, 1)
  * @param {number} width Thomson's multiple-scattering width in radians

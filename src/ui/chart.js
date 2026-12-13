@@ -18,7 +18,7 @@ export function niceTicks(min, max, step) {
 
 let clipCount = 0;
 
-function svgElement(doc, tag, attributes = {}) {
+export function svgElement(doc, tag, attributes = {}) {
   const node = doc.createElementNS(SVG_NS, tag);
   for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
   return node;

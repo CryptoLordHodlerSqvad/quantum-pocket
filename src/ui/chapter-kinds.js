@@ -4,14 +4,19 @@ import { createLightRun } from './ch02-run.js';
 import { createPhotoExplore } from './ch02-explore.js';
 import { createAxisPredict } from './predict-axis.js';
 import { createEnergyPredict } from './ch02-predict.js';
+import { createScatterRun } from './ch03-run.js';
+import { createScatterExplore } from './ch03-explore.js';
+import { createScatterPredict, scatterMark } from './ch03-predict.js';
+import { radiationMark, chapterMark } from './chapter-history.js';
 import { createSpectrumRun } from './ch04-run.js';
 import { createLevelsExplore } from './ch04-explore.js';
 import { createLinePredict } from './ch04-predict.js';
 
 const KINDS = Object.freeze({
-  radiation: Object.freeze({ createRun, createExplore, createPredict: createAxisPredict }),
-  photoelectric: Object.freeze({ createRun: createLightRun, createExplore: createPhotoExplore, createPredict: createEnergyPredict }),
-  hydrogen: Object.freeze({ createRun: createSpectrumRun, createExplore: createLevelsExplore, createPredict: createLinePredict }),
+  radiation: Object.freeze({ createRun, createExplore, createPredict: createAxisPredict, markText: radiationMark }),
+  photoelectric: Object.freeze({ createRun: createLightRun, createExplore: createPhotoExplore, createPredict: createEnergyPredict, markText: chapterMark }),
+  scattering: Object.freeze({ createRun: createScatterRun, createExplore: createScatterExplore, createPredict: createScatterPredict, markText: scatterMark }),
+  hydrogen: Object.freeze({ createRun: createSpectrumRun, createExplore: createLevelsExplore, createPredict: createLinePredict, markText: chapterMark }),
 });
 
 export function uiFor(chapter) {
