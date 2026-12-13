@@ -98,7 +98,7 @@ export function createChamber(doc, chapter, { id, plate = true }) {
     fieldGroup(doc),
   );
   if (plate) element.append(plateRect(doc, chapter, clipId));
-  element.append(dropGroup, lineGroup);
+  element.append(lineGroup, dropGroup);
 
   function drops(points) {
     dropGroup.replaceChildren(...points.map((point) => dropCircle(doc, point)));

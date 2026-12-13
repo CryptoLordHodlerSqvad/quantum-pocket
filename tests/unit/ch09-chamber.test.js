@@ -187,3 +187,14 @@ test('each field cross spans 0.36 cm, 7.2 SVG units', () => {
     assert.ok(Math.abs(Number(node.attributes.y2) - y2) < 1e-9);
   }
 });
+
+test('the droplets are drawn after the lines', () => {
+  const { element } = createChamber(doc, chapter, { id: 'x' });
+  const names = element.children.map((child) => child.attributes.class);
+  assert.ok(names.indexOf('ch09-lines') < names.indexOf('ch09-drops'));
+});
+
+test('the explore note has padding inside its explore box', () => {
+  const css = read('css/cloud-chamber.css');
+  assert.ok(css.includes('#explore-box #ch09-explore-note { padding: 0 12px 8px;'));
+});
