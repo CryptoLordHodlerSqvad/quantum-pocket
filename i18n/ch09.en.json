@@ -28,9 +28,9 @@
     "researcher": "In his June 1932 article Anderson assumes the particles travel downward. With the observed curvature, a particle going down is negative: an electron. The radius gives the momentum through {formula}. For the photo of {day} August it would mean entering above the plate at {up} million volts and leaving below at {down}: more energy after the lead than before."
   },
   "ch09.hypothesis.positive": {
-    "explorer": "Another reading: the particle goes up, so it is positive. But it is light like an electron, not heavy like a proton.",
+    "explorer": "Another reading: the particle goes up, so it is positive. But it is far lighter than a proton, with a mass comparable to an electron's.",
     "enthusiast": "If the particle goes up, the same curvature means a positive charge. Yet the track is thin and long like an electron's. A light positive particle: in 1932 nobody knows of one.",
-    "researcher": "If the motion is upward, the same curvature gives a positive charge. The ionization is an electron's, and the path does not end inside the chamber. With {formula} and the loss in the lead, a mass like the electron's: a light positive particle, never seen before."
+    "researcher": "If the motion is upward, the same curvature gives a positive charge. The ionization is an electron's, and the path does not end inside the chamber. With {formula} and the loss in the lead, a mass comparable to the electron's: a light positive particle, never seen before."
   },
   "ch09.hypothesis.proton": {
     "explorer": "The only known particle with one unit of positive charge is the proton. If the track is positive, it must be a proton.",
@@ -87,7 +87,7 @@
     "researcher": "Science, volume seventy-six: Anderson's letter takes about a page, and right below his signature, on the same page, begins a note on fluorosis in dairy cattle."
   },
   "ch09.history.science": {
-    "explorer": "In September 1932 Anderson writes in Science: there seem to be positive particles as light as the electron.",
+    "explorer": "In September 1932 Anderson writes in Science: there seem to be positive particles with a mass comparable to the electron's.",
     "enthusiast": "Science, September 1932: Anderson describes the photograph of {day} August. Reading it as an electron coming down is untenable. It is a positive particle, with a mass comparable to the electron's.",
     "researcher": "On {published} September 1932 Science publishes Anderson's letter on the apparent existence of easily deflectable positives. The photograph of {day} August: read as an electron coming down it would be completely untenable, because it would gain energy in the lead. What remains is a positive particle with a mass comparable to the electron's."
   },
@@ -117,7 +117,7 @@
     "researcher": "For the same radius a proton has the same momentum but a much lower speed: a few hundred thousand volts and less than half a centimetre of range in air. The visible track is about five centimetres, at least ten times as much, and ionizes little. It is not a proton."
   },
   "ch09.wonder": {
-    "explorer": "The track goes up, it is positive, and it is as light as an electron. It is not a proton. It is a particle nobody had ever seen.",
+    "explorer": "The track goes up, it is positive, and it is far lighter than a proton, with a mass comparable to an electron's. It is a particle nobody had ever seen.",
     "enthusiast": "The particle goes up, and with that curvature it is positive. It travels too far to be a proton. It is a positive electron, the first piece of what we now call antimatter.",
     "researcher": "Direction of motion from the lead, sign of the charge from the curvature, mass from the length of the path: positive and light. In 1932 positive meant proton, and this track breaks the rule. Today we read it as the first antiparticle: the electron's mass, the opposite charge."
   },

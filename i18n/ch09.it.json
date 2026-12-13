@@ -28,9 +28,9 @@
     "researcher": "Nell'articolo di giugno 1932 Anderson assume che le particelle viaggino verso il basso. Con la curvatura osservata, una particella che scende è negativa: un elettrone. Il raggio dà l'impulso con {formula}. Per la foto del {day} agosto vorrebbe dire entrare sopra la lastra a {up} milioni di volt e uscirne sotto a {down}: più energia dopo il piombo che prima."
   },
   "ch09.hypothesis.positive": {
-    "explorer": "Un'altra lettura: la particella sale, e allora è positiva. Ma è leggera come un elettrone, non pesante come un protone.",
+    "explorer": "Un'altra lettura: la particella sale, e allora è positiva. Ma è molto più leggera di un protone, con una massa paragonabile a quella di un elettrone.",
     "enthusiast": "Se la particella sale, la stessa curvatura vuol dire carica positiva. La traccia però è sottile e lunga come quella di un elettrone. Una particella positiva e leggera: nel 1932 non se ne conosce nessuna.",
-    "researcher": "Se il moto è verso l'alto, la stessa curvatura dà carica positiva. La ionizzazione è quella di un elettrone, e il percorso non finisce dentro la camera. Con {formula} e la perdita nel piombo, una massa simile a quella dell'elettrone: una particella positiva leggera, che nessuno ha mai visto."
+    "researcher": "Se il moto è verso l'alto, la stessa curvatura dà carica positiva. La ionizzazione è quella di un elettrone, e il percorso non finisce dentro la camera. Con {formula} e la perdita nel piombo, una massa paragonabile a quella dell'elettrone: una particella positiva leggera, che nessuno ha mai visto."
   },
   "ch09.hypothesis.proton": {
     "explorer": "La sola particella conosciuta con una carica positiva elementare è il protone. Se la traccia è positiva, deve essere un protone.",
@@ -87,7 +87,7 @@
     "researcher": "Science, volume settantasei: la lettera di Anderson occupa circa una pagina, e subito sotto la sua firma, sulla stessa pagina, comincia una nota sulla fluorosi nelle vacche da latte."
   },
   "ch09.history.science": {
-    "explorer": "Nel settembre 1932 Anderson scrive su Science: sembrano esistere particelle positive leggere come l'elettrone.",
+    "explorer": "Nel settembre 1932 Anderson scrive su Science: sembrano esistere particelle positive con una massa paragonabile a quella dell'elettrone.",
     "enthusiast": "Science, settembre 1932: Anderson descrive la foto del {day} agosto. Leggerla come un elettrone che scende è insostenibile. È una particella positiva, con una massa paragonabile a quella dell'elettrone.",
     "researcher": "Il {published} settembre 1932 Science pubblica la lettera di Anderson sull'esistenza apparente di positivi facilmente deflessi. La foto del {day} agosto: letta come elettrone che scende, sarebbe completamente insostenibile, perché guadagnerebbe energia nel piombo. Resta una particella positiva con massa paragonabile a quella dell'elettrone."
   },
@@ -117,7 +117,7 @@
     "researcher": "A parità di raggio, un protone ha lo stesso impulso ma una velocità molto minore: poche centinaia di migliaia di volt e meno di mezzo centimetro di percorso in aria. La traccia visibile è di circa cinque centimetri, almeno dieci volte tanto, e ionizza poco. Non è un protone."
   },
   "ch09.wonder": {
-    "explorer": "La traccia sale, è positiva ed è leggera come un elettrone. Non è un protone. È una particella che nessuno aveva mai visto.",
+    "explorer": "La traccia sale, è positiva ed è molto più leggera di un protone, con una massa paragonabile a quella di un elettrone. È una particella che nessuno aveva mai visto.",
     "enthusiast": "La particella sale, e con quella curvatura è positiva. Percorre troppa strada per essere un protone. È un elettrone positivo, il primo pezzo di quella che oggi chiamiamo antimateria.",
     "researcher": "Verso del moto dal piombo, segno della carica dalla curvatura, massa dal percorso: positiva e leggera. Nel 1932 positivo voleva dire protone, e questa traccia rompe la regola. Oggi la leggiamo come la prima antiparticella: stessa massa dell'elettrone, carica opposta."
   },
