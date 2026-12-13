@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import {
   expectNoConsoleErrors,
@@ -6,6 +7,11 @@ import {
 import { screen, expectStage } from './helpers/game.js';
 
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
+
+function comingCount() {
+  const { chapters } = JSON.parse(readFileSync(new URL('../../data/chapters/index.json', import.meta.url), 'utf8'));
+  return chapters.filter((chapter) => chapter.coming === true).length;
+}
 
 async function boxOf(page, selector) {
   return page.locator(selector).evaluate((element) => {
@@ -21,11 +27,11 @@ async function sceneVisibility(page) {
 test('timeline: the home shows the chapter card with year, question and a new status', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
-  await expect(page.locator('.timeline-year')).toHaveText('1900');
+  await expect(page.locator('.timeline-year').first()).toHaveText('1900');
   await expect(page.locator('#chapter-entry')).toHaveAttribute('data-status', 'new');
-  await expect(page.locator('.timeline-question')).toBeVisible();
-  await expect(page.locator('.timeline-question')).not.toBeEmpty();
-  await expect(page.locator('.timeline-next')).toBeVisible();
+  await expect(page.locator('#chapter-entry .timeline-question')).toBeVisible();
+  await expect(page.locator('#chapter-entry .timeline-question')).not.toBeEmpty();
+  await expect(page.locator('.timeline-next')).toHaveCount(comingCount());
 
   const card = await boxOf(page, '#chapter-entry');
   const qubit = await boxOf(page, '#qubit-entry');
@@ -60,8 +66,8 @@ test('timeline: after a reload halfway the card resumes at the bench', async ({ 
   await page.waitForFunction(() => Boolean(window.__game));
   const card = page.locator('#chapter-entry');
   await expect(card).toHaveAttribute('data-status', 'resume');
-  await expect(page.locator('.timeline-status')).toContainText('2');
-  const steps = page.locator('.timeline-step');
+  await expect(page.locator('#chapter-entry .timeline-status')).toContainText('2');
+  const steps = page.locator('#chapter-entry .timeline-step');
   await expect(steps).toHaveCount(3);
   await expect(steps.nth(0)).toHaveClass(/\bdone\b/);
   await expect(steps.nth(1)).toHaveClass(/\bcurrent\b/);

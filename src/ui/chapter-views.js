@@ -1,10 +1,8 @@
 import { lawCurve } from '../chapters/ch01.js';
-import { evenGrid } from '../chapters/spectrum.js';
 import { moreButton } from './more.js';
 import { stepFor, clampToAxis, createAxisPredict } from './predict-axis.js';
-import { thumbChart, unknownThumb } from './thumbs.js';
-
-const THUMB_SAMPLES = 64;
+import { createEnergyPredict } from './ch02-predict.js';
+import { curveThumb, unknownThumb } from './thumbs.js';
 
 export function element(doc, tag, id, className) {
   const node = doc.createElement(tag);
@@ -79,18 +77,6 @@ export function ghostOf(chapter, prediction) {
   return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
 }
 
-function curveThumb(doc, t, chapter, hypothesis, points = []) {
-  const { experiment } = chapter;
-  const temperatures = experiment.temperatures;
-  const chart = thumbChart(doc, t, temperatures);
-  const grid = evenGrid(temperatures[0], temperatures.at(-1), THUMB_SAMPLES);
-  chart.setCurve(hypothesis.id, curveData(experiment, hypothesis.formula, grid), 'curve-hypothesis');
-  for (const point of points) {
-    chart.addPoint({ x: point.temperature, y: point.value, sigma: point.sigma });
-  }
-  return chart.element;
-}
-
 function hypothesisCard(context, hypothesis, points) {
   const { doc, t, chapter, tried, onTest } = context;
   const discarded = tried.includes(hypothesis.id);
@@ -125,7 +111,7 @@ function choiceButton(context, choice) {
   const hypothesis = hypothesisOf(chapter, choice.hypothesis);
   const thumb = hypothesis
     ? curveThumb(doc, t, chapter, hypothesis)
-    : unknownThumb(doc, t, chapter.experiment.temperatures);
+    : unknownThumb(doc, t, chapter);
   context.details.thumb(thumb, `choice:${choice.id}`);
   node.append(thumb);
   const label = element(doc, 'span');
@@ -177,11 +163,12 @@ export function predictView(context) {
   const { doc, t, chapter } = context;
   const depth = context.depth();
   if (stepFor(chapter.prediction.axis, depth) !== null) {
-    return createAxisPredict({ doc, t, chapter, depth, onPick: context.onPick }).element;
+    const build = typeof chapter.prediction.axis.wavelength === 'number' ? createEnergyPredict : createAxisPredict;
+    return build({ doc, t, chapter, depth, onPick: context.onPick }).element;
   }
   const view = element(doc, 'div');
   const prompt = element(doc, 'p');
-  prompt.textContent = t('chapter.predict');
+  prompt.textContent = t(chapter.prediction.prompt ?? 'chapter.predict');
   view.append(prompt, ...chapter.prediction.choices.map((choice) => choiceButton(context, choice)));
   return view;
 }

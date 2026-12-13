@@ -39,3 +39,20 @@ test('screenState returns a copy of tried', () => {
   result.tried.push('extra');
   assert.equal(tried.length, 1);
 });
+
+test('screenState takes the total from the chapter kind when none is passed', () => {
+  const result = screenState({
+    chapter: { id: 'ch01', engine: 'radiation', experiment: { temperatures: [1, 2, 3] } },
+    stage: 'read',
+    hypothesis: null,
+    prediction: null,
+    tried: [],
+    run: { state: () => ({ points: 0, paused: false, measured: [], verdict: null }) },
+    explore: { state: () => ({}) },
+    bench: { state: () => ({}) },
+    aid: { state: () => ({}) },
+    notes: { state: () => ({}) },
+    idle: { state: () => false },
+  });
+  assert.equal(result.total, 3);
+});

@@ -47,3 +47,15 @@ test('createChart defaults its width to CHART_WIDTH', () => {
   const chart = createChart({ doc: fakeDocument(), x: [0, 1], y: [0, 1], height: 120 });
   assert.equal(chart.element.attributes.viewBox, `0 0 ${CHART_WIDTH} 120`);
 });
+
+test('createChart widens the right margin so a tick label on the right edge is not cut (#42)', () => {
+  const ticks = { x: [{ value: 400, label: '400' }, { value: 1200, label: '1,200' }], y: [] };
+  const chart = createChart({ doc: fakeDocument(), x: [400, 1200], y: [0, 1], width: 320, height: 120, ticks });
+  assert.deepEqual(clipRect(chart.element), { x: 48, y: 24, width: 254.5, height: 52 });
+});
+
+test('createChart keeps the right margin when the edge tick label is short', () => {
+  const ticks = { x: [{ value: 0, label: '0' }, { value: 5, label: '5' }], y: [] };
+  const chart = createChart({ doc: fakeDocument(), x: [0, 5], y: [0, 1], width: 320, height: 120, ticks });
+  assert.deepEqual(clipRect(chart.element), { x: 48, y: 24, width: 264, height: 52 });
+});

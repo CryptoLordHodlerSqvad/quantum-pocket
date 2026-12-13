@@ -1,6 +1,6 @@
 import { element, button } from './chapter-views.js';
 import { aidLevel } from '../game/aid-ladder.js';
-import { measurePoints } from '../chapters/ch01.js';
+import { kindOf } from '../chapters/kinds.js';
 
 export function createAid({ doc, t, chapter, tried, seed, refresh }) {
   let asked = false;
@@ -28,9 +28,13 @@ export function createAid({ doc, t, chapter, tried, seed, refresh }) {
     words.textContent = t(`${chapter.id}.ladder.ask`);
     const by = element(doc, 'p', null, 'chapter-source');
     by.textContent = t(`${chapter.id}.ladder.askBy`);
-    const told = element(doc, 'p', null, 'chapter-source');
-    told.textContent = t('chapter.told');
-    node.append(words, by, told);
+    const parts = [words, by];
+    if (chapter.ladder?.grade !== 'documented') {
+      const told = element(doc, 'p', null, 'chapter-source');
+      told.textContent = t('chapter.told');
+      parts.push(told);
+    }
+    node.append(...parts);
     return node;
   }
 
@@ -84,7 +88,7 @@ export function createAid({ doc, t, chapter, tried, seed, refresh }) {
       return { level: aidLevel(tried), asked, shown };
     },
     points() {
-      return shown ? measurePoints(chapter.experiment, seed) : [];
+      return shown ? kindOf(chapter).points(chapter, seed) : [];
     },
     view() {
       const level = aidLevel(tried);

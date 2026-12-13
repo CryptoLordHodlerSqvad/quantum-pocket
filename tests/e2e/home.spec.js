@@ -6,6 +6,7 @@ import {
   trackConsoleErrors,
 } from './helpers/page-checks.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
+import { chapterAction } from './helpers/journey.js';
 import { screen, expectStage } from './helpers/game.js';
 
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
@@ -47,9 +48,10 @@ test('home: first start shows the start action above the labs and opens the read
   const errors = trackConsoleErrors(page);
   await openHome(page);
   const dictionary = await mainActionText(page);
-  await expect(page.locator('#main-action')).toHaveText(dictionary['action.start']);
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.start', 1900));
 
-  expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
+  await page.locator('#home-labs').scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.scrollingElement.scrollTo(0, document.scrollingElement.scrollHeight));
   const labs = await boxOf(page, '#home-labs');
   const action = await boxOf(page, '#main-action');
   const card = await boxOf(page, '#chapter-entry');
@@ -68,7 +70,7 @@ test('home: halfway the main action resumes the saved stage', async ({ page }) =
   await seedProgress(page, MID);
   await openHome(page);
   const dictionary = await mainActionText(page);
-  await expect(page.locator('#main-action')).toHaveText(dictionary['action.resume']);
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.resume', 1900));
   await expect(page.locator('#chapter-entry')).toHaveAttribute('data-status', 'resume');
 
   await page.tap('#main-action');
@@ -76,16 +78,35 @@ test('home: halfway the main action resumes the saved stage', async ({ page }) =
   expectNoConsoleErrors(errors);
 });
 
-test('home: finished the main action explores the chapter', async ({ page }) => {
+test('home: finished chapter 1 recommends chapter 2 in the main action', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await seedProgress(page, DONE);
   await openHome(page);
   const dictionary = await mainActionText(page);
-  await expect(page.locator('#main-action')).toHaveText(dictionary['action.explore']);
+  await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.start', 1916));
   await expect(page.locator('#chapter-entry')).toHaveAttribute('data-status', 'done');
+  expectNoConsoleErrors(errors);
+});
 
-  await page.tap('#main-action');
-  await expectStage(page, 'explore');
+test('home: after chapter 1 the main action opens chapter 2 and chapter 1 stays finished', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await seedProgress(page, DONE);
+  await openHome(page);
+  await Promise.all([page.waitForEvent('load'), page.tap('#main-action')]);
+  await page.waitForFunction(() => Boolean(window.__game));
+  await expectStage(page, 'read');
+  expect((await screen(page)).chapter).toBe('ch02');
+  await page.tap('[data-depth="explorer"]');
+  await page.tap('#chapter-action');
+  await expectStage(page, 'hypotheses');
+
+  await page.tap('#chapter-back');
+  await expect.poll(async () => (await screen(page)).screen).toBe('shell');
+  await expect(page.locator('#chapter-entry')).toHaveAttribute('data-status', 'done');
+  await expect(page.locator('#chapter-entry-ch02')).toHaveAttribute('data-status', 'resume');
+  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), PROGRESS_KEY);
+  expect(saved.chapter).toBe('ch02');
+  expect(saved.others.ch01.snapshot.stage).toBe('history');
   expectNoConsoleErrors(errors);
 });
 

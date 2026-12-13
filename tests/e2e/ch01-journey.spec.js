@@ -3,6 +3,7 @@ import { DEPTHS } from '../../src/i18n/t.js';
 import { assembleBench } from './helpers/bench.js';
 import { advance } from './helpers/explore.js';
 import {
+  chapterAction,
   chapterTexts,
   exportProgress,
   expectedGapInPage,
@@ -55,7 +56,7 @@ for (const depth of DEPTHS) {
 
     await page.reload();
     await waitForGame(page);
-    await expect(page.locator('#main-action')).toHaveText(ui['action.resume']);
+    await expect(page.locator('#main-action')).toHaveText(chapterAction(ui, 'action.resume', 1900));
     await page.tap('#main-action');
     await expectStage(page, 'hypotheses');
     await expect(page.locator('.chapter-card[data-hypothesis="wien"]')).toHaveClass(/discarded/);

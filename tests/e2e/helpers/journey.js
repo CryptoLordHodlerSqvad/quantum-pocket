@@ -17,6 +17,10 @@ export function uiTexts(lang) {
   return readJson('ui', lang);
 }
 
+export function chapterAction(dictionary, key, year) {
+  return dictionary['action.chapter'].replace('{action}', dictionary[key]).replace('{year}', String(year));
+}
+
 export async function waitForGame(page) {
   await page.waitForFunction(() => Boolean(window.__game));
 }

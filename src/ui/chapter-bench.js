@@ -7,6 +7,7 @@ import { markSlot, markIdle, railView, drawerView } from './bench-parts.js';
 
 export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = null }) {
   const { instruments } = chapter;
+  const places = railSlots(instruments);
   const root = element(doc, 'div', null, 'chapter-bench');
   let bench = {};
   let selected = null;
@@ -22,7 +23,8 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     ? createBenchStage({
         doc,
         ...stage3d,
-        places: railSlots(instruments),
+        engine: chapter.engine,
+        places,
         onPick: (slot) => tapSlot(slot),
         viewLabels: { group: t('bench.view'), left: t('bench.turnLeft'), right: t('bench.turnRight'), out: t('bench.zoomOut'), in: t('bench.zoomIn'), reset: t('bench.resetView') },
       })
@@ -32,7 +34,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   const byId = (id) => instruments.find((item) => item.id === id);
   const nameOf = (item) => t(item.key);
   const slotName = (slot) => t(`bench.slot.${slot}`);
-  const currentHint = () => hintOf({ ready: isReady(bench), selected, note });
+  const currentHint = () => hintOf({ ready: isReady(bench, places), selected, note });
   const hintText = () => {
     const { key, params } = currentHint();
     return t(key, { params });
@@ -60,7 +62,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   }
 
   function idleSlot(slot) {
-    return !isReady(bench) && openPlaces(bench, instruments, byId(selected)).includes(slot);
+    return !isReady(bench, places) && openPlaces(bench, instruments, byId(selected)).includes(slot);
   }
 
   function update() {
@@ -148,7 +150,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       return root;
     },
     ready() {
-      return isReady(bench);
+      return isReady(bench, places);
     },
     leave() {
       detachDrag?.();
@@ -161,7 +163,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       markIdle(root, on, idleSlot);
     },
     state() {
-      return { slots: { ...bench }, selected, ready: isReady(bench), hint: currentHint().key, scene: stage ? stage.state() : null, idle };
+      return { slots: { ...bench }, selected, ready: isReady(bench, places), hint: currentHint().key, scene: stage ? stage.state() : null, idle };
     },
     snapshot() {
       return { bench: { ...bench } };
