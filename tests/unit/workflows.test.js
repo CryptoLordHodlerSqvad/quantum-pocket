@@ -94,7 +94,7 @@ test('deploy publishes dev pushes and release tags', () => {
 });
 
 test('deploy runs the full check, the build and the smoke tests', () => {
-  assert.ok(deploy.includes('bash scripts/check.sh --full'));
+  assert.ok(deploy.includes('uses: ./.github/workflows/check.yml'));
   assert.ok(deploy.includes('node scripts/build.mjs dist'));
   assert.ok(deploy.includes('scripts/smoke-deployed.sh'));
 });
@@ -109,7 +109,7 @@ test('deploy grants Pages rights only to the deploy job', () => {
 });
 
 test('every action in deploy is pinned to a full commit SHA', () => {
-  const uses = deploy.split('\n').filter((line) => line.includes('uses:'));
+  const uses = deploy.split('\n').filter((line) => line.includes('uses:') && !line.includes('uses: ./'));
   assert.ok(uses.length > 0);
   for (const line of uses) {
     assert.match(line, /@[0-9a-f]{40}\b/);

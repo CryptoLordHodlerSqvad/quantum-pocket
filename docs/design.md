@@ -552,6 +552,10 @@ the Plate style, dark in both themes (#361, #364).
   bench light up.
 - **Place**: drag to the slot (it snaps when within 40 px) **or** tap on the lit slot. Tap on a placed instrument:
   it lifts again; dragged off the bench it returns to the drawer.
+- **Wrong place**: a tap or a drop on a place that does not fit the instrument in hand leaves it in hand and shows
+  one short line with its place ("Its place: Detector.", `bench.itsPlace`), never an error tone (#396); the
+  slide-away is #213. The "First tap" line of a place tapped empty-handed goes away as soon as an instrument is
+  picked.
 - **Rotate an instrument**: only the degrees of freedom that matter. Around the selected instrument a ring with a
   handle appears: one finger drags the handle along the ring. Audible and visible steps on sensible values (every
   15°, or the values of the time: Geiger and Marsden's detector at fixed angles). Alternative: ‹ › buttons under
