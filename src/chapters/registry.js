@@ -41,6 +41,15 @@ export async function loadRegistry(fetchFn = fetch) {
   return Promise.all(readRegistry(index).map((entry) => loadEntry(entry, fetchFn)));
 }
 
+export function forwardOf(registry, id) {
+  const index = registry.findIndex((entry) => entry.id === id);
+  const next = registry[index + 1];
+  if (index === -1) return Object.freeze({ kind: 'coming' });
+  if (!next) return Object.freeze({ kind: 'end' });
+  if (next.coming) return Object.freeze({ kind: 'coming' });
+  return Object.freeze({ kind: 'open', id: next.id });
+}
+
 export function mergeDictionaries(ui, registry) {
   const playable = registry.filter((entry) => !entry.coming);
   return Object.fromEntries(
