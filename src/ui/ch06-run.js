@@ -1,5 +1,6 @@
 import { photonTimes, VERDICT_MS } from '../chapters/ch04.js';
-import { judge, peakOf, points } from '../chapters/ch06.js';
+import { answer, judge, peakOf, points } from '../chapters/ch06.js';
+import { outcomeOf } from '../chapters/outcome.js';
 import { createFrameLoop } from './chapter-clock.js';
 import { roundTo } from './chapter-views.js';
 import { formatTimes } from './predict-axis.js';
@@ -129,7 +130,18 @@ export function createScanRun({ doc, t, chapter, seed, isVisible, onDone, depth,
 
   function finish() {
     const { holds, worst } = judge(chapter, run.readings, run.chosen.formula);
-    run.verdict = { holds, peak: worst.peak, shift: worst.shift, lambda0: worst.lambda0 };
+    run.verdict = {
+      holds,
+      peak: worst.peak,
+      shift: worst.shift,
+      lambda0: worst.lambda0,
+      outcome: outcomeOf({
+        chapter,
+        ghost: run.ghost,
+        answer: answer(chapter, run.readings),
+        holdsFor: (h) => judge(chapter, run.readings, h.formula).holds,
+      }),
+    };
     run.peak = worst.peak;
     if (holds) setTimeout(() => sound.chime(), CHIME_DELAY);
     else sound.thud();

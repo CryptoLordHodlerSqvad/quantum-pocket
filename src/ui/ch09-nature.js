@@ -127,16 +127,17 @@ export function gapText(t, lang, chosen, verdict) {
 export function verdictView({ doc, t, chapter, chamber, chosen, ghost, verdict, depth }) {
   const lang = doc.documentElement.lang;
   const view = element(doc, 'div');
-  const outcome = verdict.holds
-    ? holdsParts({ doc, t, chapter, depth })
-    : gapParts({ doc, t, chapter, chosen, gap: gapText(t, lang, chosen, verdict) });
+  const outcome = verdict.outcome;
+  const parts = verdict.holds
+    ? holdsParts({ doc, t, chapter, depth, outcome })
+    : gapParts({ doc, t, chapter, chosen, gap: gapText(t, lang, chosen, verdict), outcome });
   view.append(
     chamber.element,
     note(doc, t),
     readingsList(doc, t, measurements(chapter)),
     ...legends({ doc, t, chosen, ghost }),
     momentaLine(doc, t, verdict),
-    ...outcome,
+    ...parts,
   );
   return view;
 }

@@ -147,10 +147,10 @@ export function natureView({ doc, t, chapter, chart, chosen, ghost, voltage, cou
 function verdictParts({ doc, t, chapter, chosen, verdict, depth, picker }) {
   if (!verdict.holds) {
     const gap = t('ch07.gap', { params: { moved: verdict.moved } });
-    return gapParts({ doc, t, chapter, chosen, gap });
+    return gapParts({ doc, t, chapter, chosen, gap, outcome: verdict.outcome });
   }
-  const [stamp, wonder, more] = holdsParts({ doc, t, chapter, depth });
-  return picker ? [stamp, picker, wonder, more] : [stamp, wonder, more];
+  const parts = holdsParts({ doc, t, chapter, depth, outcome: verdict.outcome });
+  return picker ? [...parts.slice(0, -2), picker, ...parts.slice(-2)] : parts;
 }
 
 export function verdictView({

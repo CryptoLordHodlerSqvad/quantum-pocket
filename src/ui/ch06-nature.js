@@ -4,6 +4,7 @@ import { kindOf } from '../chapters/kinds.js';
 import { RANGE_TOP, curve } from '../chapters/ch06.js';
 import { formatNumber } from '../i18n/format.js';
 import { moreButton } from './more.js';
+import { outcomeLine } from './outcome-line.js';
 import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
@@ -135,12 +136,14 @@ function gapParts({ doc, t, chapter, chosen, verdict }) {
 
 export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth, decimals, picker = null }) {
   const view = element(doc, 'div');
+  const line = outcomeLine({ doc, t, chapter, outcome: verdict.outcome });
   view.append(chart.element, ...legends({ doc, t, chosen, ghost, decimals }));
   if (verdict.holds) {
     const [stamp, ...rest] = holdsParts({ doc, t, chapter, depth });
-    view.append(stamp, ...(picker ? [picker] : []), ...rest);
+    view.append(stamp, ...(line ? [line] : []), ...(picker ? [picker] : []), ...rest);
   } else {
-    view.append(...gapParts({ doc, t, chapter, chosen, verdict }));
+    const [stamp, ...rest] = gapParts({ doc, t, chapter, chosen, verdict });
+    view.append(stamp, ...(line ? [line] : []), ...rest);
   }
   return view;
 }

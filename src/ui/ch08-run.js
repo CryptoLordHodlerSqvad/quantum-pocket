@@ -1,5 +1,6 @@
 import { photonTimes, VERDICT_MS } from '../chapters/ch04.js';
-import { judge, measure, stack } from '../chapters/ch08.js';
+import { answer, judge, measure, stack } from '../chapters/ch08.js';
+import { outcomeOf } from '../chapters/outcome.js';
 import { createFrameLoop } from './chapter-clock.js';
 import { roundTo } from './chapter-views.js';
 import { formatTimes } from './predict-axis.js';
@@ -112,7 +113,16 @@ export function createOrbitalRun({ doc, t, chapter, seed, isVisible, onDone, dep
 
   function finish() {
     const { holds, worst } = judge(chapter, run.radii, run.chosen.formula);
-    run.verdict = { holds, ...worst };
+    run.verdict = {
+      holds,
+      ...worst,
+      outcome: outcomeOf({
+        chapter,
+        ghost: run.ghost,
+        answer: answer(chapter, run.radii),
+        holdsFor: (h) => judge(chapter, run.radii, h.formula).holds,
+      }),
+    };
     if (holds) setTimeout(() => sound.chime(), CHIME_DELAY);
     else sound.thud();
     onDone(run.verdict);
