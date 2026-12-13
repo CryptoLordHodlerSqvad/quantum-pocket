@@ -254,7 +254,8 @@ Prediction form chapter by chapter. All **[physics]**.
   left, the block, the dashed half circle, ticks at 45°, 90°, 135°, the detector arm at the angle) and the readout
   from the engine, "90°: shift 2.43 pm, scattered line at 73.23 pm". Below: the challenge strip; a "Target" group of
   five 48 px buttons in rows of three (graphite, aluminium, copper, silver, lead; Z from the data; `aria-pressed`;
-  start graphite); − slider + for the detector angle, 0-180°, step 15, start 90. Below the fold: the explanation and
+  start graphite); − slider + for the detector angle, 0-180°, step 15, start 45 (at 90° a challenge would be done before any
+  move). Below the fold: the explanation and
   the challenge list. Challenges: `shiftEqualsComptonWavelength` done when the engine's shift equals its Compton
   wavelength (90°); `shiftRatio` when the shift is twice the shift at 90° (180°); `unshiftedDominates` when, at 90°,
   the unshifted weight is above one half (copper 0.67, silver 0.82, lead 0.92; graphite 0.12, aluminium 0.33). The

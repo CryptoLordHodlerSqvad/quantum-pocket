@@ -310,7 +310,7 @@
       }
     ],
     "angle": {
-      "start": 90,
+      "start": 45,
       "min": 0,
       "max": 180,
       "step": 15,
@@ -322,7 +322,7 @@
     },
     "source": "Compton, Phys. Rev. 21, 502 (1923); Clark & Duane, Proc. Natl. Acad. Sci. 9, 413-424 (1923)",
     "grade": "documented",
-    "note": "the target list is a game choice; the shifted peak does not depend on the target (h/mc), the weight of the unshifted line grows with Z: today's physics, Compton's theory is for light elements (p. 502), Clark & Duane saw almost no shifted line with heavy radiators (OCR)",
+    "note": "the target list is a game choice; the shifted peak does not depend on the target (h/mc), the weight of the unshifted line grows with Z: today's physics, Compton's theory is for light elements (p. 502), Clark & Duane saw almost no shifted line with heavy radiators (OCR). Explore starts at 45 deg, so that no challenge is done before the player turns the detector (lead, 13/12/2026)",
     "challenges": [
       {
         "id": "right-angle",
