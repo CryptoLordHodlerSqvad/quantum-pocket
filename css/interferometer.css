@@ -9,3 +9,11 @@
 #ch11-traces li::before { content: ''; display: inline-block; width: 24px; margin-right: 6px; vertical-align: middle; border-top: 2px solid var(--text); }
 #ch11-traces li.ch11-trace-2::before { border-top-style: dotted; }
 #ch11-estimate { margin: 4px 0; font-variant-numeric: tabular-nums; }
+#ch11-electrons { margin: 12px 0; }
+#ch11-electrons-prompt { margin: 0 0 4px; font-weight: 600; }
+#ch11-frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(7em, 1fr)); gap: 8px; margin: 8px 0; }
+.ch11-frame { min-height: 48px; min-width: 48px; }
+.ch11-frame[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ch11-screen { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+.ch11-screen-bg { fill: var(--bg); stroke: var(--text-2); stroke-width: 1; }
+.ch11-dots { fill: none; stroke: var(--text); stroke-width: 1.2; stroke-linecap: round; }
