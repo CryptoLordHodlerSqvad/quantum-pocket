@@ -68,6 +68,16 @@ export function points(chapter, seed) {
   );
 }
 
+export function answer(chapter, measured) {
+  const { wavelength } = chapter.prediction.axis;
+  const light = chapter.experiment.lights.reduce((a, b) =>
+    Math.abs(b.wavelength - wavelength) < Math.abs(a.wavelength - wavelength) ? b : a,
+  );
+  const point = measured.find((p) => p.id === light.id);
+  if (!point || point.energy === null) return null;
+  return { value: point.energy, error: null, params: {} };
+}
+
 export function curve(chapter, formula) {
   if (formula !== 'einstein') return [];
   const workFunction = sampleWorkFunction(chapter);

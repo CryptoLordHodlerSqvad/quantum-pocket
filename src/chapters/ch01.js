@@ -50,7 +50,7 @@ export function lawCurve(lawName, experiment, temperatures) {
 
 export function answer(chapter, points) {
   const { temperature } = chapter.prediction.axis;
-  const point = points.find((p) => p.temperature === temperature);
+  const point = points.find((p) => Math.abs(p.temperature - temperature) < 1e-6);
   if (!point) return null;
   return {
     value: point.value,

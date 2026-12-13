@@ -48,6 +48,13 @@ function fitsDeBroglie(chapter, peaks) {
   });
 }
 
+export function answer(chapter, measured) {
+  const { voltage } = chapter.prediction.axis.params;
+  const peak = scanPeaks(chapter, measured).find((p) => p.voltage === voltage);
+  if (!peak) return null;
+  return { value: peak.x, error: null, params: { voltage } };
+}
+
 export function judge(chapter, measured, formula) {
   const peaks = scanPeaks(chapter, measured);
   const xs = peaks.map((p) => p.x);

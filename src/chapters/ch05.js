@@ -28,6 +28,11 @@ export function separationMm(chapter) {
   );
 }
 
+export function answer(chapter, measured) {
+  if (measured.length === 0) return null;
+  return { value: separationMm(chapter), error: null, params: {} };
+}
+
 export function halfLength(chapter) {
   return chapter.experiment.traceLengthMm / 2;
 }
