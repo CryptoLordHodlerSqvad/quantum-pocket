@@ -350,6 +350,11 @@
       "max": 7.7,
       "step": 0.1
     },
+    "reference": {
+      "metal": "gold",
+      "angle": 15,
+      "note": "the explore readout is a multiple of the flashes of gold at this angle with alphas at the start energy; 15 deg is the first angle of Table II (lead, 13/12/2026)"
+    },
     "angle": {
       "start": 45,
       "values": [
