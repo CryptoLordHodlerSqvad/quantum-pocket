@@ -167,9 +167,10 @@ Prediction form chapter by chapter. All **[physics]**.
   degrees, from 69 to 77 pm") and at the last ("Highest reading at 73.2 pm"), never per reading. Judge: a hypothesis
   holds when the highest reading falls within 0.5 pm of its line (λ0 for Thomson, λ′ for Compton). Gap text: the
   peak, its distance from λ0, and λ0.
-- Chapter 6, moment of wonder (#49): when Compton holds, under the wonder text the unshifted line in one paragraph
-  (`ch06.unshifted`, today's view), then "Turn the detector to another angle." and three 48 px buttons 45°, 90°,
-  135° (`experiment.angles`, the November 1923 angles; `aria-pressed`, 90° at first). A tap redraws the chart at once
+- Chapter 6, moment of wonder (#49): when Compton holds, right under the stamp (so the chart stays in sight on a
+  phone) "Turn the detector to another angle." and three 48 px buttons 45°, 90°, 135° (`experiment.angles`, the
+  November 1923 angles; `aria-pressed`, 90° at first; two per row when large text needs it); then the wonder text and
+  the unshifted line in one paragraph (`ch06.unshifted`, today's view). A tap redraws the chart at once
   with the 41 readings of that angle (same seed, no animation) and Compton's line at the new λ′, and one line from
   the engine reads "135°: shift 4.14 pm, scattered line at 74.94 pm"; one polite live line says the highest reading.
 - Outcome:
@@ -250,10 +251,10 @@ Prediction form chapter by chapter. All **[physics]**.
 
 - Chapter 6 (#49, lead 13/12/2026, essential version): 2D, no 3D scene. The box holds the spectrum chart (69-77 pm):
   the engine's two lines at the chosen angle and target, each of σ 0.3 pm, heights the weights, on the background,
-  no noise, redrawn only on a change. Under the box one row: a small top-view dial (decorative: the beam from the
+  no noise, redrawn only on a change; the box is as tall as the chart. Under the box one row: a small top-view dial (decorative: the beam from the
   left, the block, the dashed half circle, ticks at 45°, 90°, 135°, the detector arm at the angle) and the readout
   from the engine, "90°: shift 2.43 pm, scattered line at 73.23 pm". Below: the challenge strip; a "Target" group of
-  five 48 px buttons in rows of three (graphite, aluminium, copper, silver, lead; Z from the data; `aria-pressed`;
+  five 48 px buttons in rows of three, one per row with large text (graphite, aluminium, copper, silver, lead; Z from the data; `aria-pressed`;
   start graphite); − slider + for the detector angle, 0-180°, step 15, start 45 (at 90° a challenge would be done before any
   move). Below the fold: the explanation and
   the challenge list. Challenges: `shiftEqualsComptonWavelength` done when the engine's shift equals its Compton
