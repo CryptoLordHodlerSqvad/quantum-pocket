@@ -189,5 +189,30 @@
     "explorer": "Flashes on the screen: {value} times those of gold at fifteen degrees with the fastest alphas.",
     "enthusiast": "Flashes per unit of screen: {value} times those of gold at fifteen degrees with alphas of {reference} MeV.",
     "researcher": "Scintillations per unit solid angle: {value} times those of gold at fifteen degrees and {reference} MeV, from Rutherford's formula with as many atoms per square centimetre as the gold foil."
+  },
+  "ch03.characters.geiger.name": "Hans Geiger",
+  "ch03.characters.geiger.portrait": "Ink sketch of Hans Geiger",
+  "ch03.characters.line": {
+    "explorer": "In 1909 I asked Rutherford for a small research for young Marsden: his answer is below. Now we test two ideas of the atom. Either way, few flashes will reach large angles. How do we count them?",
+    "enthusiast": "In 1909 I asked Rutherford whether young Marsden could begin a small research: his answer is below. Now we have two ideas of the atom to test. Whichever is right, few flashes will reach the large angles. How do we count them well?",
+    "researcher": "In 1909 I asked Rutherford whether Marsden, whom I was training in radioactive methods, should begin a small research: his answer is below. Now we test two models of the atom on thin metal foils. Under either model the scintillations at large angles are few. How do we count them reliably?"
+  },
+  "ch03.characters.quote": {
+    "explorer": "«Why not let him see if any α particles can be scattered through a large angle?»",
+    "enthusiast": "«Why not let him see if any α particles can be scattered through a large angle?»",
+    "researcher": "«Why not let him see if any α particles can be scattered through a large angle?»"
+  },
+  "ch03.characters.quoteBy": "Rutherford, recalling it in a 1936 lecture (published 1938)",
+  "ch03.characters.answer.longer": "Count for longer",
+  "ch03.characters.answer.source": "A stronger source",
+  "ch03.characters.reply.longer": {
+    "explorer": "Patience helps, but the eye has limits: below about {low} or above {high} flashes a minute we cannot count for certain. So we pick the source and the angle to stay in that range.",
+    "enthusiast": "Patience helps, but the eye has limits: fewer than about {low} or more than {high} flashes a minute cannot be counted with certainty. So we choose the source and the angle to stay in that range.",
+    "researcher": "Counting longer helps the statistics, but the eye sets a range: more than {high} scintillations a minute, or fewer than about {low}, cannot be counted with certainty. Source strength and angle have to be chosen to stay inside it."
+  },
+  "ch03.characters.reply.source": {
+    "explorer": "Yes: the effect is tiny, so we need a very intense, narrow source. And the alphas must fly in a vacuum, or the air absorbs and deflects them.",
+    "enthusiast": "Right, that is the main difficulty: for so small an effect the source must be very intense and narrow. And the alphas must travel in an evacuated chamber, or the air absorbs and scatters them.",
+    "researcher": "That is the main difficulty: owing to the smallness of the effect, the source must be very intense and narrow. And the path of the alphas must be in an evacuated chamber, to avoid absorption and scattering by the air."
   }
 }

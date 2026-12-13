@@ -189,5 +189,30 @@
     "explorer": "Lampi sullo schermo: {value} volte quelli dell'oro a quindici gradi con le alfa più veloci.",
     "enthusiast": "Lampi per unità di schermo: {value} volte quelli dell'oro a quindici gradi con alfa da {reference} MeV.",
     "researcher": "Scintillazioni per unità di angolo solido: {value} volte quelle dell'oro a quindici gradi e {reference} MeV, dalla formula di Rutherford con tanti atomi per centimetro quadrato quanti nella lamina d'oro."
+  },
+  "ch03.characters.geiger.name": "Hans Geiger",
+  "ch03.characters.geiger.portrait": "Schizzo a china di Hans Geiger",
+  "ch03.characters.line": {
+    "explorer": "Nel 1909 chiesi a Rutherford una piccola ricerca per il giovane Marsden: la sua risposta è qui sotto. Ora mettiamo alla prova due idee dell'atomo. In ogni caso, pochi lampi arriveranno ad angoli grandi. Come li contiamo?",
+    "enthusiast": "Nel 1909 chiesi a Rutherford se il giovane Marsden potesse cominciare una piccola ricerca: la sua risposta è qui sotto. Ora abbiamo due idee dell'atomo da mettere alla prova. Qualunque sia giusta, pochi lampi arriveranno agli angoli grandi. Come li contiamo bene?",
+    "researcher": "Nel 1909 chiesi a Rutherford se Marsden, che stavo addestrando ai metodi radioattivi, dovesse cominciare una piccola ricerca: la sua risposta è qui sotto. Ora mettiamo alla prova due modelli dell'atomo su lamine metalliche sottili. Con entrambi i modelli le scintillazioni ad angoli grandi sono poche. Come le contiamo in modo affidabile?"
+  },
+  "ch03.characters.quote": {
+    "explorer": "«Perché non fargli vedere se qualche particella α può essere deviata di un angolo grande?»",
+    "enthusiast": "«Perché non fargli vedere se qualche particella α può essere deviata di un angolo grande?»",
+    "researcher": "«Perché non fargli vedere se qualche particella α può essere deviata di un angolo grande?»"
+  },
+  "ch03.characters.quoteBy": "Rutherford, ricordandolo in una lezione del 1936 (pubblicata nel 1938). Traduzione",
+  "ch03.characters.answer.longer": "Contiamo più a lungo",
+  "ch03.characters.answer.source": "Una sorgente più forte",
+  "ch03.characters.reply.longer": {
+    "explorer": "La pazienza aiuta, ma l'occhio ha dei limiti: sotto circa {low} o sopra {high} lampi al minuto non contiamo con certezza. Così scegliamo sorgente e angolo per restare in quell'intervallo.",
+    "enthusiast": "La pazienza aiuta, ma l'occhio ha dei limiti: meno di circa {low} o più di {high} lampi al minuto non si contano con certezza. Così scegliamo la sorgente e l'angolo per restare in quell'intervallo.",
+    "researcher": "Contare più a lungo aiuta la statistica, ma l'occhio impone un intervallo: più di {high} scintillazioni al minuto, o meno di circa {low}, non si contano con certezza. Intensità della sorgente e angolo vanno scelti per restarci dentro."
+  },
+  "ch03.characters.reply.source": {
+    "explorer": "Sì: l'effetto è piccolissimo, serve una sorgente molto intensa e stretta. E le alfa devono volare nel vuoto, altrimenti l'aria le assorbe e le devia.",
+    "enthusiast": "Giusto, è la difficoltà principale: per un effetto così piccolo la sorgente deve essere molto intensa e stretta. E le alfa devono viaggiare in una camera vuota, altrimenti l'aria le assorbe e le diffonde.",
+    "researcher": "È la difficoltà principale: per la piccolezza dell'effetto, la sorgente deve essere molto intensa e stretta. E il cammino delle alfa deve stare in una camera vuota, per evitare l'assorbimento e la diffusione dell'aria."
   }
 }

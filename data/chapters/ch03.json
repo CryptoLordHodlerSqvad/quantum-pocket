@@ -454,5 +454,52 @@
       "grade": "documented",
       "note": "eq. 5 p. 674, b = 2NeE/mu², where E is the alpha's charge (2e), Ne the central charge, m and u the alpha's mass and speed: b = zZe²/(kinetic energy), the experiment's collisionDiameter (head-on closest approach, cm); phi is the deflexion angle (today θ)"
     }
-  ]
+  ],
+  "characters": {
+    "screen": "hypotheses",
+    "speaker": "geiger",
+    "name": "ch03.characters.geiger.name",
+    "portrait": "ch03.characters.geiger.portrait",
+    "line": {
+      "key": "ch03.characters.line",
+      "register": "reconstructed",
+      "source": "Rutherford, in Needham & Pagel (eds.), Background to Modern Science, 68 (1938); Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+      "note": "Geiger asking for a research for Marsden, whom he was training in radioactive methods, is Rutherford's recollection, p. 68; that counts at large angles are few under either model follows from both formulas of this chapter. Tone reconstructed (lead, 13/12/2026)"
+    },
+    "quote": {
+      "key": "ch03.characters.quote",
+      "by": "ch03.characters.quoteBy",
+      "register": "quoted",
+      "year": 1936,
+      "source": "Rutherford, in Needham & Pagel (eds.), Background to Modern Science, 68 (1938)",
+      "grade": "told",
+      "note": "Rutherford's answer to Geiger, Cambridge lecture of 1936, written up by J. A. Ratcliffe and published in 1938; same words as ch03.anecdote.youngMarsden"
+    },
+    "answers": [
+      {
+        "id": "longer",
+        "key": "ch03.characters.answer.longer",
+        "reply": {
+          "key": "ch03.characters.reply.longer",
+          "params": {
+            "low": 5,
+            "high": 90
+          },
+          "register": "reconstructed",
+          "source": "Geiger & Marsden, Phil. Mag. 25, 608 (1913)",
+          "note": "5 to 90 scintillations per minute, as in ch03.anecdote.counting"
+        }
+      },
+      {
+        "id": "source",
+        "key": "ch03.characters.answer.source",
+        "reply": {
+          "key": "ch03.characters.reply.source",
+          "register": "reconstructed",
+          "source": "Geiger & Marsden, Phil. Mag. 25, 604 (1913)",
+          "note": "the opening of the paper, as in ch03.ladder.ask"
+        }
+      }
+    ]
+  }
 }

@@ -174,5 +174,9 @@
   "progress.replace": "Replace",
   "progress.invalid": "This file is not a game save. Nothing has changed.",
   "progress.newer": "This file comes from a newer version. Update the game.",
-  "progress.failed": "Saving does not work on this phone. Nothing has changed."
+  "progress.failed": "Saving does not work on this phone. Nothing has changed.",
+  "characters.legend": "Dashed border: a reconstructed line. Solid border: real words, with their source.",
+  "characters.reconstructed": "Reconstructed line",
+  "characters.quoted": "Real words",
+  "action.changeAnswer": "Change answer"
 }

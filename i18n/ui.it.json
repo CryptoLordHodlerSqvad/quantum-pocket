@@ -174,5 +174,9 @@
   "progress.replace": "Sostituisci",
   "progress.invalid": "Questo file non è un salvataggio del gioco. Non è cambiato niente.",
   "progress.newer": "Il file viene da una versione più nuova. Aggiorna il gioco.",
-  "progress.failed": "Non riesco a salvare su questo telefono. Non è cambiato niente."
+  "progress.failed": "Non riesco a salvare su questo telefono. Non è cambiato niente.",
+  "characters.legend": "Bordo tratteggiato: battuta ricostruita. Bordo continuo: parole vere, con la fonte.",
+  "characters.reconstructed": "Battuta ricostruita",
+  "characters.quoted": "Parole vere",
+  "action.changeAnswer": "Cambia risposta"
 }
