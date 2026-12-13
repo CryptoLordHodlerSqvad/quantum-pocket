@@ -126,9 +126,9 @@
   },
   "ch05.ladder.askName": "Gerlach",
   "ch05.ladder.ask": {
-    "explorer": "Serve un fascio di atomi d'argento da un forno, un campo magnetico che cambia molto da un punto all'altro, e un vetro dove gli atomi si fermano.",
-    "enthusiast": "Il fascio esce da un forno d'argento e passa per fenditure strette. Poi corre accanto a una lama magnetica, dove il campo cambia molto, e condensa su una lastra di vetro.",
-    "researcher": "Un fascio d'argento da un forno, collimato da due diaframmi di platino; un magnete con un polo a lama, perché serve un gradiente forte; una lastra di vetro alla fine della lama, su cui gli atomi condensano."
+    "explorer": "Sul vetro il fascio si è diviso in due, e in mezzo non è rimasto nessun atomo. Per noi è la prova diretta che un atomo nel campo punta solo in pochi versi.",
+    "enthusiast": "Dopo ore di fascio, l'argento sul vetro mostra due tracce separate e nessun atomo andato dritto. Ci vediamo una prova sperimentale diretta della quantizzazione spaziale.",
+    "researcher": "Il fascio si divide in due fasci distinti, e non troviamo atomi non deviati. Lo consideriamo una prova sperimentale diretta della quantizzazione spaziale nel campo magnetico."
   },
   "ch05.ladder.askBy": "Gerlach, 1922",
   "ch05.depthSample": {
@@ -158,5 +158,31 @@
   "ch05.explore.magnet.x": "Magnete orizzontale",
   "ch05.challenge.zThenZ": "Rimanda gli atomi su in un magnete uguale.",
   "ch05.challenge.zThenX": "Rimanda gli atomi su in un magnete di traverso.",
-  "ch05.challenge.zxz": "Torna al magnete verticale dopo quello di traverso."
+  "ch05.challenge.zxz": "Torna al magnete verticale dopo quello di traverso.",
+  "ch05.thumbX": "Lungo la fenditura",
+  "ch05.thumbY": "Deviazione",
+  "ch05.axisX": "Lungo la fenditura in mm",
+  "ch05.axisY": "Deviazione in mm",
+  "ch05.predict.prompt": "Che cosa mostrerà la lastra?",
+  "ch05.predict.value": "{value} mm",
+  "ch05.predict.valueText": "Bordi esterni a {value} mm",
+  "ch05.ghostMark": "La tua previsione: {value} mm",
+  "ch05.predictionMark": "Per la larghezza della traccia avevi previsto {value} mm",
+  "ch05.atoms.one": "{count} atomo",
+  "ch05.atoms.other": "{count} atomi",
+  "ch05.developed": "Lastra sviluppata",
+  "ch05.phase.upper": "Primo atomo sulla traccia in alto",
+  "ch05.phase.lower": "Primo atomo sulla traccia in basso",
+  "ch05.phase.end": "Lastra sviluppata: {upper} in alto, {lower} in basso, nessuno in mezzo",
+  "ch05.separation": "Nel punto più largo: tracce a {value} mm",
+  "ch05.gap": {
+    "explorer": "Atomi: {count}. {upper} sono andati su e {lower} giù: due tracce, e in mezzo nemmeno un atomo.",
+    "enthusiast": "Atomi sulla lastra: {count}, {upper} sulla traccia in alto e {lower} su quella in basso. Tra le due tracce, nessuno.",
+    "researcher": "Atomi: {count}; {upper} deviati in alto, {lower} in basso, nessuno non deviato e nessuno in mezzo. La striscia classica li avrebbe messi quasi tutti tra le due tracce."
+  },
+  "ch05.explore.add": "Aggiungi un magnete",
+  "ch05.explore.remove": "Togli l'ultimo magnete",
+  "ch05.explore.keep": "Solo il fascio in alto o a destra prosegue nel magnete successivo.",
+  "ch05.explore.last.z": "Ultimo magnete, verticale: {plus} in alto, {minus} in basso",
+  "ch05.explore.last.x": "Ultimo magnete, orizzontale: {plus} a destra, {minus} a sinistra"
 }
