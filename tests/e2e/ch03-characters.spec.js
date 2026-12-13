@@ -21,7 +21,7 @@ async function reachHypotheses(page, depth) {
 
 async function ensureHypotheses(page) {
   if ((await screen(page)).screen === 'shell') {
-    await Promise.all([page.waitForEvent('load'), page.tap('#chapter-entry-ch03')]);
+    await page.tap('#chapter-entry-ch03');
     await waitForGame(page);
     await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
   }
