@@ -260,7 +260,7 @@ while this repository works on `dev` (#339). After #339, use it only for small i
 and no sensitive area: it has no physics or design reviewer, and its draft pull request still goes through the
 live check, the reviewers and the merge rules above. `node tools/squad/runner.mjs --dry-run` shows the queue.
 
-## What stays out until v1.0
+## What reaches main, and when
 
 `dev` is where everything lands, and every push to `dev` deploys the preview on Pages
 (`https://cryptolordhodlersqvad.github.io/quantum-pocket/`). `main` receives only release pull requests: the first is v0.9.0, all eleven chapters playable, approved by the
