@@ -231,17 +231,18 @@ Prediction form chapter by chapter. All **[physics]**.
   the count row ("1024 pairs") and the estimate ("S = 2.81 ± 0.09", "S: too few pairs yet" before 8 pairs); two 24 px
   cells, Left and Right, lit when the photon of the last pair passed (the two flashes, one per side, decorative); and
   one line from the counts, "Each side alone: left 49.8% pass, right 50.3%" (the coin). Chart: the estimate of S (0 to
-  4, its algebraic range, `run.rangeS`) against the pairs measured on a log scale, 8 to 2048, ticks at 8, 32, 128,
-  512, 2048. The wall S = 2 is a thick line across the chart with its legend ("Thick line: the wall, the limit 2 of
-  every local theory"). The running estimate (the engine's `chshEstimate`, standard error per setting) is a line
-  through every complete round of four from 8 pairs (the engine needs two per setting); at 64, 128, 256, 512, 1024 and
-  2048 pairs (`run.checkpoints`) a point with its error bar stays, the bars shrinking as 1/√N (0.35 at 64, 0.06 at
-  2048; on 20 000 seeds every bar stays inside 0 to 4). At the first checkpoint whose estimate minus its error is
-  above the wall, the wall shows a thin crack at that x (section 5, detail 18; 86 % of seeds at 64 pairs, all by 512).
-  The chosen hypothesis is a flat line: local at 2 (the bound every local theory stays under, not a predicted value),
-  quantum at the engine's 2√2; the legend names them ("Limit of every local theory", "Quantum mechanics"). The ghost
-  is the other card's line, or the prediction mark as a dashed horizontal line. `aria-live` at the first pair ("Pairs:
-  left polarizer at 0° and 45°, right at 22.5° and 67.5°"), at the crack and at the end ("2048
+  4, `run.rangeS`, the positive half of its algebraic range −4 to 4: an estimate of the first rounds below 0 is
+  clipped at the edge of the chart, the row above it gives the number) against the pairs measured on a log scale, 8 to
+  2048, ticks at 8, 32, 128, 512, 2048. The wall S = 2 is a thick line across the chart with its legend ("Thick line:
+  the wall, the limit 2 of every local theory"). The running estimate (the engine's `chshEstimate`, standard error per
+  setting) is a line through every complete round of four from 8 pairs (the engine needs two per setting); at 64, 128,
+  256, 512, 1024 and 2048 pairs (`run.checkpoints`) a point with its error bar stays, the bars shrinking as 1/√N (0.35
+  at 64, 0.06 at 2048; on 20 000 seeds every bar stays inside 0 to 4). At the first checkpoint whose estimate minus
+  its error is above the wall, the wall shows a thin crack at that x (section 5, detail 18; 86 % of seeds at 64 pairs,
+  all by 512). The chosen hypothesis is a flat line: local at 2 (the bound every local theory stays under, not a
+  predicted value), quantum at the engine's 2√2; the legend names them ("Limit of every local theory", "Quantum
+  mechanics"). The ghost is the other card's line, or the prediction mark as a dashed horizontal line. `aria-live` at
+  the first pair ("Pairs: left polarizer at 0° and 45°, right at 22.5° and 67.5°"), at the crack and at the end ("2048
   pairs: S = 2.81 ± 0.06"), never per pair. Judge on the final estimate, `run.sigmas` = 5: local holds when S − 5 ×
   error ≤ 2, quantum when |S − 2√2| ≤ 5 × error; on 20 000 seeds quantum always holds (worst 4.4 error bars) and local
   never (at 4 error bars quantum failed once). Gap text: the final estimate and how many error bars it lies above the
