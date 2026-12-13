@@ -26,7 +26,7 @@ test('chapter 10 reflows at 320 px with text at 200 % and keeps 44 px targets', 
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
 
-  await page.tap('.chapter-card[data-hypothesis="local"] button');
+  await page.tap('.chapter-card[data-hypothesis="quantum"] button');
   await expectStage(page, 'bench');
   await expectLayout(page);
 
@@ -36,7 +36,7 @@ test('chapter 10 reflows at 320 px with text at 200 % and keeps 44 px targets', 
   await expectStage(page, 'predict');
   await expectLayout(page);
 
-  await predictWith(page, 'enthusiast', 'below');
+  await predictWith(page, 'enthusiast', 'above');
   await expectStage(page, 'nature');
   await advance(page, 4510);
   expect((await screen(page)).pairs).toBe(10);
@@ -71,7 +71,7 @@ test('chapter 10 keeps the focus above the action band and explore stays still',
   await expectStage(page, 'hypotheses');
   await expectFocusAboveBand(page);
 
-  await page.tap('.chapter-card[data-hypothesis="local"] button');
+  await page.tap('.chapter-card[data-hypothesis="quantum"] button');
   await expectStage(page, 'bench');
   await expectFocusAboveBand(page);
   await assembleBellBench(page);
@@ -81,7 +81,7 @@ test('chapter 10 keeps the focus above the action band and explore stays still',
   await expectStage(page, 'predict');
   await expectFocusAboveBand(page);
 
-  await predictWith(page, 'researcher', 'below');
+  await predictWith(page, 'researcher', 'above');
   await expectStage(page, 'nature');
   await advance(page, 4510);
   await advance(page, 6560);
