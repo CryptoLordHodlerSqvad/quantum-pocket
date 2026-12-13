@@ -113,3 +113,20 @@ test('no environment overrides the radius', () => {
     assert.equal(dark['--radius'], undefined, `${env} dark sets --radius`);
   }
 });
+
+const SCREEN_ROOTS = ['#chapter', '#lab', '#qubit', '#depth-panel'];
+
+function rootBackgroundShorthands(css) {
+  const flagged = [];
+  for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
+    const roots = selectors.split(',').map((s) => s.trim());
+    if (roots.some((s) => SCREEN_ROOTS.includes(s)) && /(^|[\s;])background\s*:/.test(body)) flagged.push(selectors.trim());
+  }
+  return flagged;
+}
+
+test('no screen root resets the environment grid with the background shorthand', async () => {
+  const css = (await Promise.all(['css/chapter.css', 'css/theme.css'].map((f) => readFile(new URL(f, root), 'utf8')))).join('\n');
+  assert.deepEqual(rootBackgroundShorthands(css), []);
+  assert.deepEqual(rootBackgroundShorthands('#chapter { background: #fff; }'), ['#chapter']);
+});
