@@ -115,11 +115,12 @@ function gapText(doc, t, chapter, chosen, verdict) {
 }
 
 function verdictParts({ doc, t, chapter, chosen, verdict, depth, electrons }) {
+  const outcome = verdict.outcome;
   if (!verdict.holds) {
     const gap = gapText(doc, t, chapter, chosen, verdict);
-    return gapParts({ doc, t, chapter, chosen, gap });
+    return gapParts({ doc, t, chapter, chosen, gap, outcome });
   }
-  const parts = holdsParts({ doc, t, chapter, depth });
+  const parts = holdsParts({ doc, t, chapter, depth, outcome });
   return electrons === null ? parts : [...parts, electrons];
 }
 
