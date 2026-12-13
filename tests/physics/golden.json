@@ -228,6 +228,22 @@
       },
       "source": "integral from a0 to infinity of (4/a0^3) r^2 exp(-2r/a0) dr = 5 exp(-2)"
     },
+    "ground_probability_beyond_53pm_reduced_mass": {
+      "value": 0.6761298351506,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "P(r > R) = exp(-2x)(1 + 2x + 2x^2) for 1s, x = R/a_mu with R = 53 pm and a_mu = a0 (1 + m_e/m_p) = 52.94654 pm (CODATA 2022 a0 and m_p/m_e): 100 position measurements give 67.6 beyond 53 pm on average, 68 rounded (chapter 8 prediction)"
+    },
+    "inside_node_2s": {
+      "value": 0.05265301734371,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "integral from 0 to 2a of r^2 R_20(r)^2 dr = 1 - 7 exp(-2): the fraction of 2s position measurements inside the empty shell (chapter 8)"
+    },
     "balmer_vacuum_reduced_mass": {
       "cases": [
         {

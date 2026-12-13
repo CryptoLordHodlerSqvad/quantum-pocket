@@ -15,7 +15,7 @@ import { createDetails } from './details/details.js';
 
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {}, stamp() {} };
 
-export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d }) {
+export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d, names }) {
   const { createRun, createExplore, createPredict, markText } = uiFor(chapter);
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
@@ -29,7 +29,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const tried = [];
   let pushed = 0;
   let restarting = false;
-  const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d, visible });
+  const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d, visible, names, seed });
   const run = createRun({ doc, t, chapter, visible, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
   const bench = createBenchView({ doc, t, chapter, sound, stage3d, onChange: () => { updateMain(); onChange(); } });
 
