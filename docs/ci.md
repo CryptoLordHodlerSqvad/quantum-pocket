@@ -10,6 +10,7 @@
 
 - `check-fast.yml` runs `scripts/check.sh --fast` on pull requests to `dev`.
 - `check.yml` runs `scripts/check.sh --full` (unit, guards, Playwright on the four phone projects) on pull requests to `dev`; it is the required status check `full` on `dev`; browsers are cached by Playwright version.
+- `matrix.yml` runs the full chapter matrix (`MATRIX=full npx playwright test tests/e2e/matrix.spec.js`: every chapter at every depth on the four projects) on `v*` tags, on demand (`workflow_dispatch`) and on pull requests that change the matrix; the `full` job of `check.yml` runs its reduced slice (one depth per chapter).
 - Actions are pinned by full commit SHA, with the tag as a comment. They are upgraded only to releases at least 14 days old.
 
 ## Browser tests
