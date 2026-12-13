@@ -161,7 +161,7 @@ export function hypothesesView(context) {
       .map((hypothesis) => hypothesisCard(context, hypothesis, points)),
   );
   const character = characterView(context);
-  view.append(...(character ? [character] : []), context.aid.view(), cards);
+  view.append(context.aid.view(), cards, ...(character ? [character] : []));
   return view;
 }
 

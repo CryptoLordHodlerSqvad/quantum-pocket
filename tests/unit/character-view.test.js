@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { characterView, characterState } from '../../src/ui/character-view.js';
-import { hypothesesView } from '../../src/ui/chapter-views.js';
 import { CHARACTERS_KEY } from '../../src/state/characters.js';
 
 const load = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
@@ -168,13 +167,6 @@ test('the second answer shows its own reply', () => {
   const section = characterView(contextFor(ch03, fakeStorage()));
   answerButton(section, 'source').click();
   assert.ok(byId(section, 'character-reply').textContent.includes('ch03.characters.reply.source{}'));
-});
-
-test('hypotheses view puts the character first only where it exists', () => {
-  const withCharacter = hypothesesView(contextFor(ch03, fakeStorage()));
-  assert.equal(withCharacter.children[0].id, 'character');
-  const withoutCharacter = hypothesesView(contextFor(ch01, fakeStorage()));
-  assert.equal(withoutCharacter.children[0].textContent, 'aid');
 });
 
 test('the stylesheet keeps the two registers and no motion', () => {

@@ -59,13 +59,12 @@ test('the exchange at the explorer depth', async ({ page }) => {
 
   const placement = await page.evaluate(() => {
     const character = document.querySelector('#character');
-    const aid = document.querySelector('#chapter-aid');
     return {
-      first: character.parentElement.firstElementChild === character,
-      beforeAid: Boolean(character.compareDocumentPosition(aid) & Node.DOCUMENT_POSITION_FOLLOWING),
+      last: character.parentElement.lastElementChild === character,
+      afterCards: Boolean(document.querySelector('#chapter-cards').compareDocumentPosition(character) & Node.DOCUMENT_POSITION_FOLLOWING),
     };
   });
-  expect(placement).toEqual({ first: true, beforeAid: true });
+  expect(placement).toEqual({ last: true, afterCards: true });
 
   const portrait = page.locator('#character .character-portrait');
   await expect(portrait).toHaveAttribute('role', 'img');
