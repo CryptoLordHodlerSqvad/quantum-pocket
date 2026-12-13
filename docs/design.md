@@ -87,7 +87,7 @@ Prediction form chapter by chapter. All **[physics]**.
 | 8 | Flat ring orbit (Bohr-Sommerfeld); spherical cloud (Schrödinger); I don't know | Out of 100 position measurements in the ground state, how many fall farther than 53 pm (the Bohr radius). Bohr: none, all on the ring; Schrödinger: 68 (1 − 5e⁻²) |
 | 9 | Electron coming down from above like cosmic rays; light positive particle going up; proton (three hypotheses, "I don't know" as text). In the photo of 2 August 1932 the track curves more in the upper half: the particle goes up | Track length above the plate, in cm. A proton with that curvature would have 0.3 MeV and about 0.5 cm range in air; the observed track exceeds 5 cm (Anderson, Phys. Rev. 43, 491) |
 | 10 | S below 2 (local); S above 2; I don't know | Value of S, from 0 to 4 (pure number: the axis says so) |
-| 11 | Full oscillation; reduced oscillation; vanished oscillation (at the chosen φ) | Oscillation contrast V at the chosen φ, from 0 to 1 |
+| 11 | Full oscillations, as without the plate (Einstein's proposal: the path read and V = 1); lower oscillations, not gone (Wootters and Zurek: the engine's V = \|cos φ\|); I don't know. Both drawn as one detector's clicks per step (0 to 40) against the path difference, 0 to 2 wavelengths, with the plate at 45° | Visibility V of the oscillations with the plate at 45°, from 0 to 1 (steps 0.05 and 0.01, start 0.3, two decimals; engine 0.71, Schwindt, Kwiat and Englert 1999 fig. 2: about 0.7) |
 
 - Never a freehand curve: it is a path gesture, hard one-handed and excluded by WCAG 2.5.1 as the only way.
 - The prediction locks with a tap and becomes a **ghost** on the detector: it stays over the result. This is the
@@ -221,6 +221,38 @@ Prediction form chapter by chapter. All **[physics]**.
   first-order threshold (32.5 V, where λ = d) "30 V: wavelength 2.24 Å, longer than the 2.15 Å between the rows: no
   beam", and the chart shows the background alone. One polite live line says the highest reading. Then the wonder
   text and its "Tell me more".
+- Chapter 11 (#58, lead acting as physics reviewer 13/12/2026, essential version): engine key `interferometer`
+  (interferometer.js on the state vector); no 3D on this screen. Two experiments, said as two: the heralded single
+  photon is Grangier, Roger and Aspect's (1986), the plate in one arm is the marker of Schwindt, Kwiat and Englert
+  (1999). The event is one photon through the Mach-Zehnder with the plate at 45° (`experiment.phiDeg`): the engine's
+  `detectPhotons` fires detector 1 or detector 2, never both and never none, with P(D1) = (1 + cos φ cos Δφ)/2. The
+  path difference is scanned in 48 steps of 1/24 of a wavelength (two whole periods, `experiment.run`), 40 photons a
+  step: 1920 photons, photon i at step ⌊i/40⌋, drawing from event i of the physics stream (Grangier, Roger and Aspect
+  scanned 256 steps of λ/50). Pace of chapter 3: one every 500 ms for the first 10 with a tick (high for detector 1,
+  low for detector 2), then 10 a second for 2 s, then four times faster every second: the last photon at about 11 s,
+  the verdict 700 ms later. Above the chart the count row ("640 photons") and two cells, "Detector 1: 412" and
+  "Detector 2: 228", each with a 24 px square lit when the last photon fired that detector (decorative). Chart: clicks
+  per step (0 to 40) against the path difference in wavelengths (0 to 2, ticks every 0.5); detector 1 as a solid line
+  and detector 2 as a dashed line through the counts of the steps reached so far, the step in progress included, so
+  the two traces sweep left to right in opposition; under the chart one legend item per detector with its line. The
+  chosen hypothesis is drawn as its two expected curves, 20 (1 ± V cos 2πx), with V = 1 (Einstein) or the engine's
+  |cos 45°| (Wootters and Zurek); the ghost is the other card's two curves, or the two curves of the prediction mark's
+  V, dashed. `aria-live` at the first photon ("Photons one at a time; plate at 45 degrees in one arm") and at the end
+  ("1920 photons: visibility 0.71 ± 0.03"), never per photon. The visibility is read from the counts by least
+  squares on the known phase, V = Σ (n1 − n2) cos Δφ / Σ n cos² Δφ, with its standard error √(Σ n cos² Δφ (1 − V²
+  cos² Δφ)) / Σ n cos² Δφ (0.025). Judge, `run.sigmas` = 5: a card holds when its V lies within 5 errors of the
+  visibility from the counts; on 20 000 seeds Wootters and Zurek always hold (worst 4.0 errors) and Einstein never
+  (best 8.7). After the verdict, under the chart, "Visibility from the counts: 0.71 ± 0.03". Gap text: the
+  visibility and how many errors it lies below 1 (Einstein) or from |cos 45°| (Wootters and Zurek).
+- Chapter 11, moment of wonder (#58): when Wootters and Zurek hold, after the wonder text and its "Tell me more",
+  electrons: "Now electrons, one at a time, through a biprism." and five 48 px buttons with the electron counts of
+  Tonomura's fig. 5 (1989), 10, 100, 3000, 20 000 and 70 000 (`experiment.biprism.frames`; `aria-pressed`, 10 at
+  first; rows wrap). Below, the screen seen face on (320 × 180), five fringe periods across
+  (`experiment.biprism.fringesShown`: "approximately 70 000, i.e., 14 000 electrons per fringe", p. 120); each
+  electron is a dot at x from the waves engine's `biprismHit` (the period as unit, ideal visibility 1, Tonomura's
+  eq. 4) and at y uniform along the wire from the effects stream; one seed, so a larger count keeps the dots of a
+  smaller one. Redrawn at once on a tap, no animation, all the dots in one path. Under it: "Each dot is one electron.
+  Counts as in Tonomura's 1989 figure." One polite live line: "3000 electrons on the screen".
 - Outcome:
   - **does not hold**: the hypothesis card gets the "does not hold" stamp with the gap visible, and a hint
     arrives; back to the hypotheses (the stamped card stays), with the bench still mounted. In chapter 1, where
@@ -339,6 +371,21 @@ Prediction form chapter by chapter. All **[physics]**.
   spread halve). None is done at the start. Cut for later: a 3D view, electrons arriving one at a time, the
   sharp-edged slit as a comparison at researcher depth (first minimum sin θ = λ/a), σx·σp in numbers.
 
+- Chapter 11 (#58, lead acting as physics reviewer 13/12/2026, essential version): 2D, today's ideal values (no
+  sampling: the clicks are the run's). The box holds one drawing: on the left the polarization in the two arms as two
+  arrows from one point, arm a upright and arm b turned by the plate's angle φ (the path is not touched); on the
+  right the two detectors' probabilities against the path difference, 0 to 2 wavelengths, from the engine's
+  `detectorProbability` at the current φ, detector 1 solid and detector 2 dashed, 0 to 1. Redrawn at once on a
+  change, zero frames when still. Under the box the arrows note and the two legend items of the run, then "Plate at
+  45°" and two lines from the engine: "Visibility 0.71, distinguishability 0.71, V² + D² = 1.00" and "Path guessed
+  from the polarization: right 85% of the time at best" (L = (1 + D)/2, the engine's `likelihood`); the challenge
+  strip; one labelled − slider + row, the plate angle 0-90° in steps of 1° (`explore.marker`, start 0); below the
+  fold the explanation and the challenge list. Challenges on the angle, the engine values checked in the unit tests:
+  `half` done within 2° of 60° (V from 0.47 to 0.53); `three-in-four` within 2° of 30° (L from 0.73 to 0.77, V still
+  0.87: the surprise of Wootters and Zurek); `dark` at exactly 90° (V = 0). None is done at the start (φ = 0: V = 1,
+  D = 0, L = 0.5). Cut for later: a 3D interferometer, clicks sampled in explore, the eraser (a polarizer at 45°
+  after the interferometer) as a mechanic at researcher depth.
+
 **Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
 - The true story in cards: who, when, the first page of the article in facsimile, what changed afterwards. The
   player's predictions beside those of the time ("You predicted X; in 19xx those who held hypothesis Y expected
@@ -414,6 +461,13 @@ Prediction form chapter by chapter. All **[physics]**.
   electrons it collects come back), or the fluorescent screen (wrong), a green plate on the same arm. Each instrument
   has its own model. **Ready** with all three; a wrong instrument answers with its hint and the bench stays. Ask and
   Show me on the bench come later.
+- Chapter 11 (#58, lead 13/12/2026): the same rail, three places. Source x −1.2: the atomic cascade, a vacuum chamber
+  with two small lasers aimed at it (the source of chapter 10), or a gas flame behind a smoked-glass screen (wrong);
+  sample x 0: the Mach-Zehnder on its base plate, two half-silvered mirrors and two mirrors at the corners of a
+  rectangle, with the plate (a small disc on a post) in one arm; detector x 1.1: two photomultiplier tubes side by
+  side, one per output (folded along the rail as in chapter 10), or a photographic plate (wrong). Each instrument has
+  its own model. **Ready** with all three; a wrong instrument answers with its hint and the bench stays. Ask and Show
+  me on the bench come later.
 
 ### One event at a time
 

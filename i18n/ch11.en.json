@@ -23,7 +23,7 @@
   },
   "ch11.hint.einstein": {
     "explorer": "Turn the plate: the oscillations get lower. The path written in the photon does not leave the fringes untouched.",
-    "enthusiast": "With the plate turned, the photon's polarization tells which arm it took, even though nobody reads it. And the better it tells, the lower the oscillations. Having the path and full fringes together is not possible.",
+    "enthusiast": "With the plate turned, the photon's polarization tells, at least in part, which arm it took, even though nobody reads it. And the better it tells, the lower the oscillations. Having the path and full fringes together is not possible.",
     "researcher": "The marker does not touch the path, it only changes the polarization in one arm. That is enough: the more distinguishable the polarization states of the two arms, the lower the visibility, as |cos φ|. Reading the path while keeping full fringes, as Einstein proposed, is ruled out by Englert's relation."
   },
   "ch11.hypothesis.einstein": {
@@ -166,5 +166,51 @@
   },
   "ch11.challenge.half": "Find the angle that halves the visibility.",
   "ch11.challenge.threeInFour": "Guess the path three times in four and watch the fringes.",
-  "ch11.challenge.dark": "Switch the oscillations off completely."
+  "ch11.challenge.dark": "Switch the oscillations off completely.",
+  "ch11.predict.prompt": "With the plate turned, how high do the oscillations stay?",
+  "ch11.predict.value": "V = {value}",
+  "ch11.predict.valueText": "Visibility {value}",
+  "ch11.ghostMark": "Your prediction: V = {value}",
+  "ch11.predictionMark": "For the visibility you predicted {value}",
+  "ch11.thumbX": "Path difference",
+  "ch11.thumbY": "Clicks of one detector",
+  "ch11.axisX": "Path difference in wavelengths",
+  "ch11.axisY": "Clicks per step",
+  "ch11.photons.one": "{count} photon",
+  "ch11.photons.other": "{count} photons",
+  "ch11.detector": "Detector {n}",
+  "ch11.clicks": "Detector {n}: {count}",
+  "ch11.phase.start": "Photons one at a time; plate at {angle} degrees in one arm",
+  "ch11.phase.end": "{count} photons: visibility {v} ± {error}",
+  "ch11.estimate": "Visibility from the counts: {v} ± {error}",
+  "ch11.gap.einstein": {
+    "explorer": "The oscillations reached a visibility of {v} ± {error}: lower than full.",
+    "enthusiast": "From the counts the visibility is {v} ± {error}: {sigmas} error bars below the full oscillations of Einstein's proposal.",
+    "researcher": "Least-squares visibility {v} ± {error}, {sigmas} standard errors below one, the value the proposal requires."
+  },
+  "ch11.gap.woottersZurek": {
+    "explorer": "The visibility came out at {v} ± {error}, far from {ideal}.",
+    "enthusiast": "From the counts the visibility is {v} ± {error}: {sigmas} error bars from Wootters and Zurek's value {ideal}.",
+    "researcher": "Least-squares visibility {v} ± {error}, {sigmas} standard errors from |cos φ| = {ideal}."
+  },
+  "ch11.hint.woottersZurek": {
+    "explorer": "This time the count ended far from the expected value: a rare fluctuation of a finite number of photons.",
+    "enthusiast": "A finite number of photons gives a visibility that fluctuates. This time it ended unusually far from the expected value: a very rare case.",
+    "researcher": "The visibility from the counts lies beyond the allowed number of standard errors from |cos φ|: a fluctuation of a finite sample, very rare with this many photons."
+  },
+  "ch11.electrons.prompt": "Now electrons, one at a time, through a biprism.",
+  "ch11.electrons.count.one": "{count} electron",
+  "ch11.electrons.count.other": "{count} electrons",
+  "ch11.electrons.shown.one": "{count} electron on the screen",
+  "ch11.electrons.shown.other": "{count} electrons on the screen",
+  "ch11.electrons.caption": "Each dot is one electron. Counts as in Tonomura's 1989 figure.",
+  "ch11.explore.arms": "Arrows: the polarization in the two arms.",
+  "ch11.explore.angle": "Plate angle",
+  "ch11.explore.less": "Smaller angle",
+  "ch11.explore.more": "Larger angle",
+  "ch11.explore.angleText": "{value} degrees",
+  "ch11.explore.plate": "Plate at {angle}°",
+  "ch11.explore.value": "Visibility {v}, distinguishability {d}, V² + D² = {sum}",
+  "ch11.explore.guess": "Path guessed from the polarization: right {percent}% of the time at best",
+  "ch11.explore.axisY": "Probability"
 }

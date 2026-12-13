@@ -96,12 +96,13 @@ layers:
           - { path: src/render/scenes/ch05-stern-gerlach.js, optional: true }
           - { path: src/render/scenes/ch06-compton.js, optional: true }
           - { path: src/render/scenes/ch07-diffraction.js, optional: true }
+          - { path: src/render/scenes/ch11-mach-zehnder.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
         runtime: telefono
         status: planned
-        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Modulo e testo del segno per capitolo (createPredict, markText in chapter-kinds.js, #43, #44, #49); i cap. 5 e 7 usano quelli comuni, coi decimali dell'asse (#48, #50). Dettagli: docs/design.md Screen 4."
+        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Modulo e testo del segno per capitolo (createPredict, markText in chapter-kinds.js, #43, #44, #49); i cap. 5, 7 e 11 usano quelli comuni, coi decimali dell'asse (#48, #50, #58). Dettagli: docs/design.md Screen 4."
         files:
           - { path: src/ui/chapter-views.js, optional: true }
           - { path: src/ui/predict-axis.js, optional: true }
@@ -120,7 +121,7 @@ layers:
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni (#44). Cap. 5: 240 atomi d'argento (#48). Cap. 6: 41 letture dello spettrometro (#49). Cap. 7: 87 letture del collettore (#50). Dettagli: docs/design.md Screen 5."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni (#44). Cap. 5: 240 atomi d'argento (#48). Cap. 6: 41 letture dello spettrometro (#49). Cap. 7: 87 letture del collettore (#50). Cap. 11: 1920 fotoni annunciati dal motore interferometer con la lamina a 45°, ognuno in un rivelatore solo, i due conteggi che oscillano in opposizione lungo la scansione e la visibilità dai conteggi; al momento di meraviglia gli elettroni del biprisma nei cinque conteggi della figura di Tonomura (#58). Dettagli: docs/design.md Screen 5."
         files:
           - { path: src/chapters/ch01.js, optional: true }
           - { path: src/ui/chapter-run.js, optional: true }
@@ -145,13 +146,18 @@ layers:
           - { path: src/ui/ch07-nature.js, optional: true }
           - { path: src/ui/ch07-voltage.js, optional: true }
           - { path: css/diffraction.css, optional: true }
+          - { path: src/ui/ch11-run.js, optional: true }
+          - { path: src/ui/ch11-nature.js, optional: true }
+          - { path: src/ui/ch11-rows.js, optional: true }
+          - { path: src/ui/ch11-electrons.js, optional: true }
+          - { path: css/interferometer.css, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
       - id: tipo-capitolo
         type: tool
         label: Tipo di capitolo
         runtime: telefono
         status: planned
-        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno (#44); ch05.js stern-gerlach, atomi dal motore qubit (#48); ch06.js Compton, due righe (#49); ch07.js onde, letture del collettore (#50)."
+        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno (#44); ch05.js stern-gerlach, atomi dal motore qubit (#48); ch06.js Compton, due righe (#49); ch07.js onde, letture del collettore (#50); ch11.js interferometer, fotoni, visibilità dai conteggi ed elettroni del biprisma (#58)."
         files:
           - { path: src/chapters/kinds.js, optional: true }
           - { path: src/chapters/ch01.js, optional: true }
@@ -169,6 +175,10 @@ layers:
           - { path: src/chapters/ch07.js, optional: true }
           - { path: src/chapters/ch07-scan.js, optional: true }
           - { path: data/chapters/ch07.json, optional: true }
+          - { path: src/chapters/ch11.js, optional: true }
+          - { path: src/chapters/ch11-photons.js, optional: true }
+          - { path: src/chapters/ch11-electrons.js, optional: true }
+          - { path: data/chapters/ch11.json, optional: true }
       - id: aiuti
         type: process
         label: Scala degli aiuti
@@ -185,7 +195,7 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). In 2D: cap. 3 apparato dall'alto (#43), cap. 4 scala del salto (#44), cap. 5 magneti in fila (#48), cap. 6 spettro e cinque bersagli (#49), cap. 7 fenditura gaussiana con punti sullo schermo (#50). Dettagli: docs/design.md Screen 6."
+        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). In 2D: cap. 3 apparato dall'alto (#43), cap. 4 scala del salto (#44), cap. 5 magneti in fila (#48), cap. 6 spettro e cinque bersagli (#49), cap. 7 fenditura gaussiana con punti sullo schermo (#50), cap. 11 lamina da 0 a 90° con le frecce di polarizzazione, le probabilità dei due rivelatori, V, D e la migliore ipotesi sulla strada (#58). Dettagli: docs/design.md Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
@@ -210,6 +220,9 @@ layers:
           - { path: src/chapters/ch07-explore.js, optional: true }
           - { path: src/ui/ch07-explore.js, optional: true }
           - { path: src/ui/ch07-slit.js, optional: true }
+          - { path: src/chapters/ch11-explore.js, optional: true }
+          - { path: src/ui/ch11-explore.js, optional: true }
+          - { path: src/ui/ch11-drawing.js, optional: true }
       - id: storia-vera
         type: output
         label: Com'è andata
@@ -376,7 +389,7 @@ layers:
         label: Interferometro
         runtime: telefono
         status: planned
-        description: "#325, capitolo 11. interferometer.js: Mach-Zehnder come vista a 2 qubit (cammino, polarizzazione) sul vettore di stato, marcatore φ nel braccio b, P(D1) = (1 + cos φ cos Δφ)/2, V e D dal vettore di stato, un clic per fotone. anticorrelation.js: α = P_c/(P_t P_r) dopo un divisore 50/50, esatto dal numero di fotoni (singolo 0, Poisson 1) e stimato dai conteggi."
+        description: "#325, capitolo 11. interferometer.js: Mach-Zehnder come vista a 2 qubit (cammino, polarizzazione) sul vettore di stato, marcatore φ nel braccio b, P(D1) = (1 + cos φ cos Δφ)/2, V e D dal vettore di stato, un clic per fotone; L = (1 + D)/2, la migliore ipotesi sulla strada (#58). anticorrelation.js: α = P_c/(P_t P_r) dopo un divisore 50/50, esatto dal numero di fotoni (singolo 0, Poisson 1) e stimato dai conteggi."
         files:
           - { path: src/engine/interferometer.js, optional: true }
           - { path: src/engine/anticorrelation.js, optional: true }

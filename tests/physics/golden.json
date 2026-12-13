@@ -10,6 +10,7 @@
     "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)",
     "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only)",
     "scope_interferometer": "interferometer (#325, chapter 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; Grangier-Roger-Aspect 1986 scan and Schwindt-Kwiat-Englert arXiv quant-ph/9908072 preprint read in full on 2026-12-12, journal pages of SKE not seen; Englert 1996 abstract only; this review checked them through the reviewer's source cards, not a new reading; Poisson alpha = 1 derived, not cited; GRA pages and wording of the duality and alpha sources corrected; code review of PR #328 on 2026-12-12: interferometer.js, anticorrelation.js and their tests read against these values, no new source read)",
+    "scope_chapter11_run": "chapter 11 (#58): likelihood L = (1 + D)/2 and the visibility read from the counts of 1920 heralded photons recomputed on 2026-12-13 by the lead acting as physics reviewer (L in closed form and on the engine at 0, 30, 45, 60, 90 deg; the least-squares visibility and its standard error over seeds 1-20000 on the engine: mean 0.7069, spread 0.0254 against 0.0255 predicted); Tonomura et al. 1989 fig. 5 caption and p. 120 read on the scan, Englert 1996 abstract only",
     "scope_classical_rest": "Stern-Gerlach band, cloud chamber and range in air (#298, chapters 5 and 9): values and code approved on 2026-12-12 by the lead acting as physics reviewer (every value recomputed at 60 digits from CODATA 2022 by another route; Millikan 1916 p. 385 read on the Caltech scan; Anderson 1933 pp. 491-493 and Friedrich & Herschbach 2003 pp. 54 and 56 read; PSTAR dry air fetched from NIST on 2026-12-12, the 13 table rows and 6 off-grid points match; one speed for the band by decision)",
     "scope_chapter5_bench": "Stern-Gerlach bench (#48, chapter 5): the unpolarised beam on the qubit engine approved on 2026-12-13 by the lead acting as physics reviewer (P(up) = cos^2(theta/2) = (1 + cos theta)/2 for a moment at polar angle theta, recomputed in closed form and on the engine at cos theta = -1, -0.5, 0, 0.5, 1; its average over cos theta uniform in [-1, 1] is 1/2 by integration; trace separations 0.14562 and 0.21513 mm recomputed as 2 * (1/2) (mu_B G / m) (L / v)^2)",
     "scope_compton_unshifted": "Compton unshifted line (#49, chapter 6): model and values set on 2026-12-13 by the lead acting as physics reviewer (the reviewer left on 2026-12-12); values recomputed in a second script, not read on a table; the model is a game choice, declared approximate in data/chapters/ch06.json"
@@ -1042,6 +1043,35 @@
         "absolute": 1e-12
       },
       "source": "V^2 + D^2 <= 1 (Englert, Phys. Rev. Lett. 77, 2154 (1996)), with equality for a pure marker (Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999), eq. 1); they measured the mean of V^2 + K^2 = 0.976 +- 0.017, with K = 2L - 1 from the likelihood L of guessing the path right and D the maximum of K"
+    },
+    "likelihood": {
+      "cases": [
+        {
+          "markerDeg": 0,
+          "value": 0.5
+        },
+        {
+          "markerDeg": 30,
+          "value": 0.75
+        },
+        {
+          "markerDeg": 45,
+          "value": 0.8535533905932737
+        },
+        {
+          "markerDeg": 60,
+          "value": 0.9330127018922193
+        },
+        {
+          "markerDeg": 90,
+          "value": 1
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "probability of guessing the path right with the best measurement of a pure marker: L = (1 + D)/2 = (1 + |sin phi|)/2, from K = 2L - 1 with D the maximum of K (Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999); Englert, Phys. Rev. Lett. 77, 2154 (1996)); ch11.json explore challenge three-in-four, guess 0.75 at phiDeg 30. Recomputed in closed form and on the engine by the lead acting as physics reviewer, 13/12/2026"
     },
     "classical_alpha_bound": {
       "value": 1,
