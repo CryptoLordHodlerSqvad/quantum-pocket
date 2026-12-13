@@ -73,7 +73,7 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore monta l'esperimento sulla rotaia DOM (tocco o trascinamento, #171) e guarda la scena 3D: dito, zoom, tasti nel riquadro (#29, #211); guida a fasi (#179). #42: «Pronto» con ogni posto del capitolo pieno; modelli 3D per capitolo (scenes/ch02-photoelectric.js). Dettagli: docs/design.md §2."
+        description: "Il giocatore monta l'esperimento sulla rotaia DOM (tocco o trascinamento, #171) e guarda la scena 3D: dito, zoom, tasti nel riquadro (#29, #211); guida a fasi (#179). «Pronto» con ogni posto pieno; modelli 3D per capitolo in scenes/ (#42). #44: ogni strumento col suo modello; un montaggio inadatto dà l'indizio dell'epoca e resta sul banco. Dettagli: docs/design.md §2."
         files:
           - { path: src/game/bench.js, optional: true }
           - { path: src/game/bench-hint.js, optional: true }
@@ -90,12 +90,14 @@ layers:
           - { path: src/ui/bench-drag.js, optional: true }
           - { path: src/ui/bench-drag-view.js, optional: true }
           - { path: src/ui/bench-ghost.js, optional: true }
+          - { path: src/render/scenes/index.js, optional: true }
+          - { path: src/render/scenes/ch04-spectrum.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
         runtime: telefono
         status: planned
-        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato (docs/design.md). Esploratore: disegni più «Non lo so». #30 appassionato e ricercatore: segno su un asse (1400 °C in volte 1000 °C) con − e +, passo per profondità; sul risultato un trattino con la legenda. #237: asse compatto (gap 8, barre 92 px), «Non lo so» sopra la piega a 360×640."
+        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so». Appassionato e ricercatore: un segno su un asse con − e +, passo per profondità (#30, #237). #44: il widget dell'asse per capitolo da chapter-kinds.js (createPredict); cap. 4 la quarta riga di Balmer in nm. Dettagli: docs/design.md Screen 4."
         files:
           - { path: src/ui/chapter-views.js, optional: true }
           - { path: src/ui/predict-axis.js, optional: true }
@@ -104,29 +106,36 @@ layers:
           - { path: src/ui/chapter-history.js, optional: true }
           - { path: src/state/progress.js, optional: true }
           - { path: data/chapters/ch01.json, optional: true }
+          - { path: src/ui/chapter-kinds.js, optional: true }
+          - { path: src/ui/ch04-predict.js, optional: true }
       - id: esito
         type: decision
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti ogni 700 ms, giudizio a 4σ (#130, #31, #37). #42 cap. 2: luce dopo luce, un tick per elettrone, grafico K_max contro frequenza. Dettagli: docs/design.md Screen 5."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti, giudizio a 4σ (#130, #31, #37). Cap. 2: luce dopo luce, un tick per elettrone (#42). Cap. 4: 60 fotoni sulla lastra; tocco su una riga, scala dei livelli; secondo tocco, orbite «Modello di Bohr, 1913» (#44). Dettagli: docs/design.md Screen 5."
         files:
           - { path: src/chapters/ch01.js, optional: true }
           - { path: src/ui/chapter-run.js, optional: true }
           - { path: src/ui/chapter-result.js, optional: true }
           - { path: src/ui/chart.js, optional: true }
+          - { path: src/ui/ch04-run.js, optional: true }
+          - { path: src/ui/ch04-nature.js, optional: true }
+          - { path: src/ui/ch04-ladder.js, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
       - id: tipo-capitolo
         type: tool
         label: Tipo di capitolo
         runtime: telefono
         status: planned
-        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico: un punto per luce, K_max dal motore (null = «nessun elettrone»), elettroni a istanti di Poisson, retta di Einstein da ν0, onda giudicata sui conteggi."
+        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch04.js idrogeno (#44): righe di Balmer e fotoni dal motore, stessa quota per riga, giudizio sui fotoni fra le righe, scala dei livelli e orbite dal motore."
         files:
           - { path: src/chapters/kinds.js, optional: true }
           - { path: src/chapters/ch01.js, optional: true }
           - { path: src/chapters/ch02.js, optional: true }
           - { path: data/chapters/ch02.json, optional: true }
+          - { path: src/chapters/ch04.js, optional: true }
+          - { path: data/chapters/ch04.json, optional: true }
       - id: aiuti
         type: process
         label: Scala degli aiuti
@@ -143,7 +152,7 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo in 3D con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale col foro del colore della temperatura (#33, #239, #246, #240). #42 cap. 2: tubo col fascio della luce, Litio/Sodio, cursore in THz, retta di Millikan, sfide threshold e sameSlope. Dettagli: docs/design.md Screen 6."
+        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale col foro del colore della temperatura (#33, #240). Cap. 2: tubo col fascio, Litio/Sodio, cursore in THz (#42). Cap. 4 in 2D: scala del salto, livello di arrivo e di partenza, Franck e Hertz solo testo (#44). Dettagli: docs/design.md Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
@@ -154,6 +163,7 @@ layers:
           - { path: src/render/explore-view.js, optional: true }
           - { path: css/explore.css, optional: true }
           - { path: data/physics/blackbody-colors.json, optional: true }
+          - { path: src/ui/ch04-explore.js, optional: true }
       - id: storia-vera
         type: output
         label: Com'è andata
