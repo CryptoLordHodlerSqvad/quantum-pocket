@@ -7,6 +7,7 @@ import { moreButton } from './more.js';
 import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
+import { outcomeLine } from './outcome-line.js';
 
 const MARK_HALF_SPAN = 20;
 const CROSS = 0.1;
@@ -132,13 +133,15 @@ export function natureView({ doc, t, chapter, chart, chosen, ghost, light, count
 export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth }) {
   const view = element(doc, 'div');
   view.append(chart.element, ...legends({ doc, t, chapter, chosen, ghost }));
+  const outcome = outcomeLine({ doc, t, chapter, outcome: verdict.outcome });
+  const outcomeParts = outcome ? [outcome] : [];
   if (verdict.holds) {
     const stamp = element(doc, 'p', null, 'chapter-stamp holds');
     stamp.textContent = t('chapter.holds');
     const wonder = element(doc, 'p');
     wonder.textContent = t(`${chapter.id}.wonder`);
     const more = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder`, depth: depth() });
-    view.append(stamp, wonder, more);
+    view.append(stamp, ...outcomeParts, wonder, more);
     return view;
   }
   const stamp = element(doc, 'p', null, 'chapter-stamp');
@@ -149,6 +152,6 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
   });
   const hint = element(doc, 'p');
   hint.textContent = t(`${chapter.id}.hint.${chosen.id}`);
-  view.append(stamp, gap, hint);
+  view.append(stamp, ...outcomeParts, gap, hint);
   return view;
 }

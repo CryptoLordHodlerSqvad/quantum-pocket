@@ -181,5 +181,6 @@
   "ch07.explore.slit": "Slit width",
   "ch07.explore.slitText": "{value} nanometres",
   "ch07.explore.narrower": "Narrower slit",
-  "ch07.explore.wider": "Wider slit"
+  "ch07.explore.wider": "Wider slit",
+  "ch07.outcome": "At {voltage} V you predicted the peak at {predicted}°; measured {measured}°."
 }

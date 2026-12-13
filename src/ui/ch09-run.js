@@ -1,4 +1,5 @@
-import { judge, measurements } from '../chapters/ch09.js';
+import { answer, judge, measurements } from '../chapters/ch09.js';
+import { outcomeOf } from '../chapters/outcome.js';
 import { droplets } from '../chapters/ch09-track.js';
 import { VERDICT_MS } from '../chapters/ch04.js';
 import { createFrameLoop } from './chapter-clock.js';
@@ -93,7 +94,16 @@ export function createTrackRun({ doc, t, chapter, seed, isVisible, onDone, depth
 
   function finish() {
     const { holds, worst } = judge(chapter, run.shown, run.chosen.id);
-    run.verdict = { holds, ...worst };
+    run.verdict = {
+      holds,
+      ...worst,
+      outcome: outcomeOf({
+        chapter,
+        ghost: run.ghost,
+        answer: answer(chapter, run.shown),
+        holdsFor: (h) => judge(chapter, run.shown, h.id).holds,
+      }),
+    };
     if (holds) setTimeout(() => sound.chime(), CHIME_DELAY);
     else sound.thud();
     onDone(run.verdict);

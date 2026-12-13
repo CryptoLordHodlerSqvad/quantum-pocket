@@ -28,6 +28,12 @@ export function valueOf(measured, id) {
   return item ? item.value : null;
 }
 
+export function answer(chapter, measured) {
+  const length = valueOf(measured, 'length');
+  if (!Number.isFinite(length)) return null;
+  return { value: length, error: null, params: {} };
+}
+
 export function momenta(chapter) {
   const below = momentumBelow(chapter);
   const above = momentumAbove(chapter);

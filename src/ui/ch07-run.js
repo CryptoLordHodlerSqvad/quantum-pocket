@@ -1,4 +1,5 @@
-import { judge } from '../chapters/ch07.js';
+import { answer, judge } from '../chapters/ch07.js';
+import { outcomeOf } from '../chapters/outcome.js';
 import { photonTimes, VERDICT_MS } from '../chapters/ch04.js';
 import { readings, runReadings, highest, scanAngles } from '../chapters/ch07-scan.js';
 import { createFrameLoop } from './chapter-clock.js';
@@ -115,7 +116,8 @@ export function createCollectorRun({ doc, t, chapter, seed, isVisible, onDone, d
 
   function finish() {
     const { holds, worst } = judge(chapter, run.readings, run.chosen.formula);
-    run.verdict = { holds, peaks: worst.peaks, moved: worst.moved };
+    const outcome = outcomeOf({ chapter, ghost: run.ghost, answer: answer(chapter, run.readings), holdsFor: (h) => judge(chapter, run.readings, h.formula).holds });
+    run.verdict = { holds, peaks: worst.peaks, moved: worst.moved, outcome };
     if (holds) setTimeout(() => sound.chime(), CHIME_DELAY);
     else sound.thud();
     onDone(run.verdict);

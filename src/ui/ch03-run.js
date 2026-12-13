@@ -1,5 +1,6 @@
 import {
   DEG,
+  answer,
   coreAngle,
   isBack,
   judge,
@@ -7,6 +8,7 @@ import {
   scatterings,
   total,
 } from '../chapters/ch03.js';
+import { outcomeOf } from '../chapters/outcome.js';
 import { SLOW_COUNT, startPace, stepPace } from '../chapters/ch03-pace.js';
 import { createFrameLoop } from './chapter-clock.js';
 import { natureView, scatterChart, showCounts, showMeasured, verdictView } from './ch03-nature.js';
@@ -117,7 +119,15 @@ export function createScatterRun({ doc, t, chapter, seed, isVisible, onDone, dep
   }
 
   function finish() {
-    run.verdict = { ...judge(chapter, run.hits, run.chosen.formula) };
+    run.verdict = {
+      ...judge(chapter, run.hits, run.chosen.formula),
+      outcome: outcomeOf({
+        chapter,
+        ghost: run.ghost,
+        answer: answer(chapter, run.hits),
+        holdsFor: (h) => judge(chapter, run.hits, h.formula).holds,
+      }),
+    };
     if (run.verdict.holds) setTimeout(() => sound.chime(), CHIME_DELAY);
     else sound.thud();
     onDone(run.verdict);

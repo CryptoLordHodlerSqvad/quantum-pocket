@@ -1,4 +1,5 @@
-import { schedule } from '../chapters/ch02.js';
+import { answer, schedule } from '../chapters/ch02.js';
+import { outcomeOf } from '../chapters/outcome.js';
 import { kindOf } from '../chapters/kinds.js';
 import { createFrameLoop } from './chapter-clock.js';
 import { roundTo } from './chapter-views.js';
@@ -125,6 +126,12 @@ export function createLightRun({ doc, t, chapter, seed, isVisible, onDone, depth
       seconds: worst.seconds,
       measured: worst.measured,
       predicted: worst.predicted,
+      outcome: outcomeOf({
+        chapter,
+        ghost: run.ghost,
+        answer: answer(chapter, run.points),
+        holdsFor: (h) => kind.judge(chapter, run.points, h.formula).holds,
+      }),
     };
     if (holds) setTimeout(() => sound.chime(), CHIME_DELAY);
     else sound.thud();

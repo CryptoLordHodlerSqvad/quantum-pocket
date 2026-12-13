@@ -43,10 +43,10 @@ async function outcomeTextInPage(page, depth, outcome) {
 
 async function pointAt1673(page) {
   return page.evaluate(async () => {
-    const { measurePoints } = await import(new URL('src/chapters/ch01.js', document.baseURI).href);
+    const { answer, measurePoints } = await import(new URL('src/chapters/ch01.js', document.baseURI).href);
     const chapter = await (await fetch(new URL('data/chapters/ch01.json', document.baseURI))).json();
-    const point = measurePoints(chapter.experiment, 7).find((p) => p.temperature === 1673.15);
-    return { value: point.value, sigma: point.sigma };
+    const found = answer(chapter, measurePoints(chapter.experiment, 7));
+    return { value: found.value, sigma: found.error };
   });
 }
 

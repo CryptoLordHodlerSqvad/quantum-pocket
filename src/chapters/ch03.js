@@ -116,6 +116,15 @@ export function judge(chapter, hits, formula) {
   });
 }
 
+export function answer(chapter, hits) {
+  const count = hits.filter((hit) => isBack(chapter, hit)).length;
+  return {
+    value: (count * MILLION) / total(chapter),
+    error: (Math.sqrt(count) * MILLION) / total(chapter),
+    params: {},
+  };
+}
+
 export const kind = Object.freeze({
   total,
   points,

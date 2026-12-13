@@ -112,17 +112,27 @@ Prediction form chapter by chapter. All **[physics]**.
 
 | Prediction | Measured value (engine) | Line |
 |---|---|---|
-| A choice with a hypothesis (ch01, ch10, ch11 in the first PR) | that hypothesis judged by the kind's own judge on this run's data | `chapter.outcome.agrees` or `.differs`, with the choice's label |
+| A choice with a hypothesis (every chapter) | that hypothesis judged by the kind's own judge on this run's data | `chapter.outcome.agrees` or `.differs`, with the choice's label |
 | "I don't know" | none | `chapter.outcome.unknown` |
 | A number, ch01 | the measured point at the axis temperature (1,400 °C) and its σ, the engine's noise | `ch01.outcome` + `chapter.outcome.within` or `.outside` |
+| A number, ch02 | K_max of the violet light (the axis wavelength) on lithium, from the run's points; exact | `ch02.outcome` |
+| A number, ch03 | alphas beyond 90° in the run's million, ± √N (Poisson) | `ch03.outcome` + within or outside |
+| A number, ch04 | wavelength of the recorded photons of the axis's `next` line (n = 6); exact | `ch04.outcome` |
+| A number, ch05 | separation of the traces at their widest point, the engine's value the plate is drawn with; exact | `ch05.outcome` |
+| A number, ch06 | the highest reading of the scan at the axis angle (90°), on the 0.2 pm scan grid; no σ | `ch06.outcome` |
+| A number, ch07 | the highest reading of the scan at the axis voltage (54 V), on the 2.5° scan grid; no σ | `ch07.outcome` |
+| A number, ch08 | measurements beyond the axis radius (53 pm) out of 100, ± the binomial √(N p (1 − p)) with p measured | `ch08.outcome` + within or outside |
+| A number, ch09 | the visible track length above the plate, the third measurement of the photograph; exact | `ch09.outcome` |
 | A number, ch10 | S and its error from all the pairs, the estimate the judge uses | `ch10.outcome` + within or outside |
 | A number, ch11 | V and its error from all the photons, the estimate the judge uses | `ch11.outcome` + within or outside |
-| Any prediction, ch02 to ch09 | not yet: the second pull request wires their runs and each kind's `answer` | no line |
 
   "Within" is computed: |predicted − measured| ≤ the 1σ error shown, on the values rounded to the decimals shown (plus 1e-9 for float noise), so the line never contradicts its own figures; numbers are shown
   with the axis decimals (two where the axis gives none) through `Intl.NumberFormat`. Chapter 1 asks at 1,400 °C,
   a temperature Rubens and Kurlbaum measured, and the comparison is made there; the gap line under a refuted card
   names the point of largest disagreement (the hottest, 1,474 °C), and says so ("Largest gap at ...").
+  Where the engine gives the value with no noise, or as a reading on a fixed scan grid (ch02, ch04 to ch07,
+  ch09), the line shows only the two figures, with no error and no within/outside sentence: a σ of zero would make
+  "inside the error bar" mean "equal to the last digit", which says nothing a player can read off the figures.
 
 **Screen 5. Nature answers** (30-60 s, watching; tap to speed up)
 - The experiment runs on the exact engine and is seen one event at a time (section 2). The pace rises by itself:

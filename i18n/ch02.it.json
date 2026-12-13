@@ -171,5 +171,6 @@
   "ch02.thumbX": "Frequenza",
   "ch02.thumbY": "Energia",
   "ch02.explore.lower": "Frequenza più bassa",
-  "ch02.explore.higher": "Frequenza più alta"
+  "ch02.explore.higher": "Frequenza più alta",
+  "ch02.outcome": "Con la luce viola avevi previsto {predicted} eV; misurato {measured} eV."
 }

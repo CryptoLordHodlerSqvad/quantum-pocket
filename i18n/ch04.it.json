@@ -186,5 +186,6 @@
   "ch04.explore.value": "Da {upper} a {lower}: {nm} nm, {energy} eV",
   "ch04.explore.ultraviolet": "Ultravioletto: luce invisibile",
   "ch04.explore.infrared": "Infrarosso: luce invisibile",
-  "ch04.franckHertzTitle": "Franck e Hertz, 1914"
+  "ch04.franckHertzTitle": "Franck e Hertz, 1914",
+  "ch04.outcome": "Per la quarta riga avevi previsto {predicted} nm; misurato {measured} nm."
 }

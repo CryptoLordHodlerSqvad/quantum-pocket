@@ -124,6 +124,7 @@
     "axis": {
       "key": "ch03.predict.axis",
       "quantity": "beyond90PerMillion",
+      "decimals": 1,
       "min": 0,
       "max": 20,
       "start": 10,

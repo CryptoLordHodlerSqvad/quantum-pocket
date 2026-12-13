@@ -178,5 +178,6 @@
   "ch06.explore.targets": "Bersaglio",
   "ch06.explore.angleText": "{value} gradi",
   "ch06.explore.smaller": "Angolo minore",
-  "ch06.explore.larger": "Angolo maggiore"
+  "ch06.explore.larger": "Angolo maggiore",
+  "ch06.outcome": "A {angle}° avevi previsto il picco a {predicted} pm; misurato {measured} pm."
 }

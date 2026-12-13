@@ -71,6 +71,15 @@ export function lineOf(chapter, formula, angleDeg = chapter.prediction.axis.angl
   return null;
 }
 
+export function answer(chapter, measured) {
+  if (measured.length === 0) return null;
+  return {
+    value: peakOf(measured).x,
+    error: null,
+    params: { angle: chapter.prediction.axis.angle },
+  };
+}
+
 export function curve(
   chapter,
   formula,

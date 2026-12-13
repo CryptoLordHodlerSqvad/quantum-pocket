@@ -57,7 +57,7 @@ test('the moment of wonder moves the peak with the voltage, as de Broglie says',
   const errors = trackConsoleErrors(page);
 
   await reachVerdict(page);
-  await expect(page.locator('.chapter-stamp + #ch07-voltage-box')).toHaveCount(1);
+  await expect(page.locator('.chapter-stamp + #chapter-outcome + #ch07-voltage-box')).toHaveCount(1);
   await expect(page.locator('#ch07-voltage')).toHaveValue('54');
   const at54 = await figures(page, 54);
   await expect(page.locator('#ch07-voltage-value')).toHaveText(

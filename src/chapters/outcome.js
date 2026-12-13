@@ -5,6 +5,9 @@ function numberOutcome(chapter, ghost, answer) {
   const round = (v) => Number(v.toFixed(digits));
   const predicted = round(ghost.mark.value);
   const measured = round(answer.value);
+  if (answer.error === null) {
+    return { kind: 'number', predicted, measured, error: null, within: null, params: answer.params };
+  }
   const error = round(answer.error);
   return {
     kind: 'number',

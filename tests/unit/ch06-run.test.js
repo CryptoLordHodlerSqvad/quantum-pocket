@@ -154,7 +154,8 @@ test('after a Compton verdict the picker follows the stamp in the view', () => {
   run.advance(10000);
   const children = run.view().children;
   const stamp = children.findIndex((node) => node.className.includes('chapter-stamp'));
-  assert.equal(children[stamp + 1].id, 'ch06-angles-box');
+  assert.equal(children[stamp + 1].id, 'chapter-outcome');
+  assert.equal(children[stamp + 2].id, 'ch06-angles-box');
 });
 
 test('after a Thomson verdict the view has no picker', () => {

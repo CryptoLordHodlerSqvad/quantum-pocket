@@ -39,6 +39,12 @@ function spikes(lines) {
     ]);
 }
 
+export function answer(chapter, measured) {
+  const point = measured.find((p) => p.n === chapter.prediction.axis.next);
+  if (!point) return null;
+  return { value: point.x, error: null, params: {} };
+}
+
 export function curve(chapter, formula) {
   const { min, max } = chapter.experiment.plate;
   if (formula === 'bohr') return [{ x: min, y: 0 }, ...spikes(plateLines(chapter)), { x: max, y: 0 }];

@@ -86,7 +86,13 @@ test('atoms reveal on the engine schedule, the plate develops 1200 ms after the 
   run.advance(1199);
   assert.equal(run.state().verdict, null);
   run.advance(1);
-  assert.deepEqual(run.state().verdict, { holds: true, count: 240, upper, lower: 240 - upper });
+  assert.deepEqual(run.state().verdict, {
+    holds: true,
+    count: 240,
+    upper,
+    lower: 240 - upper,
+    outcome: { kind: 'unknown' },
+  });
   assert.equal(calls.length, 1);
   assert.deepEqual(calls[0], run.state().verdict);
 });

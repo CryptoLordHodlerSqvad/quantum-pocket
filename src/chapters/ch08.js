@@ -34,6 +34,14 @@ export function countBeyond(chapter, radii) {
   return radii.filter((r) => r > radius).length;
 }
 
+export function answer(chapter, radii) {
+  const n = radii.length;
+  if (n === 0) return null;
+  const b = countBeyond(chapter, radii);
+  const { radius, count } = chapter.prediction.axis.params;
+  return { value: b, error: Math.sqrt((b * (n - b)) / n), params: { radius, count } };
+}
+
 export function binCount(chapter) {
   const { max, bin } = chapter.experiment.distance;
   return Math.round(max / bin);
