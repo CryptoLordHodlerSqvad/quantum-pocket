@@ -130,3 +130,17 @@ test('no screen root resets the environment grid with the background shorthand',
   assert.deepEqual(rootBackgroundShorthands(css), []);
   assert.deepEqual(rootBackgroundShorthands('#chapter { background: #fff; }'), ['#chapter']);
 });
+
+test('each environment keeps its own extra tokens in both schemes', () => {
+  const EXTRAS = { lab: ['--mark'], notes: ['--tab', '--cover', '--margin', '--tape'], story: [], plate: [] };
+  const ALL_EXTRAS = ['--mark', '--tab', '--cover', '--margin', '--tape'];
+  for (const env of ENVS) {
+    const { light, dark } = palette(env);
+    for (const scheme of [light, dark]) {
+      for (const token of EXTRAS[env]) assert.ok(token in scheme, `${env} lacks ${token}`);
+      for (const token of ALL_EXTRAS.filter((t) => !EXTRAS[env].includes(t))) {
+        assert.ok(!(token in scheme), `${env} unexpectedly defines ${token}`);
+      }
+    }
+  }
+});
