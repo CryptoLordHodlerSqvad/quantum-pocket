@@ -693,7 +693,8 @@ Physics risks applied above:
   **one exchange per screen** (a line, the player's answer, the reply). Whether to extend to every chapter is
   decided after the prototype.
 - Prototype (#370): chapter 3 hypotheses, Geiger asks how to count the rare flashes at large angles, with
-  Rutherford's 1936 recollection in the solid box. The owner's decision on portrait detail and exchange length is
+  Rutherford's 1936 recollection in the solid box, placed after the hypothesis cards so the cards stay on the
+  first screen at 360 px. The owner's decision on portrait detail and exchange length is
   recorded here after the screenshots.
 
 ### Rewards
