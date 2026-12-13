@@ -1,0 +1,7 @@
+.ch09-view { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+.ch09-chamber { fill: none; stroke: var(--line); stroke-width: 2; }
+.ch09-field line { stroke: var(--line); stroke-width: 1; }
+.ch09-plate { fill: var(--text-2); opacity: 0.6; }
+.ch09-drop { fill: var(--text); }
+.ch09-lines polyline { fill: none; }
+.ch09-track { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
