@@ -198,6 +198,7 @@
   "ch10.explore.rightLess": "Right polarizer, smaller angle",
   "ch10.explore.rightMore": "Right polarizer, larger angle",
   "ch10.explore.angleText": "{value} degrees",
+  "ch10.explore.angles": "Angles: left {a}°, right {b}°",
   "ch10.explore.settings": "Solid line: first setting. Dashed line: second setting, {second}° further on.",
   "ch10.explore.same": "Solid lines: same result on both sides in {percent}% of pairs",
   "ch10.explore.s": "S = {s}, ideal value without losses",

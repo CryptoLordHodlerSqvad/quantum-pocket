@@ -198,6 +198,7 @@
   "ch10.explore.rightLess": "Polarizzatore destro, angolo minore",
   "ch10.explore.rightMore": "Polarizzatore destro, angolo maggiore",
   "ch10.explore.angleText": "{value} gradi",
+  "ch10.explore.angles": "Angoli: sinistro {a}°, destro {b}°",
   "ch10.explore.settings": "Linea piena: prima impostazione. Linea tratteggiata: seconda impostazione, {second}° più in là.",
   "ch10.explore.same": "Linee piene: stesso risultato sui due lati nel {percent}% delle coppie",
   "ch10.explore.s": "S = {s}, valore ideale senza perdite",

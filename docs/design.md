@@ -370,17 +370,17 @@ Prediction form chapter by chapter. All **[physics]**.
   the middle and a polarizer on each side, a circle with its two settings drawn through it, the first solid and the
   second, 45° further (`explore.angles.secondDeg`), dashed; under them a gauge of S from −3 to 3 with a wall at −2 and
   one at 2 (|S| ≤ 2 for every local theory; no quantum state passes 2√2) and the value as a dot; a wall passed shows
-  the crack of the run. Redrawn at once on a change, zero frames when still. Under the box the settings note, then
-  three lines from the engine: "Solid lines: same result on both sides in 15% of pairs" (cos²(b − a)), "Each
-  side alone: left 50% pass, right 50%" (`passProbability`, always one half: the coin) and "S = 0.00, ideal value
-  without losses" (`chshS` at a, a + 45°, b, b + 45°, which is 2√2 sin(2(b − a) + 45°)); the challenge strip; two
-  labelled − slider + rows, left polarizer a and right polarizer b, 0-180° in steps of 7.5° (start 0° and 67.5°: S =
-  0); below the fold the gauge caption, the explanation and the challenge list. Challenges: `correlation` done when
-  the same result comes in every pair at a and b (b = a); `singleSide` when exactly one side has left its start angle
-  (both still pass one half); `sBeyond` 2 when |S| > 2 (b − a strictly between 0° and 45°, or between 90° and 135°);
-  `sBeyond` 2.8 when |S| ≥ 2.8 (only b − a = 22.5° or 112.5°, |S| = 2.83; the neighbouring steps give 2.73). None is
-  done at the start. Cut for later: four free settings, a sampled estimate in explore, the local (gloves) model's
-  correlation as a comparison, the December 1982 switches.
+  the crack of the run. Redrawn at once on a change, zero frames when still. Under the box the settings note, the two
+  angles ("Angles: left 0°, right 67.5°"), then three lines from the engine: "Solid lines: same result on both sides
+  in 15% of pairs" (cos²(b − a)), "Each side alone: left 50.0% pass, right 50.0%" (`passProbability`, always one half:
+  the coin) and "S = 0.00, ideal value without losses" (`chshS` at a, a + 45°, b, b + 45°, which is 2√2 sin(2(b − a) +
+  45°)); the challenge strip; two labelled − slider + rows, left polarizer a and right polarizer b, 0-180° in steps of
+  7.5° (start 0° and 67.5°: S = 0); below the fold the gauge caption, the explanation and the challenge list.
+  Challenges: `correlation` done when the same result comes in every pair at a and b (b = a); `singleSide` when
+  exactly one side has left its start angle (both still pass one half); `sBeyond` 2 when |S| > 2 (b − a strictly
+  between 0° and 45°, or between 90° and 135°); `sBeyond` 2.8 when |S| ≥ 2.8 (only b − a = 22.5° or 112.5°, |S| =
+  2.83; the neighbouring steps give 2.73). None is done at the start. Cut for later: four free settings, a sampled
+  estimate in explore, the local (gloves) model's correlation as a comparison, the December 1982 switches.
 
 **Screen 7. How it went** (45-90 s, vertical scroll, tap on anecdotes)
 - The true story in cards: who, when, the first page of the article in facsimile, what changed afterwards. The
