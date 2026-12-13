@@ -5,6 +5,9 @@ import {
 } from '../engine/photoelectric.js';
 import { SPEED_OF_LIGHT } from '../engine/constants.js';
 import { uniform } from '../engine/rng.js';
+import { visibleColour } from './visible-colour.js';
+
+export { interpolateStops } from './visible-colour.js';
 
 export const TERA = 1e12;
 const NANO = 1e-9;
@@ -120,30 +123,6 @@ export function schedule(points, gapMs = 700) {
   return Object.freeze(events.sort((a, b) => a.at - b.at));
 }
 
-const VISIBLE_STOPS = Object.freeze([
-  [400, [0x82, 0x00, 0xff]],
-  [440, [0x00, 0x00, 0xff]],
-  [490, [0x00, 0xff, 0xff]],
-  [510, [0x00, 0xff, 0x00]],
-  [580, [0xff, 0xff, 0x00]],
-  [645, [0xff, 0x00, 0x00]],
-  [700, [0xff, 0x00, 0x00]],
-  [750, [0x80, 0x00, 0x00]],
-]);
-
-function hexChannel(value) {
-  return Math.round(value).toString(16).padStart(2, '0');
-}
-
-export function interpolateStops(nm) {
-  let index = 0;
-  while (index < VISIBLE_STOPS.length - 2 && nm > VISIBLE_STOPS[index + 1][0]) index += 1;
-  const [from, low] = VISIBLE_STOPS[index];
-  const [to, high] = VISIBLE_STOPS[index + 1];
-  const t = (nm - from) / (to - from);
-  return `#${low.map((c, i) => hexChannel(c + (high[i] - c) * t)).join('')}`;
-}
-
 export function wavelengthNm(thz) {
   return SPEED_OF_LIGHT / (thz * TERA) / NANO;
 }
@@ -159,9 +138,7 @@ export function challengesDone({ chapter, thz, metal, seen }) {
 }
 
 export function beamColour(thz, visible = [400, 750]) {
-  const nm = wavelengthNm(thz);
-  if (nm < visible[0] || nm > visible[1]) return null;
-  return interpolateStops(nm);
+  return visibleColour(wavelengthNm(thz), visible);
 }
 
 export function isUltraviolet(thz) {
