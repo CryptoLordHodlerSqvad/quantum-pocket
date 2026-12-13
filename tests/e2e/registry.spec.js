@@ -54,6 +54,7 @@ test('registry: the playable chapters are built from the index', async ({ page }
   await expect(page.locator('#chapter-entry-ch06')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch07')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch08')).toHaveCount(1);
+  await expect(page.locator('#chapter-entry-ch09')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch10')).toHaveCount(1);
   await expect(page.locator('.timeline-next')).toHaveCount(0);
   await expect(page.locator('#chapter-entry')).toHaveClass(/recommended/);

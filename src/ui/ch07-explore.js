@@ -8,7 +8,7 @@ import { stepRow } from './ch03-explore-parts.js';
 import { slitDrawing } from './ch07-slit.js';
 import { moreButton } from './more.js';
 
-function sliderRow(doc, { id, label, less, more, range }) {
+export function sliderRow(doc, { id, label, less, more, range }) {
   const row = element(doc, 'div', null, 'ch07-slider');
   const caption = textNode(doc, 'label', label, `${id}-label`);
   caption.htmlFor = id;
