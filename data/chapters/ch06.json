@@ -123,12 +123,10 @@
         "enthusiast": 0.5,
         "researcher": 0.1
       },
-      "params": {
-        "lambda0": 70.8,
-        "angle": 90
-      },
-      "source": "Engine compton.js, CODATA 2022: h/mc = 2.4263 pm; with Compton's lambda0 = 0.708 A (Phys. Rev. 21, 495): 71.511 at 45 deg, 73.226 at 90, 74.942 at 135. Thomson's ghost at 70.8 at every angle. Start at 70, away from both answers. Values computed by Ymir, 12/12/2026"
-    }
+      "source": "Engine compton.js, CODATA 2022: h/mc = 2.4263 pm; with Compton's lambda0 = 0.708 A (Phys. Rev. 21, 495): 71.511 at 45 deg, 73.226 at 90, 74.942 at 135. Thomson's ghost at 70.8 at every angle. Start at 70, away from both answers. Values computed by Ymir, 12/12/2026. The question's lambda0 and angle come from experiment.lambda0Pm and this angle (lead, 13/12/2026)",
+      "decimals": 1
+    },
+    "prompt": "ch06.predict.prompt"
   },
   "experiment": {
     "lambda0Pm": 70.8,
@@ -137,6 +135,15 @@
       90,
       135
     ],
+    "target": "graphite",
+    "scan": {
+      "min": 69,
+      "max": 77,
+      "step": 0.2
+    },
+    "lineWidthPm": 0.3,
+    "background": 0.08,
+    "noise": 0.015,
     "may1923": {
       "angle": 90,
       "measuredPm": 73.0,
@@ -153,13 +160,13 @@
     },
     "source": "Compton, Phys. Rev. 21, 483-502 (1923); Compton, Phys. Rev. 22, 409-413 (1923)",
     "grade": "documented",
-    "note": "engine uses today's constants; Compton's 1923 theory used h/mc = 0.0242 A. Today Mo K-alpha1 is about 70.93 pm (from memory, not read on a table): the 0.2 % gap is the X-unit scale, not Compton's error. The unshifted line is not in the engine: its weight per target is #49's model"
+    "note": "engine uses today's constants; Compton's 1923 theory used h/mc = 0.0242 A. Today Mo K-alpha1 is about 70.93 pm (from memory, not read on a table): the 0.2 % gap is the X-unit scale, not Compton's error. The unshifted line is not in the engine: its weight per target is #49's model. Game choices (lead acting as physics reviewer, 13/12/2026): the spectrometer stands at prediction.axis.angle (90 deg) and scans scan.min to scan.max in scan.step, one intensity reading per step (41 readings), on graphite (the explore target); each line a Gaussian of sigma lineWidthPm, both lines drawn with the same width so that heights compare weights (the shifted line is broader in Compton's figures, 22, 412: left out); the weights come from the engine's unshiftedFraction (Thomas-Fermi atom, golden.json compton.unshifted_fraction: graphite at 90 deg 11.7 % unshifted, while Compton's graphite showed more, partly from crystallite reflection, 22, 412-413); a flat background and a Gaussian reading noise, both as fractions of a whole line («a little erratic», 22, 412); angles are the three angles of November 1923, shown at the moment of wonder"
   },
   "unshifted": {
     "key": "ch06.unshifted",
     "view": "today",
     "source": "Compton, Phys. Rev. 21, 502 (1923); Compton, Phys. Rev. 22, 412-413 (1923)",
-    "note": "today's explanation: tightly bound electron, the whole atom recoils (carbon 12 u is about 21 900 electron masses, shift at 90 deg about 1.1e-4 pm). Compton 1923: «Perhaps if an electron is bound in the atom too firmly to recoil, the incident quantum ... may spread itself over a large number of electrons ... making interference possible» (21, 502); part from regular reflection by graphite crystallites, «the reasons underlying this distribution are puzzling» (22, 412-413). More weight for heavy targets: today's physics; Clark & Duane, PNAS 9, 413 (1923, OCR) found the shifted part «inappreciable» with heavy radiators",
+    "note": "today's explanation: tightly bound electron, the whole atom recoils (carbon 12 u is about 21 900 electron masses, shift at 90 deg about 1.1e-4 pm). Compton 1923: «Perhaps if an electron is bound in the atom too firmly to recoil, the incident quantum ... may spread itself over a large number of electrons ... making interference possible» (21, 502); part from regular reflection by graphite crystallites, «the reasons underlying this distribution are puzzling» (22, 412-413). More weight for heavy targets: today's physics; Clark & Duane, PNAS 9, 413 (1923, OCR) found the shifted part «inappreciable» with heavy radiators. The game's weight of the unshifted line is the engine's unshiftedFraction: a Thomas-Fermi atom (Moliere's fit), coherent part f^2 against the incoherent Z(1 - (f/Z)^2); today's physics, approximate, it underestimates the unshifted line of light atoms (lead, 13/12/2026)",
     "grade": "documented"
   },
   "anecdotes": [
@@ -340,8 +347,9 @@
         "id": "heavy",
         "key": "ch06.challenge.heavy",
         "type": "unshiftedDominates",
+        "angle": 90,
         "source": "Clark & Duane, Proc. Natl. Acad. Sci. 9, 413-424 (1923)",
-        "note": "with lead the unshifted line outweighs the shifted one: today's physics, Clark & Duane read on OCR",
+        "note": "at 90 deg the unshifted line outweighs the shifted one with copper, silver and lead (engine unshiftedFraction 0.67, 0.82, 0.92), not with graphite or aluminium (0.12, 0.33): today's physics in an approximate model; Clark & Duane read on OCR found the shifted line inappreciable with heavy radiators. At small angles every target wins (forward scattering is coherent), so the challenge is set at 90 deg (lead, 13/12/2026)",
         "grade": "documented"
       }
     ]
@@ -392,5 +400,10 @@
       "note": "eq. 1, h/mc = 0.0242 A; in 21 p. 487 eq. 5 as lambda0 + (2h/mc) sin^2(theta/2). Debye writes it in dimensionless frequencies, Phys. Z. 24, 162, with 0.0243e-8 cm; his p. 165 «0.0234 A» is a misprint, not used",
       "grade": "documented"
     }
-  ]
+  ],
+  "ladder": {
+    "source": "Compton, Phys. Rev. 21, 485-486 (1923)",
+    "grade": "documented",
+    "note": "ch06.ladder.ask paraphrases in Compton's voice the hypothesis noted for ch06.hypothesis.compton: each quantum spends its energy on one particular electron (p. 485), with momentum h nu0/c (p. 486), the electron recoils and the scattered quantum has less energy; «not a single adjustable constant» (p. 501). The aid ladder runs on the hypotheses screen, so the earlier text about the bench was replaced (lead, 13/12/2026)"
+  }
 }

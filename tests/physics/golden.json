@@ -10,7 +10,8 @@
     "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)",
     "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only)",
     "scope_interferometer": "interferometer (#325, chapter 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; Grangier-Roger-Aspect 1986 scan and Schwindt-Kwiat-Englert arXiv quant-ph/9908072 preprint read in full on 2026-12-12, journal pages of SKE not seen; Englert 1996 abstract only; this review checked them through the reviewer's source cards, not a new reading; Poisson alpha = 1 derived, not cited; GRA pages and wording of the duality and alpha sources corrected; code review of PR #328 on 2026-12-12: interferometer.js, anticorrelation.js and their tests read against these values, no new source read)",
-    "scope_classical_rest": "Stern-Gerlach band, cloud chamber and range in air (#298, chapters 5 and 9): values and code approved on 2026-12-12 by the lead acting as physics reviewer (every value recomputed at 60 digits from CODATA 2022 by another route; Millikan 1916 p. 385 read on the Caltech scan; Anderson 1933 pp. 491-493 and Friedrich & Herschbach 2003 pp. 54 and 56 read; PSTAR dry air fetched from NIST on 2026-12-12, the 13 table rows and 6 off-grid points match; one speed for the band by decision)"
+    "scope_classical_rest": "Stern-Gerlach band, cloud chamber and range in air (#298, chapters 5 and 9): values and code approved on 2026-12-12 by the lead acting as physics reviewer (every value recomputed at 60 digits from CODATA 2022 by another route; Millikan 1916 p. 385 read on the Caltech scan; Anderson 1933 pp. 491-493 and Friedrich & Herschbach 2003 pp. 54 and 56 read; PSTAR dry air fetched from NIST on 2026-12-12, the 13 table rows and 6 off-grid points match; one speed for the band by decision)",
+    "scope_compton_unshifted": "Compton unshifted line (#49, chapter 6): model and values set on 2026-12-13 by the lead acting as physics reviewer (the reviewer left on 2026-12-12); values recomputed in a second script, not read on a table; the model is a game choice, declared approximate in data/chapters/ch06.json"
   },
   "constants": {
     "rydberg_energy": {
@@ -623,6 +624,105 @@
         "relative": 1e-09
       },
       "source": "Compton, Phys. Rev. 21, 483-502 (1923): molybdenum K alpha 0.708 A scattered by graphite at 90 degrees, analysed with calcite (fig. 4, pp. 494-495): he measured 0.730 A, a shift of 0.022 A against 0.024 A computed. 70.8 pm is the 1923 value on Siegbahn's scale; today Mo K alpha1 is about 70.93 pm"
+    },
+    "unshifted_fraction": {
+      "cases": [
+        {
+          "wavelength": 70.8,
+          "angle": 45,
+          "Z": 6,
+          "value": 0.33422138990173483
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "Z": 6,
+          "value": 0.1169325799940016
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 135,
+          "Z": 6,
+          "value": 0.0679660411158308
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 45,
+          "Z": 13,
+          "value": 0.6501209970317248
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "Z": 13,
+          "value": 0.3349176537001188
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 135,
+          "Z": 13,
+          "value": 0.21928463887252758
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 45,
+          "Z": 29,
+          "value": 0.8740238546792036
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "Z": 29,
+          "value": 0.6673523482257052
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 135,
+          "Z": 29,
+          "value": 0.5290738147673097
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 45,
+          "Z": 47,
+          "value": 0.9373356847983713
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "Z": 47,
+          "value": 0.8208388105021295
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 135,
+          "Z": 47,
+          "value": 0.7209312669942326
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 45,
+          "Z": 82,
+          "value": 0.9725824590064244
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "Z": 82,
+          "value": 0.9213795144884098
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 135,
+          "Z": 82,
+          "value": 0.8704667326047472
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "Lead model for #49, today's physics, approximate (game choice): weight of the unshifted line = coherent part f^2 over f^2 + Z(1 - (f/Z)^2) (incoherent part of independent electrons sharing one form factor); Thomas-Fermi form factor f/Z = sum a_i b_i^2 / (b_i^2 + (q a)^2) with Moliere's screening fit a = (0.10, 0.55, 0.35), b = (6.0, 1.2, 0.3) (Moliere, Z. Naturforsch. 2a, 133 (1947), from memory, not read), a = 0.88534 a0 Z^(-1/3), q = 4 pi sin(theta/2) / lambda; angle in degrees, wavelength in pm, Z the atomic number (graphite 6, aluminium 13, copper 29, silver 47, lead 82). The statistical atom underestimates the unshifted line of light atoms; Clark & Duane, Proc. Natl. Acad. Sci. 9, 413 (1923) found the shifted line inappreciable with heavy radiators"
     }
   },
   "scattering": {
