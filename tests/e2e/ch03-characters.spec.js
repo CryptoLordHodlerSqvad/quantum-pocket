@@ -20,8 +20,25 @@ async function reachHypotheses(page, depth) {
 }
 
 async function ensureHypotheses(page) {
-  if ((await screen(page)).stage === 'hypotheses') return;
-  await page.tap('#chapter-action');
+  if ((await screen(page)).screen === 'shell') {
+    await Promise.all([page.waitForEvent('load'), page.tap('#chapter-entry-ch03')]);
+    await waitForGame(page);
+    await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
+  }
+  for (let attempt = 0; attempt < 4 && (await screen(page)).stage !== 'hypotheses'; attempt += 1) {
+    const before = (await screen(page)).stage;
+    if (await page.locator('[data-depth="explorer"]').isVisible()) {
+      await page.tap('[data-depth="explorer"]');
+    } else {
+      await page.tap('#chapter-action');
+    }
+    await expect
+      .poll(async () => {
+        const stage = (await screen(page)).stage;
+        return stage !== before || stage === 'hypotheses';
+      })
+      .toBe(true);
+  }
   await expectStage(page, 'hypotheses');
 }
 
