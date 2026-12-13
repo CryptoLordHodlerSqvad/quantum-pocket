@@ -77,3 +77,12 @@ test('the dial css has the dial and arm rules', () => {
   assert.match(css, /\.ch06-dial\s*\{/);
   assert.match(css, /\.ch06-arm\s*\{/);
 });
+
+test('the readout row wraps and the readout text takes its own line when large', () => {
+  const css = readFileSync(new URL('../../css/compton.css', import.meta.url), 'utf8');
+  const row = css.match(/\.ch06-readout\s*\{[^}]*\}/)?.[0] ?? '';
+  const value = css.match(/\.ch06-readout #explore-value\s*\{[^}]*\}/)?.[0] ?? '';
+  assert.match(row, /flex-wrap:\s*wrap/);
+  assert.match(value, /flex:\s*1 1 10em/);
+  assert.match(value, /min-width:\s*0/);
+});

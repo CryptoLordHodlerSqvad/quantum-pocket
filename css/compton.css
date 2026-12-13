@@ -2,8 +2,8 @@
 .ch06-angle { min-height: 48px; min-width: 48px; }
 .ch06-angle[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
 #ch06-shift { font-variant-numeric: tabular-nums; }
-.ch06-readout { display: flex; align-items: center; gap: 8px; min-height: 56px; }
-.ch06-readout #explore-value { flex: 1; }
+.ch06-readout { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 56px; }
+.ch06-readout #explore-value { flex: 1 1 10em; min-width: 0; }
 .ch06-dial { width: 96px; height: 56px; flex: none; }
 .ch06-beam { stroke: var(--text-2); stroke-width: 2; }
 .ch06-forward { stroke: var(--line); stroke-dasharray: 3 3; }
