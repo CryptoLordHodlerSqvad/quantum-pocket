@@ -152,8 +152,8 @@ Prediction form chapter by chapter. All **[physics]**.
   a0/μ from the engine up to the upper level, the jump as an arrow, labelled "Bohr model, 1913", with the orbits
   text; a third tap goes back to the ladder, another line opens its ladder. `aria-pressed` on the line buttons; one
   polite live line says what is shown. Franck and Hertz stay text: no simulation.
-- Chapter 5 (#48, lead acting as physics reviewer 13/12/2026, essential version): no 3D on this screen. The plate is
-  a chart: along the slit −0.6 to +0.6 mm left to right, deflection −0.15 to +0.15 mm upwards. 240 silver atoms
+- Chapter 5 (#48, lead acting as physics reviewer 13/12/2026, essential version): engine key `stern-gerlach` (the
+  registries are keyed by engine, and chapters 10 and 11 say `qubit`); no 3D on this screen. The plate is a chart: along the slit −0.6 to +0.6 mm left to right, deflection −0.15 to +0.15 mm upwards. 240 silver atoms
   (`experiment.atoms`), one at a time with a tick: the first 10 every 300 ms, then one every 25 ms. Each atom leaves
   the oven with a random orientation (cos θ uniform, as for the classical band) and the qubit engine measures it
   along the field: up with probability (1 + cos θ)/2, so half and half. It lands at a random point along the slit, on

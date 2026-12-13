@@ -1,7 +1,7 @@
 {
   "id": "ch05",
   "year": 1922,
-  "engine": "qubit",
+  "engine": "stern-gerlach",
   "title": {
     "key": "ch05.title",
     "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
