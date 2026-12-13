@@ -1,0 +1,120 @@
+[data-style] {
+  --radius: 4px;
+  --accent-press: #0a1a3f;
+  --grid-v: var(--grid);
+  --shadow: 2px 3px 0 var(--shade);
+  --shadow-button: 3px 4px 0 var(--shade);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid-v) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+[data-style='story'] {
+  --bg: #f4eedd;
+  --surface: #fbf7ea;
+  --text: #1d2530;
+  --text-2: #414a57;
+  --line: #918972;
+  --accent: #1e4f8f;
+  --on-accent: #ffffff;
+  --yes: #1e6b3a;
+  --no: #b3261e;
+  --grid: #cfd8d2;
+  --grid-size: 16px;
+  --shade: #d9d1ba;
+}
+[data-style='lab'] {
+  --bg: #10366b;
+  --surface: #0c2b57;
+  --text: #eef4ff;
+  --text-2: #c4d6f5;
+  --line: #7fa0d6;
+  --accent: #71a2e1;
+  --on-accent: #0c2b57;
+  --yes: #8fe0a8;
+  --no: #ffaca5;
+  --grid: #1d4682;
+  --grid-size: 20px;
+  --shade: #0c2b57;
+  --mark: #ffd65a;
+}
+[data-style='plate'] {
+  --bg: #0b0c0e;
+  --surface: #1a1c20;
+  --text: #ece7dc;
+  --text-2: #b9b3a6;
+  --line: #8f8a7e;
+  --accent: #5b93e0;
+  --on-accent: #0b0c0e;
+  --yes: #6fcf8f;
+  --no: #ff8a80;
+  --grid: transparent;
+  --grid-v: transparent;
+  --grid-size: 20px;
+  --shade: #000000;
+}
+[data-style='notes'] {
+  --bg: #fbf5e1;
+  --surface: #ffffff;
+  --text: #1d2530;
+  --text-2: #414a57;
+  --line: #918972;
+  --accent: #1e4f8f;
+  --on-accent: #ffffff;
+  --yes: #1e6b3a;
+  --no: #b3261e;
+  --grid: #b9c9dc;
+  --grid-v: transparent;
+  --grid-size: 28px;
+  --shade: #d9d1ba;
+  --cover: #22344f;
+  --tab: #c9bf9f;
+  --margin: #c9584f;
+  --tape: #e6d58a;
+}
+@media (prefers-color-scheme: dark) {
+  [data-style='story'] {
+    --bg: #1a1d22;
+    --surface: #23272e;
+    --text: #ece6d6;
+    --text-2: #b9b3a4;
+    --line: #7e8794;
+    --accent: #8fb4ea;
+    --on-accent: #10233f;
+    --yes: #7fcf98;
+    --no: #ff8f86;
+    --grid: #2a3038;
+    --shade: #0d0f12;
+  }
+  [data-style='lab'] {
+    --bg: #0a1f3d;
+    --surface: #071830;
+    --text: #e6eefc;
+    --text-2: #b4c8ea;
+    --line: #6f90c6;
+    --accent: #6d9de0;
+    --on-accent: #071830;
+    --yes: #84d79d;
+    --no: #ff9f97;
+    --grid: #13305a;
+    --shade: #04101f;
+    --mark: #f2c94c;
+  }
+  [data-style='notes'] {
+    --bg: #1f2228;
+    --surface: #282c33;
+    --text: #ece6d6;
+    --text-2: #b9b3a4;
+    --line: #7e8794;
+    --accent: #8fb4ea;
+    --on-accent: #10233f;
+    --yes: #7fcf98;
+    --no: #ff8f86;
+    --grid: #333b47;
+    --shade: #101216;
+    --cover: #101a2b;
+    --tab: #4a4535;
+    --margin: #e07a70;
+    --tape: #8f8350;
+  }
+}
