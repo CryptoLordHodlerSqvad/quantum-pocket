@@ -99,6 +99,30 @@ Prediction form chapter by chapter. All **[physics]**.
 - The prediction locks with a tap and becomes a **ghost** on the detector: it stays over the result. This is the
   step that makes people learn (predict before you see).
 - "I don't know" is allowed and not punished: you just watch, and the game notes it without judgement.
+- One line (above the choices; below the axis controls, which must stay above the fold) says that the question asks what the player expects, not what the
+  hypothesis under test says (`chapter.predictNote`).
+- **Asked once per play** (#398). The first locked prediction stands until "Play again": testing another
+  hypothesis after a refuted one goes from the bench straight to the measurement with the same ghost, a retest
+  of a refuted card never reaches the bench (#397), and a reload keeps the prediction (the snapshot's
+  `prediction`; a reload during the measurement resumes on the bench, not on the question). "How it went" shows
+  that first prediction. Changing it after seeing the data would turn the prediction into a reading.
+- **Prediction against measurement** (#398). Beside the stamp, every verdict (holds or not) carries one line,
+  `verdict.outcome`, computed at the verdict from the same measured data the judge used, never written in a
+  chapter file. No points and no badge: it compares the player with nature, never with the card being tested.
+
+| Prediction | Measured value (engine) | Line |
+|---|---|---|
+| A choice with a hypothesis (ch01, ch10, ch11 in the first PR) | that hypothesis judged by the kind's own judge on this run's data | `chapter.outcome.agrees` or `.differs`, with the choice's label |
+| "I don't know" | none | `chapter.outcome.unknown` |
+| A number, ch01 | the measured point at the axis temperature (1,400 °C) and its σ, the engine's noise | `ch01.outcome` + `chapter.outcome.within` or `.outside` |
+| A number, ch10 | S and its error from all the pairs, the estimate the judge uses | `ch10.outcome` + within or outside |
+| A number, ch11 | V and its error from all the photons, the estimate the judge uses | `ch11.outcome` + within or outside |
+| Any prediction, ch02 to ch09 | not yet: the second pull request wires their runs and each kind's `answer` | no line |
+
+  "Within" is computed: |predicted − measured| ≤ the 1σ error shown, on the values rounded to the decimals shown (plus 1e-9 for float noise), so the line never contradicts its own figures; numbers are shown
+  with the axis decimals (two where the axis gives none) through `Intl.NumberFormat`. Chapter 1 asks at 1,400 °C,
+  a temperature Rubens and Kurlbaum measured, and the comparison is made there; the gap line under a refuted card
+  names the point of largest disagreement (the hottest, 1,474 °C), and says so ("Largest gap at ...").
 
 **Screen 5. Nature answers** (30-60 s, watching; tap to speed up)
 - The experiment runs on the exact engine and is seen one event at a time (section 2). The pace rises by itself:

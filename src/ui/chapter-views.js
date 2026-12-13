@@ -166,15 +166,22 @@ export function hypothesesView(context) {
   return view;
 }
 
-export function predictView(context) {
+function choiceView(context, note) {
   const { doc, t, chapter } = context;
-  const depth = context.depth();
-  if (stepFor(chapter.prediction.axis, depth) !== null) {
-    return context.createPredict({ doc, t, chapter, depth, onPick: context.onPick }).element;
-  }
   const view = element(doc, 'div');
   const prompt = element(doc, 'p');
   prompt.textContent = t(chapter.prediction.prompt ?? 'chapter.predict');
-  view.append(prompt, ...choiceNodes(context, chapter.prediction.choices));
+  view.append(note, prompt, ...choiceNodes(context, chapter.prediction.choices));
+  return view;
+}
+
+export function predictView(context) {
+  const { doc, t, chapter } = context;
+  const depth = context.depth();
+  const note = element(doc, 'p', 'chapter-predict-note');
+  note.textContent = t('chapter.predictNote');
+  if (stepFor(chapter.prediction.axis, depth) === null) return choiceView(context, note);
+  const view = context.createPredict({ doc, t, chapter, depth, onPick: context.onPick }).element;
+  view.append(note);
   return view;
 }

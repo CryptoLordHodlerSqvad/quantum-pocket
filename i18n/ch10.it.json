@@ -202,5 +202,6 @@
   "ch10.explore.settings": "Linea piena: prima impostazione. Linea tratteggiata: seconda impostazione, {second}° più in là.",
   "ch10.explore.same": "Linee piene: stesso risultato sui due lati nel {percent}% delle coppie",
   "ch10.explore.s": "S = {s}, valore ideale senza perdite",
-  "ch10.explore.walls": "Le teorie locali restano fra i due muri, da {low} a {high}."
+  "ch10.explore.walls": "Le teorie locali restano fra i due muri, da {low} a {high}.",
+  "ch10.outcome": "Avevi previsto S = {predicted}; misurato S = {measured} ± {error}."
 }

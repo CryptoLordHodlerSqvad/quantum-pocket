@@ -32,7 +32,7 @@ test('an answer replaces the rules hint, and without one the ready hint stays', 
 
 test('chapter screen sends Ready through the bench answer before the prediction', async () => {
   const source = readFileSync(new URL('../../src/ui/chapter-screen.js', import.meta.url), 'utf8');
-  assert.ok(source.includes("bench.answerUnsuitable() || goTo('predict')"));
+  assert.ok(source.includes("bench.answerUnsuitable() || (prediction === null ? goTo('predict') : enterNature())"));
 });
 
 test('the bench clears its answer when the setup changes', () => {

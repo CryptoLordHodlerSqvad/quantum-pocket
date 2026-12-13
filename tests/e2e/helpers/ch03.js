@@ -45,6 +45,7 @@ export async function engineInPage(page, formula) {
 }
 
 export async function predictWith(page, depth, choice) {
+  if ((await screen(page)).stage === 'nature') return;
   if (depth === 'explorer') {
     await page.tap(`[data-choice="${choice}"]`);
     return;

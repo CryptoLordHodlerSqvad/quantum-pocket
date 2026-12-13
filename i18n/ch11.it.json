@@ -213,5 +213,6 @@
   "ch11.explore.plate": "Lamina a {angle}°",
   "ch11.explore.value": "Visibilità {v}, distinguibilità {d}, V² + D² = {sum}",
   "ch11.explore.guess": "Strada indovinata dalla polarizzazione: giusta il {percent}% delle volte al massimo",
-  "ch11.explore.axisY": "Probabilità"
+  "ch11.explore.axisY": "Probabilità",
+  "ch11.outcome": "Avevi previsto V = {predicted}; misurato V = {measured} ± {error}."
 }

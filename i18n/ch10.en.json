@@ -202,5 +202,6 @@
   "ch10.explore.settings": "Solid line: first setting. Dashed line: second setting, {second}° further on.",
   "ch10.explore.same": "Solid lines: same result on both sides in {percent}% of pairs",
   "ch10.explore.s": "S = {s}, ideal value without losses",
-  "ch10.explore.walls": "Local theories stay between the two walls, from {low} to {high}."
+  "ch10.explore.walls": "Local theories stay between the two walls, from {low} to {high}.",
+  "ch10.outcome": "You predicted S = {predicted}; measured S = {measured} ± {error}."
 }

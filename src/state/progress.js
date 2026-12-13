@@ -130,7 +130,10 @@ export function saveProgress(storage, chapter, snapshot, notebook, others) {
   }
 }
 
-export function resumeStage(stage) {
+const LOCKED_STAGES = Object.freeze(['predict', 'nature', 'verdict']);
+
+export function resumeStage(stage, locked = false) {
+  if (locked && LOCKED_STAGES.includes(stage)) return 'bench';
   return stage === 'nature' || stage === 'verdict' ? 'predict' : stage;
 }
 

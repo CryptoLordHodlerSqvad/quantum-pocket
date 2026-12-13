@@ -1,7 +1,8 @@
 import { natureChart, natureView, verdictView, verdictState } from './chapter-result.js';
 import { createFrameLoop } from './chapter-clock.js';
 import { roundTo, pointsInto } from './chapter-views.js';
-import { measurePoints, judge } from '../chapters/ch01.js';
+import { measurePoints, judge, answer } from '../chapters/ch01.js';
+import { outcomeOf } from '../chapters/outcome.js';
 
 const POINT_INTERVAL = 700;
 const CHIME_DELAY = 500;
@@ -63,7 +64,15 @@ export function createRun({ doc, t, chapter, seed, isVisible, onDone, depth, sou
 
   function finish() {
     const { holds, worst } = judge(run.points, run.chosen.formula, experiment);
-    run.verdict = verdictState({ holds, worst });
+    run.verdict = {
+      ...verdictState({ holds, worst }),
+      outcome: outcomeOf({
+        chapter,
+        ghost: run.ghost,
+        answer: answer(chapter, run.points),
+        holdsFor: (h) => judge(run.points, h.formula, experiment).holds,
+      }),
+    };
     playVerdict(holds);
     onDone(run.verdict);
   }

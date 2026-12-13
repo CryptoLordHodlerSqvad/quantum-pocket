@@ -54,6 +54,10 @@ export function points(chapter, seed) {
   );
 }
 
+export function answer(chapter, estimate) {
+  return { value: estimate.V, error: estimate.error, params: {} };
+}
+
 export function total(chapter) {
   return photonTotal(chapter);
 }

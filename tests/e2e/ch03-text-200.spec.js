@@ -63,8 +63,6 @@ test('chapter 3 stages fit with text at 200% at 320 px', async ({ page }) => {
   await expectInsideChapter(page);
 
   await page.tap('#chapter-action');
-  await expectStage(page, 'predict');
-  await page.tap('#predict-lock');
   await expectStage(page, 'nature');
   await advance(page, 60000);
   await expectStage(page, 'verdict');

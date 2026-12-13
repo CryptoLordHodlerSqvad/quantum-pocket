@@ -1,4 +1,5 @@
-import { judge } from '../chapters/ch11.js';
+import { answer, judge } from '../chapters/ch11.js';
+import { outcomeOf } from '../chapters/outcome.js';
 import { firedAt, SLOW_COUNT, VERDICT_MS } from '../chapters/ch03-pace.js';
 import { estimateAt, runPhotons, stepCounts, totals } from '../chapters/ch11-photons.js';
 import { createFrameLoop } from './chapter-clock.js';
@@ -96,16 +97,19 @@ export function createPhotonRun({ doc, t, chapter, seed, isVisible, onDone, dept
   }
 
   function finish() {
-    const { holds, worst } = judge(
-      chapter,
-      estimateAt(chapter, run.photons, run.photons.length),
-      run.chosen.formula,
-    );
+    const estimate = estimateAt(chapter, run.photons, run.photons.length);
+    const { holds, worst } = judge(chapter, estimate, run.chosen.formula);
     run.verdict = {
       holds,
       V: roundTo(worst.V, 4),
       error: roundTo(worst.error, 4),
       sigmas: roundTo(worst.sigmas, 2),
+      outcome: outcomeOf({
+        chapter,
+        ghost: run.ghost,
+        answer: answer(chapter, estimate),
+        holdsFor: (h) => judge(chapter, estimate, h.formula).holds,
+      }),
     };
     if (holds) {
       run.electrons = chapter.experiment.biprism.frames[0];

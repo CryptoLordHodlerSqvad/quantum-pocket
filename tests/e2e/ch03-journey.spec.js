@@ -57,9 +57,8 @@ for (const depth of DEPTHS) {
     await expectStage(page, 'bench');
     expect((await screen(page)).bench.ready).toBe(true);
     await page.tap('#chapter-action');
-    await expectStage(page, 'predict');
-    await predictWith(page, depth, 'back');
     await expectStage(page, 'nature');
+    expect((await screen(page)).prediction).not.toBeNull();
 
     await advance(page, 60000);
     await expectStage(page, 'verdict');

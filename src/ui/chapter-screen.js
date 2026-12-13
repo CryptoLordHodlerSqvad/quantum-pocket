@@ -49,7 +49,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
   const details = createDetails({ doc, sound, win: doc.defaultView });
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict };
-  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => bench.answerUnsuitable() || goTo('predict'), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay, toForward: forward.kind === 'open' ? () => onForward(forward.id) : null, toTimeline: forward.kind === 'open' ? null : exit };
+  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => bench.answerUnsuitable() || (prediction === null ? goTo('predict') : enterNature()), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay, toForward: forward.kind === 'open' ? () => onForward(forward.id) : null, toTimeline: forward.kind === 'open' ? null : exit };
 
   function pushEntry(state) {
     push(state);
@@ -94,7 +94,6 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   }
 
   function retry() {
-    prediction = null;
     goTo('hypotheses');
   }
 
@@ -144,10 +143,10 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
 
   return Object.freeze({
     open(snapshot = null) {
-      stage = snapshot ? resumeStage(snapshot.stage) : 'read';
+      prediction = restoredPrediction(chapter, snapshot?.prediction ?? null);
+      stage = snapshot ? resumeStage(snapshot.stage, prediction !== null) : 'read';
       finished = snapshot !== null && isFinished(snapshot);
       hypothesis = snapshot?.hypothesis ?? null;
-      prediction = stage === 'explore' || stage === 'history' ? restoredPrediction(chapter, snapshot?.prediction ?? null) : null;
       pushed = 0;
       restarting = false;
       tried.splice(0, tried.length, ...(snapshot?.tried ?? []));
@@ -183,7 +182,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       }
       if (!state.panel && panelOpen) return;
       if (stage === 'nature' || stage === 'verdict') run.reset();
-      show(resumeStage(state.stage ?? 'read'));
+      show(resumeStage(state.stage ?? 'read', prediction !== null && stage !== 'nature'));
     },
     state() {
       return screenState({ chapter, stage, hypothesis, prediction, tried, run, explore, bench, aid, notes, idle });

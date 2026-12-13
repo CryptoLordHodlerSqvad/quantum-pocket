@@ -116,7 +116,8 @@ export function natureView({ doc, t, chapter, chart, chosen, ghost, count, estim
 }
 
 function verdictParts({ doc, t, chapter, chosen, verdict, depth }) {
-  if (verdict.holds) return holdsParts({ doc, t, chapter, depth });
+  const outcome = verdict.outcome;
+  if (verdict.holds) return holdsParts({ doc, t, chapter, depth, outcome });
   const lang = doc.documentElement.lang;
   const gap = t(`ch10.gap.${chosen.id}`, {
     params: {
@@ -127,7 +128,7 @@ function verdictParts({ doc, t, chapter, chosen, verdict, depth }) {
       ideal: formatTimes(lang, idealS(chapter), 2),
     },
   });
-  return gapParts({ doc, t, chapter, chosen, gap });
+  return gapParts({ doc, t, chapter, chosen, gap, outcome });
 }
 
 export function verdictView({
