@@ -6,6 +6,8 @@ import { kind as sternGerlach } from './ch05.js';
 import { kind as compton } from './ch06.js';
 import { kind as waves } from './ch07.js';
 import { kind as orbital } from './ch08.js';
+import { kind as classical } from './ch09.js';
+import { kind as bell } from './ch10.js';
 import { kind as interferometer } from './ch11.js';
 
 const KINDS = Object.freeze({
@@ -17,6 +19,8 @@ const KINDS = Object.freeze({
   compton,
   waves,
   orbital,
+  classical,
+  bell,
   interferometer,
 });
 

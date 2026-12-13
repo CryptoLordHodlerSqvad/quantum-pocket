@@ -146,12 +146,61 @@
     "researcher": "Aspect chiude l'articolo di luglio con due scappatoie aperte: la bassa efficienza dei rivelatori e il carattere statico dei polarizzatori, per cui annuncia un esperimento con analizzatori variabili. Entrambe cadono insieme solo nel 2015. Una terza, la libertà di scelta delle impostazioni, si può solo spingere più indietro nel tempo. E la violazione esclude il realismo locale senza scegliere fra le interpretazioni della meccanica quantistica."
   },
   "ch10.explore.explain": {
-    "explorer": "Gira i due polarizzatori. Con angoli uguali i risultati coincidono sempre; un lato da solo resta una moneta. Cerca gli angoli che portano S più in alto.",
+    "explorer": "Gira i due polarizzatori. Con angoli uguali i risultati coincidono sempre; un lato da solo resta una moneta. Cerca gli angoli che portano S più lontano oltre un muro.",
     "enthusiast": "La correlazione dipende solo dalla differenza fra gli angoli: massima con polarizzatori paralleli, opposta a novanta gradi. Ogni lato da solo dà metà e metà, a qualunque angolo. S combina quattro correlazioni: con gli angoli giusti supera il muro.",
-    "researcher": "Per lo stato della cascata la correlazione vale il coseno del doppio della differenza fra gli angoli. Le probabilità marginali restano un mezzo a ogni impostazione. S somma quattro correlazioni con un segno meno; il massimo, due radici di due, si ottiene con le impostazioni di un lato a quarantacinque gradi fra loro e quelle dell'altro, anch'esse a quarantacinque gradi fra loro, spostate di ventidue gradi e mezzo. Il valore è una stima con il suo errore."
+    "researcher": "Per lo stato della cascata la correlazione vale il coseno del doppio della differenza fra gli angoli. Le probabilità marginali restano un mezzo a ogni impostazione. S somma quattro correlazioni con un segno meno; il massimo, due radici di due, si ottiene con le impostazioni di un lato a quarantacinque gradi fra loro e quelle dell'altro, anch'esse a quarantacinque gradi fra loro, spostate di ventidue gradi e mezzo. Qui S è il valore ideale, senza perdite: una misura reale dà una stima con il suo errore."
   },
   "ch10.challenge.sameAngle": "Trova gli angoli dove i due lati danno sempre lo stesso risultato.",
   "ch10.challenge.oneSide": "Gira un lato solo e controlla: passa sempre metà dei fotoni.",
-  "ch10.challenge.beatWall": "Porta la stima di S sopra il muro, oltre l'errore.",
-  "ch10.challenge.maximum": "Trova gli angoli che danno la S più alta."
+  "ch10.challenge.beatWall": "Porta S oltre uno dei due muri.",
+  "ch10.challenge.maximum": "Trova gli angoli che portano S più lontano oltre un muro.",
+  "ch10.predict.prompt": "Dove si assesta S: sotto il muro o sopra?",
+  "ch10.predict.value": "S = {value}",
+  "ch10.predict.valueText": "S uguale a {value}",
+  "ch10.ghostMark": "La tua previsione: S = {value}",
+  "ch10.predictionMark": "Per S avevi previsto {value}",
+  "ch10.thumbX": "Coppie",
+  "ch10.thumbY": "S",
+  "ch10.axisX": "Coppie misurate (scala logaritmica)",
+  "ch10.axisY": "Stima di S",
+  "ch10.wall": "Linea spessa: il muro, il limite {wall} di ogni teoria locale",
+  "ch10.curve.local": "Limite di ogni teoria locale",
+  "ch10.curve.quantum": "Meccanica quantistica",
+  "ch10.pairs.one": "{count} coppia",
+  "ch10.pairs.other": "{count} coppie",
+  "ch10.estimate": "S = {s} ± {error}",
+  "ch10.estimate.none": "S: ancora poche coppie",
+  "ch10.sides": "Ogni lato da solo: passa il {left}% a sinistra, {right}% a destra",
+  "ch10.left": "Sinistra",
+  "ch10.right": "Destra",
+  "ch10.phase.start": "Coppie: polarizzatore sinistro a {a}° e {aPrime}°, destro a {b}° e {bPrime}°",
+  "ch10.phase.crack": "Il muro si incrina: S = {s} ± {error}, barra tutta sopra",
+  "ch10.phase.end": "{count} coppie: S = {s} ± {error}",
+  "ch10.gap.local": {
+    "explorer": "La stima di S si è fermata a {s} ± {error}, ben sopra il muro.",
+    "enthusiast": "La stima di S si è fermata a {s} ± {error}: {sigmas} barre d'errore sopra il muro.",
+    "researcher": "Stima finale S = {s} ± {error}, {sigmas} errori standard sopra il limite locale {wall}."
+  },
+  "ch10.gap.quantum": {
+    "explorer": "La stima di S si è fermata a {s} ± {error}, lontano dal valore quantistico {ideal}.",
+    "enthusiast": "La stima di S si è fermata a {s} ± {error}: {sigmas} barre d'errore dal valore quantistico {ideal}.",
+    "researcher": "Stima finale S = {s} ± {error}, {sigmas} errori standard dal valore quantistico ideale {ideal}."
+  },
+  "ch10.hint.quantum": {
+    "explorer": "Questa volta il conteggio è finito lontano dal valore quantistico: una fluttuazione rara di un numero finito di coppie.",
+    "enthusiast": "Un numero finito di coppie dà una stima che fluttua. Questa volta è finita insolitamente lontano dal valore quantistico: un caso molto raro.",
+    "researcher": "La stima finale cade oltre il numero ammesso di errori standard dal valore ideale: una fluttuazione di un campione finito, molto rara con tante coppie."
+  },
+  "ch10.explore.left": "Polarizzatore sinistro",
+  "ch10.explore.right": "Polarizzatore destro",
+  "ch10.explore.leftLess": "Polarizzatore sinistro, angolo minore",
+  "ch10.explore.leftMore": "Polarizzatore sinistro, angolo maggiore",
+  "ch10.explore.rightLess": "Polarizzatore destro, angolo minore",
+  "ch10.explore.rightMore": "Polarizzatore destro, angolo maggiore",
+  "ch10.explore.angleText": "{value} gradi",
+  "ch10.explore.angles": "Angoli: sinistro {a}°, destro {b}°",
+  "ch10.explore.settings": "Linea piena: prima impostazione. Linea tratteggiata: seconda impostazione, {second}° più in là.",
+  "ch10.explore.same": "Linee piene: stesso risultato sui due lati nel {percent}% delle coppie",
+  "ch10.explore.s": "S = {s}, valore ideale senza perdite",
+  "ch10.explore.walls": "Le teorie locali restano fra i due muri, da {low} a {high}."
 }

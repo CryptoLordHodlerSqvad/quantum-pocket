@@ -46,7 +46,7 @@ async function chapterLabel(page, key, year) {
 test('registry: the playable chapters are built from the index', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await openHome(page);
-  await expect(page.locator('.timeline-card')).toHaveCount(9);
+  await expect(page.locator('.timeline-card')).toHaveCount(11);
   await expect(page.locator('#chapter-entry-ch02')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch03')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch04')).toHaveCount(1);
@@ -54,6 +54,8 @@ test('registry: the playable chapters are built from the index', async ({ page }
   await expect(page.locator('#chapter-entry-ch06')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch07')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch08')).toHaveCount(1);
+  await expect(page.locator('#chapter-entry-ch09')).toHaveCount(1);
+  await expect(page.locator('#chapter-entry-ch10')).toHaveCount(1);
   await expect(page.locator('#chapter-entry-ch11')).toHaveCount(1);
   await expect(page.locator('.timeline-next')).toHaveCount(0);
   await expect(page.locator('#chapter-entry')).toHaveClass(/recommended/);

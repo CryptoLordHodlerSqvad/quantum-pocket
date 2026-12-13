@@ -47,6 +47,12 @@ function realFiles() {
     'chapters/ch08.json': readJson('data/chapters/ch08.json'),
     'i18n/ch08.it.json': readJson('i18n/ch08.it.json'),
     'i18n/ch08.en.json': readJson('i18n/ch08.en.json'),
+    'chapters/ch09.json': readJson('data/chapters/ch09.json'),
+    'i18n/ch09.it.json': readJson('i18n/ch09.it.json'),
+    'i18n/ch09.en.json': readJson('i18n/ch09.en.json'),
+    'chapters/ch10.json': readJson('data/chapters/ch10.json'),
+    'i18n/ch10.it.json': readJson('i18n/ch10.it.json'),
+    'i18n/ch10.en.json': readJson('i18n/ch10.en.json'),
     'chapters/ch11.json': readJson('data/chapters/ch11.json'),
     'i18n/ch11.it.json': readJson('i18n/ch11.it.json'),
     'i18n/ch11.en.json': readJson('i18n/ch11.en.json'),
@@ -64,6 +70,8 @@ describe('readRegistry', () => {
       { id: 'ch06', coming: false },
       { id: 'ch07', coming: false },
       { id: 'ch08', coming: false },
+      { id: 'ch09', coming: false },
+      { id: 'ch10', coming: false },
       { id: 'ch11', coming: false },
     ]);
   });
@@ -87,7 +95,7 @@ describe('loadRegistry', () => {
   test('playable chapters load in order and coming ones make no request', async () => {
     const { fetchFn, requests } = fakeFetch(realFiles());
     const registry = await loadRegistry(fetchFn);
-    assert.equal(registry.length, 9);
+    assert.equal(registry.length, 11);
     assert.equal(registry[0].id, 'ch01');
     assert.equal(registry[0].coming, false);
     assert.equal(registry[0].chapter.id, 'ch01');
@@ -106,8 +114,12 @@ describe('loadRegistry', () => {
     assert.equal(registry[6].coming, false);
     assert.equal(registry[7].chapter.id, 'ch08');
     assert.equal(registry[7].coming, false);
-    assert.equal(registry[8].chapter.id, 'ch11');
+    assert.equal(registry[8].chapter.id, 'ch09');
     assert.equal(registry[8].coming, false);
+    assert.equal(registry[9].chapter.id, 'ch10');
+    assert.equal(registry[9].coming, false);
+    assert.equal(registry[10].chapter.id, 'ch11');
+    assert.equal(registry[10].coming, false);
 
     const fakeIndex = { chapters: [{ id: 'ch01' }, { id: 'ch02', coming: true }] };
     const files = { ...realFiles(), 'chapters/index.json': fakeIndex };

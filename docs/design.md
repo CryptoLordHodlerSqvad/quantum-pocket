@@ -85,8 +85,8 @@ Prediction form chapter by chapter. All **[physics]**.
 | 6 | Peak in the same place (classical); shifted peak (bouncing quantum); I don't know | Scattered wavelength at the chosen angle, in pm |
 | 7 | Peaks fixed at the same angle for every voltage (the transparent directions Davisson and Germer expected); a peak that moves with the voltage (de Broglie); I don't know. Both drawn as the peak's angle against the voltage, 30-70 V: a flat line at 50° and the engine's arcsin(λ/d) | Peak angle at 54 V, in degrees from the incident beam (20-90, steps 5 and 1, start 75; engine 50.9, Table I of Phys. Rev. 30: 50) |
 | 8 | All at one distance (Bohr's circle); a mist with no points (Schrödinger's charge); points piling up, dense near the nucleus (Born); "I don't know" as text (#53) | Out of 100 position measurements in the ground state, how many fall farther than 53 pm (the Bohr radius). Bohr: none, all on the ring; Born: 68 on average (P = 0.676 beyond 53 pm with reduced mass, 1 − 5e⁻² at a0); Schrödinger's charge: no points, 68 % of the charge |
-| 9 | Electron coming down from above like cosmic rays; light positive particle going up; proton (three hypotheses, "I don't know" as text). In the photo of 2 August 1932 the track curves more in the upper half: the particle goes up | Track length above the plate, in cm. A proton with that curvature would have 0.3 MeV and about 0.5 cm range in air; the observed track exceeds 5 cm (Anderson, Phys. Rev. 43, 491) |
-| 10 | S below 2 (local); S above 2; I don't know | Value of S, from 0 to 4 (pure number: the axis says so) |
+| 9 | Electron coming down from above like cosmic rays; light positive particle going up; proton (three hypotheses, "I don't know" as text). Each drawing is the track in the chamber as that hypothesis would draw it: the electron curving more below the plate, the positive curving more above and going on, the proton stopping just above the plate. In the photo of 2 August 1932 the track curves more in the upper half: the particle goes up | Visible length of the track above the plate, in cm (0-7, steps 0.5 and 0.1, start 1, one decimal; the question quotes the upper radius from the engine, 5.0 cm). A proton with that curvature would have 0.27 MeV and stop in less than half a centimetre of air (Anderson 1933: about 5 mm; NIST PSTAR today: 0.38 cm); the visible track is 5 cm, at least ten times as much (Anderson, Phys. Rev. 43, 491) |
+| 10 | S stays below the wall (local: a flat line at 2, the most any local theory reaches); S passes the wall (quantum: a flat line at the engine's 2√2); I don't know. Both drawn as the estimate of S (0 to 4) against the pairs measured (log scale, 8 to 2048) | Value of S, from 0 to 3 (pure number: the axis says so; steps 0.1 and 0.01, start 0; engine 2.83, Aspect 1982 2.697 ± 0.015) |
 | 11 | Full oscillations, as without the plate (Einstein's proposal: the path read and V = 1); lower oscillations, not gone (Wootters and Zurek: the engine's V = \|cos φ\|); I don't know. Both drawn as one detector's clicks per step (0 to 40) against the path difference, 0 to 2 wavelengths, with the plate at 45° | Visibility V of the oscillations with the plate at 45°, from 0 to 1 (steps 0.05 and 0.01, start 0.3, two decimals; engine 0.71, Schwindt, Kwiat and Englert 1999 fig. 2: about 0.7) |
 
 - Never a freehand curve: it is a path gesture, hard one-handed and excluded by WCAG 2.5.1 as the only way.
@@ -243,6 +243,54 @@ Prediction form chapter by chapter. All **[physics]**.
   1926), each with its "Tell me more". The 2s state and its empty shell are in explore. Prediction (Screen 4): three
   drawings for three hypotheses, so the explorer's «I don't know» is a line of text under them; enthusiast and
   researcher place a count from 0 to 100 (steps 5 and 1, start 50).
+- Chapter 9 (#54, lead acting as physics reviewer 13/12/2026, essential version): no 3D on this screen, and the
+  event is the photograph of 2 August 1932 measured as Anderson measured it. A 2D drawing of the chamber, 14 cm
+  across, with the lead plate (6 mm) across the middle and the field into the screen as small crosses; the track
+  appears whole at once (a cloud chamber records it all together), droplets every 0.15 cm with a seeded jitter for
+  the look only. Geometry from the data (`experiment.crossing`, measured by the lead on fig. 1): the straight piece
+  inside the plate crosses its middle line at x −0.5 cm, tilted 12.5° to the right; the lower half, radius 14.0 cm
+  (Hρ 2.1·10⁵ G cm over 15 000 G), runs from the chamber's edge to the plate (6.5 cm); the upper half, radius 5.0 cm,
+  runs 5 cm (`experiment.trackAboveCm`) and fades, as in the photograph, where it leaves the lit layer. A positive
+  charge going up turns left, as in fig. 1. Then three measurements every 900 ms, each a line under the drawing and
+  a polite live line: "Below the plate: radius 14.0 cm", "Above the plate: radius 5.0 cm", "Track above the plate:
+  5.0 cm"; count row "2 measurements on the photograph". The verdict 700 ms after the third. Judge: the exit side is
+  the one with the smaller radius (lead only takes energy away); the electron coming down holds only if the upper
+  radius is the larger; the light positive particle holds if the exit is above and the track above is longer than a
+  proton's range at the upper momentum (range-air engine, 0.38 cm); the proton holds if the exit is above and the
+  track is no longer than that range. The chosen hypothesis is drawn over the photograph as a line: the electron as
+  the track mirrored across the plate (tight below), the positive as the track itself, the proton as the lower half
+  plus 0.38 cm above the plate. The ghost is the other choice's line, or the predicted length as a dashed arc on the
+  upper circle from the plate. After the verdict, "Momentum 63.0 MeV/c below the plate, 22.5 MeV/c above it". Gap
+  texts: for the electron the gain it would need in the lead (40.5 MeV/c), for the proton its kinetic energy
+  (0.27 MeV), its range (0.38 cm) and how many times longer the track is (13). No moment-of-wonder control: the
+  wonder text alone.
+- Chapter 10 (#57, lead acting as physics reviewer 13/12/2026, essential version): engine key `bell` (bell.js on the
+  qubit engine; chapter 11 keeps `qubit`); no 3D on this screen. The event is a photon pair of the calcium cascade,
+  measured by the engine on the state (|HH⟩ + |VV⟩)/√2: each side passes (+1) or is blocked (−1) at its polarizer.
+  Pair i is measured at setting i mod 4, (a, b), (a, b′), (a′, b), (a′, b′) with a = 0°, a′ = 45°, b = 22.5°, b′ =
+  67.5°, as Aspect cycled four static orientations. 2048 pairs (`experiment.run.pairs`) at the pace of chapter 3: one
+  every 500 ms for the first 10 with a tick (high when the two sides agree, low when they differ), then 10 a second
+  for 2 s, then four times faster every second: the last pair at about 11 s, the verdict 700 ms later. Above the chart
+  the count row ("1024 pairs") and the estimate ("S = 2.81 ± 0.09", "S: too few pairs yet" before 8 pairs); two 24 px
+  cells, Left and Right, lit when the photon of the last pair passed (the two flashes, one per side, decorative); and
+  one line from the counts, "Each side alone: left 49.8% pass, right 50.3%" (the coin). Chart: the estimate of S (0 to
+  4, `run.rangeS`, the positive half of its algebraic range −4 to 4: an estimate of the first rounds below 0 is
+  clipped at the edge of the chart, the row above it gives the number) against the pairs measured on a log scale, 8 to
+  2048, ticks at 8, 32, 128, 512, 2048. The wall S = 2 is a thick line across the chart with its legend ("Thick line:
+  the wall, the limit 2 of every local theory"). The running estimate (the engine's `chshEstimate`, standard error per
+  setting) is a line through every complete round of four from 8 pairs (the engine needs two per setting); at 64, 128,
+  256, 512, 1024 and 2048 pairs (`run.checkpoints`) a point with its error bar stays, the bars shrinking as 1/√N (0.35
+  at 64, 0.06 at 2048; on 20 000 seeds every bar stays inside 0 to 4). At the first checkpoint whose estimate minus
+  its error is above the wall, the wall shows a thin crack at that x (section 5, detail 18; 86 % of seeds at 64 pairs,
+  all by 512). The chosen hypothesis is a flat line: local at 2 (the bound every local theory stays under, not a
+  predicted value), quantum at the engine's 2√2; the legend names them ("Limit of every local theory", "Quantum
+  mechanics"). The ghost is the other card's line, or the prediction mark as a dashed horizontal line. `aria-live` at
+  the first pair ("Pairs: left polarizer at 0° and 45°, right at 22.5° and 67.5°"), at the crack and at the end ("2048
+  pairs: S = 2.81 ± 0.06"), never per pair. Judge on the final estimate, `run.sigmas` = 5: local holds when S − 5 ×
+  error ≤ 2, quantum when |S − 2√2| ≤ 5 × error; on 20 000 seeds quantum always holds (worst 4.4 error bars) and local
+  never (at 4 error bars quantum failed once). Gap text: the final estimate and how many error bars it lies above the
+  wall (local) or from 2√2 (quantum). The moment of wonder is text only: each side alone is a coin, the comparison
+  passes the wall.
 - Chapter 11 (#58, lead acting as physics reviewer 13/12/2026, essential version): engine key `interferometer`
   (interferometer.js on the state vector); no 3D on this screen. Two experiments, said as two: the heralded single
   photon is Grangier, Roger and Aspect's (1986), the plate in one arm is the marker of Schwindt, Kwiat and Englert
@@ -411,6 +459,36 @@ Prediction form chapter by chapter. All **[physics]**.
   draw the cloud; controls, readout and challenges still work. Cut for later: the 1s/2s switch at the moment of
   wonder, turning by drag, pitch, a radial histogram in explore.
 
+- Chapter 9 (#54, lead acting as physics reviewer 13/12/2026, essential version): 2D, today's view. The same drawing
+  of the chamber, without the plate; a positron or a proton (two toggle buttons) enters at the bottom centre going
+  up and turns left in the field into the screen. The track is a circle of radius r = p/eB from the cloud-chamber
+  engine with the relativistic momentum; it ends at the glass or, for a proton, after its range in air (range-air
+  engine; above 5 MeV, outside the table, the range exceeds 34 cm, longer than any path in the chamber). Two
+  labelled − slider + rows: the field 1000-20 000 G in steps of 500 (start 15 000) and the momentum 15-100 MeV/c in
+  steps of 0.5 (start 22.5, the photograph's upper half; from 15 MeV/c a proton has 0.12 MeV, inside the table).
+  Readout "Radius 5.0 cm, kinetic energy 21.99 MeV", then "The proton stops after 0.38 cm of air." or "The track
+  leaves the chamber." Challenges (texts quote their parameters): `radius` done when the field equals the
+  challenge's and the radius is within 0.5 % (`explore.radiusTolerance`) of `radiusCm` (7500 G: 10 cm at 22.5 MeV/c;
+  2000 G: 105 cm at 63 MeV/c); `match` done for a proton at the challenge's field with the radius within 0.5 % of
+  `radiusCm` (14 cm at 15 000 G: 63 MeV/c, 2.11 MeV against the positron's 62.4). The momentum step of 0.5 MeV/c
+  moves the radius by at least 0.8 %, so exactly one setting meets each challenge. None is done at the start. Cut for
+  later: the lead plate and the loss in it, a 3D chamber, the non-relativistic radius at researcher depth.
+- Chapter 10 (#57, lead acting as physics reviewer 13/12/2026, essential version): 2D, today's ideal values (`view:
+  today`; no losses and no sampling: the estimate that settles is the run's). The box holds one drawing: the source in
+  the middle and a polarizer on each side, a circle with its two settings drawn through it, the first solid and the
+  second, 45° further (`explore.angles.secondDeg`), dashed; under them a gauge of S from −3 to 3 with a wall at −2 and
+  one at 2 (|S| ≤ 2 for every local theory; no quantum state passes 2√2) and the value as a dot; a wall passed shows
+  the crack of the run. Redrawn at once on a change, zero frames when still. Under the box the settings note, the two
+  angles ("Angles: left 0°, right 67.5°"), then three lines from the engine: "Solid lines: same result on both sides
+  in 15% of pairs" (cos²(b − a)), "Each side alone: left 50.0% pass, right 50.0%" (`passProbability`, always one half:
+  the coin) and "S = 0.00, ideal value without losses" (`chshS` at a, a + 45°, b, b + 45°, which is 2√2 sin(2(b − a) +
+  45°)); the challenge strip; two labelled − slider + rows, left polarizer a and right polarizer b, 0-180° in steps of
+  7.5° (start 0° and 67.5°: S = 0); below the fold the gauge caption, the explanation and the challenge list.
+  Challenges: `correlation` done when the same result comes in every pair at a and b (b = a); `singleSide` when
+  exactly one side has left its start angle (both still pass one half); `sBeyond` 2 when |S| > 2 (b − a strictly
+  between 0° and 45°, or between 90° and 135°); `sBeyond` 2.8 when |S| > 2.8 (only b − a = 22.5° or 112.5°, |S| =
+  2.83; the neighbouring steps give 2.73). None is done at the start. Cut for later: four free settings, a sampled
+  estimate in explore, the local (gloves) model's correlation as a comparison, the December 1982 switches.
 - Chapter 11 (#58, lead acting as physics reviewer 13/12/2026, essential version): 2D, today's ideal values (no
   sampling: the clicks are the run's). The box holds one drawing: on the left the polarization in the two arms as two
   arrows from one point, arm a upright and arm b turned by the plate's angle φ (the path is not touched); on the
@@ -505,6 +583,21 @@ Prediction form chapter by chapter. All **[physics]**.
   horizontal glass cylinder with small spheres inside) or a single atom in a ring trap (wrong); detector x 0.9: a flat
   position detector facing the source (or a camera on a post, wrong). Each instrument has its own model. **Ready**
   with both; a wrong instrument answers with its hint and the bench stays. Ask and Show me on the bench come later.
+- Chapter 9 (#54, lead 13/12/2026): four places, built around the vertical chamber as in Pasadena. Detector at
+  x 0.2: the cloud chamber, a glass drum with its round face towards the viewer on a stand (or, wrong, a zinc
+  sulphide screen or a lone Geiger counter on the same stand); sample: the lead plate across the middle of the drum,
+  seen through the glass; accessory: the electromagnet, two copper coils around the drum, one in front and one
+  behind, the drum visible through their bore; source at x −1.1: the cosmic rays, a dark sky disc high on a post
+  with thin rays slanting down towards the chamber. Places overlap, so a tap goes to the place lit for the picked
+  instrument. **Ready** with all four; a wrong detector answers with its hint and the bench stays. Ask and Show me on
+  the bench come later.
+- Chapter 10 (#57, lead 13/12/2026): the same rail, three places, with the pair's two arms folded side by side along
+  it (in the laboratory the two photons leave in opposite directions; the drawing of explore shows that geometry).
+  Source x −1.2: the calcium cascade, a vacuum chamber with two small lasers aimed at it, or an incandescent lamp
+  (wrong); sample x 0: two polarizing cubes side by side, one per photon, or a single half-silvered mirror (wrong);
+  detector x 1.1: two photomultiplier tubes and the coincidence counter between them, or a photographic plate (wrong).
+  Each instrument has its own model. **Ready** with all three; a wrong instrument answers with its hint and the bench
+  stays. Ask and Show me on the bench come later.
 - Chapter 11 (#58, lead 13/12/2026): the same rail, three places. Source x −1.2: the atomic cascade, a vacuum chamber
   with two small lasers aimed at it (the source of chapter 10), or a gas flame behind a smoked-glass screen (wrong);
   sample x 0: the Mach-Zehnder on its base plate, two half-silvered mirrors and two mirrors at the corners of a
@@ -531,7 +624,7 @@ What "an event" is chapter by chapter, and the moment of wonder. All **[physics]
 | 6 | Compton 1923 | A measurement point as Compton took it: the detector at a fixed scattering angle, the crystal spectrometer on one wavelength, one intensity value. Molybdenum Kα X-rays (70.8 pm), graphite target, calcite crystal spectrometer selecting a wavelength at each reflection angle (Phys. Rev. 21, 483, fig. 4); ionization-chamber detector (Phys. Rev. 22, 410-411). In the May 1923 article the X-ray spectrum is measured only at 90° (70.8 → 73.0 pm; theory 73.2): 45°, 90° and 135° are in the November 1923 article, Phys. Rev. 22, 409 | The scattered X-ray peak is not where the incoming one was: it has shifted. The player rotates the detector and the shift grows with the angle, Δλ = (h/mc)(1 − cos θ), h/mc = 2.43 pm: 0.71 pm at 45°, 2.43 at 90°, 4.14 at 135°; change the target and the shifted peak stays put, while the weight of the unshifted line changes, higher for heavy targets. The shifted peak is also broader, and grows relative to the other towards large angles (Phys. Rev. 22, 409). The unshifted line in one sentence: "Some rays bounce off electrons tightly bound to their atom: then the whole atom recoils, tens of thousands of times heavier than an electron, and the shift becomes too small to see." That is today's explanation; Compton's 1923 explanation is to be read on the original. |
 | 7 | de Broglie, Davisson and Germer 1924-1927 | A reading of the collector current at one angle, as Davisson and Germer took it (a beam of very many electrons) | Reading after reading the collector sweeps from 20° to 90° and a peak rises near 50° at 54 V, as for a wave. Then the voltage changes and the peak moves: 45° at 64 V, near 58° at 44 V; far from 54 V it weakens, because the crystal diffracts in three dimensions and not like a flat grating (Phys. Rev. 30, 717 and 729). At the moment of wonder the player moves the voltage. In "explore": the single slit; narrowing it, the pattern widens as a property of the state: first minimum at sin θ = λ/a. The link with σx·σp ≥ ħ/2 (Kennard 1927) holds as an idea, but for a sharp-edged slit the pattern's σp is infinite: if the product is shown in numbers at researcher depth, the slit must be Gaussian. No microscope, no "measurement that disturbs": Heisenberg's microscope appears only in "how it went", as his reasoning criticised by Bohr. |
 | 8 | Schrödinger and Born 1926 | A position measurement on a different atom | The orbital cloud builds point by point. Switching to 2s an empty shell appears inside the cloud: a small cloud near the nucleus, then a spherical surface at 106 pm (2 Bohr radii) where the points thin out and vanish, then the outer cloud (seen in a slice through the nucleus: in the whole cloud the points in front and behind hide it). Not a hollow ball: the centre is full. Point-by-point position measurement is a modern experiment, not one of 1926: say so. |
-| 9 | Anderson 1932 | A track in the cloud chamber | A track curving the "wrong" way and curving more after the lead plate: it goes that way and has positive charge; a proton with that curvature would stop after half a centimetre, the track goes more than five. In 1933 Anderson could say: mass less than twenty times the electron's; "equal" is today's knowledge. Dirac enters as a hypothesis in play from 1931, with his 1930 mistake (protons). |
+| 9 | Anderson 1932 | A track in the cloud chamber | A track curving the "wrong" way and curving more after the lead plate: it goes that way and has positive charge; a proton with that curvature would stop in less than half a centimetre (0.38 cm from the NIST PSTAR table), the visible track goes on for 5 cm. In 1933 Anderson could say: mass less than twenty times the electron's; "equal" is today's knowledge. Dirac enters as a hypothesis in play from 1931, with his 1930 mistake (protons). |
 | 10 | EPR, Bell, Clauser, Aspect, 2015 | A photon pair: two flashes, one per side | Each side alone looks like a coin toss, always. The estimate of S instead, with its error bar, first swings widely and then settles above the line 2, the wall of every local hidden-variable theory, near 2.83 (2√2) in the ideal case. S does not "grow" with counts: it is an average that stabilises; real experiments stay below 2.83. Looking at one side only, nothing strange is seen: no message passes (no-signaling). |
 | 11 | One quantum at a time 1909-1989 | Light (Grangier, Roger, Aspect): a photon firing **one of the two detectors** of the Mach-Zehnder; no fringe screen, qubit engine. Electrons (Bologna, Tonomura): a point on the screen after the biprism, waves engine. | Photons one at a time, each in one detector only; changing the phase, the two detectors' counts oscillate. The player turns the **path marker** slider: a plate rotating the polarization in one arm only by an angle φ. The path is not touched. The oscillation shrinks continuously: V = \|cos φ\|, D = \|sin φ\| (V² + D² = 1); at 45° reduced to 0.71, at 90° gone. The sentence: "the which-path information is now written in the photon itself". No eyes, characters, sounds or "hit" graphics. For electrons, fringes forming point by point on the screen. |
 

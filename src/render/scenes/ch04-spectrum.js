@@ -69,7 +69,7 @@ function buildCamera(track) {
   return group;
 }
 
-function buildLamp(track) {
+export function buildLamp(track) {
   const group = new Group();
   group.position.x = -1.2;
   const bulb = part(track, new SphereGeometry(0.13, 20, 14), COLOURS.crystal);

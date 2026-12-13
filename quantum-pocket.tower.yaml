@@ -97,13 +97,15 @@ layers:
           - { path: src/render/scenes/ch06-compton.js, optional: true }
           - { path: src/render/scenes/ch07-diffraction.js, optional: true }
           - { path: src/render/scenes/ch08-orbitals.js, optional: true }
+          - { path: src/render/scenes/ch09-cloud-chamber.js, optional: true }
+          - { path: src/render/scenes/ch10-bell.js, optional: true }
           - { path: src/render/scenes/ch11-mach-zehnder.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
         runtime: telefono
         status: planned
-        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Modulo e testo del segno per capitolo (createPredict, markText in chapter-kinds.js, #43, #44, #49); i cap. 5, 7 e 11 usano quelli comuni, coi decimali dell'asse (#48, #50, #58); il cap. 8 ha tre disegni, «Non lo so» è una riga di testo e la miniatura di Born sono i punti attesi (#53). Dettagli: docs/design.md Screen 4."
+        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Modulo e segno per capitolo in chapter-kinds.js (#43, #44, #49); cap. 5 e 7 comuni (#48, #50); cap. 8 tre disegni (#53); cap. 9 tracce (#54); cap. 10 e 11 comuni (#57, #58). Dettagli: docs/design.md Screen 4."
         files:
           - { path: src/ui/chapter-views.js, optional: true }
           - { path: src/ui/predict-axis.js, optional: true }
@@ -119,12 +121,13 @@ layers:
           - { path: src/ui/ch06-predict.js, optional: true }
           - { path: src/ui/ch08-predict.js, optional: true }
           - { path: src/ui/thumbs.js, optional: true }
+          - { path: src/ui/ch09-predict.js, optional: true }
       - id: esito
         type: decision
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto e indizio e si torna alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni (#44). Cap. 5: 240 atomi d'argento (#48). Cap. 6: 41 letture dello spettrometro (#49). Cap. 7: 87 letture del collettore (#50). Cap. 8: 100 misure di posizione, conteggio oltre 53 pm (#53). Cap. 11: 1920 fotoni annunciati dal motore interferometer con la lamina a 45°, ognuno in un rivelatore solo, i due conteggi che oscillano in opposizione lungo la scansione e la visibilità dai conteggi; al momento di meraviglia gli elettroni del biprisma nei cinque conteggi della figura di Tonomura (#58). Dettagli: docs/design.md Screen 5."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto, indizio e ritorno alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni (#44). Cap. 5: 240 atomi (#48). Cap. 6: 41 letture (#49), cap. 7: 87 (#50). Cap. 8: 100 posizioni (#53). Cap. 9: la foto del 1932 (#54). Cap. 10: 2048 coppie, stima di S che si assesta sopra il muro (#57). Cap. 11: 1920 fotoni, visibilità dai conteggi; elettroni del biprisma (#58). Dettagli: docs/design.md Screen 5."
         files:
           - { path: src/chapters/ch01.js, optional: true }
           - { path: src/ui/chapter-run.js, optional: true }
@@ -148,10 +151,17 @@ layers:
           - { path: src/ui/ch07-run.js, optional: true }
           - { path: src/ui/ch07-nature.js, optional: true }
           - { path: src/ui/ch07-voltage.js, optional: true }
+          - { path: src/ui/ch09-run.js, optional: true }
+          - { path: src/ui/ch09-nature.js, optional: true }
+          - { path: src/ui/ch09-chamber.js, optional: true }
           - { path: css/diffraction.css, optional: true }
           - { path: src/ui/ch08-run.js, optional: true }
           - { path: src/ui/ch08-nature.js, optional: true }
           - { path: css/orbitals.css, optional: true }
+          - { path: css/cloud-chamber.css, optional: true }
+          - { path: src/ui/ch10-run.js, optional: true }
+          - { path: src/ui/ch10-nature.js, optional: true }
+          - { path: css/bell.css, optional: true }
           - { path: src/ui/ch11-run.js, optional: true }
           - { path: src/ui/ch11-nature.js, optional: true }
           - { path: src/ui/ch11-rows.js, optional: true }
@@ -163,7 +173,7 @@ layers:
         label: Tipo di capitolo
         runtime: telefono
         status: planned
-        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno (#44); ch05.js stern-gerlach, atomi dal motore qubit (#48); ch06.js Compton, due righe (#49); ch07.js onde, letture del collettore (#50); ch08.js orbitale, misure di posizione dal campionatore esatto (#53); ch11.js interferometer, fotoni, visibilità dai conteggi ed elettroni del biprisma (#58)."
+        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno (#44); ch05.js stern-gerlach (#48); ch06.js Compton (#49); ch07.js onde (#50); ch08.js orbitale (#53); ch09.js classico, la traccia di Anderson (#54); ch10.js bell, coppie e stima di S (#57); ch11.js interferometer, fotoni ed elettroni del biprisma (#58)."
         files:
           - { path: src/chapters/kinds.js, optional: true }
           - { path: src/chapters/ch01.js, optional: true }
@@ -183,6 +193,12 @@ layers:
           - { path: data/chapters/ch07.json, optional: true }
           - { path: src/chapters/ch08.js, optional: true }
           - { path: data/chapters/ch08.json, optional: true }
+          - { path: src/chapters/ch09.js, optional: true }
+          - { path: src/chapters/ch09-track.js, optional: true }
+          - { path: data/chapters/ch09.json, optional: true }
+          - { path: src/chapters/ch10.js, optional: true }
+          - { path: src/chapters/ch10-pairs.js, optional: true }
+          - { path: data/chapters/ch10.json, optional: true }
           - { path: src/chapters/ch11.js, optional: true }
           - { path: src/chapters/ch11-photons.js, optional: true }
           - { path: src/chapters/ch11-electrons.js, optional: true }
@@ -203,7 +219,7 @@ layers:
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). In 2D: cap. 3 apparato dall'alto (#43), cap. 4 scala del salto (#44), cap. 5 magneti in fila (#48), cap. 6 spettro e cinque bersagli (#49), cap. 7 fenditura gaussiana con punti sullo schermo (#50). In 3D: cap. 8 nuvola dell'orbitale con sezione per il nucleo (#53). In 2D: cap. 11 lamina da 0 a 90° con le frecce di polarizzazione, le probabilità dei due rivelatori, V, D e la migliore ipotesi sulla strada (#58). Dettagli: docs/design.md Screen 6."
+        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). In 2D: cap. 3 apparato dall'alto (#43), cap. 4 scala del salto (#44), cap. 5 magneti (#48), cap. 6 spettro (#49), cap. 7 fenditura (#50), cap. 9 tracce nel campo (#54), cap. 10 due polarizzatori fra due muri (#57), cap. 11 lamina da 0 a 90° con V e D (#58). In 3D: cap. 8 nuvola dell'orbitale (#53). Dettagli: docs/design.md Screen 6."
         files:
           - { path: src/chapters/spectrum.js, optional: true }
           - { path: src/ui/chapter-explore.js, optional: true }
@@ -234,6 +250,11 @@ layers:
           - { path: src/chapters/ch07-explore.js, optional: true }
           - { path: src/ui/ch07-explore.js, optional: true }
           - { path: src/ui/ch07-slit.js, optional: true }
+          - { path: src/chapters/ch09-explore.js, optional: true }
+          - { path: src/ui/ch09-explore.js, optional: true }
+          - { path: src/chapters/ch10-explore.js, optional: true }
+          - { path: src/ui/ch10-explore.js, optional: true }
+          - { path: src/ui/ch10-drawing.js, optional: true }
           - { path: src/chapters/ch11-explore.js, optional: true }
           - { path: src/ui/ch11-explore.js, optional: true }
           - { path: src/ui/ch11-drawing.js, optional: true }

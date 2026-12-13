@@ -32,7 +32,7 @@ export function challengeList(doc, t, challenges) {
   const list = element(doc, 'ul', 'explore-challenges');
   const items = new Map();
   for (const challenge of challenges) {
-    const item = textNode(doc, 'li', t(challenge.key));
+    const item = textNode(doc, 'li', t(challenge.key, { params: challenge.params ?? {} }));
     item.dataset.challenge = challenge.id;
     items.set(challenge.id, item);
   }

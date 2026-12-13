@@ -8,7 +8,7 @@
     "scope_photoelectric_compton": "photoelectric and Compton (#129): values approved by the physics reviewer on 2026-12-12 (recomputed by hand; constants checked on NIST CODATA 2022; sources read on Einstein 1905 scan, Compton 1923 scan, Lawrence & Beams abstract; wording of the Einstein, Compton and threshold sources corrected)",
     "scope_scattering_bohr": "scattering and Bohr (#14, chapters 3 and 4): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; sources read on Rutherford 1911 pp. 671-683 and Bohr 1913 pp. 2-5 scans)",
     "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)",
-    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only)",
+    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only); chsh_offset (chapter 10 explore, #57) recomputed by the lead acting as physics reviewer on 2026-12-13 in closed form and on the engine",
     "scope_interferometer": "interferometer (#325, chapter 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; Grangier-Roger-Aspect 1986 scan and Schwindt-Kwiat-Englert arXiv quant-ph/9908072 preprint read in full on 2026-12-12, journal pages of SKE not seen; Englert 1996 abstract only; this review checked them through the reviewer's source cards, not a new reading; Poisson alpha = 1 derived, not cited; GRA pages and wording of the duality and alpha sources corrected; code review of PR #328 on 2026-12-12: interferometer.js, anticorrelation.js and their tests read against these values, no new source read)",
     "scope_chapter11_run": "chapter 11 (#58): likelihood L = (1 + D)/2 and the visibility read from the counts of 1920 heralded photons recomputed on 2026-12-13 by the lead acting as physics reviewer (L in closed form and on the engine at 0, 30, 45, 60, 90 deg; the least-squares visibility and its standard error over seeds 1-20000 on the engine: mean 0.7069, spread 0.0254 against 0.0255 predicted); Tonomura et al. 1989 fig. 5 caption and p. 120 read on the scan, Englert 1996 abstract only",
     "scope_classical_rest": "Stern-Gerlach band, cloud chamber and range in air (#298, chapters 5 and 9): values and code approved on 2026-12-12 by the lead acting as physics reviewer (every value recomputed at 60 digits from CODATA 2022 by another route; Millikan 1916 p. 385 read on the Caltech scan; Anderson 1933 pp. 491-493 and Friedrich & Herschbach 2003 pp. 54 and 56 read; PSTAR dry air fetched from NIST on 2026-12-12, the 13 table rows and 6 off-grid points match; one speed for the band by decision)",
@@ -937,6 +937,47 @@
         "absolute": 1e-12
       },
       "source": "each side alone passes half of the photons at every angle and whatever the other side does (no-signaling); measured 0.497 and 0.499 by Freedman and Clauser, PRL 28, 938 (1972), note 12"
+    },
+    "chsh_offset": {
+      "cases": [
+        {
+          "offsetDeg": 0,
+          "value": 2
+        },
+        {
+          "offsetDeg": 7.5,
+          "value": 2.449489742783178
+        },
+        {
+          "offsetDeg": 15,
+          "value": 2.732050807568877
+        },
+        {
+          "offsetDeg": 22.5,
+          "value": 2.8284271247461903
+        },
+        {
+          "offsetDeg": 45,
+          "value": 2
+        },
+        {
+          "offsetDeg": 67.5,
+          "value": 0
+        },
+        {
+          "offsetDeg": 90,
+          "value": -2
+        },
+        {
+          "offsetDeg": 112.5,
+          "value": -2.8284271247461903
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "CHSH S = E(a,b) - E(a,b') + E(a',b) + E(a',b') with E = cos 2(a - b) for the cascade pair, each side's second setting 45 deg after its first (a' = a + 45, b' = b + 45) and offsetDeg = b - a: S = 2 sqrt 2 sin(2 offset + 45 deg), the same for every a (chapter 10 explore; Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969); Aspect, Grangier, Roger, PRL 49, 91 (1982), p. 91). Recomputed in closed form and on the engine by the lead acting as physics reviewer, 13/12/2026"
     }
   },
   "interferometer": {
