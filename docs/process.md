@@ -223,6 +223,12 @@ hold a merge: they become issues. A playable chapter now beats a polished one la
 - Tab does not stop on every button in WebKit: call `el.focus()` in the e2e. WebKit groups Italian thousands
   (1.474), Node and Chromium do not: build expected text in the page with the game's `t()`.
 - An animation an e2e watches is stretched with `addStyleTag` (`animation-duration: 60s !important`).
+- A latency check made of wall-clock gaps on CI measures the runner first: under two Playwright workers and
+  SwiftShader on 4 vCPU a blank page with no game stalls 40 to 75 ms, and a fixed 1.3 ms task takes up to 75 ms
+  (#416). Measure the game in a way the scheduler cannot fake: ch08 samples three seeded windows and keeps the
+  smallest of their largest gaps (a block by the game recurs in each, a stall does not), with every WebGL call
+  subtracted (headless WebKit spends 30 ms in `clear`, not only `drawArrays`), and a positive control spec
+  that injects 150 ms per sampling request. Never raise the threshold or add retries.
 - Import the rule under test from `src`, never copy it into the test, and prove both branches. A test that cannot
   fail protects nothing: check it once with a mutation or a positive control.
 

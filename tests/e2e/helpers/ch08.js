@@ -4,6 +4,8 @@ import { advance } from './explore.js';
 import { expectAsked, expectStage, screen } from './game.js';
 import { waitForGame } from './journey.js';
 
+export const SAMPLE_TIMEOUT = 60000;
+
 export async function openChapter8(page) {
   await page.goto('./?seed=7');
   await waitForGame(page);
@@ -66,6 +68,30 @@ export async function expectedTextInPage(page, key, depth, params) {
     },
     { lang, dictionary, key, depth, params },
   );
+}
+
+export async function reachVerdict(page) {
+  await openChapter8(page);
+  await page.tap('[data-depth="explorer"]');
+  await page.tap('#chapter-action');
+  await expectStage(page, 'hypotheses');
+  await playToVerdict(page, 'explorer', 'dots', 'dots');
+}
+
+export async function reachExplore(page) {
+  await reachVerdict(page);
+  await page.tap('#chapter-action');
+  await expectStage(page, 'explore');
+}
+
+export async function waitForSampled(page, timeout = SAMPLE_TIMEOUT) {
+  await expect
+    .poll(async () => {
+      const { points, total } = (await screen(page)).explore;
+      return points === total;
+    }, { timeout })
+    .toBe(true);
+  return (await screen(page)).explore;
 }
 
 export async function engineBeyond(page) {
