@@ -4,6 +4,7 @@ import { element, button } from './chapter-views.js';
 import { SUPPORTED } from '../i18n/lang.js';
 import { chapterStatus } from '../state/progress.js';
 import { dismissBoot } from './boot.js';
+import { setStyle } from './screen-style.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -89,11 +90,15 @@ export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, 
     timeline.update(progress.snapshot, id, progress.others ?? {});
     const action = mainActionOf({ t, playable, snapshot: progress.snapshot, id });
     shell.setMainAction(action.label, () => openChapter(action.id));
+    setStyle(menu, 'story');
+    setStyle(doc.getElementById('main-action'), 'story');
     dismissBoot(doc);
   }
 
   function hide() {
     menu.hidden = true;
+    setStyle(menu, null);
+    setStyle(doc.getElementById('main-action'), null);
   }
 
   return Object.freeze({ show, hide });
