@@ -204,6 +204,11 @@ hold a merge: they become issues. A playable chapter now beats a polished one la
   `cancelled` with exit 143 and no red test was stopped from outside: `gh run rerun --failed`, then the gate.
 - The CI suite runs as eight `e2e` jobs (project and shard) and the `full` job that needs them. A flaky leg, like
   the webkit-it axe contrast of #282, is rerun alone with `gh run rerun <run> --failed`; the others keep their result.
+- A failure that does not reproduce under load is not proven absent: probe it (log the page's events, stretch an
+  animation) and count. Under 2 CPUs and 2 workers, 330 runs of the bench and ch02 specs passed while a probe of
+  the same reset tap failed 2 in 40 (#420).
+- `install-deps` exits 100 when any apt source of the runner fails, even one we do not use: the workflows drop the
+  runner's `packages.microsoft.com` source first (#420). Read the apt `E:` lines before blaming the network.
 - Stale test servers on ports 4173 and 4174 make Playwright fail with `EADDRINUSE`: stop them by port. A copied
   Playwright config on other ports needs `node scripts/build.mjs dist` first. `pkill -f <pattern>` can kill your
   own shell: use `fuser -k <port>/tcp`.
@@ -214,7 +219,9 @@ hold a merge: they become issues. A playable chapter now beats a polished one la
 **Playwright**
 - An element with `aria-disabled="true"` needs `tap({ force: true })`. After `page.reload()` wait for
   `window.__game`; a tap that reloads goes in `Promise.all([page.waitForEvent('load'), tap])`.
-- Chromium swallows a tap a few ms after a fast CDP swipe: wait 400 ms. A tap computed on the edge of an area falls
+- A CDP swipe without timestamps ends with a release velocity, Chromium starts a fling, and the next tap only
+  stops the fling: `pointerup` but no `click`, at any delay (#420). Give every touch event a timestamp and rest
+  100 ms before `touchEnd` (`swipe` in `helpers/view.js`); never a fixed wait. A tap computed on the edge of an area falls
   outside: tap 2 px inside. Measure a box after `scrollIntoView({ block: 'nearest' })`.
 - Two taps at an exact interval: set CDP `Input.dispatchTouchEvent` timestamps, not `waitForTimeout`.
 - A headless page never becomes hidden: simulate `document.hidden` and `visibilityState` and fire the event.
@@ -223,6 +230,8 @@ hold a merge: they become issues. A playable chapter now beats a polished one la
 - Tab does not stop on every button in WebKit: call `el.focus()` in the e2e. WebKit groups Italian thousands
   (1.474), Node and Chromium do not: build expected text in the page with the game's `t()`.
 - An animation an e2e watches is stretched with `addStyleTag` (`animation-duration: 60s !important`).
+  `expectNoAxeViolations` waits for finite animations (a fading stamp reads as low contrast); a check of a
+  colour or an opacity of its own does the same with `settleAnimations`.
 - A latency check made of wall-clock gaps on CI measures the runner first: under two Playwright workers and
   SwiftShader on 4 vCPU a blank page with no game stalls 40 to 75 ms, and a fixed 1.3 ms task takes up to 75 ms
   (#416). Measure the game in a way the scheduler cannot fake: ch08 samples three seeded windows and keeps the

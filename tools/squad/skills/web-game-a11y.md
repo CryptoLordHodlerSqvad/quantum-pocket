@@ -31,7 +31,7 @@ Announcements and motion
 
 Tests
 14. `expectNoAxeViolations` (wcag2a, wcag2aa) on each DOM screen in both languages and both themes, plus
-    `expectLayout`. Run axe only after fades settle (`settleStamp`, or `animation-duration` stretched): a fading
-    stamp gives a false `color-contrast` (#282). Never disable an axe rule to go green.
+    `expectLayout`. `expectNoAxeViolations` waits for every finite CSS animation first (`settleAnimations`): a fading
+    stamp gives a false `color-contrast` (#282, #420). An `infinite` animation is not waited for. Never disable an axe rule to go green.
 
 Review: every finding cites the rule number and the line.
