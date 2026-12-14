@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 
 const FADING_PAGE = `<!doctype html>
@@ -24,11 +23,20 @@ const FADING_PAGE = `<!doctype html>
 </html>`;
 
 test.describe('axe waits for finite animations', () => {
-  test('a raw axe run during the fade reports color-contrast', async ({ page }) => {
-    await page.setContent(FADING_PAGE.replace('fade 4s', 'fade 60s'));
-    await page.waitForFunction(() => document.getAnimations().some((animation) => animation.playState === 'running' && animation.currentTime > 0));
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-    expect(results.violations.map(({ id }) => id)).toContain('color-contrast');
+  test('expectNoAxeViolations audits only after every finite animation has finished', async ({ page }) => {
+    await page.setContent(FADING_PAGE.replace('<h1>', '<span id="pulse">o</span><h1>'));
+    const fadingState = await page.evaluate(() => document.getElementById('fading').getAnimations()[0].playState);
+    expect(fadingState).toBe('running');
+    await expectNoAxeViolations(page);
+    const states = await page.evaluate(() =>
+      document.getAnimations().map((animation) => ({
+        finite: Number.isFinite(animation.effect.getComputedTiming().endTime),
+        playState: animation.playState,
+      })),
+    );
+    expect(states.filter(({ finite }) => finite).every(({ playState }) => playState === 'finished')).toBe(true);
+    const pulseState = await page.evaluate(() => document.getElementById('pulse').getAnimations()[0].playState);
+    expect(pulseState).toBe('running');
   });
 
   test('expectNoAxeViolations passes once the fade has finished', async ({ page }) => {
