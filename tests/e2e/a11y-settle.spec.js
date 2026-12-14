@@ -6,6 +6,7 @@ const FADING_PAGE = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>Settle</title>
 <style>
   body { background: #fff; color: #222; }
   #fading { animation: fade 4s linear both; }
