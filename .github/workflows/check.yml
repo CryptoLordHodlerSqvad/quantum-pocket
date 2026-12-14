@@ -40,6 +40,8 @@ jobs:
           key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
       - if: steps.pw-cache.outputs.cache-hit != 'true'
         run: npx --no-install playwright install chromium webkit
+      - name: Drop the runner's Microsoft apt source, which the browsers do not need (#420)
+        run: grep -rl packages.microsoft.com /etc/apt/sources.list.d | xargs -rt sudo rm -f
       - run: npx --no-install playwright install-deps chromium webkit
       - run: bash scripts/check.sh --full --project="$PROJECT" --shard="$SHARD/2" --reporter=list,github
         env:
