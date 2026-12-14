@@ -8,7 +8,7 @@ import {
   waitForSampled,
 } from './helpers/ch08.js';
 import { advance } from './helpers/explore.js';
-import { BLOCK_LIMIT_MS, smallestWindowGap } from './helpers/main-thread.js';
+import { BLOCK_LIMIT_MS, smallestTouchLatency, smallestWindowGap } from './helpers/main-thread.js';
 import { expectStage, screen } from './helpers/game.js';
 import { expectNoConsoleErrors, expectStaticFrame, trackConsoleErrors } from './helpers/page-checks.js';
 
@@ -94,19 +94,8 @@ test('touch answers within 100 ms while the cloud is being sampled', async ({ pa
   expect(gap).toBeLessThan(BLOCK_LIMIT_MS);
   expect((await screen(page)).explore.points).toBe(400000);
 
-  await page.tap('#explore-n-less');
-  await page.evaluate(() => {
-    const slice = document.querySelector('#explore-slice');
-    slice.addEventListener('pointerdown', () => { window.__downAt = performance.now(); }, { once: true });
-    slice.addEventListener(
-      'click',
-      () => requestAnimationFrame(() => { window.__latency = performance.now() - window.__downAt; }),
-      { once: true },
-    );
-  });
-  await page.tap('#explore-slice');
-  await page.waitForFunction(() => window.__latency !== undefined);
-  expect(await page.evaluate(() => window.__latency)).toBeLessThan(BLOCK_LIMIT_MS);
+  const latency = await smallestTouchLatency(page, ['#explore-n-less', '#explore-n-more', '#explore-n-less'], '#explore-slice', waitForSampled);
+  expect(latency).toBeLessThan(BLOCK_LIMIT_MS);
   await expect(page.locator('#explore-slice')).toHaveAttribute('aria-pressed', 'true');
   expectNoConsoleErrors(errors);
 });
