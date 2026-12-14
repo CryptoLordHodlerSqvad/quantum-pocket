@@ -33,49 +33,48 @@ export async function emptyPoint(page) {
   throw new Error('no empty point on the bench stage');
 }
 
-export async function touch(cdp, type, points) {
-  await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
-}
-
-export async function doubleTap(cdp, point, gapMs) {
-  const start = Date.now() / 1000;
-  const send = (type, touchPoints, at) =>
-    cdp.send('Input.dispatchTouchEvent', { type, touchPoints, timestamp: at });
-  const down = [{ id: 0, x: point.x, y: point.y }];
-  await send('touchStart', down, start);
-  await send('touchEnd', [], start + 0.01);
-  await send('touchStart', down, start + gapMs / 1000);
-  await send('touchEnd', [], start + gapMs / 1000 + 0.01);
-}
-
+const PINCH_STEPS = 10;
 const SWIPE_STEPS = 12;
 const MOVE_S = 0.016;
 const REST_S = 0.1;
 
-// Timestamps keep Chromium from reading a release velocity, so the swipe ends at rest.
+function dispatch(cdp, type, touchPoints, timestamp) {
+  return cdp.send('Input.dispatchTouchEvent', { type, touchPoints, timestamp });
+}
+
+export async function doubleTap(cdp, point, gapMs) {
+  const start = Date.now() / 1000;
+  const down = [{ id: 0, x: point.x, y: point.y }];
+  await dispatch(cdp, 'touchStart', down, start);
+  await dispatch(cdp, 'touchEnd', [], start + 0.01);
+  await dispatch(cdp, 'touchStart', down, start + gapMs / 1000);
+  await dispatch(cdp, 'touchEnd', [], start + gapMs / 1000 + 0.01);
+}
+
+// Timestamps keep Chromium from reading a release velocity, so the gesture ends at rest.
 export async function swipe(cdp, from, dx, dy) {
   const start = Date.now() / 1000;
-  const send = (type, touchPoints, at) =>
-    cdp.send('Input.dispatchTouchEvent', { type, touchPoints, timestamp: at });
-  await send('touchStart', [{ id: 0, x: from.x, y: from.y }], start);
+  await dispatch(cdp, 'touchStart', [{ id: 0, x: from.x, y: from.y }], start);
   for (let step = 1; step <= SWIPE_STEPS; step += 1) {
     const x = from.x + (dx * step) / SWIPE_STEPS;
     const y = from.y + (dy * step) / SWIPE_STEPS;
-    await send('touchMove', [{ id: 0, x, y }], start + step * MOVE_S);
+    await dispatch(cdp, 'touchMove', [{ id: 0, x, y }], start + step * MOVE_S);
   }
-  await send('touchEnd', [], start + SWIPE_STEPS * MOVE_S + REST_S);
+  await dispatch(cdp, 'touchEnd', [], start + SWIPE_STEPS * MOVE_S + REST_S);
 }
 
 export async function pinch(cdp, centre, fromGap, toGap) {
+  const start = Date.now() / 1000;
   const points = (gap) => [
     { id: 0, x: centre.x - gap / 2, y: centre.y },
     { id: 1, x: centre.x + gap / 2, y: centre.y },
   ];
-  await touch(cdp, 'touchStart', points(fromGap));
-  for (let step = 1; step <= 10; step += 1) {
-    await touch(cdp, 'touchMove', points(fromGap + ((toGap - fromGap) * step) / 10));
+  await dispatch(cdp, 'touchStart', points(fromGap), start);
+  for (let step = 1; step <= PINCH_STEPS; step += 1) {
+    const gap = fromGap + ((toGap - fromGap) * step) / PINCH_STEPS;
+    await dispatch(cdp, 'touchMove', points(gap), start + step * MOVE_S);
   }
-  await touch(cdp, 'touchEnd', []);
+  await dispatch(cdp, 'touchEnd', [], start + PINCH_STEPS * MOVE_S + REST_S);
 }
 
 export async function turnBench(page) {

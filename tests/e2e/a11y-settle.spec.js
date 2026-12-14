@@ -24,7 +24,7 @@ const FADING_PAGE = `<!doctype html>
 
 test.describe('axe waits for finite animations', () => {
   test('a raw axe run during the fade reports color-contrast', async ({ page }) => {
-    await page.setContent(FADING_PAGE);
+    await page.setContent(FADING_PAGE.replace('fade 4s', 'fade 60s'));
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(results.violations.map(({ id }) => id)).toContain('color-contrast');
   });

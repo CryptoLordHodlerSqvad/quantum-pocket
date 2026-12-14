@@ -1,7 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect } from '@playwright/test';
 
-// Waits for finite CSS animations only; infinite ones (e.g. boot-step) never end and are skipped.
 export async function settleAnimations(page) {
   await page.evaluate(() =>
     Promise.allSettled(
