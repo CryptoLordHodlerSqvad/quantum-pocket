@@ -92,10 +92,12 @@ async function expectPlate(page) {
   await expect(count).toBeVisible();
   const family = await count.evaluate((element) => getComputedStyle(element).fontFamily);
   expect(family).toContain('QP Mono');
+  const figures = await count.evaluate((element) => getComputedStyle(element).fontVariantNumeric);
+  expect(figures).toContain('tabular-nums');
 }
 
 async function expectDataUntouchedByPlate(page) {
-  const filters = await page.evaluate(collectFilters, `#chapter-stage svg :is(${MARK_SELECTOR})`);
+  const filters = await page.evaluate(collectFilters, `#chapter-stage svg, #chapter-stage svg :is(g, ${MARK_SELECTOR})`);
   for (const { computed, attribute } of filters) {
     expect(computed).toBe('none');
     expect(attribute).toBeNull();
