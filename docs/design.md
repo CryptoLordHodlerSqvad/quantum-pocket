@@ -975,7 +975,8 @@ Every environment defines, light and dark:
 | `--shade` | colour of the hard offset shadow | decorative |
 
 Only some environments add: `--mark` (Laboratory: the instrument in hand, 3:1 on `--bg`), `--cover`, `--tab`,
-`--margin`, `--tape` (Notebook: cover, inactive tab with `--text` on it, red margin, tape).
+`--margin`, `--tape` (Notebook: cover, inactive tab with `--text` on it, red margin, tape), `--glass`, `--glass-2`
+(Measurement: the chart panel; `--text`, `--text-2`, `--accent` 4.5:1 and `--line` 3:1 on both).
 
 Shared by the four environments (not by today's palette): `--radius: 4px`, `--accent-press: #0a1a3f`,
 `--shadow: 2px 3px 0 var(--shade)` for cards, `--shadow-button: 3px 4px 0 var(--shade)` for the main action.
@@ -1007,6 +1008,11 @@ How a screen wears its environment (#373, the pattern for #374-#377):
 - "Holds" and "Does not hold" are one stamp (`src/ui/stamp.js`); under Story it has the year stamp's shape (2 px
   `currentColor` border, `--radius`), and with reduced motion it appears without the fall. Sources, on cards and in
   "How it went", use `--font-mono`.
+- "Nature answers" and the verdict are one measurement (#375, #437): both stages are Plate, so the chart keeps its
+  black ground when the stamp arrives. On the plate the stamp reads `--yes` or `--no` on black and its label says
+  the state; the comparison line, the gap, the hint and the main action read the same tokens. The way back to a
+  refuted card (#397) leaves the verdict for the hypotheses, which are Story. The data marks are identical with the
+  plate on and off, at both stages.
 
 | Token | Story light | Story dark | Lab light | Lab dark | Plate (both) | Notes light | Notes dark |
 |---|---|---|---|---|---|---|---|
@@ -1033,8 +1039,10 @@ Changed from the owner's mockups, to reach AA (contrast in brackets):
   themes of Story and Notes use #8fb4ea (8.0 and 7.5).
 - The mockups' yes/no greens and reds sit on light paper: on the dark grounds they are lightened (table).
 - Plate border #3a3d44 (1.7:1) is not a token: borders that carry meaning use `--line` #8f8a7e (5.7:1). The
-  Plate digit #f3ead2 folds into `--text`, the counter cell #1a1c20 is `--surface`, the plate glass
-  #050506 / #0d0e11 waits for the Measurement screens (#376).
+  Plate digit #f3ead2 folds into `--text`, the counter cell #1a1c20 is `--surface`. The plate glass passes
+  every pair as a ground (text 16.5 and 15.7, `--text-2` 9.8 and 9.3, `--line` 5.9 and 5.6, accent 6.5 and 6.2):
+  it becomes `--glass` #050506 and `--glass-2` #0d0e11, the panel behind a chart on the plate, a top-to-bottom
+  fill from `--glass-2` to `--glass` (#437).
 - Story muted #5a626d folds into `--text-2` #414a57; the Story margin line waits for #373.
 
 Dark variants: Story is the same squared notebook at night (warm charcoal paper, faint grid, cream ink);
