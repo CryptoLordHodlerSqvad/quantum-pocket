@@ -45,3 +45,7 @@ test('theme and end styles keep the stamp and the reduced-motion rule', () => {
   assert.ok(endCss.includes('#end-back'));
   assert.ok(endCss.includes('min-height: 44px'));
 });
+
+test('end.css hides the timeline dot on the year stamps', () => {
+  assert.ok(endCss.includes('#end .timeline-year::before { content: none; }'));
+});
