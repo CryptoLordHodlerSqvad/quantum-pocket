@@ -45,6 +45,12 @@ test('the card close button is at least 44 px wide', async () => {
   assert.match(css, /\.term-card-close \{[^}]*min-inline-size: 44px;/);
 });
 
+test('the term card closes on a capture click, so the tapped control keeps its click', async () => {
+  const source = await read('../../src/ui/terms.js');
+  assert.match(source, /'click',\s*\(event\) => \{\s*const panel = openCard\(\);\s*if \(panel && !panel\.contains\(event\.target\) && !event\.target\.closest\('button\.term'\)\) card\.close\(false\);\s*\},\s*\{ capture: true \}/);
+  assert.doesNotMatch(source, /'pointerdown'/);
+});
+
 test('the term observer writes text with textContent and never innerHTML', async () => {
   const source = await read('../../src/ui/terms.js');
   assert.match(source, /textContent/);

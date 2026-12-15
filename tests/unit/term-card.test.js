@@ -20,7 +20,7 @@ test('the term card sets aria-expanded, aria-controls and aria-describedby on th
 test('the term observer listens on the document in capture phase and stops Escape', async () => {
   const source = await read('../../src/ui/terms.js');
   assert.match(source, /'keydown'[\s\S]*\{ capture: true \}/);
-  assert.match(source, /'pointerdown'[\s\S]*\{ capture: true \}/);
+  assert.match(source, /'click'[\s\S]*\{ capture: true \}/);
   assert.match(source, /event\.stopPropagation\(\)/);
 });
 
