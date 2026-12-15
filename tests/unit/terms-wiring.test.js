@@ -8,7 +8,7 @@ test('main wires the term marks to the dictionary of the language', async () => 
   const source = await read('../../src/main.js');
   assert.match(source, /import \{ termIndex \} from '\.\/i18n\/terms\.js'/);
   assert.match(source, /import \{ observeTerms \} from '\.\/ui\/terms\.js'/);
-  assert.match(source, /observeTerms\(\{ doc: document, index: termIndex\(dictionaries\[lang\], lang\), lang \}\);/);
+  assert.match(source, /observeTerms\(\{ doc: document, t, index: termIndex\(dictionaries\[lang\], lang\), lang \}\);/);
 });
 
 test('the loader fetches the terms file of each language', async () => {

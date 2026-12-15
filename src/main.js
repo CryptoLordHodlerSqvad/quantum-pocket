@@ -57,7 +57,7 @@ async function start() {
   const withDepth = (options = {}) => ({ depth: settings.depth ?? 'explorer', ...options });
   const t = (key, options) => base(key, withDepth(options));
   t.lookup = (key, options) => base.lookup(key, withDepth(options));
-  observeTerms({ doc: document, index: termIndex(dictionaries[lang], lang), lang });
+  observeTerms({ doc: document, t, index: termIndex(dictionaries[lang], lang), lang });
   const prefs = createPrefs({ settings, storage, motion, sound, lang, chooseLang, transfer: { chapter: active.chapter, current: () => { save(); return progress; }, replace: replaceProgress } });
   const screens = {
     qubit: createQubitScreen({ doc: document, t, seed }),
