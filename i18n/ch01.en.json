@@ -2,12 +2,12 @@
   "ch01.title": "Berlin, 1900: the black body",
   "ch01.intro": {
     "explorer": "Heat a closed oven with a small hole: the light coming out of the hole depends only on the temperature, not on the material. It is the *black body*. In Berlin they measure it with unheard-of precision.",
-    "enthusiast": "Kirchhoff had shown it in 1860: the radiation of a closed hot cavity depends only on temperature and wavelength. Lummer and Kurlbaum had built an electrically heated cavity in 1898; in 1900 Rubens and Kurlbaum build two more and measure their light in the far infrared, at a fixed wavelength, while the temperature rises.",
+    "enthusiast": "Kirchhoff had shown it in 1860: the radiation of a closed hot cavity depends only on temperature and wavelength. In 1900 in Berlin Rubens and Kurlbaum heat cavities like this one and measure their light in the far infrared, at a fixed wavelength, while the temperature rises.",
     "researcher": "For Kirchhoff (1860) the emission of a perfectly black body is a universal function of wavelength and temperature. In Berlin in 1900 it is measured with six black bodies, from liquid air to electric furnaces; the hottest is a ceramic tube wrapped in a platinum band. Rubens and Kurlbaum isolate a narrow band in the far infrared with the residual rays of rock salt, read it with a thermopile and a galvanometer, and follow how the signal grows between the temperature of liquid air and almost fifteen hundred degrees."
   },
   "ch01.problem": "How much light does an oven give if you heat it more?",
-  "ch01.instrument.cavity": "Electrically heated cavity",
-  "ch01.instrument.thermopile": "Residual rays and thermopile",
+  "ch01.instrument.cavity": "Electric oven with a hole",
+  "ch01.instrument.thermopile": "Salt mirrors and heat sensor",
   "ch01.hypothesis.wien": {
     "explorer": "Wien: in the *far infrared*, as the oven heats up, the light grows ever more slowly, until it almost stops.",
     "enthusiast": "Wien's law works very well where it had been measured, at short wavelengths; in 1899 and 1900 Lummer and Pringsheim see its first deviations at longer wavelengths. It predicts that at long wavelengths the signal grows ever more slowly with temperature, almost stopping.",

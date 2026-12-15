@@ -2,12 +2,12 @@
   "ch01.title": "Berlino, 1900: il corpo nero",
   "ch01.intro": {
     "explorer": "Scaldi un forno chiuso con un piccolo buco: la luce che esce dal buco dipende solo dalla temperatura, non dal materiale. È il *corpo nero*. A Berlino lo misurano con una precisione mai vista.",
-    "enthusiast": "Kirchhoff lo aveva mostrato nel 1860: la radiazione di una cavità chiusa e calda dipende solo dalla temperatura e dalla lunghezza d'onda. Lummer e Kurlbaum avevano costruito nel 1898 una cavità scaldata a corrente; nel 1900 Rubens e Kurlbaum ne costruiscono altre due e misurano la loro luce nel lontano infrarosso, a lunghezza d'onda fissa, mentre la temperatura sale.",
+    "enthusiast": "Kirchhoff lo aveva mostrato nel 1860: la radiazione di una cavità chiusa e calda dipende solo dalla temperatura e dalla lunghezza d'onda. Nel 1900 a Berlino Rubens e Kurlbaum scaldano cavità come questa e misurano la loro luce nel lontano infrarosso, a lunghezza d'onda fissa, mentre la temperatura sale.",
     "researcher": "Per Kirchhoff (1860) l'emissione di un corpo perfettamente nero è una funzione universale della lunghezza d'onda e della temperatura. Nel 1900 a Berlino la si misura in sei corpi neri, dall'aria liquida ai forni elettrici; il più caldo è un tubo di ceramica avvolto in un nastro di platino. Rubens e Kurlbaum isolano una banda stretta nel lontano infrarosso con i raggi residui del salgemma, la leggono con una termopila e un galvanometro, e seguono come cresce il segnale fra la temperatura dell'aria liquida e quasi millecinquecento gradi."
   },
   "ch01.problem": "Quanta luce dà un forno se lo scaldi di più?",
-  "ch01.instrument.cavity": "Cavità scaldata a corrente",
-  "ch01.instrument.thermopile": "Raggi residui e termopila",
+  "ch01.instrument.cavity": "Forno elettrico con un foro",
+  "ch01.instrument.thermopile": "Specchi di sale e sensore di calore",
   "ch01.hypothesis.wien": {
     "explorer": "Wien: nel *lontano infrarosso*, scaldando il forno, la luce cresce sempre più piano, fino quasi a fermarsi.",
     "enthusiast": "La legge di Wien funziona benissimo dove la si era misurata, alle lunghezze d'onda corte; fra il 1899 e il 1900 Lummer e Pringsheim, a lunghezze d'onda più grandi, ne vedono i primi scarti. Prevede che a grandi lunghezze d'onda il segnale cresca sempre più piano con la temperatura, fino quasi a fermarsi.",
