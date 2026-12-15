@@ -8,6 +8,7 @@
 .chart-miss { fill: none; stroke: var(--text); stroke-width: 2; }
 .light-count.flash { animation: light-flash 300ms ease-out; }
 @keyframes light-flash { from { color: var(--accent); } }
+#explore-frequency { width: 100%; min-height: 48px; }
 :root[data-motion='reduce'] .light-count.flash { animation: none; }
 #explore-metals { display: flex; gap: 8px; margin: 8px 0; }
 #explore-metals button { min-height: 48px; flex: 1; }
