@@ -66,15 +66,14 @@ async function openNature(page, id) {
 }
 
 function collectMarks(selector) {
-  const round = (value) => Math.round(value * 10) / 10;
+  const round = (value) => Math.round(value * 100) / 100;
   const svgs = [...document.querySelectorAll('#chapter-stage svg')];
-  const marks = svgs.flatMap((svg) => {
-    const origin = svg.getBoundingClientRect();
-    return [...svg.querySelectorAll(selector)].map((mark) => {
-      const box = mark.getBoundingClientRect();
-      return [mark.outerHTML, round(box.x - origin.x), round(box.y - origin.y), round(box.width), round(box.height)];
-    });
-  });
+  const marks = svgs.flatMap((svg) =>
+    [...svg.querySelectorAll(selector)].map((mark) => {
+      const b = mark.getBBox();
+      return [mark.outerHTML, round(b.x), round(b.y), round(b.width), round(b.height)];
+    }),
+  );
   return { marks, viewBoxes: svgs.map((svg) => svg.getAttribute('viewBox')) };
 }
 
