@@ -24,6 +24,7 @@
     "view": "then",
     "note": "the same curvature fits a negative going down and a positive going up: the field alone does not give the sign of the charge, the direction of travel is needed (p. 491)"
   },
+  "prerequisites": [],
   "instruments": [
     {
       "id": "cosmic-rays",

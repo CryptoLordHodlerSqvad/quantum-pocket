@@ -6,6 +6,11 @@
     "researcher": "Nella tesi del 1924, stampata negli Annales de Physique nel 1925, de Broglie associa a ogni particella un'onda con lunghezza h/p. Già nel 1923, ai Comptes Rendus, aveva scritto che un fascio di elettroni attraverso un'apertura abbastanza piccola dovrebbe dare diffrazione, e che lì forse andavano cercate le conferme. Ai Bell Telephone Laboratories di New York, Davisson e Germer bombardano un bersaglio di nichel con elettroni lenti e misurano quanti ne tornano indietro a ogni angolo. Cercano la struttura degli atomi. Dopo un incidente studiano come la diffusione dipende dalla direzione del cristallo, e quello che trovano, scrivono, è del tutto in contrasto con le loro attese."
   },
   "ch07.problem": "Perché gli elettroni escono dal *cristallo* solo in certe direzioni?",
+  "ch07.known.ch06": {
+    "explorer": "un quanto di luce porta anche una spinta, una quantità di moto",
+    "enthusiast": "un quanto di luce porta una quantità di moto h/λ, come mostra lo spostamento di Compton",
+    "researcher": "la quantità di moto h/λ del quanto di luce, che lo spostamento di Compton richiede"
+  },
   "ch07.instrument.gun": "Cannone elettronico a filamento caldo",
   "ch07.instrument.crystal": "Cristallo singolo di nichel",
   "ch07.instrument.collector": "Collettore mobile con galvanometro",
@@ -182,5 +187,13 @@
   "ch07.explore.slitText": "{value} nanometri",
   "ch07.explore.narrower": "Fenditura più stretta",
   "ch07.explore.wider": "Fenditura più larga",
-  "ch07.outcome": "A {voltage} V avevi previsto il picco a {predicted}°; misurato {measured}°."
+  "ch07.outcome": "A {voltage} V avevi previsto il picco a {predicted}°; misurato {measured}°.",
+  "ch07.schematic.title": "Schema del tubo di Davisson e Germer, New York 1927",
+  "ch07.schematic.scale": "Non in scala: nessuna lunghezza riportata.",
+  "ch07.schematic.gun": "Cannone elettronico: filamento caldo in una scatola",
+  "ch07.schematic.beam": "Fascio: la regione dove viaggiano gli elettroni",
+  "ch07.schematic.crystal": "Cristallo singolo di nichel, la faccia verso il cannone",
+  "ch07.schematic.polycrystal": "Nichel comune: tanti piccoli grani",
+  "ch07.schematic.collector": "Collettore: una doppia scatola su un braccio attorno al cristallo",
+  "ch07.schematic.screen": "Schermo fluorescente sullo stesso braccio"
 }

@@ -32,10 +32,16 @@ button offers the next stage.
   order that is not finished; when every chapter is finished, the last one played. A finished chapter is never the
   one to play while another is unfinished.
 - Order per depth (owner, 13/12/2026, #364): the explorer is led through the chronological order step by step,
-  with the next chapter recommended; enthusiast and researcher find all chapters open, in any order. Still open:
-  whether the explorer's later chapters are only advised or locked, and what the bottom button becomes when there
-  is no single next chapter. A player who jumps ahead reads one line on the intro: "here we take X as known, from
-  chapter N".
+  with the next chapter recommended; enthusiast and researcher find all chapters open, in any order. A player who
+  jumps ahead reads one line on the intro: "here we take X as known, from chapter N".
+- Advised, not locked (#387; the lead's decision of 15/12/2026 under the owner's instruction to proceed
+  autonomously, reversible by the owner): for the explorer the card to play is highlighted and one line under the
+  title explains the order; every card still opens, because a lock only frustrates a curious player and the
+  intro line above covers what a jump leaves out. Enthusiast and researcher see no highlighted card and no order
+  line; every card opens. The bottom button follows the rule above at every depth: **Resume** on the chapter in
+  progress, otherwise **Start** on the first unfinished chapter in order, otherwise **Explore** on the last one
+  played, with **Your journey** at the top of the home (#393). A change of depth repaints the home the next time
+  it shows; the save is never touched.
 - Finished chapters: tap to go back to "explore"; they stay finished after visiting explore again. "Play again" at the bottom of "How it went" replays from stage 1 and keeps the chapter finished, the explore challenges and the notebook; while replaying the card reads "Again, stage N of 3" with all three segments full (#251).
 
 **Screen 1. Introduction and problem** (30-45 s, reading and one tap)

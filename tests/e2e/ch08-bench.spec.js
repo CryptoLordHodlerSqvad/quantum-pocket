@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { assembleOrbitalBench, expectedTextInPage, openChapter8 } from './helpers/ch08.js';
 import { expectStage, screen } from './helpers/game.js';
 import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function reachRingBench(page) {
   await openChapter8(page);
@@ -10,6 +11,7 @@ async function reachRingBench(page) {
   await expectStage(page, 'hypotheses');
   await page.tap('.chapter-card[data-hypothesis="ring"] button:not(.term)');
   await expectStage(page, 'bench');
+  await chooseBenchView(page, '3d');
 }
 
 test('the chapter 8 bench shows two ghost places and stays within its budget', async ({ page }) => {

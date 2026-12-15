@@ -6,6 +6,11 @@
     "researcher": "X-rays scattered by light elements turn out more easily absorbed than the primary beam, and the difference grows with the angle. In Thomson's theory the free electron, driven by the wave, radiates at the same frequency: no shift. In 1921 Compton had read the softer rays as fluorescence. At the end of 1922 he changes course: he treats each X-ray quantum as something that gives energy and momentum to a single electron, and tests the prediction by measuring the wavelength with a Bragg spectrometer on a calcite crystal."
   },
   "ch06.problem": "Does an X-ray scattered by an electron change *wavelength*?",
+  "ch06.known.ch02": {
+    "explorer": "light arrives in quanta, and each one's energy depends on the colour",
+    "enthusiast": "light comes in quanta of energy hν, proportional to frequency",
+    "researcher": "Einstein's light quanta of energy hν, whose equation Millikan confirms"
+  },
   "ch06.instrument.tube": "Molybdenum X-ray tube",
   "ch06.instrument.graphite": "Graphite block",
   "ch06.instrument.spectrometer": "Calcite spectrometer with ionization chamber",
@@ -179,5 +184,16 @@
   "ch06.explore.angleText": "{value} degrees",
   "ch06.explore.smaller": "Smaller angle",
   "ch06.explore.larger": "Larger angle",
-  "ch06.outcome": "At {angle}° you predicted the peak at {predicted} pm; measured {measured} pm."
+  "ch06.outcome": "At {angle}° you predicted the peak at {predicted} pm; measured {measured} pm.",
+  "ch06.schematic.title": "Schematic of the Compton apparatus, 1923, seen from above",
+  "ch06.schematic.scale": "Not to scale: no length is printed.",
+  "ch06.schematic.tube": "X-ray tube with molybdenum target",
+  "ch06.schematic.primary": "Primary beam: the region where the X-rays travel",
+  "ch06.schematic.sodium": "Sodium lamp",
+  "ch06.schematic.graphite": "Graphite block",
+  "ch06.schematic.slits": "Two slits on the arm, at a right angle",
+  "ch06.schematic.scattered": "Scattered rays: the region the slits let through",
+  "ch06.schematic.crystal": "Calcite crystal: one wavelength at each angle",
+  "ch06.schematic.chamber": "Ionization chamber: measures the intensity",
+  "ch06.schematic.prism": "Glass prism on the same arm"
 }

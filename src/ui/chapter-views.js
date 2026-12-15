@@ -129,7 +129,7 @@ function choiceNodes(context, choices) {
   );
 }
 
-export function readView({ doc, t, chapter, depth, picker, details, onSkip }) {
+export function readView({ doc, t, chapter, depth, picker, details, onSkip, known = () => [] }) {
   const view = element(doc, 'div');
   const intro = element(doc, 'p', 'chapter-intro');
   intro.textContent = text(t, chapter.intro);
@@ -148,7 +148,7 @@ export function readView({ doc, t, chapter, depth, picker, details, onSkip }) {
   if (picked === null) {
     view.append(picker.cards(), intro, more, problem);
   } else {
-    view.append(...(skipsStory(picked) ? [storySkip(doc, t, onSkip)] : []), details.year(chapter), intro, more, problem);
+    view.append(...(skipsStory(picked) ? [storySkip(doc, t, onSkip)] : []), details.year(chapter), ...known(), intro, more, problem);
   }
   return view;
 }

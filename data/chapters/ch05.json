@@ -21,6 +21,7 @@
     "view": "then",
     "note": "p. 250: classically the field only makes the atoms precess around its direction (Larmor), the angle is unchanged; quantum theory allows only a few directions"
   },
+  "prerequisites": [{ "chapter": "ch04", "key": "ch05.known.ch04" }],
   "instruments": [
     {
       "id": "silver-oven",

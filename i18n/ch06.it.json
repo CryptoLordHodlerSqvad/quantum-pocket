@@ -6,6 +6,11 @@
     "researcher": "I raggi X diffusi da elementi leggeri risultano più assorbibili del fascio primario, e la differenza cresce con l'angolo. Nella teoria di Thomson l'elettrone libero, forzato dall'onda, irraggia alla stessa frequenza: nessuno spostamento. Compton nel 1921 aveva letto i raggi più morbidi come fluorescenza. Alla fine del 1922 cambia strada: tratta ogni quanto di raggi X come qualcosa che cede energia e impulso a un solo elettrone, e mette alla prova la previsione misurando la lunghezza d'onda con uno spettrometro di Bragg a cristallo di calcite."
   },
   "ch06.problem": "Un raggio X diffuso da un elettrone cambia *lunghezza d'onda*?",
+  "ch06.known.ch02": {
+    "explorer": "la luce arriva in quanti, e l'energia di ciascuno dipende dal colore",
+    "enthusiast": "la luce viaggia in quanti di energia hν, proporzionale alla frequenza",
+    "researcher": "i quanti di luce di Einstein, di energia hν, di cui Millikan conferma l'equazione"
+  },
   "ch06.instrument.tube": "Tubo a raggi X al molibdeno",
   "ch06.instrument.graphite": "Blocco di grafite",
   "ch06.instrument.spectrometer": "Spettrometro a calcite con camera di ionizzazione",
@@ -179,5 +184,16 @@
   "ch06.explore.angleText": "{value} gradi",
   "ch06.explore.smaller": "Angolo minore",
   "ch06.explore.larger": "Angolo maggiore",
-  "ch06.outcome": "A {angle}° avevi previsto il picco a {predicted} pm; misurato {measured} pm."
+  "ch06.outcome": "A {angle}° avevi previsto il picco a {predicted} pm; misurato {measured} pm.",
+  "ch06.schematic.title": "Schema dell'apparato di Compton, 1923, visto dall'alto",
+  "ch06.schematic.scale": "Non in scala: nessuna lunghezza riportata.",
+  "ch06.schematic.tube": "Tubo a raggi X con anticatodo di molibdeno",
+  "ch06.schematic.primary": "Fascio primario: la regione dove viaggiano i raggi X",
+  "ch06.schematic.sodium": "Lampada al sodio",
+  "ch06.schematic.graphite": "Blocco di grafite",
+  "ch06.schematic.slits": "Due fenditure sul braccio, ad angolo retto",
+  "ch06.schematic.scattered": "Raggi diffusi: la regione che le fenditure lasciano passare",
+  "ch06.schematic.crystal": "Cristallo di calcite: una lunghezza d'onda per ogni angolo",
+  "ch06.schematic.chamber": "Camera a ionizzazione: misura l'intensità",
+  "ch06.schematic.prism": "Prisma di vetro sullo stesso braccio"
 }

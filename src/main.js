@@ -25,6 +25,8 @@ import { createEndScreen } from './ui/end-screen.js';
 import { journeyForward } from './state/journey.js';
 import { forwardOf, loadRegistry, mergeDictionaries } from './chapters/registry.js';
 import { knownNotebook } from './game/notebook.js';
+import { missingPrerequisites } from './state/prerequisites.js';
+import { knownLines } from './ui/known-line.js';
 import { tryCreateRenderer } from './render/renderer.js';
 
 const shell = createShell(document);
@@ -81,6 +83,7 @@ async function start() {
       names,
       forward: forwardOf(registry, CHAPTER),
       onForward: (id) => reopenChapter(id),
+      known: () => knownLines({ doc: document, t, missing: missingPrerequisites(active.chapter, progress), onOpen: (id) => reopenChapter(id) }),
       onJourney: journeyForward(progress, playable.map((entry) => entry.id), CHAPTER) ? () => { ending = true; screens.chapter.exit(); } : null,
       onChange: save,
       stage3d: gl && { canvas: shell.canvas, scene: gl.scene, camera: gl.camera, requestRender: gl.requestRender, reducedMotion: () => motion.reduced() },
@@ -108,6 +111,7 @@ async function start() {
     chooseLang,
     shell,
     hasLab: Boolean(screens.lab),
+    depth: () => settings.depth ?? 'explorer',
     openChapter: (id) => {
       if (id !== CHAPTER) return switchChapter(id);
       const saved = savedChapter();

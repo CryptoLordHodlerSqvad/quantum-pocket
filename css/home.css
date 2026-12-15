@@ -47,6 +47,14 @@
   padding-top: 16px;
 }
 
+#home-order {
+  margin: 0 0 8px;
+  font-size: var(--fs-s);
+  line-height: 1.43;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
 .home-labs-label {
   margin: 0 0 8px;
   font-family: var(--font-mono);
