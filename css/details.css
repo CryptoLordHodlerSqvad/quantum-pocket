@@ -57,3 +57,26 @@
 :root[data-motion='reduce'] #chapter-count .count-digit {
   animation: none;
 }
+
+[data-style] .chapter-card,
+[data-style] .chapter-history {
+  background: var(--surface);
+  border-width: 2px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+[data-style] .chapter-card > :last-child,
+[data-style] .chapter-history > :last-child {
+  margin-bottom: 0;
+}
+
+[data-style] .chapter-source {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+#chapter[data-style] .chapter-stamp {
+  border-width: 2px;
+  border-radius: var(--radius);
+}
