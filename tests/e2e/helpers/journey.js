@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 import { assembleBench } from './bench.js';
 import { advance } from './explore.js';
-import { expectStage, screen } from './game.js';
+import { expectStage, screen, waitForGame } from './game.js';
 import { gapParams } from './gap.js';
 
 function readJson(name, lang) {
@@ -21,9 +21,7 @@ export function chapterAction(dictionary, key, year) {
   return dictionary['action.chapter'].replace('{action}', dictionary[key]).replace('{year}', String(year));
 }
 
-export async function waitForGame(page) {
-  await page.waitForFunction(() => Boolean(window.__game));
-}
+export { waitForGame };
 
 export async function expectedGapInPage(page, lang, hypothesisId, seed) {
   const params = gapParams(hypothesisId, seed);
