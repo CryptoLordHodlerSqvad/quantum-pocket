@@ -132,3 +132,11 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+#notebook-panel .chapter-note,
+#notebook-panel .notebook-silhouette p {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
