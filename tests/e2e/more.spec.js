@@ -11,7 +11,7 @@ function readJson(path) {
 
 const ch01Data = readJson('../../data/chapters/ch01.json');
 
-test('"Tell me more" steps the paragraph through the depths without changing the choice', async ({
+test('"Tell me more" adds the next depth below the paragraph without changing the choice', async ({
   page,
 }) => {
   const errors = trackConsoleErrors(page);
@@ -26,15 +26,18 @@ test('"Tell me more" steps the paragraph through the depths without changing the
   await expect(page.locator('.depth-card')).toHaveCount(0);
   await expect(page.locator('#chapter-intro')).toHaveText(shown(chapter['ch01.intro'].explorer));
 
-  const more = page.locator('#chapter-intro + .more');
+  const more = page.locator('#chapter-intro ~ .more');
+  const detail = page.locator('#chapter-intro + .more-detail');
   await more.tap();
-  await expect(page.locator('#chapter-intro')).toHaveText(chapter['ch01.intro'].enthusiast);
+  await expect(detail).toHaveText(chapter['ch01.intro'].enthusiast);
+  await expect(page.locator('#chapter-intro')).toHaveText(shown(chapter['ch01.intro'].explorer));
 
   await more.tap();
-  await expect(page.locator('#chapter-intro')).toHaveText(chapter['ch01.intro'].researcher);
+  await expect(detail).toHaveText(chapter['ch01.intro'].researcher);
+  await expect(page.locator('#chapter-intro')).toHaveText(shown(chapter['ch01.intro'].explorer));
 
   await more.tap();
-  await expect(page.locator('#chapter-intro + .chapter-source')).toContainText(
+  await expect(page.locator('.more-detail + .chapter-source')).toContainText(
     ch01Data.intro.source,
   );
 
@@ -74,8 +77,8 @@ test('"Tell me more" on the explore explanation starts from the chosen depth', a
   const problem = page.locator('.chapter-open-item > p:first-child');
   const tail = chapter['ch01.openProblem'].researcher.split('{day}')[1].trim();
   await expect(problem).toContainText(tail);
-  await page.locator('.chapter-open-item > p:first-child + .more').tap();
-  await expect(page.locator('.chapter-open-item > p:first-child + p.chapter-source')).toBeVisible();
+  await expect(page.locator('.chapter-open-item > p:first-child + .more')).toBeHidden();
+  await expect(page.locator('.chapter-open-item .chapter-source')).toHaveCount(1);
   await expect(problem).toContainText(tail);
   expectNoConsoleErrors(errors);
 });

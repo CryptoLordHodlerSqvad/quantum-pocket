@@ -75,7 +75,7 @@ test('Tell me more with a card open leaves no card behind', async ({ page }) => 
   await expect(page.locator('#term-card')).toBeVisible();
 
   await page.locator('#chapter-intro ~ .more').first().tap();
-  await expect(page.locator('#chapter-intro')).toHaveText(texts['ch01.intro'].enthusiast);
+  await expect(page.locator('#chapter-intro + .more-detail')).toHaveText(texts['ch01.intro'].enthusiast);
   await expect(page.locator('#term-card')).toHaveCount(0);
   expectNoConsoleErrors(errors);
 });
