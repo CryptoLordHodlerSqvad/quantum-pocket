@@ -398,16 +398,16 @@
         "width": 96,
         "height": 200
       },
-      "detector": {
-        "x": 101,
-        "y": 18,
-        "width": 136,
-        "height": 200
-      },
       "sample": {
         "x": 238,
         "y": 18,
         "width": 118,
+        "height": 200
+      },
+      "detector": {
+        "x": 101,
+        "y": 18,
+        "width": 136,
         "height": 200
       }
     },
