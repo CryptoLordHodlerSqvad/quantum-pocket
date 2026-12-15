@@ -223,7 +223,7 @@
   "ch11.schematic.lamp": "Gas flame behind smoked glass",
   "ch11.schematic.splitters": "Two beam splitters, coatings on one plate",
   "ch11.schematic.mirrors": "Two mirrors; a piezo moves one to change the path difference",
-  "ch11.schematic.marker": "Plate in one arm: the marker",
+  "ch11.schematic.marker": "Plate in one arm: the marker, from a later experiment",
   "ch11.schematic.tubes": "Two photomultipliers, one at each output",
   "ch11.schematic.plate": "Photographic plate across the two outputs"
 }
