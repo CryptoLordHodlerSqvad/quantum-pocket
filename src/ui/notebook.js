@@ -1,5 +1,6 @@
-import { unlockedBy, passedBy, pages, byPerson } from '../game/notebook.js';
+import { unlockedBy, passedBy, pages, byPerson, pageId } from '../game/notebook.js';
 import { element } from './chapter-views.js';
+import { keepFocusIn } from './focus-trap.js';
 import { setStyle } from './screen-style.js';
 import { pageNode, formulaSlot } from './notebook-pages.js';
 import { createNotebookTabs } from './notebook-tabs.js';
@@ -44,13 +45,27 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   foot.append(closeButton);
   panel.append(head, tabs.tablist, list, foot);
   doc.getElementById('app').append(panel);
+  keepFocusIn(doc, panel, () => !panel.hidden);
   let groups = [];
+  let latest = [];
+  let moment = null;
+
+  function personOf(id) {
+    return chapter.anecdotes.find((anecdote) => pageId(chapter.id, anecdote) === id).person;
+  }
 
   function refresh() {
-    const hasNew = notebook.hasNew();
-    dot.hidden = !hasNew;
-    if (hasNew) button.setAttribute('aria-label', t('notebook.openNew'));
-    else button.removeAttribute('aria-label');
+    const seen = new Set(notebook.data().seen);
+    const fresh = latest.filter((id) => !seen.has(id));
+    dot.hidden = fresh.length === 0;
+    if (fresh.length) {
+      button.setAttribute(
+        'aria-label',
+        t('notebook.openNew', { params: { person: personOf(fresh.at(-1)) } }),
+      );
+    } else {
+      button.removeAttribute('aria-label');
+    }
   }
 
   function open() {
@@ -88,8 +103,13 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
 
   function sync(stage, hypothesis) {
     button.style.visibility = HIDDEN_STAGES.has(stage) ? 'hidden' : '';
+    const key = `${stage}/${hypothesis}`;
     const added = notebook.unlock(unlockedBy(chapter, stage, hypothesis));
-    if (added.length) live.textContent = t('notebook.newPage');
+    latest = key !== moment ? added : [...latest, ...added];
+    moment = key;
+    if (added.length) {
+      live.textContent = t('notebook.newPage', { params: { person: personOf(added.at(-1)) } });
+    }
     refresh();
   }
 
@@ -103,7 +123,7 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   refresh();
 
   function restore(snapshot) {
-    notebook.unlock(passedBy(chapter, snapshot));
+    latest = notebook.unlock(passedBy(chapter, snapshot));
     refresh();
   }
 
@@ -118,6 +138,7 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
       ...notebook.data(),
       open: !panel.hidden,
       hasNew: notebook.hasNew(),
+      dot: !dot.hidden,
       persons: groups.map((group) => group.person),
       tab: groups[tabs.selected()]?.person ?? null,
     }),
