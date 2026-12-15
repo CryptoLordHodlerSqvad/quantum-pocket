@@ -27,6 +27,10 @@ button offers the next stage.
   you heat it more?": not the "ultraviolet catastrophe", a name from 1911).
 - Fixed at the bottom: **Resume** with the precise point ("Rutherford, the bench"). All chapters can be opened; the
   recommended next one is highlighted.
+- The card to play and the **Resume** button always name the same chapter, read from every chapter's save (#426):
+  the last one played while it is not finished (in progress or played again); otherwise the first chapter in
+  order that is not finished; when every chapter is finished, the last one played. A finished chapter is never the
+  one to play while another is unfinished.
 - Order per depth (owner, 13/12/2026, #364): the explorer is led through the chronological order step by step,
   with the next chapter recommended; enthusiast and researcher find all chapters open, in any order. Still open:
   whether the explorer's later chapters are only advised or locked, and what the bottom button becomes when there

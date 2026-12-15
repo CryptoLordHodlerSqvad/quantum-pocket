@@ -13,6 +13,10 @@ major when an old save no longer loads.
 - Look: the home and the chapter introduction wear the Story notebook: squared paper, years as ink stamps in a typewriter face, chapter cards on paper with Newsreader text; the card being played has a solid ink border, a finished one a solid grey border, one not yet played a dashed border, each with its label; light and dark (#373).
 - Look: the hypotheses and "How it went" wear the Story notebook in every chapter: cards on paper, a tested hypothesis with a dashed border and the same "Does not hold" stamp as the verdict, sources in the typewriter face; light and dark (#374).
 
+### Fixed
+
+- Home: the card to play and the Resume button no longer point at a finished chapter when other chapters were played; they name the last chapter played while it is unfinished, otherwise the first unfinished one (#426).
+
 ## [0.9.0] - 2026-12-15
 
 ### Added
