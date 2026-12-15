@@ -7,6 +7,9 @@ import { advanceToVerdict, openExplore, openNature, seedSnapshot } from './helpe
 
 test.use({ viewport: { width: 390, height: 700 }, hasTouch: true });
 
+// WebKit reports this when the test resizes faster than a frame: #453
+const RESIZE_OBSERVER_DEFERRAL = 'ResizeObserver loop completed with undelivered notifications.';
+
 const box = (page, selector) =>
   page.locator(selector).evaluate((element) => element.getBoundingClientRect().toJSON());
 
@@ -38,7 +41,7 @@ test('chapter 1 from the home to the bench', async ({ page }) => {
   await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await expectFluid(page);
-  expectNoConsoleErrors(errors);
+  expectNoConsoleErrors(errors.filter((text) => text !== RESIZE_OBSERVER_DEFERRAL));
 });
 
 test('chapter 1 predict', async ({ page }) => {
@@ -50,7 +53,7 @@ test('chapter 1 predict', async ({ page }) => {
   if ((await screen(page)).screen !== 'chapter') await page.tap('#main-action');
   await expectStage(page, 'predict');
   await expectFluid(page);
-  expectNoConsoleErrors(errors);
+  expectNoConsoleErrors(errors.filter((text) => text !== RESIZE_OBSERVER_DEFERRAL));
 });
 
 test('chapter 1 nature and verdict', async ({ page }) => {
@@ -59,7 +62,7 @@ test('chapter 1 nature and verdict', async ({ page }) => {
   await expectFluid(page);
   await advanceToVerdict(page);
   await expectFluid(page);
-  expectNoConsoleErrors(errors);
+  expectNoConsoleErrors(errors.filter((text) => text !== RESIZE_OBSERVER_DEFERRAL));
 });
 
 test('chapter 1 Explore and How it went', async ({ page }) => {
@@ -69,7 +72,7 @@ test('chapter 1 Explore and How it went', async ({ page }) => {
   await page.tap('#chapter-action');
   await expectStage(page, 'history');
   await expectFluid(page);
-  expectNoConsoleErrors(errors);
+  expectNoConsoleErrors(errors.filter((text) => text !== RESIZE_OBSERVER_DEFERRAL));
 });
 
 test.describe('notch', () => {
@@ -100,7 +103,7 @@ test.describe('notch', () => {
       expect(rect.left).toBeGreaterThanOrEqual(47);
       expect(rect.right).toBeLessThanOrEqual(844 - 47);
     }
-    expectNoConsoleErrors(errors);
+    expectNoConsoleErrors(errors.filter((text) => text !== RESIZE_OBSERVER_DEFERRAL));
   });
 
   test('a portrait notch keeps the back button and the action clear', async ({ page, browserName }) => {
@@ -115,6 +118,6 @@ test.describe('notch', () => {
     await expectStage(page, 'read');
     expect((await box(page, '#chapter-back')).top).toBeGreaterThanOrEqual(47);
     expect((await box(page, '#chapter-action')).bottom).toBeLessThanOrEqual(844 - 34);
-    expectNoConsoleErrors(errors);
+    expectNoConsoleErrors(errors.filter((text) => text !== RESIZE_OBSERVER_DEFERRAL));
   });
 });
