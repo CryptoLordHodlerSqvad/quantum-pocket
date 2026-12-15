@@ -845,8 +845,9 @@ listed variants apply.
 
 ### Budgets asserted (#60)
 
-Counts from `renderer.info` through `render_game_to_text()`, read after the frame settles, identical on WebKit
-(iPhone 13) and Chromium (Pixel 7). Only the bench and three "explore" views draw in 3D; the other stages and the
+Counts from `renderer.info` through `render_game_to_text()`, read after the frame settles, measured at v0.9.0 and
+identical on WebKit (iPhone 13) and Chromium (Pixel 7). The table is a record; the suite asserts the caps below
+in both browsers. Only the bench and three "explore" views draw in 3D; the other stages and the
 "explore" of chapters 3 to 7 and 9 to 11 are DOM and draw nothing.
 
 | Chapter | Bench calls / triangles | Explore calls / triangles | Programs (bench, explore) |
