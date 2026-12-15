@@ -145,12 +145,12 @@
     "alphaCharge": 2,
     "nuclearCharge": 79,
     "energyMeV": 7.687,
-    "thickness": 0.000021,
+    "thickness": 2.1e-05,
     "atomsPerCm3": 5.907e+22,
     "collisionDiameter": 2.96e-12,
     "beyond": {
       "angle": 90,
-      "fraction": 0.00000853
+      "fraction": 8.53e-06
     },
     "multipleWidth": 0.83,
     "angles": [
@@ -194,7 +194,7 @@
         211,
         69.5,
         51.9,
-        43,
+        43.0,
         33.1
       ],
       "source": "Geiger & Marsden, Phil. Mag. 25, 610 (1913)",
