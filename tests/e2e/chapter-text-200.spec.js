@@ -40,7 +40,7 @@ for (const width of [360, 320]) {
     await expectStage(page, 'hypotheses');
     await expectInsideChapter(page);
 
-    await page.tap('.chapter-card[data-hypothesis="planck"] button');
+    await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
     await expectStage(page, 'bench');
     await expectInsideChapter(page);
 

@@ -36,7 +36,7 @@ export async function predictWith(page, depth, choice) {
 }
 
 export async function reachPrediction(page, hypothesis) {
-  await page.tap(`.chapter-card[data-hypothesis="${hypothesis}"] button`);
+  await page.tap(`.chapter-card[data-hypothesis="${hypothesis}"] button:not(.term)`);
   await expectStage(page, 'bench');
   if (!(await screen(page)).bench.ready) await assembleSilverBench(page);
   await page.tap('#chapter-action');

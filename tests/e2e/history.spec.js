@@ -23,7 +23,7 @@ test('history shows the prediction, the open problem and the next question', asy
   const texts = chapterTexts(lang);
 
   await page.tap('#chapter-action');
-  await page.tap('.chapter-card[data-hypothesis="planck"] button');
+  await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
   await page.tap('[data-choice="line"]');
@@ -52,7 +52,7 @@ test('history: the prediction survives a reload', async ({ page }) => {
   await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
 
   await page.tap('#chapter-action');
-  await page.tap('.chapter-card[data-hypothesis="planck"] button');
+  await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
   await page.tap('[data-choice="line"]');

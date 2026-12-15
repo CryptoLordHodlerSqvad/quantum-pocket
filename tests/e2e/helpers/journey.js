@@ -48,7 +48,7 @@ export async function predict(page, depth, choice) {
 }
 
 export async function playHypothesis(page, depth, id, choice) {
-  await page.tap(`.chapter-card[data-hypothesis="${id}"] button`);
+  await page.tap(`.chapter-card[data-hypothesis="${id}"] button:not(.term)`);
   await expectStage(page, 'bench');
   await assembleBench(page);
   await predict(page, depth, choice);

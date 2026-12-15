@@ -56,7 +56,7 @@ for (const width of WIDTHS) {
 
     await page.tap('#chapter-action');
     await expectStage(page, 'hypotheses');
-    await page.tap('.chapter-card[data-hypothesis="planck"] button');
+    await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
     await expectStage(page, 'bench');
     expect(await page.evaluate(() => document.querySelector('#chapter').scrollTop)).toBe(0);
     const heading = await boxOf(page, '#chapter h1');

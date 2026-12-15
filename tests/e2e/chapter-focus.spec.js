@@ -67,7 +67,7 @@ test('focus stays above the action band on every chapter stage', async ({ page }
   await expectStage(page, 'hypotheses');
   await expectFocusAboveBand(page);
 
-  await page.tap('.chapter-card[data-hypothesis="planck"] button');
+  await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
   await expectStage(page, 'bench');
   await expectFocusAboveBand(page);
 

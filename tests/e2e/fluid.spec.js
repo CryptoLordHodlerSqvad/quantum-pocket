@@ -35,7 +35,7 @@ test('chapter 1 from the home to the bench', async ({ page }) => {
   await expectStage(page, 'hypotheses');
   await expectFluid(page);
 
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await expectFluid(page);
   expectNoConsoleErrors(errors);
