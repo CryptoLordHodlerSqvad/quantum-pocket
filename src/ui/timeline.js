@@ -87,14 +87,14 @@ export function createTimeline({ doc, t, chapters, onOpen }) {
 
   const timeline = {
     element: root,
-    update(snapshot, id = firstPlayableId, others = {}) {
+    update(snapshot, id = firstPlayableId, others = {}, guided = true) {
       const saved = { chapter: id, snapshot, others };
       views.forEach((view) => paint(view, stateOf(t, snapshotOf(saved, view.chapterId))));
       if (views.length < 2) return;
       const picked = pickChapter(playable, snapshot, id, others).id;
       views.forEach((view, i) => {
-        view.card.className = view.chapterId === picked ? 'timeline-card recommended' : 'timeline-card';
-        const waiting = i > 0 && views[i - 1].card.dataset.status !== 'done';
+        view.card.className = guided && view.chapterId === picked ? 'timeline-card recommended' : 'timeline-card';
+        const waiting = guided && i > 0 && views[i - 1].card.dataset.status !== 'done';
         view.question.className = waiting ? 'timeline-question waiting' : 'timeline-question';
       });
     },

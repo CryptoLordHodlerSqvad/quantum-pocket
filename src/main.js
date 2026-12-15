@@ -108,6 +108,7 @@ async function start() {
     chooseLang,
     shell,
     hasLab: Boolean(screens.lab),
+    depth: () => settings.depth ?? 'explorer',
     openChapter: (id) => {
       if (id !== CHAPTER) return switchChapter(id);
       const saved = savedChapter();
