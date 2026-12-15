@@ -14,6 +14,7 @@ major when an old save no longer loads.
 - Look: the hypotheses and "How it went" wear the Story notebook in every chapter: cards on paper, a tested hypothesis with a dashed border and the same "Does not hold" stamp as the verdict, sources in the typewriter face; light and dark (#374).
 - Look: "Nature answers" wears the Measurement plate in every chapter: black ground in both themes, sharp dots and traces with their colours unchanged, the counter in the typewriter face with fixed-width digits (#375).
 - Look: the verdict stays on the Measurement plate in every chapter, so the chart no longer jumps back to a light ground when the "Holds" / "Does not hold" stamp arrives; the chart sits on a dark glass panel at both stages (#437).
+- Look: Explore wears the Measurement plate in every chapter: the box on dark glass, labels and the challenge strip in the typewriter face; in chapter 8 the n, l and m controls sit above the cloud so it stays in view while you change level (#376).
 
 ### Fixed
 

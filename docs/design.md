@@ -1013,6 +1013,10 @@ How a screen wears its environment (#373, the pattern for #374-#377):
   the state; the comparison line, the gap, the hint and the main action read the same tokens. The way back to a
   refuted card (#397) leaves the verdict for the hypotheses, which are Story. The data marks are identical with the
   plate on and off, at both stages.
+- Explore is Plate too (#376): the 3D or 2D box sits on `--glass` with a `--line` border, the label over the box
+  and the challenge strip are in the typewriter face, sliders and buttons keep the shared shape and the accent.
+  The 3D scene takes its clear colour from the box, so a static scene still draws no new frame. In chapter 8 the
+  n / l / m controls sit above the cloud, so the cloud stays in view while the level changes (#361).
 
 | Token | Story light | Story dark | Lab light | Lab dark | Plate (both) | Notes light | Notes dark |
 |---|---|---|---|---|---|---|---|
