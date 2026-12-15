@@ -1,10 +1,10 @@
 import { element } from './chapter-views.js';
 import { moreButton } from './more.js';
 import { outcomeLine } from './outcome-line.js';
+import { stamp as stampOf } from './stamp.js';
 
 export function holdsParts({ doc, t, chapter, depth, outcome = null }) {
-  const stamp = element(doc, 'p', null, 'chapter-stamp holds');
-  stamp.textContent = t('chapter.holds');
+  const stamp = stampOf(doc, t, true);
   const line = outcomeLine({ doc, t, chapter, outcome });
   const wonder = element(doc, 'p');
   wonder.textContent = t(`${chapter.id}.wonder`);
@@ -13,8 +13,7 @@ export function holdsParts({ doc, t, chapter, depth, outcome = null }) {
 }
 
 export function gapParts({ doc, t, chapter, chosen, gap, outcome = null }) {
-  const stamp = element(doc, 'p', null, 'chapter-stamp');
-  stamp.textContent = t('chapter.notHolds');
+  const stamp = stampOf(doc, t, false);
   const line = outcomeLine({ doc, t, chapter, outcome });
   const gapLine = element(doc, 'p', 'chapter-gap');
   gapLine.textContent = gap;

@@ -959,7 +959,7 @@ them from then on.
 How a screen wears its environment (#373, the pattern for #374-#377):
 
 - `src/ui/screen-style.js` sets or removes `data-style` on a screen root: the home sets `story` on `#shell-menu`
-  and on the fixed `#main-action` while it is shown; the chapter sets it on `#chapter` per stage (`read` is Story).
+  and on the fixed `#main-action` while it is shown; the chapter sets it on `#chapter` per stage (`read`, `hypotheses` and `history` are Story).
   A stage gets its environment by an entry in that module, not by a class in its view.
 - The root covers the whole viewport, safe areas and the band behind the main button included, so the paper has
   no seam.
@@ -968,7 +968,11 @@ How a screen wears its environment (#373, the pattern for #374-#377):
   2 px border in `currentColor`, turned a few degrees), the same rule on the timeline and on the introduction.
 - State is carried by the border style and a label, never by colour alone: on the timeline the card to play (in
   progress, or the recommended next one, which also breathes once) has a solid `--accent` border and the main shadow, a finished one a solid `--line` border, one not yet played a
-  dashed `--line` border, a coming chapter a dotted note.
+  dashed `--line` border, a coming chapter a dotted note. On the hypotheses screen an untested card has a solid
+  `--line` border, a tested one a dashed border, the "Does not hold" stamp and its label, at full opacity.
+- "Holds" and "Does not hold" are one stamp (`src/ui/stamp.js`); under Story it has the year stamp's shape (2 px
+  `currentColor` border, `--radius`), and with reduced motion it appears without the fall. Sources, on cards and in
+  "How it went", use `--font-mono`.
 
 | Token | Story light | Story dark | Lab light | Lab dark | Plate (both) | Notes light | Notes dark |
 |---|---|---|---|---|---|---|---|

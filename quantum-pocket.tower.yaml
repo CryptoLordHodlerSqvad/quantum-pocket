@@ -144,6 +144,7 @@ layers:
           - { path: src/ui/ch05-run.js, optional: true }
           - { path: src/ui/ch05-nature.js, optional: true }
           - { path: src/ui/verdict-parts.js, optional: true }
+          - { path: src/ui/stamp.js, optional: true }
           - { path: src/chapters/outcome.js, optional: true }
           - { path: src/ui/outcome-line.js, optional: true }
           - { path: css/stern-gerlach.css, optional: true }

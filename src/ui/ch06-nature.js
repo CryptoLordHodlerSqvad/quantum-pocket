@@ -8,6 +8,7 @@ import { outcomeLine } from './outcome-line.js';
 import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
+import { stamp as stampOf } from './stamp.js';
 
 const X_TICK = 1;
 const GAP_DECIMALS = 1;
@@ -99,8 +100,7 @@ export function natureView({ doc, t, chart, chosen, ghost, count, decimals }) {
 }
 
 function holdsParts({ doc, t, chapter, depth }) {
-  const stamp = element(doc, 'p', null, 'chapter-stamp holds');
-  stamp.textContent = t('chapter.holds');
+  const stamp = stampOf(doc, t, true);
   const wonder = element(doc, 'p');
   wonder.textContent = t(`${chapter.id}.wonder`);
   const more = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder`, depth: depth() });
@@ -118,8 +118,7 @@ function holdsParts({ doc, t, chapter, depth }) {
 
 function gapParts({ doc, t, chapter, chosen, verdict }) {
   const lang = doc.documentElement.lang;
-  const stamp = element(doc, 'p', null, 'chapter-stamp');
-  stamp.textContent = t('chapter.notHolds');
+  const stamp = stampOf(doc, t, false);
   const gap = element(doc, 'p', 'chapter-gap');
   const format = (value) => formatTimes(lang, value, GAP_DECIMALS);
   gap.textContent = t('ch06.gap', {
