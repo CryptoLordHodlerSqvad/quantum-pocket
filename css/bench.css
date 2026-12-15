@@ -27,14 +27,12 @@
 
 .bench-slot {
   position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  height: 4.5rem; padding: 6px 8px; border-style: dashed; text-align: center; overflow-wrap: anywhere; gap: 2px;
+  min-height: 4.5rem; padding: 6px 8px; border-style: dashed; text-align: center; overflow-wrap: anywhere; gap: 2px;
   color: var(--text); border-color: var(--line); font-weight: 400;
 }
-.bench-slot-name { font-weight: 600; -webkit-line-clamp: 2; }
+.bench-slot-name { font-weight: 600; }
 .bench-slot-label { font-size: var(--fs-s); color: var(--text-2); }
-.bench-slot-name, .bench-tool-name { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.2; }
-.bench-tool-name { -webkit-line-clamp: 3; }
-.bench-tool.mounted .bench-tool-name { -webkit-line-clamp: 2; }
+.bench-slot-name, .bench-tool-name { display: block; font-size: 15px; line-height: 1.2; }
 .bench-slot.lit { border: 3px dashed var(--accent); color: var(--accent); }
 .bench-slot.lit::before {
   content: '+'; position: absolute; top: 2px; right: 6px; font-weight: 800; font-size: var(--fs-l); line-height: 1;
@@ -51,7 +49,7 @@
 
 #bench-drawer { display: flex; flex-wrap: wrap; gap: 8px; }
 .bench-tool {
-  flex: 1 1 140px; height: 4.5rem; padding: 6px 8px; font-size: 15px; line-height: 1.2; color: var(--text); border-color: var(--line); font-weight: 400; overflow-wrap: anywhere;
+  flex: 1 1 140px; min-height: 4.5rem; padding: 6px 8px; font-size: 15px; line-height: 1.2; color: var(--text); border-color: var(--line); font-weight: 400; overflow-wrap: anywhere;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }

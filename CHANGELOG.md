@@ -23,6 +23,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Phone screens from 320 to 430 px with text up to 200 %: long labels in Explore, the light list and the notebook sources wrap instead of running over their neighbours, the bench shows full instrument names, the plate's sliders show their whole track and its charts keep their axis title off the border, disabled steps in chapter 8 are dashed, and the notebook keeps clear of a landscape notch (#378).
 - Home: the card to play and the Resume button no longer point at a finished chapter when other chapters were played; they name the last chapter played while it is unfinished, otherwise the first unfinished one (#426).
 
 ## [0.9.0] - 2026-12-15

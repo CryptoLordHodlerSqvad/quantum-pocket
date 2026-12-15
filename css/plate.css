@@ -1,3 +1,7 @@
+[data-style='plate'] {
+  color-scheme: dark;
+}
+
 [data-style='plate'] #chapter-count {
   box-sizing: border-box;
   width: fit-content;
@@ -11,6 +15,8 @@
 }
 
 [data-style='plate'] #chapter-stage .chart:not(.chart-thumb) {
+  box-sizing: border-box;
+  padding: 4px 8px;
   background: linear-gradient(var(--glass-2), var(--glass));
   border: 1px solid var(--line);
   border-radius: var(--radius);

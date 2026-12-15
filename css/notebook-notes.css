@@ -2,7 +2,7 @@
   background: var(--cover);
   border-top: 0;
   max-height: max(50svh, min(85svh, 26rem));
-  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  padding: 8px max(8px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
 
 #notebook-panel .notebook-head,
@@ -103,6 +103,7 @@
 }
 
 #notebook-panel .chapter-source {
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: var(--fs-s);
   color: var(--text-2);

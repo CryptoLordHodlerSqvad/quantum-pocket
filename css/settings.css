@@ -64,12 +64,13 @@
 .lang-pair,
 .progress-pair {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .lang-pair button,
 .progress-pair button {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 44px;
 }
 
