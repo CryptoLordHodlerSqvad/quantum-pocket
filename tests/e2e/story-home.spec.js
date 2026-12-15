@@ -12,8 +12,8 @@ import { expectStage } from './helpers/game.js';
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
 
 const PROGRESS_KEY = 'quantum-pocket.progress';
-const MID = { stage: 'hypotheses', hypothesis: null, prediction: null, tried: [], challenges: [] };
-const DONE = { stage: 'history', hypothesis: null, prediction: null, tried: [], challenges: [] };
+const MID = { stage: 'hypotheses', hypothesis: null, prediction: null, tried: [], temperature: null, challenges: [] };
+const DONE = { stage: 'history', hypothesis: null, prediction: null, tried: [], temperature: null, challenges: [] };
 const STATES = { version: 1, chapter: 'ch03', snapshot: MID, others: { ch01: { snapshot: DONE } } };
 
 async function seedProgress(page, progress) {
