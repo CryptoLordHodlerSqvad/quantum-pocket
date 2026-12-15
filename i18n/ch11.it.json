@@ -237,5 +237,14 @@
   "ch11.schematic.tubes": "Due fotomoltiplicatori, uno per uscita",
   "ch11.schematic.plate": "Lastra fotografica sulle due uscite",
   "ch11.formula.einstein": "V uguale uno",
-  "ch11.formula.visibility": "V uguale il valore assoluto del coseno di phi"
+  "ch11.formula.visibility": "V uguale il valore assoluto del coseno di phi",
+  "ch11.card.idea": {
+    "explorer": "Più si può dire quale cammino ha preso la luce, più le frange sbiadiscono: frange piene e cammino noto non vanno mai insieme.",
+    "enthusiast": "Englert, 1996: la visibilità delle frange e la distinguibilità dei cammini si dividono un bilancio. Il quadrato dell'una più il quadrato dell'altra vale al più uno. Schwindt, Kwiat ed Englert lo misurano nel 1999.",
+    "researcher": "La relazione di dualità di Englert del 1996: per ogni marcatore del cammino, i quadrati della visibilità e della distinguibilità sommano al più a uno, e proprio a uno per un marcatore puro. Schwindt, Kwiat ed Englert, nel 1999, marcano il cammino ruotando la polarizzazione in un braccio di un interferometro e trovano visibilità e distinguibilità sulla curva che la relazione prevede."
+  },
+  "ch11.card.experiment": "Schwindt, Kwiat ed Englert, cammino marcato dalla polarizzazione",
+  "ch11.card.symbol.visibility": "visibilità delle frange",
+  "ch11.card.symbol.distinguishability": "quanto bene si distinguono i due cammini",
+  "ch11.formula.duality": "V al quadrato più D al quadrato è al più uno"
 }

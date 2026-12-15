@@ -227,5 +227,18 @@
   "ch03.schematic.electroscope": "Electroscope on the same arm",
   "ch03.schematic.box": "Box on a turning platform, pumped out by a tube",
   "ch03.formula.thomson": "p equals e to the minus phi squared over theta t squared",
-  "ch03.formula.rutherford": "y equals n t b squared Q, times cosecant to the fourth of phi over two, over sixteen r squared"
+  "ch03.formula.rutherford": "y equals n t b squared Q, times cosecant to the fourth of phi over two, over sixteen r squared",
+  "ch03.card.idea": {
+    "explorer": "Almost all the mass of an atom sits in a tiny charged centre: most alpha particles pass straight, and a few come back at large angles.",
+    "enthusiast": "Rutherford, 1911: an alpha particle is deflected by one tiny charged nucleus, not by many small pushes. The flashes on the screen fall as one over the fourth power of the sine of half the angle. Geiger and Marsden test it in 1913.",
+    "researcher": "Single scattering by a central charge Ne: the alpha follows a hyperbola, and the scintillations per unit area go as the fourth power of the cosecant of half the angle, in proportion to the thickness of the foil and to the square of the central charge, through b. Geiger and Marsden, in 1913, count the scintillations over a wide range of angles and with foils of different metals and thickness, and find the law."
+  },
+  "ch03.card.experiment": "Geiger and Marsden, scintillations from gold and silver foils, Manchester",
+  "ch03.card.symbol.count": "scintillations per unit area of the screen",
+  "ch03.card.symbol.atoms": "atoms per unit volume of the foil",
+  "ch03.card.symbol.thickness": "thickness of the foil",
+  "ch03.card.symbol.approach": "closest approach of a head-on alpha to the centre",
+  "ch03.card.symbol.alphas": "number of alpha particles falling on the foil",
+  "ch03.card.symbol.angle": "angle of deflexion",
+  "ch03.card.symbol.distance": "distance from the foil to the screen"
 }

@@ -151,5 +151,15 @@
   "ch01.schematic.thermopile": "Thermopile, wired to the galvanometer",
   "ch01.formula.wien": "E equals C times lambda to the minus fifth, times e to the minus c over lambda T",
   "ch01.formula.planck": "E equals C times lambda to the minus fifth, divided by e to the c over lambda T, minus one",
-  "ch01.formula.rayleighJeans": "u of lambda and T equals eight pi k T over lambda to the fourth"
+  "ch01.formula.rayleighJeans": "u of lambda and T equals eight pi k T over lambda to the fourth",
+  "ch01.card.idea": {
+    "explorer": "The light of a hot oven follows one rule at every colour: in the far infrared it grows almost in step with the temperature, without stopping.",
+    "enthusiast": "In October 1900 Planck proposes a formula that gives Wien's law at short wavelengths and, at long wavelengths, a signal growing almost in a straight line with temperature. Rubens and Kurlbaum's far-infrared measurements follow it.",
+    "researcher": "Planck's interpolation formula of October 1900, with two constants fitted to the data. At short wavelengths it is Wien's law; at long wavelengths the radiation grows almost linearly with the absolute temperature, as Rubens and Kurlbaum measure with residual rays. In December Planck derives it with energy elements, and the two constants become h and k."
+  },
+  "ch01.card.experiment": "Rubens and Kurlbaum, residual rays in the far infrared, Berlin",
+  "ch01.card.symbol.energy": "radiation at wavelength λ, Planck's E",
+  "ch01.card.symbol.wavelength": "wavelength of the radiation",
+  "ch01.card.symbol.temperature": "absolute temperature of the oven",
+  "ch01.card.symbol.constants": "two constants fitted to the measurements"
 }

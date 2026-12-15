@@ -640,5 +640,32 @@
         "dimensions": []
       }
     }
+  },
+  "card": {
+    "formula": "duality",
+    "symbols": [
+      {
+        "symbol": "V",
+        "id": "visibility"
+      },
+      {
+        "symbol": "D",
+        "id": "distinguishability"
+      }
+    ],
+    "experiment": {
+      "authors": "Schwindt, Kwiat & Englert",
+      "journal": "Phys. Rev. A",
+      "volume": "60",
+      "pages": "4285-4290",
+      "year": 1999
+    },
+    "source": {
+      "authors": "Englert",
+      "journal": "Phys. Rev. Lett.",
+      "volume": "77",
+      "pages": "2154-2157",
+      "year": 1996
+    }
   }
 }

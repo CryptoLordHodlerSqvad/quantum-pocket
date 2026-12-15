@@ -237,5 +237,14 @@
   "ch11.schematic.tubes": "Two photomultipliers, one at each output",
   "ch11.schematic.plate": "Photographic plate across the two outputs",
   "ch11.formula.einstein": "V equals one",
-  "ch11.formula.visibility": "V equals the absolute value of cosine phi"
+  "ch11.formula.visibility": "V equals the absolute value of cosine phi",
+  "ch11.card.idea": {
+    "explorer": "The better you can tell which path the light took, the fainter the fringes: full fringes and a known path never come together.",
+    "enthusiast": "Englert, 1996: the visibility of the fringes and the distinguishability of the paths share a budget. The square of one plus the square of the other is at most one. Schwindt, Kwiat and Englert measure it in 1999.",
+    "researcher": "Englert's duality relation of 1996: for any marker of the path, the squares of the visibility and of the distinguishability add up to at most one, and to exactly one for a pure marker. Schwindt, Kwiat and Englert, in 1999, mark the path by turning the polarization in one arm of an interferometer and find visibility and distinguishability on the curve the relation predicts."
+  },
+  "ch11.card.experiment": "Schwindt, Kwiat and Englert, path marked by polarization",
+  "ch11.card.symbol.visibility": "visibility of the fringes",
+  "ch11.card.symbol.distinguishability": "how well the two paths can be told apart",
+  "ch11.formula.duality": "V squared plus D squared is at most one"
 }

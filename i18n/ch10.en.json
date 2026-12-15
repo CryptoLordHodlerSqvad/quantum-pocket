@@ -226,5 +226,13 @@
   "ch10.schematic.coincidences": "Coincidence counter: it compares the times of the four tubes",
   "ch10.schematic.plates": "Photographic plate on each side",
   "ch10.formula.local": "the absolute value of S is at most two",
-  "ch10.formula.quantum": "S equals two times the square root of two"
+  "ch10.formula.quantum": "S equals two times the square root of two",
+  "ch10.card.idea": {
+    "explorer": "Two photons born together agree more often than any instructions they could carry from the start allow. The limit is broken in the laboratory.",
+    "enthusiast": "Clauser, Horne, Shimony and Holt, 1969: if each photon carries its answers with it and neither side depends on the other's setting, a sum of four correlations cannot pass two. Aspect, Grangier and Roger find it well above two in 1982.",
+    "researcher": "Bell's inequality in the form of Clauser, Horne, Shimony and Holt, as Aspect, Grangier and Roger write it in 1982: for any local theory the sum S of four correlations is at most two in absolute value; quantum mechanics reaches two times the square root of two at the best angles. In Orsay, with photon pairs from a calcium cascade and two-channel polarizers, they measure S many standard deviations above the local limit."
+  },
+  "ch10.card.experiment": "Aspect, Grangier and Roger, photon pairs from calcium, Orsay",
+  "ch10.card.symbol.sum": "sum of four correlations at four pairs of angles",
+  "ch10.card.symbol.correlation": "correlation of the two results at angles a and b"
 }

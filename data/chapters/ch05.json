@@ -507,5 +507,36 @@
         "dimensions": []
       }
     }
+  },
+  "card": {
+    "formula": "bohr",
+    "symbols": [
+      {
+        "symbol": "F",
+        "id": "force"
+      },
+      {
+        "symbol": "μ",
+        "id": "moment"
+      },
+      {
+        "symbol": "∂B/∂z",
+        "id": "gradient"
+      }
+    ],
+    "experiment": {
+      "authors": "Gerlach & Stern",
+      "journal": "Z. Phys.",
+      "volume": "9",
+      "pages": "349-352",
+      "year": 1922
+    },
+    "source": {
+      "authors": "Stern",
+      "journal": "Z. Phys.",
+      "volume": "7",
+      "pages": "249-253",
+      "year": 1921
+    }
   }
 }

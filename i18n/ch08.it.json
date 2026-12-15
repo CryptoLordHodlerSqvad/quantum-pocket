@@ -208,5 +208,19 @@
   "ch08.schematic.camera": "Telecamera su un sostegno",
   "ch08.formula.bohr-radius": "due a uguale tau al quadrato h al quadrato, su due pi greco al quadrato m e E",
   "ch08.formula.charge-density": "rho proporzionale a psi per psi coniugato",
-  "ch08.formula.position-probability": "il modulo quadro di psi di q uno fino a q f, per d q uno fino a d q f"
+  "ch08.formula.position-probability": "il modulo quadro di psi di q uno fino a q f, per d q uno fino a d q f",
+  "ch08.card.idea": {
+    "explorer": "L'elettrone dell'idrogeno non sta su un cerchio: dove lo si può trovare è sparso in una nuvola, e ogni misura lo trova in un punto.",
+    "enthusiast": "Schrödinger, 1926: un'equazione per un'onda ψ attorno al nucleo. Le sue energie permesse sono quelle di Bohr, senza le regole di Bohr. Born legge il quadrato di ψ come la probabilità di trovare lì l'elettrone.",
+    "researcher": "L'equazione di Schrödinger per l'idrogeno nella prima comunicazione del 1926, con K per h su due pi greco e una ψ reale. I suoi autovalori danno i termini di Balmer senza aggiungere regole quantistiche. Schrödinger legge ψψ̄ come una densità di carica; Born, lo stesso anno, come una probabilità. Lohmann e Weigold, nel 1981, misurano la distribuzione della quantità di moto dell'elettrone nell'idrogeno atomico e trovano lo stato fondamentale dell'equazione."
+  },
+  "ch08.card.experiment": "Lohmann e Weigold, quantità di moto dell'elettrone nell'idrogeno atomico",
+  "ch08.card.symbol.laplacian": "somma delle derivate seconde nello spazio",
+  "ch08.card.symbol.psi": "la funzione d'onda",
+  "ch08.card.symbol.mass": "massa dell'elettrone",
+  "ch08.card.symbol.k": "costante di Planck divisa per due pi greco",
+  "ch08.card.symbol.energy": "energia dello stato",
+  "ch08.card.symbol.charge": "carica dell'elettrone",
+  "ch08.card.symbol.distance": "distanza dal nucleo",
+  "ch08.formula.schrodinger": "delta psi, più due m su K al quadrato, per E più e al quadrato su r, per psi, uguale zero"
 }

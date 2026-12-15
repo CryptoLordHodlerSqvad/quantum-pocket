@@ -706,5 +706,52 @@
         "dimensions": []
       }
     }
+  },
+  "card": {
+    "formula": "rutherford",
+    "symbols": [
+      {
+        "symbol": "y",
+        "id": "count"
+      },
+      {
+        "symbol": "n",
+        "id": "atoms"
+      },
+      {
+        "symbol": "t",
+        "id": "thickness"
+      },
+      {
+        "symbol": "b",
+        "id": "approach"
+      },
+      {
+        "symbol": "Q",
+        "id": "alphas"
+      },
+      {
+        "symbol": "φ",
+        "id": "angle"
+      },
+      {
+        "symbol": "r",
+        "id": "distance"
+      }
+    ],
+    "experiment": {
+      "authors": "Geiger & Marsden",
+      "journal": "Phil. Mag.",
+      "volume": "25",
+      "pages": "604-623",
+      "year": 1913
+    },
+    "source": {
+      "authors": "Rutherford",
+      "journal": "Phil. Mag.",
+      "volume": "21",
+      "pages": "669-688",
+      "year": 1911
+    }
   }
 }

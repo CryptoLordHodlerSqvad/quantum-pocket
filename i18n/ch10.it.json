@@ -226,5 +226,13 @@
   "ch10.schematic.coincidences": "Contatore di coincidenze: confronta i tempi dei quattro tubi",
   "ch10.schematic.plates": "Lastra fotografica su ciascun lato",
   "ch10.formula.local": "il valore assoluto di S è al più due",
-  "ch10.formula.quantum": "S uguale due per la radice quadrata di due"
+  "ch10.formula.quantum": "S uguale due per la radice quadrata di due",
+  "ch10.card.idea": {
+    "explorer": "Due fotoni nati insieme concordano più spesso di quanto permetterebbe qualunque istruzione portata con sé dall'inizio. Il limite viene superato in laboratorio.",
+    "enthusiast": "Clauser, Horne, Shimony e Holt, 1969: se ogni fotone porta con sé le sue risposte e nessun lato dipende dall'orientazione dell'altro, una somma di quattro correlazioni non può superare due. Aspect, Grangier e Roger la trovano ben sopra due nel 1982.",
+    "researcher": "La disuguaglianza di Bell nella forma di Clauser, Horne, Shimony e Holt, come la scrivono Aspect, Grangier e Roger nel 1982: per ogni teoria locale la somma S di quattro correlazioni vale al più due in valore assoluto; la meccanica quantistica arriva a due per la radice di due agli angoli migliori. A Orsay, con coppie di fotoni da una cascata del calcio e polarizzatori a due canali, misurano S molte deviazioni standard sopra il limite locale."
+  },
+  "ch10.card.experiment": "Aspect, Grangier e Roger, coppie di fotoni dal calcio, Orsay",
+  "ch10.card.symbol.sum": "somma di quattro correlazioni a quattro coppie di angoli",
+  "ch10.card.symbol.correlation": "correlazione dei due risultati agli angoli a e b"
 }
