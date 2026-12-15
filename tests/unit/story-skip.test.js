@@ -1,9 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
-import { readView } from '../../src/ui/chapter-views.js';
-import { skipsStory, storySkip } from '../../src/ui/story-skip.js';
+import { hypothesesView, readView } from '../../src/ui/chapter-views.js';
+import { skipsStory, storyLink, storySkip } from '../../src/ui/story-skip.js';
 
 const load = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 const ch01 = JSON.parse(load('data/chapters/ch01.json'));
@@ -116,7 +115,48 @@ test('depth picker read view has no skip button', () => {
   assert.equal(view.children.some((child) => child.id === 'story-skip'), false);
 });
 
-test('chapter screen wires the skip to the hypotheses', async () => {
-  const source = await readFile(new URL('../../src/ui/chapter-screen.js', import.meta.url), 'utf8');
-  assert.ok(source.includes("onSkip: () => goTo('hypotheses')"));
+function hypothesesContext(depth, onStory = () => {}) {
+  return {
+    doc: fakeDocument(),
+    t,
+    chapter: ch01,
+    depth: () => depth,
+    onStory,
+    tried: [],
+    onTest() {},
+    aid: { view: () => new FakeNode('div', 'aid'), points: () => [] },
+    details: { thumb() {} },
+  };
+}
+
+test('storyLink is a button with the story-back id, the story class and its label', () => {
+  let taps = 0;
+  const node = storyLink(fakeDocument(), t, () => {
+    taps += 1;
+  });
+  assert.equal(node.id, 'story-back');
+  assert.equal(node.className, 'story-skip');
+  assert.equal(node.type, 'button');
+  assert.equal(node.textContent, 'action.toStory');
+  node.listener();
+  assert.equal(taps, 1);
+});
+
+test('researcher hypotheses start with the story link and it calls onStory', () => {
+  let stories = 0;
+  const view = hypothesesView(hypothesesContext('researcher', () => {
+    stories += 1;
+  }));
+  assert.equal(view.children[0].id, 'story-back');
+  assert.equal(view.children.length, 3);
+  view.children[0].listener();
+  assert.equal(stories, 1);
+});
+
+test('explorer and enthusiast hypotheses have no story link', () => {
+  for (const depth of ['explorer', 'enthusiast']) {
+    const view = hypothesesView(hypothesesContext(depth));
+    assert.equal(view.children.some((child) => child.id === 'story-back'), false);
+    assert.equal(view.children.length, 2);
+  }
 });

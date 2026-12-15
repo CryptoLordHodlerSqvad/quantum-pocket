@@ -83,7 +83,7 @@ test('researcher skips the story, plays chapter 1 and reaches How it went', asyn
   expect(skipped.notebook.found).toContain('ch01/beckmann');
   expect(skipped.notebook.seen).not.toContain('ch01/beckmann');
 
-  await page.goBack();
+  await page.tap('#story-back');
   await expectStage(page, 'read');
   await expect(page.locator('#chapter-intro')).toBeVisible();
 
@@ -109,6 +109,9 @@ for (const depth of ['explorer', 'enthusiast']) {
     await expect(page.locator(STORY_SKIP)).toHaveCount(0);
     await expect(page.locator('.story-skip')).toHaveCount(0);
     await expect(page.locator('#chapter-stage > div > *')).toHaveCount(4);
+    await page.tap('#chapter-action');
+    await expectStage(page, 'hypotheses');
+    await expect(page.locator('#story-back')).toHaveCount(0);
     expectNoConsoleErrors(errors);
   });
 
@@ -171,6 +174,9 @@ test('the skip is reachable and accessible', async ({ page }) => {
   expect(box.x + box.width).toBeLessThanOrEqual(320);
 
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+  await expectNoAxeViolations(page);
+  await page.tap(STORY_SKIP);
+  await expectStage(page, 'hypotheses');
   await expectNoAxeViolations(page);
   expectNoConsoleErrors(errors);
 });

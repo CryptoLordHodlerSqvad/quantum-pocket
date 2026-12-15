@@ -5,7 +5,7 @@ import { curveThumb, unknownThumb } from './thumbs.js';
 import { characterView } from './character-view.js';
 import { element, button, text } from './view-parts.js';
 import { stamp as stampOf } from './stamp.js';
-import { skipsStory, storySkip } from './story-skip.js';
+import { skipsStory, storyLink, storySkip } from './story-skip.js';
 
 export { element, button, text } from './view-parts.js';
 
@@ -154,8 +154,9 @@ export function readView({ doc, t, chapter, depth, picker, details, onSkip }) {
 }
 
 export function hypothesesView(context) {
-  const { doc, chapter } = context;
+  const { doc, chapter, depth, onStory } = context;
   const view = element(doc, 'div');
+  const back = typeof depth === 'function' && skipsStory(depth()) ? [storyLink(doc, context.t, onStory)] : [];
   const cards = element(doc, 'div', 'chapter-cards');
   cards.append(
     ...chapter.hypotheses
@@ -163,7 +164,7 @@ export function hypothesesView(context) {
       .map((hypothesis) => hypothesisCard(context, hypothesis)),
   );
   const character = characterView(context);
-  view.append(context.aid.view(), cards, ...(character ? [character] : []));
+  view.append(...back, context.aid.view(), cards, ...(character ? [character] : []));
   return view;
 }
 
