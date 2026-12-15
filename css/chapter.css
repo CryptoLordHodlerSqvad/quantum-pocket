@@ -166,13 +166,15 @@
 }
 .chapter-aid-quote { border-left: 3px solid currentColor; padding-left: 12px; }
 .chapter-aid-quote p { margin: 0 0 4px; }
-#chapter .chapter-known { margin: 0 0 12px; font-size: var(--fs-m); color: var(--text-2); overflow-wrap: anywhere; }
+#chapter .chapter-known { font-size: var(--fs-s); line-height: 1.45; margin: 0 0 4px; color: var(--text-2); overflow-wrap: anywhere; }
+#chapter .chapter-known:has(+ :not(.chapter-known)) { margin-bottom: 12px; }
 .chapter-known-link {
   display: inline-flex;
   align-items: center;
   min-width: 44px;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 2px;
+  margin-block: -12px;
   border: 0;
   background: transparent;
   color: var(--accent);
