@@ -199,5 +199,11 @@
   "ch08.explore.shells.one": "{name}: un guscio vuoto, a {radii} pm",
   "ch08.explore.shells.other": "{name}: {count} gusci vuoti, a {radii} pm",
   "ch08.explore.noCloud": "Questo dispositivo non può disegnare la nuvola.",
-  "ch08.outcome": "Oltre {radius} pm avevi previsto {predicted} su {count}; misurati {measured} ± {error}."
+  "ch08.outcome": "Oltre {radius} pm avevi previsto {predicted} su {count}; misurati {measured} ± {error}.",
+  "ch08.schematic.title": "Schema di una misura ideale di posizione su atomi di idrogeno",
+  "ch08.schematic.scale": "Non in scala: un esperimento ideale, nessuna lunghezza riportata.",
+  "ch08.schematic.cell": "Cella di vetro con tanti atomi di idrogeno, preparati tutti uguali",
+  "ch08.schematic.trap": "Un solo atomo tenuto in una trappola ad anello",
+  "ch08.schematic.detector": "Rivelatore di posizione piatto, rivolto verso la cella",
+  "ch08.schematic.camera": "Telecamera su un sostegno"
 }

@@ -187,5 +187,13 @@
   "ch07.explore.slitText": "{value} nanometri",
   "ch07.explore.narrower": "Fenditura più stretta",
   "ch07.explore.wider": "Fenditura più larga",
-  "ch07.outcome": "A {voltage} V avevi previsto il picco a {predicted}°; misurato {measured}°."
+  "ch07.outcome": "A {voltage} V avevi previsto il picco a {predicted}°; misurato {measured}°.",
+  "ch07.schematic.title": "Schema del tubo di Davisson e Germer, New York 1927",
+  "ch07.schematic.scale": "Non in scala: nessuna lunghezza riportata.",
+  "ch07.schematic.gun": "Cannone elettronico: filamento caldo in una scatola",
+  "ch07.schematic.beam": "Fascio: la regione dove viaggiano gli elettroni",
+  "ch07.schematic.crystal": "Cristallo singolo di nichel, la faccia verso il cannone",
+  "ch07.schematic.polycrystal": "Nichel comune: tanti piccoli grani",
+  "ch07.schematic.collector": "Collettore: una doppia scatola su un braccio attorno al cristallo",
+  "ch07.schematic.screen": "Schermo fluorescente sullo stesso braccio"
 }

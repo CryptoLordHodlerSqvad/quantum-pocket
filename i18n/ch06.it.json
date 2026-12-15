@@ -184,5 +184,16 @@
   "ch06.explore.angleText": "{value} gradi",
   "ch06.explore.smaller": "Angolo minore",
   "ch06.explore.larger": "Angolo maggiore",
-  "ch06.outcome": "A {angle}° avevi previsto il picco a {predicted} pm; misurato {measured} pm."
+  "ch06.outcome": "A {angle}° avevi previsto il picco a {predicted} pm; misurato {measured} pm.",
+  "ch06.schematic.title": "Schema dell'apparato di Compton, 1923, visto dall'alto",
+  "ch06.schematic.scale": "Non in scala: nessuna lunghezza riportata.",
+  "ch06.schematic.tube": "Tubo a raggi X con anticatodo di molibdeno",
+  "ch06.schematic.primary": "Fascio primario: la regione dove viaggiano i raggi X",
+  "ch06.schematic.sodium": "Lampada al sodio",
+  "ch06.schematic.graphite": "Blocco di grafite",
+  "ch06.schematic.slits": "Due fenditure sul braccio, ad angolo retto",
+  "ch06.schematic.scattered": "Raggi diffusi: la regione che le fenditure lasciano passare",
+  "ch06.schematic.crystal": "Cristallo di calcite: una lunghezza d'onda per ogni angolo",
+  "ch06.schematic.chamber": "Camera a ionizzazione: misura l'intensità",
+  "ch06.schematic.prism": "Prisma di vetro sullo stesso braccio"
 }
