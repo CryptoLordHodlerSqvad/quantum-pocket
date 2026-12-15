@@ -16,6 +16,7 @@ export function mainActionFor(stage, run, handlers, benchReady = false) {
   if (stage === 'verdict' && run.verdict.holds) return { key: 'action.explore', handler: handlers.toExplore };
   if (stage === 'explore') return { key: 'action.history', handler: handlers.toHistory };
   if (stage === 'verdict') return { key: 'action.retry', handler: handlers.retry };
+  if (stage === 'history' && typeof handlers.toJourney === 'function') return { key: 'action.journey', handler: handlers.toJourney };
   if (stage === 'history' && typeof handlers.toForward === 'function') {
     return { key: 'action.forward', handler: handlers.toForward };
   }

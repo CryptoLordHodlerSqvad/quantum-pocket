@@ -192,5 +192,25 @@
   "bench.viewSchematic": "Schematic",
   "bench.view3d": "{dims}D",
   "bench.viewSwitch": "Bench drawing",
-  "bench.schematicCm": "{value} cm"
+  "bench.schematicCm": "{value} cm",
+  "action.journey": "Your journey",
+  "end.title": "From {from} to {to}",
+  "end.stamp": "Every chapter played",
+  "end.recognition": {
+    "explorer": "You have played every chapter. Each time you made a guess, put it to the test and let nature answer.",
+    "enthusiast": "You have played every chapter, from the glowing oven to the single photon. Each time you chose a hypothesis of the period, built the bench and let the data decide.",
+    "researcher": "You have played every chapter. Each verdict came from simulated data set against a hypothesis as it was stated at the time, never from a written answer."
+  },
+  "end.matched.one": "Prediction that matched what happened: {count} of {total}",
+  "end.matched.other": "Predictions that matched what happened: {count} of {total}",
+  "end.pages.one": "Notebook page found: {count} of {total}",
+  "end.pages.other": "Notebook pages found: {count} of {total}",
+  "end.summary": "Chapter by chapter",
+  "end.discarded.one": "{count} hypothesis did not hold",
+  "end.discarded.other": "{count} hypotheses did not hold",
+  "end.closing": {
+    "explorer": "The story does not end here. Why each single photon goes one way and not the other, physicists still do not agree. And gravity has not yet found its place in quantum physics.",
+    "enthusiast": "The theory you met in these chapters has passed every test so far, and lasers, transistors and MRI scanners rely on it. Yet what a measurement is, and how gravity fits with the quantum, are still open questions. The notebook stays open too.",
+    "researcher": "Quantum mechanics has passed every experimental test so far, including the Bell tests of 2015 that closed the main loopholes together. Two things stay open: how to read it, with the measurement problem and interpretations that give the same predictions, and how to join it with gravity."
+  }
 }

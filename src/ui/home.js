@@ -4,6 +4,7 @@ import { element, button } from './chapter-views.js';
 import { SUPPORTED } from '../i18n/lang.js';
 import { chapterStatus, snapshotOf } from '../state/progress.js';
 import { dismissBoot } from './boot.js';
+import { isJourneyEarned } from '../state/journey.js';
 import { setStyle } from './screen-style.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -75,12 +76,15 @@ export function mainActionOf({ t, playable, snapshot, id, others = {} }) {
   return { id: target.id, label };
 }
 
-export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, openChapter, openQubit, openLab }) {
+export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, openChapter, openEnd, openQubit, openLab }) {
   const menu = createShellMenu(doc, []);
   const playable = chapters.filter((entry) => !entry.coming);
   const timeline = createTimeline({ doc, t, chapters, onOpen: openChapter });
+  const journey = button(doc, t('action.journey'), () => openEnd());
+  journey.id = 'journey-entry';
   menu.append(
     createHeader({ doc, t, lang, chooseLang }),
+    journey,
     timeline.element,
     createLabs({ doc, t, hasLab, openQubit, openLab }),
   );
@@ -89,6 +93,7 @@ export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, 
     const id = progress.chapter ?? playable[0]?.id;
     menu.hidden = false;
     const others = progress.others ?? {};
+    journey.hidden = !isJourneyEarned(progress, playable.map((entry) => entry.id));
     timeline.update(progress.snapshot, id, others);
     const action = mainActionOf({ t, playable, snapshot: progress.snapshot, id, others });
     if (action) shell.setMainAction(action.label, () => openChapter(action.id));
