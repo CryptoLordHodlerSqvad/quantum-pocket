@@ -1,21 +1,19 @@
 import {
   BoxGeometry,
   CylinderGeometry,
-  DirectionalLight,
   Group,
-  HemisphereLight,
 } from 'three';
-import { COLOURS, buildTable, discGeometry, part } from '../bench-models.js';
+import { COLOURS, benchLights, buildTable, discGeometry, part } from '../bench-models.js';
 import { buildLamp } from './ch04-spectrum.js';
 
 const HALF_PI = Math.PI / 2;
 const BEAM_Y = 0.3;
 const ARM_Z = 0.12;
-const CUBE = 0xcfe8ff;
-const FACE = 0x5a7a99;
-const CATHODE = 0xd9a066;
-const DISPLAY = 0x7fd36b;
-const FILM = 0x2b2b2b;
+const CUBE = 'body';
+const FACE = 'metal';
+const CATHODE = 'body';
+const DISPLAY = 'body';
+const FILM = 'detail';
 
 function lying(geometry) {
   geometry.rotateZ(HALF_PI);
@@ -108,9 +106,7 @@ export function bellBench(track) {
   lamp.visible = false;
   mirror.visible = false;
   plate.visible = false;
-  const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
-  const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(2, 3, 4);
+  const [hemisphere, sun] = benchLights();
   return {
     parts: [table, cascade, polarizers, detectors, lamp, mirror, plate, hemisphere, sun],
     targets: { source: cascade, sample: polarizers, detector: detectors },

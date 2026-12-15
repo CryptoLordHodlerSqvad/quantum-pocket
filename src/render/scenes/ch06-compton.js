@@ -1,11 +1,11 @@
-import { BoxGeometry, CylinderGeometry, DirectionalLight, Group, HemisphereLight } from 'three';
-import { COLOURS, buildTable, discGeometry, part } from '../bench-models.js';
+import { BoxGeometry, CylinderGeometry, Group } from 'three';
+import { COLOURS, benchLights, buildTable, discGeometry, part } from '../bench-models.js';
 
 const HALF_PI = Math.PI / 2;
 const BEAM_Y = 0.3;
-const GRAPHITE = 0x3b3d40;
-const COPPER = 0xb87333;
-const SODIUM = 0xffc94d;
+const GRAPHITE = 'metal';
+const COPPER = 'body';
+const SODIUM = 'body';
 
 function glass(track, geometry, colour, opacity) {
   const mesh = part(track, geometry, colour);
@@ -108,9 +108,7 @@ export function comptonBench(track) {
   const prism = buildPrism(track);
   lamp.visible = false;
   prism.visible = false;
-  const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
-  const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(2, 3, 4);
+  const [hemisphere, sun] = benchLights();
   return {
     parts: [table, tube, block, spectrometer, lamp, prism, hemisphere, sun],
     targets: { source: tube, sample: block, detector: spectrometer },

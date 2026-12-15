@@ -1,19 +1,17 @@
 import {
   BoxGeometry,
   CylinderGeometry,
-  DirectionalLight,
   Group,
-  HemisphereLight,
 } from 'three';
-import { COLOURS, buildTable, discGeometry, part } from '../bench-models.js';
+import { COLOURS, benchLights, buildTable, discGeometry, part } from '../bench-models.js';
 
 const HALF_PI = Math.PI / 2;
 const BEAM_Y = 0.3;
 const COLLECTOR_TURN = (50 * Math.PI) / 180;
-const NICKEL = 0xc9ccd1;
-const GRAINS = [0x8a8d92, 0xa4a7ac, 0x6f7277];
-const GLOW = 0xb8f2a0;
-const HOT = 0xff8a3d;
+const NICKEL = 'body';
+const GRAINS = ['body', 'metal', 'body'];
+const GLOW = 'body';
+const HOT = 'detail';
 
 function lying(geometry) {
   geometry.rotateZ(HALF_PI);
@@ -101,9 +99,7 @@ export function diffractionBench(track) {
   const screen = buildScreen(track);
   polycrystal.visible = false;
   screen.visible = false;
-  const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
-  const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(2, 3, 4);
+  const [hemisphere, sun] = benchLights();
   return {
     parts: [table, gun, crystal, collector, polycrystal, screen, hemisphere, sun],
     targets: { source: gun, sample: crystal, detector: collector },

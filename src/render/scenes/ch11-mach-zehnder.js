@@ -2,23 +2,21 @@ import {
   BoxGeometry,
   ConeGeometry,
   CylinderGeometry,
-  DirectionalLight,
   Group,
-  HemisphereLight,
 } from 'three';
-import { COLOURS, buildTable, discGeometry, part } from '../bench-models.js';
+import { COLOURS, benchLights, buildTable, discGeometry, part } from '../bench-models.js';
 
 const HALF_PI = Math.PI / 2;
 const QUARTER_TURN = Math.PI / 4;
 const BEAM_Y = 0.3;
 const ARM_Z = 0.12;
 const CORNER_X = 0.22;
-const SPLITTER = 0xcfe8ff;
-const PLATE = 0x9fd8c4;
-const CATHODE = 0xd9a066;
-const FILM = 0x2b2b2b;
-const FLAME = 0xffa54a;
-const SMOKE = 0x3a3a3a;
+const SPLITTER = 'body';
+const PLATE = 'body';
+const CATHODE = 'body';
+const FILM = 'detail';
+const FLAME = 'body';
+const SMOKE = 'detail';
 
 function lying(geometry) {
   geometry.rotateZ(HALF_PI);
@@ -111,9 +109,7 @@ export function machZehnderBench(track) {
   const plate = buildPlate(track);
   flame.visible = false;
   plate.visible = false;
-  const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
-  const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(2, 3, 4);
+  const [hemisphere, sun] = benchLights();
   return {
     parts: [table, cascade, interferometer, counters, flame, plate, hemisphere, sun],
     targets: { source: cascade, sample: interferometer, detector: counters },

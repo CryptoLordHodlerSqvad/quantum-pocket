@@ -11,7 +11,7 @@ import { boxCorners, rotatedBounds } from './bench-bounds.js';
 import { createTracker } from './tracker.js';
 import { ndcToScreen, padRect, rectOf } from './bench-pick.js';
 
-const GHOST_COLOUR = 0x9a9a9a;
+const isText = (value) => typeof value === 'string' && value !== '';
 
 function forEachMesh(object, callback) {
   object.traverse((node) => {
@@ -44,7 +44,7 @@ function build(scene, models) {
     yaw: VIEW_YAW,
     centre,
     corners,
-    ghost: tracker.track(new MeshLambertMaterial({ color: GHOST_COLOUR })),
+    ghost: tracker.track(new MeshLambertMaterial()),
     lit: tracker.track(new MeshLambertMaterial()),
     targets,
     variants,
@@ -58,6 +58,7 @@ export function createBenchScene({ scene, camera, requestRender, models = blackb
   let places = [];
   let lit = [];
   let lastFrame = null;
+  let lastPalette = null;
 
   function applySlots() {
     if (!session) return false;
@@ -91,15 +92,15 @@ export function createBenchScene({ scene, camera, requestRender, models = blackb
     if (applySlots()) requestRender();
   }
 
-  function setBackground(background) {
-    if (!session || typeof background !== 'string' || background === '') return;
-    scene.background = new Color(background);
-    requestRender();
-  }
-
-  function setAccent(accent) {
-    if (!session || typeof accent !== 'string' || accent === '') return;
-    session.lit.color = new Color(accent);
+  function setPalette(palette) {
+    if (!session || typeof palette !== 'object' || palette === null) return;
+    lastPalette = palette;
+    if (isText(palette.background)) scene.background = new Color(palette.background);
+    forEachMesh(session.group, (mesh) => {
+      if (isText(palette[mesh.userData.role])) mesh.userData.solid.color.set(palette[mesh.userData.role]);
+    });
+    if (isText(palette.ghost)) session.ghost.color.set(palette.ghost);
+    if (isText(palette.lit)) session.lit.color.set(palette.lit);
     requestRender();
   }
 
@@ -137,13 +138,12 @@ export function createBenchScene({ scene, camera, requestRender, models = blackb
     requestRender();
   }
 
-  function show({ slots: nextSlots, places: nextPlaces, lit: nextLit, background, accent, aspect, halfHeight, distance }) {
+  function show({ slots: nextSlots, places: nextPlaces, lit: nextLit, palette, aspect, halfHeight, distance }) {
     places = nextPlaces;
     if (!session) {
       session = build(scene, models);
       scene.add(session.group);
-      setBackground(background);
-      setAccent(accent);
+      setPalette(palette);
     }
     setSlots(nextSlots, nextLit);
     fit(aspect, halfHeight, distance);
@@ -179,6 +179,7 @@ export function createBenchScene({ scene, camera, requestRender, models = blackb
     return {
       shown: session !== null,
       places: session ? placeLooks(slots, places, lit) : {},
+      palette: session ? lastPalette : null,
     };
   }
 
@@ -187,8 +188,7 @@ export function createBenchScene({ scene, camera, requestRender, models = blackb
     setSlots,
     fit,
     setView,
-    setBackground,
-    setAccent,
+    setPalette,
     hide,
     state,
     tapRects,
