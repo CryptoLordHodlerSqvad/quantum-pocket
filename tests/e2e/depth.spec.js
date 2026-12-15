@@ -7,6 +7,7 @@ import {
   trackConsoleErrors,
 } from './helpers/page-checks.js';
 import { screen, expectStage } from './helpers/game.js';
+import { shown } from './helpers/terms.js';
 
 function chapterTexts(lang) {
   const url = new URL(`../../i18n/ch01.${lang}.json`, import.meta.url);
@@ -40,12 +41,12 @@ test('first opening shows the depth cards; the choice persists after reload', as
   expect(cardsBeforeIntro).toBe(true);
   await page.tap('[data-depth="researcher"]');
   await expect(page.locator('.depth-card')).toHaveCount(0);
-  await expect(page.locator('#chapter-intro')).toHaveText(texts['ch01.intro'].researcher);
+  await expect(page.locator('#chapter-intro')).toHaveText(shown(texts['ch01.intro'].researcher));
 
   await page.reload();
   await openChapter(page);
   await expect(page.locator('.depth-card')).toHaveCount(0);
-  await expect(page.locator('#chapter-intro')).toHaveText(texts['ch01.intro'].researcher);
+  await expect(page.locator('#chapter-intro')).toHaveText(shown(texts['ch01.intro'].researcher));
   expectNoConsoleErrors(errors);
 });
 
@@ -66,7 +67,7 @@ test('changing the depth keeps the stage and applies at once', async ({ page }) 
   await expect(page.locator('#depth-panel')).toBeHidden();
   await expectStage(page, 'hypotheses');
   const firstBody = page.locator('.chapter-card').first().locator('p').first();
-  await expect(firstBody).toHaveText(texts['ch01.hypothesis.wien'].enthusiast);
+  await expect(firstBody).toHaveText(shown(texts['ch01.hypothesis.wien'].enthusiast));
   expectNoConsoleErrors(errors);
 });
 

@@ -3,7 +3,7 @@ import { expectNoAxeViolations } from './helpers/a11y.js';
 import { chapterTexts, waitForGame } from './helpers/journey.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen } from './helpers/game.js';
-import { expectTermHitArea, readTerms } from './helpers/terms.js';
+import { expectTermHitArea, readTerms, shown } from './helpers/terms.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -75,7 +75,7 @@ test('Tell me more with a card open leaves no card behind', async ({ page }) => 
   await expect(page.locator('#term-card')).toBeVisible();
 
   await page.locator('#chapter-intro ~ .more').first().tap();
-  await expect(page.locator('#chapter-intro + .more-detail')).toHaveText(texts['ch01.intro'].enthusiast);
+  await expect(page.locator('#chapter-intro + .more-detail')).toHaveText(shown(texts['ch01.intro'].enthusiast));
   await expect(page.locator('#term-card')).toHaveCount(0);
   expectNoConsoleErrors(errors);
 });
