@@ -8,6 +8,8 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-15
+
 ### Added
 
 - Fonts of the new look, served from the game itself and available offline: Newsreader for text, IBM Plex Mono (as QP Mono) for labels, Caveat for handwritten notes, under the SIL Open Font License; no screen uses them yet (#372).
