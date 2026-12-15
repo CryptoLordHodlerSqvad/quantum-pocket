@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen } from './helpers/game.js';
+import { waitForGame } from './helpers/journey.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -51,7 +52,8 @@ test('home recommends the next unfinished chapter when several are saved', async
   await expect(page.locator('#main-action')).toContainText(String(yearOf('ch04')));
   await expect(page.locator('#main-action')).toContainText(ui(lang)['action.start']);
 
-  await page.tap('#main-action');
+  await Promise.all([page.waitForEvent('load'), page.tap('#main-action')]);
+  await waitForGame(page);
   await expect.poll(async () => (await screen(page)).chapter).toBe('ch04');
   expectNoConsoleErrors(errors);
 });
