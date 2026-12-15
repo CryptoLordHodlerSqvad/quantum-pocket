@@ -6,6 +6,11 @@
     "researcher": "I raggi X diffusi da elementi leggeri risultano più assorbibili del fascio primario, e la differenza cresce con l'angolo. Nella teoria di Thomson l'elettrone libero, forzato dall'onda, irraggia alla stessa frequenza: nessuno spostamento. Compton nel 1921 aveva letto i raggi più morbidi come fluorescenza. Alla fine del 1922 cambia strada: tratta ogni quanto di raggi X come qualcosa che cede energia e impulso a un solo elettrone, e mette alla prova la previsione misurando la lunghezza d'onda con uno spettrometro di Bragg a cristallo di calcite."
   },
   "ch06.problem": "Un raggio X diffuso da un elettrone cambia *lunghezza d'onda*?",
+  "ch06.known.ch02": {
+    "explorer": "la luce arriva in quanti, e l'energia di ciascuno dipende dal colore",
+    "enthusiast": "la luce viaggia in quanti di energia hν, proporzionale alla frequenza",
+    "researcher": "i quanti di luce di Einstein, di energia hν, di cui Millikan conferma l'equazione"
+  },
   "ch06.instrument.tube": "Tubo a raggi X al molibdeno",
   "ch06.instrument.graphite": "Blocco di grafite",
   "ch06.instrument.spectrometer": "Spettrometro a calcite con camera di ionizzazione",

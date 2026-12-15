@@ -21,6 +21,7 @@
     "view": "then",
     "note": "pp. 1-4: stability of the nuclear atom and the lack of a characteristic length in classical electrodynamics"
   },
+  "prerequisites": [{ "chapter": "ch03", "key": "ch04.known.ch03" }, { "chapter": "ch01", "key": "ch04.known.ch01" }],
   "instruments": [
     {
       "id": "hydrogen-tube",

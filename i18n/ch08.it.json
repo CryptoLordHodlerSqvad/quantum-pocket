@@ -6,6 +6,16 @@
     "researcher": "A fine gennaio 1926 gli Annalen der Physik ricevono da Zurigo il primo articolo di Schrödinger, Quantisierung als Eigenwertproblem. Un'equazione d'onda stazionaria per l'atomo di idrogeno, ricavata da un problema variazionale, dà gli autovalori di Bohr: gli interi nascono come il numero dei nodi di una corda. In questa parte la funzione è reale e non ha ancora un significato fisico preciso. A giugno, nella quarta parte, Schrödinger la legge come densità di carica elettrica. Quattro giorni dopo Born, a Gottinga, in una nota sugli urti, le dà un significato di probabilità. Sono due letture diverse della stessa funzione."
   },
   "ch08.problem": "Se misuri dove sta l'elettrone, che cosa trovi?",
+  "ch08.known.ch04": {
+    "explorer": "un atomo può stare solo in certi stati, ciascuno con la sua energia",
+    "enthusiast": "la regola di Bohr: sono permesse solo certe orbite, ciascuna con la sua energia",
+    "researcher": "gli stati stazionari di Bohr e la sua condizione quantica sul momento angolare"
+  },
+  "ch08.known.ch07": {
+    "explorer": "anche gli elettroni si comportano come onde",
+    "enthusiast": "un elettrone ha una lunghezza d'onda, λ = h/p",
+    "researcher": "le onde di materia di de Broglie, λ = h/p"
+  },
   "ch08.instrument.manyAtoms": "Tanti atomi di idrogeno, tutti nello stesso stato",
   "ch08.instrument.oneAtom": "Un atomo solo, misurato più volte",
   "ch08.instrument.positionDetector": "Rivelatore di posizione, un punto per atomo",

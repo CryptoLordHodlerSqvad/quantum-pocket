@@ -6,6 +6,11 @@
     "researcher": "X-rays scattered by light elements turn out more easily absorbed than the primary beam, and the difference grows with the angle. In Thomson's theory the free electron, driven by the wave, radiates at the same frequency: no shift. In 1921 Compton had read the softer rays as fluorescence. At the end of 1922 he changes course: he treats each X-ray quantum as something that gives energy and momentum to a single electron, and tests the prediction by measuring the wavelength with a Bragg spectrometer on a calcite crystal."
   },
   "ch06.problem": "Does an X-ray scattered by an electron change *wavelength*?",
+  "ch06.known.ch02": {
+    "explorer": "light arrives in quanta, and each one's energy depends on the colour",
+    "enthusiast": "light comes in quanta of energy hν, proportional to frequency",
+    "researcher": "Einstein's light quanta of energy hν, whose equation Millikan confirms"
+  },
   "ch06.instrument.tube": "Molybdenum X-ray tube",
   "ch06.instrument.graphite": "Graphite block",
   "ch06.instrument.spectrometer": "Calcite spectrometer with ionization chamber",

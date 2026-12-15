@@ -6,6 +6,16 @@
     "researcher": "At the end of January 1926 the Annalen der Physik receive from Zurich Schrödinger's first paper, Quantisierung als Eigenwertproblem. A stationary wave equation for the hydrogen atom, derived from a variational problem, gives Bohr's eigenvalues: the integers arise like the number of nodes of a string. In this part the function is real and has no precise physical meaning yet. In June, in the fourth part, Schrödinger reads it as a density of electric charge. Four days later Born, in Göttingen, in a note on collisions, gives it a meaning of probability. Two different readings of the same function."
   },
   "ch08.problem": "If you measure where the electron is, what do you find?",
+  "ch08.known.ch04": {
+    "explorer": "an atom can be only in certain states, each with its own energy",
+    "enthusiast": "Bohr's rule: only certain orbits are allowed, each with its own energy",
+    "researcher": "Bohr's stationary states and his quantum condition on angular momentum"
+  },
+  "ch08.known.ch07": {
+    "explorer": "electrons, too, behave like waves",
+    "enthusiast": "an electron has a wavelength, λ = h/p",
+    "researcher": "de Broglie's matter waves, λ = h/p"
+  },
   "ch08.instrument.manyAtoms": "Many hydrogen atoms, all in the same state",
   "ch08.instrument.oneAtom": "A single atom, measured again and again",
   "ch08.instrument.positionDetector": "Position detector, one point per atom",

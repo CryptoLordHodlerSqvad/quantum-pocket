@@ -6,6 +6,16 @@
     "researcher": "Einstein, Podolsky and Rosen give a criterion: if, without disturbing a system, a quantity can be predicted with certainty, an element of reality corresponds to it. With two particles correlated in position and momentum, and assuming that a measurement here changes nothing over there, they conclude that the quantum description is not complete, and that a complete theory is possible. Bohr replies that the criterion is ambiguous. The question has no decisive test until 1964, when Bell rewrites it as a measurable property of correlations: every local theory with additional parameters obeys an inequality that quantum mechanics violates."
   },
   "ch10.problem": "Do photon pairs follow instructions written when they set off?",
+  "ch10.known.ch05": {
+    "explorer": "measured along a direction, a silver atom gives only two results",
+    "enthusiast": "a measurement along a chosen axis gives one of two answers, never a value in between",
+    "researcher": "space quantization: along the field the silver atom's moment takes only two values"
+  },
+  "ch10.known.ch08": {
+    "explorer": "quantum theory says how likely each result is, not which one comes out",
+    "enthusiast": "the wave function gives probabilities: its squared size says how likely each result is",
+    "researcher": "Born's rule: |ψ|² gives the probability of each result"
+  },
   "ch10.instrument.cascade": "Calcium atoms excited by two lasers",
   "ch10.instrument.polarizers": "Two polarizers with two outputs",
   "ch10.instrument.photomultipliers": "Photomultipliers and a coincidence counter",

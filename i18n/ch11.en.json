@@ -6,6 +6,16 @@
     "researcher": "In 1909 Taylor, communicated by J. J. Thomson, photographs the diffraction of a needle with light dimmed by smoked glass: Thomson thought energy travelled in indivisible units and that at very low intensity diffraction would change. It does not. For decades this and other experiments are read as single-photon interference, but dimmed thermal light has the same statistics as a classical wave. In 1986 Grangier, Roger and Aspect, at the Institut d'Optique in Orsay, use an atomic cascade: the first photon announces the second, and counts are taken only in that window. Then they send those photons into an interferometer."
   },
   "ch11.problem": "A single *quantum*, sent alone, does it still interfere?",
+  "ch11.known.ch02": {
+    "explorer": "light arrives in quanta, and each one's energy depends on the colour",
+    "enthusiast": "light comes in quanta of energy hν, proportional to frequency",
+    "researcher": "Einstein's light quanta of energy hν, whose equation Millikan confirms"
+  },
+  "ch11.known.ch08": {
+    "explorer": "quantum theory says how likely each result is, not which one comes out",
+    "enthusiast": "the wave function gives probabilities: its squared size says how likely each result is",
+    "researcher": "Born's rule: |ψ|² gives the probability of each result"
+  },
   "ch11.instrument.cascade": "Atomic cascade with a herald photon",
   "ch11.instrument.interferometer": "Mach-Zehnder with a plate in one arm",
   "ch11.instrument.counters": "Two photomultipliers at the two outputs",

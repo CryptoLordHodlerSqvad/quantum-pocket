@@ -21,6 +21,7 @@
     "view": "then",
     "note": "GRA: an attenuated beam does not give single photons; they build a source that does, then send it through a beam splitter and a Mach-Zehnder"
   },
+  "prerequisites": [{ "chapter": "ch02", "key": "ch11.known.ch02" }, { "chapter": "ch08", "key": "ch11.known.ch08" }],
   "instruments": [
     {
       "id": "cascade",
