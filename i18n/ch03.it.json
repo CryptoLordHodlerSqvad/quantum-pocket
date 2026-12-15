@@ -215,5 +215,15 @@
     "enthusiast": "Giusto, è la difficoltà principale: per un effetto così piccolo la sorgente deve essere molto intensa e stretta. E le alfa devono viaggiare in una camera vuota, altrimenti l'aria le assorbe e le diffonde.",
     "researcher": "È la difficoltà principale: per la piccolezza dell'effetto, la sorgente deve essere molto intensa e stretta. E il cammino delle alfa deve stare in una camera vuota, per evitare l'assorbimento e la diffusione dell'aria."
   },
-  "ch03.outcome": "Oltre novanta gradi avevi previsto {predicted} per milione; misurato {measured} ± {error}."
+  "ch03.outcome": "Oltre novanta gradi avevi previsto {predicted} per milione; misurato {measured} ± {error}.",
+  "ch03.schematic.title": "Schema dell'apparato di Geiger e Marsden, Manchester 1913, visto dall'alto",
+  "ch03.schematic.scale": "Sorgente-lamina e cerchio dello schermo in scala; il resto no.",
+  "ch03.schematic.source": "Sorgente di radio in un blocco di piombo",
+  "ch03.schematic.diaphragm": "Diaframma: un pennello stretto sulla lamina",
+  "ch03.schematic.pencil": "Pennello: la regione dove viaggiano le particelle alfa",
+  "ch03.schematic.foil": "Lamina d'oro",
+  "ch03.schematic.platinum": "Lastra spessa di platino",
+  "ch03.schematic.screen": "Schermo sul microscopio; girano attorno alla lamina",
+  "ch03.schematic.electroscope": "Elettroscopio sullo stesso braccio",
+  "ch03.schematic.box": "Scatola su una piattaforma girevole, svuotata da un tubo"
 }

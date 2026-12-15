@@ -172,5 +172,15 @@
   "ch02.thumbY": "Energy",
   "ch02.explore.lower": "Lower frequency",
   "ch02.explore.higher": "Higher frequency",
-  "ch02.outcome": "With violet light you predicted {predicted} eV; measured {measured} eV."
+  "ch02.outcome": "With violet light you predicted {predicted} eV; measured {measured} eV.",
+  "ch02.schematic.title": "Schematic of Millikan's photoelectric tube, Chicago 1916",
+  "ch02.schematic.scale": "Only the knife arm's bore is measured; nothing else to scale.",
+  "ch02.schematic.lamp": "Quartz mercury lamp",
+  "ch02.schematic.monochromator": "Monochromator: one line at a time",
+  "ch02.schematic.light": "Light: the region where it travels to the metal",
+  "ch02.schematic.faraday": "Faraday cylinder: copper gauze inside solid copper",
+  "ch02.schematic.electrometer": "Electrometer on the electrodes",
+  "ch02.schematic.tube": "Vacuum tube; the light enters by a window",
+  "ch02.schematic.wheel": "Wheel with sodium, potassium and lithium",
+  "ch02.schematic.knife": "Knife, moved from outside by magnets"
 }

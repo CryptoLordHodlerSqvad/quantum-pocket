@@ -187,5 +187,13 @@
   "ch04.explore.ultraviolet": "Ultravioletto: luce invisibile",
   "ch04.explore.infrared": "Infrarosso: luce invisibile",
   "ch04.franckHertzTitle": "Franck e Hertz, 1914",
-  "ch04.outcome": "Per la quarta riga avevi previsto {predicted} nm; misurato {measured} nm."
+  "ch04.outcome": "Per la quarta riga avevi previsto {predicted} nm; misurato {measured} nm.",
+  "ch04.schematic.title": "Schema di uno spettrografo per l'idrogeno, visto dall'alto",
+  "ch04.schematic.scale": "Una disposizione scelta da noi: niente in scala.",
+  "ch04.schematic.tube": "Tubo a scarica con idrogeno",
+  "ch04.schematic.lamp": "Lampada a incandescenza",
+  "ch04.schematic.light": "Luce: la regione dove viaggia fino al campione",
+  "ch04.schematic.grating": "Reticolo rigato",
+  "ch04.schematic.lens": "Lente semplice",
+  "ch04.schematic.camera": "Camera con una lastra fotografica"
 }

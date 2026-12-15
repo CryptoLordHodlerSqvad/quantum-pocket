@@ -172,5 +172,15 @@
   "ch02.thumbY": "Energia",
   "ch02.explore.lower": "Frequenza più bassa",
   "ch02.explore.higher": "Frequenza più alta",
-  "ch02.outcome": "Con la luce viola avevi previsto {predicted} eV; misurato {measured} eV."
+  "ch02.outcome": "Con la luce viola avevi previsto {predicted} eV; misurato {measured} eV.",
+  "ch02.schematic.title": "Schema del tubo fotoelettrico di Millikan, Chicago 1916",
+  "ch02.schematic.scale": "Misurato solo il braccio del coltello; il resto non in scala.",
+  "ch02.schematic.lamp": "Lampada a mercurio di quarzo",
+  "ch02.schematic.monochromator": "Monocromatore: una riga per volta",
+  "ch02.schematic.light": "Luce: la regione dove viaggia fino al metallo",
+  "ch02.schematic.faraday": "Cilindro di Faraday: rete di rame dentro rame pieno",
+  "ch02.schematic.electrometer": "Elettrometro sugli elettrodi",
+  "ch02.schematic.tube": "Tubo a vuoto; la luce entra da una finestra",
+  "ch02.schematic.wheel": "Ruota con sodio, potassio e litio",
+  "ch02.schematic.knife": "Coltello, mosso da fuori con magneti"
 }

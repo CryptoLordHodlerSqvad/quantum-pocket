@@ -139,5 +139,14 @@
     "researcher": "As in Rubens and Kurlbaum, the deflection is one at {reference} °C: black-body radiation minus that of the diaphragm at {room} °C. What will it be at {temperature} °C?"
   },
   "ch01.explore.measured": "Rubens and Kurlbaum measured up to {tmax} *K*.",
-  "ch01.outcome": "At {temperature} °C you predicted {predicted} times; measured {measured} ± {error}."
+  "ch01.outcome": "At {temperature} °C you predicted {predicted} times; measured {measured} ± {error}.",
+  "ch01.schematic.title": "Schematic of the Rubens and Kurlbaum apparatus, Berlin 1900",
+  "ch01.schematic.scale": "Only the aperture is measured; nothing else to scale.",
+  "ch01.schematic.blackBody": "Black body: electrically heated tube",
+  "ch01.schematic.diaphragm": "Water-cooled diaphragm with a round hole",
+  "ch01.schematic.rays": "Rays: the region where the radiation travels",
+  "ch01.schematic.secondDiaphragm": "Second diaphragm: only the inner part passes",
+  "ch01.schematic.plates": "Salt plates in a closed case: several reflections",
+  "ch01.schematic.mirror": "Concave mirror, silvered on the front",
+  "ch01.schematic.thermopile": "Thermopile, wired to the galvanometer"
 }

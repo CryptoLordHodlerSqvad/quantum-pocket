@@ -418,5 +418,144 @@
     "source": "Bohr, Phil. Mag. 26, 7 (1913)",
     "grade": "documented",
     "note": "ch04.ladder.ask paraphrases Bohr's two principal assumptions, p. 7: the passing between stationary states cannot be treated by ordinary mechanics, and it is followed by one homogeneous radiation with energy h nu (lead and physics review, 13/12/2026; the earlier text was about the bench, while the aid ladder runs on the hypotheses screen)"
+  },
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch04.schematic.title",
+    "scale": "ch04.schematic.scale",
+    "source": "Bohr, Phil. Mag. 26 (1913); Balmer, Ann. Phys. 25 (1885)",
+    "grade": "documented",
+    "note": "the instruments are documented (see instruments); the layout is a game choice: neither source describes a spectrograph with lengths, and no spectrograph paper was read for #381, so nothing is printed and nothing is to scale. Franck-Hertz is text only (#44) and is not drawn. Nothing leaves the sample and the plate is blank: lines or a rainbow is the prediction. Plan approved on #381 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 18,
+        "width": 146,
+        "height": 200
+      },
+      "sample": {
+        "x": 151,
+        "y": 18,
+        "width": 80,
+        "height": 200
+      },
+      "detector": {
+        "x": 232,
+        "y": 18,
+        "width": 124,
+        "height": 200
+      }
+    },
+    "instruments": {
+      "hydrogen-tube": {
+        "parts": [
+          {
+            "key": "ch04.schematic.tube",
+            "callout": [
+              70,
+              44
+            ],
+            "paths": [
+              "M30 72 H120 V88 H30 Z",
+              "M30 80 H14 M120 80 H136",
+              "M36 76 V84 M114 76 V84"
+            ]
+          },
+          {
+            "key": "ch04.schematic.light",
+            "callout": [
+              150,
+              110
+            ],
+            "paths": [],
+            "band": [
+              "M120 76 H194 V84 H120 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "incandescent-lamp": {
+        "parts": [
+          {
+            "key": "ch04.schematic.lamp",
+            "callout": [
+              70,
+              44
+            ],
+            "paths": [
+              "M100 80 A20 20 0 1 0 60 80 A20 20 0 1 0 100 80 Z",
+              "M72 100 V112 H88 V100",
+              "M72 84 L76 74 L80 84 L84 74 L88 84"
+            ]
+          },
+          {
+            "key": "ch04.schematic.light",
+            "callout": [
+              150,
+              110
+            ],
+            "paths": [],
+            "band": [
+              "M100 76 H194 V84 H100 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "grating": {
+        "parts": [
+          {
+            "key": "ch04.schematic.grating",
+            "callout": [
+              196,
+              30
+            ],
+            "paths": [
+              "M194 50 H200 V110 H194 Z",
+              "M200 56 H204 M200 64 H204 M200 72 H204 M200 80 H204 M200 88 H204 M200 96 H204 M200 104 H204"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "simple-lens": {
+        "parts": [
+          {
+            "key": "ch04.schematic.lens",
+            "callout": [
+              196,
+              30
+            ],
+            "paths": [
+              "M197 50 Q211 80 197 110 Q183 80 197 50 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "photographic-plate": {
+        "parts": [
+          {
+            "key": "ch04.schematic.camera",
+            "callout": [
+              300,
+              60
+            ],
+            "paths": [
+              "M252 120 L300 98 L326 154 L278 176 Z",
+              "M300 98 L326 154",
+              "M296 104 L318 152"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
   }
 }

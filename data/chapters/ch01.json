@@ -396,5 +396,138 @@
       "grade": "documented",
       "note": "Rayleigh's coefficient corrected by Jeans in Nature 72, 101-102 (to verify on the original); today's notation, per unit wavelength"
     }
-  ]
+  ],
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch01.schematic.title",
+    "scale": "ch01.schematic.scale",
+    "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+    "grade": "documented",
+    "note": "read on the NASA ADS scan, pp. 338-342 and Fig. 1 p. 340. Fig. 1: black body K (electric, leads E), diaphragm D1 (double-walled, water at 20 C, circular aperture 1 cm, p. 340), diaphragm D2 (only rays from the innermost part of the body, p. 340), then in a case the plates P1-P4, the front-silvered condensing mirror M and the thermopile T (p. 340); path P1, P2, P3, M, P4, T read on Fig. 1. Fig. 1 shows four plates (fluorspar); rock salt needed five, then six (p. 341). Only the 1 cm aperture is printed; the article gives no distance along the path, so nothing else is to scale. Left out: the water screen S and the galvanometer. Body IV of Fig. 1 had a 12 mm aperture, bodies V and VI 30 mm and stood at D2 without D1 (p. 342): not drawn. The radiation is a band, never a photon; no reading or curve is drawn. Plan approved on #381 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 18,
+        "width": 136,
+        "height": 200
+      },
+      "detector": {
+        "x": 141,
+        "y": 18,
+        "width": 215,
+        "height": 200
+      }
+    },
+    "instruments": {
+      "cavity": {
+        "parts": [
+          {
+            "key": "ch01.schematic.blackBody",
+            "callout": [
+              52,
+              44
+            ],
+            "paths": [
+              "M96 72 H14 V88 H96",
+              "M20 72 V88 M34 72 V88 M48 72 V88 M62 72 V88",
+              "M4 78 H14 M4 82 H14"
+            ]
+          },
+          {
+            "key": "ch01.schematic.diaphragm",
+            "callout": [
+              100,
+              30
+            ],
+            "paths": [
+              "M98 46 V72 M102 46 V72 M98 88 V114 M102 88 V114",
+              "M98 46 H102 M98 114 H102"
+            ]
+          },
+          {
+            "key": "ch01.schematic.rays",
+            "callout": [
+              164,
+              108
+            ],
+            "paths": [],
+            "band": [
+              "M102 72 L200 77 V83 L102 88 Z"
+            ]
+          }
+        ],
+        "dimensions": [
+          {
+            "from": 72,
+            "to": 88,
+            "x": 116,
+            "cm": 1
+          }
+        ]
+      },
+      "thermopile": {
+        "parts": [
+          {
+            "key": "ch01.schematic.secondDiaphragm",
+            "callout": [
+              150,
+              30
+            ],
+            "paths": [
+              "M148 40 V76 M152 40 V76 M148 84 V120 M152 84 V120"
+            ]
+          },
+          {
+            "key": "ch01.schematic.plates",
+            "callout": [
+              262,
+              30
+            ],
+            "paths": [
+              "M176 44 H352 V206 H176 Z",
+              "M196 70 L210 88 L215 84 L201 66 Z",
+              "M196 150 L212 138 L216 143 L200 155 Z",
+              "M244 62 L258 78 L263 74 L249 58 Z",
+              "M312 66 L324 82 L329 78 L317 62 Z"
+            ],
+            "band": [
+              "M205 78 L209 80 L207 146 L203 146 Z",
+              "M205 146 L252 70 L256 72 L209 148 Z",
+              "M252 70 L284 180 L288 179 L256 69 Z",
+              "M284 180 L318 74 L322 75 L288 181 Z",
+              "M318 74 L330 150 L334 149 L322 73 Z"
+            ]
+          },
+          {
+            "key": "ch01.schematic.mirror",
+            "callout": [
+              250,
+              192
+            ],
+            "paths": [
+              "M268 184 Q286 174 304 184",
+              "M270 190 H302"
+            ]
+          },
+          {
+            "key": "ch01.schematic.thermopile",
+            "callout": [
+              340,
+              128
+            ],
+            "paths": [
+              "M326 148 H338 V158 H326 Z",
+              "M338 156 L352 176"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
+  }
 }

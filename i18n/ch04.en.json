@@ -187,5 +187,13 @@
   "ch04.explore.ultraviolet": "Ultraviolet: invisible light",
   "ch04.explore.infrared": "Infrared: invisible light",
   "ch04.franckHertzTitle": "Franck and Hertz, 1914",
-  "ch04.outcome": "For the fourth line you predicted {predicted} nm; measured {measured} nm."
+  "ch04.outcome": "For the fourth line you predicted {predicted} nm; measured {measured} nm.",
+  "ch04.schematic.title": "Schematic of a spectrograph for hydrogen, seen from above",
+  "ch04.schematic.scale": "A layout of our choosing: nothing to scale.",
+  "ch04.schematic.tube": "Discharge tube with hydrogen",
+  "ch04.schematic.lamp": "Incandescent lamp",
+  "ch04.schematic.light": "Light: the region where it travels to the sample",
+  "ch04.schematic.grating": "Ruled grating",
+  "ch04.schematic.lens": "Simple lens",
+  "ch04.schematic.camera": "Camera with a photographic plate"
 }
