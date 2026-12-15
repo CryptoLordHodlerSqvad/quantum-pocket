@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Researcher depth: the chapter introduction has a "Skip the story" button above the story that goes straight to the hypotheses; Back brings the story back, its notebook pages are kept, and the explorer and enthusiast screens do not change (#391).
 - End of the game: after the last unfinished chapter, "How it went" leads to a Story page that recognises the finished path, sums it up chapter by chapter from the save (the predictions that matched what happened, the hypotheses that did not hold, the notebook pages found) and stamps it, then closes on what physics still leaves open; it stays reachable from the home, and opening it changes no saved progress (#393).
 - Bench: two views, a Schematic in white line on cyanotype blue and the 3D scene, switched by two buttons under the view; the bench opens on the schematic and remembers the last choice. Chapter 5 has the first schematic, the Stern and Gerlach apparatus of 1922 drawn from the article, lengths along the beam to scale; the other chapters keep 3D only for now (#380).
 
