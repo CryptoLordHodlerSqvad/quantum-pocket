@@ -1052,8 +1052,9 @@ Definitions on tap (#66):
 - `src/ui/terms.js` turns the marks into buttons in one place, after the text is in the DOM (a `MutationObserver` on
   the body), so no screen calls anything; inside a button, a link or an SVG the asterisks are only removed.
 - The term is a `<button class="term">` inside the sentence: the accent colour and a dotted underline, the line height
-  untouched. WCAG 2.5.8 exempts a target inside a sentence; the house 44 px rule is kept by a transparent `::after`
-  of at least 44 x 44 px centred on the word.
+  untouched. WCAG 2.5.8 exempts a target inside a sentence. A transparent `::after` widens the touch area to at
+  least 44 px and keeps it inside the line box: 44 px tall would spill onto the lines above and below, and a term
+  on the next line would steal the tap.
 - A tap, Enter or Space opens `src/ui/term-card.js`: one card in the whole page, in the flow right under the
   paragraph (inside it for a list item), so it never covers the fixed action and reflows at 320 px with text at 200 %.
   It reads only tokens (`--surface`, `--text`, `--line`, `--radius`, `--shadow`, the mono face for the word), so it
