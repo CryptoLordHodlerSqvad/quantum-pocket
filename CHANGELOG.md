@@ -32,6 +32,11 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Chapter introduction: the line naming what a chapter takes as known is one compact block in smaller type, the chapter's name follows its sentence, and a screen reader hears "Open the chapter" before the name (#455).
+- Notebook at large text: the head takes less of the sheet, so the page shows more lines on a small phone (#455).
+- Schematics: in chapter 3 the part numbers no longer sit on the screen's circle, and in chapter 2 the Faraday cylinder stays inside its own place on the bench (#455).
+- Definitions: the Bell inequality is the limit of every theory with local hidden variables, not of "every local theory" (#455).
+
 - "Tell me more" keeps the text you read and adds the next depth below it, in every chapter; it is hidden where the next depth would only repeat the same words, and How it went no longer prints the same source twice at researcher depth. Chapter 1 at explorer depth speaks plain words: the chart says "Light", the instruments are an electric oven and salt mirrors with a heat sensor, wavelengths are in micrometres, and the introduction's next paragraph names three people instead of four (#401).
 - Chapter 1, the verdict: the error bar it cites is now explained where it appears (one standard deviation of the measurement noise, smaller than the dot on the chart) at enthusiast and researcher depth; at researcher depth the gap with Wien is given in error bars, and the Rayleigh 1900 and 1905 laws, Lummer and Pringsheim's first deviations and the signal measured against a screen at room temperature are told apart (#400).
 - The Explore cavity no longer flashes its light-theme side on the dark plate for one frame when Explore opens (#445).
