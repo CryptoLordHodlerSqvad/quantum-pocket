@@ -159,7 +159,6 @@ test.describe('bench drag without WebGL', () => {
     const errors = trackConsoleErrors(page);
     await page.goto('./?seed=7');
     await reachBench(page);
-    await chooseBenchView(page, '3d');
 
     const cavity = await centre(page, '[data-instrument="cavity"]');
     await drag(page, browserName, cavity, await centre(page, '[data-slot="source"]'), 450);

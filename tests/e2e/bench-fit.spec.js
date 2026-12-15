@@ -34,6 +34,7 @@ for (const height of [640, 740]) {
       const errors = trackConsoleErrors(page);
       await page.goto('./?seed=7');
       await reachBench(page);
+      await chooseBenchView(page, '3d');
 
       const before = await readFit(page);
       expect(before.scrollTop).toBe(0);
