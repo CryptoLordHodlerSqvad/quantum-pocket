@@ -26,6 +26,7 @@ test('an old save loads with lang and motion following the phone', () => {
     sound: false,
     lang: null,
     motion: null,
+    benchView: null,
   });
 });
 
