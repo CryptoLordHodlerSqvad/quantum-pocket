@@ -109,12 +109,11 @@ export function createOrbitalExplore({
       depth: depth(),
     });
     const root = element(doc, 'div', 'chapter-explore');
-    root.append(box);
+    root.append(rowsElement, box);
     if (turns) root.append(turns.element);
     root.append(
       readout,
       strip.element,
-      rowsElement,
       explain,
       explainMore,
       colour,

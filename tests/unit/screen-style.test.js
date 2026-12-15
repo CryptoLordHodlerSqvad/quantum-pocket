@@ -24,7 +24,7 @@ test('stageStyle maps read, hypotheses and history to story', () => {
   assert.equal(stageStyle('predict'), null);
   assert.equal(stageStyle('nature'), 'plate');
   assert.equal(stageStyle('verdict'), 'plate');
-  assert.equal(stageStyle('explore'), null);
+  assert.equal(stageStyle('explore'), 'plate');
   assert.equal(stageStyle('toString'), null);
   assert.equal(stageStyle(undefined), null);
 });

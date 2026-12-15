@@ -15,6 +15,7 @@ major when an old save no longer loads.
 - Look: "Nature answers" wears the Measurement plate in every chapter: black ground in both themes, sharp dots and traces with their colours unchanged, the counter in the typewriter face with fixed-width digits (#375).
 - Look: the notebook wears the Notes environment: a ruled page with a red margin on a blue cover, one tab per person of the chapter, found anecdotes as cards held with tape, sources in the typewriter face, the anecdotes not yet found as pencilled silhouettes and room for a formula card; the dot on the notebook button lights only when a page has just been added, and says whose (#377).
 - Look: the verdict stays on the Measurement plate in every chapter, so the chart no longer jumps back to a light ground when the "Holds" / "Does not hold" stamp arrives; the chart sits on a dark glass panel at both stages (#437).
+- Look: Explore wears the Measurement plate in every chapter: the box on dark glass, labels and the challenge strip in the typewriter face; in chapter 8 the n, l and m controls sit above the cloud so it stays in view while you change level (#376).
 
 ### Fixed
 
