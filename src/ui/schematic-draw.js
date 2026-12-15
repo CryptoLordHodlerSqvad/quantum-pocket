@@ -31,7 +31,7 @@ export function callout(doc, [x, y], n) {
   return group;
 }
 
-export function dimension(doc, { from, to, y }, label) {
+function horizontalDimension(doc, { from, to, y }, label) {
   const group = svgNode(doc, 'g', { class: 'schematic-dim' });
   const text = svgNode(doc, 'text', { x: (from + to) / 2, y: y + 13, 'text-anchor': 'middle' });
   text.textContent = label;
@@ -42,4 +42,21 @@ export function dimension(doc, { from, to, y }, label) {
     text,
   );
   return group;
+}
+
+function verticalDimension(doc, { from, to, x }, label) {
+  const group = svgNode(doc, 'g', { class: 'schematic-dim' });
+  const text = svgNode(doc, 'text', { x, y: to + 13, 'text-anchor': 'middle' });
+  text.textContent = label;
+  group.append(
+    svgNode(doc, 'line', { x1: x, y1: from, x2: x, y2: to }),
+    svgNode(doc, 'line', { x1: x - 4, y1: from, x2: x + 4, y2: from }),
+    svgNode(doc, 'line', { x1: x - 4, y1: to, x2: x + 4, y2: to }),
+    text,
+  );
+  return group;
+}
+
+export function dimension(doc, dim, label) {
+  return typeof dim.x === 'number' ? verticalDimension(doc, dim, label) : horizontalDimension(doc, dim, label);
 }
