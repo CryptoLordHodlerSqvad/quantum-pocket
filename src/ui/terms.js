@@ -2,6 +2,7 @@ import { termPieces } from '../i18n/terms.js';
 import { createTermCard } from './term-card.js';
 
 const INERT = 'button, a, select, option, textarea, script, style, svg, summary, details, label, [aria-hidden="true"]';
+const CONTROL = ['button', 'a', 'input', 'select', 'textarea', 'label', 'summary', '[role="button"]'].join(', ');
 
 function termButton(doc, piece) {
   const button = doc.createElement('button');
@@ -33,11 +34,21 @@ function wireCard(doc, card) {
     if (term) card.toggle(term);
     else if (event.target.closest('.term-card-close')) card.close(true);
   });
+  const outsideCard = (event) => {
+    const panel = openCard();
+    return panel && !panel.contains(event.target) && !event.target.closest('button.term');
+  };
   doc.addEventListener(
     'pointerup',
     (event) => {
-      const panel = openCard();
-      if (panel && !panel.contains(event.target) && !event.target.closest('button.term')) card.close(false);
+      if (outsideCard(event) && !event.target.closest(CONTROL)) card.close(false);
+    },
+    { capture: true },
+  );
+  doc.addEventListener(
+    'click',
+    (event) => {
+      if (outsideCard(event)) card.close(false);
     },
     { capture: true },
   );
