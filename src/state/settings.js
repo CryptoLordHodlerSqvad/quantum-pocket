@@ -3,12 +3,14 @@ import { SUPPORTED } from '../i18n/lang.js';
 
 export const SETTINGS_KEY = 'quantum-pocket.settings';
 export const SETTINGS_VERSION = 1;
+export const BENCH_VIEWS = Object.freeze(['schematic', '3d']);
 export const DEFAULT_SETTINGS = Object.freeze({
   version: SETTINGS_VERSION,
   depth: null,
   sound: true,
   lang: null,
   motion: null,
+  benchView: null,
 });
 
 function soundFrom(parsed) {
@@ -28,6 +30,10 @@ function motionFrom(parsed) {
   return parsed.motion === 'reduce' ? parsed.motion : DEFAULT_SETTINGS.motion;
 }
 
+function benchViewFrom(parsed) {
+  return BENCH_VIEWS.includes(parsed.benchView) ? parsed.benchView : DEFAULT_SETTINGS.benchView;
+}
+
 function parseSettings(raw) {
   const parsed = JSON.parse(raw);
   const valid =
@@ -41,6 +47,7 @@ function parseSettings(raw) {
         sound: soundFrom(parsed),
         lang: langFrom(parsed),
         motion: motionFrom(parsed),
+        benchView: benchViewFrom(parsed),
       }
     : { ...DEFAULT_SETTINGS };
 }
@@ -62,6 +69,7 @@ export function saveSettings(storage, settings) {
       sound: settings.sound,
       lang: settings.lang ?? null,
       motion: settings.motion ?? null,
+      benchView: settings.benchView ?? null,
     });
     storage.setItem(SETTINGS_KEY, data);
     return true;

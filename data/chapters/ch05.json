@@ -29,7 +29,7 @@
       "right": true,
       "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
       "grade": "documented",
-      "note": "electrically heated chamotte oven with a steel insert, hole of 1 mm^2; two platinum diaphragms, the second a slit 0.8 mm long and 0.03-0.04 mm wide, 3.3 cm after the first (English translation by M. Bauer, arXiv:2301.11343, p. 2); about 1000 C from Friedrich & Herschbach 2003 p. 56"
+      "note": "electrically heated chamotte oven with a steel insert, hole of 1 mm^2; 2.5 cm from the hole to the first of two platinum diaphragms, almost circular, 3e-3 mm^2; the second a slit 0.8 mm long and 0.03-0.04 mm wide, 3.3 cm after the first (English translation by M. Bauer, arXiv:2301.11343, p. 2); about 1000 C from Friedrich & Herschbach 2003 p. 56"
     },
     {
       "id": "knife-edge-magnet",
@@ -38,7 +38,7 @@
       "right": true,
       "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
       "grade": "documented",
-      "note": "one pole a knife edge (Schneide), the other a groove; the beam runs along the edge for 3.5 cm (tr. p. 2); gradient about 10 T/cm and field about 0.1 T from Friedrich & Herschbach 2003 p. 56, not measured in this article (tr. p. 5)"
+      "note": "one pole a knife edge (Schneide, S) above, pointing down, the slit just under its tip, the other pole grooved (read on Fig. 1, tr. p. 2; the text names only the knife edge); the beam runs along the edge for 3.5 cm (tr. p. 2); gradient about 10 T/cm and field about 0.1 T from Friedrich & Herschbach 2003 p. 56, not measured in this article (tr. p. 5)"
     },
     {
       "id": "glass-plate",
@@ -378,5 +378,133 @@
     "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
     "grade": "documented",
     "note": "ch05.ladder.ask paraphrases the article's result (Bauer's translation, arXiv:2301.11343, tr. p. 4-5): two separate beams, no undeflected atoms, direct experimental proof of space quantization; in Gerlach's voice because note 5 says he did the final experiments alone. The earlier text was about the bench, while the aid ladder runs on the hypotheses screen (lead acting as physics reviewer, 13/12/2026)"
+  },
+  "schematic": {
+    "viewBox": [0, 0, 360, 222],
+    "label": "ch05.schematic.title",
+    "scale": "ch05.schematic.scale",
+    "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
+    "grade": "documented",
+    "note": "read in Bauer's English translation, arXiv:2301.11343, tr. p. 2 and Fig. 1. Along the beam to scale, 1 cm = 26 units: oven hole (x 40) to the circular aperture 2.5 cm, to the slit 3.3 cm (slit where the field begins), knife edge 3.5 cm, glass plate precisely at its end. Not to scale: the oven, every height and width, the openings, the inset. The inset under the magnet is Fig. 1: knife edge S above pointing down, slit under its tip, grooved pole below. The beam is a band, the region where atoms travel, straight and undivided: the drawing shows no result and no single path. Flat poles and zinc screen are game alternatives, not in the article. Plan approved on #380 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 18,
+        "width": 187,
+        "height": 200
+      },
+      "sample": {
+        "x": 192,
+        "y": 18,
+        "width": 90,
+        "height": 200
+      },
+      "detector": {
+        "x": 283,
+        "y": 18,
+        "width": 73,
+        "height": 200
+      }
+    },
+    "instruments": {
+      "silver-oven": {
+        "parts": [
+          {
+            "key": "ch05.schematic.oven",
+            "callout": [22, 30],
+            "paths": ["M40 78 V58 H8 V102 H40 V82", "M14 66 H34 V94 H14 Z"]
+          },
+          {
+            "key": "ch05.schematic.aperture",
+            "callout": [105, 30],
+            "paths": ["M105 56 V78 M105 82 V104"]
+          },
+          {
+            "key": "ch05.schematic.slit",
+            "callout": [184, 30],
+            "paths": ["M190 56 V78.5 M190 81.5 V104"]
+          },
+          {
+            "key": "ch05.schematic.beam",
+            "callout": [148, 98],
+            "paths": [],
+            "band": ["M40 78 H283 V82 H40 Z"]
+          }
+        ],
+        "dimensions": [
+          {
+            "from": 40,
+            "to": 105,
+            "y": 132,
+            "cm": 2.5
+          },
+          {
+            "from": 105,
+            "to": 190,
+            "y": 132,
+            "cm": 3.3
+          }
+        ]
+      },
+      "knife-edge-magnet": {
+        "parts": [
+          {
+            "key": "ch05.schematic.knifeEdge",
+            "callout": [237, 30],
+            "paths": ["M192 44 H282 V75 H192 Z", "M192 85 H282 V118 H192 Z"]
+          },
+          {
+            "key": "ch05.schematic.section",
+            "callout": [274, 168],
+            "paths": ["M216 152 H256 L236 180 Z", "M208 216 L216 188 H230 V198 H242 V188 H256 L264 216 Z"],
+            "band": ["M232 182 H240 V186 H232 Z"]
+          }
+        ],
+        "dimensions": [
+          {
+            "from": 192,
+            "to": 282,
+            "y": 132,
+            "cm": 3.5
+          }
+        ]
+      },
+      "flat-pole-magnet": {
+        "parts": [
+          {
+            "key": "ch05.schematic.flatPoles",
+            "callout": [237, 30],
+            "paths": ["M192 44 H282 V72 H192 Z", "M192 88 H282 V116 H192 Z"]
+          },
+          {
+            "key": "ch05.schematic.section",
+            "callout": [274, 168],
+            "paths": ["M212 152 H260 V174 H212 Z", "M212 192 H260 V216 H212 Z"],
+            "band": ["M232 181 H240 V185 H232 Z"]
+          }
+        ],
+        "dimensions": []
+      },
+      "glass-plate": {
+        "parts": [
+          {
+            "key": "ch05.schematic.plate",
+            "callout": [310, 30],
+            "paths": ["M283 48 H287 V112 H283 Z"]
+          }
+        ],
+        "dimensions": []
+      },
+      "zinc-sulphide-screen": {
+        "parts": [
+          {
+            "key": "ch05.schematic.zincScreen",
+            "callout": [310, 30],
+            "paths": ["M283 48 H293 V112 H283 Z", "M283 60 L293 52 M283 76 L293 68 M283 92 L293 84 M283 108 L293 100"]
+          }
+        ],
+        "dimensions": []
+      }
+    }
   }
 }

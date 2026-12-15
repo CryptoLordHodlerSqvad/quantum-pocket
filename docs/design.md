@@ -581,6 +581,30 @@ the Plate style, dark in both themes (#361, #364).
 - Every schematic is checked by the physics reviewer: it is a drawing of a real apparatus. Final goal: every
   chapter in 2D and 3D.
 
+How a bench wears its schematic (#380, chapter 5; the pattern for #381-#383):
+
+- The bench stage is Laboratory (`bench: 'lab'` in `src/ui/screen-style.js`) in every chapter, with or without a
+  schematic. A chapter with no `schematic` in its data keeps 3D only and shows no switch; with no WebGL it shows
+  the schematic only, also without the switch.
+- **Data.** `schematic` in `data/chapters/chNN.json`: `viewBox` `[x, y, w, h]`, `label` and `scale` (i18n keys:
+  the drawing's name for screen readers, the "to scale / not to scale" line), `source`, `grade`, `note` (what was
+  read, page and figure, what is to scale), `slots` (one tap box `{ x, y, width, height }` per slot of the rail),
+  and `instruments`, one entry per instrument id of the drawer, right or wrong: `parts` (each `{ key, callout:
+  [x, y], paths: [d…], band?: [d…] }`, drawn in beam order) and `dimensions` (`{ from, to, y, cm }`, printed with
+  `bench.schematicCm`). `paths` are lines; `band` is a hatched region (a beam: where the particles travel, never
+  a path). Coordinates are drawing units; lengths along the beam to scale when the article gives them.
+- **Texts.** Part names in `i18n/chNN.*.json` under `chNN.schematic.*`, one string for the three depths unless the
+  wording must differ; no number outside a placeholder (the guard), so lengths go in `dimensions`.
+- **Drawing.** White line (`--text`) on the Lab blue; an empty slot is a dashed `--line` box; a slot that takes
+  the instrument in hand has a solid `--mark` box with that instrument drawn in `--mark` inside it. Callout
+  numbers on the drawing, the names in an HTML list under it, so text reflows at 320 px / 200 %. The SVG is one
+  image with a label; keyboard and screen readers assemble through the rail and the drawer, which stay in both
+  views. The drawing never shows the result the chapter asks the player to predict.
+- **Same bench.** A tap on a slot box calls the same `tapSlot` as the rail and the 3D; the bench state and the saved
+  bench do not depend on the view. While the schematic is shown the canvas is back in `#app` and draws no frame.
+- **Switch.** Two buttons, Schematic and 3D (`aria-pressed`, 44 px), under the view; the choice is
+  `settings.benchView` (`null` until the first choice, read as schematic).
+
 ### Choose, place, rotate
 
 - **The bench is a rail with fixed slots**: source, sample or slit, detector, plus a slot for the accessory
