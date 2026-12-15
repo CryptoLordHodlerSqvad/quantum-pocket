@@ -952,7 +952,23 @@ inside `<template id="font-faces">`, appended when the boot indicator leaves (We
 faces are pending at parse time), with `font-display: swap` so their `./vendor/` paths resolve from the page in both the source tree and the build.
 Each face falls back first to a local face sized to its metrics (`size-adjust`, ascent and descent overrides on
 Times New Roman / Liberation Serif and Courier New / Liberation Mono), so text does not jump when the file arrives.
-No face is preloaded until a screen uses it (#373).
+The home and the introduction use them from #373 without a preload: the faces are declared when the boot indicator
+leaves, the metric-matched fallbacks keep the layout still while the files arrive, and the service worker serves
+them from then on.
+
+How a screen wears its environment (#373, the pattern for #374-#377):
+
+- `src/ui/screen-style.js` sets or removes `data-style` on a screen root: the home sets `story` on `#shell-menu`
+  and on the fixed `#main-action` while it is shown; the chapter sets it on `#chapter` per stage (`read` is Story).
+  A stage gets its environment by an entry in that module, not by a class in its view.
+- The root covers the whole viewport, safe areas and the band behind the main button included, so the paper has
+  no seam.
+- Components read only the tokens: cards use `--surface`, `--radius`, `--shadow` and a `--line` border; the main
+  action uses `--shadow-button`. Years and labels use `--font-mono`; a year is an ink stamp (`--accent`, a
+  2 px border in `currentColor`, turned a few degrees), the same rule on the timeline and on the introduction.
+- State is carried by the border style and a label, never by colour alone: on the timeline the card to play (in
+  progress, or the recommended next one, which also breathes once) has a solid `--accent` border and the main shadow, a finished one a solid `--line` border, one not yet played a
+  dashed `--line` border, a coming chapter a dotted note.
 
 | Token | Story light | Story dark | Lab light | Lab dark | Plate (both) | Notes light | Notes dark |
 |---|---|---|---|---|---|---|---|

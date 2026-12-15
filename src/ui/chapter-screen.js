@@ -12,9 +12,9 @@ import { createAid } from './aid-view.js';
 import { screenState } from './chapter-state.js';
 import { createChapterIdle } from './chapter-idle.js';
 import { createDetails } from './details/details.js';
+import { setStyle, stageStyle } from './screen-style.js';
 
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {}, stamp() {} };
-
 export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d, names, forward = { kind: 'coming' }, onForward }) {
   const { createRun, createExplore, createPredict, markText } = uiFor(chapter);
   const section = element(doc, 'section', 'chapter');
@@ -111,6 +111,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   function restart() { restarting = false; pushed = 0; replace({ screen: 'chapter', stage: 'read' }); show('read'); }
 
   function render() {
+    setStyle(section, stageStyle(stage));
     if (stage !== 'bench') bench.leave();
     if (stage !== 'explore') explore.leave();
     idle.enter(stage);
