@@ -5,6 +5,7 @@ import { curveThumb, unknownThumb } from './thumbs.js';
 import { characterView } from './character-view.js';
 import { element, button, text } from './view-parts.js';
 import { stamp as stampOf } from './stamp.js';
+import { skipsStory, storySkip } from './story-skip.js';
 
 export { element, button, text } from './view-parts.js';
 
@@ -128,7 +129,7 @@ function choiceNodes(context, choices) {
   );
 }
 
-export function readView({ doc, t, chapter, depth, picker, details }) {
+export function readView({ doc, t, chapter, depth, picker, details, onSkip }) {
   const view = element(doc, 'div');
   const intro = element(doc, 'p', 'chapter-intro');
   intro.textContent = text(t, chapter.intro);
@@ -147,7 +148,7 @@ export function readView({ doc, t, chapter, depth, picker, details }) {
   if (picked === null) {
     view.append(picker.cards(), intro, more, problem);
   } else {
-    view.append(details.year(chapter), intro, more, problem);
+    view.append(...(skipsStory(picked) ? [storySkip(doc, t, onSkip)] : []), details.year(chapter), intro, more, problem);
   }
   return view;
 }

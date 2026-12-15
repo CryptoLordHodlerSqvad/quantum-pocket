@@ -120,7 +120,8 @@
   opacity: 0.5;
 }
 
-.more {
+.more,
+.story-skip {
   min-height: 44px;
   padding: 0 4px;
   border: 0;
@@ -131,6 +132,8 @@
   text-decoration: underline;
   touch-action: manipulation;
 }
+
+.story-skip { display: block; margin: 0 0 8px auto; }
 
 .chapter-choice {
   display: flex;
