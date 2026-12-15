@@ -28,7 +28,7 @@ test('notebook-notes.css uses the notes tokens for cover, margin, tape, tabs and
 });
 
 test('notebook-notes.css keeps the tabs visible and the head compact at 200 % text', () => {
-  for (const rule of ['flex: none', 'align-items: flex-end', 'white-space: nowrap', 'max(50svh, min(85svh, 26rem))']) {
+  for (const rule of ['flex: none', 'align-items: flex-end', 'white-space: nowrap', 'max(50svh, min(95svh, 26rem))']) {
     assert.ok(notesCss.includes(rule), rule);
   }
 });

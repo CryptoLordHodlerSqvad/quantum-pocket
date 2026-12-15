@@ -51,3 +51,22 @@ test('the notebook head stays compact and the pages keep room at 320 px with 200
   expect(list).toBeGreaterThanOrEqual(120);
   expectNoConsoleErrors(errors);
 });
+
+test('the notebook count sits beside the title and the pages show at least 8 lines at 360 px with 200 % text', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openNotebook(page);
+  await setTextScale(page, 2);
+
+  const lineHeight = await page.locator('.notebook-page p').first().evaluate((node) =>
+    parseFloat(getComputedStyle(node).lineHeight),
+  );
+  const list = await page.locator('.notebook-list').evaluate((node) => node.clientHeight);
+  expect(list).toBeGreaterThanOrEqual(lineHeight * 8);
+
+  const title = await page.locator('#notebook-panel .notebook-head h2').boundingBox();
+  const count = await page.locator('#notebook-count').boundingBox();
+  expect(count.y).toBeGreaterThanOrEqual(title.y);
+  expect(count.y).toBeLessThanOrEqual(title.y + title.height);
+  expectNoConsoleErrors(errors);
+});
