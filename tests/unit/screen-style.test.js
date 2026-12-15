@@ -16,10 +16,15 @@ test('setStyle sets the data-style attribute and removes it for null or empty', 
   assert.equal('style' in node.dataset, false);
 });
 
-test('stageStyle maps only the read stage to story', () => {
+test('stageStyle maps read, hypotheses and history to story', () => {
   assert.equal(stageStyle('read'), 'story');
-  assert.equal(stageStyle('hypotheses'), null);
+  assert.equal(stageStyle('hypotheses'), 'story');
+  assert.equal(stageStyle('history'), 'story');
   assert.equal(stageStyle('bench'), null);
+  assert.equal(stageStyle('predict'), null);
+  assert.equal(stageStyle('nature'), null);
+  assert.equal(stageStyle('verdict'), null);
+  assert.equal(stageStyle('explore'), null);
   assert.equal(stageStyle('toString'), null);
   assert.equal(stageStyle(undefined), null);
 });

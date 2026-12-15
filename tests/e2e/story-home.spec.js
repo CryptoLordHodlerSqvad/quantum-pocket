@@ -120,7 +120,7 @@ test('Resume keeps its size and place', async ({ page }) => {
   expectNoConsoleErrors(errors);
 });
 
-test('introduction wears Story only at read', async ({ page }) => {
+test('introduction and hypotheses wear Story', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await openHome(page);
   await page.tap('#chapter-entry');
@@ -134,7 +134,7 @@ test('introduction wears Story only at read', async ({ page }) => {
 
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  expect(await page.locator('#chapter').getAttribute('data-style')).toBeNull();
+  await expect(page.locator('#chapter')).toHaveAttribute('data-style', 'story');
   expectNoConsoleErrors(errors);
 });
 
