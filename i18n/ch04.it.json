@@ -205,5 +205,7 @@
   "ch04.schematic.light": "Luce: la regione dove viaggia fino al campione",
   "ch04.schematic.grating": "Reticolo rigato",
   "ch04.schematic.lens": "Lente semplice",
-  "ch04.schematic.camera": "Camera con una lastra fotografica"
+  "ch04.schematic.camera": "Camera con una lastra fotografica",
+  "ch04.formula.larmor": "P uguale due e al quadrato a al quadrato su tre c al cubo",
+  "ch04.formula.bohr": "nu uguale due pi greco al quadrato m e alla quarta su h al cubo, per uno su tau due al quadrato meno uno su tau uno al quadrato"
 }

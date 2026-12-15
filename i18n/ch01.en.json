@@ -148,5 +148,8 @@
   "ch01.schematic.secondDiaphragm": "Second diaphragm: only the inner part passes",
   "ch01.schematic.plates": "Salt plates in a closed case: several reflections",
   "ch01.schematic.mirror": "Concave mirror, silvered on the front",
-  "ch01.schematic.thermopile": "Thermopile, wired to the galvanometer"
+  "ch01.schematic.thermopile": "Thermopile, wired to the galvanometer",
+  "ch01.formula.wien": "E equals C times lambda to the minus fifth, times e to the minus c over lambda T",
+  "ch01.formula.planck": "E equals C times lambda to the minus fifth, divided by e to the c over lambda T, minus one",
+  "ch01.formula.rayleighJeans": "u of lambda and T equals eight pi k T over lambda to the fourth"
 }

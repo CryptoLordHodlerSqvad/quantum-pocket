@@ -205,5 +205,8 @@
   "ch08.schematic.cell": "Glass cell with many hydrogen atoms, all prepared alike",
   "ch08.schematic.trap": "One atom held in a ring trap",
   "ch08.schematic.detector": "Flat position detector facing the cell",
-  "ch08.schematic.camera": "Camera on a post"
+  "ch08.schematic.camera": "Camera on a post",
+  "ch08.formula.bohr-radius": "two a equals tau squared h squared, over two pi squared m e E",
+  "ch08.formula.charge-density": "rho proportional to psi times psi conjugate",
+  "ch08.formula.position-probability": "the squared modulus of psi of q one to q f, times d q one to d q f"
 }

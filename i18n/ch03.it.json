@@ -225,5 +225,7 @@
   "ch03.schematic.platinum": "Lastra spessa di platino",
   "ch03.schematic.screen": "Schermo sul microscopio; girano attorno alla lamina",
   "ch03.schematic.electroscope": "Elettroscopio sullo stesso braccio",
-  "ch03.schematic.box": "Scatola su una piattaforma girevole, svuotata da un tubo"
+  "ch03.schematic.box": "Scatola su una piattaforma girevole, svuotata da un tubo",
+  "ch03.formula.thomson": "p uguale e alla meno phi al quadrato su theta t al quadrato",
+  "ch03.formula.rutherford": "y uguale n t b al quadrato Q, per cosecante alla quarta di phi mezzi, su sedici r al quadrato"
 }

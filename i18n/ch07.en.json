@@ -195,5 +195,7 @@
   "ch07.schematic.crystal": "Nickel single crystal, its face to the gun",
   "ch07.schematic.polycrystal": "Ordinary nickel: many small grains",
   "ch07.schematic.collector": "Collector: a double box on an arm around the crystal",
-  "ch07.schematic.screen": "Fluorescent screen on the same arm"
+  "ch07.schematic.screen": "Fluorescent screen on the same arm",
+  "ch07.formula.transparent": "theta of V equals theta zero",
+  "ch07.formula.debroglie": "lambda equals h over p, equals h over the square root of two m e V"
 }

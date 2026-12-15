@@ -205,5 +205,8 @@
   "ch08.schematic.cell": "Cella di vetro con tanti atomi di idrogeno, preparati tutti uguali",
   "ch08.schematic.trap": "Un solo atomo tenuto in una trappola ad anello",
   "ch08.schematic.detector": "Rivelatore di posizione piatto, rivolto verso la cella",
-  "ch08.schematic.camera": "Telecamera su un sostegno"
+  "ch08.schematic.camera": "Telecamera su un sostegno",
+  "ch08.formula.bohr-radius": "due a uguale tau al quadrato h al quadrato, su due pi greco al quadrato m e E",
+  "ch08.formula.charge-density": "rho proporzionale a psi per psi coniugato",
+  "ch08.formula.position-probability": "il modulo quadro di psi di q uno fino a q f, per d q uno fino a d q f"
 }

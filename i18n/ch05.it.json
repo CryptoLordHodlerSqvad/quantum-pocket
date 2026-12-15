@@ -201,5 +201,7 @@
   "ch05.schematic.flatPoles": "Poli del magnete: due facce piatte",
   "ch05.schematic.section": "I poli visti lungo il fascio",
   "ch05.schematic.plate": "Lastra di vetro alla fine della lama",
-  "ch05.schematic.zincScreen": "Schermo al solfuro di zinco"
+  "ch05.schematic.zincScreen": "Schermo al solfuro di zinco",
+  "ch05.formula.classical": "F uguale mu per coseno di theta per la derivata parziale di B rispetto a z",
+  "ch05.formula.bohr": "F uguale più o meno mu per la derivata parziale di B rispetto a z"
 }

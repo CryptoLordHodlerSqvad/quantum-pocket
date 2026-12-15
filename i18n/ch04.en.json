@@ -205,5 +205,7 @@
   "ch04.schematic.light": "Light: the region where it travels to the sample",
   "ch04.schematic.grating": "Ruled grating",
   "ch04.schematic.lens": "Simple lens",
-  "ch04.schematic.camera": "Camera with a photographic plate"
+  "ch04.schematic.camera": "Camera with a photographic plate",
+  "ch04.formula.larmor": "P equals two e squared a squared over three c cubed",
+  "ch04.formula.bohr": "nu equals two pi squared m e to the fourth over h cubed, times one over tau two squared minus one over tau one squared"
 }

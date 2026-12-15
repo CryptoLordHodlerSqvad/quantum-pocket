@@ -201,5 +201,7 @@
   "ch05.schematic.flatPoles": "Magnet poles: two flat faces",
   "ch05.schematic.section": "The poles seen along the beam",
   "ch05.schematic.plate": "Glass plate at the end of the knife edge",
-  "ch05.schematic.zincScreen": "Zinc sulphide screen"
+  "ch05.schematic.zincScreen": "Zinc sulphide screen",
+  "ch05.formula.classical": "F equals mu times cosine theta times the partial derivative of B with respect to z",
+  "ch05.formula.bohr": "F equals plus or minus mu times the partial derivative of B with respect to z"
 }

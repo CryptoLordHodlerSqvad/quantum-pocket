@@ -187,5 +187,7 @@
   "ch02.schematic.electrometer": "Elettrometro sugli elettrodi",
   "ch02.schematic.tube": "Tubo a vuoto; la luce entra da una finestra",
   "ch02.schematic.wheel": "Ruota con sodio, potassio e litio",
-  "ch02.schematic.knife": "Coltello, mosso da fuori con magneti"
+  "ch02.schematic.knife": "Coltello, mosso da fuori con magneti",
+  "ch02.formula.wave": "t maggiore o uguale a un mezzo m v al quadrato, diviso I per sigma",
+  "ch02.formula.einstein": "pi grande per epsilon uguale R su N, per beta nu, meno P"
 }

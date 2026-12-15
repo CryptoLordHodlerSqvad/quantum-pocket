@@ -187,5 +187,7 @@
   "ch02.schematic.electrometer": "Electrometer on the electrodes",
   "ch02.schematic.tube": "Vacuum tube; the light enters by a window",
   "ch02.schematic.wheel": "Wheel with sodium, potassium and lithium",
-  "ch02.schematic.knife": "Knife, moved from outside by magnets"
+  "ch02.schematic.knife": "Knife, moved from outside by magnets",
+  "ch02.formula.wave": "t is at least one half m v squared, divided by I times sigma",
+  "ch02.formula.einstein": "capital pi times epsilon equals R over N, times beta nu, minus P"
 }

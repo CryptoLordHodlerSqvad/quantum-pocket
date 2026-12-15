@@ -195,5 +195,7 @@
   "ch07.schematic.crystal": "Cristallo singolo di nichel, la faccia verso il cannone",
   "ch07.schematic.polycrystal": "Nichel comune: tanti piccoli grani",
   "ch07.schematic.collector": "Collettore: una doppia scatola su un braccio attorno al cristallo",
-  "ch07.schematic.screen": "Schermo fluorescente sullo stesso braccio"
+  "ch07.schematic.screen": "Schermo fluorescente sullo stesso braccio",
+  "ch07.formula.transparent": "theta di V uguale theta zero",
+  "ch07.formula.debroglie": "lambda uguale h su p, uguale h su radice quadrata di due m e V"
 }

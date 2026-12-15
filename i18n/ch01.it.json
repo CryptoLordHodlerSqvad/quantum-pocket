@@ -148,5 +148,8 @@
   "ch01.schematic.secondDiaphragm": "Secondo diaframma: passa solo la parte interna",
   "ch01.schematic.plates": "Lastre di sale in una cassa chiusa: più riflessioni",
   "ch01.schematic.mirror": "Specchio concavo, argentato davanti",
-  "ch01.schematic.thermopile": "Termopila, collegata al galvanometro"
+  "ch01.schematic.thermopile": "Termopila, collegata al galvanometro",
+  "ch01.formula.wien": "E uguale C per lambda alla meno cinque, per e alla meno c su lambda T",
+  "ch01.formula.planck": "E uguale C per lambda alla meno cinque, diviso e alla c su lambda T, meno uno",
+  "ch01.formula.rayleighJeans": "u di lambda e T uguale otto pi greco k T su lambda alla quarta"
 }

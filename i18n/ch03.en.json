@@ -225,5 +225,7 @@
   "ch03.schematic.platinum": "Thick platinum plate",
   "ch03.schematic.screen": "Screen on the microscope; they turn around the foil",
   "ch03.schematic.electroscope": "Electroscope on the same arm",
-  "ch03.schematic.box": "Box on a turning platform, pumped out by a tube"
+  "ch03.schematic.box": "Box on a turning platform, pumped out by a tube",
+  "ch03.formula.thomson": "p equals e to the minus phi squared over theta t squared",
+  "ch03.formula.rutherford": "y equals n t b squared Q, times cosecant to the fourth of phi over two, over sixteen r squared"
 }

@@ -213,5 +213,7 @@
   "ch10.explore.same": "Solid lines: same result on both sides in {percent}% of pairs",
   "ch10.explore.s": "S = {s}, ideal value without losses",
   "ch10.explore.walls": "Local theories stay between the two walls, from {low} to {high}.",
-  "ch10.outcome": "You predicted S = {predicted}; measured S = {measured} ± {error}."
+  "ch10.outcome": "You predicted S = {predicted}; measured S = {measured} ± {error}.",
+  "ch10.formula.local": "the absolute value of S is at most two",
+  "ch10.formula.quantum": "S equals two times the square root of two"
 }

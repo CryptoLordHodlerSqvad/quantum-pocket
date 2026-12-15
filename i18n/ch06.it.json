@@ -195,5 +195,7 @@
   "ch06.schematic.scattered": "Raggi diffusi: la regione che le fenditure lasciano passare",
   "ch06.schematic.crystal": "Cristallo di calcite: una lunghezza d'onda per ogni angolo",
   "ch06.schematic.chamber": "Camera a ionizzazione: misura l'intensità",
-  "ch06.schematic.prism": "Prisma di vetro sullo stesso braccio"
+  "ch06.schematic.prism": "Prisma di vetro sullo stesso braccio",
+  "ch06.formula.thomson": "lambda primo uguale lambda zero",
+  "ch06.formula.compton": "lambda primo meno lambda zero uguale h su m c, per uno meno coseno di theta"
 }
