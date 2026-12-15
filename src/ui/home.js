@@ -76,15 +76,18 @@ export function mainActionOf({ t, playable, snapshot, id, others = {} }) {
   return { id: target.id, label };
 }
 
-export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, openChapter, openEnd, openQubit, openLab }) {
+export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, openChapter, openEnd, openQubit, openLab, depth }) {
   const menu = createShellMenu(doc, []);
   const playable = chapters.filter((entry) => !entry.coming);
   const timeline = createTimeline({ doc, t, chapters, onOpen: openChapter });
   const journey = button(doc, t('action.journey'), () => openEnd());
   journey.id = 'journey-entry';
+  const order = element(doc, 'p', 'home-order', 'home-order');
+  order.textContent = t('home.order');
   menu.append(
     createHeader({ doc, t, lang, chooseLang }),
     journey,
+    order,
     timeline.element,
     createLabs({ doc, t, hasLab, openQubit, openLab }),
   );
@@ -94,7 +97,9 @@ export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, 
     menu.hidden = false;
     const others = progress.others ?? {};
     journey.hidden = !isJourneyEarned(progress, playable.map((entry) => entry.id));
-    timeline.update(progress.snapshot, id, others);
+    const guided = depth() === 'explorer';
+    order.hidden = !guided || playable.length < 2;
+    timeline.update(progress.snapshot, id, others, guided);
     const action = mainActionOf({ t, playable, snapshot: progress.snapshot, id, others });
     if (action) shell.setMainAction(action.label, () => openChapter(action.id));
     setStyle(menu, 'story');
