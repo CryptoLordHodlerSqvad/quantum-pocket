@@ -123,7 +123,7 @@ test('the stage after the hypotheses leaves Story', async ({ page }) => {
   await openHypotheses(page, 'ch01');
   await page.tap('.chapter-card[data-hypothesis="wien"] button');
   await expectStage(page, 'bench');
-  await expect(page.locator('#chapter')).not.toHaveAttribute('data-style');
+  await expect(page.locator('#chapter')).toHaveAttribute('data-style', 'lab');
   expectNoConsoleErrors(errors);
 });
 
