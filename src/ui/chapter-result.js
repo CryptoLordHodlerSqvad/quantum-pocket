@@ -116,7 +116,9 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
     },
   });
   const hint = element(doc, 'p');
-  hint.textContent = t(`${chapter.id}.hint.${chosen.id}`);
+  hint.textContent = t(`${chapter.id}.hint.${chosen.id}`, {
+    params: { sigmas: formatTimes(doc.documentElement.lang, verdict.sigmas, 0) },
+  });
   view.append(stamp, ...(line ? [line] : []), gap, hint);
   return view;
 }
