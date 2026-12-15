@@ -966,8 +966,8 @@ How a screen wears its environment (#373, the pattern for #374-#377):
 - Components read only the tokens: cards use `--surface`, `--radius`, `--shadow` and a `--line` border; the main
   action uses `--shadow-button`. Years and labels use `--font-mono`; a year is an ink stamp (`--accent`, a
   2 px border in `currentColor`, turned a few degrees), the same rule on the timeline and on the introduction.
-- State is carried by the border style and a label, never by colour alone: on the timeline the card being played
-  has a solid `--accent` border and the main shadow, a finished one a solid `--line` border, one not yet played a
+- State is carried by the border style and a label, never by colour alone: on the timeline the card to play (in
+  progress, or the recommended next one, which also breathes once) has a solid `--accent` border and the main shadow, a finished one a solid `--line` border, one not yet played a
   dashed `--line` border, a coming chapter a dotted note.
 
 | Token | Story light | Story dark | Lab light | Lab dark | Plate (both) | Notes light | Notes dark |
