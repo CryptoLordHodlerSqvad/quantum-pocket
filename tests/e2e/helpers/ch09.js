@@ -3,6 +3,7 @@ import { expect } from '@playwright/test';
 import { advance } from './explore.js';
 import { expectAsked, expectStage, screen } from './game.js';
 import { waitForGame } from './journey.js';
+import { shown } from './terms.js';
 
 export { settleStamp } from './ch04.js';
 
@@ -71,13 +72,15 @@ export async function playToVerdict(page, depth, hypothesis, choice) {
 export async function expectedTextInPage(page, key, depth, params) {
   const lang = await page.evaluate(() => document.documentElement.lang);
   const dictionary = readDictionary(lang);
-  return page.evaluate(
-    async ({ lang, dictionary, key, depth, params }) => {
-      const { createTranslator } = await import(new URL('src/i18n/t.js', document.baseURI).href);
-      const t = createTranslator({ dictionaries: { [lang]: dictionary }, lang, fallback: lang });
-      return t(key, { depth, params });
-    },
-    { lang, dictionary, key, depth, params },
+  return shown(
+    await page.evaluate(
+      async ({ lang, dictionary, key, depth, params }) => {
+        const { createTranslator } = await import(new URL('src/i18n/t.js', document.baseURI).href);
+        const t = createTranslator({ dictionaries: { [lang]: dictionary }, lang, fallback: lang });
+        return t(key, { depth, params });
+      },
+      { lang, dictionary, key, depth, params },
+    ),
   );
 }
 

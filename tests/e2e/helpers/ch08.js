@@ -3,6 +3,7 @@ import { expect } from '@playwright/test';
 import { advance } from './explore.js';
 import { expectAsked, expectStage, screen } from './game.js';
 import { waitForGame } from './journey.js';
+import { shown } from './terms.js';
 
 export const SAMPLE_TIMEOUT = 60000;
 
@@ -60,13 +61,15 @@ export async function expectedTextInPage(page, key, depth, params) {
   const dictionary = JSON.parse(
     readFileSync(new URL(`../../../i18n/ch08.${lang}.json`, import.meta.url), 'utf8'),
   );
-  return page.evaluate(
-    async ({ lang, dictionary, key, depth, params }) => {
-      const { createTranslator } = await import(new URL('src/i18n/t.js', document.baseURI).href);
-      const t = createTranslator({ dictionaries: { [lang]: dictionary }, lang, fallback: lang });
-      return t(key, { depth, params });
-    },
-    { lang, dictionary, key, depth, params },
+  return shown(
+    await page.evaluate(
+      async ({ lang, dictionary, key, depth, params }) => {
+        const { createTranslator } = await import(new URL('src/i18n/t.js', document.baseURI).href);
+        const t = createTranslator({ dictionaries: { [lang]: dictionary }, lang, fallback: lang });
+        return t(key, { depth, params });
+      },
+      { lang, dictionary, key, depth, params },
+    ),
   );
 }
 
