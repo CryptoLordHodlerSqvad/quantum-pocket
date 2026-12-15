@@ -1,0 +1,11 @@
+[data-style='plate'] #chapter-count {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
