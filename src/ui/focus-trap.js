@@ -1,7 +1,7 @@
 const FOCUSABLE = 'button:not([disabled]), [tabindex="0"]';
 
 function focusables(container) {
-  return [...container.querySelectorAll(FOCUSABLE)].filter((node) => !node.closest('[hidden]'));
+  return [...container.querySelectorAll(FOCUSABLE)].filter((node) => node.tabIndex >= 0 && !node.closest('[hidden]'));
 }
 
 export function keepFocusIn(doc, container, isActive) {
