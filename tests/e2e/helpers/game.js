@@ -4,6 +4,10 @@ export async function screen(page) {
   return page.evaluate(() => JSON.parse(window.__game.render_game_to_text()));
 }
 
+export async function waitForGame(page) {
+  await page.waitForFunction(() => Boolean(window.__game));
+}
+
 export async function expectStage(page, stage) {
   await expect.poll(async () => (await screen(page)).stage).toBe(stage);
 }
