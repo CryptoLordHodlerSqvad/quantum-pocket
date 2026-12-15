@@ -21,6 +21,7 @@
     "note": "p. 485: «only a small part, if any» of the secondary X-rays keeps the primary wavelength; the classical theory fails",
     "grade": "documented"
   },
+  "prerequisites": [{ "chapter": "ch02", "key": "ch06.known.ch02" }],
   "instruments": [
     {
       "id": "molybdenum-tube",

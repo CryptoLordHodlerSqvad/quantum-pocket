@@ -20,6 +20,7 @@
     "grade": "documented",
     "view": "then"
   },
+  "prerequisites": [{ "chapter": "ch01", "key": "ch02.known.ch01" }],
   "instruments": [
     {
       "id": "mercury-lamp",
