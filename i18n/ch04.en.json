@@ -14,7 +14,7 @@
   "ch04.known.ch01": {
     "explorer": "energy is exchanged in small packets",
     "enthusiast": "energy is exchanged in packets whose size grows with frequency",
-    "researcher": "Planck's energy elements, ε = hν"
+    "researcher": "Planck's energy elements hν"
   },
   "ch04.instrument.tube": "Discharge tube filled with hydrogen",
   "ch04.instrument.grating": "Diffraction grating",
@@ -34,12 +34,12 @@
   "ch04.hypothesis.classical": {
     "explorer": "Classical physics: an electron going around the *nucleus* gives off light, loses energy and falls towards the centre, circling ever faster. The light would change colour continuously: a rainbow, not lines.",
     "enthusiast": "Put an *electron* in *orbit* around Rutherford's *nucleus*. In classical electromagnetism a circling charge radiates: it loses energy, the orbit shrinks and the *frequency* of revolution grows. The light emitted would sweep through all frequencies, a continuous spectrum, and the atom would not be stable.",
-    "researcher": "Nuclear atom plus classical electrodynamics. An accelerated charge radiates with the power given by Larmor; for the orbiting *electron*, Bohr writes, the energy lost brings the electron towards the *nucleus* on smaller and smaller orbits with greater and greater *frequency*. The radiation sweeps continuously over frequencies. In Thomson's model, instead, the stable vibrations were discrete: the continuous spectrum is the trouble of the nuclear atom, not of every classical model. Neither derives Balmer's law. As a formula: {formula}."
+    "researcher": "Nuclear atom plus classical electrodynamics. An accelerated charge radiates with the power given by Larmor; for the orbiting *electron*, Bohr writes, the energy lost brings the electron towards the *nucleus* on smaller and smaller orbits with greater and greater *frequency*. The radiation sweeps continuously over frequencies. In Thomson's model, instead, the stable vibrations were discrete: the continuous spectrum is the trouble of the nuclear atom, not of every classical model. Neither derives Balmer's law."
   },
   "ch04.hypothesis.bohr": {
     "explorer": "Bohr: the electron can be only in certain *states*, each with its own energy, and there it does not radiate. Jumping from one state to a lower one, it sends out a flash of light of a single colour.",
     "enthusiast": "Bohr, in 1913: the atom has only certain allowed states, each with a precise energy, and in these states it does not radiate, against *classical physics*. Light comes out only when the *electron* passes from one state to another, and the energy of the quantum is the difference between the two energies. Few energies, so few lines.",
-    "researcher": "Bohr admits *stationary states* in which the *electron* does not radiate, against classical electrodynamics. In the passing between two states the atom emits one homogeneous radiation, with energy h times the *frequency* equal to the difference of the energies. Fixing the energy of the states with *Planck's constant* he derives Balmer's formula and computes Rydberg's constant from the constants of the electron. The *angular momentum* as a multiple of h over two pi comes only at the end, as an interpretation, and Bohr credits Nicholson for it. As a formula: {formula}."
+    "researcher": "Bohr admits *stationary states* in which the *electron* does not radiate, against classical electrodynamics. In the passing between two states the atom emits one homogeneous radiation, with energy h times the *frequency* equal to the difference of the energies. Fixing the energy of the states with *Planck's constant* he derives Balmer's formula and computes Rydberg's constant from the constants of the electron. The *angular momentum* as a multiple of h over two pi comes only at the end, as an interpretation, and Bohr credits Nicholson for it."
   },
   "ch04.choice.rainbow": "A continuous rainbow",
   "ch04.choice.lines": "Separate lines",

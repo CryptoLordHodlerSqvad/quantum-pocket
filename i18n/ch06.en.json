@@ -29,12 +29,12 @@
   "ch06.hypothesis.thomson": {
     "explorer": "Thomson: the wave makes the electron vibrate, and it sends back a wave of the same colour. The scattered ray has the same wavelength at every angle.",
     "enthusiast": "In Thomson's theory the electromagnetic wave shakes the free *electron*, which vibrates at the same *frequency* and radiates in all directions. The intensity changes with the angle, not the *wavelength*: the scattered ray is identical to the one arriving.",
-    "researcher": "Thomson: the free *electron*, driven by the wave's field, oscillates at the wave's *frequency* and radiates at that same frequency, with an intensity depending on the angle. The scattered *wavelength* equals the incident one at every angle. Compton remarks that a moving scatterer would give a Doppler shift, but Thomson's electron at rest does not. As a formula: {formula}."
+    "researcher": "Thomson: the free *electron*, driven by the wave's field, oscillates at the wave's *frequency* and radiates at that same frequency, with an intensity depending on the angle. The scattered *wavelength* equals the incident one at every angle. Compton remarks that a moving scatterer would give a Doppler shift, but Thomson's electron at rest does not."
   },
   "ch06.hypothesis.compton": {
     "explorer": "Compton: the X-ray is made of quanta, and each hits a single electron like a billiard ball. The electron recoils and the quantum leaves with less energy: a longer wavelength.",
     "enthusiast": "Compton, in 1923: each *X-ray* quantum carries energy and *momentum*, and spends them all on a single *electron*. The electron recoils, the scattered quantum has less energy, so a longer *wavelength*. The shift grows with the angle and does not depend on the material.",
-    "researcher": "Compton treats the quantum as carrying energy hν and *momentum* hν/c, colliding with a free *electron* at rest. Conserving energy and momentum in the single collision, with the relativistic mass of the electron, he finds that the scattered *wavelength* grows by an amount depending only on the angle and on the constants h, m, c: no constant to adjust. Debye reaches the same formula on his own, in Zurich, the same winter. As a formula: {formula}."
+    "researcher": "Compton treats the quantum as carrying energy hν and *momentum* hν/c, colliding with a free *electron* at rest. Conserving energy and momentum in the single collision, with the relativistic mass of the electron, he finds that the scattered *wavelength* grows by an amount depending only on the angle and on the constants h, m, c: no constant to adjust. Debye reaches the same formula on his own, in Zurich, the same winter."
   },
   "ch06.choice.same": "The same wavelength",
   "ch06.choice.longer": "A longer wavelength",

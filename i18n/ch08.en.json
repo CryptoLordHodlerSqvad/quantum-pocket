@@ -13,8 +13,8 @@
   },
   "ch08.known.ch07": {
     "explorer": "electrons, too, behave like waves",
-    "enthusiast": "an electron has a wavelength, λ = h/p",
-    "researcher": "de Broglie's matter waves, λ = h/p"
+    "enthusiast": "an electron has a wavelength, set by its momentum",
+    "researcher": "de Broglie's matter waves, of wavelength h/p"
   },
   "ch08.instrument.manyAtoms": "Many hydrogen atoms, all in the same state",
   "ch08.instrument.oneAtom": "A single atom, measured again and again",
@@ -33,17 +33,17 @@
   "ch08.hypothesis.ring": {
     "explorer": "Bohr, 1913: the electron goes round a circle of fixed radius. Every measurement finds it at the same distance from the nucleus.",
     "enthusiast": "In Bohr's 1913 model the *electron* of the lowest state is on a circular *orbit* of fixed radius. If you measure its distance from the *nucleus*, you always find the same: no measurement falls farther out or closer in.",
-    "researcher": "In 1913 Bohr fixes for the lowest state a circular *orbit* whose radius comes from the charge and mass of the *electron* and *Planck's constant*. Sommerfeld adds ellipses, but for the lowest state the circle stays. Every distance measurement would give the same value. As a formula: {formula}."
+    "researcher": "In 1913 Bohr fixes for the lowest state a circular *orbit* whose radius comes from the charge and mass of the *electron* and *Planck's constant*. Sommerfeld adds ellipses, but for the lowest state the circle stays. Every distance measurement would give the same value."
   },
   "ch08.hypothesis.charge": {
     "explorer": "Schrödinger, 1926: the electron is a charge smeared around the nucleus, like a still mist. There are no points: there is more charge in some places and less in others.",
     "enthusiast": "For Schrödinger, in June 1926, his function describes an electric charge smeared through space. In a *stationary state* the charge stands still, and that explains why the atom does not radiate. A measurement would find a piece of charge in every region, not a whole *electron* at a point.",
-    "researcher": "In the fourth part, received in June 1926, Schrödinger computes the density of electricity from the function times its conjugate and takes it as real, electrodynamically active. With a single eigenstate the distribution is static: the ground state does not radiate, a solution he calls astonishingly simple. There are no points: the fraction beyond a radius is a fraction of charge. As a formula: {formula}."
+    "researcher": "In the fourth part, received in June 1926, Schrödinger computes the density of electricity from the function times its conjugate and takes it as real, electrodynamically active. With a single eigenstate the distribution is static: the ground state does not radiate, a solution he calls astonishingly simple. There are no points: the fraction beyond a radius is a fraction of charge."
   },
   "ch08.hypothesis.dots": {
     "explorer": "Born for collisions, Pauli for positions, 1926: the function says how likely it is to find the electron in a place. Each measurement finds it whole, at a single point, and the points pile up.",
     "enthusiast": "Born, in 1926, ties the *wave function* to a *probability*: he does it for collisions, and the square appears in a note. Pauli, in October, says it for positions. Each measurement finds the whole *electron* at a point; where the function is large the points are dense, where it is small they are sparse.",
-    "researcher": "Born, in his June 1926 note on collisions, writes that the function of the scattered wave determines the *probability* of a direction; in a note added in proof he specifies that its square is what counts. Pauli, in October, extends the rule to coordinates: the squared modulus of the function, times the volume element, is the probability of finding the system there. Each measurement gives a whole *electron* at a point; the average over many measurements equals Schrödinger's charge fraction. As a formula: {formula}."
+    "researcher": "Born, in his June 1926 note on collisions, writes that the function of the scattered wave determines the *probability* of a direction; in a note added in proof he specifies that its square is what counts. Pauli, in October, extends the rule to coordinates: the squared modulus of the function, times the volume element, is the probability of finding the system there. Each measurement gives a whole *electron* at a point; the average over many measurements equals Schrödinger's charge fraction."
   },
   "ch08.choice.ring": "All on the circle",
   "ch08.choice.smear": "A mist with no points",

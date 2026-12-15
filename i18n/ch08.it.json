@@ -13,8 +13,8 @@
   },
   "ch08.known.ch07": {
     "explorer": "anche gli elettroni si comportano come onde",
-    "enthusiast": "un elettrone ha una lunghezza d'onda, λ = h/p",
-    "researcher": "le onde di materia di de Broglie, λ = h/p"
+    "enthusiast": "un elettrone ha una lunghezza d'onda, fissata dal suo impulso",
+    "researcher": "le onde di materia di de Broglie, di lunghezza d'onda h/p"
   },
   "ch08.instrument.manyAtoms": "Tanti atomi di idrogeno, tutti nello stesso stato",
   "ch08.instrument.oneAtom": "Un atomo solo, misurato più volte",
@@ -33,17 +33,17 @@
   "ch08.hypothesis.ring": {
     "explorer": "Bohr, 1913: l'elettrone gira su un cerchio di raggio fisso. Ogni misura lo trova alla stessa distanza dal nucleo.",
     "enthusiast": "Nel modello di Bohr del 1913 l'*elettrone* dello stato più basso sta su un'*orbita* circolare di raggio fissato. Se misuri la sua distanza dal *nucleo*, la trovi sempre uguale: nessuna misura cade più lontano o più vicino.",
-    "researcher": "Nel 1913 Bohr fissa per lo stato più basso un'*orbita* circolare il cui raggio viene dalla carica e dalla massa dell'*elettrone* e dalla *costante di Planck*. Sommerfeld aggiunge le ellissi, ma per lo stato più basso resta il cerchio. Ogni misura di distanza darebbe lo stesso valore. Come formula: {formula}."
+    "researcher": "Nel 1913 Bohr fissa per lo stato più basso un'*orbita* circolare il cui raggio viene dalla carica e dalla massa dell'*elettrone* e dalla *costante di Planck*. Sommerfeld aggiunge le ellissi, ma per lo stato più basso resta il cerchio. Ogni misura di distanza darebbe lo stesso valore."
   },
   "ch08.hypothesis.charge": {
     "explorer": "Schrödinger, 1926: l'elettrone è una carica spalmata intorno al nucleo, come una nebbia ferma. Non ci sono punti: c'è più carica in certi posti e meno in altri.",
     "enthusiast": "Per Schrödinger, nel giugno 1926, la sua funzione descrive una carica elettrica spalmata nello spazio. In uno *stato stazionario* la carica sta ferma, e così si capisce perché l'atomo non irraggia. Una misura troverebbe un pezzo di carica in ogni regione, non un *elettrone* intero in un punto.",
-    "researcher": "Nella quarta parte, ricevuta nel giugno 1926, Schrödinger calcola la densità di elettricità dal prodotto della funzione per la sua coniugata e la considera reale, elettrodinamicamente attiva. Con un solo autostato la distribuzione è statica: lo stato fondamentale non irraggia, una soluzione che lui chiama sorprendentemente semplice. Non ci sono punti: la frazione oltre un raggio è una frazione di carica. Come formula: {formula}."
+    "researcher": "Nella quarta parte, ricevuta nel giugno 1926, Schrödinger calcola la densità di elettricità dal prodotto della funzione per la sua coniugata e la considera reale, elettrodinamicamente attiva. Con un solo autostato la distribuzione è statica: lo stato fondamentale non irraggia, una soluzione che lui chiama sorprendentemente semplice. Non ci sono punti: la frazione oltre un raggio è una frazione di carica."
   },
   "ch08.hypothesis.dots": {
     "explorer": "Born per gli urti, Pauli per le posizioni, 1926: la funzione dice quanto è probabile trovare l'elettrone in un posto. Ogni misura lo trova intero, in un punto solo, e i punti si accumulano.",
     "enthusiast": "Born, nel 1926, lega la *funzione d'onda* a una *probabilità*: lo fa per gli urti, e il quadrato compare in una nota. Pauli, in ottobre, lo dice per le posizioni. Ogni misura trova l'*elettrone* intero in un punto; dove la funzione è grande i punti sono fitti, dove è piccola sono radi.",
-    "researcher": "Born, nella nota del giugno 1926 sugli urti, scrive che la funzione dell'onda diffusa determina la *probabilità* di una direzione; in una nota aggiunta in bozza precisa che conta il suo quadrato. Pauli, in ottobre, estende la regola alle coordinate: il modulo quadro della funzione, per l'elemento di volume, è la probabilità di trovare il sistema lì. Ogni misura dà un *elettrone* intero in un punto; la media su tante misure coincide con la frazione di carica di Schrödinger. Come formula: {formula}."
+    "researcher": "Born, nella nota del giugno 1926 sugli urti, scrive che la funzione dell'onda diffusa determina la *probabilità* di una direzione; in una nota aggiunta in bozza precisa che conta il suo quadrato. Pauli, in ottobre, estende la regola alle coordinate: il modulo quadro della funzione, per l'elemento di volume, è la probabilità di trovare il sistema lì. Ogni misura dà un *elettrone* intero in un punto; la media su tante misure coincide con la frazione di carica di Schrödinger."
   },
   "ch08.choice.ring": "Tutte sul cerchio",
   "ch08.choice.smear": "Una nebbia senza punti",

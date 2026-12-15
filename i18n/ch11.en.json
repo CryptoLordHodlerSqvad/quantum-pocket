@@ -39,12 +39,12 @@
   "ch11.hypothesis.einstein": {
     "explorer": "Einstein, Bohr recalls, proposes a trick: find out which way the particle went and still see the fringes. If that works, the marker changes nothing.",
     "enthusiast": "Bohr recalls that in 1927 Einstein proposed to read which slit the particle went through from the small kick it gives the diaphragm it crosses first, and to see the *fringes* at the same time. Applied here: the plate writes the path into the *photon*, and the oscillations stay full.",
-    "researcher": "In his 1949 account Bohr writes that Einstein, in 1927, suggested controlling the *momentum* transferred to the first diaphragm to decide which slit the *electron* had passed before reaching the plate, without losing the interference. The scene is not in the printed Solvay proceedings: it is Bohr's recollection. Applied to the marker: the path can be read and the visibility stays full. As a formula: {formula}."
+    "researcher": "In his 1949 account Bohr writes that Einstein, in 1927, suggested controlling the *momentum* transferred to the first diaphragm to decide which slit the *electron* had passed before reaching the plate, without losing the interference. The scene is not in the printed Solvay proceedings: it is Bohr's recollection. Applied to the marker: the path can be read and the visibility stays full."
   },
   "ch11.hypothesis.woottersZurek": {
     "explorer": "Wootters and Zurek: the better the path is written, the lower the fringes. But they fall slowly: even knowing quite a lot, the fringes stay almost full.",
     "enthusiast": "In 1979 Wootters and Zurek do the calculation for a path known only in part. Result: the *fringes* fall continuously, not all at once, and stay surprisingly sharp even when the path is known fairly well. They present it as a quantitative form of Bohr's complementarity.",
-    "researcher": "Wootters and Zurek, in 1979, treat incomplete which-path information and find that the pattern stays surprisingly sharp even when the trajectories are determined with fair accuracy. The passage between Bohr's two extremes is continuous. With a pure marker turning the polarization by an angle φ in one arm, the visibility is {formula}; the path distinguishability is |sin φ|."
+    "researcher": "Wootters and Zurek, in 1979, treat incomplete which-path information and find that the pattern stays surprisingly sharp even when the trajectories are determined with fair accuracy. The passage between Bohr's two extremes is continuous. With a pure marker turning the polarization by an angle φ in one arm, the visibility is |cos φ|; the path distinguishability is |sin φ|."
   },
   "ch11.choice.full": "Full oscillations, as without the plate",
   "ch11.choice.shrinks": "Lower oscillations, but not gone",

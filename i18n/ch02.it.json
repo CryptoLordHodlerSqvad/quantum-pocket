@@ -9,7 +9,7 @@
   "ch02.known.ch01": {
     "explorer": "l'energia si scambia a piccoli pacchetti",
     "enthusiast": "l'energia si scambia a pacchetti che crescono con la frequenza",
-    "researcher": "gli elementi di energia di Planck, ε = hν"
+    "researcher": "gli elementi di energia di Planck hν"
   },
   "ch02.instrument.mercuryLamp": "Lampada a mercurio e monocromatore",
   "ch02.instrument.lithium": "Cilindro di litio raso nel vuoto",
@@ -17,12 +17,12 @@
   "ch02.hypothesis.wave": {
     "explorer": "Onda: la luce porta energia distribuita ovunque. Più luce, più energia agli elettroni; con luce debole bisogna aspettare che l'energia si accumuli.",
     "enthusiast": "Per la teoria di Maxwell l'energia della luce è distribuita sul fronte d'onda. Una luce più intensa dovrebbe dare *elettroni* più veloci, e una luce debole dovrebbe farli uscire solo dopo un tempo di carica, qualunque sia il colore.",
-    "researcher": "Con l'energia distribuita in modo continuo sul fronte d'onda, un atomo raccoglie solo la luce che cade sulla sua piccola sezione. Millikan nel 1916 stima il tempo di carica per una candela campione a qualche metro: ore, prima di accumulare l'energia di un *elettrone*. L'energia dipenderebbe dall'intensità, non dalla *frequenza*. In formula: {formula}."
+    "researcher": "Con l'energia distribuita in modo continuo sul fronte d'onda, un atomo raccoglie solo la luce che cade sulla sua piccola sezione. Millikan nel 1916 stima il tempo di carica per una candela campione a qualche metro: ore, prima di accumulare l'energia di un *elettrone*. L'energia dipenderebbe dall'intensità, non dalla *frequenza*."
   },
   "ch02.hypothesis.einstein": {
     "explorer": "Einstein: la luce arriva in *quanti*, ognuno con energia che dipende dal colore. Se un quanto non basta a liberare l'elettrone, non esce niente, per quanta luce arrivi.",
     "enthusiast": "Einstein nel 1905: la luce è fatta di quanti di energia proporzionale alla *frequenza*, e ogni quanto cede tutto a un *elettrone*. Per uscire l'elettrone spende un lavoro fisso. Sotto una frequenza minima non esce nulla; sopra, l'energia massima cresce in linea retta con la frequenza. L'intensità cambia solo quanti elettroni escono.",
-    "researcher": "Einstein (1905): ogni quanto cede la sua energia a un *elettrone*, che spende un lavoro P caratteristico del solido per uscire. Il *potenziale d'arresto* è lineare nella *frequenza*, con una pendenza che non dipende dalla sostanza; la distribuzione delle velocità non dipende dall'intensità, il numero di elettroni le è proporzionale. Einstein stima il potenziale per l'*ultravioletto* e trova l'accordo con Lenard entro un ordine di grandezza. In formula: {formula}."
+    "researcher": "Einstein (1905): ogni quanto cede la sua energia a un *elettrone*, che spende un lavoro P caratteristico del solido per uscire. Il *potenziale d'arresto* è lineare nella *frequenza*, con una pendenza che non dipende dalla sostanza; la distribuzione delle velocità non dipende dall'intensità, il numero di elettroni le è proporzionale. Einstein stima il potenziale per l'*ultravioletto* e trova l'accordo con Lenard entro un ordine di grandezza."
   },
   "ch02.choice.none": "No, nemmeno uno, per quanto aspetti",
   "ch02.choice.later": "Sì, dopo un po' di attesa",

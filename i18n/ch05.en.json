@@ -29,12 +29,12 @@
   "ch05.hypothesis.classical": {
     "explorer": "Classical physics: each atom leaves the oven pointing at random. The field only makes it turn around the field's direction. The plate will show one continuous band, with no gaps.",
     "enthusiast": "Stern writes down the classical expectation in order to test it: the atoms leave the oven pointing at random, and the field only makes them turn around its direction without changing the angle. Each angle gives a different push: a continuous band on the plate.",
-    "researcher": "The classical expectation, as Stern writes it in 1921: the atoms leave pointing in every direction and the field, by Larmor's theorem, only makes them precess around its own direction, without changing the angle. The force is {formula}, and the cosine takes every value: the *beam* broadens into a continuous band, without splitting."
+    "researcher": "The classical expectation, as Stern writes it in 1921: the atoms leave pointing in every direction and the field, by Larmor's theorem, only makes them precess around its own direction, without changing the angle. The force is proportional to the cosine of that angle, and the cosine takes every value: the *beam* broadens into a continuous band, without splitting."
   },
   "ch05.hypothesis.bohr": {
     "explorer": "From Bohr's model: the atom can point only two ways, along the field or against it. Half the atoms go up, half go down. Two traces on the plate, nothing in between.",
     "enthusiast": "From Bohr's model Stern derives that the *orbit* of silver's outer *electron* can take only two orientations, with the field or against it. The perpendicular direction is excluded by Bohr's theory. So the *beam* splits into two separate traces.",
-    "researcher": "With the *space quantization* of Sommerfeld and Debye, Stern derives from Bohr's model that the *magnetic moment* of silver, one *magneton*, has only two projections on the field: parallel or opposed. The perpendicular orientation is excluded by Bohr's theory. The force is {formula}: two separate beams, no atom in the middle."
+    "researcher": "With the *space quantization* of Sommerfeld and Debye, Stern derives from Bohr's model that the *magnetic moment* of silver, one *magneton*, has only two projections on the field: parallel or opposed. The perpendicular orientation is excluded by Bohr's theory. The force has only two values, equal and opposite: two separate beams, no atom in the middle."
   },
   "ch05.choice.band": "One continuous band",
   "ch05.choice.two": "Two separate traces",

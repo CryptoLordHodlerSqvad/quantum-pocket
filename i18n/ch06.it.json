@@ -29,12 +29,12 @@
   "ch06.hypothesis.thomson": {
     "explorer": "Thomson: l'onda fa vibrare l'elettrone, che rimanda un'onda dello stesso colore. Il raggio diffuso ha la stessa lunghezza d'onda a ogni angolo.",
     "enthusiast": "Per la teoria di Thomson l'onda elettromagnetica scuote l'*elettrone* libero, che vibra alla stessa *frequenza* e irraggia in tutte le direzioni. Cambia l'intensità con l'angolo, non la *lunghezza d'onda*: il raggio diffuso è identico a quello che arriva.",
-    "researcher": "Thomson: l'*elettrone* libero, forzato dal campo dell'onda, oscilla alla *frequenza* dell'onda e irraggia alla stessa frequenza, con un'intensità che dipende dall'angolo. La *lunghezza d'onda* diffusa coincide con quella incidente a ogni angolo. Compton osserva che un diffusore in moto darebbe uno spostamento per effetto Doppler, ma l'elettrone fermo di Thomson no. Come formula: {formula}."
+    "researcher": "Thomson: l'*elettrone* libero, forzato dal campo dell'onda, oscilla alla *frequenza* dell'onda e irraggia alla stessa frequenza, con un'intensità che dipende dall'angolo. La *lunghezza d'onda* diffusa coincide con quella incidente a ogni angolo. Compton osserva che un diffusore in moto darebbe uno spostamento per effetto Doppler, ma l'elettrone fermo di Thomson no."
   },
   "ch06.hypothesis.compton": {
     "explorer": "Compton: il raggio X è fatto di quanti, e ognuno urta un solo elettrone come una palla da biliardo. L'elettrone rincula e il quanto riparte con meno energia: lunghezza d'onda più lunga.",
     "enthusiast": "Compton, nel 1923: ogni *quanto* di *raggi X* porta energia e *impulso*, e li spende tutti su un solo *elettrone*. L'elettrone rincula, il quanto diffuso ha meno energia, quindi una *lunghezza d'onda* più lunga. Lo spostamento cresce con l'angolo e non dipende dal materiale.",
-    "researcher": "Compton tratta il quanto come portatore di energia hν e *impulso* hν/c, che urta un *elettrone* libero e fermo. Conservando energia e impulso nel singolo urto, con la massa relativistica dell'elettrone, ricava che la *lunghezza d'onda* diffusa aumenta di una quantità che dipende solo dall'angolo e dalle costanti h, m, c: nessuna costante da aggiustare. Debye arriva alla stessa formula da solo, a Zurigo, nello stesso inverno. Come formula: {formula}."
+    "researcher": "Compton tratta il quanto come portatore di energia hν e *impulso* hν/c, che urta un *elettrone* libero e fermo. Conservando energia e impulso nel singolo urto, con la massa relativistica dell'elettrone, ricava che la *lunghezza d'onda* diffusa aumenta di una quantità che dipende solo dall'angolo e dalle costanti h, m, c: nessuna costante da aggiustare. Debye arriva alla stessa formula da solo, a Zurigo, nello stesso inverno."
   },
   "ch06.choice.same": "La stessa lunghezza d'onda",
   "ch06.choice.longer": "Una lunghezza d'onda più lunga",

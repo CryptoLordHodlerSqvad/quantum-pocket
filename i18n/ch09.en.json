@@ -25,17 +25,17 @@
   "ch09.hypothesis.electron": {
     "explorer": "The obvious reading: cosmic rays come from above, so the particle goes down. Then it is an ordinary negative electron.",
     "enthusiast": "Anderson himself starts here: cosmic-ray particles come down. With that sense of curvature a particle going down is negative: an *electron*. In the photo it would mean entering above at {up} million volts and leaving below at {down}.",
-    "researcher": "In his June 1932 article Anderson assumes the particles travel downward. With the observed curvature, a particle going down is negative: an *electron*. The radius gives the *momentum* through {formula}. For the photo of {day} August it would mean entering above the plate at {up} million volts and leaving below at {down}: more energy after the lead than before."
+    "researcher": "In his June 1932 article Anderson assumes the particles travel downward. With the observed curvature, a particle going down is negative: an *electron*. The radius in the field gives the *momentum*. For the photo of {day} August it would mean entering above the plate at {up} million volts and leaving below at {down}: more energy after the lead than before."
   },
   "ch09.hypothesis.positive": {
     "explorer": "Another reading: the particle goes up, so it is positive. But it is far lighter than a *proton*, with a mass comparable to an electron's.",
     "enthusiast": "If the particle goes up, the same curvature means a positive charge. Yet the track is thin and long like an *electron*'s. A light positive particle: in 1932 nobody knows of one.",
-    "researcher": "If the motion is upward, the same curvature gives a positive charge. The ionization is an *electron*'s, and the path does not end inside the chamber. With {formula} and the loss in the lead, a mass comparable to the electron's: a light positive particle, never seen before."
+    "researcher": "If the motion is upward, the same curvature gives a positive charge. The ionization is an *electron*'s, and the path does not end inside the chamber. With the *momentum* from the radius and the loss in the lead, a mass comparable to the electron's: a light positive particle, never seen before."
   },
   "ch09.hypothesis.proton": {
     "explorer": "The only known particle with one unit of positive charge is the proton. If the track is positive, it must be a proton.",
     "enthusiast": "In 1932 positive charge always travels with the *proton*. Millikan, Anderson recalls, insists: they are protons coming down. But to go up with this curvature a proton would have only {kilovolts} thousand volts, and would stop in air after about {millimetres} millimetres.",
-    "researcher": "In the June article Anderson writes that the positives can only be protons; Millikan, Anderson recalls, wants them as protons coming down. But a *proton* with this radius, given by {formula}, would have {kilovolts} thousand volts and a total range in air of about {millimetres} millimetres. Anderson compares it with the range in air."
+    "researcher": "In the June article Anderson writes that the positives can only be protons; Millikan, Anderson recalls, wants them as protons coming down. But a *proton* with this radius would have {kilovolts} thousand volts and a total range in air of about {millimetres} millimetres. Anderson compares it with the range in air."
   },
   "ch09.choice.electron": "An electron coming down",
   "ch09.choice.positive": "A light positive particle going up",

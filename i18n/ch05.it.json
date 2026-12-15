@@ -29,12 +29,12 @@
   "ch05.hypothesis.classical": {
     "explorer": "La fisica classica: ogni atomo arriva dal forno orientato a caso. Il campo lo fa solo girare intorno alla sua direzione. Sulla lastra si vedrà una striscia continua, senza buchi.",
     "enthusiast": "Stern scrive l'attesa classica per metterla alla prova: gli atomi escono dal forno con orientamenti a caso, e il campo li fa solo ruotare intorno alla sua direzione senza cambiarne l'angolo. Ogni angolo dà una spinta diversa: sulla lastra una striscia continua.",
-    "researcher": "L'attesa classica, come la scrive Stern nel 1921: gli atomi escono orientati in tutte le direzioni e il campo, per il teorema di Larmor, li fa solo precedere intorno alla propria direzione, senza cambiare l'angolo. La forza è {formula}, e il coseno prende ogni valore: il *fascio* si allarga in una banda continua, senza separarsi."
+    "researcher": "L'attesa classica, come la scrive Stern nel 1921: gli atomi escono orientati in tutte le direzioni e il campo, per il teorema di Larmor, li fa solo precedere intorno alla propria direzione, senza cambiare l'angolo. La forza è proporzionale al coseno di quell'angolo, e il coseno prende ogni valore: il *fascio* si allarga in una banda continua, senza separarsi."
   },
   "ch05.hypothesis.bohr": {
     "explorer": "Dal modello di Bohr: l'atomo può puntare solo in due versi, lungo il campo o contro. Metà degli atomi va su, metà giù. Sulla lastra due tracce, niente in mezzo.",
     "enthusiast": "Stern ricava dal modello di Bohr che l'*orbita* dell'*elettrone* esterno dell'argento può stare solo in due orientamenti, con il campo o contro il campo. La direzione perpendicolare la teoria di Bohr la esclude. Allora il *fascio* si divide in due tracce separate.",
-    "researcher": "Con la *quantizzazione spaziale* di Sommerfeld e Debye, Stern ricava dal modello di Bohr che il *momento magnetico* dell'argento, un *magnetone*, ha solo due proiezioni sul campo: parallela o opposta. L'orientazione perpendicolare è esclusa dalla teoria di Bohr. La forza è {formula}: due fasci separati, nessun atomo al centro."
+    "researcher": "Con la *quantizzazione spaziale* di Sommerfeld e Debye, Stern ricava dal modello di Bohr che il *momento magnetico* dell'argento, un *magnetone*, ha solo due proiezioni sul campo: parallela o opposta. L'orientazione perpendicolare è esclusa dalla teoria di Bohr. La forza ha solo due valori, uguali e opposti: due fasci separati, nessun atomo al centro."
   },
   "ch05.choice.band": "Una striscia continua",
   "ch05.choice.two": "Due tracce separate",
