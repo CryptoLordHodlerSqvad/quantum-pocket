@@ -1,7 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { expectStage, screen } from './helpers/game.js';
 import { chapterAction, uiTexts, waitForGame } from './helpers/journey.js';
-import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import {
+  expectActionInReach,
+  expectNoConsoleErrors,
+  expectNoHorizontalScroll,
+  trackConsoleErrors,
+} from './helpers/page-checks.js';
 import {
   expectBenchBudget,
   expectReopenAtBaseline,
@@ -21,6 +26,11 @@ function hypothesisCard(page, id) {
   return page.locator(`.chapter-card[data-hypothesis="${id}"]`);
 }
 
+async function expectPhoneStage(page) {
+  await expectNoHorizontalScroll(page);
+  await expectActionInReach(page);
+}
+
 async function resumeAfterReload(page, chapter, id) {
   await page.reload();
   await waitForGame(page);
@@ -38,7 +48,9 @@ async function resumeAfterReload(page, chapter, id) {
 async function playRightPath(page, chapter, depth) {
   let resumed = false;
   for (const [index, { id }] of chapter.hypotheses.entries()) {
-    if (await playHypothesisRight(page, chapter, depth, id)) {
+    const holds = await playHypothesisRight(page, chapter, depth, id);
+    await expectPhoneStage(page);
+    if (holds) {
       if (index === 0) {
         throw new Error(`${chapter.id}: the first hypothesis holds, no discarded verdict to resume from`);
       }
@@ -70,10 +82,12 @@ for (const { chapter, depth } of matrixCases(matrixChapters(), FULL)) {
     await playRightPath(page, chapter, depth);
     await page.tap('#chapter-action');
     await expectStage(page, 'explore');
+    await expectPhoneStage(page);
     await expectSceneBudget(page);
     await expectReopenAtBaseline(page, baseline);
     await page.tap('#chapter-action');
     await expectStage(page, 'history');
+    await expectPhoneStage(page);
     expectNoConsoleErrors(errors);
   });
 }
