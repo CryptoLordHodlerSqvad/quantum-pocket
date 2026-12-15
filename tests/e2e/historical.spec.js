@@ -38,7 +38,7 @@ const CHAPTERS = [
     open: openChapter6,
     play: (page, depth) => ch06Play(page, depth, 'compton', 'longer'),
     text: ch06Text,
-    tip: { axis: 'x', from: 73, to: 74, side: 'top' },
+    tip: { axis: 'x', from: 72, to: 74, side: 'top' },
   },
   {
     id: 'ch07',
