@@ -6,6 +6,7 @@ import { pageNode, formulaSlot } from './notebook-pages.js';
 import { createNotebookTabs } from './notebook-tabs.js';
 
 const HIDDEN_STAGES = new Set(['hypotheses', 'predict', 'nature']);
+const RESTORED = Symbol('restored');
 
 export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismiss }) {
   const button = element(doc, 'button', 'notebook-open', 'notebook-open');
@@ -105,7 +106,7 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
     button.style.visibility = HIDDEN_STAGES.has(stage) ? 'hidden' : '';
     const key = `${stage}/${hypothesis}`;
     const added = notebook.unlock(unlockedBy(chapter, stage, hypothesis));
-    latest = key !== moment ? added : [...latest, ...added];
+    latest = key !== moment && moment !== RESTORED ? added : [...latest, ...added];
     moment = key;
     if (added.length) {
       live.textContent = t('notebook.newPage', { params: { person: personOf(added.at(-1)) } });
@@ -124,6 +125,7 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
 
   function restore(snapshot) {
     latest = notebook.unlock(passedBy(chapter, snapshot));
+    moment = RESTORED;
     refresh();
   }
 
