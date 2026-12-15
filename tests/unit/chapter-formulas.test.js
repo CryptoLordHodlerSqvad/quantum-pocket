@@ -28,7 +28,7 @@ const validChapter = () => ({
     ],
   },
   experiment: { source: 'Lab notes', grade: 'documented', value: 1 },
-  anecdotes: [{ ...item('ch99.anecdote'), id: 'a1' }],
+  anecdotes: [{ ...item('ch99.anecdote'), id: 'a1', person: 'A' }],
   history: [{ ...item('ch99.history'), id: 'x1' }],
   formulas: [
     { id: 'e1', text: 'E = h f', source: 'Planck, Verh. DPG 2 (1900)', grade: 'documented' },

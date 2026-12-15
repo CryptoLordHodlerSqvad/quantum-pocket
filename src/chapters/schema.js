@@ -46,6 +46,7 @@ function checkAnecdote(hypothesisIds) {
       : node.hypothesis === undefined ? [] : [`${path}.hypothesis: only with at "verdict"`];
     return [
       ...checkItem(path, item),
+      ...check(`${path}.person`, node.person, isText),
       ...checkOptional(`${path}.at`, node.at, isMoment),
       ...hypothesisProblems,
     ];
