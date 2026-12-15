@@ -786,7 +786,8 @@ thing for itself. The drive comes from autonomy, competence and relatedness. Ins
   before seeing it: Geiger and Marsden had not". Never announced in advance.
 - **Hypotheses discarded by your own hands**: the stamped card stays in the chapter.
 - **The end of the game** (#393): when the chapter being finished is the last unfinished one, the main button of
-  "How it went" reads **Your journey** instead of going forward, and opens the end screen. It is a Story page: the
+  "How it went" reads **Your journey** instead of going forward, and opens the end screen; once earned, "How it went"
+  keeps its usual action and the home is the way back. It is a Story page: the
   years from the first chapter to the last, one ink stamp ("Every chapter played", the shared stamp of
   `src/ui/stamp.js` in the accent ink, without the fall under reduced motion), one recognition sentence, two totals
   and, chapter by chapter, the year, the title, the prediction and the hypotheses that did not hold, then one
