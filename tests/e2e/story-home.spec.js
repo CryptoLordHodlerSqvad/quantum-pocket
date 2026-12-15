@@ -39,7 +39,7 @@ async function openSeededHome(page) {
 }
 
 async function openReadStage(page) {
-  await page.tap('#chapter-entry');
+  await page.tap('#chapter-entry-ch02');
   await expectStage(page, 'read');
   await page.tap('[data-depth="explorer"]');
 }
@@ -52,7 +52,11 @@ async function computed(page, selector, properties) {
 }
 
 async function statusTexts(page) {
-  return page.locator('.timeline-card .timeline-status').allTextContents();
+  return [
+    await page.locator('#chapter-entry .timeline-status').textContent(),
+    await page.locator('#chapter-entry-ch02 .timeline-status').textContent(),
+    await page.locator('#chapter-entry-ch03 .timeline-status').textContent(),
+  ];
 }
 
 test('home wears Story', async ({ page }) => {
@@ -69,10 +73,10 @@ test('home wears Story', async ({ page }) => {
   expect(shell['background-image']).toContain('linear-gradient');
 
   await page.evaluate(() => window.scrollTo(0, 0));
-  const bottom = await page.evaluate(() => document.elementFromPoint(2, innerHeight - 2));
-  const top = await page.evaluate(() => document.elementFromPoint(2, 2));
-  expect(bottom.closest('#shell-menu')).not.toBeNull();
-  expect(top.closest('#shell-menu')).not.toBeNull();
+  const bottom = await page.evaluate(() => Boolean(document.elementFromPoint(2, innerHeight - 2)?.closest('#shell-menu')));
+  const top = await page.evaluate(() => Boolean(document.elementFromPoint(2, 2)?.closest('#shell-menu')));
+  expect(bottom).toBe(true);
+  expect(top).toBe(true);
   expectNoConsoleErrors(errors);
 });
 
