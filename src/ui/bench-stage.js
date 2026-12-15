@@ -1,4 +1,5 @@
 import { createBenchScene } from '../render/bench-scene.js';
+import { readPalette } from '../render/bench-palette.js';
 import { benchModelsFor } from '../render/scenes/index.js';
 import { pickPlace } from '../render/bench-pick.js';
 import { listenForTaps } from './bench-tap.js';
@@ -50,8 +51,9 @@ export function createBenchStage({
     return win.getComputedStyle(element).backgroundColor;
   }
 
-  function accent() {
-    return win.getComputedStyle(element).getPropertyValue('--accent').trim();
+  function palette() {
+    const style = win.getComputedStyle(element);
+    return { background: background(), ...readPalette((token) => style.getPropertyValue(token)) };
   }
 
   function aspect() {
@@ -64,15 +66,13 @@ export function createBenchStage({
   }
 
   function onColourSchemeChange() {
-    benchScene.setBackground(background());
-    benchScene.setAccent(accent());
+    benchScene.setPalette(palette());
   }
 
   function startObserving() {
     observer = new ResizeObserver(() => {
       benchScene.fit(aspect(), halfHeight(), camera.position.z);
-      benchScene.setBackground(background());
-      benchScene.setAccent(accent());
+      benchScene.setPalette(palette());
       stageView.apply();
     });
     observer.observe(element);
@@ -102,8 +102,7 @@ export function createBenchStage({
         slots,
         places,
         lit,
-        background: background(),
-        accent: accent(),
+        palette: palette(),
         aspect: aspect(),
         halfHeight: halfHeight(),
         distance: camera.position.z,

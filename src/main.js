@@ -21,6 +21,8 @@ import { seedFrom } from './state/seed.js';
 import { createLabScreen } from './ui/lab-screen.js';
 import { createQubitScreen } from './ui/qubit-screen.js';
 import { createChapterScreen } from './ui/chapter-screen.js';
+import { createEndScreen } from './ui/end-screen.js';
+import { journeyForward } from './state/journey.js';
 import { forwardOf, loadRegistry, mergeDictionaries } from './chapters/registry.js';
 import { knownNotebook } from './game/notebook.js';
 import { tryCreateRenderer } from './render/renderer.js';
@@ -61,6 +63,7 @@ async function start() {
   const prefs = createPrefs({ settings, storage, motion, sound, lang, chooseLang, transfer: { chapter: active.chapter, current: () => { save(); return progress; }, replace: replaceProgress } });
   const screens = {
     qubit: createQubitScreen({ doc: document, t, seed }),
+    end: createEndScreen({ doc: document, t, chapters: playable.map((entry) => entry.chapter), progress: () => progress, onBack: () => history.back() }),
     chapter: createChapterScreen({
       doc: document,
       t,
@@ -78,6 +81,7 @@ async function start() {
       names,
       forward: forwardOf(registry, CHAPTER),
       onForward: (id) => reopenChapter(id),
+      onJourney: journeyForward(progress, playable.map((entry) => entry.id), CHAPTER) ? () => { ending = true; screens.chapter.exit(); } : null,
       onChange: save,
       stage3d: gl && { canvas: shell.canvas, scene: gl.scene, camera: gl.camera, requestRender: gl.requestRender, reducedMotion: () => motion.reduced() },
     }),
@@ -109,10 +113,11 @@ async function start() {
       const saved = savedChapter();
       openScreen('chapter', saved?.stage === 'history' ? { ...saved, stage: 'explore', finished: true } : saved);
     },
+    openEnd: () => openScreen('end'),
     openQubit: () => openScreen('qubit'),
     openLab: () => openScreen('lab'),
   });
-  let current = null, reopening = false, held = false, reopenTarget;
+  let current = null, reopening = false, held = false, reopenTarget, ending = false;
   function save() {
     if (current !== 'chapter' || held) return;
     const snapshot = screens.chapter.snapshot();
@@ -156,7 +161,7 @@ async function start() {
 
   function onState(state) {
     if (!screens[state.screen] && reopening) { route.replace({ screen: 'shell', resume: 'chapter', chapter: reopenTarget }); return location.reload(); }
-    if (!screens[state.screen]) return showShell();
+    if (!screens[state.screen]) { showShell(); if (ending) { ending = false; openScreen('end'); } return; }
     if (state.screen === current) return screens[current].navigate?.(state);
     openScreen(state.screen, state.screen === 'chapter' ? savedChapter() : null, false);
     if (state.screen === 'chapter') screens.chapter.navigate(state);

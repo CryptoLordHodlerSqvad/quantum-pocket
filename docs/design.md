@@ -604,6 +604,14 @@ How a bench wears its schematic (#380, chapter 5; the pattern for #381-#383):
   bench do not depend on the view. While the schematic is shown the canvas is back in `#app` and draws no frame.
 - **Switch.** Two buttons, Schematic and 3D (`aria-pressed`, 44 px), under the view; the choice is
   `settings.benchView` (`null` until the first choice, read as schematic).
+- **3D colours** (#384). The 3D bench wears the same Laboratory tokens as the schematic, read from `.bench-stage`
+  and applied again when the colour scheme changes, without a reload. Every bench part has a role, never a colour:
+  `body` (`--text`, the light drawing of an instrument), `metal` (`--text-2`, frames, stands, magnets, cases),
+  `detail` (`--shade`, holes, slits, film), `table` (`--grid`, the rail plate); an empty place shows its instrument
+  in `--line`, a place that takes the instrument in hand in `--mark`. The roles and tokens are in
+  `src/render/bench-palette.js`; `tests/unit/bench-roles.test.js` fails on a colour literal in a bench file. The two
+  existing lights stay, white, in `benchLights()`: no new light, no shadow, no glow. An instrument is told apart by
+  its shape and its name on the rail and in the drawer, never by colour. Explore scenes keep their own colours.
 
 ### Choose, place, rotate
 
@@ -777,6 +785,18 @@ thing for itself. The drive comes from autonomy, competence and relatedness. Ins
   predicted, what happened. Unexpected, informative acknowledgements in one sentence: "You predicted the bounce
   before seeing it: Geiger and Marsden had not". Never announced in advance.
 - **Hypotheses discarded by your own hands**: the stamped card stays in the chapter.
+- **The end of the game** (#393): when the chapter being finished is the last unfinished one, the main button of
+  "How it went" reads **Your journey** instead of going forward, and opens the end screen; once earned, "How it went"
+  keeps its usual action and the home is the way back. It is a Story page: the
+  years from the first chapter to the last, one ink stamp ("Every chapter played", the shared stamp of
+  `src/ui/stamp.js` in the accent ink, without the fall under reduced motion), one recognition sentence, two totals
+  and, chapter by chapter, the year, the title, the prediction and the hypotheses that did not hold, then one
+  closing line on what is still open (the measurement problem, gravity). It shows only what the save holds
+  (`src/state/journey.js`, pure): a prediction among choices counts as matched when its hypothesis is the one that
+  held, a number is shown as it was marked, without a verdict (the measurement is not saved), "I don't know" is
+  said as such; a chapter being played again shows its current play. No score, no ranking, no time. Every chapter
+  finished is the only condition, and "Play again" keeps a chapter finished, so the screen is never lost; the home
+  shows a **Your journey** button under its header from then on. Opening it writes nothing.
 
 ### Reasons to come back
 

@@ -1,17 +1,15 @@
 import {
   BoxGeometry,
   CylinderGeometry,
-  DirectionalLight,
   Group,
-  HemisphereLight,
   SphereGeometry,
   TorusGeometry,
 } from 'three';
-import { COLOURS, buildTable, part } from '../bench-models.js';
+import { COLOURS, benchLights, buildTable, part } from '../bench-models.js';
 
 const HALF_PI = Math.PI / 2;
 const AXIS_Y = 0.3;
-const ATOM = 0x5aa9e6;
+const ATOM = 'body';
 
 function glass(track, geometry, colour, opacity) {
   const mesh = part(track, geometry, colour);
@@ -98,9 +96,7 @@ export function orbitalBench(track) {
   const camera = buildCamera(track);
   trap.visible = false;
   camera.visible = false;
-  const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
-  const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(2, 3, 4);
+  const [hemisphere, sun] = benchLights();
   return {
     parts: [table, cell, detector, trap, camera, hemisphere, sun],
     targets: { source: cell, detector },

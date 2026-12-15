@@ -11,6 +11,7 @@ major when an old save no longer loads.
 ### Added
 
 - Definitions on tap: at explorer depth the words a newcomer may not know (thermopile, far infrared, residual rays, quanta, spin and about seventy more across the eleven chapters) are underlined; a tap or Enter opens a one- or two-sentence definition under the paragraph, in the style of the screen, and Escape, Close or a tap elsewhere closes it (#66).
+- End of the game: after the last unfinished chapter, "How it went" leads to a Story page that recognises the finished path, sums it up chapter by chapter from the save (the predictions that matched what happened, the hypotheses that did not hold, the notebook pages found) and stamps it, then closes on what physics still leaves open; it stays reachable from the home, and opening it changes no saved progress (#393).
 - Bench: two views, a Schematic in white line on cyanotype blue and the 3D scene, switched by two buttons under the view; the bench opens on the schematic and remembers the last choice. Chapter 5 has the first schematic, the Stern and Gerlach apparatus of 1922 drawn from the article, lengths along the beam to scale; the other chapters keep 3D only for now (#380).
 
 ### Changed
@@ -21,9 +22,11 @@ major when an old save no longer loads.
 - Look: the notebook wears the Notes environment: a ruled page with a red margin on a blue cover, one tab per person of the chapter, found anecdotes as cards held with tape, sources in the typewriter face, the anecdotes not yet found as pencilled silhouettes and room for a formula card; the dot on the notebook button lights only when a page has just been added, and says whose (#377).
 - Look: the verdict stays on the Measurement plate in every chapter, so the chart no longer jumps back to a light ground when the "Holds" / "Does not hold" stamp arrives; the chart sits on a dark glass panel at both stages (#437).
 - Look: Explore wears the Measurement plate in every chapter: the box on dark glass, labels and the challenge strip in the typewriter face; in chapter 8 the n, l and m controls sit above the cloud so it stays in view while you change level (#376).
+- Look: the 3D bench of every chapter wears the Laboratory blueprint: light instruments on the blue ground, empty places in the line colour of the schematic and the places that take the instrument in hand in its yellow; the colours follow the light or dark theme without a reload (#384).
 
 ### Fixed
 
+- The Explore cavity no longer flashes its light-theme side on the dark plate for one frame when Explore opens (#445).
 - Phone screens from 320 to 430 px with text up to 200 %: long labels in Explore, the light list and the notebook sources wrap instead of running over their neighbours, the bench shows full instrument names, the plate's sliders show their whole track and its charts keep their axis title off the border, disabled steps in chapter 8 are dashed, and the notebook keeps clear of a landscape notch (#378).
 - Home: the card to play and the Resume button no longer point at a finished chapter when other chapters were played; they name the last chapter played while it is unfinished, otherwise the first unfinished one (#426).
 

@@ -93,7 +93,7 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
 .discarded { opacity: 1; }
 .chapter-card.discarded { border-style: dashed; }
 
-#chapter .chapter-stamp {
+#chapter .chapter-stamp, #end .chapter-stamp {
   color: var(--no);
   border: 3px solid currentColor;
   border-radius: 6px;
@@ -166,6 +166,7 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
 .qubit-fill { background: var(--accent); }
 
 :root[data-motion='reduce'] #chapter .chapter-stamp,
+:root[data-motion='reduce'] #end .chapter-stamp,
 :root[data-motion='reduce'] #explore-challenges li.done::before { animation: none; }
 :root[data-motion='reduce'] #main-action:active,
 :root[data-motion='reduce'] #chapter-action:active { transform: none; }

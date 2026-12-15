@@ -12,7 +12,7 @@ import {
   SRGBColorSpace,
   Vector3,
 } from 'three';
-import { part } from './bench-models.js';
+import { solid } from './bench-models.js';
 import { createTracker } from './tracker.js';
 import { ndcToScreen, rectOf } from './bench-pick.js';
 import {
@@ -47,12 +47,12 @@ function build(scene) {
 
   const tubeGeometry = new CylinderGeometry(CAVITY.radius, CAVITY.radius, CAVITY.length, TUBE_SEGMENTS);
   tubeGeometry.rotateX(Math.PI / 2);
-  const tube = part(tracker.track, tubeGeometry, TUBE_COLOUR);
+  const tube = solid(tracker.track, tubeGeometry, TUBE_COLOUR);
   const side = tube.material;
   const face = tracker.track(new MeshLambertMaterial({ color: FACE_COLOUR }));
   tube.material = [tube.material, face, face];
 
-  const rim = part(tracker.track, new RingGeometry(CAVITY.hole, CAVITY.hole + CAVITY.rim, 48), RIM_COLOUR);
+  const rim = solid(tracker.track, new RingGeometry(CAVITY.hole, CAVITY.hole + CAVITY.rim, 48), RIM_COLOUR);
   rim.position.z = CAVITY.length / 2 + RIM_LIFT;
 
   const hole = new Mesh(
