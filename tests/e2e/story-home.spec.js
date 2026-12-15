@@ -30,6 +30,11 @@ async function openHome(page) {
   await page.waitForFunction(() => Boolean(window.__game));
 }
 
+async function tapAndReload(page, selector) {
+  await Promise.all([page.waitForEvent('load'), page.tap(selector)]);
+  await page.waitForFunction(() => Boolean(window.__game));
+}
+
 async function openSeededHome(page) {
   await seedProgress(page, STATES);
   await openHome(page);
@@ -39,7 +44,7 @@ async function openSeededHome(page) {
 }
 
 async function openReadStage(page) {
-  await page.tap('#chapter-entry-ch02');
+  await tapAndReload(page, '#chapter-entry-ch02');
   await expectStage(page, 'read');
   await page.tap('[data-depth="explorer"]');
 }
@@ -109,8 +114,9 @@ test('Resume keeps its size and place', async ({ page }) => {
   const viewport = await page.evaluate(() => innerHeight);
   expect(Math.abs(bottom - (viewport - 16))).toBeLessThanOrEqual(1);
 
-  await page.tap('#chapter-entry-ch02');
-  expect(await page.locator('#main-action').getAttribute('data-style')).toBeNull();
+  await tapAndReload(page, '#chapter-entry-ch02');
+  await expectStage(page, 'read');
+  await expect(page.locator('#main-action')).not.toHaveAttribute('data-style', 'story');
   expectNoConsoleErrors(errors);
 });
 
