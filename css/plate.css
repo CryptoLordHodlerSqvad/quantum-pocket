@@ -15,3 +15,22 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
+
+[data-style='plate'] #explore-box,
+[data-style='plate'] .explore-stage {
+  background: var(--glass);
+}
+
+[data-style='plate'] #explore-box .chart {
+  background: none;
+  border: 0;
+}
+
+[data-style='plate'] .explore-label,
+[data-style='plate'] #explore-strip {
+  font-family: var(--font-mono);
+}
+
+[data-style='plate'] #explore-strip {
+  background: var(--surface);
+}
