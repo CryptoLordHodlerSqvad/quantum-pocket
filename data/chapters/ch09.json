@@ -434,10 +434,10 @@
         "width": 352,
         "height": 34
       },
-      "accessory": {
-        "x": 4,
+      "sample": {
+        "x": 142,
         "y": 40,
-        "width": 68,
+        "width": 214,
         "height": 178
       },
       "detector": {
@@ -446,10 +446,10 @@
         "width": 66,
         "height": 178
       },
-      "sample": {
-        "x": 142,
+      "accessory": {
+        "x": 4,
         "y": 40,
-        "width": 214,
+        "width": 68,
         "height": 178
       }
     },
