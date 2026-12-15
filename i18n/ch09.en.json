@@ -204,5 +204,15 @@
   "ch09.explore.more": "More momentum",
   "ch09.explore.momentumText": "{value} MeV/c",
   "ch09.outcome": "Above the plate you predicted {predicted} cm of track; measured {measured} cm.",
-  "ch09.formula.radius": "r equals p over e B"
+  "ch09.formula.radius": "r equals p over e B",
+  "ch09.card.idea": {
+    "explorer": "In a magnet a charged particle moves on a curve. A track that bends like an electron's but runs the other way is a new particle: the positive electron.",
+    "enthusiast": "In a magnetic field a charged particle moves on a circle whose radius grows with its momentum. Anderson, 1932, sees a track crossing a lead plate: it curves more after the plate, so it went upward, and it is positive with about the electron's mass.",
+    "researcher": "The radius of the track gives the momentum per unit charge in the field of the magnet. In Anderson's photograph of August 1932 the track is more curved above the lead plate than below: it lost momentum crossing it, so it moved upward and its charge is positive. Its range above the plate is far too long for a proton of that curvature: a positive particle of about the electron's mass."
+  },
+  "ch09.card.experiment": "Anderson, cloud chamber in a magnetic field, Pasadena",
+  "ch09.card.symbol.radius": "radius of the curved track",
+  "ch09.card.symbol.momentum": "momentum of the particle",
+  "ch09.card.symbol.charge": "charge of the particle",
+  "ch09.card.symbol.field": "magnetic field across the chamber"
 }

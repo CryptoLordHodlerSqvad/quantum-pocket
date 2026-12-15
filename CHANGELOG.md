@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- A formula card in the notebook of every finished chapter: the formula as its author wrote it, its symbols, the experiment that tested it and both sources; the explorer reads the idea in words, the enthusiast opens the formula with "Tell me more", the researcher sees it all. An old save of a finished chapter shows its card (#390).
 - Formulas follow the depth: the explorer never meets one, the enthusiast finds it on a hypothesis card behind "Tell me more", the researcher always sees it, on its own line under the text, as its author wrote it, with a spoken form for screen readers (#389).
 - Definitions on tap at enthusiast and researcher depth: the deeper texts of the eleven chapters mark the words they use and do not explain, and the paragraph "Tell me more" adds under an explorer text has them too; 27 new definitions (entropy, work function, stopping potential, angular momentum, Bell inequality, standard deviation and more), each true at every depth (#450).
 - Laboratory schematics for chapters 6 to 8: the Compton spectrometer (1923), the Davisson and Germer tube (New York 1927) and an ideal position measurement on hydrogen atoms get a 2D technical drawing with the Schematic / 3D switch, numbered parts and a legend; no lengths, because no source read for them gives one (#382).

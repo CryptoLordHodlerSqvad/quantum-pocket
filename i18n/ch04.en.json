@@ -207,5 +207,16 @@
   "ch04.schematic.lens": "Simple lens",
   "ch04.schematic.camera": "Camera with a photographic plate",
   "ch04.formula.larmor": "P equals two e squared a squared over three c cubed",
-  "ch04.formula.bohr": "nu equals two pi squared m e to the fourth over h cubed, times one over tau two squared minus one over tau one squared"
+  "ch04.formula.bohr": "nu equals two pi squared m e to the fourth over h cubed, times one over tau two squared minus one over tau one squared",
+  "ch04.card.idea": {
+    "explorer": "Hydrogen gives only certain colours because its electron can only have certain energies; light comes out when it passes from one to a lower one.",
+    "enthusiast": "Bohr, 1913: the atom has stationary states of fixed energy. Passing between two of them it emits one frequency, the difference of the energies divided by h. The formula gives Balmer's lines and Rydberg's constant from the charge and mass of the electron.",
+    "researcher": "Bohr's frequency for the passage from the stationary state τ₁ to τ₂. The coefficient in front gives Rydberg's constant from the electron's charge and mass and Planck's constant, within the accuracy of the constants of the time. With τ₂ two it is Balmer's series; with τ₂ three, the infrared series Paschen had observed in 1908, as Bohr points out."
+  },
+  "ch04.card.experiment": "Paschen, hydrogen lines in the infrared, Tübingen",
+  "ch04.card.symbol.frequency": "frequency of the emitted radiation",
+  "ch04.card.symbol.mass": "mass of the electron",
+  "ch04.card.symbol.charge": "charge of the electron",
+  "ch04.card.symbol.planck": "Planck's constant",
+  "ch04.card.symbol.states": "whole numbers of the two stationary states"
 }

@@ -529,5 +529,48 @@
         ]
       }
     }
+  },
+  "card": {
+    "formula": "einstein",
+    "symbols": [
+      {
+        "symbol": "Π",
+        "id": "potential"
+      },
+      {
+        "symbol": "ε",
+        "id": "charge"
+      },
+      {
+        "symbol": "R/N",
+        "id": "gas"
+      },
+      {
+        "symbol": "β",
+        "id": "beta"
+      },
+      {
+        "symbol": "ν",
+        "id": "frequency"
+      },
+      {
+        "symbol": "P",
+        "id": "work"
+      }
+    ],
+    "experiment": {
+      "authors": "Millikan",
+      "journal": "Phys. Rev.",
+      "volume": "7",
+      "pages": "355-388",
+      "year": 1916
+    },
+    "source": {
+      "authors": "Einstein",
+      "journal": "Ann. Phys.",
+      "volume": "17",
+      "pages": "132-148",
+      "year": 1905
+    }
   }
 }

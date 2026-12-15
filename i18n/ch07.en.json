@@ -197,5 +197,17 @@
   "ch07.schematic.collector": "Collector: a double box on an arm around the crystal",
   "ch07.schematic.screen": "Fluorescent screen on the same arm",
   "ch07.formula.transparent": "theta of V equals theta zero",
-  "ch07.formula.debroglie": "lambda equals h over p, equals h over the square root of two m e V"
+  "ch07.formula.debroglie": "lambda equals h over p, equals h over the square root of two m e V",
+  "ch07.card.idea": {
+    "explorer": "Electrons sent at a crystal come out only in certain directions, as waves do through a grating: an electron has a wavelength.",
+    "enthusiast": "De Broglie, 1924: every particle has a wavelength, Planck's constant divided by its momentum. Davisson and Germer, 1927, find electrons from a nickel crystal in the directions where waves of that length would go.",
+    "researcher": "De Broglie's thesis gives the wavelength as h over the momentum; for an electron accelerated through a potential V it becomes the voltage form, which Davisson and Germer write in ångström as the square root of one hundred fifty over V. Their beams from the nickel crystal fall where the rows of atoms act as a plane grating for that wavelength."
+  },
+  "ch07.card.experiment": "Davisson and Germer, electrons diffracted by a nickel crystal, New York",
+  "ch07.card.symbol.wavelength": "wavelength of the electron",
+  "ch07.card.symbol.planck": "Planck's constant",
+  "ch07.card.symbol.momentum": "momentum of the electron",
+  "ch07.card.symbol.mass": "mass of the electron",
+  "ch07.card.symbol.charge": "charge of the electron",
+  "ch07.card.symbol.voltage": "voltage that accelerates the electron"
 }

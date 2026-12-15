@@ -228,5 +228,9 @@
     "explorer": "The story does not end here. Why each single photon goes one way and not the other, physicists still do not agree. And gravity has not yet found its place in quantum physics.",
     "enthusiast": "The theory you met in these chapters has passed every test so far, and lasers, transistors and MRI scanners rely on it. Yet what a measurement is, and how gravity fits with the quantum, are still open questions. The notebook stays open too.",
     "researcher": "Quantum mechanics has passed every experimental test so far, including the Bell tests of 2015 that closed the main loopholes together. Two things stay open: how to read it, with the measurement problem and interpretations that give the same predictions, and how to join it with gravity."
-  }
+  },
+  "notebook.card.title": "Formula card",
+  "notebook.card.symbols": "Symbols",
+  "notebook.card.tested": "Tested by {experiment}",
+  "notebook.card.source": "{authors}, {journal} {volume}, {pages} ({year})"
 }

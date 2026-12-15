@@ -558,5 +558,44 @@
         "dimensions": []
       }
     }
+  },
+  "card": {
+    "formula": "bohr",
+    "symbols": [
+      {
+        "symbol": "ν",
+        "id": "frequency"
+      },
+      {
+        "symbol": "m",
+        "id": "mass"
+      },
+      {
+        "symbol": "e",
+        "id": "charge"
+      },
+      {
+        "symbol": "h",
+        "id": "planck"
+      },
+      {
+        "symbol": "τ₁, τ₂",
+        "id": "states"
+      }
+    ],
+    "experiment": {
+      "authors": "Paschen",
+      "journal": "Ann. Phys.",
+      "volume": "27",
+      "pages": "537-570",
+      "year": 1908
+    },
+    "source": {
+      "authors": "Bohr",
+      "journal": "Phil. Mag.",
+      "volume": "26",
+      "pages": "1-25",
+      "year": 1913
+    }
   }
 }

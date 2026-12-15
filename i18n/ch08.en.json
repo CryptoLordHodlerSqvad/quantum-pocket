@@ -208,5 +208,19 @@
   "ch08.schematic.camera": "Camera on a post",
   "ch08.formula.bohr-radius": "two a equals tau squared h squared, over two pi squared m e E",
   "ch08.formula.charge-density": "rho proportional to psi times psi conjugate",
-  "ch08.formula.position-probability": "the squared modulus of psi of q one to q f, times d q one to d q f"
+  "ch08.formula.position-probability": "the squared modulus of psi of q one to q f, times d q one to d q f",
+  "ch08.card.idea": {
+    "explorer": "The electron of hydrogen is not on a circle: where it can be found is spread in a cloud, and each measurement finds it at one point.",
+    "enthusiast": "Schrödinger, 1926: an equation for a wave ψ around the nucleus. Its allowed energies are Bohr's, without Bohr's rules. Born reads the square of ψ as the probability of finding the electron there.",
+    "researcher": "Schrödinger's equation for hydrogen in his first communication of 1926, with K for h over two pi and a real ψ. Its eigenvalues give the Balmer terms with no quantum rule added. Schrödinger reads ψψ̄ as a density of charge; Born, the same year, as a probability. Lohmann and Weigold, in 1981, measure the momentum distribution of the electron in atomic hydrogen and find the ground state of the equation."
+  },
+  "ch08.card.experiment": "Lohmann and Weigold, electron momentum distribution in atomic hydrogen",
+  "ch08.card.symbol.laplacian": "sum of the second derivatives in space",
+  "ch08.card.symbol.psi": "the wave function",
+  "ch08.card.symbol.mass": "mass of the electron",
+  "ch08.card.symbol.k": "Planck's constant divided by two pi",
+  "ch08.card.symbol.energy": "energy of the state",
+  "ch08.card.symbol.charge": "charge of the electron",
+  "ch08.card.symbol.distance": "distance from the nucleus",
+  "ch08.formula.schrodinger": "delta psi, plus two m over K squared, times E plus e squared over r, times psi, equals zero"
 }

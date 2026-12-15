@@ -197,5 +197,17 @@
   "ch07.schematic.collector": "Collettore: una doppia scatola su un braccio attorno al cristallo",
   "ch07.schematic.screen": "Schermo fluorescente sullo stesso braccio",
   "ch07.formula.transparent": "theta di V uguale theta zero",
-  "ch07.formula.debroglie": "lambda uguale h su p, uguale h su radice quadrata di due m e V"
+  "ch07.formula.debroglie": "lambda uguale h su p, uguale h su radice quadrata di due m e V",
+  "ch07.card.idea": {
+    "explorer": "Gli elettroni lanciati contro un cristallo escono solo in certe direzioni, come le onde attraverso un reticolo: un elettrone ha una lunghezza d'onda.",
+    "enthusiast": "De Broglie, 1924: ogni particella ha una lunghezza d'onda, la costante di Planck divisa per la sua quantità di moto. Davisson e Germer, 1927, trovano elettroni da un cristallo di nichel nelle direzioni dove andrebbero onde di quella lunghezza.",
+    "researcher": "La tesi di de Broglie dà la lunghezza d'onda come h sulla quantità di moto; per un elettrone accelerato da un potenziale V diventa la forma con la tensione, che Davisson e Germer scrivono in ångström come la radice di centocinquanta su V. I loro fasci dal cristallo di nichel cadono dove le file di atomi fanno da reticolo piano per quella lunghezza d'onda."
+  },
+  "ch07.card.experiment": "Davisson e Germer, elettroni diffratti da un cristallo di nichel, New York",
+  "ch07.card.symbol.wavelength": "lunghezza d'onda dell'elettrone",
+  "ch07.card.symbol.planck": "costante di Planck",
+  "ch07.card.symbol.momentum": "quantità di moto dell'elettrone",
+  "ch07.card.symbol.mass": "massa dell'elettrone",
+  "ch07.card.symbol.charge": "carica dell'elettrone",
+  "ch07.card.symbol.voltage": "tensione che accelera l'elettrone"
 }

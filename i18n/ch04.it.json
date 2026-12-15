@@ -207,5 +207,16 @@
   "ch04.schematic.lens": "Lente semplice",
   "ch04.schematic.camera": "Camera con una lastra fotografica",
   "ch04.formula.larmor": "P uguale due e al quadrato a al quadrato su tre c al cubo",
-  "ch04.formula.bohr": "nu uguale due pi greco al quadrato m e alla quarta su h al cubo, per uno su tau due al quadrato meno uno su tau uno al quadrato"
+  "ch04.formula.bohr": "nu uguale due pi greco al quadrato m e alla quarta su h al cubo, per uno su tau due al quadrato meno uno su tau uno al quadrato",
+  "ch04.card.idea": {
+    "explorer": "L'idrogeno dà solo certi colori perché il suo elettrone può avere solo certe energie; la luce esce quando passa da una a una più bassa.",
+    "enthusiast": "Bohr, 1913: l'atomo ha stati stazionari di energia fissata. Passando fra due di essi emette una sola frequenza, la differenza delle energie divisa per h. La formula dà le righe di Balmer e la costante di Rydberg dalla carica e dalla massa dell'elettrone.",
+    "researcher": "La frequenza di Bohr per il passaggio dallo stato stazionario τ₁ a τ₂. Il coefficiente davanti dà la costante di Rydberg dalla carica e dalla massa dell'elettrone e dalla costante di Planck, entro la precisione delle costanti di allora. Con τ₂ due è la serie di Balmer; con τ₂ tre, la serie infrarossa che Paschen aveva osservato nel 1908, come nota Bohr."
+  },
+  "ch04.card.experiment": "Paschen, righe dell'idrogeno nell'infrarosso, Tubinga",
+  "ch04.card.symbol.frequency": "frequenza della radiazione emessa",
+  "ch04.card.symbol.mass": "massa dell'elettrone",
+  "ch04.card.symbol.charge": "carica dell'elettrone",
+  "ch04.card.symbol.planck": "costante di Planck",
+  "ch04.card.symbol.states": "numeri interi dei due stati stazionari"
 }
