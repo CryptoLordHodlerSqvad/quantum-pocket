@@ -5,7 +5,7 @@ import { createBenchViews } from './bench-views.js';
 import { attachDrawerDrag } from './bench-drag-view.js';
 import { markSlot, markIdle, railView, drawerView } from './bench-parts.js';
 
-export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = null }) {
+export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = null, settings = null }) {
   const { instruments } = chapter;
   const places = railSlots(instruments);
   const root = element(doc, 'div', null, 'chapter-bench');
@@ -21,7 +21,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   status.setAttribute('aria-live', 'polite');
   const body = element(doc, 'div', null, 'bench-body');
   root.append(body, status);
-  const stage = createBenchViews({ doc, t, chapter, stage3d, places, onPick: (slot) => tapSlot(slot) });
+  const stage = createBenchViews({ doc, t, chapter, stage3d, settings, places, onPick: (slot) => tapSlot(slot) });
   if (stage) root.prepend(stage.element);
 
   const byId = (id) => instruments.find((item) => item.id === id);
@@ -50,7 +50,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       drawerTitle,
       drawerView({ doc, t, instruments, bench, selected, hinted, nameOf, onTool: tapTool }),
     );
-    stage?.show(bench, litPlaces());
+    stage?.show(bench, litPlaces(), selected);
     if (idle) markIdle(root, true, idleSlot);
   }
 
@@ -70,7 +70,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
     for (const node of root.querySelectorAll('.bench-slot')) markSlot(node, byId(selected), node.dataset.slot);
     root.querySelector('.bench-hint').textContent = hintText();
     if (status.textContent !== message) status.textContent = message;
-    stage?.show(bench, litPlaces());
+    stage?.show(bench, litPlaces(), selected);
   }
 
   function pickForDrag(id) {
@@ -174,7 +174,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
       markIdle(root, on, idleSlot);
     },
     state() {
-      return { slots: { ...bench }, selected, ready: isReady(bench, places), hint: currentHint().key, scene: stage ? stage.state() : null, idle };
+      return { slots: { ...bench }, selected, ready: isReady(bench, places), hint: currentHint().key, ...(stage ? stage.state() : { view: null, scene: null, schematic: null }), idle };
     },
     snapshot() {
       return { bench: { ...bench } };
