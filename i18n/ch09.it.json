@@ -1,7 +1,7 @@
 {
   "ch09.title": "Pasadena, 1932: la traccia che sale",
   "ch09.intro": {
-    "explorer": "Dal cielo piovono raggi cosmici. Anderson li fotografa in una camera a nebbia dentro un magnete: ogni particella lascia una scia di goccioline, e il magnete la piega. Una scia si piega nel verso sbagliato.",
+    "explorer": "Dal cielo piovono *raggi cosmici*. Anderson li fotografa in una *camera a nebbia* dentro un magnete: ogni particella lascia una scia di goccioline, e il magnete la piega. Una scia si piega nel verso sbagliato.",
     "enthusiast": "A Pasadena Carl Anderson fotografa i raggi cosmici in una camera a nebbia verticale, dentro un campo di {gauss} gauss. Il campo curva le particelle cariche: le negative da una parte, le positive dall'altra. Le positive dovrebbero essere protoni. Ma alcune tracce positive sono troppo sottili e troppo lunghe per un protone.",
     "researcher": "Pasadena, 1932. Anderson ha una camera di Wilson verticale in un campo di {gauss} gauss, progettata con Millikan nel 1930. Dal raggio della traccia ricava l'impulso, dal verso di curvatura il segno della carica. Ma solo se sa da che parte va la particella: i raggi cosmici scendono, e lui legge le tracce così. Le positive allora sono protoni. Alcune però ionizzano poco come un elettrone e attraversano la camera senza fermarsi."
   },
@@ -28,7 +28,7 @@
     "researcher": "Nell'articolo di giugno 1932 Anderson assume che le particelle viaggino verso il basso. Con la curvatura osservata, una particella che scende è negativa: un elettrone. Il raggio dà l'impulso con {formula}. Per la foto del {day} agosto vorrebbe dire entrare sopra la lastra a {up} milioni di volt e uscirne sotto a {down}: più energia dopo il piombo che prima."
   },
   "ch09.hypothesis.positive": {
-    "explorer": "Un'altra lettura: la particella sale, e allora è positiva. Ma è molto più leggera di un protone, con una massa paragonabile a quella di un elettrone.",
+    "explorer": "Un'altra lettura: la particella sale, e allora è positiva. Ma è molto più leggera di un *protone*, con una massa paragonabile a quella di un elettrone.",
     "enthusiast": "Se la particella sale, la stessa curvatura vuol dire carica positiva. La traccia però è sottile e lunga come quella di un elettrone. Una particella positiva e leggera: nel 1932 non se ne conosce nessuna.",
     "researcher": "Se il moto è verso l'alto, la stessa curvatura dà carica positiva. La ionizzazione è quella di un elettrone, e il percorso non finisce dentro la camera. Con {formula} e la perdita nel piombo, una massa paragonabile a quella dell'elettrone: una particella positiva leggera, che nessuno ha mai visto."
   },
@@ -77,7 +77,7 @@
     "researcher": "Anderson ricorda, nel 1980: la teoria di Dirac la conosceva, ma nella scoperta non ebbe alcuna parte. È coerente con gli articoli: né Science 1932 né Physical Review 1933 citano Dirac. Nel 1933 Anderson pensa che i positroni siano frammenti espulsi dai nuclei. Il legame con Dirac lo fanno Blackett e Occhialini."
   },
   "ch09.anecdote.negatron": {
-    "explorer": "Nel 1933 le nuove particelle prendono un nome: positroni. Anderson propone anche negatroni per gli elettroni. Il primo nome resta, il secondo no.",
+    "explorer": "Nel 1933 le nuove particelle prendono un nome: *positroni*. Anderson propone anche negatroni per gli elettroni. Il primo nome resta, il secondo no.",
     "enthusiast": "Physical Review, 1933: queste particelle si chiameranno positroni. Per simmetria Anderson propone di chiamare l'elettrone negatrone. Positrone resta in tutti i libri; negatrone quasi nessuno lo usa.",
     "researcher": "Nel riassunto dell'articolo del 1933, firmato dall'editore: queste particelle saranno chiamate positroni. Anderson nel testo contrae elettrone positivo in positrone e propone, per simmetria, negatrone per l'elettrone. Il primo nome resta; il secondo sopravvive appena in qualche testo di fisica nucleare."
   },
@@ -102,7 +102,7 @@
     "researcher": "Blackett e Occhialini, 1933: due contatori in coincidenza comandano la camera, che trova tracce nell'{percent} per cento delle foto. Vedono sciami con coppie di positroni ed elettroni nati insieme, e leggono la coppia con la teoria di Dirac: per crearla serve almeno l'energia di due masse elettroniche, e positrone ed elettrone si annichilano in due fotoni. Confermano Anderson; non danno i positroni come frammenti dei nuclei."
   },
   "ch09.history.today": {
-    "explorer": "Oggi: il positrone ha la stessa massa dell'elettrone e carica opposta. È la prima antiparticella conosciuta.",
+    "explorer": "Oggi: il positrone ha la stessa massa dell'elettrone e carica opposta. È la prima *antiparticella* conosciuta.",
     "enthusiast": "Oggi sappiamo che positrone ed elettrone hanno la stessa massa e carica opposta, misurate con grande precisione. Il positrone è la prima antiparticella scoperta. La parola antimateria è di oggi, non di Anderson.",
     "researcher": "Oggi: massa uguale e carica opposta, entro la precisione delle misure. Ogni particella carica ha la sua antiparticella, come Dirac aveva proposto nel 1931 per elettrone e protone. Nel 1933 Anderson poteva dire solo meno di venti masse elettroniche: l'uguaglianza è un sapere di oggi."
   },
@@ -153,7 +153,7 @@
     "researcher": "All'inizio del 1933 tre domande. Perché nessuno aveva mai visto un elettrone positivo, se i raggi cosmici ne producono? Da dove viene: un frammento espulso dal nucleo, come pensa Anderson, o una coppia creata dall'energia, come leggono Blackett e Occhialini con la teoria di Dirac? E la massa: Anderson può dire solo meno di venti masse elettroniche."
   },
   "ch09.explore.explain": {
-    "explorer": "Oggi: cambia il campo e l'impulso, e guarda come cambia il cerchio della traccia.",
+    "explorer": "Oggi: cambia il campo e l'*impulso*, e guarda come cambia il cerchio della traccia.",
     "enthusiast": "Oggi sappiamo calcolare ogni traccia: il raggio cresce con l'impulso e cala con il campo. Prova a cambiare l'uno e l'altro, e a mettere un protone al posto del positrone.",
     "researcher": "Motore di oggi: raggio uguale a impulso diviso carica per campo, con l'impulso relativistico. A ventidue milioni di volt l'impulso non relativistico dà un raggio quasi cinque volte troppo piccolo, e il divario cresce con l'energia. A parità di raggio un protone ha lo stesso impulso, ma un'energia cinetica molto minore."
   },

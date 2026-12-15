@@ -1,7 +1,7 @@
 {
   "ch05.title": "Francoforte, 1922: le due tracce d'argento",
   "ch05.intro": {
-    "explorer": "Dal 1916 la teoria dei quanti dice che un atomo in un campo magnetico può puntare solo in poche direzioni. Molti pensano che sia una regola di calcolo. Stern vuole vederlo con gli atomi d'argento.",
+    "explorer": "Dal 1916 la teoria dei quanti dice che un atomo in un *campo magnetico* può puntare solo in poche direzioni. Molti pensano che sia una regola di calcolo. Stern vuole vederlo con gli atomi d'argento.",
     "enthusiast": "Nel 1916 Sommerfeld e Debye scrivono che un atomo in un campo magnetico può orientarsi solo in poche direzioni: la chiamano quantizzazione spaziale. Molti fisici la prendono per un artificio di calcolo. Nel 1921 Stern propone di metterla alla prova: un fascio di atomi d'argento attraverso un campo magnetico che cambia da un punto all'altro.",
     "researcher": "Nel 1916 Sommerfeld e, indipendentemente, Debye estendono le regole di Bohr all'orientazione dell'orbita: in un campo magnetico il momento angolare può avere solo certe proiezioni lungo il campo. Per molti è un'espressione simbolica, non una cosa fisica. Nel 1921 Stern propone una prova diretta: un fascio di atomi d'argento in un campo disomogeneo. Ogni atomo è un piccolo magnete, e la forza che lo sposta dipende dal suo orientamento. Se le direzioni sono poche, sulla lastra arriveranno poche tracce."
   },
@@ -40,7 +40,7 @@
     "researcher": "Gli atomi corrono lungo la lama per {length} centimetri e condensano sul vetro alla fine del magnete. Stima la distanza fra i bordi esterni della traccia nel punto più largo, in millimetri."
   },
   "ch05.anecdote.nonsense": {
-    "explorer": "Stern racconta che nel 1919 sentì parlare della quantizzazione spaziale a un seminario. Gli parve un'assurdità, e decise di provarla.",
+    "explorer": "Stern racconta che nel 1919 sentì parlare della *quantizzazione spaziale* a un seminario. Gli parve un'assurdità, e decise di provarla.",
     "enthusiast": "Stern ricorda, in un'intervista del 1961: a un seminario nel 1919 sente parlare della quantizzazione spaziale. La trova un'assurdità, e proprio per questo decide di metterla alla prova.",
     "researcher": "Stern ricorda, in un'intervista a Zurigo nel 1961: nel 1919, a un seminario, sente la quantizzazione spaziale e la giudica un'assurdità. Non la discute: decide di misurarla."
   },
@@ -55,12 +55,12 @@
     "researcher": "Gerlach chiede i soldi per il magnete all'Istituto Kaiser Wilhelm di fisica, diretto da Einstein, nell'estate del 1921; a dicembre arriva l'approvazione. L'articolo del 1922 si chiude ringraziando il direttore, A. Einstein."
   },
   "ch05.anecdote.goldman": {
-    "explorer": "Born ricorda: con l'inflazione i soldi non bastavano. Scrisse a un banchiere di New York, Henry Goldman, che mandò un assegno di qualche centinaio di dollari.",
+    "explorer": "Born ricorda: con l'*inflazione* i soldi non bastavano. Scrisse a un banchiere di New York, Henry Goldman, che mandò un assegno di qualche centinaio di dollari.",
     "enthusiast": "Born ricorda: in Germania l'inflazione divorava i fondi del laboratorio. Born tiene conferenze a pagamento sulla relatività, e tramite un amico arriva a Henry Goldman, uno dei fondatori della Goldman Sachs, che manda un assegno di qualche centinaio di dollari.",
     "researcher": "Born ricorda, nell'autobiografia: con l'inflazione tedesca i soldi per l'esperimento finiscono. Born tiene conferenze a pagamento sulla relatività e chiede, quasi per scherzo, a un amico in partenza per New York; l'amico gli procura l'indirizzo di Henry Goldman, uno dei fondatori della Goldman Sachs, che manda un assegno di qualche centinaio di dollari."
   },
   "ch05.anecdote.cigar": {
-    "explorer": "Stern ricorda: sulla lastra non si vedeva niente. Fumava sigari economici pieni di zolfo; si chinò sulla lastra e la traccia del fascio diventò nera.",
+    "explorer": "Stern ricorda: sulla lastra non si vedeva niente. Fumava sigari economici pieni di zolfo; si chinò sulla lastra e la traccia del *fascio* diventò nera.",
     "enthusiast": "Stern ricorda: la traccia d'argento era troppo sottile per vedersi. Con lo stipendio da assistente fumava sigari scadenti, ricchi di zolfo, e l'argento diventò solfuro d'argento, nero. Nel 2003 Friedrich e Herschbach l'hanno rifatto: il fumo del sigaro funziona.",
     "researcher": "Stern ricorda, nel racconto riferito da Herschbach: il deposito era invisibile; Stern, che da assistente poteva permettersi solo sigari scadenti, ricchi di zolfo, si chinò sulla lastra e la traccia annerì come una pellicola sviluppata. Nel 2003 Friedrich e Herschbach l'hanno provato: il fiato da solo non basta, il fumo di sigaro annerisce l'argento in pochi minuti."
   },
@@ -95,12 +95,12 @@
     "researcher": "La Zeitschrift für Physik lo riceve il primo marzo 1922. Dopo {hours} ore di esposizione il deposito ha due tracce che si aprono e si richiudono come labbra; al centro nessun atomo non deviato. Gli atomi attratti verso la lama deviano un po' più degli altri, perché passano dove il campo cambia di più. Gli autori: prova sperimentale diretta della quantizzazione spaziale."
   },
   "ch05.history.magneton": {
-    "explorer": "Nel secondo articolo misurano quanto è magnetico un atomo d'argento: un magnetone, il valore del modello di Bohr.",
+    "explorer": "Nel secondo articolo misurano quanto è magnetico un atomo d'argento: un *magnetone*, il valore del modello di Bohr.",
     "enthusiast": "Nel secondo articolo, nello stesso volume, Gerlach e Stern ricavano dalla deviazione il momento magnetico dell'argento: un magnetone di Bohr, entro il {percent} per cento. Nel 1922 lo attribuiscono all'orbita dell'elettrone esterno.",
     "researcher": "Nel secondo articolo, Zeitschrift für Physik volume nove, Gerlach e Stern ricavano il momento magnetico dell'atomo d'argento: un magnetone di Bohr entro circa il {percent} per cento. Nel 1922 lo si legge come momento dell'orbita dell'elettrone esterno, la lettura di Bohr."
   },
   "ch05.history.reading1927": {
-    "explorer": "Solo nel 1927 si capisce da dove vengono davvero le due tracce: da una proprietà dell'elettrone stesso, lo spin.",
+    "explorer": "Solo nel 1927 si capisce da dove vengono davvero le due tracce: da una proprietà dell'elettrone stesso, lo *spin*.",
     "enthusiast": "Oggi sappiamo che l'argento non ha momento orbitale: le due tracce vengono dallo spin dell'elettrone. Questa lettura compare solo nel 1927, con Fraser. Il risultato del 1922 era giusto per la ragione sbagliata.",
     "researcher": "Oggi: nello stato fondamentale dell'argento il momento orbitale è zero. Le due tracce vengono dallo spin dell'elettrone esterno, che ha due soli valori e un momento magnetico che, per caso, vale ancora circa un magnetone. Fraser lo scrive nel 1927 per argento, idrogeno e sodio. Il risultato del 1922 era giusto per una ragione che nel 1922 non c'era."
   },

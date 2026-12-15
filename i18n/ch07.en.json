@@ -5,7 +5,7 @@
     "enthusiast": "In 1924, in his thesis in Paris, Louis de Broglie proposes that every particle carries a wave, whose length is Planck's constant divided by the momentum. A year earlier he had written that a beam of electrons through a small hole should diffract. At Bell Labs in New York, Davisson and Germer fire electrons at nickel, but to study atoms, not waves.",
     "researcher": "In his 1924 thesis, printed in the Annales de Physique in 1925, de Broglie gives every particle a wave of length h/p. Already in 1923, in the Comptes Rendus, he had written that a stream of electrons through a small enough opening should show diffraction, and that confirmation should perhaps be sought there. At the Bell Telephone Laboratories in New York, Davisson and Germer bombard a nickel target with slow electrons and measure how many come back at each angle. They are after the structure of atoms. After an accident they study how the scattering depends on the crystal's direction, and what they find, they write, is quite at variance with their expectations."
   },
-  "ch07.problem": "Why do electrons leave the crystal only in certain directions?",
+  "ch07.problem": "Why do electrons leave the *crystal* only in certain directions?",
   "ch07.instrument.gun": "Electron gun with a hot filament",
   "ch07.instrument.crystal": "Single crystal of nickel",
   "ch07.instrument.collector": "Movable collector with a galvanometer",
@@ -32,7 +32,7 @@
     "researcher": "Davisson and Germer write that they expected strong beams along what they call the transparent directions of the crystal. It is a particle picture: the electron crosses the lattice where the atoms leave room. The directions are set by the crystal structure and do not depend on the speed of the beam, so not on the voltage that accelerates it either. As a formula: {formula}."
   },
   "ch07.hypothesis.debroglie": {
-    "explorer": "De Broglie: the electron has a wave. The rows of atoms in the crystal send it back like a grating, and the waves add up only at certain angles. The faster the electron, the shorter the wave.",
+    "explorer": "De Broglie: the electron has a wave. The rows of atoms in the crystal send it back like a *grating*, and the waves add up only at certain angles. The faster the electron, the shorter the wave.",
     "enthusiast": "For de Broglie every electron has a wave whose length is Planck's constant divided by the momentum. The rows of atoms on the crystal's surface act as a grating: waves sent back by neighbouring rows add up only where the path difference is one wavelength. Change the voltage, the wave changes, and the peak moves.",
     "researcher": "De Broglie gives the electron a wave of length h/p; accelerated through a voltage V, its momentum is the square root of two m e V. On the crystal face the rows of atoms form a plane grating: the first maximum falls where the row spacing times the sine of the angle equals one wavelength. For electrons of a few tens of volts the wave is about a tenth of a billionth of a metre, like the distance between atoms. As a formula: {formula}."
   },
@@ -45,7 +45,7 @@
     "researcher": "Normal incidence, {voltage} volt electrons. The rows of atoms on the crystal face are {spacing} ångström apart. At what colatitude, measured from the incident beam, does the first-order maximum fall?"
   },
   "ch07.anecdote.accident": {
-    "explorer": "On {day} February 1925 a bottle of liquid air explodes, the tube breaks and the red-hot nickel oxidises. To clean it they heat it for a long time: it turns into a few large crystals. No accident, no peaks.",
+    "explorer": "On {day} February 1925 a bottle of *liquid air* explodes, the tube breaks and the red-hot nickel oxidises. To clean it they heat it for a long time: it turns into a few large crystals. No accident, no peaks.",
     "enthusiast": "The lab notebook says {day} February 1925: a bottle of liquid air explodes while the target is very hot, the tube breaks and the nickel oxidises. To clean it they heat it for a long time, and without meaning to they turn it into about ten large crystals. The 1927 paper dates the accident to April 1925.",
     "researcher": "In the 1927 paper the accident is dated April 1925: a liquid-air bottle explodes while the target is at a high temperature, the tube breaks and the nickel is heavily oxidised. The notebook, in Germer's hand, gives instead {day} February 1925; repairs are finished in April, and the new curves come in mid-May. The long heating to remove the oxide recrystallises the target into about ten large crystals."
   },
@@ -60,7 +60,7 @@
     "researcher": "In summer 1926 Davisson leaves for Oxford, for the British Association meeting, and writes to his wife that it will be a second honeymoon. In a lecture Born cites the 1923 curves of Davisson and Kunsman, on a platinum target, as evidence for de Broglie's waves. Davisson knew little of the new quantum mechanics: he spends the whole westward crossing on Schrödinger's papers. From then on they really look for the peaks. In Oxford he did not meet de Broglie."
   },
   "ch07.anecdote.firstBump": {
-    "explorer": "The first peak appears at {found} volts. The calculation said {calculated}: it did not match. In the notebook Germer writes anyway: first appearance of electron beam.",
+    "explorer": "The first peak appears at {found} *volts*. The calculation said {calculated}: it did not match. In the notebook Germer writes anyway: first appearance of electron beam.",
     "enthusiast": "January 1927: the notebook records an attempt to show the «quantum bump» at an intermediate angle. It appears at {found} volts, against {calculated} calculated. Below, Germer notes: first appearance of electron beam. The famous peak comes later.",
     "researcher": "The notebook, January 1927, in Calbick's hand: an attempt to show the «quantum bump» at an intermediate angle; the bump develops at {found} volts, against a calculated value of {calculated}. Below, Germer: first appearance of electron beam. The first test missed the voltage by almost a fifth, and yet it was the beam they were looking for."
   },
@@ -70,7 +70,7 @@
     "researcher": "In March 1927 Davisson writes to Richardson that they know of {others} other attempts at the same experiment and fear that someone may get there first. Elsasser, Dymond, Blackett, Chadwick and Ellis had tried similar experiments, but had already dropped them. Another attempt, unknown to Davisson, was going ahead: George Thomson's. The note to Nature comes out in April, Thomson and Reid's in June."
   },
   "ch07.anecdote.fatherSon": {
-    "explorer": "Father and son: J. J. Thomson showed that cathode rays are particles. Thirty years later his son George shows that the same electrons diffract like waves. Both won the Nobel.",
+    "explorer": "Father and son: J. J. Thomson showed that *cathode rays* are particles. Thirty years later his son George shows that the same electrons *diffract* like waves. Both won the Nobel.",
     "enthusiast": "In 1897 J. J. Thomson showed that cathode rays are made of particles, electrons: Nobel in 1906. In 1927 his son George Paget Thomson, in Aberdeen, sees electrons diffract like waves: Nobel in 1937, together with Davisson. Germer was left out, and so was Reid, Thomson's student, who died soon after in a motorcycle accident.",
     "researcher": "J. J. Thomson received the 1906 Nobel for his investigations on the conduction of electricity by gases, the work in which in 1897 he had shown that cathode rays are particles. His son George Paget Thomson received the 1937 one, with Davisson, for the experimental discovery of the diffraction of electrons by crystals. Germer and Alexander Reid were left out; Reid was killed in a motorcycle accident soon after the 1928 papers. And Davisson, in summer 1913, had worked at the Cavendish with the father."
   },
@@ -95,7 +95,7 @@
     "researcher": "Physical Review, December 1927: {sets} sets of beams, {explained} accounted for. The angle of the beams follows the plane grating formula with de Broglie's wavelength. The voltage at which a beam is strongest, however, matches only by describing the crystal as contracted normal to its surface, and they write that they do so merely as a matter of description. Today we know that inside the metal the electron speeds up and its wave gets shorter."
   },
   "ch07.history.microscope": {
-    "explorer": "In 1927 Heisenberg imagines a gamma-ray microscope to see an electron. Bohr points out that the reasoning misses the essential: the wave picture and the particle picture must be held together.",
+    "explorer": "In 1927 Heisenberg imagines a *gamma-ray* microscope to see an electron. Bohr points out that the reasoning misses the essential: the wave picture and the particle picture must be held together.",
     "enthusiast": "In 1927 Heisenberg reasons like this: to see where an electron is I light it with gamma rays, and the light quantum changes its momentum. Bohr points out that the argument overlooks essential points, and Heisenberg adds it in proof: the uncertainty comes from having to hold the particle picture and the wave picture together. The same year Kennard proves it as a property of every state.",
     "researcher": "In his 1927 paper Heisenberg imagines a gamma-ray microscope: at the instant the position is fixed, the electron changes its momentum abruptly, and the product of the two imprecisions is of the order of h. In a note added in proof he reports Bohr's objection: the uncertainty is not due only to discontinuities, but to doing justice at once to corpuscular and wave experience, and in the microscope the aperture of the beam matters. The same year Kennard proves that the product of the standard deviations is at least h-bar over two for every state. Today this property of the state is kept apart from the effect of a measurement, as Ozawa did in 2003."
   },
@@ -135,7 +135,7 @@
     "researcher": "In 1927 the beams match a wavelength h/p, but what the wave is remains to be said: Davisson and Germer write of an equivalent wave radiation and measure currents of very many electrons. What is waving, and what does the intensity of the wave mean for a single electron? The answer was already around: a year earlier Schrödinger, in Zurich, had written the wave equation, and Born, in Göttingen, had proposed reading its square as a probability."
   },
   "ch07.explore.explain": {
-    "explorer": "Now the electrons go through a very thin slit. Narrow it: the spot on the screen spreads out. It is a property of the wave you prepared.",
+    "explorer": "Now the electrons go through a very thin *slit*. Narrow it: the spot on the screen spreads out. It is a property of the wave you prepared.",
     "enthusiast": "Electrons go through a slit with soft edges and arrive one at a time on the screen. The narrower the slit, the wider the spot: a wave squeezed into little space has a less definite momentum. Nobody watches the electrons as they pass: it is a property of the state.",
     "researcher": "A Gaussian slit prepares a state with position width σx; its transverse momentum has width σp, and the spot on the screen spreads accordingly. For the Gaussian the product σx·σp is exactly the minimum of Kennard's relation, h-bar over two, at every width. With a sharp-edged slit the first minimum falls where the sine of the angle is the wavelength over the width, but the momentum width is not finite."
   },

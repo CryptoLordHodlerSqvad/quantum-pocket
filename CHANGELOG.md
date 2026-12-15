@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Definitions on tap: at explorer depth the words a newcomer may not know (thermopile, far infrared, residual rays, quanta, spin and about seventy more across the eleven chapters) are underlined; a tap or Enter opens a one- or two-sentence definition under the paragraph, in the style of the screen, and Escape, Close or a tap elsewhere closes it (#66).
 - Bench: two views, a Schematic in white line on cyanotype blue and the 3D scene, switched by two buttons under the view; the bench opens on the schematic and remembers the last choice. Chapter 5 has the first schematic, the Stern and Gerlach apparatus of 1922 drawn from the article, lengths along the beam to scale; the other chapters keep 3D only for now (#380).
 
 ### Changed

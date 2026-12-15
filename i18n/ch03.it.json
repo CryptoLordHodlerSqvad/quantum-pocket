@@ -1,7 +1,7 @@
 {
   "ch03.title": "Manchester, 1911: dentro l'atomo",
   "ch03.intro": {
-    "explorer": "Nel 1904 Thomson immagina l'atomo come una sfera di carica positiva con dentro gli elettroni, su anelli. A Manchester Rutherford, Geiger e Marsden lo esplorano sparandoci contro particelle alfa, velocissime e pesanti.",
+    "explorer": "Nel 1904 Thomson immagina l'atomo come una sfera di carica positiva con dentro gli elettroni, su anelli. A Manchester Rutherford, Geiger e Marsden lo esplorano sparandoci contro *particelle alfa*, velocissime e pesanti.",
     "enthusiast": "Per Thomson l'atomo è una sfera di elettricità positiva distribuita in modo uniforme, con gli elettroni disposti su anelli che ruotano. Le particelle alfa, atomi di elio con due cariche, attraversano gli atomi. Geiger vede che una lamina d'oro sottile le devia appena: l'angolo più probabile è sotto un grado. Dal modo in cui deviano si può capire com'è fatto l'atomo.",
     "researcher": "Thomson (1904) studia anelli di corpuscoli negativi dentro una sfera di elettricità positiva uniforme. Le particelle alfa, atomi di elio con due cariche espulsi dalle sostanze radioattive, attraversano la materia: per Rutherford la diffusione di particelle cariche veloci è uno dei metodi più promettenti per capire la costituzione dell'atomo, e il conteggio delle scintillazioni permette di contare le alfa una per una. Geiger misura che in una lamina d'oro sottilissima l'angolo di deviazione più probabile è inferiore a un grado."
   },
@@ -66,7 +66,7 @@
     "researcher": "Rutherford racconta, in una lezione del 1936 pubblicata nel 1938 dagli appunti stenografici: Geiger arriva eccitato, alcune alfa tornano indietro. «Era quasi incredibile come sparare una granata da {inches} pollici contro un foglio di carta velina e vedersela tornare addosso». Ripensandoci, quella diffusione all'indietro doveva essere il risultato di un urto singolo. È un ricordo di ventisette anni dopo: il calcolo arriva nel 1911."
   },
   "ch03.anecdote.helium": {
-    "explorer": "Per l'oro Rutherford stima una carica centrale di circa {charge} cariche elementari: quella di {atoms} atomi di elio con due cariche ciascuno. Forse una coincidenza, scrive, ma suggestiva.",
+    "explorer": "Per l'oro Rutherford stima una carica centrale di circa {charge} *cariche elementari*: quella di {atoms} atomi di elio con due cariche ciascuno. Forse una coincidenza, scrive, ma suggestiva.",
     "enthusiast": "Per l'oro Rutherford stima una carica centrale di circa {charge} cariche elementari, quanto {atoms} atomi di elio con due cariche ciascuno. «Può essere solo una coincidenza», scrive, ma è suggestiva: le sostanze radioattive espellono proprio atomi di elio carichi.",
     "researcher": "Per l'oro Rutherford stima una carica centrale di circa {charge} cariche elementari, quanto {atoms} atomi di elio con due cariche ciascuno. «Può essere solo una coincidenza, ma è certamente suggestivo», scrive, visto che le sostanze radioattive espellono atomi di elio con due cariche. Oggi la carica del nucleo d'oro è settantanove."
   },
@@ -81,7 +81,7 @@
     "researcher": "Nel 1913 Geiger e Marsden contano più di {total} scintillazioni e verificano cinque leggi: la dipendenza dall'angolo, con conteggi che variano di un fattore {range}; la proporzionalità allo spessore; il quadrato del peso atomico, dal carbonio all'oro; l'inverso della quarta potenza della velocità; una carica centrale pari a circa metà del peso atomico. Al centro dell'atomo, scrivono, c'è una carica elettrica intensa e molto concentrata."
   },
   "ch03.history.notSaid": {
-    "explorer": "Rutherford nel 1911 non dice se la carica centrale sia positiva o negativa, non la chiama nucleo e non dice come si muovono gli elettroni.",
+    "explorer": "Rutherford nel 1911 non dice se la carica centrale sia positiva o negativa, non la chiama *nucleo* e non dice come si muovono gli elettroni.",
     "enthusiast": "Nel 1911 Rutherford non sa se la carica centrale sia positiva o negativa: la sceglie positiva per comodità. Non usa la parola nucleo, che si trova in Bohr nel 1913. E non dice dove stanno gli elettroni né come si muovono.",
     "researcher": "Cosa l'articolo del 1911 non dice. Il segno: non c'è ancora una prova per decidere se la carica centrale sia positiva o negativa, e anche Geiger e Marsden nel 1913 scrivono «positiva o negativa». La parola nucleo: nell'articolo c'è solo «central charge»; nucleo si legge in Bohr, nel 1913. Gli elettroni: nessuna orbita. La stabilità dell'atomo, scrive, per ora non va considerata."
   },

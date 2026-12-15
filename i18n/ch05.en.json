@@ -1,7 +1,7 @@
 {
   "ch05.title": "Frankfurt, 1922: two silver traces",
   "ch05.intro": {
-    "explorer": "Since 1916 quantum theory says that an atom in a magnetic field can point in only a few directions. Many think it is a rule for calculating. Stern wants to see it with silver atoms.",
+    "explorer": "Since 1916 quantum theory says that an atom in a *magnetic field* can point in only a few directions. Many think it is a rule for calculating. Stern wants to see it with silver atoms.",
     "enthusiast": "In 1916 Sommerfeld and Debye write that an atom in a magnetic field can be oriented in only a few directions: they call it space quantization. Many physicists take it for a calculating device. In 1921 Stern proposes to put it to the test: a beam of silver atoms through a magnetic field that changes from one point to another.",
     "researcher": "In 1916 Sommerfeld and, independently, Debye extend Bohr's rules to the orientation of the orbit: in a magnetic field the angular momentum can have only certain projections along the field. For many it is a symbolic expression, not a physical thing. In 1921 Stern proposes a direct test: a beam of silver atoms in an inhomogeneous field. Each atom is a small magnet, and the force that moves it depends on its orientation. If the directions are few, few traces will reach the plate."
   },
@@ -40,7 +40,7 @@
     "researcher": "The atoms run along the knife edge for {length} centimetres and condense on the glass at the end of the magnet. Estimate the distance between the outer edges of the trace at its widest point, in millimetres."
   },
   "ch05.anecdote.nonsense": {
-    "explorer": "Stern tells that in 1919 he heard about space quantization at a seminar. It seemed nonsense to him, and he decided to test it.",
+    "explorer": "Stern tells that in 1919 he heard about *space quantization* at a seminar. It seemed nonsense to him, and he decided to test it.",
     "enthusiast": "Stern recalls, in an interview of 1961: at a seminar in 1919 he hears about space quantization. He finds it nonsense, and for that very reason decides to put it to the test.",
     "researcher": "Stern recalls, in a Zurich interview in 1961: in 1919, at a seminar, he hears of space quantization and judges it nonsense. He does not argue about it: he decides to measure it."
   },
@@ -55,12 +55,12 @@
     "researcher": "Gerlach asks the Kaiser Wilhelm Institute for Physics, directed by Einstein, for the money for the magnet in the summer of 1921; in December the approval arrives. The 1922 article closes by thanking the director, A. Einstein."
   },
   "ch05.anecdote.goldman": {
-    "explorer": "Born recalls: with the inflation the money was not enough. He wrote to a New York banker, Henry Goldman, who sent a cheque for a few hundred dollars.",
+    "explorer": "Born recalls: with the *inflation* the money was not enough. He wrote to a New York banker, Henry Goldman, who sent a cheque for a few hundred dollars.",
     "enthusiast": "Born recalls: in Germany inflation was eating the laboratory's funds. Born gives paid lectures on relativity, and through a friend he reaches Henry Goldman, one of the founders of Goldman Sachs, who sends a cheque for a few hundred dollars.",
     "researcher": "Born recalls, in his autobiography: with the German inflation the money for the experiment runs out. Born gives paid lectures on relativity and asks, half in jest, a friend leaving for New York; the friend finds him the address of Henry Goldman, one of the founders of Goldman Sachs, who sends a cheque for some hundreds of dollars."
   },
   "ch05.anecdote.cigar": {
-    "explorer": "Stern recalls: nothing could be seen on the plate. He smoked cheap cigars full of sulphur; he bent over the plate and the beam's trace turned black.",
+    "explorer": "Stern recalls: nothing could be seen on the plate. He smoked cheap cigars full of sulphur; he bent over the plate and the *beam*'s trace turned black.",
     "enthusiast": "Stern recalls: the silver trace was too thin to see. On an assistant's salary he smoked bad cigars, rich in sulphur, and the silver turned into black silver sulphide. In 2003 Friedrich and Herschbach redid it: cigar smoke works.",
     "researcher": "Stern recalls, in the account told by Herschbach: the deposit was invisible; Stern, who as an assistant could afford only cheap cigars rich in sulphur, bent over the plate and the trace darkened like a developed film. In 2003 Friedrich and Herschbach tried it: breath alone is not enough, cigar smoke blackens the silver within minutes."
   },
@@ -95,12 +95,12 @@
     "researcher": "The Zeitschrift für Physik receives it on the first of March 1922. After {hours} hours of exposure the deposit has two traces that open and close like lips; in the middle no undeflected atom. The atoms attracted towards the knife edge are deflected a little more, because they pass where the field changes most. The authors: direct experimental proof of space quantization."
   },
   "ch05.history.magneton": {
-    "explorer": "In the second article they measure how magnetic a silver atom is: one magneton, the value of Bohr's model.",
+    "explorer": "In the second article they measure how magnetic a silver atom is: one *magneton*, the value of Bohr's model.",
     "enthusiast": "In the second article, in the same volume, Gerlach and Stern derive from the deflection the magnetic moment of silver: one Bohr magneton, within {percent} per cent. In 1922 they attribute it to the orbit of the outer electron.",
     "researcher": "In the second article, Zeitschrift für Physik volume nine, Gerlach and Stern derive the magnetic moment of the silver atom: one Bohr magneton within about {percent} per cent. In 1922 it is read as the moment of the outer electron's orbit, Bohr's reading."
   },
   "ch05.history.reading1927": {
-    "explorer": "Only in 1927 does it become clear where the two traces really come from: from a property of the electron itself, spin.",
+    "explorer": "Only in 1927 does it become clear where the two traces really come from: from a property of the electron itself, *spin*.",
     "enthusiast": "Today we know that silver has no orbital moment: the two traces come from the electron's spin. This reading appears only in 1927, with Fraser. The 1922 result was right for the wrong reason.",
     "researcher": "Today: in the ground state of silver the orbital moment is zero. The two traces come from the spin of the outer electron, which has only two values and a magnetic moment that, by chance, is again about one magneton. Fraser writes it in 1927 for silver, hydrogen and sodium. The 1922 result was right for a reason that in 1922 did not exist."
   },

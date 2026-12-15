@@ -1,7 +1,7 @@
 {
   "ch08.title": "Zurigo e Gottinga, 1926: dove sta l'elettrone?",
   "ch08.intro": {
-    "explorer": "Nel 1926 Schrödinger trova un'equazione per l'elettrone dell'atomo: le energie di Bohr escono da sole, senza regole aggiunte. Ma che cosa descrive la sua funzione? Lui pensa a una carica spalmata, Born a una probabilità.",
+    "explorer": "Nel 1926 Schrödinger trova un'equazione per l'elettrone dell'atomo: le energie di Bohr escono da sole, senza regole aggiunte. Ma che cosa descrive la sua funzione? Lui pensa a una carica spalmata, Born a una *probabilità*.",
     "enthusiast": "A gennaio del 1926 Schrödinger, a Zurigo, manda agli Annalen un'equazione d'onda per l'atomo di idrogeno. Le energie di Bohr escono come escono i nodi di una corda che vibra, senza regole sui numeri interi. Resta la domanda: che cos'è la funzione d'onda? A giugno Schrödinger la legge come una carica elettrica spalmata; quattro giorni dopo Born, a Gottinga, la lega a una probabilità.",
     "researcher": "A fine gennaio 1926 gli Annalen der Physik ricevono da Zurigo il primo articolo di Schrödinger, Quantisierung als Eigenwertproblem. Un'equazione d'onda stazionaria per l'atomo di idrogeno, ricavata da un problema variazionale, dà gli autovalori di Bohr: gli interi nascono come il numero dei nodi di una corda. In questa parte la funzione è reale e non ha ancora un significato fisico preciso. A giugno, nella quarta parte, Schrödinger la legge come densità di carica elettrica. Quattro giorni dopo Born, a Gottinga, in una nota sugli urti, le dà un significato di probabilità. Sono due letture diverse della stessa funzione."
   },
@@ -55,7 +55,7 @@
     "researcher": "La densità media coincide con la carica spalmata di Schrödinger, ma ogni misura registra un elettrone intero in una posizione sola, mai una frazione di carica. La nebbia è una statistica di esiti, non un oggetto presente in ogni atomo."
   },
   "ch08.wonder": {
-    "explorer": "L'elettrone non ha un'orbita. Ogni misura lo trova in un punto, e dopo tanti atomi i punti disegnano una nuvola. Nello stato più basso la nuvola è più fitta vicino al nucleo.",
+    "explorer": "L'elettrone non ha un'*orbita*. Ogni misura lo trova in un punto, e dopo tanti atomi i punti disegnano una nuvola. Nello stato più basso la nuvola è più fitta vicino al nucleo.",
     "enthusiast": "Ogni punto è una misura su un atomo diverso. Nessun punto dice dove l'elettrone stava prima: insieme dicono quanto è probabile trovarlo in ogni posto. Più di metà delle misure cade oltre il raggio di Bohr, che pure è la distanza più probabile.",
     "researcher": "Ogni punto è l'esito di una misura di posizione su una copia diversa dello stesso stato. La densità dei punti segue il quadrato della funzione d'onda. Nello stato fondamentale la distanza più probabile è il raggio di Bohr, ma la distribuzione è asimmetrica e più di metà delle misure cade oltre. Il momento angolare dello stato fondamentale è zero, non quello di Bohr."
   },
@@ -80,12 +80,12 @@
     "researcher": "Felix Bloch, cinquant'anni dopo, ricorda che Debye chiese a Schrödinger di esporre la tesi di de Broglie e poi trovò quel modo di parlare piuttosto infantile: per trattare bene le onde serve un'equazione d'onda. Qualche settimana dopo Schrödinger iniziò un altro seminario annunciando di averla trovata. Bloch precisa che non garantisce le parole; Debye, anni dopo, non ricordava l'episodio."
   },
   "ch08.anecdote.string": {
-    "explorer": "Schrödinger scrive che i numeri interi dell'atomo nascono come i nodi di una corda che vibra. I gusci vuoti della nuvola sono quei nodi.",
+    "explorer": "Schrödinger scrive che i numeri interi dell'atomo nascono come i *nodi* di una corda che vibra. I gusci vuoti della nuvola sono quei nodi.",
     "enthusiast": "Nella prima pagina del 1926 Schrödinger promette una teoria in cui non si parla più di numeri interi: escono da soli, come il numero dei nodi di una corda che vibra. Più avanti conta le sfere nodali della funzione: sono i gusci vuoti che vedi nella nuvola.",
     "researcher": "Schrödinger apre l'articolo dicendo che nella nuova regola non compare più la parola numeri interi: l'interezza nasce in modo naturale, come il numero dei nodi di una corda vibrante. Più avanti scrive che il numero quantico radiale conta esattamente le sfere nodali. Attenzione alla notazione: la sua l è il nostro numero principale e la sua n quello azimutale, al contrario di oggi."
   },
   "ch08.anecdote.footnote": {
-    "explorer": "La regola più citata della meccanica quantistica entra in una nota a piè di pagina. Born la aggiunge correggendo le bozze: conta il quadrato della funzione.",
+    "explorer": "La regola più citata della *meccanica quantistica* entra in una nota a piè di pagina. Born la aggiunge correggendo le *bozze*: conta il quadrato della funzione.",
     "enthusiast": "Nel testo del suo articolo sugli urti Born scrive che la funzione determina la probabilità. Correggendo le bozze aggiunge una nota: a pensarci meglio, la probabilità è proporzionale al quadrato. È la regola che usi in questo capitolo.",
     "researcher": "Nell'articolo del giugno 1926 sugli urti Born scrive che la funzione dell'onda diffusa determina la probabilità che l'elettrone esca in una certa direzione. In una nota aggiunta in bozza precisa che, a un esame più accurato, la probabilità è proporzionale al quadrato di quella funzione. La riportiamo in parafrasi, da una traduzione: l'originale tedesco non è stato letto."
   },
@@ -105,7 +105,7 @@
     "researcher": "La prima parte di Quantisierung als Eigenwertproblem, ricevuta a gennaio 1926, sostituisce le regole di quantizzazione con un problema agli autovalori: per le energie negative, quelle dell'elettrone legato, soluzioni finite e continue esistono solo ai livelli di Bohr; per le positive ogni valore è ammesso, lo spettro continuo. Schrödinger riconosce l'idea a de Broglie, ma la sua è un'onda stazionaria. Nelle aggiunte in bozza di febbraio impone che l'integrale del quadrato della funzione valga uno, senza ancora dire che cosa sia."
   },
   "ch08.history.bornRule": {
-    "explorer": "Born, nel 1926, dice che la funzione d'onda dà probabilità e scrive di essere tentato di abbandonare il determinismo nel mondo degli atomi.",
+    "explorer": "Born, nel 1926, dice che la *funzione d'onda* dà probabilità e scrive di essere tentato di abbandonare il *determinismo* nel mondo degli atomi.",
     "enthusiast": "Born studia gli urti fra elettroni e atomi. La funzione non dice dove andrà l'elettrone, ma quanto è probabile ogni direzione. Lui stesso scrive di essere incline ad abbandonare il determinismo nel mondo atomico. In autunno Pauli usa la stessa regola per le posizioni.",
     "researcher": "Nella nota di giugno e nell'articolo lungo di luglio 1926 Born tratta gli urti: la funzione dell'onda diffusa non fissa l'esito, ne fissa la probabilità, e lui si dice incline ad abbandonare il determinismo nel mondo atomico. In ottobre Pauli, in una lettera a Heisenberg e poi in un articolo, applica la regola alle coordinate: il modulo quadro della funzione è la densità di probabilità della posizione."
   },
@@ -146,7 +146,7 @@
   "ch08.then.dots": "Nel 1926 Born legava la funzione d'onda a una probabilità.",
   "ch08.nextQuestion": "Che cosa sono le energie negative di un'equazione relativistica?",
   "ch08.openProblem": {
-    "explorer": "L'equazione di Schrödinger ignora la relatività. Schrödinger lo sa: la versione relativistica che prova dà risultati sbagliati. Serve un'altra equazione.",
+    "explorer": "L'equazione di Schrödinger ignora la *relatività*. Schrödinger lo sa: la versione relativistica che prova dà risultati sbagliati. Serve un'altra equazione.",
     "enthusiast": "L'equazione del 1926 non è relativistica, e Schrödinger lo dichiara dalla prima pagina. Il problema relativistico, scrive, dà mezzi numeri quantici dove non dovrebbero esserci, e la versione completa la rimanda. Nel 1928 Dirac scrive un'equazione relativistica per l'elettrone, e ne escono anche energie negative.",
     "researcher": "Schrödinger tratta l'atomo non relativistico e imperturbato. Fatto con la stessa regola, il problema di Keplero relativistico porta, scrive, stranamente a quanti parziali seminteri; nella quarta parte rinuncia alla formulazione relativistica e magnetica, ancora imperfetta. Nel 1928 Dirac trova un'equazione relativistica per l'elettrone che dà la struttura fine, ma ammette anche stati a energia negativa: che cosa siano resta aperto."
   },

@@ -1,7 +1,7 @@
 {
   "ch10.title": "Orsay, 1982: Bell's wall",
   "ch10.intro": {
-    "explorer": "In 1935 Einstein, Podolsky and Rosen write that quantum mechanics is incomplete. Thirty years later Bell finds a way to test it with a measurement. It takes pairs of photons and two distant polarizers.",
+    "explorer": "In 1935 Einstein, Podolsky and Rosen write that *quantum mechanics* is incomplete. Thirty years later Bell finds a way to test it with a measurement. It takes pairs of *photons* and two distant *polarizers*.",
     "enthusiast": "In 1935 Einstein, Podolsky and Rosen describe two particles that have interacted and then separate: measuring one, the other can be predicted with certainty without touching it. They conclude that the wave function does not tell everything. In 1964 John Bell shows the question can be settled by experiment: every local theory has a limit that quantum mechanics goes beyond.",
     "researcher": "Einstein, Podolsky and Rosen give a criterion: if, without disturbing a system, a quantity can be predicted with certainty, an element of reality corresponds to it. With two particles correlated in position and momentum, and assuming that a measurement here changes nothing over there, they conclude that the quantum description is not complete, and that a complete theory is possible. Bohr replies that the criterion is ambiguous. The question has no decisive test until 1964, when Bell rewrites it as a measurable property of correlations: every local theory with additional parameters obeys an inequality that quantum mechanics violates."
   },
@@ -28,7 +28,7 @@
     "researcher": "A non-polarizing beam splitter divides intensity with no reference axis: it defines no setting to vary. The inequality compares correlations at four pairs of polarizer angles; Aspect used two-output polarizing cubes, which he called optical analogues of Stern and Gerlach's filters."
   },
   "ch10.hypothesis.local": {
-    "explorer": "Every local theory: the two photons leave with their instructions already written, like two gloves in two boxes. Bell finds the limit of these theories: S never passes the wall.",
+    "explorer": "Every *local theory*: the two photons leave with their instructions already written, like two gloves in two boxes. Bell finds the limit of these theories: S never passes the wall.",
     "enthusiast": "Bell, in 1964, does not defend this idea: he finds its limit. If each photon carries instructions for every angle, and the result on one side does not depend on how the other polarizer is turned, the correlations have a ceiling. In the 1969 form, with four pairs of angles, the ceiling is called S.",
     "researcher": "The rule Bell derives for every local theory with additional parameters: the result on one side depends on the shared parameter and on that side's setting, never on the other's. Bell writes his inequality in 1964 assuming perfect anticorrelation; Clauser, Horne, Shimony and Holt in 1969 bring it to the form with four correlations, suited to real detectors. It is the hypothesis of Einstein's programme, not a formula of Einstein's. As a formula: {formula}."
   },
@@ -71,7 +71,7 @@
     "researcher": "Physics, founded by Matthias and Anderson, lives from 1964 to 1968. Anderson recalls that the editors paid {cents} cents a word and that a paper came in from a man neither of them had heard of, John Bell. Fewer than {citations} citations in the first {years} years. Why Bell chose that journal, no source says."
   },
   "ch10.anecdote.brandeis": {
-    "explorer": "Bell writes the first version of his paper during a stay in the United States, away from his work at CERN.",
+    "explorer": "Bell writes the first version of his paper during a stay in the United States, away from his work at *CERN*.",
     "enthusiast": "Bell works at CERN on particle physics. He writes the first draft of the paper on leave, during a stay at Brandeis University.",
     "researcher": "Bell signs the paper \"on leave of absence from SLAC and CERN\", supported by the U.S. Atomic Energy Commission. In the acknowledgements he writes that the first draft was written during a stay at Brandeis University, and thanks colleagues there and at the University of Wisconsin."
   },
@@ -101,7 +101,7 @@
     "researcher": "Freedman and Clauser, 1972: after about two hundred hours of counting, their form of the inequality is violated by many standard deviations. Aspect, Grangier and Roger, July 1982: with two-output polarizers S exceeds the wall by tens of standard deviations, in agreement with the prediction for the real apparatus. December 1982: acousto-optic switches choose the polarizer while the photons travel, faster than the time light takes between the two sides. Aspect himself writes that the switching is quasiperiodic, not random."
   },
   "ch10.history.loopholeFree": {
-    "explorer": "2015: three groups, in Delft, Vienna and Boulder, close the two remaining loopholes together. The wall still holds: local theories are not enough.",
+    "explorer": "2015: three groups, in Delft, Vienna and Boulder, close the two remaining *loopholes* together. The wall still holds: local theories are not enough.",
     "enthusiast": "Two loopholes remained: detectors lost almost all photons, and the sides were not always far enough apart. In 2015 in Delft, with electron spins in diamonds more than a kilometre apart, and in Vienna and Boulder, with photons and superconducting detectors, they close them together.",
     "researcher": "Until 2015 every test left at least one loophole open: detection, with efficiencies of a thousandth, or locality. In Delft Hensen and colleagues use electron spins in colour centres of diamond over a kilometre apart: S above two with a few hundred trials and a large error. In Vienna and Boulder tests with photons and high-efficiency detectors, on another inequality, give much sharper violations. The freedom to choose the settings can be pushed back, not closed by principle."
   },

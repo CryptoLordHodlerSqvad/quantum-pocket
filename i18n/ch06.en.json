@@ -1,11 +1,11 @@
 {
   "ch06.title": "Saint Louis, 1923: the quantum that bounces",
   "ch06.intro": {
-    "explorer": "X-rays against a block of graphite. Those coming out sideways are a little \"softer\" than those going in. For the wave theory they should be identical. Compton wants to know why.",
+    "explorer": "*X-rays* against a block of *graphite*. Those coming out sideways are a little \"*softer*\" than those going in. For the wave theory they should be identical. Compton wants to know why.",
     "enthusiast": "For years it has been known that X-rays scattered by a light material come out less penetrating, \"softer\", than those arriving. In Thomson's theory an electron hit by a wave vibrates and sends back a wave of the same length. Compton, in Saint Louis, first thinks of fluorescence. Then he measures the wavelength of the scattered rays with a crystal spectrometer.",
     "researcher": "X-rays scattered by light elements turn out more easily absorbed than the primary beam, and the difference grows with the angle. In Thomson's theory the free electron, driven by the wave, radiates at the same frequency: no shift. In 1921 Compton had read the softer rays as fluorescence. At the end of 1922 he changes course: he treats each X-ray quantum as something that gives energy and momentum to a single electron, and tests the prediction by measuring the wavelength with a Bragg spectrometer on a calcite crystal."
   },
-  "ch06.problem": "Does an X-ray scattered by an electron change wavelength?",
+  "ch06.problem": "Does an X-ray scattered by an electron change *wavelength*?",
   "ch06.instrument.tube": "Molybdenum X-ray tube",
   "ch06.instrument.graphite": "Graphite block",
   "ch06.instrument.spectrometer": "Calcite spectrometer with ionization chamber",
@@ -50,7 +50,7 @@
     "researcher": "Compton estimates the scattered intensity at about {fraction} times weaker than the primary: with the ionization chamber the signal is minimal, and the points of his curves are, he writes, \"a little erratic\". The shapes of the peaks stay clear."
   },
   "ch06.anecdote.fluorescence": {
-    "explorer": "Two years earlier Compton thought the softer rays were fluorescence of the graphite. At the end of 1922 he changes his mind.",
+    "explorer": "Two years earlier Compton thought the softer rays were *fluorescence* of the graphite. At the end of 1922 he changes his mind.",
     "enthusiast": "In 1921 Compton had explained the softer scattered rays as fluorescence: the material emitting rays of its own. In 1923, in a footnote, he writes that the new considerations point the other way.",
     "researcher": "In 1921, in the Philosophical Magazine, Compton had ascribed the softer secondary radiation to a fluorescence of the scatterer. In the 1923 paper, in a footnote, he writes that the new considerations point to another explanation: the shift is in the scattering itself, not in an emission of the material's own."
   },
@@ -70,7 +70,7 @@
     "researcher": "Samuel Allison, Duane's coauthor, recalls forty years later: the \"debate\" between Compton and Duane at the Christmas 1923 meeting of the American Physical Society, continued in summer 1924 in Toronto, at the British Association, chaired by W. H. Bragg. Duane withdraws the objections at a meeting of the society the same year. It is a memory, not minutes."
   },
   "ch06.anecdote.cloudChamber": {
-    "explorer": "Compton and Simon take almost {photos} photographs of a cloud chamber to see the recoiling electron and where the scattered ray goes.",
+    "explorer": "Compton and Simon take almost {photos} photographs of a *cloud chamber* to see the recoiling electron and where the scattered ray goes.",
     "enthusiast": "In a cloud chamber Compton and Simon look for the recoil electron and for the electron that the scattered quantum frees further on. In almost {photos} photographs they find {pairs} useful pairs; in {right} the direction is the one the collision predicts, four times more than chance.",
     "researcher": "Compton and Simon take almost {photos} stereoscopic photographs of a cloud chamber, lit by exploding tungsten wires. In the last series they find {pairs} cases with a recoil track and the track of an electron freed by the scattered quantum; in {right} cases the direction falls within twenty degrees of the one predicted for the single collision, about four times what chance would give."
   },
@@ -90,7 +90,7 @@
     "researcher": "Between 1923 and 1924 two routes avoid the quantum with momentum. Clark and Duane explain the soft rays with a tertiary radiation from the photoelectrons. Bohr, Kramers and Slater, in 1924, propose a statistical view: energy and momentum conserved only on average, not event by event. Compton and Simon, in 1925, declare it irreconcilable with their data. Here the proposal is given as Compton and Simon summarise it."
   },
   "ch06.history.coincidences": {
-    "explorer": "In 1925 two experiments look at collisions one by one: the electron and the scattered ray leave together and in the right direction. Energy and momentum are conserved in every collision.",
+    "explorer": "In 1925 two experiments look at collisions one by one: the electron and the scattered ray leave together and in the right direction. Energy and *momentum* are conserved in every collision.",
     "enthusiast": "In 1925 Bothe and Geiger, with two counters, see the recoil electron and the scattered quantum arrive at the same instant. Compton and Simon, with the cloud chamber, see that the quantum leaves in the direction set by the recoil. The theory of Bohr, Kramers and Slater is abandoned.",
     "researcher": "In 1925 the coincidences arrive. Bothe and Geiger count the recoil electron and the scattered quantum with two counters: they arrive at the same instant. Compton and Simon, in the cloud chamber, find that the direction of the scattered quantum follows that of the recoil, collision by collision. The first is simultaneity, the second direction: together they say that energy and momentum are conserved in the single collision. The statistical view of Bohr, Kramers and Slater is abandoned."
   },
@@ -135,7 +135,7 @@
   "ch06.then.compton": "In 1923 Compton explained the shift with a colliding quantum.",
   "ch06.nextQuestion": "If light has momentum, does the electron have a wavelength?",
   "ch06.openProblem": {
-    "explorer": "Questions remain. Why does part of the rays not shift? And if light is made of colliding quanta, why does a crystal diffract it like a wave?",
+    "explorer": "Questions remain. Why does part of the rays not shift? And if light is made of colliding quanta, why does a crystal *diffract* it like a wave?",
     "enthusiast": "Compton leaves two things open. Part of the rays stays unshifted, and their distribution is \"puzzling\" to him. And he measures the shift by diffraction on a crystal, a wave phenomenon: how do interference and quanta fit together?",
     "researcher": "Compton closes the first paper on the \"difficult question\" of the relation between interference and the quantum theory: the quantum with momentum is measured by diffraction on a crystal, a wave effect. The unshifted line, which in November he calls \"puzzling\", remains to be understood. And until 1925 the proposal of Bohr, Kramers and Slater stands: does conservation hold in the single collision or only on average?"
   },
