@@ -1,0 +1,24 @@
+#notebook-panel .notebook-formula.filled {
+  padding: 12px 12px 8px;
+  border: 1px solid var(--line);
+}
+
+#notebook-panel .notebook-card h3 {
+  font-family: var(--font-mono);
+}
+
+#notebook-panel .notebook-card dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+}
+
+#notebook-panel .notebook-card dt {
+  font-family: var(--font-mono);
+}
+
+#notebook-panel .notebook-card p,
+#notebook-panel .notebook-card dd,
+#notebook-panel .notebook-card dt {
+  overflow-wrap: anywhere;
+}
