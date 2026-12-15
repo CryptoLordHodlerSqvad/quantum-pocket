@@ -1,0 +1,1286 @@
+{
+  "review": {
+    "reviewer": "physics reviewer",
+    "verdict": "approved",
+    "date": "2026-12-09",
+    "scope": "hydrogen; the file grows issue by issue: each engine issue adds its own values (Compton shifts, Rubens-Kurlbaum ratios, CHSH 2*sqrt(2) and the rest) with the physics reviewer's verdict on that diff",
+    "scope_radiation": "radiation (#13, black body): values approved by the physics reviewer on 2026-12-09 (recomputed by hand to 1e-8; wording of the Wien and reference sources corrected)",
+    "scope_photoelectric_compton": "photoelectric and Compton (#129): values approved by the physics reviewer on 2026-12-12 (recomputed by hand; constants checked on NIST CODATA 2022; sources read on Einstein 1905 scan, Compton 1923 scan, Lawrence & Beams abstract; wording of the Einstein, Compton and threshold sources corrected)",
+    "scope_scattering_bohr": "scattering and Bohr (#14, chapters 3 and 4): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; sources read on Rutherford 1911 pp. 671-683 and Bohr 1913 pp. 2-5 scans)",
+    "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)",
+    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only); chsh_offset (chapter 10 explore, #57) recomputed by the lead acting as physics reviewer on 2026-12-13 in closed form and on the engine",
+    "scope_interferometer": "interferometer (#325, chapter 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; Grangier-Roger-Aspect 1986 scan and Schwindt-Kwiat-Englert arXiv quant-ph/9908072 preprint read in full on 2026-12-12, journal pages of SKE not seen; Englert 1996 abstract only; this review checked them through the reviewer's source cards, not a new reading; Poisson alpha = 1 derived, not cited; GRA pages and wording of the duality and alpha sources corrected; code review of PR #328 on 2026-12-12: interferometer.js, anticorrelation.js and their tests read against these values, no new source read)",
+    "scope_chapter11_run": "chapter 11 (#58): likelihood L = (1 + D)/2 and the visibility read from the counts of 1920 heralded photons recomputed on 2026-12-13 by the lead acting as physics reviewer (L in closed form and on the engine at 0, 30, 45, 60, 90 deg; the least-squares visibility and its standard error over seeds 1-20000 on the engine: mean 0.7069, spread 0.0254 against 0.0255 predicted); Tonomura et al. 1989 fig. 5 caption and p. 120 read on the scan, Englert 1996 abstract only",
+    "scope_classical_rest": "Stern-Gerlach band, cloud chamber and range in air (#298, chapters 5 and 9): values and code approved on 2026-12-12 by the lead acting as physics reviewer (every value recomputed at 60 digits from CODATA 2022 by another route; Millikan 1916 p. 385 read on the Caltech scan; Anderson 1933 pp. 491-493 and Friedrich & Herschbach 2003 pp. 54 and 56 read; PSTAR dry air fetched from NIST on 2026-12-12, the 13 table rows and 6 off-grid points match; one speed for the band by decision)",
+    "scope_chapter5_bench": "Stern-Gerlach bench (#48, chapter 5): the unpolarised beam on the qubit engine approved on 2026-12-13 by the lead acting as physics reviewer (P(up) = cos^2(theta/2) = (1 + cos theta)/2 for a moment at polar angle theta, recomputed in closed form and on the engine at cos theta = -1, -0.5, 0, 0.5, 1; its average over cos theta uniform in [-1, 1] is 1/2 by integration; trace separations 0.14562 and 0.21513 mm recomputed as 2 * (1/2) (mu_B G / m) (L / v)^2)",
+    "scope_compton_unshifted": "Compton unshifted line (#49, chapter 6): model and values set on 2026-12-13 by the lead acting as physics reviewer (the reviewer left on 2026-12-12); values recomputed in a second script, not read on a table; the model is a game choice, declared approximate in data/chapters/ch06.json"
+  },
+  "constants": {
+    "rydberg_energy": {
+      "value": 13.60569312299,
+      "unit": "eV",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "CODATA 2022 (NIST, physics.nist.gov/cuu/Constants): Rydberg constant times hc in eV"
+    },
+    "rydberg_constant": {
+      "value": 10973731.568157,
+      "unit": "1/m",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "CODATA 2022 (NIST): Rydberg constant R_inf"
+    },
+    "bohr_radius": {
+      "value": 52.9177210544,
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "CODATA 2022 (NIST): Bohr radius a0"
+    },
+    "proton_electron_mass_ratio": {
+      "value": 1836.152673426,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "CODATA 2022 (NIST): proton-electron mass ratio"
+    },
+    "elementary_charge": {
+      "value": 1.602176634e-19,
+      "unit": "C",
+      "tolerance": {
+        "relative": 1e-15
+      },
+      "source": "SI 2019, exact (CODATA 2022, NIST)"
+    },
+    "electron_mass": {
+      "value": 9.1093837139e-31,
+      "unit": "kg",
+      "tolerance": {
+        "relative": 1e-10
+      },
+      "source": "CODATA 2022 (NIST, physics.nist.gov/cuu/Constants), relative uncertainty 3.1e-10"
+    },
+    "compton_wavelength": {
+      "value": 2.42631023538e-12,
+      "unit": "m",
+      "tolerance": {
+        "relative": 1e-10
+      },
+      "source": "CODATA 2022 (NIST): electron Compton wavelength h / (m_e c); the engine computes it from h, m_e and c"
+    },
+    "fine_structure": {
+      "value": 0.0072973525643,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "CODATA 2022 (NIST): fine-structure constant alpha = 7.2973525643(11)e-3"
+    }
+  },
+  "hydrogen": {
+    "ground_energy_infinite_mass": {
+      "value": -13.60569312299,
+      "unit": "eV",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "E_n = -R_inf hc Z^2 / n^2 with n = 1, Z = 1 (Bohr 1913; Schroedinger, Ann. Phys. 79, 361, 1926)"
+    },
+    "ground_energy_reduced_mass": {
+      "value": -13.598287264283,
+      "unit": "eV",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "E_1 times mu/m_e = 1 / (1 + m_e/m_p), CODATA 2022 mass ratio",
+      "note": "Bohr-Schroedinger model with reduced mass. The measured ionization energy of hydrogen (NIST ASD, about 13.598434 eV) differs by relativistic and QED effects the model leaves out: this value is the model's, not the measurement's, and must not be corrected to the measured one."
+    },
+    "energy_scaling": {
+      "cases": [
+        {
+          "Z": 1,
+          "n": 2,
+          "value": -3.401423280748
+        },
+        {
+          "Z": 2,
+          "n": 1,
+          "value": -54.42277249196
+        },
+        {
+          "Z": 3,
+          "n": 3,
+          "value": -13.60569312299
+        }
+      ],
+      "unit": "eV",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "E_n = -R_inf hc Z^2 / n^2, infinite nuclear mass"
+    },
+    "radial_nodes": {
+      "cases": [
+        {
+          "n": 1,
+          "l": 0,
+          "value": 0
+        },
+        {
+          "n": 2,
+          "l": 0,
+          "value": 1
+        },
+        {
+          "n": 2,
+          "l": 1,
+          "value": 0
+        },
+        {
+          "n": 3,
+          "l": 0,
+          "value": 2
+        },
+        {
+          "n": 3,
+          "l": 1,
+          "value": 1
+        },
+        {
+          "n": 4,
+          "l": 1,
+          "value": 2
+        },
+        {
+          "n": 5,
+          "l": 2,
+          "value": 2
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "exact": true
+      },
+      "source": "n - l - 1 zeros of the associated Laguerre polynomial L^(2l+1)_(n-l-1) for r > 0 (e.g. Griffiths, Introduction to Quantum Mechanics, 2nd ed., sec. 4.2)"
+    },
+    "node_2s_infinite_mass": {
+      "value": 105.8354421088,
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "R_20 is proportional to (2 - r/a0): the node is at r = 2 a0"
+    },
+    "node_2s_reduced_mass": {
+      "value": 105.8931,
+      "unit": "pm",
+      "tolerance": {
+        "absolute": 0.0001
+      },
+      "source": "r = 2 a0 m_e/mu = 2 a0 (1 + m_e/m_p), CODATA 2022"
+    },
+    "mean_radius_infinite_mass": {
+      "cases": [
+        {
+          "n": 1,
+          "l": 0,
+          "value": 79.3765815816
+        },
+        {
+          "n": 2,
+          "l": 0,
+          "value": 317.5063263264
+        },
+        {
+          "n": 2,
+          "l": 1,
+          "value": 264.588605272
+        },
+        {
+          "n": 3,
+          "l": 2,
+          "value": 555.6360710712
+        }
+      ],
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "<r>_nl = (a0/2) [3 n^2 - l (l + 1)], so <r>_1s = 1.5 a0 (Bethe and Salpeter, Quantum Mechanics of One- and Two-Electron Atoms, 1957, eq. 3.25)"
+    },
+    "most_probable_radius_1s": {
+      "value": 52.9177210544,
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "maximum of r^2 |R_10|^2 = (4/a0^3) r^2 exp(-2r/a0) at r = a0"
+    },
+    "ground_probability_beyond_a0": {
+      "value": 0.676676416183,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "integral from a0 to infinity of (4/a0^3) r^2 exp(-2r/a0) dr = 5 exp(-2)"
+    },
+    "ground_probability_beyond_53pm_reduced_mass": {
+      "value": 0.6761298351506,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "P(r > R) = exp(-2x)(1 + 2x + 2x^2) for 1s, x = R/a_mu with R = 53 pm and a_mu = a0 (1 + m_e/m_p) = 52.94654 pm (CODATA 2022 a0 and m_p/m_e): 100 position measurements give 67.6 beyond 53 pm on average, 68 rounded (chapter 8 prediction)"
+    },
+    "inside_node_2s": {
+      "value": 0.05265301734371,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "integral from 0 to 2a of r^2 R_20(r)^2 dr = 1 - 7 exp(-2): the fraction of 2s position measurements inside the empty shell (chapter 8)"
+    },
+    "balmer_vacuum_reduced_mass": {
+      "cases": [
+        {
+          "n": 3,
+          "value": 656.4696
+        },
+        {
+          "n": 4,
+          "value": 486.2738
+        },
+        {
+          "n": 5,
+          "value": 434.173
+        },
+        {
+          "n": 6,
+          "value": 410.2935
+        },
+        {
+          "n": 7,
+          "value": 397.1236
+        }
+      ],
+      "unit": "nm",
+      "tolerance": {
+        "absolute": 0.0001
+      },
+      "source": "1/lambda = R_H (1/4 - 1/n^2), R_H = R_inf / (1 + m_e/m_p), CODATA 2022; vacuum wavelengths, no fine structure. Measured (NIST ASD, H I, air): 656.28, 486.13, 434.05, 410.17, 397.01 nm"
+    },
+    "balmer_limit_vacuum_reduced_mass": {
+      "value": 364.7053,
+      "unit": "nm",
+      "tolerance": {
+        "absolute": 0.0001
+      },
+      "source": "lambda = 4 / R_H, R_H = 10967758.340 1/m (R_inf / (1 + m_e/m_p), CODATA 2022), vacuum"
+    },
+    "positronium_ground_energy": {
+      "value": -6.802846561495,
+      "unit": "eV",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "E_1 = -R_inf hc mu with mu = 1/2 (electron and positron of equal mass), Bohr model without relativistic and QED terms"
+    },
+    "length_scaling": {
+      "cases": [
+        {
+          "Z": 2,
+          "value": 26.4588605272
+        },
+        {
+          "Z": 3,
+          "value": 17.6392403515
+        }
+      ],
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-11
+      },
+      "source": "length unit a0 / Z for a hydrogen-like ion of charge Z (He+, Li2+), infinite nuclear mass, CODATA 2022 a0"
+    },
+    "radial_normalization": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-10
+      },
+      "source": "integral from 0 to infinity of R_nl(r)^2 r^2 dr = 1; tolerance for composite Simpson with step 0.0005"
+    }
+  },
+  "harmonics": {
+    "normalization": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-06
+      },
+      "source": "integral of Y_lm^2 over the sphere = 1; tolerance for Simpson on 400 cos(theta) intervals x midpoints on 800 phi cells"
+    },
+    "orthogonality": {
+      "value": 0,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-06
+      },
+      "source": "integral of Y_lm Y_lm' over the sphere = 0 for m != m'; same grid"
+    },
+    "unsold_sum": {
+      "cases": [
+        {
+          "l": 1,
+          "value": 0.238732414637843
+        },
+        {
+          "l": 2,
+          "value": 0.397887357729738
+        },
+        {
+          "l": 3,
+          "value": 0.557042300821634
+        },
+        {
+          "l": 4,
+          "value": 0.716197243913529
+        }
+      ],
+      "unit": "1/sr",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Unsold's theorem: sum over m of Y_lm^2 = (2l + 1)/(4 pi) in every direction (Unsold, Ann. Phys. 82, 355, 1927)"
+    }
+  },
+  "special_functions": {
+    "closed_forms": {
+      "value": 0,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "difference between the recurrences and the closed forms of L_1, L_2 and P_1^1, P_2^1, P_2^2, P_3^0, P_3^3 (Abramowitz and Stegun, 22.3.9 and 8.6), with Condon-Shortley phase"
+    }
+  },
+  "thresholds": {
+    "min_p_value": {
+      "value": 0.001,
+      "unit": "1",
+      "source": "goodness-of-fit tests (KS) of a sampler fail below this p-value: one false alarm in a thousand runs per test with fixed seeds"
+    },
+    "sigma_limit": {
+      "value": 4,
+      "unit": "sigma",
+      "source": "a sampled statistic must lie within this many standard deviations of the expected value"
+    }
+  },
+  "qubit": {
+    "malus_three_polarizers": {
+      "value": 0.25,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "light polarized at 0° through polarizers at 0°, 45°, 90°: cos²(0°)·cos²(45°)·cos²(45°) = 1/4 (Malus' law, 1809; photon by photon it is the Born probability)"
+    },
+    "malus_crossed": {
+      "value": 0,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "light polarized at 0° through a polarizer at 90°: cos²(90°) = 0"
+    },
+    "stern_gerlach_x_after_z": {
+      "value": 0.5,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "spin prepared +x, measured along z, then along x: P(-x) = 1/2, the first x result is not remembered (Feynman Lectures III, ch. 5; Sakurai, Modern Quantum Mechanics, sec. 1.1)"
+    },
+    "ghz_three_qubits": {
+      "value": 0.5,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "H on qubit 0, CNOT 0→1, CNOT 1→2 from |000⟩: (|000⟩ + |111⟩)/√2, P(000) = P(111) = 1/2 (Greenberger, Horne, Zeilinger 1989; Nielsen and Chuang, ch. 1)"
+    }
+  },
+  "radiation": {
+    "planck_constant": {
+      "value": 6.62607015e-34,
+      "unit": "J s",
+      "tolerance": {
+        "relative": 1e-15
+      },
+      "source": "SI 2019, exact (CODATA 2022, NIST)"
+    },
+    "speed_of_light": {
+      "value": 299792458,
+      "unit": "m/s",
+      "tolerance": {
+        "exact": true
+      },
+      "source": "SI, exact (CODATA 2022, NIST)"
+    },
+    "boltzmann_constant": {
+      "value": 1.380649e-23,
+      "unit": "J/K",
+      "tolerance": {
+        "relative": 1e-15
+      },
+      "source": "SI 2019, exact (CODATA 2022, NIST)"
+    },
+    "wien_displacement": {
+      "value": 0.002897771955,
+      "unit": "m K",
+      "tolerance": {
+        "relative": 1e-06
+      },
+      "source": "CODATA 2022 (NIST): Wien wavelength displacement law constant b = hc/(k x), x = 4.965114231744276 the root of x = 5(1 - e^-x); the numerical maximum of Planck's u_lambda times T must match it"
+    },
+    "radiation_constant": {
+      "value": 7.56573325e-16,
+      "unit": "J m^-3 K^-4",
+      "tolerance": {
+        "relative": 1e-06
+      },
+      "source": "a = 8 pi^5 k^4 / (15 h^3 c^3) = 4 sigma / c (CODATA 2022 sigma = 5.670374419e-8 W m^-2 K^-4): the numerical integral of Planck's u_nu over all frequencies divided by T^4"
+    },
+    "rubens_kurlbaum_planck": {
+      "cases": [
+        {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
+          "temperature": 773.15,
+          "value": 0.4842736813011496
+        },
+        {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
+          "temperature": 1773.15,
+          "value": 1.5176714912630558
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335-348 (1901): residual rays of rock salt (wavelength 51.2e-6 m), reference at 20 C (293.15 K, the water-cooled diaphragm the thermopile compares with), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Planck u_nu = 8 pi h nu^3/c^3 / (e^(h nu/kT) - 1). Near the top of their range (1474 C) it grows almost like T: at 1500 C it predicts 1.52"
+    },
+    "rubens_kurlbaum_wien": {
+      "cases": [
+        {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
+          "temperature": 773.15,
+          "value": 0.7451049342322095
+        },
+        {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
+          "temperature": 1773.15,
+          "value": 1.1230530254073348
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335-348 (1901): residual rays of rock salt (wavelength 51.2e-6 m), reference at 20 C (293.15 K, the water-cooled diaphragm the thermopile compares with), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Wien's law A e^(-h nu/kT) with today's second radiation constant c2 = hc/k; only c2 matters in the ratio (1900 fits used a slightly different c2). Near the top of their range (1474 C) it saturates: at 1500 C it predicts 1.12, the decisive gap of October 1900"
+    },
+    "rubens_kurlbaum_rayleigh_jeans": {
+      "cases": [
+        {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
+          "temperature": 773.15,
+          "value": 0.4897959183673469
+        },
+        {
+          "wavelength": 5.12e-05,
+          "thermopile": 293.15,
+          "reference": 1273.15,
+          "temperature": 1773.15,
+          "value": 1.5102040816326532
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Rubens and Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941, and ApJ 14, 335-348 (1901): residual rays of rock salt (wavelength 51.2e-6 m), reference at 20 C (293.15 K, the water-cooled diaphragm the thermopile compares with), curves normalised at 1000 C (1273.15 K). Value = [u(T) - u(thermopile)] / [u(reference) - u(thermopile)] at that wavelength. Rayleigh-Jeans in Jeans' 1905 form u_nu = 8 pi nu^2 k T / c^3, the 1905 form (Rayleigh, Jeans), shown only as today's comparison"
+    },
+    "planck_over_rayleigh_jeans": {
+      "cases": [
+        {
+          "x": 0.001,
+          "value": 0.999500083333332
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Planck / Rayleigh-Jeans = x/(e^x - 1) with x = h nu / kT: Planck tends to Rayleigh-Jeans at low frequency"
+    },
+    "planck_over_wien": {
+      "cases": [
+        {
+          "x": 20,
+          "value": 1.0000000020611537
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Planck / Wien = 1/(1 - e^-x) with x = h nu / kT: Planck tends to Wien at high frequency"
+    }
+  },
+  "photoelectric": {
+    "planck_over_charge": {
+      "value": 4.135667696923859e-15,
+      "unit": "V s",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "h / e from the SI 2019 exact values (CODATA 2022): the slope of Millikan's line, stopping potential against frequency, Phys. Rev. 7, 355-388 (1916)"
+    },
+    "max_kinetic_energy": {
+      "cases": [
+        {
+          "frequency": 749481145000000.0,
+          "work_function": 2.28,
+          "value": 0.8196049608300071
+        },
+        {
+          "frequency": 1181680953882538.5,
+          "work_function": 2.28,
+          "value": 2.6070397490421864
+        }
+      ],
+      "unit": "eV",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Einstein, Ann. Phys. 17, 132-148 (1905), sec. 8 (pp. 145-147): kinetic energy of the electrons leaving with the largest normal velocity, written (R/N) beta nu - P, i.e. h nu - W in today's notation (Einstein uses neither h nor W); frequencies c/400 nm and c/253.7 nm, work function 2.28 eV as an input, not a material constant"
+    },
+    "threshold_frequency": {
+      "cases": [
+        {
+          "work_function": 2.28,
+          "value": 551301547195361.25
+        }
+      ],
+      "unit": "Hz",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "nu_0 = W / h: implied by Einstein's sec. 8 formula, Ann. Phys. 17, 132-148 (1905), where the kinetic energy (R/N) beta nu - P cannot be negative; Einstein states no threshold explicitly, but writes (p. 147) that the electron velocities do not depend on the intensity and only their number does"
+    },
+    "first_emission_probability": {
+      "cases": [
+        {
+          "rate": 10,
+          "window": 0.1,
+          "value": 0.6321205588285577
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Poisson emission at constant rate r: probability that the first electron leaves within the window t is 1 - e^(-r t), with no minimum delay (Lawrence & Beams, Phys. Rev. 32, 478-485 (1928), abstract: on a potassium hydride surface lit by flashes of 1e-8 s, emission begins in less than 3e-9 s)"
+    }
+  },
+  "compton": {
+    "shift": {
+      "cases": [
+        {
+          "angle": 45,
+          "value": 0.7106498146805664
+        },
+        {
+          "angle": 90,
+          "value": 2.4263102353803165
+        },
+        {
+          "angle": 135,
+          "value": 4.141970656080067
+        }
+      ],
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Compton, Phys. Rev. 21, 483-502 (1923), eq. 31: shift (h / m_e c)(1 - cos theta), written 0.0484 sin^2(theta/2) A; the X-ray spectra at 45, 90 and 135 degrees are in Compton, Phys. Rev. 22, 409-413 (1923) (angle in degrees)"
+    },
+    "molybdenum_ka_at_90": {
+      "cases": [
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "value": 73.22631023538031
+        }
+      ],
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Compton, Phys. Rev. 21, 483-502 (1923): molybdenum K alpha 0.708 A scattered by graphite at 90 degrees, analysed with calcite (fig. 4, pp. 494-495): he measured 0.730 A, a shift of 0.022 A against 0.024 A computed. 70.8 pm is the 1923 value on Siegbahn's scale; today Mo K alpha1 is about 70.93 pm"
+    },
+    "unshifted_fraction": {
+      "cases": [
+        {
+          "wavelength": 70.8,
+          "angle": 45,
+          "Z": 6,
+          "value": 0.33422138990173483
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "Z": 6,
+          "value": 0.1169325799940016
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 135,
+          "Z": 6,
+          "value": 0.0679660411158308
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 45,
+          "Z": 13,
+          "value": 0.6501209970317248
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "Z": 13,
+          "value": 0.3349176537001188
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 135,
+          "Z": 13,
+          "value": 0.21928463887252758
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 45,
+          "Z": 29,
+          "value": 0.8740238546792036
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "Z": 29,
+          "value": 0.6673523482257052
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 135,
+          "Z": 29,
+          "value": 0.5290738147673097
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 45,
+          "Z": 47,
+          "value": 0.9373356847983713
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "Z": 47,
+          "value": 0.8208388105021295
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 135,
+          "Z": 47,
+          "value": 0.7209312669942326
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 45,
+          "Z": 82,
+          "value": 0.9725824590064244
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 90,
+          "Z": 82,
+          "value": 0.9213795144884098
+        },
+        {
+          "wavelength": 70.8,
+          "angle": 135,
+          "Z": 82,
+          "value": 0.8704667326047472
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "Lead model for #49, today's physics, approximate (game choice): weight of the unshifted line = coherent part f^2 over f^2 + Z(1 - (f/Z)^2) (incoherent part of independent electrons sharing one form factor); Thomas-Fermi form factor f/Z = sum a_i b_i^2 / (b_i^2 + (q a)^2) with Moliere's screening fit a = (0.10, 0.55, 0.35), b = (6.0, 1.2, 0.3) (Moliere, Z. Naturforsch. 2a, 133 (1947), from memory, not read), a = 0.88534 a0 Z^(-1/3), q = 4 pi sin(theta/2) / lambda; angle in degrees, wavelength in pm, Z the atomic number (graphite 6, aluminium 13, copper 29, silver 47, lead 82). The statistical atom underestimates the unshifted line of light atoms; Clark & Duane, Proc. Natl. Acad. Sci. 9, 413 (1923) found the shifted line inappreciable with heavy radiators"
+    }
+  },
+  "scattering": {
+    "collision_diameter_gold": {
+      "value": 2.959729392531835e-12,
+      "unit": "cm",
+      "tolerance": {
+        "relative": 1e-06
+      },
+      "source": "Rutherford, Phil. Mag. 21, 669 (1911), pp. 671, 674: b = 2NeE/mu^2; alpha of RaC' 7.687 MeV on gold Z = 79, k e^2 = alpha hbar c (ch03 experiment)"
+    },
+    "fraction_beyond_90": {
+      "value": 8.534540777915732e-06,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-06
+      },
+      "source": "Rutherford 1911 p. 674 eq. (3), (pi/4) n t b^2 cot^2(phi/2); t 2.1e-5 cm from Geiger-Marsden, Phil. Mag. 25, 604 (1913), p. 622; n 5.907e22 cm^-3 from today's density of gold 19.32 g/cm^3: 1 alpha in about 117 000"
+    },
+    "thomson_log10_beyond_90": {
+      "value": -5106.380176246683,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Rutherford 1911 p. 679 p1 = exp(-phi^2/theta_t^2); theta_t = 0.83 deg = sqrt2 x Geiger 1 deg 40 min (p. 682) scaled by sqrt(t); base-10 logarithm at phi = 90 deg"
+    }
+  },
+  "bohr": {
+    "orbit_radius": {
+      "cases": [
+        {
+          "n": 1,
+          "value": 52.9177210544
+        },
+        {
+          "n": 2,
+          "value": 211.6708842176
+        },
+        {
+          "n": 3,
+          "value": 476.2594894896
+        }
+      ],
+      "unit": "pm",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Bohr, Phil. Mag. 26, 1 (1913), p. 5 eq. (3): 2a = tau^2 h^2/(2 pi^2 m e E), a_n = n^2 a_0 (infinite nuclear mass, mu = 1)"
+    },
+    "orbit_speed_n1": {
+      "value": 2187691.2621441,
+      "unit": "m/s",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Bohr 1913 p. 5 eq. (3): v = 2 pi a omega = 2 pi e E/(tau h) = alpha c for n = 1"
+    },
+    "spiral_fall_time": {
+      "value": 1.55617746266066e-11,
+      "unit": "s",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "Larmor, Phil. Mag. 44, 503 (1897), radiated power; circular orbit shrinking from a_0, tau = a_0^3/(4 r_e^2 c); modern estimate, not in Bohr 1913"
+    }
+  },
+  "waves": {
+    "debroglie_54V": {
+      "value": 1.668954345745935e-10,
+      "unit": "m",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "de Broglie, Ann. de Phys. 3, 22 (1925): lambda = h / sqrt(2 m e V), non-relativistic; h^2/(2 m e) = 150.412 A^2 V; Davisson & Germer, Phys. Rev. 30, 724 (1927)"
+    },
+    "crystal_peak": {
+      "cases": [
+        {
+          "voltage": 40,
+          "value": 64.4129416438876
+        },
+        {
+          "voltage": 54,
+          "value": 50.91921183779726
+        },
+        {
+          "voltage": 66,
+          "value": 44.59988556749515
+        }
+      ],
+      "unit": "deg",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "asin(lambda / d) with d = 2.15 A, Davisson & Germer, Phys. Rev. 30, 724 (1927); measured 60, 50 and 40 deg (p. 717, Table I p. 722)"
+    },
+    "first_order_threshold": {
+      "value": 32.53911624487811,
+      "unit": "V",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "lambda = d = 2.15 A: no first-order beam below, Davisson & Germer, Phys. Rev. 30, 724 (1927) (32.5 V)"
+    },
+    "angular_spread_54V": {
+      "cases": [
+        {
+          "sigmaNm": 0.2,
+          "value": 3.8047596695100347
+        },
+        {
+          "sigmaNm": 1,
+          "value": 0.7609519339020071
+        },
+        {
+          "sigmaNm": 5,
+          "value": 0.1521903867804014
+        }
+      ],
+      "unit": "deg",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "derived from the equality case of Kennard, Z. Phys. 44, 326 (1927): sigma_x the standard deviation of |psi|^2 at a Gaussian aperture, sigma_theta = sigma_p / p = lambda / (4 pi sigma_x) at 54 V"
+    },
+    "slit_first_minimum_1nm": {
+      "value": 9.607361853626813,
+      "unit": "deg",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "sharp-edged slit, sin theta = lambda / a with a = 1 nm at 54 V (ch07 explore, comparison only)"
+    },
+    "uncertainty_product": {
+      "value": 5.272859088230782e-35,
+      "unit": "J s",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "Kennard, Z. Phys. 44, 326 (1927): sigma_x sigma_p = hbar / 2 for the minimum-uncertainty Gaussian; hbar from CODATA 2022"
+    }
+  },
+  "bell": {
+    "chsh_ideal": {
+      "value": 2.8284271247461903,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "CHSH S = E(a,b) - E(a,b') + E(a',b) + E(a',b') at a = 0, a' = 45, b = 22.5, b' = 67.5 deg with E = cos 2(a - b): S = 2 sqrt 2, also the Tsirelson bound (Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969); Aspect, Grangier, Roger, PRL 49, 91 (1982), p. 91; Tsirelson, Lett. Math. Phys. 4, 93 (1980))"
+    },
+    "local_bound": {
+      "value": 2,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "every local theory gives |S| <= 2 (Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969)); in the engine a product state never exceeds it"
+    },
+    "correlation": {
+      "cases": [
+        {
+          "deltaDeg": 0,
+          "value": 1
+        },
+        {
+          "deltaDeg": 22.5,
+          "value": 0.7071067811865476
+        },
+        {
+          "deltaDeg": 45,
+          "value": 0
+        },
+        {
+          "deltaDeg": 67.5,
+          "value": -0.7071067811865476
+        },
+        {
+          "deltaDeg": 90,
+          "value": -1
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "pair state (|HH> + |VV>)/sqrt 2 of the calcium cascade, ideal polarizers at a and b, deltaDeg = a - b: E = P(++) + P(--) - P(+-) - P(-+) = cos 2(a - b) (Aspect, Grangier, Roger, PRL 49, 91 (1982), p. 91)"
+    },
+    "one_side_pass": {
+      "value": 0.5,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "each side alone passes half of the photons at every angle and whatever the other side does (no-signaling); measured 0.497 and 0.499 by Freedman and Clauser, PRL 28, 938 (1972), note 12"
+    },
+    "chsh_offset": {
+      "cases": [
+        {
+          "offsetDeg": 0,
+          "value": 2
+        },
+        {
+          "offsetDeg": 7.5,
+          "value": 2.449489742783178
+        },
+        {
+          "offsetDeg": 15,
+          "value": 2.732050807568877
+        },
+        {
+          "offsetDeg": 22.5,
+          "value": 2.8284271247461903
+        },
+        {
+          "offsetDeg": 45,
+          "value": 2
+        },
+        {
+          "offsetDeg": 67.5,
+          "value": 0
+        },
+        {
+          "offsetDeg": 90,
+          "value": -2
+        },
+        {
+          "offsetDeg": 112.5,
+          "value": -2.8284271247461903
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "CHSH S = E(a,b) - E(a,b') + E(a',b) + E(a',b') with E = cos 2(a - b) for the cascade pair, each side's second setting 45 deg after its first (a' = a + 45, b' = b + 45) and offsetDeg = b - a: S = 2 sqrt 2 sin(2 offset + 45 deg), the same for every a (chapter 10 explore; Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969); Aspect, Grangier, Roger, PRL 49, 91 (1982), p. 91). Recomputed in closed form and on the engine by the lead acting as physics reviewer, 13/12/2026"
+    }
+  },
+  "interferometer": {
+    "fringe": {
+      "cases": [
+        {
+          "markerDeg": 0,
+          "phaseDeg": 0,
+          "value": 1.0
+        },
+        {
+          "markerDeg": 0,
+          "phaseDeg": 90,
+          "value": 0.5
+        },
+        {
+          "markerDeg": 0,
+          "phaseDeg": 180,
+          "value": 0.0
+        },
+        {
+          "markerDeg": 45,
+          "phaseDeg": 0,
+          "value": 0.8535533905932737
+        },
+        {
+          "markerDeg": 45,
+          "phaseDeg": 90,
+          "value": 0.5
+        },
+        {
+          "markerDeg": 45,
+          "phaseDeg": 180,
+          "value": 0.1464466094067262
+        },
+        {
+          "markerDeg": 60,
+          "phaseDeg": 0,
+          "value": 0.75
+        },
+        {
+          "markerDeg": 90,
+          "phaseDeg": 0,
+          "value": 0.5
+        },
+        {
+          "markerDeg": 90,
+          "phaseDeg": 180,
+          "value": 0.49999999999999994
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "one photon in an ideal Mach-Zehnder (50/50 splitters), phase phaseDeg added in arm b, polarization in arm b turned by markerDeg: P(D1) = (1 + cos phi cos dphi)/2, which is (1 + V cos dphi)/2 with V = |cos phi| for phi in [0, 90]; beyond 90 the fringes shift by pi (derived for the game; marker as in Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999), where a half-wave plate at theta turns the polarization by phi = 2 theta, note 11)"
+    },
+    "visibility": {
+      "cases": [
+        {
+          "markerDeg": 0,
+          "value": 1.0
+        },
+        {
+          "markerDeg": 30,
+          "value": 0.8660254037844387
+        },
+        {
+          "markerDeg": 45,
+          "value": 0.7071067811865476
+        },
+        {
+          "markerDeg": 60,
+          "value": 0.5000000000000001
+        },
+        {
+          "markerDeg": 90,
+          "value": 6.123233995736766e-17
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "pure polarization marker at angle phi: V = |<chi_a|chi_b>| = |cos phi|; V = 0 at 90 deg (Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999)); ch11.json experiment.visibilityIdeal = 0.707 at phiDeg = 45"
+    },
+    "distinguishability": {
+      "cases": [
+        {
+          "markerDeg": 0,
+          "value": 0.0
+        },
+        {
+          "markerDeg": 30,
+          "value": 0.49999999999999994
+        },
+        {
+          "markerDeg": 45,
+          "value": 0.7071067811865475
+        },
+        {
+          "markerDeg": 60,
+          "value": 0.8660254037844386
+        },
+        {
+          "markerDeg": 90,
+          "value": 1.0
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "which-path distinguishability of a pure marker: D = sqrt(1 - |<chi_a|chi_b>|^2) = |sin phi| (Englert, Phys. Rev. Lett. 77, 2154 (1996); Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999))"
+    },
+    "duality_sum": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "V^2 + D^2 <= 1 (Englert, Phys. Rev. Lett. 77, 2154 (1996)), with equality for a pure marker (Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999), eq. 1); they measured the mean of V^2 + K^2 = 0.976 +- 0.017, with K = 2L - 1 from the likelihood L of guessing the path right and D the maximum of K"
+    },
+    "likelihood": {
+      "cases": [
+        {
+          "markerDeg": 0,
+          "value": 0.5
+        },
+        {
+          "markerDeg": 30,
+          "value": 0.75
+        },
+        {
+          "markerDeg": 45,
+          "value": 0.8535533905932737
+        },
+        {
+          "markerDeg": 60,
+          "value": 0.9330127018922193
+        },
+        {
+          "markerDeg": 90,
+          "value": 1
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "probability of guessing the path right with the best measurement of a pure marker: L = (1 + D)/2 = (1 + |sin phi|)/2, from K = 2L - 1 with D the maximum of K (Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285 (1999); Englert, Phys. Rev. Lett. 77, 2154 (1996)); ch11.json explore challenge three-in-four, guess 0.75 at phiDeg 30. Recomputed in closed form and on the engine by the lead acting as physics reviewer, 13/12/2026"
+    },
+    "classical_alpha_bound": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "alpha = P_c / (P_t P_r) for gated counts behind one beam splitter: every classical wave gives alpha >= 1 by the Cauchy-Schwarz inequality (Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), eqs. 5-7, p. 175)"
+    },
+    "poisson_alpha": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "attenuated laser light with Poisson photon number: the two outputs are independent Poisson variables, P_t = P_r = 1 - exp(-mu eta/2), P_c = P_t P_r and alpha = 1 at every mean mu and efficiency eta (standard coherent-state result, derived here; it sits on the classical bound alpha >= 1 of Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), eq. 7, p. 175)"
+    },
+    "single_photon_alpha": {
+      "value": 0,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "exactly one photon per gate: it is counted on one side only, P_c = 0 and alpha = 0 (Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), quantum prediction eq. 8, p. 176, in the limit of no second cascade inside the window); measured 0.18 +- 0.06, p. 177"
+    }
+  },
+  "stern_gerlach": {
+    "trace_separation": {
+      "cases": [
+        {
+          "speed": 660,
+          "value": 0.14561956297147405
+        },
+        {
+          "speed": 543,
+          "value": 0.21513344671467122
+        }
+      ],
+      "unit": "mm",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "Gerlach & Stern, Z. Phys. 9, 349 (1922), fig. 5; delta z = mu_B G L^2/(m v^2), deflection inside the 3.5 cm magnet; G 10 T/cm Friedrich & Herschbach, Phys. Today 56(12), 53 (2003) p. 56; 660 m/s Stern's 1920 speed for silver (Friedrich & Herschbach 2003 p. 54), 543 m/s = sqrt(3kT/m) at 1273 K; one speed, no Maxwell"
+    },
+    "band_density_660": {
+      "value": 6.86720918257318,
+      "unit": "1/mm",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "Stern, Z. Phys. 7, 249 (1921) p. 250: precession keeps the angle; isotropic moment mu_B gives cos theta uniform, deflection uniform in [-s/2, s/2], density 1/s; one speed (Maxwell speeds densest in the middle, not modelled); 1/s at 660 m/s"
+    },
+    "unpolarised_up": {
+      "value": 0.5,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "an atom leaving the oven with its moment at a random orientation (cos theta uniform in [-1, 1], as for the classical band) and measured along the field: up with probability cos^2(theta/2) = (1 + cos theta)/2, whose average is 1/2, so the unpolarised beam splits half and half into the two traces (Sakurai, Modern Quantum Mechanics, sec. 1.1; Gerlach & Stern, Z. Phys. 9, 349 (1922): two traces, no undeflected atoms)"
+    }
+  },
+  "cloud_chamber": {
+    "rest_energy_electron": {
+      "value": 0.51099895069,
+      "unit": "MeV",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "CODATA 2022 (NIST): m_e c^2 0.51099895069 MeV"
+    },
+    "rest_energy_proton": {
+      "value": 938.27208943,
+      "unit": "MeV",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "CODATA 2022 (NIST): m_p c^2 938.27208943 MeV"
+    },
+    "anderson": {
+      "cases": [
+        {
+          "h_rho": 210000,
+          "momentum": 62.95641618,
+          "electron_kinetic": 62.44749101021005,
+          "proton_kinetic": 2.1097607465999317
+        },
+        {
+          "h_rho": 75000,
+          "momentum": 22.48443435,
+          "electron_kinetic": 21.979241331863435,
+          "proton_kinetic": 0.26936601636293744
+        }
+      ],
+      "unit": "MeV/c, MeV",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "Anderson, Phys. Rev. 43, 491 (1933) fig. 1 p. 492: Hrho 2.1e5 and 7.5e4 G cm; p = Hrho/K, K = 1e12/c; T = sqrt(p^2+m^2) - m, CODATA 2022"
+    },
+    "radius": {
+      "momentum": 63,
+      "field": 15000,
+      "value": 14.009691998322385,
+      "unit": "cm",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "r[cm] = K p[MeV/c]/B[G]; 15 000 gauss, Anderson 1933 p. 491"
+    }
+  },
+  "range_air": {
+    "csda": {
+      "cases": [
+        {
+          "kinetic": 0.12,
+          "value": 0.0002119
+        },
+        {
+          "kinetic": 0.27,
+          "value": 0.000463
+        },
+        {
+          "kinetic": 0.45,
+          "value": 0.000883
+        },
+        {
+          "kinetic": 0.7,
+          "value": 0.001661
+        },
+        {
+          "kinetic": 1.5,
+          "value": 0.005479
+        },
+        {
+          "kinetic": 3,
+          "value": 0.01737
+        }
+      ],
+      "unit": "g/cm^2",
+      "tolerance": {
+        "relative": 0.02
+      },
+      "source": "NIST PSTAR (ICRU 49), Air, Dry (near sea level), CSDA g/cm^2, read 2026-12-12; off-grid points vs log-log interpolation"
+    },
+    "anderson_proton": {
+      "h_rho": 75000,
+      "value": 0.38330331427053677,
+      "unit": "cm",
+      "tolerance": {
+        "relative": 0.02
+      },
+      "source": "Anderson 1933 p. 491 note 1: about 5 mm in air S.T.P. from R ~ v^3; PSTAR CSDA at 0.2694 MeV 4.618e-4 g/cm^2 / 1.20479e-3 g/cm^3 (NIST dry air, about 20 C) = 0.383 cm; 0.357 cm at 0 C"
+    }
+  }
+}

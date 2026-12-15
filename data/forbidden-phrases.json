@@ -1,0 +1,148 @@
+{
+  "status": "signed list of forbidden metaphors; any change needs the physics reviewer's approval",
+  "reviewed_by": "Ymir (physics), 2026-12-09",
+  "concepts": [
+    {
+      "id": "measurement-as-disturbance",
+      "it": [
+        "la misura disturba",
+        "misurare disturba",
+        "disturbo della misura",
+        "l'osservazione disturba",
+        "la misura perturba"
+      ],
+      "en": [
+        "measurement disturbs",
+        "measuring disturbs",
+        "disturbance of the measurement",
+        "observation disturbs",
+        "measurement perturbs"
+      ]
+    },
+    {
+      "id": "conscious-observer",
+      "it": [
+        "osservatore cosciente",
+        "coscienza dell'osservatore",
+        "la coscienza fa collassare",
+        "sa di essere osservato",
+        "collassa quando lo guardi",
+        "collassa quando la guardi"
+      ],
+      "en": [
+        "conscious observer",
+        "consciousness of the observer",
+        "consciousness collapses",
+        "knows it is being watched",
+        "collapses when you look"
+      ]
+    },
+    {
+      "id": "wave-or-particle-at-will",
+      "it": [
+        "a volte onda e a volte particella",
+        "sceglie se essere onda",
+        "decide se essere onda",
+        "si comporta da onda o da particella a seconda",
+        "sia onda che particella"
+      ],
+      "en": [
+        "sometimes a wave and sometimes a particle",
+        "chooses to be a wave",
+        "decides to be a wave",
+        "behaves as a wave or a particle depending",
+        "both a wave and a particle",
+        "both wave and particle"
+      ]
+    },
+    {
+      "id": "spin-as-spinning-top",
+      "it": [
+        "come una trottola",
+        "gira su sé stess",
+        "ruota su sé stess",
+        "gira su se stess",
+        "ruota su se stess"
+      ],
+      "en": [
+        "spins on its axis",
+        "rotates on its axis",
+        "like a spinning top",
+        "spinning on its axis"
+      ]
+    },
+    {
+      "id": "entanglement-sends-information",
+      "it": [
+        "comunica istantaneamente",
+        "trasmette informazione",
+        "segnale istantaneo",
+        "più veloce della luce",
+        "influenza istantaneamente"
+      ],
+      "en": [
+        "communicates instantly",
+        "transmits information",
+        "instant signal",
+        "faster than light",
+        "instantly affects"
+      ]
+    },
+    {
+      "id": "superposition-as-ignorance",
+      "it": [
+        "in realtà è già in uno dei due",
+        "non sappiamo in quale stato si trova",
+        "è già in uno stato preciso"
+      ],
+      "en": [
+        "is actually already in one of the two",
+        "we just do not know which state it is in",
+        "is already in a definite state"
+      ]
+    },
+    {
+      "id": "electron-as-planet",
+      "it": [
+        "come un pianeta",
+        "sistema solare in miniatura",
+        "pianetino",
+        "piccolo pianeta"
+      ],
+      "en": [
+        "like a planet",
+        "miniature solar system",
+        "tiny planet",
+        "little planet"
+      ]
+    },
+    {
+      "id": "quantum-parallelism-myth",
+      "it": [
+        "prova tutte le soluzioni",
+        "tutte le risposte contemporaneamente",
+        "universi paralleli"
+      ],
+      "en": [
+        "tries all solutions",
+        "all answers at once",
+        "parallel universes"
+      ]
+    },
+    {
+      "id": "superposition-as-both",
+      "it": [
+        "sia zero che uno",
+        "due stati contemporaneamente",
+        "due stati allo stesso tempo",
+        "in entrambi gli stati"
+      ],
+      "en": [
+        "both zero and one",
+        "in both states",
+        "two states at once",
+        "two states at the same time"
+      ]
+    }
+  ]
+}

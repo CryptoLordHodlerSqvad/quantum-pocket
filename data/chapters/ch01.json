@@ -1,0 +1,392 @@
+{
+  "id": "ch01",
+  "year": 1900,
+  "engine": "radiation",
+  "title": {
+    "key": "ch01.title",
+    "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens & Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941",
+    "grade": "documented"
+  },
+  "intro": {
+    "key": "ch01.intro",
+    "source": "Kirchhoff, Ann. Phys. Chem. 109, 275-301 (1860); Lummer & Kurlbaum, Verh. Phys. Ges. Berlin 17, 106 (1898); Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+    "grade": "documented",
+    "view": "then",
+    "note": "doi:10.1002/andp.18601850205"
+  },
+  "problem": {
+    "key": "ch01.problem",
+    "source": "Rubens & Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941; Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+    "grade": "documented",
+    "view": "then"
+  },
+  "instruments": [
+    {
+      "id": "cavity",
+      "slot": "source",
+      "key": "ch01.instrument.cavity",
+      "right": true,
+      "source": "Lummer & Kurlbaum, Verh. Phys. Ges. Berlin 17, 106 (1898); Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented"
+    },
+    {
+      "id": "thermopile",
+      "slot": "detector",
+      "key": "ch01.instrument.thermopile",
+      "right": true,
+      "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented",
+      "note": "residual rays of rock salt, thermopile and galvanometer"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "wien",
+      "key": "ch01.hypothesis.wien",
+      "person": "Wilhelm Wien",
+      "year": 1896,
+      "formula": "wien",
+      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896)",
+      "grade": "documented",
+      "view": "then"
+    },
+    {
+      "id": "planck",
+      "key": "ch01.hypothesis.planck",
+      "params": {
+        "day": 19
+      },
+      "person": "Max Planck",
+      "year": 1900,
+      "formula": "planck",
+      "source": "Planck, Verh. DPG 2, 202-204 (1900)",
+      "grade": "documented",
+      "view": "then"
+    },
+    {
+      "id": "rayleighJeans",
+      "key": "ch01.hypothesis.rayleighJeans",
+      "person": "Rayleigh, Jeans",
+      "year": 1905,
+      "formula": "rayleighJeans",
+      "source": "Rayleigh, Phil. Mag. 49, 539-540 (1900); Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132-148 (1905); Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
+      "grade": "documented",
+      "view": "today",
+      "note": "Einstein sec. 1"
+    }
+  ],
+  "prediction": {
+    "choices": [
+      {
+        "id": "line",
+        "key": "ch01.choice.line",
+        "hypothesis": "planck"
+      },
+      {
+        "id": "flat",
+        "key": "ch01.choice.flat",
+        "hypothesis": "wien"
+      },
+      {
+        "id": "unknown",
+        "key": "ch01.choice.unknown",
+        "hypothesis": null
+      }
+    ],
+    "axis": {
+      "key": "ch01.predict.axis",
+      "temperature": 1673.15,
+      "min": 0,
+      "max": 1.7,
+      "start": 1,
+      "steps": {
+        "enthusiast": 0.1,
+        "researcher": 0.05
+      },
+      "source": "Rubens and Kurlbaum, ApJ 14, 335 (1901): curves normalised at 1000 C; 1400 C is a measured temperature. Engine: Wien 1.104, Planck 1.414 (Ymir, 11/12/2026)"
+    }
+  },
+  "experiment": {
+    "wavelength": 5.12e-05,
+    "thermopile": 293.15,
+    "reference": 1273.15,
+    "temperatures": [
+      473.15,
+      673.15,
+      873.15,
+      1073.15,
+      1273.15,
+      1473.15,
+      1673.15,
+      1747.15
+    ],
+    "noise": 0.02,
+    "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+    "grade": "documented",
+    "note": "rock salt residual rays at 51.2 um, black body from -188 C to 1474 C, reference at 20 C, curves normalised at 1000 C. The noise (2% of the 1000 C signal) is a game choice: in their Table II the gap between observed and Planck reaches about 3.2 in 132"
+  },
+  "anecdotes": [
+    {
+      "id": "beckmann",
+      "key": "ch01.anecdote.beckmann",
+      "params": {
+        "tmax": 600
+      },
+      "source": "Rubens & Kurlbaum, ApJ 14, 338-339 (1901)",
+      "grade": "documented",
+      "at": "read"
+    },
+    {
+      "id": "rock-salt-plate",
+      "key": "ch01.anecdote.rockSaltPlate",
+      "params": {
+        "temperature": 1474,
+        "impurity": 8,
+        "transmitted": 90,
+        "wavelength": 51.2
+      },
+      "source": "Rubens & Kurlbaum, ApJ 14, 341 (1901)",
+      "grade": "documented",
+      "at": "bench"
+    },
+    {
+      "id": "infinity",
+      "key": "ch01.anecdote.infinity",
+      "params": {
+        "temperature": 1474,
+        "deflection": 194,
+        "reference": 1000
+      },
+      "source": "Rubens & Kurlbaum, ApJ 14, 347-348 (1901)",
+      "grade": "documented",
+      "note": "ordinates very nearly mm of deflection, p. 345 n. 2",
+      "at": "verdict",
+      "hypothesis": "wien"
+    },
+    {
+      "id": "wien-necessary",
+      "key": "ch01.anecdote.wienNecessary",
+      "params": {
+        "day": 19
+      },
+      "source": "Planck, Verh. DPG 2, 202 (1900); Rubens & Kurlbaum, ApJ 14, 335 (1901)",
+      "grade": "documented",
+      "translation": true,
+      "note": "second sentence, Kangro 1972 p. 35",
+      "at": "verdict",
+      "hypothesis": "wien"
+    },
+    {
+      "id": "same-session",
+      "key": "ch01.anecdote.sameSession",
+      "params": {
+        "day": 19
+      },
+      "source": "Planck, Verh. DPG 2, 202 (1900)",
+      "grade": "documented",
+      "note": "first sentence of the paper, Kangro 1972 p. 35",
+      "at": "verdict",
+      "hypothesis": "planck"
+    },
+    {
+      "id": "rubens-visit",
+      "key": "ch01.anecdote.rubensVisit",
+      "params": {
+        "day": 7
+      },
+      "source": "Hettner, Naturwiss. 10, 1036 (1922), in Kangro 1972, pp. 46-47",
+      "grade": "told",
+      "at": "explore"
+    },
+    {
+      "id": "electron-charge",
+      "key": "ch01.anecdote.electronCharge",
+      "params": {
+        "planck": 2,
+        "thomson": 35,
+        "richarz": 73
+      },
+      "source": "Planck, Verh. DPG 2, 237-245 (1900), Kangro 1972 pp. 44-45; J. J. Thomson, Phil. Mag. 46, 528 (1898); M. Klein, Physics Today 19(11), 28 (1966)",
+      "grade": "documented",
+      "note": "e = 4.69e-10 esu against 4.803e-10 today (-2.4%); Thomson 6.5e-10 (+35%), Richarz 1.29e-10 (-73%)",
+      "at": "history"
+    },
+    {
+      "id": "despair",
+      "key": "ch01.anecdote.despair",
+      "source": "Planck → R. W. Wood (1931), in M. Klein, Physics Today 19(11), 27 (1966)",
+      "grade": "documented",
+      "translation": true,
+      "at": "history",
+      "note": "letter of 7 October 1931, AIP; Klein note 28"
+    }
+  ],
+  "history": [
+    {
+      "id": "formula",
+      "key": "ch01.history.formula",
+      "params": {
+        "day": 19
+      },
+      "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens & Kurlbaum, Sitzungsber. Preuss. Akad. Wiss. Berlin 1900, 929-941; Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented",
+      "view": "then",
+      "note": "pp. 346-348"
+    },
+    {
+      "id": "elements",
+      "key": "ch01.history.elements",
+      "params": {
+        "day": 14
+      },
+      "source": "Planck, Verh. DPG 2, 237-245 (1900); Einstein, Ann. Phys. 17, 132-148 (1905)",
+      "grade": "documented",
+      "view": "then"
+    },
+    {
+      "id": "catastrophe",
+      "key": "ch01.history.catastrophe",
+      "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132-148 (1905); Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
+      "grade": "documented",
+      "view": "today",
+      "note": "Einstein sec. 1"
+    }
+  ],
+  "explore": {
+    "start": 1500,
+    "min": 1000,
+    "max": 6000,
+    "steps": {
+      "explorer": 100,
+      "enthusiast": 50,
+      "researcher": 10
+    },
+    "reference": 1000,
+    "params": {
+      "xPeak": 4.965,
+      "freqRatio": 1.76,
+      "whitePoint": "D65"
+    },
+    "challenges": [
+      {
+        "id": "micron",
+        "key": "ch01.challenge.micron",
+        "type": "peakBelow",
+        "wavelength": 1e-06,
+        "source": "CODATA 2022, Wien displacement constant b",
+        "grade": "documented",
+        "note": "b = 2897.771955 um K: T >= 2900 K puts the peak below 1 um"
+      },
+      {
+        "id": "visible",
+        "key": "ch01.challenge.visible",
+        "type": "peakBelow",
+        "wavelength": 7e-07,
+        "source": "data/physics/light.json",
+        "grade": "documented",
+        "note": "game convention 400-700 nm; b / 700 nm = 4139.7 K"
+      },
+      {
+        "id": "sun",
+        "key": "ch01.challenge.sun",
+        "type": "near",
+        "temperature": 5772,
+        "within": 100,
+        "source": "IAU 2015 Resolution B3; Prsa et al., AJ 152, 41 (2016)",
+        "grade": "documented",
+        "note": "nominal solar effective temperature 5772 K"
+      }
+    ],
+    "marks": [
+      {
+        "id": "candle",
+        "key": "ch01.explore.mark.candle",
+        "temperature": 1900,
+        "source": "Forsythe, JOSA 16, 307-328 (1928), Table 5",
+        "grade": "documented",
+        "note": "colour temperature, not true temperature: candles 1875-1930 K, Hefner lamp 1880 K; approximate"
+      },
+      {
+        "id": "bulb",
+        "key": "ch01.explore.mark.bulb",
+        "temperature": 2800,
+        "source": "Forsythe, JOSA 16, 307-328 (1928), Table 4; CIE standard illuminant A (ISO/CIE 11664-2)",
+        "grade": "documented",
+        "note": "60-100 W tungsten filament 2695-2755 K true temperature; illuminant A about 2856 K; approximate"
+      },
+      {
+        "id": "sun",
+        "key": "ch01.explore.mark.sun",
+        "temperature": 5772,
+        "challenge": "sun",
+        "source": "IAU 2015 Resolution B3; Prsa et al., AJ 152, 41 (2016)",
+        "grade": "documented",
+        "note": "nominal effective temperature (from luminosity), not a colour temperature; shown after the sun challenge"
+      }
+    ],
+    "measured": {
+      "tmax": 1747,
+      "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented",
+      "note": "highest temperature measured: 1474 °C + 273.15 = 1747 K"
+    }
+  },
+  "then": [
+    {
+      "id": "wien",
+      "key": "ch01.then.wien",
+      "hypothesis": "wien",
+      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896); Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented",
+      "note": "Table II and pp. 347-348"
+    },
+    {
+      "id": "planck",
+      "key": "ch01.then.planck",
+      "hypothesis": "planck",
+      "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+      "grade": "documented",
+      "note": "Table II and p. 337"
+    }
+  ],
+  "openProblem": {
+    "key": "ch01.openProblem",
+    "params": {
+      "day": 14
+    },
+    "source": "Planck, Verh. DPG 2, 237-245 (1900); Einstein, Ann. Phys. 17, 132-148 (1905); Einstein → Habicht, 1905, Collected Papers 5, 27; Kuhn, Black-Body Theory and the Quantum Discontinuity (1978)",
+    "grade": "documented",
+    "translation": true,
+    "view": "then",
+    "note": "Planck read in the English translation by ter Haar, pp. 38-43; Einstein doi:10.1002/andp.19053220607, introduction and sections 4, 7, 8, 9; Habicht letter May 1905, doc. 27; historiography M. Klein (from 1962) and Kuhn"
+  },
+  "nextQuestion": {
+    "key": "ch01.nextQuestion",
+    "source": "Einstein, Ann. Phys. 17, 132-148 (1905); Lenard, Ann. Phys. 8, 149-198 (1902)",
+    "grade": "documented",
+    "note": "Einstein section 8"
+  },
+  "formulas": [
+    {
+      "id": "planck",
+      "text": "E = Cλ⁻⁵ / (e^(c/λT) − 1)",
+      "source": "Planck, Verh. DPG 2, 202-204 (1900)",
+      "grade": "documented",
+      "note": "as Planck wrote it on 19 October: wavelength λ, two empirical constants C and c; h and k appear on 14 December (Verh. DPG 2, 237)"
+    },
+    {
+      "id": "wien",
+      "text": "E = Cλ⁻⁵ · e^(−c/λT)",
+      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896)",
+      "grade": "documented",
+      "note": "Wien wrote φ_λ = (C/λ⁵) e^(−c/λϑ) (p. 667); here in Planck's symbols"
+    },
+    {
+      "id": "rayleighJeans",
+      "text": "u(λ, T) = 8πkT/λ⁴",
+      "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Nature 72, 101-102 (1905); Jeans, Phil. Mag. 10, 91-98 (1905)",
+      "grade": "documented",
+      "note": "Rayleigh's coefficient corrected by Jeans in Nature 72, 101-102 (to verify on the original); today's notation, per unit wavelength"
+    }
+  ]
+}

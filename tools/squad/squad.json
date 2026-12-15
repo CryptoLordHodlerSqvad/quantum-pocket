@@ -1,7 +1,7 @@
 {
   "project": "quantum-pocket: static phone web game on the history of quantum mechanics; ES modules without bundler, three.js 0.187.0 vendored in vendor/, import map with ./ paths; pure engines in src/engine (Node-testable), three.js in src/render, DOM in src/ui, workers in src/workers; tests with node:test and Playwright WebKit/Chromium phone profiles; Italian and English i18n with three depths; GitHub Pages from v1.0.",
   "commands": {
-    "check": "node --version"
+    "check": "bash scripts/check.sh --fast"
   },
   "write": [
     "src",

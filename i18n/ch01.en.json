@@ -1,0 +1,143 @@
+{
+  "ch01.title": "Berlin, 1900: the black body",
+  "ch01.intro": {
+    "explorer": "Heat a closed oven with a small hole: the light coming out of the hole depends only on the temperature, not on the material. It is the black body. In Berlin they measure it with unheard-of precision.",
+    "enthusiast": "Kirchhoff had shown it in 1860: the radiation of a closed hot cavity depends only on temperature and wavelength. Lummer and Kurlbaum had built an electrically heated cavity in 1898; in 1900 Rubens and Kurlbaum build two more and measure their light in the far infrared, at a fixed wavelength, while the temperature rises.",
+    "researcher": "For Kirchhoff (1860) the emission of a perfectly black body is a universal function of wavelength and temperature. In Berlin in 1900 it is measured with six black bodies, from liquid air to electric furnaces; the hottest is a ceramic tube wrapped in a platinum band. Rubens and Kurlbaum isolate a narrow band in the far infrared with the residual rays of rock salt, read it with a thermopile and a galvanometer, and follow how the signal grows between the temperature of liquid air and almost fifteen hundred degrees."
+  },
+  "ch01.problem": "How much light does an oven give if you heat it more?",
+  "ch01.instrument.cavity": "Electrically heated cavity",
+  "ch01.instrument.thermopile": "Residual rays and thermopile",
+  "ch01.hypothesis.wien": {
+    "explorer": "Wien: in the far infrared, as the oven heats up, the light grows ever more slowly, until it almost stops.",
+    "enthusiast": "Wien's law works very well where it had been measured, at short wavelengths. It predicts that at long wavelengths the signal grows more and more slowly with temperature, until it almost stops.",
+    "researcher": "Wien (1896): at each wavelength the intensity is a constant divided by the fifth power of the wavelength, times an exponential of minus a second constant over wavelength times temperature. Confirmed by Paschen and by Lummer and Pringsheim at short wavelengths; at long wavelengths and high temperatures the exponential tends to one and the signal saturates. As a formula: {formula}."
+  },
+  "ch01.hypothesis.planck": {
+    "explorer": "Planck: in the far infrared, as the oven heats up, the light grows almost in a straight line, without stopping.",
+    "enthusiast": "On {day} October Planck proposes a new formula, which gives Wien's law at short wavelengths. At long wavelengths it predicts instead that the signal grows almost in a straight line with the temperature.",
+    "researcher": "Planck replaces Wien's exponential with one over the exponential minus one, still with two constants: at short wavelengths he recovers Wien, at long wavelengths the intensity becomes proportional to the absolute temperature. On {day} October it is an interpolation formula; in December he derives it with energy elements hν, and the two constants become h and k, with a physical meaning: k links entropy and probability, h sets the size of the elements. As a formula: {formula}."
+  },
+  "ch01.hypothesis.rayleighJeans": {
+    "explorer": "As we would see it today: classical physics makes the light grow without limit at high frequencies.",
+    "enthusiast": "As we would see it today: counting the cavity's ways of vibrating with classical physics, the density grows as the square of the frequency without stopping. This form arrives in 1905, with Rayleigh and Jeans.",
+    "researcher": "As we would see it today: equipartition gives energy kT to every mode of the cavity, and per unit wavelength the density goes as the inverse fourth power of the wavelength. Rayleigh in 1900 had added an exponential factor; the divergent form arrives in 1905 (Rayleigh, Jeans and, by another route, Einstein), the name ultraviolet catastrophe is Ehrenfest's (1911). As a formula: {formula}."
+  },
+  "ch01.choice.line": "The points rise in a straight line",
+  "ch01.choice.flat": "The points rise and then flatten",
+  "ch01.choice.unknown": "I don't know",
+  "ch01.anecdote.sameSession": {
+    "explorer": "On {day} October 1900 Kurlbaum presents the measurements to the German Physical Society. In the same session Planck proposes his formula.",
+    "enthusiast": "On {day} October 1900 Kurlbaum presents the measurements to the German Physical Society. In the same session Planck proposes his formula.",
+    "researcher": "On {day} October 1900 Kurlbaum presents the measurements to the German Physical Society. In the same session Planck proposes his formula."
+  },
+  "ch01.anecdote.despair": {
+    "explorer": "In 1931, in a letter to Robert Wood, Planck calls his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\".",
+    "enthusiast": "In 1931, in a letter to Robert Wood, Planck calls his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\".",
+    "researcher": "In 1931, in a letter to Robert Wood, Planck calls his 1900 step \"an act of desperation\": a theoretical interpretation \"had to be found at any cost\"."
+  },
+  "ch01.history.formula": {
+    "explorer": "On {day} October 1900 Planck presents the formula. A few days later Rubens and Kurlbaum write that it describes their measurements at all temperatures; Wien's does not.",
+    "enthusiast": "On {day} October 1900 Planck presents the formula. A few days later, in their memoir for the Academy of Sciences, Rubens and Kurlbaum write that it describes their measurements at all temperatures, while Wien's, Thiesen's and Rayleigh's do not. A formula by Lummer and Jahnke also fits, but they prefer Planck's because it is simpler.",
+    "researcher": "On {day} October 1900 Planck presents the formula. A few days later, in their memoir for the Academy of Sciences, Rubens and Kurlbaum write that it describes their measurements at all temperatures, while Wien's, Thiesen's and Rayleigh's do not. A formula by Lummer and Jahnke also fits, but they prefer Planck's because it is simpler."
+  },
+  "ch01.history.elements": {
+    "explorer": "On {day} December 1900 Planck derives the formula by assuming that the energy of the oscillators is divided into elements. That light itself comes in quanta is Einstein's proposal, in 1905.",
+    "enthusiast": "On {day} December 1900 Planck derives the formula by assuming that the energy of the oscillators is divided into elements. That light itself comes in quanta is Einstein's proposal, in 1905.",
+    "researcher": "On {day} December 1900 Planck derives the formula by assuming that the energy of the oscillators is divided into elements. That light itself comes in quanta is Einstein's proposal, in 1905."
+  },
+  "ch01.history.catastrophe": {
+    "explorer": "The classical curve rising without limit arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name ultraviolet catastrophe was coined by Ehrenfest in 1911.",
+    "enthusiast": "The classical curve rising without limit arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name ultraviolet catastrophe was coined by Ehrenfest in 1911.",
+    "researcher": "The classical curve rising without limit arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name ultraviolet catastrophe was coined by Ehrenfest in 1911."
+  },
+  "ch01.hint.wien": {
+    "explorer": "Look at the hottest points: they keep rising, where Wien almost stops.",
+    "enthusiast": "Look at the hottest points: they keep rising almost in a straight line, where Wien's law flattens.",
+    "researcher": "At the hottest points the gap with Wien is far larger than the error bar: at long wavelengths the signal grows almost like the temperature."
+  },
+  "ch01.wonder": {
+    "explorer": "The points follow Planck's formula. To understand why it works, Planck will have to split the energy of the emitting matter into little pieces: the beginning of quantum physics.",
+    "enthusiast": "The points follow Planck's formula, even where Wien stops. To derive it from physical principles, in December Planck will have to divide the oscillators' energy into elements: the beginning of quantum physics.",
+    "researcher": "Within the error bar the points follow Planck's formula at every temperature. To derive it, on the fourteenth of December Planck counts the ways of sharing energy elements ε = hν, proportional to frequency, among the oscillators."
+  },
+  "ch01.anecdote.infinity": {
+    "explorer": "At {temperature} °C the galvanometer deflects by about {deflection} millimetres: the value Wien's law predicts only at infinite temperature.",
+    "enthusiast": "At {temperature} °C the galvanometer deflects by about {deflection} millimetres: the value Wien's law, calibrated on the {reference} °C measurement, would reach only at infinite temperature.",
+    "researcher": "At {temperature} °C the galvanometer deflects by about {deflection} millimetres: the value Wien's law, calibrated on the {reference} °C measurement, would reach only at infinite temperature."
+  },
+  "ch01.explore.explain": {
+    "explorer": "Heat the black body: the peak slides towards shorter wavelengths and the colour goes from red to white. Only on the graph does the peak keep the same height: the hotter, the more light it gives at every wavelength.",
+    "enthusiast": "The mark on the peak follows Wien's displacement law: peak wavelength times temperature is always {wienB}. The dashed curve is Wien's law: here it almost matches Planck's, because it fails only at long wavelengths. The curve leaving the graph is the classical one of Rayleigh and Jeans. All three curves are divided by Planck's peak, which grows as the fifth power of the temperature.",
+    "researcher": "The graph shows spectral energy density per unit wavelength, divided by Planck's peak, which grows as the fifth power of temperature; total energy grows as the fourth (Stefan-Boltzmann). The maximum falls where hc/λkT equals {xPeak}, hence λT equals {wienB}. Per unit frequency the same spectrum peaks at a wavelength {freqRatio} times longer: \"the peak in the visible\" depends on the variable chosen. Dashed: Wien's law (1896), read today as Planck's limit for large hc/λkT; the diverging one is Rayleigh-Jeans, from 1905. The colour is the chromaticity from the CIE 1964 ten-degree functions, in sRGB with {whitePoint} white, brightness excluded; that white is not exactly on the Planckian locus."
+  },
+  "ch01.challenge.micron": "Bring the peak below one micrometre.",
+  "ch01.challenge.visible": "Bring the curve's peak into visible light.",
+  "ch01.challenge.sun": "Make the black body as hot as the Sun's surface.",
+  "ch01.explore.mark.candle": "Candle flame",
+  "ch01.explore.mark.bulb": "Incandescent bulb",
+  "ch01.explore.mark.sun": "Sun's surface",
+  "ch01.explore.markNote": "Approximate references: none of these sources is a black body.",
+  "ch01.depthSample": {
+    "explorer": "The hotter a body, the more light it gives, and its colour goes from red to white.",
+    "enthusiast": "Heating a black body shifts the peak of its spectrum to shorter wavelengths: peak wavelength times temperature stays constant.",
+    "researcher": "By Planck's law the spectral density is proportional to the cube of the frequency divided by one less than the exponential of hν/kT."
+  },
+  "ch01.then.wien": "In 1900, followers of Wien expected the signal to level off.",
+  "ch01.then.planck": "In 1900, Planck's formula gave an almost straight-line rise.",
+  "ch01.nextQuestion": "What sets the energy of electrons freed by light: intensity or frequency?",
+  "ch01.openProblem": {
+    "explorer": "Planck split into small pieces the energy of the matter that emits, not that of light: for him light stays a continuous wave. In 1905 Einstein proposes that light too comes in quanta, portions absorbed only whole.",
+    "enthusiast": "In December Planck derives the formula by dividing into elements the energy of the oscillators, the matter that emits. Light stays the continuous wave of Maxwell's equations. In 1905 Einstein proposes that light too is made of quanta, with energy proportional to frequency, absorbed and emitted only whole. In a letter he calls the paper \"very revolutionary\". Among its applications: electrons that ultraviolet light knocks out of solids.",
+    "researcher": "On {day} December 1900 Planck divides into elements ε = hν the energy of the resonators, not of the radiation: the link between radiation density and resonator energy he takes from electromagnetic theory. Whether he meant a physical restriction or a counting device is still debated (Klein against Kuhn). In 1905 Einstein, from the entropy of radiation in the Wien regime, concludes that light behaves like a set of independent quanta with energy proportional to frequency, absorbed and emitted only whole. He applies this to Stokes's rule, to electrons emitted by illuminated solids and to the ionisation of gases by ultraviolet light. To Habicht he writes that the paper is \"very revolutionary\"."
+  },
+  "ch01.anecdote.beckmann": {
+    "explorer": "As early as 1898 Beckmann, a doctoral student in Tübingen, had seen Wien's law fail with fluorite rays. But he stopped at about {tmax} °C: too little to decide.",
+    "enthusiast": "As early as 1898 Beckmann, a doctoral student in Tübingen, had found that with fluorite rays Wien's law fitted only if one of its constants was nearly doubled. But he stopped at about {tmax} °C: too little to decide.",
+    "researcher": "As early as 1898 Beckmann, a doctoral student in Tübingen, had found that with fluorite rays Wien's law fitted only if one of its constants was nearly doubled. But he stopped at about {tmax} °C: too little to decide."
+  },
+  "ch01.anecdote.rockSaltPlate": {
+    "explorer": "Rock salt sends the detector only one infrared band, but other heat gets through: at {temperature} °C almost {impurity} per cent of the signal. To subtract it they use a rock-salt plate: it stops the band, passes only the rest.",
+    "enthusiast": "The residual rays of rock salt, at {wavelength} micrometres, are not pure: heat at other wavelengths remains, growing with temperature much faster than the signal. At {temperature} °C it is almost {impurity} per cent. They measure it with a rock-salt plate in front of the detector, which absorbs all the residual rays and passes {transmitted} per cent of the impurity.",
+    "researcher": "The heat at other wavelengths that survives the reflections grows as the fourth power of temperature, the signal at {wavelength} micrometres as the temperature: the relative share goes as the cube and at {temperature} °C reaches almost {impurity} per cent. Rubens and Kurlbaum measure it with a rock-salt plate in front of the thermopile, which fully absorbs the residual rays and transmits {transmitted} per cent of the impurity. The same crystal that reflects them will not let them through."
+  },
+  "ch01.anecdote.wienNecessary": {
+    "explorer": "On {day} October 1900, presenting his new formula, Planck at once makes an admission: before that very Society he had held that Wien's law \"must be necessarily true\".",
+    "enthusiast": "On {day} October 1900, presenting his new formula, Planck at once makes an admission: before that very Society he had held that Wien's law \"must be necessarily true\".",
+    "researcher": "On {day} October 1900, presenting his new formula, Planck at once makes an admission: before that very Society he had held that Wien's law \"must be necessarily true\". In 1899 he himself had derived it, from the electromagnetic theory of resonators and his own definition of entropy."
+  },
+  "ch01.anecdote.rubensVisit": {
+    "explorer": "Hettner tells it in 1922: on {day} October 1900 Rubens tells Planck that for the longest waves he has measured, the law recently proposed by Lord Rayleigh holds. That same evening Planck finds his formula.",
+    "enthusiast": "Hettner tells it in 1922: on {day} October 1900 Rubens tells Planck that for the longest waves he has measured, the law recently proposed by Lord Rayleigh holds, that is, there the signal grows in a straight line with temperature. That same evening Planck finds his formula.",
+    "researcher": "Hettner tells it in 1922: on {day} October 1900 Rubens tells Planck that for the longest waves he has measured, the law recently proposed by Lord Rayleigh holds, that is, there the signal grows in a straight line with temperature. That same evening Planck finds his formula. A day or two later Rubens confirms that the formula fits the measurements."
+  },
+  "ch01.anecdote.electronCharge": {
+    "explorer": "From the constants of his formula Planck also gets the charge of the electron: about {planck} per cent below today's value. Two years earlier J. J. Thomson's measurement was {thomson} per cent above.",
+    "enthusiast": "From the constants of his formula Planck also gets the charge of the electron: about {planck} per cent below today's value. Two years earlier J. J. Thomson's measurement was {thomson} per cent above. He also gets Avogadro's number, how many particles there are in a mole. According to the historian Martin Klein hardly anyone noticed: handbooks went on printing cruder estimates.",
+    "researcher": "From Boltzmann's constant, with the gas constant and Faraday's constant, Planck gets Avogadro's number and the elementary charge, about {planck} per cent below today's value. The direct measurements he quotes range from {richarz} per cent below (Richarz) to {thomson} per cent above (J. J. Thomson, 1898). According to Klein his contemporaries took no notice: the first experimenter to quote Planck's value seems to be Rutherford, in 1908, who with Geiger gets almost the same number from the charge of alpha particles."
+  },
+  "ch01.ladder.point": {
+    "explorer": "Recall your points: did they rise straight or bend over? Check the drawing under each card and find the matching shape.",
+    "enthusiast": "Every prediction equals one at a thousand degrees, because that is where they are normalised: what tells them apart is the shape. Did your points rise almost in a straight line, or bend over? Find the drawing with the same shape.",
+    "researcher": "The predictions are normalised at a thousand degrees, as in Rubens and Kurlbaum's figures: there they agree by construction, and only the shape matters. A curve that bends where the points rise straight sits above the cold points and below the hot ones. Compare the curvature of each drawing with your points."
+  },
+  "ch01.ladder.idle": {
+    "explorer": "Look at the drawings under the cards: which curve do you expect?",
+    "enthusiast": "One drawing rises almost straight, the other levels off: which do you expect?",
+    "researcher": "Wien saturates, Planck rises almost straight: which curvature do you expect?"
+  },
+  "ch01.ladder.askName": "Rubens",
+  "ch01.ladder.ask": {
+    "explorer": "At the longest waves I measure, each equal rise in temperature lifts the signal by the same amount. It shows no sign of stopping.",
+    "enthusiast": "At the longest waves I measure, the law Lord Rayleigh proposed in June holds: the signal grows in a straight line with temperature, without levelling off.",
+    "researcher": "With the residual rays of rock salt, the longest waves I measure, the law Lord Rayleigh proposed in June holds: the deflection grows in a straight line with the temperature of the black body, up to the highest temperatures I reach. A law that tends to a limit, like Wien's, cannot hold there."
+  },
+  "ch01.ladder.askBy": "Rubens to Planck, October 1900 (as told by Hettner, 1922)",
+  "ch01.predict.axis": {
+    "explorer": "Heat the black body from {reference} to {temperature} °C. Call the thermopile signal at {reference} °C one: what will it be at {temperature} °C?",
+    "enthusiast": "Heat the black body from {reference} to {temperature} °C. Call the thermopile signal at {reference} °C one: what will it be at {temperature} °C?",
+    "researcher": "As in Rubens and Kurlbaum, the deflection is one at {reference} °C: black-body radiation minus that of the diaphragm at {room} °C. What will it be at {temperature} °C?"
+  },
+  "ch01.explore.measured": "Rubens and Kurlbaum measured up to {tmax} K.",
+  "ch01.outcome": "At {temperature} °C you predicted {predicted} times; measured {measured} ± {error}."
+}

@@ -35,13 +35,24 @@ layers:
         label: Linea del tempo
         runtime: telefono
         status: planned
-        description: "Il giocatore apre il link, sceglie il livello di approfondimento (esploratore, appassionato, ricercatore; si cambia quando vuole) e un capitolo sulla linea del tempo. Si riprende da dove si era; si gioca con un dito."
+        description: "La home (#248): lingua, linea del tempo dal registro (#249: una carta per capitolo giocabile, «arriva presto» per quelli in arrivo), Laboratori, tasto principale come la carta (Inizia, Riprendi, Esplora; con due capitoli «Riprendi: 1900»). Con due capitoli il consigliato ha il bordo acceso e respira una volta; domanda grigia finché il precedente non è finito. Un altro capitolo si apre ricaricando."
+        files:
+          - { path: src/ui/timeline.js, optional: true }
+          - { path: src/ui/home.js, optional: true }
+          - { path: css/timeline.css, optional: true }
+          - { path: css/home.css, optional: true }
+          - { path: src/main.js, optional: true }
       - id: intro
         type: process
         label: Introduzione
         runtime: telefono
         status: planned
-        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema."
+        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json. #194: testata in tre righe fisse, ogni tappa riparte dall'alto, azione in una fascia fissa in basso. #269: fuoco sempre sopra la fascia. #37: anno a timbro sopra l'intro, una volta per apertura."
+        files:
+          - { path: src/ui/chapter-screen.js, optional: true }
+          - { path: src/ui/details/details.js, optional: true }
+          - { path: src/ui/chapter-header.js, optional: true }
+          - { path: css/chapter-header.css, optional: true }
       - id: problema
         type: process
         label: Il problema
@@ -53,44 +64,266 @@ layers:
         label: Ipotesi e indizi
         runtime: telefono
         status: planned
-        description: "Le ipotesi in campo all'epoca, i suggerimenti e gli esperimenti mentali dei protagonisti, ciascuno con la fonte. Le ipotesi sbagliate si presentano come idee serie del tempo, non come errori ridicoli."
+        description: "Le ipotesi in campo all'epoca, i suggerimenti e gli esperimenti mentali dei protagonisti, ciascuno con la fonte. Le ipotesi sbagliate sono idee serie del tempo. #130: una carta per ipotesi con view then, grafichetto dal motore largo quanto la carta (#170), «Mettila alla prova» sulla carta. #37: la miniatura si disegna in 0,6 s quando la carta entra nello schermo, una volta per sessione."
+        files:
+          - { path: src/ui/chapter-views.js, optional: true }
+          - { path: src/ui/chart.js, optional: true }
       - id: scelta
         type: process
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore sceglie l'ipotesi da mettere alla prova e monta l'esperimento su un banco in 3D, trascinando e ruotando gli strumenti dell'epoca."
+        description: "Il giocatore monta l'esperimento sulla rotaia DOM (tocco o trascinamento, #171) e guarda la scena 3D (#29, #211); guida a fasi (#179). «Pronto» con ogni posto pieno; modelli 3D per capitolo in scenes/, uno per strumento (#42-#44, #48). Un montaggio inadatto dà l'indizio dell'epoca e resta sul banco (#44). Dettagli: docs/design.md §2."
+        files:
+          - { path: src/game/bench.js, optional: true }
+          - { path: src/game/bench-hint.js, optional: true }
+          - { path: src/game/experiment-spec.js, optional: true }
+          - { path: src/ui/chapter-bench.js, optional: true }
+          - { path: src/ui/bench-parts.js, optional: true }
+          - { path: css/bench.css, optional: true }
+          - { path: src/ui/bench-stage.js, optional: true }
+          - { path: src/ui/bench-tap.js, optional: true }
+          - { path: src/ui/bench-orbit.js, optional: true }
+          - { path: src/ui/bench-view.js, optional: true }
+          - { path: src/ui/bench-view-buttons.js, optional: true }
+          - { path: src/ui/bench-stage-view.js, optional: true }
+          - { path: src/ui/bench-drag.js, optional: true }
+          - { path: src/ui/bench-drag-view.js, optional: true }
+          - { path: src/ui/bench-ghost.js, optional: true }
+          - { path: src/render/scenes/ch03-scattering.js, optional: true }
+          - { path: src/render/scenes/index.js, optional: true }
+          - { path: src/render/scenes/ch04-spectrum.js, optional: true }
+          - { path: src/render/scenes/ch05-stern-gerlach.js, optional: true }
+          - { path: src/render/scenes/ch06-compton.js, optional: true }
+          - { path: src/render/scenes/ch07-diffraction.js, optional: true }
+          - { path: src/render/scenes/ch08-orbitals.js, optional: true }
+          - { path: src/render/scenes/ch09-cloud-chamber.js, optional: true }
+          - { path: src/render/scenes/ch10-bell.js, optional: true }
+          - { path: src/render/scenes/ch11-mach-zehnder.js, optional: true }
       - id: prevedi
         type: process
         label: Prevedi
         runtime: telefono
         status: planned
-        description: "Con un tocco il giocatore dice cosa si aspetta; la previsione resta come fantasma sopra il risultato (Crouch e Mazur 2004, design in docs/design.md)."
+        description: "Il giocatore dice cosa si aspetta; la previsione resta come fantasma sul risultato. Esploratore: disegni più «Non lo so»; appassionato e ricercatore: un segno su un asse con − e + (#30, #237). Modulo e segno per capitolo in chapter-kinds.js (#43, #44, #49); cap. 5 e 7 comuni (#48, #50); cap. 8 tre disegni (#53); cap. 9 tracce (#54); cap. 10 e 11 comuni (#57, #58). Dettagli: docs/design.md Screen 4."
+        files:
+          - { path: src/ui/chapter-views.js, optional: true }
+          - { path: src/ui/predict-axis.js, optional: true }
+          - { path: css/predict.css, optional: true }
+          - { path: src/ui/chapter-result.js, optional: true }
+          - { path: src/ui/chapter-history.js, optional: true }
+          - { path: src/state/progress.js, optional: true }
+          - { path: src/ui/ch03-predict.js, optional: true }
+          - { path: src/ui/value-predict.js, optional: true }
+          - { path: data/chapters/ch01.json, optional: true }
+          - { path: src/ui/chapter-kinds.js, optional: true }
+          - { path: src/ui/ch04-predict.js, optional: true }
+          - { path: src/ui/ch06-predict.js, optional: true }
+          - { path: src/ui/ch08-predict.js, optional: true }
+          - { path: src/ui/thumbs.js, optional: true }
+          - { path: src/ui/ch09-predict.js, optional: true }
       - id: esito
         type: decision
         label: Cosa dice natura
         runtime: telefono
         status: planned
-        description: "L'esperimento gira sul motore esatto e si vede accadere in 3D, un evento alla volta. Ipotesi che non regge: si vede lo scarto con la sua previsione, l'ipotesi è scartata e arriva un indizio dell'epoca. Ne resta una: il gioco la propone. Strumenti inadatti: indizio. Aiuti a scala, mai un vicolo cieco: dopo due esiti inutili il suggerimento del protagonista, al terzo «Mostrami»."
+        description: "L'esperimento gira sul motore esatto, un evento alla volta: se non regge, scarto, indizio e ritorno alle ipotesi. Cap. 1: 8 punti a 4σ (#31). Cap. 2: luce dopo luce (#42). Cap. 3: un milione di alfa (#43). Cap. 4: 60 fotoni (#44). Cap. 5: 240 atomi (#48). Cap. 6: 41 letture (#49), cap. 7: 87 (#50). Cap. 8: 100 posizioni (#53). Cap. 9: la foto del 1932 (#54). Cap. 10: 2048 coppie, stima di S che si assesta sopra il muro (#57). Cap. 11: 1920 fotoni, visibilità dai conteggi; elettroni del biprisma (#58). Dettagli: docs/design.md Screen 5."
+        files:
+          - { path: src/chapters/ch01.js, optional: true }
+          - { path: src/ui/chapter-run.js, optional: true }
+          - { path: src/ui/chapter-result.js, optional: true }
+          - { path: src/ui/chart.js, optional: true }
+          - { path: src/chapters/ch03-pace.js, optional: true }
+          - { path: src/ui/ch03-run.js, optional: true }
+          - { path: src/ui/ch03-nature.js, optional: true }
+          - { path: src/ui/ch03-tracks.js, optional: true }
+          - { path: css/scatter.css, optional: true }
+          - { path: src/ui/ch04-run.js, optional: true }
+          - { path: src/ui/ch04-nature.js, optional: true }
+          - { path: src/ui/ch04-ladder.js, optional: true }
+          - { path: src/ui/ch05-run.js, optional: true }
+          - { path: src/ui/ch05-nature.js, optional: true }
+          - { path: src/ui/verdict-parts.js, optional: true }
+          - { path: src/chapters/outcome.js, optional: true }
+          - { path: src/ui/outcome-line.js, optional: true }
+          - { path: css/stern-gerlach.css, optional: true }
+          - { path: src/ui/ch06-run.js, optional: true }
+          - { path: src/ui/ch06-nature.js, optional: true }
+          - { path: src/ui/ch06-angles.js, optional: true }
+          - { path: src/ui/ch07-run.js, optional: true }
+          - { path: src/ui/ch07-nature.js, optional: true }
+          - { path: src/ui/ch07-voltage.js, optional: true }
+          - { path: src/ui/ch09-run.js, optional: true }
+          - { path: src/ui/ch09-nature.js, optional: true }
+          - { path: src/ui/ch09-chamber.js, optional: true }
+          - { path: css/diffraction.css, optional: true }
+          - { path: src/ui/ch08-run.js, optional: true }
+          - { path: src/ui/ch08-nature.js, optional: true }
+          - { path: css/orbitals.css, optional: true }
+          - { path: css/cloud-chamber.css, optional: true }
+          - { path: src/ui/ch10-run.js, optional: true }
+          - { path: src/ui/ch10-nature.js, optional: true }
+          - { path: css/bell.css, optional: true }
+          - { path: src/ui/ch11-run.js, optional: true }
+          - { path: src/ui/ch11-nature.js, optional: true }
+          - { path: src/ui/ch11-rows.js, optional: true }
+          - { path: src/ui/ch11-electrons.js, optional: true }
+          - { path: css/interferometer.css, optional: true }
         decision: { output: choice, candidates: [regge, non-regge], fail: closed }
+      - id: tipo-capitolo
+        type: tool
+        label: Tipo di capitolo
+        runtime: telefono
+        status: planned
+        description: "#42. La fisica di ogni capitolo in un modulo «tipo» scelto da chapter.engine (kinds.js): punti, curve delle ipotesi, giudizio, assi e testi del grafico. ch01.js radiazione; ch02.js fotoelettrico; ch03.js diffusione (#43); ch04.js idrogeno (#44); ch05.js stern-gerlach (#48); ch06.js Compton (#49); ch07.js onde (#50); ch08.js orbitale (#53); ch09.js classico, la traccia di Anderson (#54); ch10.js bell, coppie e stima di S (#57); ch11.js interferometer, fotoni ed elettroni del biprisma (#58)."
+        files:
+          - { path: src/chapters/kinds.js, optional: true }
+          - { path: src/chapters/ch01.js, optional: true }
+          - { path: src/chapters/ch02.js, optional: true }
+          - { path: data/chapters/ch02.json, optional: true }
+          - { path: src/chapters/ch03.js, optional: true }
+          - { path: data/chapters/ch03.json, optional: true }
+          - { path: src/ui/chapter-kinds.js, optional: true }
+          - { path: src/chapters/ch04.js, optional: true }
+          - { path: data/chapters/ch04.json, optional: true }
+          - { path: src/chapters/ch05.js, optional: true }
+          - { path: data/chapters/ch05.json, optional: true }
+          - { path: src/chapters/ch06.js, optional: true }
+          - { path: data/chapters/ch06.json, optional: true }
+          - { path: src/chapters/ch07.js, optional: true }
+          - { path: src/chapters/ch07-scan.js, optional: true }
+          - { path: data/chapters/ch07.json, optional: true }
+          - { path: src/chapters/ch08.js, optional: true }
+          - { path: data/chapters/ch08.json, optional: true }
+          - { path: src/chapters/ch09.js, optional: true }
+          - { path: src/chapters/ch09-track.js, optional: true }
+          - { path: data/chapters/ch09.json, optional: true }
+          - { path: src/chapters/ch10.js, optional: true }
+          - { path: src/chapters/ch10-pairs.js, optional: true }
+          - { path: data/chapters/ch10.json, optional: true }
+          - { path: src/chapters/ch11.js, optional: true }
+          - { path: src/chapters/ch11-photons.js, optional: true }
+          - { path: src/chapters/ch11-electrons.js, optional: true }
+          - { path: data/chapters/ch11.json, optional: true }
+      - id: aiuti
+        type: process
+        label: Scala degli aiuti
+        runtime: telefono
+        status: planned
+        description: "Aiuti sulla schermata ipotesi (#32): livello = esiti inutili, max 3; riga, «Chiedi a Rubens», «Fammi vedere». #201 da fermo, 20 s senza azioni (chapter-idle.js): sul banco pulsano i posti liberi, sulle ipotesi la riga passa al livello 1. Fermo fuori tappa, con pagina nascosta o pannello aperto. #370 personaggi: Geiger sulle ipotesi del cap. 3."
+        files:
+          - { path: src/game/aid-ladder.js, optional: true }
+          - { path: src/ui/aid-view.js, optional: true }
+          - { path: src/ui/chapter-idle.js, optional: true }
+          - { path: src/ui/idle-timer.js, optional: true }
+          - { path: src/ui/character-view.js, optional: true }
+          - { path: src/state/characters.js, optional: true }
+          - { path: css/characters.css, optional: true }
       - id: esplora
         type: process
         label: Esplora in 3D
         runtime: telefono
         status: planned
-        description: "L'oggetto del capitolo in 3D (atomo, orbitale, fascio, spettro) con i parametri da cambiare, come negli spunti di James: al massimo tre cursori visibili, tre sfide facoltative."
+        description: "L'oggetto del capitolo con al massimo tre cursori e tre sfide facoltative. Cap. 1: forno ideale (#33, #240). Cap. 2: tubo col fascio (#42). In 2D: cap. 3 apparato dall'alto (#43), cap. 4 scala del salto (#44), cap. 5 magneti (#48), cap. 6 spettro (#49), cap. 7 fenditura (#50), cap. 9 tracce nel campo (#54), cap. 10 due polarizzatori fra due muri (#57), cap. 11 lamina da 0 a 90° con V e D (#58). In 3D: cap. 8 nuvola dell'orbitale (#53). Dettagli: docs/design.md Screen 6."
+        files:
+          - { path: src/chapters/spectrum.js, optional: true }
+          - { path: src/ui/chapter-explore.js, optional: true }
+          - { path: src/ui/explore-stage.js, optional: true }
+          - { path: src/ui/explore-strip.js, optional: true }
+          - { path: src/ui/explore-marks.js, optional: true }
+          - { path: src/render/explore-scene.js, optional: true }
+          - { path: src/render/explore-view.js, optional: true }
+          - { path: css/explore.css, optional: true }
+          - { path: data/physics/blackbody-colors.json, optional: true }
+          - { path: src/chapters/ch03-explore.js, optional: true }
+          - { path: src/ui/ch03-explore.js, optional: true }
+          - { path: src/ui/ch03-explore-parts.js, optional: true }
+          - { path: src/ui/ch04-explore.js, optional: true }
+          - { path: src/chapters/ch05-explore.js, optional: true }
+          - { path: src/ui/ch05-explore.js, optional: true }
+          - { path: src/ui/ch05-chain.js, optional: true }
+          - { path: src/chapters/ch06-explore.js, optional: true }
+          - { path: src/ui/ch06-explore.js, optional: true }
+          - { path: src/ui/ch06-dial.js, optional: true }
+          - { path: src/chapters/ch08-explore.js, optional: true }
+          - { path: src/ui/ch08-explore.js, optional: true }
+          - { path: src/ui/ch08-sampler.js, optional: true }
+          - { path: src/ui/ch08-cloud.js, optional: true }
+          - { path: src/ui/ch08-explore-parts.js, optional: true }
+          - { path: src/render/cloud-scene.js, optional: true }
+          - { path: css/compton.css, optional: true }
+          - { path: src/chapters/ch07-explore.js, optional: true }
+          - { path: src/ui/ch07-explore.js, optional: true }
+          - { path: src/ui/ch07-slit.js, optional: true }
+          - { path: src/chapters/ch09-explore.js, optional: true }
+          - { path: src/ui/ch09-explore.js, optional: true }
+          - { path: src/chapters/ch10-explore.js, optional: true }
+          - { path: src/ui/ch10-explore.js, optional: true }
+          - { path: src/ui/ch10-drawing.js, optional: true }
+          - { path: src/chapters/ch11-explore.js, optional: true }
+          - { path: src/ui/ch11-explore.js, optional: true }
+          - { path: src/ui/ch11-drawing.js, optional: true }
       - id: storia-vera
         type: output
         label: Com'è andata
         runtime: telefono
         status: planned
-        description: "Com'è andata davvero: chi, quando, l'articolo, cosa cambiò dopo. Più le chicche: dettagli curiosi su esperimenti e persone, sparsi anche lungo il capitolo. Ognuna con fonte; un aneddoto noto solo dal racconto del protagonista si dice così («racconta Stern»)."
+        description: "Com'è andata davvero: chi, quando, l'articolo, cosa cambiò dopo; chicche nel taccuino (#34), ognuna con fonte. «Gioca da capo» torna a read e riavvolge le voci di history del capitolo (#251, #256): l'Indietro da read torna alla home. L'epilogo del capitolo, solo testo, dopo il problema aperto (#48). «Avanti nel tempo»: capitolo seguente, `coming` o fine gioco (#362)."
+        files:
+          - { path: src/ui/chapter-history.js, optional: true }
+          - { path: src/ui/chapter-screen.js, optional: true }
+      - id: taccuino
+        type: memory
+        label: Taccuino
+        runtime: telefono
+        status: planned
+        description: "Aneddoti del capitolo sbloccati giocando (campo at di data/chapters/ch01.json: tappa o verdetto di un'ipotesi), letti in un foglio a metà altezza con fonte e silhouette dei mancanti (#34). Al ripristino (#183) arrivano come nuove le pagine dei momenti già superati (passedBy), anche dai salvataggi senza notebook. Trovati e visti nel campo notebook del salvataggio."
+        files:
+          - { path: src/game/notebook.js, optional: true }
+          - { path: src/ui/notebook.js, optional: true }
+          - { path: css/notebook.css, optional: true }
       - id: progressi
         type: memory
         label: Progressi
         runtime: telefono
         status: planned
-        description: "Capitoli completati, capitolo e passo correnti, profondità, chicche raccolte nel taccuino, previsioni fatte, sfide completate: localStorage, salvato a ogni schermata. Se manca o è bloccato il gioco funziona lo stesso, si riparte dal primo."
+        description: "Impostazioni (#25) e avanzamento (src/state/progress.js, #22) in localStorage con versione, salvati a ogni tappa; il banco montato nello snapshot (#28). #42: un salvataggio per capitolo: chapter e snapshot del capitolo giocato per ultimo, gli altri in others; la home dipinge ogni carta col suo. Dettagli: docs/design.md §1."
+        files:
+          - { path: src/state/settings.js, optional: true }
+          - { path: src/state/progress.js, optional: true }
+      - id: impostazioni
+        type: process
+        label: Impostazioni
+        runtime: telefono
+        status: planned
+        description: "#25. Impostazioni in fondo al foglio della profondità: suono, movimento, lingua (anche in cima al guscio). Movimento: data-motion=reduce su <html> se lo chiede il telefono o l'interruttore. Lingua: salvata, si ricarica e il capitolo riapre alla stessa tappa. #192: il foglio aperto segue il cambio del telefono (motion.watch)."
+        files:
+          - { path: src/ui/settings-controls.js, optional: true }
+          - { path: src/ui/motion.js, optional: true }
+          - { path: src/ui/depth-picker.js, optional: true }
+          - { path: css/settings.css, optional: true }
+          - { path: css/switch.css, optional: true }
+      - id: file-progressi
+        type: process
+        label: Progressi in file
+        runtime: telefono
+        status: planned
+        description: "#24. Nelle Impostazioni due tasti: salva scarica un .json col salvataggio del capitolo e il nome del gioco; carica sceglie un file del telefono, lo controlla, chiede conferma, scrive il salvataggio e ricarica come il cambio lingua, alla tappa del file. Niente server, account o cifratura; testi con textContent."
+        files:
+          - { path: src/ui/progress-transfer.js, optional: true }
+          - { path: src/ui/depth-picker.js, optional: true }
+          - { path: src/main.js, optional: true }
+          - { path: css/settings.css, optional: true }
+      - id: file-valido
+        type: decision
+        label: File valido?
+        runtime: telefono
+        status: planned
+        description: "Input non fidato: rifiuta senza toccare i progressi un file oltre 16 KB, JSON rotto, senza il nome del gioco, di un altro capitolo, con valori fuori dalle liste del capitolo o numeri fuori limite; versione più nuova con messaggio suo. Ricostruisce l'oggetto campo per campo. Oggi esiste solo la versione 1; i vecchi fermi a «Com'è andata» li legge isFinished."
+        files:
+          - { path: src/state/progress-file.js, optional: true }
+          - { path: src/state/progress.js, optional: true }
+        decision: { output: choice, candidates: [valido, rifiutato, versione-nuova], fail: closed }
     edges:
       - mappa -> intro
       - intro -> problema
@@ -99,13 +332,33 @@ layers:
       - scelta -> prevedi
       - prevedi -> esito
       - scelta -> progressi [data]
+      - "mappa -> impostazioni: foglio o guscio"
+      - "impostazioni -> progressi: lingua, movimento, suono [data]"
+      - "impostazioni -> mappa: cambio lingua, ricarica alla stessa tappa [return]"
       - prevedi -> progressi [data]
       - "storia-vera -> mappa: problema aperto"
       - "mappa -> esplora: capitolo già completato"
-      - "esito -> scelta: non regge [return]"
+      - "esito -> contesto: non regge, banco intatto [return]"
+      - "contesto -> aiuti: dopo un esito inutile"
+      - "progressi -> aiuti: tried [data]"
       - "esito -> esplora: regge"
       - esplora -> storia-vera
       - storia-vera -> progressi [data]
+      - "storia-vera -> intro: Gioca da capo [return]"
+      - "intro -> taccuino: sblocca"
+      - "scelta -> taccuino: sblocca"
+      - "esito -> taccuino: sblocca al verdetto"
+      - "tipo-capitolo -> esito: punti, curve, giudizio [data]"
+      - "tipo-capitolo -> prevedi: asse e segno [data]"
+      - "tipo-capitolo -> esplora: esplora del capitolo [data]"
+      - "storia-vera -> taccuino: sblocca"
+      - "taccuino -> progressi: campo notebook [data]"
+      - "impostazioni -> file-progressi: salva o carica"
+      - "progressi -> file-progressi: salva in un file [data]"
+      - "file-progressi -> file-valido: file scelto"
+      - "file-valido -> progressi: valido e confermato [data]"
+      - "file-valido -> file-progressi: rifiutato, messaggio, niente cambia [return]"
+      - "file-progressi -> mappa: ricarica alla tappa del file [return]"
 
   - id: motori
     title: Motori e disegno
@@ -116,26 +369,103 @@ layers:
         label: Formule epoca
         runtime: telefono
         status: planned
-        description: "Le previsioni delle ipotesi storiche con le loro formule (Wien, Rayleigh-Jeans, Thomson, onda classica, orbite di Bohr), più la fisica classica che è anche natura: Coulomb e Rutherford, tracce in camera a nebbia."
+        description: "Le formule d'epoca, mai la natura di un esperimento quantistico. #14: Rutherford e Thomson (scattering.js), orbite e caduta a spirale (bohr.js). #298: banda classica di Stern-Gerlach a velocità unica, tempo di accumulo dell'onda E/(Iσ), traccia r = p/(eB) con impulso relativistico, range del protone in aria dalla tabella PSTAR."
+        files:
+          - { path: src/engine/scattering.js, optional: true }
+          - { path: src/engine/bohr.js, optional: true }
+          - { path: src/engine/stern-gerlach.js, optional: true }
+          - { path: src/engine/cloud-chamber.js, optional: true }
+          - { path: src/engine/range-air.js, optional: true }
       - id: motore-quantistico
         type: tool
         label: Motore qubit
         runtime: telefono
         status: planned
-        description: "Fino a 2 qubit: ampiezze complesse, unitari, Born, misura in base qualsiasi con proiezione, matrice densità in sola lettura. Fotoni, spin, Mach-Zehnder, Bell. Caso con seme."
+        description: "Vettore di stato a n qubit (#15): ampiezze complesse, porte singole e controllate, misura di un qubit col caso a contatore. Viste: qubit.js n = 1 (polarizzatori, Stern-Gerlach), qubit2.js n = 2 (#16: coppia (|HH⟩ + |VV⟩)/√2, E = cos 2(a − b)). bell.js: S di CHSH esatto e stimato da coppie misurate con barra d'errore (capitolo 10). Mach-Zehnder e anticorrelazione nel nodo Interferometro (#325)."
+        files:
+          - { path: src/engine/complex.js, optional: true }
+          - { path: src/engine/statevector.js, optional: true }
+          - { path: src/engine/qubit.js, optional: true }
+          - { path: src/engine/qubit2.js, optional: true }
+          - { path: src/engine/bell.js, optional: true }
       - id: motore-atomo
         type: tool
         label: Materia e luce
         runtime: telefono
         status: planned
-        description: "Idrogenoide esatto (Laguerre e Legendre, |ψ|², energie, spettri), dagli spunti di James. Più radiazione (Planck, fotoelettrico, Compton) e onde (diffrazione di elettroni, doppia fenditura). Capitoli e motori: docs/chapters.md."
+        description: "Idrogenoide esatto (#18): R_nl normalizzata, orbitali REALI dichiarati (m è l'indice dell'orbitale reale), energie e righe con massa ridotta, campionamento di r e degli angoli col caso a contatore, probabilità di 1s oltre un raggio in forma chiusa (#53). Soglia del visibile nei dati (#113). Poi radiazione (#13) e onde (#19). Capitoli e motori: docs/chapters.md."
+        files:
+          - { path: src/engine/constants.js, optional: true }
+          - { path: src/engine/special-functions.js, optional: true }
+          - { path: src/engine/hydrogen.js, optional: true }
+          - { path: data/physics/light.json, optional: true }
+      - id: motore-radiazione
+        type: tool
+        label: Corpo nero
+        runtime: telefono
+        status: planned
+        description: "#13, parte del corpo nero (capitolo 1): densità spettrale u_ν di Planck, Wien (forma di Wien con le costanti di Planck) e Rayleigh-Jeans (forma di Jeans 1905), conversione in u_λ, picco di Wien b/T, segnale netto u(T) − u(293,15 K) e rapporto al riferimento di 1000 °C come nelle curve di Rubens e Kurlbaum. Fotoelettrico, Millikan, Poisson e Compton sono nel nodo accanto (#129)."
+        files:
+          - { path: src/engine/radiation.js, optional: true }
+      - id: motore-quanti-luce
+        type: tool
+        label: Quanti di luce
+        runtime: telefono
+        status: planned
+        description: "#129, capitoli 2 e 6. photoelectric.js: K_max = hν − W (null sotto soglia), soglia W/h, retta di Millikan di pendenza h/e, istanti di Poisson dal caso a contatore (primo anche a t = 0; il tasso lo sceglie il capitolo). compton.js: Δλ = (h/mc)(1 − cos θ), massa come parametro (atomo intero: riga non spostata); unshiftedFraction: peso della riga non spostata, coerente f² contro incoerente Z(1 − (f/Z)²), atomo di Thomas-Fermi col fit di Molière, approssimato (#49)."
+        files:
+          - { path: src/engine/photoelectric.js, optional: true }
+          - { path: src/engine/compton.js, optional: true }
+      - id: motore-onde
+        type: tool
+        label: Onde di materia
+        runtime: telefono
+        status: planned
+        description: "#19, capitoli 7 e 11. waves.js: λ = h/√(2meV), picco asin(λ/d) (null sotto 32,5 V), curva del collettore del banco come modello di gioco dai dati di ch07, fenditura gaussiana σθ = λ/(4πσx) con σxσp = ħ/2 e colpi dal caso a contatore, primo minimo della fenditura netta, frange del biprisma λL/d che si accumulano. λ relativistica e sinc²: issue a parte."
+        files:
+          - { path: src/engine/waves.js, optional: true }
+      - id: motore-interferometro
+        type: tool
+        label: Interferometro
+        runtime: telefono
+        status: planned
+        description: "#325, capitolo 11. interferometer.js: Mach-Zehnder come vista a 2 qubit (cammino, polarizzazione) sul vettore di stato, marcatore φ nel braccio b, P(D1) = (1 + cos φ cos Δφ)/2, V e D dal vettore di stato, un clic per fotone; L = (1 + D)/2, la migliore ipotesi sulla strada (#58). anticorrelation.js: α = P_c/(P_t P_r) dopo un divisore 50/50, esatto dal numero di fotoni (singolo 0, Poisson 1) e stimato dai conteggi."
+        files:
+          - { path: src/engine/interferometer.js, optional: true }
+          - { path: src/engine/anticorrelation.js, optional: true }
+      - id: caso
+        type: tool
+        label: Caso con seme
+        runtime: telefono
+        status: active
+        description: "#12. Caso a contatore: l'evento i è una funzione pura di (seme, scopo, i), quindi un worker o un ordine diverso danno gli stessi eventi. Un flusso per scopo (fisica, effetti): un'animazione in più non cambia un risultato. Per i test, tolleranza in σ e test KS."
+        files:
+          - { path: src/engine/rng.js, optional: true }
+          - { path: tests/helpers/stats.js, optional: true }
       - id: disegno-3d
         type: process
         label: Disegno 3D
         runtime: telefono
         status: planned
-        description: "WebGL in tutto il gioco: banco, esperimento che accade, oggetti da esplorare. Luminosità ∝ |ψ|², punti come misure su atomi diversi. Calcolo pesante fuori dal thread principale. three.js a versione fissa copiato nella repo, disegno solo quando cambia qualcosa, risoluzione massima 2x; il calcolo pesante in un worker."
+        description: "Un contesto WebGL, disegno su richiesta, tetto ai pixel, un tracker per schermata, calcolo nei worker (#27). Camera unica FOV 30 a distanza 4,64 (#246). Banco (#29, #171): creato all'ingresso e smaltito all'uscita, inquadrato sugli angoli allo yaw corrente, zoom come ritaglio della camera tolto all'uscita, tocchi ≥48 px. Piani di taglio locali accesi nel renderer: la sezione della nuvola (#53). Senza WebGL niente lab né riquadro."
+        files:
+          - { path: src/render/renderer.js, optional: true }
+          - { path: src/render/on-demand.js, optional: true }
+          - { path: src/render/tracker.js, optional: true }
+          - { path: src/render/events-object.js, optional: true }
+          - { path: src/render/bench-scene.js, optional: true }
+          - { path: src/render/bench-models.js, optional: true }
+          - { path: src/render/bench-layout.js, optional: true }
+          - { path: src/render/bench-pick.js, optional: true }
+          - { path: src/render/bench-bounds.js, optional: true }
     edges:
+      - "caso -> motore-quantistico: esiti [data]"
+      - "caso -> motore-atomo: campioni [data]"
+      - "caso -> motore-classico: eventi [data]"
+      - "caso -> motore-quanti-luce: istanti di emissione [data]"
+      - "caso -> motore-onde: colpi sullo schermo [data]"
+      - "caso -> motore-interferometro: clic e finestre [data]"
+      - "motore-quantistico -> motore-interferometro: vettore di stato [call]"
       - motore-quantistico -> disegno-3d [data]
       - motore-atomo -> disegno-3d [data]
 
@@ -147,8 +477,11 @@ layers:
         type: guard
         label: Test di fisica
         runtime: server
-        status: planned
-        description: "Test dei motori contro risultati noti, rossi = niente merge. Decisivi contro la fisica classica: CHSH > 2 (mai oltre 2√2) e anticorrelazione α<1, che un modello ingenuo deve fallire. Poi no-signaling, norma, misura ripetuta, energie e nodi dell'atomo, Planck, Rutherford. Seme e tolleranza in σ; valori in tests/physics/golden.json firmato da Ymir."
+        status: active
+        description: "Test dei motori contro risultati noti, rossi = niente merge. Decisivi: CHSH > 2 (mai oltre 2√2) e α<1, che un modello ingenuo deve fallire; poi no-signaling, norma, misura ripetuta, atomo, Planck, Rutherford. Seme, tolleranza in σ; valori in tests/physics/golden.json (#11: valore, unità e fonte; cresce motore per motore, ogni diff firmato dal revisore di fisica). tests/physics/ è nel check veloce."
+        files:
+          - { path: tests/physics/golden.json }
+          - { path: .github/CODEOWNERS }
       - id: lead
         type: agent
         label: Lead
@@ -160,7 +493,15 @@ layers:
         label: Capitoli e testi
         runtime: server
         status: planned
-        description: "Un file dati per capitolo (testi, ipotesi, strumenti, soluzione, chicche con fonte). Tre profondità, giro uguale; cambiano testi, forma della previsione e unità dei cursori: esploratore (concetti, frasi corte), appassionato (dati), ricercatore (formule). Lunghezza massima per profondità; metafore vietate a tutte. Italiano e inglese; un test fallisce se manca una lingua o una profondità."
+        description: "Un file dati per capitolo (data/chapters/chNN.json) e i suoi testi (i18n/chNN.<lingua>.json); fonte e grado per ogni fatto, validateChapter rifiuta il file (#20). #249: data/chapters/index.json dà l'ordine; una voce coming non si carica. Un capitolo nuovo entra coi suoi file e togliendo coming: nessun codice."
+        files:
+          - { path: src/chapters/schema.js, optional: true }
+          - { path: src/chapters/loader.js, optional: true }
+          - { path: src/chapters/registry.js, optional: true }
+          - { path: data/chapters/index.json, optional: true }
+          - { path: data/chapters/ch01.json, optional: true }
+          - { path: data/chapters/ch02.json, optional: true }
+          - { path: data/chapters/ch03.json, optional: true }
       - id: chi-rivede
         type: decision
         label: Chi rivede fisica
@@ -221,17 +562,166 @@ layers:
       - "merge -> pubblicato: approvato"
       - "merge -> squad: respinto [return]"
 
+  - id: fondamenta
+    title: Fondamenta (v0.1)
+    description: "Quello che regge ogni capitolo: la pagina, i testi, il check, la CI, il rilascio, la build e l'offline. Una issue per nodo, milestone v0.1."
+    nodes:
+      - id: guscio
+        type: process
+        label: Guscio pagina
+        runtime: telefono
+        status: active
+        description: "#2. index.html con una sola import map, three.js 0.187.0 copiata in vendor con VERSION e sha256, contenitore 100svh, viewport-fit=cover, area sicura in basso, touch-action none solo sul canvas, bottone fisso che non copre il focus, gancio di test window.__game in sola lettura, percorsi tutti relativi. #284: #boot (HTML e CSS) dal primo disegno, tolto da home.show()."
+        files:
+          - { path: index.html, optional: true }
+          - { path: src/ui/boot.js, optional: true }
+          - { path: src/ui/home.js, optional: true }
+          - { path: css/base.css, optional: true }
+          - { path: src/main.js, optional: true }
+          - { path: src/ui/shell.js, optional: true }
+      - id: laboratorio
+        type: process
+        label: Lab orbitali
+        runtime: telefono
+        status: planned
+        description: "#119. Schermata fuori dai capitoli: n, l, m con i pulsanti ±, nuvola di punti da |ψ|² esatto campionata nel worker (un punto = una misura su un atomo diverso), rotazione col dito attorno agli assi dello schermo (e coi pulsanti), worker fermato alla chiusura, testo alle tre profondità con numeri dal motore. Indietro torna al guscio. La nuvola e il worker servono anche l'esplora del cap. 8 (sezione per il nucleo, #53)."
+        files:
+          - { path: src/ui/lab.js, optional: true }
+          - { path: src/render/orbital-cloud.js, optional: true }
+          - { path: src/workers/orbital.worker.js, optional: true }
+          - { path: data/physics/orbital-names.json, optional: true }
+      - id: schermata-qubit
+        type: process
+        label: Misura qubit
+        runtime: telefono
+        status: planned
+        description: "#125. Un qubit, porte H, X e rotazione di 60°, probabilità esatte dal motore, bottone Misura (e cento alla volta): ogni misura su un qubit nuovo preparato uguale, esito dal caso a contatore, istogramma che cresce; stesso seme, stessi risultati."
+        files:
+          - { path: src/ui/qubit-screen.js, optional: true }
+      - id: i18n
+        type: tool
+        label: Testi i18n
+        runtime: telefono
+        status: planned
+        description: "#7. t(key, {depth, params}) su italiano e inglese e tre profondità; numeri con Intl; lingua scelta nelle impostazioni (#25) o da navigator.languages, e <html lang>; chiave mancante = console.error e lingua di riserva. Test statico: lingue, profondità, segnaposto, tetto di parole, frasi vietate, numeri fuori dai segnaposto."
+        files:
+          - { path: src/i18n/t.js, optional: true }
+          - { path: src/i18n/format.js, optional: true }
+          - { path: data/forbidden-phrases.json, optional: true }
+      - id: check-veloce
+        type: guard
+        label: Check veloce
+        runtime: server
+        status: active
+        description: "#3. scripts/check.sh --fast: node --test su tests/unit e le guardie (engine puro, file di codice oltre 200 righe, frasi fuori da i18n), ognuna con un test negativo. #269: peso della build sotto 1,5 MB compressa con gzip come la serve Pages, con la quota di vendor, moduli, dati e i18n. È il check della squad (commands.check). --full aggiunge Playwright."
+        files:
+          - { path: scripts/check.sh, optional: true }
+      - id: e2e
+        type: guard
+        label: E2E telefono
+        runtime: server
+        status: active
+        description: "Playwright su WebKit (iPhone) e Chromium (Pixel), tocco, it ed en (#5): sentinella webgl2, axe wcag2aa, frame fermo, zero errori in console, comandi da 44 px, riflusso a 320 px; testo al 200% e fuoco sopra la fascia (#269); sfondo e ritorno, audio al primo tocco, azione sopra l'area sicura (#38)."
+        files:
+          - { path: playwright.config.js, optional: true }
+      - id: giri-capitolo
+        type: guard
+        label: Giri capitolo 1
+        runtime: server
+        status: planned
+        description: "#36. Un giro intero per profondità, WebKit e Chromium, it ed en, solo tocchi: Wien scartato, ricarica a metà (ipotesi, Wien scartato, banco montato), Planck, esplora, storia, esporta, Gioca da capo, importa. #chapter-gap uguale al testo calcolato in Node dal motore (seme 7). Job full."
+        files:
+          - { path: tests/e2e/ch01-journey.spec.js, optional: true }
+          - { path: tests/e2e/helpers/journey.js, optional: true }
+      - id: ci
+        type: guard
+        label: CI sulle PR
+        runtime: github
+        status: active
+        description: "#4 check-fast.yml (check.sh --fast su ogni PR verso dev, Node 22, permessi in sola lettura); #6 check.yml (check.sh --full, cache di Playwright), check required sul ramo dev."
+        files:
+          - { path: .github/workflows/check-fast.yml, optional: true }
+          - { path: .github/workflows/check.yml, optional: true }
+      - id: rilascio
+        type: guard
+        label: Rilascio
+        runtime: github
+        status: active
+        description: "#8. PR dev verso main con merge commit, CHANGELOG del lead, tag vX.Y.Z, Release. release-check.sh rifiuta un tag il cui commit non è su main; i tag rc su dev sono ammessi e non pubblicano."
+        files:
+          - { path: scripts/release-check.sh, optional: true }
+          - { path: .github/workflows/release-guard.yml, optional: true }
+      - id: build
+        type: process
+        label: Build v/<sha>
+        runtime: github
+        status: active
+        description: "#9. scripts/build.mjs copia src in v/<sha>/, scrive lo sha in index.html e i modulepreload: a percorso fisso restano solo index.html e sw.js, così una pagina non mescola due versioni con la cache di Pages a 10 minuti."
+        files:
+          - { path: scripts/build.mjs, optional: true }
+      - id: deploy
+        type: process
+        label: Deploy Pages
+        runtime: github
+        status: active
+        description: "#9. deploy.yml dopo il check completo: anteprima di dev a ogni push (decisione di James del 09/12/2026), poi i tag vX.Y.Z su main dalla v1.0. smoke-deployed.sh prova la build servita sotto /quantum-pocket/ e il sito vero dopo il deploy, in un job senza permessi Pages. https://cryptolordhodlersqvad.github.io/quantum-pocket/"
+        files:
+          - { path: .github/workflows/deploy.yml, optional: true }
+          - { path: scripts/smoke-deployed.sh, optional: true }
+      - id: offline
+        type: memory
+        label: Service worker
+        runtime: telefono
+        status: active
+        description: "#10. sw.js con cache qg-quantum-pocket-<sha> precaricata: cache-first su v/<sha>/ e vendor, network-first con ripiego su index.html, niente skipWaiting, cache vecchie tolte in activate, reg.update() all'apertura e al ritorno visibile. Manifest con start_url ./"
+        files:
+          - { path: src/sw/register.js, optional: true }
+          - { path: manifest.webmanifest, optional: true }
+    edges:
+      - "guscio -> i18n: testi [call]"
+      - "guscio -> offline: registra"
+      - "guscio -> laboratorio: Orbitali"
+      - "guscio -> schermata-qubit: Qubit"
+      - "laboratorio -> i18n: testi [call]"
+      - "check-veloce -> e2e: --full"
+      - "e2e -> giri-capitolo: capitolo 1 da capo a fondo"
+      - "ci -> check-veloce: ogni PR"
+      - "ci -> e2e: check required"
+      - "rilascio -> build: tag su main"
+      - build -> deploy
+      - "deploy -> offline: sw.js e elenco del rilascio [data]"
+
 links:
+  - { from: motori.motore-quantistico, to: fondamenta.schermata-qubit, kind: data, label: probabilità e misure }
+  - { from: motori.motore-atomo, to: fondamenta.laboratorio, kind: data, label: campioni nel worker }
+  - { from: motori.motore-atomo, to: capitolo.esplora, kind: data, label: "campioni nel worker, capitolo 8" }
+  - { from: motori.disegno-3d, to: capitolo.esplora, label: "nuvola di punti, capitolo 8" }
+  - { from: motori.disegno-3d, to: fondamenta.laboratorio, label: nuvola di punti }
   - { from: sviluppo.pubblicato, to: capitolo.mappa, label: link pubblico }
   - { from: sviluppo.base-james, to: motori.motore-atomo, label: idrogenoide }
   - { from: capitolo.esito, to: motori.motore-classico, kind: call, label: ipotesi scelta }
   - { from: motori.motore-classico, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: capitolo.esito, to: motori.motore-quantistico, kind: call, label: natura }
+  - { from: capitolo.esito, to: motori.motore-interferometro, kind: call, label: "natura, capitolo 11" }
   - { from: capitolo.esito, to: motori.motore-atomo, kind: call, label: natura }
   - { from: motori.disegno-3d, to: capitolo.esplora, label: oggetto 3D }
+  - { from: motori.disegno-3d, to: capitolo.scelta, label: banco 3D }
   - { from: motori.motore-quantistico, to: scienza.test-fisici, kind: data, label: provato da }
+  - { from: motori.motore-interferometro, to: scienza.test-fisici, kind: data, label: provato da }
   - { from: motori.motore-atomo, to: scienza.test-fisici, kind: data, label: provato da }
+  - { from: motori.motore-radiazione, to: scienza.test-fisici, kind: data, label: provato da }
+  - { from: capitolo.esito, to: motori.motore-radiazione, kind: call, label: "natura, capitolo 1" }
+  - { from: capitolo.tipo-capitolo, to: motori.motore-quanti-luce, kind: call, label: "natura, capitolo 2" }
+  - { from: capitolo.tipo-capitolo, to: motori.motore-classico, kind: call, label: "natura, capitoli 3 e 5" }
+  - { from: capitolo.tipo-capitolo, to: motori.motore-quantistico, kind: call, label: "natura, capitolo 5" }
+  - { from: capitolo.esplora, to: motori.motore-quantistico, kind: call, label: "magneti in fila, capitolo 5" }
   - { from: scienza.test-fisici, to: sviluppo.check, label: fa parte del check }
   - { from: scienza.errore-fisica, to: sviluppo.squad, label: passo di correzione }
   - { from: scienza.chi-rivede, to: sviluppo.merge, label: "fisica ok" }
   - { from: scienza.testi, to: capitolo.contesto, kind: data, label: testi e fonti }
+  - { from: scienza.testi, to: capitolo.taccuino, kind: data, label: aneddoti e fonti }
+  - { from: fondamenta.guscio, to: capitolo.mappa, label: pagina del gioco }
+  - { from: fondamenta.ci, to: sviluppo.check, label: lo esegue su ogni PR }
+  - { from: fondamenta.deploy, to: sviluppo.pubblicato, label: "Pages dalla v1.0" }
+  - { from: fondamenta.i18n, to: scienza.testi, kind: data, label: legge i testi }
+  - { from: fondamenta.giri-capitolo, to: capitolo.mappa, label: gioca il capitolo 1 }

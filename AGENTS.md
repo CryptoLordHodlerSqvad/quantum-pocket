@@ -21,7 +21,12 @@ These rules apply to every contributor, human or model. The dev squad reads the 
   lives only in `i18n/` and is read through `t(key, { depth, params })`. The code contains no sentence for the
   player.
 - **i18n.** Italian and English, three depths (explorer, enthusiast, researcher). Every language and depth has the
-  same keys and placeholders; numbers through `Intl.NumberFormat`, text inserted with `textContent`.
+  same keys and placeholders; numbers through `Intl.NumberFormat`, lists through `Intl.ListFormat`, plurals
+  through `Intl.PluralRules` (keys `<key>.one` and `<key>.other`), text inserted with `textContent`. English
+  texts use British spelling (colours). `*term*` marks only a term with a definition on tap, never a variable
+  or emphasis. Button labels (`action.*`) have at most 3 words. A forbidden phrase quoted on purpose (a
+  negation, a historical metaphor taken apart) needs an entry in `data/forbidden-exemptions.json` signed by
+  the physics reviewer.
 - **No CDN, no build step beyond `scripts/build.mjs`.** three.js is vendored in `vendor/three-<version>/`; every
   path starts with `./` because the site lives under `/quantum-pocket/`.
 - Never rewrite or empty an existing test file: add new cases.
@@ -44,6 +49,22 @@ These rules apply to every contributor, human or model. The dev squad reads the 
 - A pull request merges only with the check green, the squad review and security passes clean, and, for
   `physics` issues, the physics reviewer's approval.
 - User-visible changes add a line under `Unreleased` in `CHANGELOG.md`.
+
+## How we work
+
+[docs/process.md](docs/process.md): how an issue goes from open to merged on `dev` with the dev squad, the review
+and merge rules, and the traps already met. Read it before the first issue.
+
+## Where we are
+
+- The plan is in the milestones (one per version, v0.1 to v1.0, then v1.1) and their issues:
+  `gh issue list --milestone <version>`, oldest open milestone first.
+- Chapter 1 is playable end to end. The data and texts of chapters 2 to 11 are on `dev`, with most of their
+  engines; the classical engines still missing are in #298. The registry `data/chapters/index.json` lists only
+  the playable chapters and the next one as `coming`.
+- Next: the playable bench and explore of chapter 2 (#42), then the benches of chapters 3 to 11 (#43, #44, #48,
+  #49, #50, #53, #54, #57, #58), each built on the per-chapter modules #42 introduces.
+- Polish issues (`fix`, `ux`, low findings) wait behind playable chapters.
 
 ## Where things are decided
 

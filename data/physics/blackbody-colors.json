@@ -1,0 +1,54 @@
+{
+  "source": "Mitchell N. Charity, \"What color is a blackbody? - some pixel rgb values\", http://www.vendian.org/mncharity/dir3/blackbody/ ; datafile UnstableURLs/bbr_color.html, version 2001-06-22, 10deg rows. Assumptions of the source: CIE 1964 10° colour matching functions, sRGB primaries and gamma, D65 white point, chromaticity only (brightness ignored), strongest channel normalized to 1. 6500 K is not pure white because D65 is not on the Planckian locus. Read 2026-12-10 (physics reviewer). Between rows the game interpolates in linear light.",
+  "grade": "documented",
+  "rows": [
+    {
+      "temperature": 1000,
+      "hex": "#ff3800"
+    },
+    {
+      "temperature": 1500,
+      "hex": "#ff6d00"
+    },
+    {
+      "temperature": 2000,
+      "hex": "#ff8912"
+    },
+    {
+      "temperature": 2500,
+      "hex": "#ffa148"
+    },
+    {
+      "temperature": 3000,
+      "hex": "#ffb46b"
+    },
+    {
+      "temperature": 3500,
+      "hex": "#ffc489"
+    },
+    {
+      "temperature": 4000,
+      "hex": "#ffd1a3"
+    },
+    {
+      "temperature": 4500,
+      "hex": "#ffdbba"
+    },
+    {
+      "temperature": 5000,
+      "hex": "#ffe4ce"
+    },
+    {
+      "temperature": 5500,
+      "hex": "#ffece0"
+    },
+    {
+      "temperature": 6000,
+      "hex": "#fff3ef"
+    },
+    {
+      "temperature": 6500,
+      "hex": "#fff9fd"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>quantum-pocket</title>
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/chapter.css">
+<link rel="stylesheet" href="./css/chapter-header.css">
+<link rel="stylesheet" href="./css/bench.css">
+<link rel="stylesheet" href="./css/settings.css">
+<link rel="stylesheet" href="./css/timeline.css">
+<link rel="stylesheet" href="./css/home.css">
+<link rel="stylesheet" href="./css/notebook.css">
+<link rel="stylesheet" href="./css/environments.css">
+<link rel="stylesheet" href="./css/theme.css">
+<link rel="stylesheet" href="./css/switch.css">
+<link rel="stylesheet" href="./css/predict.css">
+<link rel="stylesheet" href="./css/details.css">
+<link rel="stylesheet" href="./css/photo.css">
+<link rel="stylesheet" href="./css/scatter.css">
+<link rel="stylesheet" href="./css/spectrum.css">
+<link rel="stylesheet" href="./css/stern-gerlach.css">
+<link rel="stylesheet" href="./css/diffraction.css">
+<link rel="stylesheet" href="./css/cloud-chamber.css">
+<link rel="stylesheet" href="./css/bell.css">
+<link rel="stylesheet" href="./css/compton.css">
+<link rel="stylesheet" href="./css/orbitals.css">
+<link rel="stylesheet" href="./css/interferometer.css">
+<link rel="stylesheet" href="./css/characters.css">
+<link rel="stylesheet" href="./css/explore.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="data:,">
+<script type="importmap">
+{"imports":{"three":"./vendor/three-0.187.0/three.module.js"}}
+</script>
+<style>
+#boot { position: fixed; inset: 0; z-index: 10; background: var(--bg); color: var(--text); transition: opacity 160ms ease-out; padding: calc(env(safe-area-inset-top) + 16px) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+#boot.leaving { opacity: 0; pointer-events: none; }
+.boot-header { display: flex; align-items: center; min-height: 48px; }
+#boot-title { margin: 0; font-size: 1.25rem; line-height: 1.4; font-weight: 700; }
+.boot-steps { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; gap: 8px; visibility: hidden; animation: boot-appear 0s 500ms forwards; }
+.boot-steps span { width: 32px; height: 6px; border-radius: 3px; background: var(--accent); opacity: 0.3; animation: boot-step 1200ms step-end 500ms infinite; }
+.boot-steps span:nth-child(2) { animation-delay: 900ms; }
+.boot-steps span:nth-child(3) { animation-delay: 1300ms; }
+@keyframes boot-appear { to { visibility: visible; } }
+@keyframes boot-step { 0% { opacity: 1; } 33.333% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) {
+  .boot-steps span { animation: none; opacity: 1; }
+  #boot { transition: none; }
+}
+:root[data-motion='reduce'] .boot-steps span { animation: none; opacity: 1; }
+:root[data-motion='reduce'] #boot { transition: none; }
+</style>
+<template id="font-faces"><style>
+@font-face { font-family: 'Newsreader'; font-display: swap; src: url('./vendor/fonts/newsreader-1.003/newsreader-400.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Newsreader'; font-display: swap; src: url('./vendor/fonts/newsreader-1.003/newsreader-600.woff2') format('woff2'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Newsreader'; font-display: swap; src: url('./vendor/fonts/newsreader-1.003/newsreader-italic-400.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'QP Mono'; font-display: swap; src: url('./vendor/fonts/ibm-plex-mono-2.3/ibm-plex-mono-500.woff2') format('woff2'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'QP Mono'; font-display: swap; src: url('./vendor/fonts/ibm-plex-mono-2.3/ibm-plex-mono-600.woff2') format('woff2'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Caveat'; font-display: swap; src: url('./vendor/fonts/caveat-2.000/caveat-500.woff2') format('woff2'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Caveat'; font-display: swap; src: url('./vendor/fonts/caveat-2.000/caveat-600.woff2') format('woff2'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Newsreader Fallback'; src: local('Times New Roman'), local('Liberation Serif'), local('Times'); size-adjust: 105.4%; ascent-override: 69.7%; descent-override: 25.1%; line-gap-override: 0%; }
+@font-face { font-family: 'QP Mono Fallback'; src: local('Courier New'), local('Liberation Mono'), local('Courier'); size-adjust: 100%; ascent-override: 102.5%; descent-override: 27.5%; line-gap-override: 0%; }
+</style></template>
+</head>
+<body>
+<div id="boot"><div class="boot-header"><p id="boot-title" translate="no">quantum-pocket</p></div><div class="boot-steps" role="progressbar" aria-labelledby="boot-title"><span></span><span></span><span></span></div></div>
+<main id="app"><canvas id="scene" aria-hidden="true"></canvas></main>
+<button id="main-action" type="button" hidden></button>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

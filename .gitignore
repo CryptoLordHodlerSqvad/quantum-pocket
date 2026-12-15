@@ -10,3 +10,4 @@ tools/squad/dev-squad/logs/*.log
 !tools/squad/dev-squad/logs/lead.log
 !tools/squad/dev-squad/logs/review-loop.log
 !tools/squad/dev-squad/logs/webhook.log
+dist/

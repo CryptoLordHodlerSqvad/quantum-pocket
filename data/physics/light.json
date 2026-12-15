@@ -1,0 +1,12 @@
+{
+  "visible_min_wavelength": {
+    "value": 400,
+    "unit": "nm",
+    "source": "Convention: the edges of the visible range are not sharp (ISO 20473 gives 380-780 nm). The game uses 400 nm as the lower edge, so H-epsilon (n = 7, 397 nm) falls outside and hydrogen shows the four visible Balmer lines n = 3-6 usually quoted. Physics review of PR #108."
+  },
+  "visible_max_wavelength": {
+    "value": 700,
+    "unit": "nm",
+    "source": "Convention paired with the 400 nm lower edge (400-700 nm). H-alpha (656 nm) is inside either way."
+  }
+}
