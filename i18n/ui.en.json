@@ -44,6 +44,7 @@
   },
   "action.known": "What was known",
   "action.skipStory": "Skip the story",
+  "action.toStory": "The story",
   "action.test": "Test it",
   "action.testAgain": "Test it again",
   "action.pause": "Pause",
