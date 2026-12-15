@@ -604,6 +604,14 @@ How a bench wears its schematic (#380, chapter 5; the pattern for #381-#383):
   bench do not depend on the view. While the schematic is shown the canvas is back in `#app` and draws no frame.
 - **Switch.** Two buttons, Schematic and 3D (`aria-pressed`, 44 px), under the view; the choice is
   `settings.benchView` (`null` until the first choice, read as schematic).
+- **3D colours** (#384). The 3D bench wears the same Laboratory tokens as the schematic, read from `.bench-stage`
+  and applied again when the colour scheme changes, without a reload. Every bench part has a role, never a colour:
+  `body` (`--text`, the light drawing of an instrument), `metal` (`--text-2`, frames, stands, magnets, cases),
+  `detail` (`--shade`, holes, slits, film), `table` (`--grid`, the rail plate); an empty place shows its instrument
+  in `--line`, a place that takes the instrument in hand in `--mark`. The roles and tokens are in
+  `src/render/bench-palette.js`; `tests/unit/bench-roles.test.js` fails on a colour literal in a bench file. The two
+  existing lights stay, white, in `benchLights()`: no new light, no shadow, no glow. An instrument is told apart by
+  its shape and its name on the rail and in the drawer, never by colour. Explore scenes keep their own colours.
 
 ### Choose, place, rotate
 
