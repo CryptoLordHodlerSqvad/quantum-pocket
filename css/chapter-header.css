@@ -17,6 +17,11 @@
   border-top: 1px solid var(--line);
 }
 
+[data-style] .chapter-band {
+  background-image: var(--paper);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
 .chapter-band:has(> [hidden]) {
   display: none;
 }
