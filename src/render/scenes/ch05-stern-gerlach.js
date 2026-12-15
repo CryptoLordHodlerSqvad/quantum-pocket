@@ -1,18 +1,16 @@
 import {
   BoxGeometry,
   CylinderGeometry,
-  DirectionalLight,
   Group,
-  HemisphereLight,
 } from 'three';
-import { COLOURS, buildTable, discGeometry, part } from '../bench-models.js';
+import { COLOURS, benchLights, buildTable, discGeometry, part } from '../bench-models.js';
 
 const HALF_PI = Math.PI / 2;
 const BEAM_Y = 0.3;
-const IRON = 0x5f6670;
-const CHAMOTTE = 0xb86b45;
-const HOT = 0xff8a3d;
-const ZINC = 0xdff3d0;
+const IRON = 'metal';
+const CHAMOTTE = 'body';
+const HOT = 'detail';
+const ZINC = 'body';
 
 function lying(geometry) {
   geometry.rotateZ(HALF_PI);
@@ -98,9 +96,7 @@ export function sternGerlachBench(track) {
   const zinc = buildZincScreen(track);
   flat.visible = false;
   zinc.visible = false;
-  const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
-  const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(2, 3, 4);
+  const [hemisphere, sun] = benchLights();
   return {
     parts: [table, oven, knife, plate, flat, zinc, hemisphere, sun],
     targets: { source: oven, sample: knife, detector: plate },
