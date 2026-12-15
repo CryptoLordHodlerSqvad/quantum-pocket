@@ -43,8 +43,8 @@ button offers the next stage.
   enthusiast: 70; researcher: 120). At the bottom, large, the problem as a question.
 - Button: **What was known**.
 - Researcher only (#391): a quiet **Skip the story** link above the story goes straight to the hypotheses. The
-  bench is not one tap away because it tests a hypothesis the player chooses. Back on the hypotheses returns to the
-  story; the story's notebook pages are found when the introduction opens, so skipping loses none and marks none
+  bench is not one tap away because it tests a hypothesis the player chooses. a **The story** link at the top of the hypotheses
+  (researcher only) returns to it; the story's notebook pages are found when the introduction opens, so skipping loses none and marks none
   as seen. Explorer and enthusiast see no skip.
 - Where it bores: the wall of text. Avoided by the word cap per depth and a single image that works: a detail of
   the scene is tappable and becomes the first anecdote about the person (section 3).
