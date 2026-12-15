@@ -43,6 +43,8 @@
     "researcher": "Ogni misura è fatta su un qubit nuovo preparato con lo stesso circuito. Regola di Born: P di zero e P di uno sono i moduli quadri delle ampiezze; le frequenze convergono alle probabilità con fluttuazioni binomiali."
   },
   "action.known": "Cosa si sapeva",
+  "action.skipStory": "Salta la storia",
+  "action.toStory": "La storia",
   "action.test": "Mettila alla prova",
   "action.testAgain": "Provala di nuovo",
   "action.pause": "Pausa",

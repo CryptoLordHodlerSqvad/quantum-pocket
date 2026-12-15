@@ -42,6 +42,10 @@ button offers the next stage.
 - At the top the image: the lab, the year, the place. Below, at most three sentences (explorer: 40 words in all;
   enthusiast: 70; researcher: 120). At the bottom, large, the problem as a question.
 - Button: **What was known**.
+- Researcher only (#391): a quiet **Skip the story** link above the story goes straight to the hypotheses. The
+  bench is not one tap away because it tests a hypothesis the player chooses. a **The story** link at the top of the hypotheses
+  (researcher only) returns to it; the story's notebook pages are found when the introduction opens, so skipping loses none and marks none
+  as seen. Explorer and enthusiast see no skip.
 - Where it bores: the wall of text. Avoided by the word cap per depth and a single image that works: a detail of
   the scene is tappable and becomes the first anecdote about the person (section 3).
 
@@ -826,8 +830,8 @@ thing for itself. The drive comes from autonomy, competence and relatedness. Ins
   more"; always visible for the researcher. Each chapter adds one formula card to the notebook: the formula as its
   author wrote it, its symbols, the experiment that tested it, the source; the explorer's card says the
   idea in words, without the formula.
-- **For the expert**: quantitative predictions, a way to skip the story, historical data beside the engine's
-  (#364, to be specified in its issue).
+- **For the expert**: quantitative predictions, a way to skip the story (Screen 1, #391), historical data beside
+  the engine's (#364, #392).
 - **What changes besides text**: the form of the prediction (three drawings for the explorer, a mark on an axis
   with units for enthusiast and researcher) and the units of the sliders. The loop stays the same.
 

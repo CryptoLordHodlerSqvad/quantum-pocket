@@ -48,7 +48,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const aid = createAid({ doc, t, chapter, tried, seed, refresh: render });
   const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
   const details = createDetails({ doc, sound, win: doc.defaultView });
-  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict };
+  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict, onSkip: () => goTo('hypotheses'), onStory: () => goTo('read') };
   const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => bench.answerUnsuitable() || (prediction === null ? goTo('predict') : enterNature()), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay, toForward: forward.kind === 'open' ? () => onForward(forward.id) : null, toJourney: onJourney, toTimeline: forward.kind === 'open' ? null : exit };
 
   function pushEntry(state) {

@@ -47,9 +47,10 @@ layers:
         label: Introduzione
         runtime: telefono
         status: planned
-        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json. #194: testata in tre righe fisse, ogni tappa riparte dall'alto, azione in una fascia fissa in basso. #269: fuoco sempre sopra la fascia. #37: anno a timbro sopra l'intro, una volta per apertura."
+        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json. #194: testata in tre righe fisse, ogni tappa riparte dall'alto, azione in una fascia fissa in basso. #269: fuoco sempre sopra la fascia. #37: anno a timbro sopra l'intro, una volta per apertura. #391: solo al ricercatore, «Salta la storia» sopra la storia porta alle ipotesi; Indietro la riporta."
         files:
           - { path: src/ui/chapter-screen.js, optional: true }
+          - { path: src/ui/story-skip.js, optional: true }
           - { path: src/ui/details/details.js, optional: true }
           - { path: src/ui/chapter-header.js, optional: true }
           - { path: css/chapter-header.css, optional: true }
