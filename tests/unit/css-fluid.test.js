@@ -6,8 +6,6 @@ const cssDir = new URL('../../css/', import.meta.url);
 const BLOCK = /([^{}]+)\{([^{}]*)\}/g;
 const FIXED = /(?:^|[;\s])(width|height)\s*:\s*(-?\d*\.?\d+)px\s*(?=;|$)/g;
 
-// Every fixed px width/height left in css/. Each one is an icon, a swatch,
-// an SVG drawing, a bar, a decorative pseudo-element or a visually hidden box.
 const EXCEPTIONS = new Map([
   ['base.css | .qubit-bar | height', 'qubit probability bar, no text'],
   ['bell.css | .ch10-flash::before | width', 'flash marker, decorative pseudo-element'],
