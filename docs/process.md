@@ -240,8 +240,9 @@ hold a merge: they become issues. A playable chapter now beats a polished one la
   that injects 150 ms per sampling request. Never raise the threshold or add retries.
 - A touch-to-frame time in headless browsers is mostly the software renderer: in ch08 the first frame after the
   slice touch spent 86 to 1680 ms in `getProgramInfoLog` (SwiftShader linking the clipped shader) and the game's
-  handler 4 to 12 ms (#421). Time from pointerdown to the end of the game's frame with every WebGL call
-  subtracted, best of three seeded touches, with a control that blocks the handler 150 ms.
+  handler 4 to 12 ms (#421). Even with every WebGL call subtracted, the next frame still waited 124 to 683 ms on
+  Chromium's GPU process. Time pointerdown to the end of the game's click handler (state changed, frame
+  requested), best of three seeded touches, with a control that blocks the handler 150 ms.
 - Import the rule under test from `src`, never copy it into the test, and prove both branches. A test that cannot
   fail protects nothing: check it once with a mutation or a positive control.
 
