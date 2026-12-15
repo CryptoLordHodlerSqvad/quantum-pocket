@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, expectTargetsAtLeast, setTextScale, trackConsoleErrors } from './helpers/page-checks.js';
-import { expectNoAxeViolations } from './helpers/a11y.js';
+import { expectNoAxeViolations, settleAnimations } from './helpers/a11y.js';
 import {
   CHAPTERS, PLATE_BLACK, advanceToVerdict, expectDataUntouchedByPlate, openNature,
 } from './helpers/plate.js';
@@ -74,6 +74,7 @@ for (const id of CHAPTERS) {
     await page.setViewportSize({ width: 320, height: 640 });
     await openVerdict(page, id, 0);
     await setTextScale(page, 2);
+    await settleAnimations(page);
     const chapter = await page.locator('#chapter').evaluate((element) => ({
       scrollWidth: element.scrollWidth,
       clientWidth: element.clientWidth,
