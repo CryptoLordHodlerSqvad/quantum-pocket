@@ -6,6 +6,16 @@
     "researcher": "Nel 1909 Taylor, presentato da J. J. Thomson, fotografa la diffrazione di un ago con luce attenuata da vetri affumicati: Thomson pensava che l'energia viaggiasse in unità indivisibili e che a intensità bassissima la diffrazione sarebbe cambiata. Non cambia. Per decenni questo e altri esperimenti vengono letti come interferenza di un *fotone* singolo, ma la luce termica attenuata ha le stesse statistiche di un'onda classica. Nel 1986 Grangier, Roger e Aspect, all'Institut d'Optique di Orsay, usano una *cascata atomica*: il primo fotone annuncia il secondo, e solo in quella finestra si conta. Poi mandano quei fotoni in un *interferometro*."
   },
   "ch11.problem": "Un *quanto* solo, mandato da solo, fa ancora interferenza?",
+  "ch11.known.ch02": {
+    "explorer": "la luce arriva in quanti, e l'energia di ciascuno dipende dal colore",
+    "enthusiast": "la luce viaggia in quanti di energia hν, proporzionale alla frequenza",
+    "researcher": "i quanti di luce di Einstein, di energia hν, di cui Millikan conferma l'equazione"
+  },
+  "ch11.known.ch08": {
+    "explorer": "la teoria quantistica dice quanto è probabile ogni risultato, non quale uscirà",
+    "enthusiast": "la funzione d'onda dà probabilità: il quadrato della sua ampiezza dice quanto è probabile ogni risultato",
+    "researcher": "la regola di Born: |ψ|² dà la probabilità di ogni risultato"
+  },
   "ch11.instrument.cascade": "Atomi in cascata con fotone di annuncio",
   "ch11.instrument.interferometer": "Mach-Zehnder con una lamina in un braccio",
   "ch11.instrument.counters": "Due fotomoltiplicatori alle due uscite",

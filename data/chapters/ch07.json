@@ -21,6 +21,7 @@
     "view": "then",
     "note": "after the accident (1925) the nickel target is about ten large crystals and the curves change (fig. 1, p. 706); with the single crystal of 1927 sharp beams appear only near critical voltages and in directions unrelated to crystal transparency, p. 707. Elsasser (1925) had read the older polycrystalline platinum curves of Davisson and Kunsman as de Broglie waves, not these beams, p. 707"
   },
+  "prerequisites": [{ "chapter": "ch06", "key": "ch07.known.ch06" }],
   "instruments": [
     {
       "id": "electron-gun",

@@ -21,6 +21,7 @@
     "view": "then",
     "note": "what the wave function means: Schrödinger reads psi psi-bar as electric charge density (81, 134-135); Born reads Phi as determining a probability (37, 865-866)"
   },
+  "prerequisites": [{ "chapter": "ch04", "key": "ch08.known.ch04" }, { "chapter": "ch07", "key": "ch08.known.ch07" }],
   "instruments": [
     {
       "id": "many-atoms",

@@ -6,6 +6,16 @@
     "researcher": "Einstein, Podolsky e Rosen danno un criterio: se, senza disturbare un sistema, si può prevedere con certezza una grandezza, a quella grandezza corrisponde un elemento di realtà. Con due particelle correlate in posizione e *impulso*, e assumendo che una misura qui non cambi nulla laggiù, concludono che la descrizione quantistica non è completa, e che una teoria completa è possibile. Bohr risponde che il criterio è ambiguo. La questione resta senza un test decisivo fino al 1964, quando Bell la riscrive come proprietà misurabile delle correlazioni: ogni *teoria locale* con parametri aggiuntivi soddisfa una *disuguaglianza* che la *meccanica quantistica* viola."
   },
   "ch10.problem": "Le coppie di fotoni seguono istruzioni scritte alla partenza?",
+  "ch10.known.ch05": {
+    "explorer": "misurato lungo una direzione, un atomo d'argento dà solo due risultati",
+    "enthusiast": "una misura lungo un asse scelto dà una di due risposte, mai un valore intermedio",
+    "researcher": "la quantizzazione spaziale: lungo il campo il momento dell'atomo d'argento assume solo due valori"
+  },
+  "ch10.known.ch08": {
+    "explorer": "la teoria quantistica dice quanto è probabile ogni risultato, non quale uscirà",
+    "enthusiast": "la funzione d'onda dà probabilità: il quadrato della sua ampiezza dice quanto è probabile ogni risultato",
+    "researcher": "la regola di Born: |ψ|² dà la probabilità di ogni risultato"
+  },
   "ch10.instrument.cascade": "Atomi di calcio eccitati da due laser",
   "ch10.instrument.polarizers": "Due polarizzatori a due uscite",
   "ch10.instrument.photomultipliers": "Fotomoltiplicatori e contatore di coincidenze",

@@ -6,6 +6,11 @@
     "researcher": "In 1916 Sommerfeld and, independently, Debye extend Bohr's rules to the orientation of the *orbit*: in a *magnetic field* the *angular momentum* can have only certain projections along the field. For many it is a symbolic expression, not a physical thing. In 1921 Stern proposes a direct test: a *beam* of silver atoms in an inhomogeneous field. Each atom is a small magnet, and the force that moves it depends on its orientation. If the directions are few, few traces will reach the plate."
   },
   "ch05.problem": "Can an atom in a magnetic field point any which way?",
+  "ch05.known.ch04": {
+    "explorer": "an atom can be only in certain states, each with its own energy",
+    "enthusiast": "Bohr's rule: only certain orbits are allowed, each with its own energy",
+    "researcher": "Bohr's stationary states and his quantum condition on angular momentum"
+  },
   "ch05.instrument.oven": "Silver oven with slits",
   "ch05.instrument.magnet": "Knife-edge magnet",
   "ch05.instrument.plate": "Glass plate",

@@ -6,6 +6,11 @@
     "researcher": "Hertz (1887) descrive senza teoria l'effetto dell'*ultravioletto* sulla scintilla; Lenard (1902) misura una velocità massima degli *elettroni* indipendente dall'intensità, ma non ne trova la legge con la *frequenza*. Einstein (1905) prevede che il *potenziale d'arresto* sia lineare nella frequenza, con una pendenza che non dipende dalla sostanza, e che l'intensità cambi solo il numero degli elettroni. Millikan, a Chicago, prepara superfici di sodio e litio rase nel *vuoto*, misura il *potenziale di contatto* e pubblica nel 1916."
   },
   "ch02.problem": "Luce rossa fortissima sul litio: ne escono elettroni?",
+  "ch02.known.ch01": {
+    "explorer": "l'energia si scambia a piccoli pacchetti",
+    "enthusiast": "l'energia si scambia a pacchetti che crescono con la frequenza",
+    "researcher": "gli elementi di energia di Planck, ε = hν"
+  },
   "ch02.instrument.mercuryLamp": "Lampada a mercurio e monocromatore",
   "ch02.instrument.lithium": "Cilindro di litio raso nel vuoto",
   "ch02.instrument.collector": "Collettore ed elettrometro",

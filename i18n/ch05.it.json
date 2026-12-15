@@ -6,6 +6,11 @@
     "researcher": "Nel 1916 Sommerfeld e, indipendentemente, Debye estendono le regole di Bohr all'orientazione dell'*orbita*: in un *campo magnetico* il *momento angolare* può avere solo certe proiezioni lungo il campo. Per molti è un'espressione simbolica, non una cosa fisica. Nel 1921 Stern propone una prova diretta: un *fascio* di atomi d'argento in un campo disomogeneo. Ogni atomo è un piccolo magnete, e la forza che lo sposta dipende dal suo orientamento. Se le direzioni sono poche, sulla lastra arriveranno poche tracce."
   },
   "ch05.problem": "Un atomo in un campo magnetico può puntare in ogni direzione?",
+  "ch05.known.ch04": {
+    "explorer": "un atomo può stare solo in certi stati, ciascuno con la sua energia",
+    "enthusiast": "la regola di Bohr: sono permesse solo certe orbite, ciascuna con la sua energia",
+    "researcher": "gli stati stazionari di Bohr e la sua condizione quantica sul momento angolare"
+  },
   "ch05.instrument.oven": "Forno d'argento con fenditure",
   "ch05.instrument.magnet": "Magnete a lama",
   "ch05.instrument.plate": "Lastra di vetro",

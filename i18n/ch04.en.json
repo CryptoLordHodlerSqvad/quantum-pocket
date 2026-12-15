@@ -6,6 +6,16 @@
     "researcher": "In 1885 Balmer, working on the four hydrogen lines measured by Ångström, finds that the *wavelengths* are a fixed number, which he calls the fundamental number of hydrogen, multiplied by a fraction of whole squares: the agreement is better than one part in forty thousand. In 1890 Rydberg writes it with *wave numbers*, with a constant that now bears his name. It is an empirical rule: no model of the atom derives it. In 1913 Bohr starts from Rutherford's nuclear atom, an *electron* around a positive charge, and looks for where exactly those lines come from."
   },
   "ch04.problem": "Why does hydrogen give light of only certain precise colours?",
+  "ch04.known.ch03": {
+    "explorer": "the atom has a tiny positive nucleus at its centre",
+    "enthusiast": "almost all the atom's mass sits in a tiny positive nucleus, with the electrons around it",
+    "researcher": "Rutherford's atom: a central charge in a very small volume, the electrons around it"
+  },
+  "ch04.known.ch01": {
+    "explorer": "energy is exchanged in small packets",
+    "enthusiast": "energy is exchanged in packets whose size grows with frequency",
+    "researcher": "Planck's energy elements, ε = hν"
+  },
   "ch04.instrument.tube": "Discharge tube filled with hydrogen",
   "ch04.instrument.grating": "Diffraction grating",
   "ch04.instrument.plate": "Photographic plate",

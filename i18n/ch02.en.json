@@ -6,6 +6,11 @@
     "researcher": "Hertz (1887) describes the effect of *ultraviolet* on the spark without a theory; Lenard (1902) measures a maximum *electron* velocity independent of intensity, but does not find its law with *frequency*. Einstein (1905) predicts that the *stopping potential* is linear in frequency, with a slope that does not depend on the substance, and that intensity changes only the number of electrons. Millikan, in Chicago, prepares sodium and lithium surfaces shaved in *vacuum*, measures the *contact potential* and publishes in 1916."
   },
   "ch02.problem": "Very strong red light on lithium: do electrons come out?",
+  "ch02.known.ch01": {
+    "explorer": "energy is exchanged in small packets",
+    "enthusiast": "energy is exchanged in packets whose size grows with frequency",
+    "researcher": "Planck's energy elements, ε = hν"
+  },
   "ch02.instrument.mercuryLamp": "Mercury lamp and monochromator",
   "ch02.instrument.lithium": "Lithium cylinder shaved in vacuum",
   "ch02.instrument.collector": "Collector and electrometer",

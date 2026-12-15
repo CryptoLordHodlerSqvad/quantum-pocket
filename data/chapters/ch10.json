@@ -21,6 +21,7 @@
     "note": "Bell section II: the «vital assumption» that the result on one side does not depend on the setting on the other; section VI: settings changed during the flight «are crucial»",
     "grade": "documented"
   },
+  "prerequisites": [{ "chapter": "ch05", "key": "ch10.known.ch05" }, { "chapter": "ch08", "key": "ch10.known.ch08" }],
   "instruments": [
     {
       "id": "calcium-cascade",
