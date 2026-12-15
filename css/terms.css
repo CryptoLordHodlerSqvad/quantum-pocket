@@ -6,8 +6,8 @@
 }
 .term:active:not(:disabled) { color: var(--accent); background: none; }
 .term::after {
-  content: ''; position: absolute; left: 50%; top: 50%;
-  min-inline-size: max(100%, 44px); min-block-size: 44px; transform: translate(-50%, -50%);
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+  min-inline-size: max(100%, 44px); transform: translateX(-50%);
 }
 .term-card {
   display: block; margin-block: 0.5rem; padding: 0.75rem 1rem; max-inline-size: 100%; box-sizing: border-box;
@@ -20,6 +20,6 @@
 }
 :is(#chapter, #lab, #qubit, #notebook-panel) .term-card-text { margin: 0; }
 .term-card-close {
-  margin-block-start: 0.25rem; min-height: 44px; padding: 0 4px; border: 0; background: none;
+  margin-block-start: 0.25rem; min-height: 44px; min-inline-size: 44px; padding: 0 4px; border: 0; background: none;
   color: var(--accent); font: inherit; font-size: var(--fs-s); text-decoration: underline; touch-action: manipulation;
 }

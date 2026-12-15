@@ -63,7 +63,7 @@ test('the keyboard opens and closes a definition and focus returns to the term',
   await expect(term).toBeFocused();
 });
 
-test("a term's touch area is at least 44 px", async ({ page }) => {
+test("a term's touch area is at least 44 px wide and stays on its line", async ({ page }) => {
   await openExplorerIntro(page);
   await expectTermHitArea(page, 'blackBody');
 });

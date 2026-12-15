@@ -24,8 +24,16 @@ function buildCard(doc, t, term) {
   return card;
 }
 
+const INLINE_DISPLAY = new Set(['inline', 'contents']);
+
+function firstBoxAbove(el) {
+  let node = el;
+  while (INLINE_DISPLAY.has(getComputedStyle(node).display)) node = node.parentElement;
+  return node;
+}
+
 function placeCard(card, term) {
-  const block = term.closest(BLOCK) ?? term.parentElement;
+  const block = term.closest(BLOCK) ?? firstBoxAbove(term.parentElement);
   if (block.localName === 'li') block.append(card);
   else block.after(card);
   card.scrollIntoView({ block: 'nearest' });

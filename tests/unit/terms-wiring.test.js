@@ -25,9 +25,24 @@ test('terms.css is linked after plate.css and before photo.css, explore.css stay
   assert.equal(links.at(-1), 'explore.css');
 });
 
-test('the term hit area is at least 44 px tall', async () => {
+test('the term hit area stays inside the line box', async () => {
   const css = await read('../../css/terms.css');
-  assert.match(css, /\.term::after \{[^}]*min-block-size: 44px;/);
+  const rule = css.match(/\.term::after \{[^}]*\}/)[0];
+  assert.doesNotMatch(rule, /min-block-size/);
+  assert.match(rule, /top: 0;/);
+  assert.match(rule, /bottom: 0;/);
+});
+
+test('the term observer leaves controls, summaries, details and labels alone', async () => {
+  const source = await read('../../src/ui/terms.js');
+  for (const tag of ['summary', 'details', 'label']) {
+    assert.match(source, new RegExp(`const INERT = '[^']*\\b${tag}\\b`));
+  }
+});
+
+test('the card close button is at least 44 px wide', async () => {
+  const css = await read('../../css/terms.css');
+  assert.match(css, /\.term-card-close \{[^}]*min-inline-size: 44px;/);
 });
 
 test('the term observer writes text with textContent and never innerHTML', async () => {

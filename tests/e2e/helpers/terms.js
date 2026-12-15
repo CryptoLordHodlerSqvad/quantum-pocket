@@ -12,18 +12,17 @@ export function readTerms(lang) {
 }
 
 export async function expectTermHitArea(page, term) {
-  const hits = await page.locator(`button.term[data-term="${term}"]`).evaluate((el) => {
+  const hits = await page.locator(`button.term[data-term="${term}"]`).evaluate((el, minTouch) => {
     el.scrollIntoView({ block: 'center' });
     const { left, top, width, height } = el.getBoundingClientRect();
     const cx = left + width / 2;
-    const cy = top + height / 2;
-    const h = Math.max(width, 44) / 2 - 2;
+    const h = Math.max(width, minTouch) / 2 - 2;
     return [
-      [cx, cy - 20],
-      [cx, cy + 20],
-      [cx - h, cy],
-      [cx + h, cy],
+      [cx, top + 2],
+      [cx, top + height - 2],
+      [cx - h, top + height / 2],
+      [cx + h, top + height / 2],
     ].map(([x, y]) => el.ownerDocument.elementFromPoint(x, y)?.closest('button.term') === el);
-  });
+  }, MIN_TOUCH);
   expect(hits).toEqual([true, true, true, true]);
 }

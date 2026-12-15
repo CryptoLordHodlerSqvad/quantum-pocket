@@ -1,7 +1,7 @@
 import { termPieces } from '../i18n/terms.js';
 import { createTermCard } from './term-card.js';
 
-const INERT = 'button, a, select, option, textarea, script, style, svg, [aria-hidden="true"]';
+const INERT = 'button, a, select, option, textarea, script, style, svg, summary, details, label, [aria-hidden="true"]';
 
 function termButton(doc, piece) {
   const button = doc.createElement('button');
