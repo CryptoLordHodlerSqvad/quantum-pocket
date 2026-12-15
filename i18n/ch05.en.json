@@ -185,5 +185,16 @@
   "ch05.explore.keep": "Only the up or right beam goes on to the next magnet.",
   "ch05.explore.last.z": "Last magnet, vertical: {plus} up, {minus} down",
   "ch05.explore.last.x": "Last magnet, horizontal: {plus} right, {minus} left",
-  "ch05.outcome": "Trace width: you predicted {predicted} mm; measured {measured} mm."
+  "ch05.outcome": "Trace width: you predicted {predicted} mm; measured {measured} mm.",
+  "ch05.schematic.title": "Schematic of the Stern and Gerlach apparatus, Frankfurt 1922",
+  "ch05.schematic.scale": "Lengths along the beam to scale; oven, heights and widths not.",
+  "ch05.schematic.oven": "Electric oven with silver, small hole",
+  "ch05.schematic.aperture": "Circular aperture, platinum",
+  "ch05.schematic.slit": "Slit aperture, where the field begins",
+  "ch05.schematic.beam": "Beam: the region where the silver atoms travel",
+  "ch05.schematic.knifeEdge": "Magnet poles: knife edge above, groove below",
+  "ch05.schematic.flatPoles": "Magnet poles: two flat faces",
+  "ch05.schematic.section": "The poles seen along the beam",
+  "ch05.schematic.plate": "Glass plate at the end of the knife edge",
+  "ch05.schematic.zincScreen": "Zinc sulphide screen"
 }

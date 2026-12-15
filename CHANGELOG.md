@@ -8,6 +8,10 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+### Added
+
+- Bench: two views, a Schematic in white line on cyanotype blue and the 3D scene, switched by two buttons under the view; the bench opens on the schematic and remembers the last choice. Chapter 5 has the first schematic, the Stern and Gerlach apparatus of 1922 drawn from the article, lengths along the beam to scale; the other chapters keep 3D only for now (#380).
+
 ### Changed
 
 - Look: the home and the chapter introduction wear the Story notebook: squared paper, years as ink stamps in a typewriter face, chapter cards on paper with Newsreader text; the card being played has a solid ink border, a finished one a solid grey border, one not yet played a dashed border, each with its label; light and dark (#373).

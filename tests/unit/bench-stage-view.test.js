@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 const root = new URL('../../', import.meta.url);
 const benchCss = await readFile(new URL('css/bench.css', root), 'utf8');
 const stageJs = await readFile(new URL('src/ui/bench-stage.js', root), 'utf8');
-const chapterBenchJs = await readFile(new URL('src/ui/chapter-bench.js', root), 'utf8');
+const chapterBenchJs = await readFile(new URL('src/ui/bench-views.js', root), 'utf8');
 const mainJs = await readFile(new URL('src/main.js', root), 'utf8');
 
 function ruleBody(css, selector) {

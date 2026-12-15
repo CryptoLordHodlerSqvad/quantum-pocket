@@ -13,7 +13,14 @@ export function createPrefs({ settings, storage, motion, sound, lang, chooseLang
     motion.set(next);
   }
 
+  function chooseBenchView(view) {
+    settings.benchView = view;
+    saveSettings(storage, settings);
+  }
+
   return {
+    benchView: () => settings.benchView ?? 'schematic',
+    chooseBenchView,
     soundOn: () => settings.sound,
     chooseSound,
     motionReduced: () => motion.reduced(),

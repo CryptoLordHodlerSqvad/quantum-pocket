@@ -188,5 +188,9 @@
   "chapter.outcome.differs": "Ti aspettavi: {choice}. È andata diversamente.",
   "chapter.outcome.unknown": "Avevi detto di non saperlo. Ora l'hai visto.",
   "chapter.outcome.within": "La tua previsione sta dentro la barra d'errore.",
-  "chapter.outcome.outside": "La tua previsione sta fuori dalla barra d'errore."
+  "chapter.outcome.outside": "La tua previsione sta fuori dalla barra d'errore.",
+  "bench.viewSchematic": "Schema",
+  "bench.view3d": "{dims}D",
+  "bench.viewSwitch": "Disegno del banco",
+  "bench.schematicCm": "{value} cm"
 }
