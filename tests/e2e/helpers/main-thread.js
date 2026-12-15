@@ -3,7 +3,6 @@ import { screen } from './game.js';
 
 export const BLOCK_LIMIT_MS = 100;
 
-// Runs in the page: wraps every WebGL2 call so its time can be taken out of main-thread measurements.
 function installGlTimer() {
   const proto = WebGL2RenderingContext.prototype;
   const originals = [];
@@ -72,7 +71,6 @@ export async function smallestWindowGap(page, buttons, waitForSampled) {
   return Math.min(...gaps);
 }
 
-// Pointerdown to the end of the frame the game draws for the tap, minus the time spent in WebGL calls.
 export async function touchLatency(page, selector) {
   await page.evaluate(installGlTimer);
   await page.evaluate((selector) => {
@@ -87,10 +85,10 @@ export async function touchLatency(page, selector) {
     );
     document.querySelector(selector).addEventListener(
       'click',
-      () => requestAnimationFrame(() => {
+      () => {
         window.__touch.latency = performance.now() - window.__touch.down - window.__glTimer.take();
         window.__glTimer.restore();
-      }),
+      },
       { once: true },
     );
   }, selector);

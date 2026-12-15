@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import { reachExplore, waitForSampled } from './helpers/ch08.js';
 import { BLOCK_LIMIT_MS, smallestTouchLatency } from './helpers/main-thread.js';
 
-// Positive control for the touch check: a 150 ms block in the slice click handler must be seen by it.
 test('a 150 ms block in the slice touch handler fails the touch-to-frame check', async ({ page }) => {
   test.setTimeout(240000);
 
