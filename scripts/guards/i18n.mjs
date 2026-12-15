@@ -5,6 +5,7 @@ const YEAR = /\b\d{4}\b/g;
 const DIGIT = /\d/;
 const MARKUP = /[<>_`]|\*\*/;
 const BRACE = /[{}]/;
+const FORMULA_KEY = /^ch\d{2}\.formula\./;
 const EXEMPTIONS_LABEL = 'data/forbidden-exemptions.json';
 
 const isPlainObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -70,6 +71,7 @@ function pluralPairIssues(dictionaries, langs) {
 
 function capOf(key) {
   if (key.startsWith('action.')) return 'label';
+  if (FORMULA_KEY.test(key)) return 'explorer';
   if (TERM_TEXT.test(key)) return 'explorer';
   return 'text';
 }

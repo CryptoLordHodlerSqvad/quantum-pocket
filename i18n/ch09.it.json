@@ -25,17 +25,17 @@
   "ch09.hypothesis.electron": {
     "explorer": "La lettura ovvia: i raggi cosmici vengono dall'alto, quindi la particella scende. Allora è un comune elettrone negativo.",
     "enthusiast": "Anderson stesso parte da qui: le particelle dei *raggi cosmici* scendono. Con quel verso di curvatura una particella che scende è negativa: un *elettrone*. Nella foto vorrebbe dire entrare sopra a {up} milioni di volt e uscire sotto a {down}.",
-    "researcher": "Nell'articolo di giugno 1932 Anderson assume che le particelle viaggino verso il basso. Con la curvatura osservata, una particella che scende è negativa: un *elettrone*. Il raggio dà l'*impulso* con {formula}. Per la foto del {day} agosto vorrebbe dire entrare sopra la lastra a {up} milioni di volt e uscirne sotto a {down}: più energia dopo il piombo che prima."
+    "researcher": "Nell'articolo di giugno 1932 Anderson assume che le particelle viaggino verso il basso. Con la curvatura osservata, una particella che scende è negativa: un *elettrone*. Il raggio nel campo dà l'*impulso*. Per la foto del {day} agosto vorrebbe dire entrare sopra la lastra a {up} milioni di volt e uscirne sotto a {down}: più energia dopo il piombo che prima."
   },
   "ch09.hypothesis.positive": {
     "explorer": "Un'altra lettura: la particella sale, e allora è positiva. Ma è molto più leggera di un *protone*, con una massa paragonabile a quella di un elettrone.",
     "enthusiast": "Se la particella sale, la stessa curvatura vuol dire carica positiva. La traccia però è sottile e lunga come quella di un *elettrone*. Una particella positiva e leggera: nel 1932 non se ne conosce nessuna.",
-    "researcher": "Se il moto è verso l'alto, la stessa curvatura dà carica positiva. La ionizzazione è quella di un *elettrone*, e il percorso non finisce dentro la camera. Con {formula} e la perdita nel piombo, una massa paragonabile a quella dell'elettrone: una particella positiva leggera, che nessuno ha mai visto."
+    "researcher": "Se il moto è verso l'alto, la stessa curvatura dà carica positiva. La ionizzazione è quella di un *elettrone*, e il percorso non finisce dentro la camera. Con l'*impulso* dato dal raggio e la perdita nel piombo, una massa paragonabile a quella dell'elettrone: una particella positiva leggera, che nessuno ha mai visto."
   },
   "ch09.hypothesis.proton": {
     "explorer": "La sola particella conosciuta con una carica positiva elementare è il protone. Se la traccia è positiva, deve essere un protone.",
     "enthusiast": "Nel 1932 la carica positiva viaggia sempre con il *protone*. Millikan, ricorda Anderson, insiste: sono protoni che scendono. Ma per salire con questa curvatura un protone avrebbe solo {kilovolts} mila volt, e si fermerebbe in aria dopo circa {millimetres} millimetri.",
-    "researcher": "Nell'articolo di giugno Anderson scrive che le positive possono essere solo protoni; Millikan, ricorda Anderson, le vuole protoni che scendono. Ma un *protone* con questo raggio, dato da {formula}, avrebbe {kilovolts} mila volt e un percorso totale in aria di circa {millimetres} millimetri. Anderson confronta con la portata in aria."
+    "researcher": "Nell'articolo di giugno Anderson scrive che le positive possono essere solo protoni; Millikan, ricorda Anderson, le vuole protoni che scendono. Ma un *protone* con questo raggio avrebbe {kilovolts} mila volt e un percorso totale in aria di circa {millimetres} millimetri. Anderson confronta con la portata in aria."
   },
   "ch09.choice.electron": "Un elettrone che scende",
   "ch09.choice.positive": "Una particella positiva leggera che sale",
@@ -211,5 +211,6 @@
   "ch09.schematic.chamber": "Camera a nebbia verticale in sezione: la fotocamera guarda lungo il campo",
   "ch09.schematic.zincScreen": "Schermo al solfuro di zinco al posto della camera",
   "ch09.schematic.counter": "Contatore Geiger da solo, al posto della camera",
-  "ch09.schematic.plate": "Lastra di piombo attraverso il centro della camera, vista frontale"
+  "ch09.schematic.plate": "Lastra di piombo attraverso il centro della camera, vista frontale",
+  "ch09.formula.radius": "r uguale p su e B"
 }

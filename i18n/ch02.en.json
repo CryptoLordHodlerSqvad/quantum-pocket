@@ -9,7 +9,7 @@
   "ch02.known.ch01": {
     "explorer": "energy is exchanged in small packets",
     "enthusiast": "energy is exchanged in packets whose size grows with frequency",
-    "researcher": "Planck's energy elements, ε = hν"
+    "researcher": "Planck's energy elements hν"
   },
   "ch02.instrument.mercuryLamp": "Mercury lamp and monochromator",
   "ch02.instrument.lithium": "Lithium cylinder shaved in vacuum",
@@ -17,12 +17,12 @@
   "ch02.hypothesis.wave": {
     "explorer": "Wave: light carries energy spread everywhere. More light, more energy for the electrons; with faint light you must wait for the energy to build up.",
     "enthusiast": "In Maxwell's theory the energy of light is spread over the wavefront. A more intense light should give faster *electrons*, and a faint light should free them only after a charging time, whatever the colour.",
-    "researcher": "With energy spread continuously over the wavefront, an atom collects only the light falling on its small cross section. In 1916 Millikan estimates the charging time for a standard candle a few metres away: hours, before an *electron*'s worth of energy builds up. The energy would follow intensity, not *frequency*. As a formula: {formula}."
+    "researcher": "With energy spread continuously over the wavefront, an atom collects only the light falling on its small cross section. In 1916 Millikan estimates the charging time for a standard candle a few metres away: hours, before an *electron*'s worth of energy builds up. The energy would follow intensity, not *frequency*."
   },
   "ch02.hypothesis.einstein": {
     "explorer": "Einstein: light comes in *quanta*, each with an energy set by the colour. If one quantum is not enough to free the electron, nothing comes out, however much light arrives.",
     "enthusiast": "Einstein in 1905: light is made of quanta with energy proportional to *frequency*, and each quantum gives all of it to one *electron*. To get out, the electron spends a fixed amount of work. Below a minimum frequency nothing comes out; above it, the maximum energy grows in a straight line with frequency. Intensity changes only how many electrons come out.",
-    "researcher": "Einstein (1905): each quantum gives its energy to one *electron*, which spends a work P characteristic of the solid to get out. The *stopping potential* is linear in *frequency*, with a slope that does not depend on the substance; the velocity distribution does not depend on intensity, the number of electrons is proportional to it. Einstein estimates the potential for *ultraviolet* and finds agreement with Lenard within an order of magnitude. As a formula: {formula}."
+    "researcher": "Einstein (1905): each quantum gives its energy to one *electron*, which spends a work P characteristic of the solid to get out. The *stopping potential* is linear in *frequency*, with a slope that does not depend on the substance; the velocity distribution does not depend on intensity, the number of electrons is proportional to it. Einstein estimates the potential for *ultraviolet* and finds agreement with Lenard within an order of magnitude."
   },
   "ch02.choice.none": "No, not one, however long you wait",
   "ch02.choice.later": "Yes, after some waiting",
@@ -187,5 +187,7 @@
   "ch02.schematic.electrometer": "Electrometer on the electrodes",
   "ch02.schematic.tube": "Vacuum tube; the light enters by a window",
   "ch02.schematic.wheel": "Wheel with sodium, potassium and lithium",
-  "ch02.schematic.knife": "Knife, moved from outside by magnets"
+  "ch02.schematic.knife": "Knife, moved from outside by magnets",
+  "ch02.formula.wave": "t is at least one half m v squared, divided by I times sigma",
+  "ch02.formula.einstein": "capital pi times epsilon equals R over N, times beta nu, minus P"
 }

@@ -1,10 +1,11 @@
 import { DEPTHS } from '../i18n/t.js';
 
-export function moreButton({ doc, t, paragraph, key, params = {}, depth, source = null }) {
+export function moreButton({ doc, t, paragraph, key, params = {}, depth, source = null, formula = null }) {
   let level = depth ?? DEPTHS[0];
   let shown = t(key, { depth: level, params });
   let detail = null;
   let sourced = false;
+  let formulaAdded = false;
   const node = doc.createElement('button');
   node.type = 'button';
   node.className = 'more';
@@ -19,6 +20,10 @@ export function moreButton({ doc, t, paragraph, key, params = {}, depth, source 
       detail = doc.createElement('p');
       detail.className = 'more-detail';
       paragraph.after(detail);
+      if (formula) {
+        detail.after(formula);
+        formulaAdded = true;
+      }
     }
     detail.textContent = text;
   }
@@ -27,7 +32,7 @@ export function moreButton({ doc, t, paragraph, key, params = {}, depth, source 
     const line = doc.createElement('p');
     line.className = 'chapter-source';
     line.textContent = t('chapter.source', { params: { source } });
-    (detail ?? paragraph).after(line);
+    (formulaAdded ? formula : (detail ?? paragraph)).after(line);
     sourced = true;
   }
 
