@@ -1,27 +1,10 @@
-import { unlockedBy, passedBy, pages } from '../game/notebook.js';
+import { unlockedBy, passedBy, pages, byPerson } from '../game/notebook.js';
 import { element } from './chapter-views.js';
-import { sourcedEntry, note } from './sourced-entry.js';
+import { setStyle } from './screen-style.js';
+import { pageNode, formulaSlot } from './notebook-pages.js';
+import { createNotebookTabs } from './notebook-tabs.js';
 
 const HIDDEN_STAGES = new Set(['hypotheses', 'predict', 'nature']);
-
-function foundPage(doc, t, anecdote) {
-  const article = sourcedEntry(doc, t, 'notebook-page', anecdote);
-  if (anecdote.grade === 'told') article.append(note(doc, t('chapter.told')));
-  if (anecdote.translation) article.append(note(doc, t('chapter.translated')));
-  return article;
-}
-
-function silhouettePage(doc, t, step) {
-  const article = element(doc, 'article', null, 'notebook-page notebook-silhouette');
-  const body = element(doc, 'p');
-  body.textContent = t('notebook.hidden', { params: { n: step } });
-  article.append(body);
-  return article;
-}
-
-function pageNode(doc, t, page) {
-  return page.found ? foundPage(doc, t, page.anecdote) : silhouettePage(doc, t, page.step);
-}
 
 export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismiss }) {
   const button = element(doc, 'button', 'notebook-open', 'notebook-open');
@@ -40,6 +23,7 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   live.setAttribute('aria-live', 'polite');
 
   const panel = element(doc, 'div', 'notebook-panel');
+  setStyle(panel, 'notes');
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
   panel.setAttribute('aria-labelledby', 'notebook-title');
@@ -50,17 +34,17 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   const count = element(doc, 'p', 'notebook-count');
   const head = element(doc, 'div', null, 'notebook-head');
   head.append(title, count);
+  const tabs = createNotebookTabs(doc, t);
   const list = element(doc, 'div', null, 'notebook-list');
-  list.tabIndex = 0;
-  list.setAttribute('aria-labelledby', 'notebook-title');
   const foot = element(doc, 'div', null, 'notebook-foot');
   const closeButton = element(doc, 'button', 'notebook-close');
   closeButton.type = 'button';
   closeButton.textContent = t('action.close');
   closeButton.addEventListener('click', onDismiss);
   foot.append(closeButton);
-  panel.append(head, list, foot);
+  panel.append(head, tabs.tablist, list, foot);
   doc.getElementById('app').append(panel);
+  let groups = [];
 
   function refresh() {
     const hasNew = notebook.hasNew();
@@ -71,18 +55,28 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
 
   function open() {
     const entries = pages(chapter, notebook);
+    groups = byPerson(entries);
     const seen = new Set(notebook.data().seen);
-    const fresh = entries.findIndex((page) => page.found && !seen.has(page.id));
+    const fresh = entries.find((page) => page.found && !seen.has(page.id));
     count.textContent = t('notebook.count', {
       params: { found: entries.filter((page) => page.found).length, total: entries.length },
     });
-    const items = entries.map((page) => pageNode(doc, t, page));
-    list.replaceChildren(...items);
+    const nodes = new Map();
+    const panels = tabs.render(groups, (group) =>
+      group.pages.map((page) => {
+        const node = pageNode(doc, t, page);
+        nodes.set(page.id, node);
+        return node;
+      }),
+    );
+    list.replaceChildren(...panels, formulaSlot(doc));
+    tabs.select(Math.max(groups.findIndex((group) => group.pages.includes(fresh)), 0));
     panel.hidden = false;
     notebook.markSeen();
     refresh();
     title.focus({ preventScroll: true });
-    list.scrollTop = fresh < 0 ? 0 : items[fresh].offsetTop - list.offsetTop;
+    const freshNode = fresh && nodes.get(fresh.id);
+    list.scrollTop = freshNode ? freshNode.offsetTop - list.offsetTop : 0;
     onOpen();
   }
 
@@ -120,6 +114,12 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
     restore,
     open,
     close,
-    state: () => ({ ...notebook.data(), open: !panel.hidden, hasNew: notebook.hasNew() }),
+    state: () => ({
+      ...notebook.data(),
+      open: !panel.hidden,
+      hasNew: notebook.hasNew(),
+      persons: groups.map((group) => group.person),
+      tab: groups[tabs.selected()]?.person ?? null,
+    }),
   };
 }
