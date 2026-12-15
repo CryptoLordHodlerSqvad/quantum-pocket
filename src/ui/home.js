@@ -1,8 +1,8 @@
 import { createShellMenu } from './shell-menu.js';
-import { createTimeline, pickChapter, savedSnapshot } from './timeline.js';
+import { createTimeline, pickChapter } from './timeline.js';
 import { element, button } from './chapter-views.js';
 import { SUPPORTED } from '../i18n/lang.js';
-import { chapterStatus } from '../state/progress.js';
+import { chapterStatus, snapshotOf } from '../state/progress.js';
 import { dismissBoot } from './boot.js';
 import { setStyle } from './screen-style.js';
 
@@ -67,7 +67,7 @@ function labButton(doc, label, onTap, id) {
 export function mainActionOf({ t, playable, snapshot, id, others = {} }) {
   const target = pickChapter(playable, snapshot, id, others);
   if (!target) return null;
-  const key = mainActionKey(savedSnapshot(target.id, snapshot, id, others));
+  const key = mainActionKey(snapshotOf({ chapter: id, snapshot, others }, target.id));
   const label =
     playable.length < 2
       ? t(key)

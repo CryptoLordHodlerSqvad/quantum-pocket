@@ -1,5 +1,5 @@
 import { element, button } from './chapter-views.js';
-import { chapterStatus, stepOf } from '../state/progress.js';
+import { chapterStatus, snapshotOf, stepOf } from '../state/progress.js';
 import { STEP_TOTAL } from './chapter-header.js';
 
 function textNode(doc, tag, className, text) {
@@ -34,12 +34,9 @@ function stateOf(t, snapshot) {
   };
 }
 
-export function savedSnapshot(entryId, snapshot, id, others) {
-  return entryId === id ? snapshot : (others[entryId]?.snapshot ?? null);
-}
-
 export function pickChapter(entries, snapshot, id, others = {}) {
-  const statusOf = (entry) => chapterStatus(savedSnapshot(entry.id, snapshot, id, others));
+  const saved = { chapter: id, snapshot, others };
+  const statusOf = (entry) => chapterStatus(snapshotOf(saved, entry.id));
   const own = entries.find((entry) => entry.id === id);
   if (own && ['resume', 'again'].includes(statusOf(own))) return own;
   return entries.find((entry) => statusOf(entry) !== 'done') ?? own ?? entries[0] ?? null;
@@ -91,9 +88,8 @@ export function createTimeline({ doc, t, chapters, onOpen }) {
   const timeline = {
     element: root,
     update(snapshot, id = firstPlayableId, others = {}) {
-      views.forEach((view) =>
-        paint(view, stateOf(t, savedSnapshot(view.chapterId, snapshot, id, others))),
-      );
+      const saved = { chapter: id, snapshot, others };
+      views.forEach((view) => paint(view, stateOf(t, snapshotOf(saved, view.chapterId))));
       if (views.length < 2) return;
       const picked = pickChapter(playable, snapshot, id, others).id;
       views.forEach((view, i) => {
