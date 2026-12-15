@@ -9,8 +9,8 @@
 .ch04-line[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ch04-swatch { width: 16px; height: 16px; border-radius: 3px; flex: none; }
 .ch04-swatch.uv { background: var(--text-2); }
-#explore-series { display: flex; gap: 8px; margin: 8px 0; }
-#explore-series button { min-height: 48px; flex: 1; }
+#explore-series { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+#explore-series button { min-height: 48px; flex: 1 1 auto; }
 #explore-series button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 #explore-drawing { height: 100%; display: flex; align-items: center; justify-content: center; }
 #explore-drawing .ch04-drawing { max-height: 100%; }
