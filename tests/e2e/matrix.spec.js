@@ -3,6 +3,12 @@ import { expectStage, screen } from './helpers/game.js';
 import { chapterAction, uiTexts, waitForGame } from './helpers/journey.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import {
+  expectBenchBudget,
+  expectReopenAtBaseline,
+  expectSceneBudget,
+  memoryCounts,
+} from './helpers/budgets.js';
+import {
   matrixCases,
   matrixChapters,
   openChapter,
@@ -55,13 +61,17 @@ for (const { chapter, depth } of matrixCases(matrixChapters(), FULL)) {
     const errors = trackConsoleErrors(page);
 
     await openChapter(page, chapter);
+    const baseline = await memoryCounts(page);
     await page.tap(`[data-depth="${depth}"]`);
     await page.tap('#chapter-action');
     await expectStage(page, 'hypotheses');
+    await expectBenchBudget(page, chapter);
 
     await playRightPath(page, chapter, depth);
     await page.tap('#chapter-action');
     await expectStage(page, 'explore');
+    await expectSceneBudget(page);
+    await expectReopenAtBaseline(page, baseline);
     await page.tap('#chapter-action');
     await expectStage(page, 'history');
     expectNoConsoleErrors(errors);
