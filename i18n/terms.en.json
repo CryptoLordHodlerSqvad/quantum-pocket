@@ -2,7 +2,7 @@
   "term.blackBody.word": "black body",
   "term.blackBody.text": "An object that absorbs all the light that falls on it. When hot, the light it gives off depends only on its temperature.",
   "term.farInfrared.word": "far infrared",
-  "term.farInfrared.text": "Light with waves far longer than red light's, invisible to the eye. Warm objects give off a lot of it.",
+  "term.farInfrared.text": "Light with waves far longer than red light's, invisible to the eye. Every warm object gives off some of it.",
   "term.infrared.word": "infrared",
   "term.infrared.text": "Light with waves longer than red light's, invisible to the eye. We feel it on the skin as warmth.",
   "term.classicalPhysics.word": "classical physics",

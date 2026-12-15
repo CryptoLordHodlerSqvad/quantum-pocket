@@ -850,8 +850,9 @@ listed variants apply.
     type.
 21. **Notebook**: collected pages turn with the thumb, with a fold shadow.
 22. **Resume halfway**: on reopening, one line, "You were at Rutherford's bench", and the bench as it was.
-23. **Everywhere**: a tap on a term marked `*term*` (photon, spin, node) opens a one-line definition at the chosen
-    depth. Was deferred; brought forward for the explorer (#364).
+23. **Everywhere**: a tap on a term marked `*term*` (photon, spin, node) opens its definition, one or two short
+    sentences, in a card right under the paragraph (#66). Brought forward for the explorer (#364); see "Definitions on
+    tap" in section 7.
 24. **First opening**: no tutorial. The first chapter is the tutorial: the drawer has only two instruments, both
     right.
 
@@ -1041,6 +1042,24 @@ How a screen wears its environment (#373, the pattern for #374-#377):
   and the challenge strip are in the typewriter face, sliders and buttons keep the shared shape and the accent.
   The 3D scene takes its clear colour from the box, so a static scene still draws no new frame. In chapter 8 the
   n / l / m controls sit above the cloud, so the cloud stays in view while the level changes (#361).
+
+Definitions on tap (#66):
+
+- A term is marked `*word*` in an i18n text; `i18n/terms.<lang>.json` holds `term.<id>.word` (the marked forms,
+  separated by `|`, as `frequency|frequencies`) and `term.<id>.text` (the definition, at most 40 words, no formula).
+  One definition serves every depth until a depth needs its own text. The guard (`scripts/guards/terms.mjs`) fails on
+  a mark with no definition, a definition never marked, or a mark in an `action.*` or `term.*` key.
+- `src/ui/terms.js` turns the marks into buttons in one place, after the text is in the DOM (a `MutationObserver` on
+  the body), so no screen calls anything; inside a button, a link or an SVG the asterisks are only removed.
+- The term is a `<button class="term">` inside the sentence: the accent colour and a dotted underline, the line height
+  untouched. WCAG 2.5.8 exempts a target inside a sentence; the house 44 px rule is kept by a transparent `::after`
+  of at least 44 x 44 px centred on the word.
+- A tap, Enter or Space opens `src/ui/term-card.js`: one card in the whole page, in the flow right under the
+  paragraph (inside it for a list item), so it never covers the fixed action and reflows at 320 px with text at 200 %.
+  It reads only tokens (`--surface`, `--text`, `--line`, `--radius`, `--shadow`, the mono face for the word), so it
+  wears Story, Laboratory, Plate or Notes. Escape, Close or a press outside closes it and focus returns to the term;
+  Escape inside the notebook closes only the card. Nothing is trapped and the card is not in the history: Back
+  leaves the stage as always and the card goes with it.
 
 | Token | Story light | Story dark | Lab light | Lab dark | Plate (both) | Notes light | Notes dark |
 |---|---|---|---|---|---|---|---|
