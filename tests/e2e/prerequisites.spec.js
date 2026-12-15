@@ -92,7 +92,7 @@ test('chapter 1 has no known line', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await seed(page, 'explorer', null);
   await openHome(page);
-  await Promise.all([page.waitForEvent('load'), page.tap('#chapter-entry')]);
+  await page.tap('#chapter-entry');
   await waitForGame(page);
   await expectStage(page, 'read');
   await expect(page.locator('.chapter-known')).toHaveCount(0);
