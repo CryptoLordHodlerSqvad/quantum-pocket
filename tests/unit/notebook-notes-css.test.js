@@ -27,6 +27,12 @@ test('notebook-notes.css uses the notes tokens for cover, margin, tape, tabs and
   assert.ok(notesCss.includes('min-height: 44px'));
 });
 
+test('notebook-notes.css keeps the tabs visible and the head compact at 200 % text', () => {
+  for (const rule of ['flex: none', 'align-items: flex-end', 'white-space: nowrap', 'max(50svh, min(85svh, 26rem))']) {
+    assert.ok(notesCss.includes(rule), rule);
+  }
+});
+
 test('notebook-notes.css has no hex colour and no handwriting font', () => {
   const text = notesCss.replaceAll(/#notebook-[\w-]*/g, '');
   assert.doesNotMatch(text, /#[0-9a-fA-F]{3,8}\b/);
