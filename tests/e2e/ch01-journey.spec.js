@@ -40,7 +40,7 @@ for (const depth of DEPTHS) {
     await page.tap('#chapter-action');
     await expectStage(page, 'hypotheses');
     await expect(page.locator('.chapter-card[data-hypothesis="wien"] p').first()).toContainText(
-      texts['ch01.hypothesis.wien'][depth].split('{')[0],
+      shown(texts['ch01.hypothesis.wien'][depth].split('{')[0]),
     );
 
     expect((await screen(page)).bench.ready).toBe(false);
@@ -65,7 +65,7 @@ for (const depth of DEPTHS) {
     expect(resumed.tried).toContain('wien');
     await expect(page.locator('.depth-card')).toHaveCount(0);
     await expect(page.locator('.chapter-card[data-hypothesis="planck"] p').first()).toContainText(
-      texts['ch01.hypothesis.planck'][depth].split('{')[0],
+      shown(texts['ch01.hypothesis.planck'][depth].split('{')[0]),
     );
 
     await page.tap('.chapter-card[data-hypothesis="planck"] button');
