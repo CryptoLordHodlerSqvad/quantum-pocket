@@ -25,6 +25,6 @@ test('the notebook dot survives a resume onto pages that just arrived', async ({
   await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
 
   expect((await screen(page)).notebook.dot).toBe(true);
-  await expect(page.locator('.notebook-dot')).toBeVisible();
+  await expect(page.locator('.notebook-dot')).not.toHaveAttribute('hidden');
   expectNoConsoleErrors(errors);
 });

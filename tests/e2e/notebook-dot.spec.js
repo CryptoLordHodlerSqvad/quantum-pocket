@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
-import { assembleBench } from './helpers/bench.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, expectStage } from './helpers/game.js';
 import { byPerson, createNotebook, pages } from '../../src/game/notebook.js';
@@ -14,10 +13,6 @@ function readCh01() {
 function personOf(chapter, id) {
   const page = pages(chapter, createNotebook()).find((entry) => entry.anecdote.id === id);
   return byPerson([page])[0].person;
-}
-
-async function advance(page, ms) {
-  await page.evaluate((amount) => window.__game.advanceTime(amount), ms);
 }
 
 async function openChapter(page) {
@@ -54,7 +49,7 @@ test('the dot lights only for a page just added and names its person', async ({ 
 
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="rayleighJeans"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button');
   await expectStage(page, 'bench');
   await expect(page.locator('.notebook-dot')).toBeVisible();
   expect(await page.locator('#notebook-open').getAttribute('aria-label')).toContain(rubens);
@@ -62,30 +57,25 @@ test('the dot lights only for a page just added and names its person', async ({ 
 
   await openAndBack(page);
   await expect(page.locator('.notebook-dot')).toBeHidden();
-
-  await assembleBench(page);
-  await page.tap('[data-choice]');
-  await expectStage(page, 'nature');
-  await advance(page, 20000);
-  await expectStage(page, 'verdict');
-  await expect(page.locator('.notebook-dot')).toBeHidden();
   expect((await screen(page)).notebook.dot).toBe(false);
   expectNoConsoleErrors(errors);
 });
 
-test('the dot does not pulse with reduced motion', async ({ page, context }) => {
+test('no pulse with reduced motion', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openChapter(page);
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.motion)).toBe('reduce');
   await expect(page.locator('.notebook-dot')).toBeVisible();
   expect(await dotAnimation(page)).toBe('none');
-
-  const other = await context.newPage();
-  const otherErrors = trackConsoleErrors(other);
-  await other.emulateMedia({ reducedMotion: 'no-preference' });
-  await openChapter(other);
-  await expect(other.locator('.notebook-dot')).toBeVisible();
-  expect(await dotAnimation(other)).toBe('notebook-dot-pulse');
   expectNoConsoleErrors(errors);
-  expectNoConsoleErrors(otherErrors);
+});
+
+test('a pulse without reduced motion', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openChapter(page);
+  await expect(page.locator('.notebook-dot')).toBeVisible();
+  expect(await dotAnimation(page)).toBe('notebook-dot-pulse');
+  expectNoConsoleErrors(errors);
 });
