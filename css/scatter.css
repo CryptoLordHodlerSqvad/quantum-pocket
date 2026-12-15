@@ -9,7 +9,7 @@
 @keyframes ch03-flash { from { stroke-width: 5; } }
 :root[data-motion='reduce'] .ch03-track.flash { animation: none; }
 .ch03-note { font-size: 14px; color: var(--text-2); margin: 4px 0; }
-.ch03-count { display: flex; justify-content: space-between; gap: 8px; min-height: 36px; align-items: center; font-variant-numeric: tabular-nums; }
+.ch03-count { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; min-height: 36px; align-items: center; font-variant-numeric: tabular-nums; }
 #explore-metals.ch03-metals { flex-wrap: wrap; }
 #explore-metals.ch03-metals button { flex: 1 1 30%; }
 #explore-box .ch03-view { max-height: none; height: 100%; }
