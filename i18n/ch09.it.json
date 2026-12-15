@@ -53,8 +53,8 @@
   },
   "ch09.anecdote.mass1850": {
     "explorer": "L'articolo di Anderson comincia così: l'elettrone positivo, la carica positiva elementare, si è sempre trovato con una massa {times} volte quella dell'elettrone. Cioè il protone.",
-    "enthusiast": "La prima frase dell'articolo su Science dice da dove si parte: l'*elettrone* positivo, la carica positiva elementare, si è sempre trovato legato a una massa {times} volte quella dell'elettrone. Nel 1932 vuol dire il *protone*.",
-    "researcher": "Science, settembre 1932, prima frase: finora l'*elettrone* positivo, la carica positiva elementare, si è sempre trovato associato a una massa {times} volte quella dell'elettrone. È il *protone*. Anderson mette in testa la regola che la sua foto rompe."
+    "enthusiast": "La prima frase dell'articolo su Science dice da dove si parte: l'elettrone positivo, la carica positiva elementare, si è sempre trovato legato a una massa {times} volte quella dell'elettrone. Nel 1932 vuol dire il *protone*.",
+    "researcher": "Science, settembre 1932, prima frase: finora l'elettrone positivo, la carica positiva elementare, si è sempre trovato associato a una massa {times} volte quella dell'elettrone. È il *protone*. Anderson mette in testa la regola che la sua foto rompe."
   },
   "ch09.anecdote.millikanPlate": {
     "explorer": "Anderson ricorda: Millikan diceva che erano protoni che scendono. Per sapere da che parte andavano, misero una lastra di piombo in mezzo alla camera.",
@@ -79,7 +79,7 @@
   "ch09.anecdote.negatron": {
     "explorer": "Nel 1933 le nuove particelle prendono un nome: *positroni*. Anderson propone anche negatroni per gli elettroni. Il primo nome resta, il secondo no.",
     "enthusiast": "Physical Review, 1933: queste particelle si chiameranno *positroni*. Per simmetria Anderson propone di chiamare l'*elettrone* negatrone. Positrone resta in tutti i libri; negatrone quasi nessuno lo usa.",
-    "researcher": "Nel riassunto dell'articolo del 1933, firmato dall'editore: queste particelle saranno chiamate *positroni*. Anderson nel testo contrae *elettrone* positivo in positrone e propone, per simmetria, negatrone per l'elettrone. Il primo nome resta; il secondo sopravvive appena in qualche testo di fisica nucleare."
+    "researcher": "Nel riassunto dell'articolo del 1933, firmato dall'editore: queste particelle saranno chiamate *positroni*. Anderson nel testo contrae elettrone positivo in positrone e propone, per simmetria, negatrone per l'elettrone. Il primo nome resta; il secondo sopravvive appena in qualche testo di fisica nucleare."
   },
   "ch09.anecdote.cows": {
     "explorer": "Su Science, subito sotto la firma di Anderson, comincia una nota sulle mucche da latte e il fluoro.",
@@ -118,7 +118,7 @@
   },
   "ch09.wonder": {
     "explorer": "La traccia sale, è positiva ed è molto più leggera di un protone, con una massa paragonabile a quella di un elettrone. È una particella che nessuno aveva mai visto.",
-    "enthusiast": "La particella sale, e con quella curvatura è positiva. Percorre troppa strada per essere un *protone*. È un *elettrone* positivo, il primo pezzo di quella che oggi chiamiamo antimateria.",
+    "enthusiast": "La particella sale, e con quella curvatura è positiva. Percorre troppa strada per essere un *protone*. È un elettrone positivo, il primo pezzo di quella che oggi chiamiamo antimateria.",
     "researcher": "Verso del moto dal piombo, segno della carica dalla curvatura, massa dal percorso: positiva e leggera. Nel 1932 positivo voleva dire *protone*, e questa traccia rompe la regola. Oggi la leggiamo come la prima *antiparticella*: stessa massa dell'*elettrone*, carica opposta."
   },
   "ch09.ladder.point": {
@@ -150,7 +150,7 @@
   "ch09.openProblem": {
     "explorer": "Se esistono, perché nessuno li aveva visti prima? E da dove vengono? Nessuno lo sa ancora.",
     "enthusiast": "Restano domande. Perché i *positroni* non si erano mai visti? Anderson pensa che siano frammenti strappati ai nuclei; Blackett e Occhialini li leggono con i buchi di Dirac. E la massa: uguale a quella dell'*elettrone*, o solo piccola?",
-    "researcher": "All'inizio del 1933 tre domande. Perché nessuno aveva mai visto un *elettrone* positivo, se i *raggi cosmici* ne producono? Da dove viene: un frammento espulso dal *nucleo*, come pensa Anderson, o una coppia creata dall'energia, come leggono Blackett e Occhialini con la teoria di Dirac? E la massa: Anderson può dire solo meno di venti masse elettroniche."
+    "researcher": "All'inizio del 1933 tre domande. Perché nessuno aveva mai visto un elettrone positivo, se i *raggi cosmici* ne producono? Da dove viene: un frammento espulso dal *nucleo*, come pensa Anderson, o una coppia creata dall'energia, come leggono Blackett e Occhialini con la teoria di Dirac? E la massa: Anderson può dire solo meno di venti masse elettroniche."
   },
   "ch09.explore.explain": {
     "explorer": "Oggi: cambia il campo e l'*impulso*, e guarda come cambia il cerchio della traccia.",

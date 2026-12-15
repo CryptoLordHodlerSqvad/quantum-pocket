@@ -53,8 +53,8 @@
   },
   "ch09.anecdote.mass1850": {
     "explorer": "Anderson's article begins: the positive electron, the unit of positive charge, has always been found with a mass {times} times the electron's. That is, the proton.",
-    "enthusiast": "The first sentence of the Science article says where things stand: the positive *electron*, the unit of positive charge, has always been found tied to a mass {times} times the electron's. In 1932 that means the *proton*.",
-    "researcher": "Science, September 1932, first sentence: so far the positive *electron*, the unit of positive charge, has always been found associated with a mass {times} times that of the electron. That is the *proton*. Anderson opens with the rule his photograph breaks."
+    "enthusiast": "The first sentence of the Science article says where things stand: the positive electron, the unit of positive charge, has always been found tied to a mass {times} times the electron's. In 1932 that means the *proton*.",
+    "researcher": "Science, September 1932, first sentence: so far the positive electron, the unit of positive charge, has always been found associated with a mass {times} times that of the electron. That is the *proton*. Anderson opens with the rule his photograph breaks."
   },
   "ch09.anecdote.millikanPlate": {
     "explorer": "Anderson recalls: Millikan said they were protons coming down. To learn which way they went, they put a lead plate across the chamber.",
@@ -79,7 +79,7 @@
   "ch09.anecdote.negatron": {
     "explorer": "In 1933 the new particles get a name: *positrons*. Anderson also proposes negatrons for electrons. The first name stays, the second does not.",
     "enthusiast": "Physical Review, 1933: these particles will be called *positrons*. For symmetry Anderson proposes to call the *electron* a negatron. Positron is in every book; hardly anyone uses negatron.",
-    "researcher": "In the abstract of the 1933 article, signed by the editor: these particles will be called *positrons*. In the text Anderson contracts positive *electron* to positron and proposes, for symmetry, negatron for the electron. The first name stays; the second barely survives in a few nuclear physics texts."
+    "researcher": "In the abstract of the 1933 article, signed by the editor: these particles will be called *positrons*. In the text Anderson contracts positive electron to positron and proposes, for symmetry, negatron for the electron. The first name stays; the second barely survives in a few nuclear physics texts."
   },
   "ch09.anecdote.cows": {
     "explorer": "In Science, right below Anderson's signature, begins a note on dairy cows and fluorine.",
@@ -94,7 +94,7 @@
   "ch09.history.physRev": {
     "explorer": "In 1933 Anderson has {tracks} tracks. The particle is positive and weighs less than {times} electrons.",
     "enthusiast": "Physical Review, March 1933: with {tracks} tracks Anderson can say the charge is no more than twice the *electron*'s and the mass less than {times} times. Equal to the electron? He cannot say yet.",
-    "researcher": "Physical Review, March 1933, the positive *electron*: charge less than twice the electron's, mass less than {times} times, mostly from the best photograph among {tracks} tracks. Anderson thinks *positrons* are fragments knocked out of nuclei by *cosmic rays*. He knows the work of Blackett and Occhialini only from press reports."
+    "researcher": "Physical Review, March 1933, the positive electron: charge less than twice the electron's, mass less than {times} times, mostly from the best photograph among {tracks} tracks. Anderson thinks *positrons* are fragments knocked out of nuclei by *cosmic rays*. He knows the work of Blackett and Occhialini only from press reports."
   },
   "ch09.history.pairs": {
     "explorer": "In Cambridge Blackett and Occhialini fire the chamber only when something passes. They see positrons and electrons born in pairs.",
@@ -118,7 +118,7 @@
   },
   "ch09.wonder": {
     "explorer": "The track goes up, it is positive, and it is far lighter than a proton, with a mass comparable to an electron's. It is a particle nobody had ever seen.",
-    "enthusiast": "The particle goes up, and with that curvature it is positive. It travels too far to be a *proton*. It is a positive *electron*, the first piece of what we now call antimatter.",
+    "enthusiast": "The particle goes up, and with that curvature it is positive. It travels too far to be a *proton*. It is a positive electron, the first piece of what we now call antimatter.",
     "researcher": "Direction of motion from the lead, sign of the charge from the curvature, mass from the length of the path: positive and light. In 1932 positive meant *proton*, and this track breaks the rule. Today we read it as the first *antiparticle*: the *electron*'s mass, the opposite charge."
   },
   "ch09.ladder.point": {
@@ -150,7 +150,7 @@
   "ch09.openProblem": {
     "explorer": "If they exist, why had nobody seen them before? And where do they come from? Nobody knows yet.",
     "enthusiast": "Questions remain. Why had *positrons* never been seen? Anderson thinks they are fragments torn from nuclei; Blackett and Occhialini read them with Dirac's holes. And the mass: equal to the *electron*'s, or just small?",
-    "researcher": "Early in 1933, three questions. Why had nobody ever seen a positive *electron*, if *cosmic rays* produce them? Where does it come from: a fragment ejected from the *nucleus*, as Anderson thinks, or a pair created from energy, as Blackett and Occhialini read it with Dirac's theory? And the mass: Anderson can only say less than twenty electron masses."
+    "researcher": "Early in 1933, three questions. Why had nobody ever seen a positive electron, if *cosmic rays* produce them? Where does it come from: a fragment ejected from the *nucleus*, as Anderson thinks, or a pair created from energy, as Blackett and Occhialini read it with Dirac's theory? And the mass: Anderson can only say less than twenty electron masses."
   },
   "ch09.explore.explain": {
     "explorer": "Today: change the field and the *momentum*, and watch how the circle of the track changes.",

@@ -195,7 +195,7 @@
   "term.eigenvalue.text": "One of the special values for which an equation has acceptable solutions. In Schrödinger's equation for hydrogen they are the allowed energies.",
   "term.bohrRadius.word": "Bohr radius",
   "term.bohrRadius.text": "The radius of the smallest orbit in Bohr's model, about fifty-three picometres. Today it is the most probable distance of the electron from the nucleus in hydrogen's lowest state.",
-  "term.bellInequality.word": "Bell inequality|Bell inequalities|inequality",
+  "term.bellInequality.word": "Bell inequality|Bell inequalities",
   "term.bellInequality.text": "A limit on the correlations between distant measurements that every local theory must respect. Quantum mechanics predicts, and experiments find, correlations beyond it.",
   "term.hiddenVariable.word": "hidden variables|hidden-variable",
   "term.hiddenVariable.text": "Extra quantities, beyond the quantum state, that would fix in advance the result of every measurement.",
