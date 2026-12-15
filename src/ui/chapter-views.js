@@ -4,6 +4,7 @@ import { stepFor, clampToAxis } from './predict-axis.js';
 import { curveThumb, unknownThumb } from './thumbs.js';
 import { characterView } from './character-view.js';
 import { element, button, text } from './view-parts.js';
+import { stamp as stampOf } from './stamp.js';
 
 export { element, button, text } from './view-parts.js';
 
@@ -79,8 +80,7 @@ function hypothesisCard(context, hypothesis) {
   context.details.thumb(thumb, hypothesis.id);
   card.append(title, body, thumb, source);
   if (discarded) {
-    const stamp = element(doc, 'p', null, 'chapter-stamp');
-    stamp.textContent = t('chapter.notHolds');
+    const stamp = stampOf(doc, t, false);
     const tested = element(doc, 'p', null, 'chapter-tested');
     tested.textContent = t('chapter.tested');
     card.append(stamp, tested);

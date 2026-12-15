@@ -8,6 +8,7 @@ import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
 import { outcomeLine } from './outcome-line.js';
+import { stamp as stampOf } from './stamp.js';
 
 const MARK_HALF_SPAN = 20;
 const CROSS = 0.1;
@@ -136,16 +137,14 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
   const outcome = outcomeLine({ doc, t, chapter, outcome: verdict.outcome });
   const outcomeParts = outcome ? [outcome] : [];
   if (verdict.holds) {
-    const stamp = element(doc, 'p', null, 'chapter-stamp holds');
-    stamp.textContent = t('chapter.holds');
+    const stamp = stampOf(doc, t, true);
     const wonder = element(doc, 'p');
     wonder.textContent = t(`${chapter.id}.wonder`);
     const more = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder`, depth: depth() });
     view.append(stamp, ...outcomeParts, wonder, more);
     return view;
   }
-  const stamp = element(doc, 'p', null, 'chapter-stamp');
-  stamp.textContent = t('chapter.notHolds');
+  const stamp = stampOf(doc, t, false);
   const gap = element(doc, 'p', 'chapter-gap');
   gap.textContent = t('ch02.gap', {
     params: { count: verdict.count, seconds: verdict.seconds },

@@ -8,6 +8,7 @@ import { outcomeLine } from './outcome-line.js';
 import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight } from './nature-rules.js';
+import { stamp as stampOf } from './stamp.js';
 
 export const DOT_RADIUS = 2.5;
 const X_TICK = 100;
@@ -119,8 +120,7 @@ export function natureView({ doc, t, chapter, chart, chosen, ghost, count, beyon
 }
 
 function holdsParts({ doc, t, chapter, verdict, depth }) {
-  const stamp = element(doc, 'p', null, 'chapter-stamp holds');
-  stamp.textContent = t('chapter.holds');
+  const stamp = stampOf(doc, t, true);
   const wonder = element(doc, 'p');
   wonder.textContent = t(`${chapter.id}.wonder`);
   const wonderMore = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder`, depth: depth() });
@@ -136,8 +136,7 @@ function holdsParts({ doc, t, chapter, verdict, depth }) {
 
 function gapParts({ doc, t, chapter, chosen, verdict }) {
   const lang = doc.documentElement.lang;
-  const stamp = element(doc, 'p', null, 'chapter-stamp');
-  stamp.textContent = t('chapter.notHolds');
+  const stamp = stampOf(doc, t, false);
   const gap = element(doc, 'p', 'chapter-gap');
   gap.textContent = t(`${chapter.id}.gap.${chosen.id}`, {
     params: {
