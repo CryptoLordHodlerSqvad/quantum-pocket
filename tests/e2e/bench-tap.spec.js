@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, reachBench } from './helpers/game.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function tapCentre(page, rect) {
   await page.touchscreen.tap((rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2);
@@ -16,6 +17,7 @@ test('bench tap: picking the cavity lights the source place and leaves the detec
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await page.tap('[data-instrument="cavity"]');
   await expect
@@ -28,6 +30,7 @@ test('bench tap: each 3D place is at least 48 px wide and 48 px tall', async ({ 
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const { taps } = (await screen(page)).bench.scene;
   for (const place of ['source', 'detector']) {
@@ -43,6 +46,7 @@ test('bench tap: tapping the source place mounts the picked cavity and a second 
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await page.tap('[data-instrument="cavity"]');
   const { taps } = (await screen(page)).bench.scene;
@@ -65,6 +69,7 @@ test('bench tap: mounting both instruments with 3D taps makes the bench ready an
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await page.tap('[data-instrument="cavity"]');
   await tapCentre(page, (await screen(page)).bench.scene.taps.source);
@@ -85,6 +90,7 @@ test('bench tap: a tap on the stage corner outside the places changes nothing', 
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await page.tap('[data-instrument="cavity"]');
   const before = (await screen(page)).bench;
@@ -110,6 +116,7 @@ test('bench tap: a touch drag that starts on the source place does not mount the
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await page.tap('[data-instrument="cavity"]');
   const { taps } = (await screen(page)).bench.scene;

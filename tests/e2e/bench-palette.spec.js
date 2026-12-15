@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, reachBench } from './helpers/game.js';
+import { chooseBenchView } from './helpers/schematic.js';
 import { BENCH_TOKENS } from '../../src/render/bench-palette.js';
 
 const TOKENS = Object.values(BENCH_TOKENS);
@@ -27,6 +28,7 @@ test('bench palette: the 3D colours follow the lab tokens, light and dark, witho
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const light = await readStageTokens(page);
   expect(light.style).toBe('lab');

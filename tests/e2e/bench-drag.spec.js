@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, reachBench } from './helpers/game.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function centre(page, selector) {
   await page.locator(selector).evaluate((el) => el.scrollIntoView({ block: 'nearest' }));
@@ -47,6 +48,7 @@ test('bench drag: a long drag of the cavity onto the source place mounts it', as
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const cavity = await centre(page, '[data-instrument="cavity"]');
   await drag(page, browserName, cavity, await centre(page, '[data-slot="source"]'), 450);
@@ -62,6 +64,7 @@ test('bench drag: a quick swipe away from the cavity changes nothing', async ({
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const from = await centre(page, '[data-instrument="cavity"]');
   await drag(page, browserName, from, { x: from.x, y: from.y - 200 }, 0);
@@ -78,6 +81,7 @@ test('bench drag: dropping the cavity on the detector place or the drawer title 
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const cavity = await centre(page, '[data-instrument="cavity"]');
   await drag(page, browserName, cavity, await centre(page, '[data-slot="detector"]'), 450);
@@ -99,6 +103,7 @@ test('bench drag: a held drag shows the ghost over the lit source place until re
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const cavity = await centre(page, '[data-instrument="cavity"]');
   await page.tap('[data-instrument="cavity"]');
@@ -126,6 +131,7 @@ test('bench drag: a tap on the source place after a drop takes the cavity out', 
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const cavity = await centre(page, '[data-instrument="cavity"]');
   await drag(page, browserName, cavity, await centre(page, '[data-slot="source"]'), 450);
@@ -153,6 +159,7 @@ test.describe('bench drag without WebGL', () => {
     const errors = trackConsoleErrors(page);
     await page.goto('./?seed=7');
     await reachBench(page);
+    await chooseBenchView(page, '3d');
 
     const cavity = await centre(page, '[data-instrument="cavity"]');
     await drag(page, browserName, cavity, await centre(page, '[data-slot="source"]'), 450);

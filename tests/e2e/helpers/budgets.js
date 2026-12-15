@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { expectStage, screen } from './game.js';
 import { assembleRightBench } from './matrix.js';
 import { settledFrame } from './page-checks.js';
+import { chooseBenchView } from './schematic.js';
 
 export const MAX_CALLS = 24;
 export const MAX_TRIANGLES = 50000;
@@ -21,6 +22,7 @@ export async function expectSceneBudget(page) {
 export async function expectBenchBudget(page, chapter) {
   await page.tap(`.chapter-card[data-hypothesis="${chapter.hypotheses[0].id}"] button:not(.term)`);
   await expectStage(page, 'bench');
+  await chooseBenchView(page, '3d');
   await assembleRightBench(page, chapter);
   await expectSceneBudget(page);
   await page.goBack();
