@@ -190,6 +190,7 @@
   "anecdotes": [
     {
       "id": "dirac-protons",
+      "person": "Dirac",
       "key": "ch09.anecdote.diracProtons",
       "source": "Dirac, Proc. R. Soc. A 126, 360-365 (1930)",
       "grade": "documented",
@@ -198,6 +199,7 @@
     },
     {
       "id": "mass-1850",
+      "person": "Anderson",
       "key": "ch09.anecdote.mass1850",
       "source": "Anderson, Science 76, 238-239 (1932)",
       "grade": "documented",
@@ -209,6 +211,7 @@
     },
     {
       "id": "millikan-plate",
+      "person": "Anderson",
       "key": "ch09.anecdote.millikanPlate",
       "source": "Anderson, Engineering & Science, 13-14 (1982)",
       "grade": "told",
@@ -217,6 +220,7 @@
     },
     {
       "id": "fifteen",
+      "person": "Anderson",
       "key": "ch09.anecdote.fifteen",
       "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
       "grade": "documented",
@@ -229,6 +233,7 @@
     },
     {
       "id": "anti-electron",
+      "person": "Dirac",
       "key": "ch09.anecdote.antiElectron",
       "source": "Dirac, Proc. R. Soc. A 133, 60-72 (1931)",
       "grade": "documented",
@@ -237,6 +242,7 @@
     },
     {
       "id": "no-part",
+      "person": "Anderson",
       "key": "ch09.anecdote.noPart",
       "source": "Anderson, Engineering & Science, 13-14 (1982)",
       "grade": "told",
@@ -245,6 +251,7 @@
     },
     {
       "id": "negatron",
+      "person": "Anderson",
       "key": "ch09.anecdote.negatron",
       "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
       "grade": "documented",
@@ -253,6 +260,7 @@
     },
     {
       "id": "cows",
+      "person": "Anderson",
       "key": "ch09.anecdote.cows",
       "source": "Science 76, 239 (1932)",
       "grade": "documented",

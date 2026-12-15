@@ -172,6 +172,7 @@
   "anecdotes": [
     {
       "id": "tube",
+      "person": "Compton",
       "key": "ch06.anecdote.tube",
       "params": {
         "times": 125
@@ -183,6 +184,7 @@
     },
     {
       "id": "faint",
+      "person": "Compton",
       "key": "ch06.anecdote.faint",
       "params": {
         "fraction": 25000
@@ -194,6 +196,7 @@
     },
     {
       "id": "fluorescence",
+      "person": "Compton",
       "key": "ch06.anecdote.fluorescence",
       "source": "Compton, Phys. Rev. 21, 485 (1923)",
       "at": "read",
@@ -202,6 +205,7 @@
     },
     {
       "id": "debye",
+      "person": "Debye",
       "key": "ch06.anecdote.debye",
       "source": "Debye, Phys. Z. 24, 161-166 (1923); Compton, Phys. Rev. 21, 502 (1923)",
       "at": "history",
@@ -211,6 +215,7 @@
     },
     {
       "id": "duane",
+      "person": "Duane",
       "key": "ch06.anecdote.duane",
       "source": "Clark & Duane, Proc. Natl. Acad. Sci. 9, 413-424 (1923); Allison & Duane, Proc. Natl. Acad. Sci. 11, 25-27 (1925)",
       "at": "verdict",
@@ -220,6 +225,7 @@
     },
     {
       "id": "debate",
+      "person": "Duane",
       "key": "ch06.anecdote.debate",
       "source": "Allison, Biogr. Mem. Natl. Acad. Sci., 85-86 (1965)",
       "grade": "told",
@@ -228,6 +234,7 @@
     },
     {
       "id": "cloud-chamber",
+      "person": "Compton",
       "key": "ch06.anecdote.cloudChamber",
       "params": {
         "photos": 1300,
@@ -241,6 +248,7 @@
     },
     {
       "id": "marks",
+      "person": "Debye",
       "key": "ch06.anecdote.marks",
       "params": {
         "marks": 6000

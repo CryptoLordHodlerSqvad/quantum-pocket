@@ -213,6 +213,7 @@
   "anecdotes": [
     {
       "id": "platinum",
+      "person": "Geiger, Marsden",
       "key": "ch03.anecdote.platinum",
       "params": {
         "ratio": 8000
@@ -224,6 +225,7 @@
     },
     {
       "id": "young-marsden",
+      "person": "Rutherford",
       "key": "ch03.anecdote.youngMarsden",
       "params": {
         "age": 20
@@ -235,6 +237,7 @@
     },
     {
       "id": "counting",
+      "person": "Geiger, Marsden",
       "key": "ch03.anecdote.counting",
       "params": {
         "low": 5,
@@ -248,6 +251,7 @@
     },
     {
       "id": "surprising",
+      "person": "Geiger, Marsden",
       "key": "ch03.anecdote.surprising",
       "source": "Geiger & Marsden, Proc. R. Soc. A 82, 495-500 (1909)",
       "grade": "documented",
@@ -258,6 +262,7 @@
     },
     {
       "id": "shell",
+      "person": "Rutherford",
       "key": "ch03.anecdote.shell",
       "params": {
         "inches": 15
@@ -271,6 +276,7 @@
     },
     {
       "id": "helium",
+      "person": "Rutherford",
       "key": "ch03.anecdote.helium",
       "params": {
         "charge": 100,

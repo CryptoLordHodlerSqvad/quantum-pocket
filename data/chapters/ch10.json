@@ -217,6 +217,7 @@
   "anecdotes": [
     {
       "id": "newspaper",
+      "person": "Einstein",
       "key": "ch10.anecdote.newspaper",
       "params": {
         "day": 4,
@@ -229,6 +230,7 @@
     },
     {
       "id": "letter",
+      "person": "Einstein",
       "key": "ch10.anecdote.letter",
       "params": {
         "day": 19
@@ -241,6 +243,7 @@
     },
     {
       "id": "hours",
+      "person": "Freedman, Clauser",
       "key": "ch10.anecdote.hours",
       "params": {
         "hours": 200,
@@ -253,6 +256,7 @@
     },
     {
       "id": "nuts",
+      "person": "Freedman, Clauser",
       "key": "ch10.anecdote.nuts",
       "source": "Clauser, Nobel Prize interview, 6 December 2022",
       "at": "verdict",
@@ -262,6 +266,7 @@
     },
     {
       "id": "journal",
+      "person": "Bell",
       "key": "ch10.anecdote.journal",
       "params": {
         "cents": 10,
@@ -275,6 +280,7 @@
     },
     {
       "id": "brandeis",
+      "person": "Bell",
       "key": "ch10.anecdote.brandeis",
       "source": "Bell, Physics 1, 195-200 (1964)",
       "at": "history",
@@ -283,6 +289,7 @@
     },
     {
       "id": "archive",
+      "person": "Freedman, Clauser",
       "key": "ch10.anecdote.archive",
       "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
       "at": "explore",
@@ -291,6 +298,7 @@
     },
     {
       "id": "nobel",
+      "person": "Bell",
       "key": "ch10.anecdote.nobel",
       "params": {
         "years": 58

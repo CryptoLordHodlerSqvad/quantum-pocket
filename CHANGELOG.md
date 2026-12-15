@@ -13,6 +13,7 @@ major when an old save no longer loads.
 - Look: the home and the chapter introduction wear the Story notebook: squared paper, years as ink stamps in a typewriter face, chapter cards on paper with Newsreader text; the card being played has a solid ink border, a finished one a solid grey border, one not yet played a dashed border, each with its label; light and dark (#373).
 - Look: the hypotheses and "How it went" wear the Story notebook in every chapter: cards on paper, a tested hypothesis with a dashed border and the same "Does not hold" stamp as the verdict, sources in the typewriter face; light and dark (#374).
 - Look: "Nature answers" wears the Measurement plate in every chapter: black ground in both themes, sharp dots and traces with their colours unchanged, the counter in the typewriter face with fixed-width digits (#375).
+- Look: the notebook wears the Notes environment: a ruled page with a red margin on a blue cover, one tab per person of the chapter, found anecdotes as cards held with tape, sources in the typewriter face, the anecdotes not yet found as pencilled silhouettes and room for a formula card; the dot on the notebook button lights only when a page has just been added, and says whose (#377).
 
 ### Fixed
 

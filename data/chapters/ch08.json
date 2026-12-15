@@ -172,6 +172,7 @@
   "anecdotes": [
     {
       "id": "arosa",
+      "person": "Schrödinger",
       "key": "ch08.anecdote.arosa",
       "params": {
         "letterDay": 27,
@@ -184,6 +185,7 @@
     },
     {
       "id": "debye",
+      "person": "Schrödinger",
       "key": "ch08.anecdote.debye",
       "source": "Bloch, Physics Today 29(12), 23-24 (1976)",
       "grade": "told",
@@ -193,6 +195,7 @@
     },
     {
       "id": "string",
+      "person": "Schrödinger",
       "key": "ch08.anecdote.string",
       "source": "Schrödinger, Ann. Phys. 79, 361 and 371 (1926)",
       "grade": "documented",
@@ -202,6 +205,7 @@
     },
     {
       "id": "footnote",
+      "person": "Born",
       "key": "ch08.anecdote.footnote",
       "source": "Born, Z. Phys. 37, 863-867 (1926)",
       "grade": "documented",
@@ -212,6 +216,7 @@
     },
     {
       "id": "four-days",
+      "person": "Born",
       "key": "ch08.anecdote.fourDays",
       "params": {
         "charge": 21,
@@ -224,6 +229,7 @@
     },
     {
       "id": "boat",
+      "person": "Schrödinger",
       "key": "ch08.anecdote.boat",
       "source": "Bloch, Physics Today 29(12), 24 (1976)",
       "grade": "told",

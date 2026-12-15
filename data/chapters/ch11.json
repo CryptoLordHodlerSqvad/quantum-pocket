@@ -198,6 +198,7 @@
   "anecdotes": [
     {
       "id": "thomson",
+      "person": "Taylor",
       "key": "ch11.anecdote.thomson",
       "source": "Taylor, Proc. Camb. Phil. Soc. 15, 114 (1909)",
       "grade": "documented",
@@ -206,6 +207,7 @@
     },
     {
       "id": "three-months",
+      "person": "Taylor",
       "key": "ch11.anecdote.threeMonths",
       "params": {
         "hours": 2000,
@@ -218,6 +220,7 @@
     },
     {
       "id": "same-source",
+      "person": "Grangier, Roger, Aspect",
       "key": "ch11.anecdote.sameSource",
       "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 176 (1986); Aspect, Grangier & Roger, Phys. Rev. Lett. 47, 460-463 (1981)",
       "grade": "documented",
@@ -226,6 +229,7 @@
     },
     {
       "id": "five-times",
+      "person": "Grangier, Roger, Aspect",
       "key": "ch11.anecdote.fiveTimes",
       "params": {
         "expected": 50,
@@ -238,6 +242,7 @@
     },
     {
       "id": "far-apart",
+      "person": "Tonomura",
       "key": "ch11.anecdote.farApart",
       "params": {
         "km": 150,
@@ -250,6 +255,7 @@
     },
     {
       "id": "borrowed-microscope",
+      "person": "Merli, Missiroli, Pozzi",
       "key": "ch11.anecdote.borrowedMicroscope",
       "source": "Merli, Missiroli & Pozzi, Am. J. Phys. 44, 307 (1976)",
       "grade": "documented",
@@ -258,6 +264,7 @@
     },
     {
       "id": "film",
+      "person": "Merli, Missiroli, Pozzi",
       "key": "ch11.anecdote.film",
       "source": "Rosa, Phys. Perspect. 14, 178-195 (2012)",
       "grade": "documented",
@@ -266,6 +273,7 @@
     },
     {
       "id": "who-first",
+      "person": "Tonomura",
       "key": "ch11.anecdote.whoFirst",
       "source": "Tonomura, Endo, Matsuda, Kawasaki & Ezawa, Am. J. Phys. 57, 118 (1989); Crease, Physics World 15 (9), 19-20 (2002)",
       "grade": "documented",
@@ -274,6 +282,7 @@
     },
     {
       "id": "invented-dialogue",
+      "person": "Englert, Scully, Walther",
       "key": "ch11.anecdote.inventedDialogue",
       "source": "Englert, Scully & Walther, Sci. Am. 271 (6), 86-92 (1994)",
       "grade": "documented",
@@ -283,6 +292,7 @@
     },
     {
       "id": "no-kick",
+      "person": "Englert, Scully, Walther",
       "key": "ch11.anecdote.noKick",
       "source": "Englert, Scully & Walther, Sci. Am. 271 (6), 89-90 (1994); Scully, Englert & Walther, Nature 351, 111-116 (1991)",
       "grade": "told",

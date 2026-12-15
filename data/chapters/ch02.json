@@ -165,6 +165,7 @@
   "anecdotes": [
     {
       "id": "habicht",
+      "person": "Einstein",
       "key": "ch02.anecdote.habicht",
       "source": "Einstein → Habicht (1905), Collected Papers 5, doc. 27",
       "grade": "documented",
@@ -174,6 +175,7 @@
     },
     {
       "id": "gas",
+      "person": "Millikan",
       "key": "ch02.anecdote.gas",
       "params": {
         "pressure": 0.01
@@ -185,6 +187,7 @@
     },
     {
       "id": "machine-shop",
+      "person": "Millikan",
       "key": "ch02.anecdote.machineShop",
       "source": "Millikan, Phys. Rev. 7, 361-363 (1916)",
       "grade": "documented",
@@ -194,6 +197,7 @@
     },
     {
       "id": "potassium",
+      "person": "Millikan",
       "key": "ch02.anecdote.potassium",
       "source": "Millikan, Phys. Rev. 7, 361-362 (1916)",
       "grade": "documented",
@@ -201,6 +205,7 @@
     },
     {
       "id": "four-hours",
+      "person": "Millikan",
       "key": "ch02.anecdote.fourHours",
       "params": {
         "distance": 3,
@@ -215,6 +220,7 @@
     },
     {
       "id": "reckless",
+      "person": "Millikan",
       "key": "ch02.anecdote.reckless",
       "source": "Millikan, Phys. Rev. 7, 355 (1916)",
       "grade": "documented",
@@ -225,6 +231,7 @@
     },
     {
       "id": "lawrence-beams",
+      "person": "Lawrence, Beams",
       "key": "ch02.anecdote.lawrenceBeams",
       "source": "Lawrence & Beams, Phys. Rev. 32, 478-485 (1928)",
       "grade": "documented",
@@ -233,6 +240,7 @@
     },
     {
       "id": "autobiography",
+      "person": "Millikan",
       "key": "ch02.anecdote.autobiography",
       "source": "Millikan, The Autobiography of Robert A. Millikan, ch. 9 (1950); Holton, Physics 18, 12 (2025)",
       "grade": "told",
@@ -242,6 +250,7 @@
     },
     {
       "id": "nobel",
+      "person": "Einstein",
       "key": "ch02.anecdote.nobel",
       "source": "Nobel Prize in Physics 1921, citation (nobelprize.org)",
       "grade": "documented",
