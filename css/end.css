@@ -34,7 +34,7 @@
 
 #end .chapter-stamp { border-width: 2px; border-radius: var(--radius); }
 
-#end-matched, #end-pages {
+#end #end-matched, #end #end-pages {
   font-family: var(--font-mono);
   font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;

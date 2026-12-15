@@ -33,7 +33,7 @@ test('end-screen gives the stamp the end-stamp id', () => {
   assert.ok(endScreen.includes(".id = 'end-stamp'"));
 });
 
-test('index.html loads end.css right before explore.css', () => {
+test('index.html loads end.css right before characters.css', () => {
   assert.ok(indexHtml.includes("./css/end.css\">\n<link rel=\"stylesheet\" href=\"./css/characters.css\">"));
 });
 
@@ -48,4 +48,8 @@ test('theme and end styles keep the stamp and the reduced-motion rule', () => {
 
 test('end.css hides the timeline dot on the year stamps', () => {
   assert.ok(endCss.includes('#end .timeline-year::before { content: none; }'));
+});
+
+test('end.css scopes the count lines under #end so #end p does not override their size', () => {
+  assert.ok(endCss.includes('#end #end-matched, #end #end-pages {'));
 });
