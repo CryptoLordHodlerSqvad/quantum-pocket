@@ -10,8 +10,8 @@
   "ch01.instrument.thermopile": "Residual rays and thermopile",
   "ch01.hypothesis.wien": {
     "explorer": "Wien: in the *far infrared*, as the oven heats up, the light grows ever more slowly, until it almost stops.",
-    "enthusiast": "Wien's law works very well where it had been measured, at short wavelengths. It predicts that at long wavelengths the signal grows more and more slowly with temperature, until it almost stops.",
-    "researcher": "Wien (1896): at each wavelength the intensity is a constant divided by the fifth power of the wavelength, times an exponential of minus a second constant over wavelength times temperature. Confirmed by Paschen and by Lummer and Pringsheim at short wavelengths; at long wavelengths and high temperatures the exponential tends to one and the signal saturates. As a formula: {formula}."
+    "enthusiast": "Wien's law works very well where it had been measured, at short wavelengths; in 1899 and 1900 Lummer and Pringsheim see its first deviations at longer wavelengths. It predicts that at long wavelengths the signal grows ever more slowly with temperature, almost stopping.",
+    "researcher": "Wien (1896): at each wavelength the intensity is a constant divided by the fifth power of the wavelength, times an exponential of minus a second constant over wavelength times temperature. Confirmed by Paschen and by Lummer and Pringsheim at short wavelengths, but in 1899 and 1900 Lummer and Pringsheim themselves, going further into the infrared, find systematic deviations there. At long wavelengths and high temperatures the exponential tends to one and the signal saturates. As a formula: {formula}."
   },
   "ch01.hypothesis.planck": {
     "explorer": "Planck: in the *far infrared*, as the oven heats up, the light grows almost in a straight line, without stopping.",
@@ -20,7 +20,7 @@
   },
   "ch01.hypothesis.rayleighJeans": {
     "explorer": "As we would see it today: *classical physics* makes the light grow without limit at high *frequencies*.",
-    "enthusiast": "As we would see it today: counting the cavity's ways of vibrating with classical physics, the density grows as the square of the frequency without stopping. This form arrives in 1905, with Rayleigh and Jeans.",
+    "enthusiast": "As we would see it today: counting the cavity's ways of vibrating with classical physics, the density grows as the square of the frequency without stopping. Rayleigh in 1900 held it back with an exponential factor; the unchecked form arrives in 1905, with Rayleigh and Jeans.",
     "researcher": "As we would see it today: equipartition gives energy kT to every mode of the cavity, and per unit wavelength the density goes as the inverse fourth power of the wavelength. Rayleigh in 1900 had added an exponential factor; the divergent form arrives in 1905 (Rayleigh, Jeans and, by another route, Einstein), the name ultraviolet catastrophe is Ehrenfest's (1911). As a formula: {formula}."
   },
   "ch01.choice.line": "The points rise in a straight line",
@@ -47,19 +47,19 @@
     "researcher": "On {day} December 1900 Planck derives the formula by assuming that the energy of the oscillators is divided into elements. That light itself comes in quanta is Einstein's proposal, in 1905."
   },
   "ch01.history.catastrophe": {
-    "explorer": "The classical curve rising without limit arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name *ultraviolet catastrophe* was coined by Ehrenfest in 1911.",
-    "enthusiast": "The classical curve rising without limit arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name ultraviolet catastrophe was coined by Ehrenfest in 1911.",
-    "researcher": "The classical curve rising without limit arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name ultraviolet catastrophe was coined by Ehrenfest in 1911."
+    "explorer": "Rayleigh in 1900 holds his law back with an extra factor. The unchecked classical curve, rising without limit, arrives in 1905, with Rayleigh and Jeans. The name *ultraviolet catastrophe* is Ehrenfest's, from 1911.",
+    "enthusiast": "In June 1900 Rayleigh proposes a law that at long wavelengths grows in a straight line with the temperature, but holds it back with an exponential factor. The unchecked classical curve, rising without limit, arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name ultraviolet catastrophe was coined by Ehrenfest in 1911.",
+    "researcher": "In June 1900 Rayleigh proposes a law that at long wavelengths grows in a straight line with the temperature, but holds it back with an exponential factor. The unchecked classical curve, rising without limit, arrives in 1905, with Rayleigh and Jeans (and, by another route, Einstein). The name ultraviolet catastrophe was coined by Ehrenfest in 1911."
   },
   "ch01.hint.wien": {
     "explorer": "Look at the hottest points: they keep rising, where Wien almost stops.",
-    "enthusiast": "Look at the hottest points: they keep rising almost in a straight line, where Wien's law flattens.",
-    "researcher": "At the hottest points the gap with Wien is far larger than the error bar: at long wavelengths the signal grows almost like the temperature."
+    "enthusiast": "Look at the hottest points: they keep rising almost in a straight line, where Wien's law flattens. The error bar of each point, one standard deviation of the measurement noise, is smaller than the dot itself.",
+    "researcher": "The error bar, one standard deviation of the measurement noise, is smaller than the dot. The largest gap is {sigmas} error bars, and the cold points too lie far from Wien: no measurement noise explains it. At long wavelengths the signal grows almost in a straight line with the temperature, while Wien's law saturates."
   },
   "ch01.wonder": {
     "explorer": "The points follow Planck's formula. To understand why it works, Planck will have to split the energy of the emitting matter into little pieces: the beginning of quantum physics.",
-    "enthusiast": "The points follow Planck's formula, even where Wien stops. To derive it from physical principles, in December Planck will have to divide the oscillators' energy into elements: the beginning of quantum physics.",
-    "researcher": "Within the error bar the points follow Planck's formula at every temperature. To derive it, on the fourteenth of December Planck counts the ways of sharing energy elements ε = hν, proportional to frequency, among the oscillators."
+    "enthusiast": "The points follow Planck's formula, even where Wien stops. To derive it from physical principles, in December Planck will have to divide the oscillators' energy into elements: the beginning of quantum physics. The error bar of each point, one standard deviation of the measurement noise, is smaller than the dot itself.",
+    "researcher": "At every temperature the points lie within a few error bars of Planck's formula, as expected from measurement noise; each bar is one standard deviation, smaller than the dot on the chart. To derive the formula, on the fourteenth of December Planck counts the ways of sharing energy elements ε = hν, proportional to frequency, among the oscillators."
   },
   "ch01.anecdote.infinity": {
     "explorer": "At {temperature} °C the *galvanometer* deflects by about {deflection} millimetres: the value Wien's law predicts only at infinite temperature.",
@@ -99,7 +99,7 @@
   "ch01.anecdote.rockSaltPlate": {
     "explorer": "The *residual rays* of rock salt bring one infrared band to the *thermopile*, but other heat gets through too: at {temperature} °C almost {impurity} per cent of the signal. A rock-salt plate stops the band and passes only that heat.",
     "enthusiast": "The residual rays of rock salt, at {wavelength} micrometres, are not pure: heat at other wavelengths remains, growing with temperature much faster than the signal. At {temperature} °C it is almost {impurity} per cent. They measure it with a rock-salt plate in front of the detector, which absorbs all the residual rays and passes {transmitted} per cent of the impurity.",
-    "researcher": "The heat at other wavelengths that survives the reflections grows as the fourth power of temperature, the signal at {wavelength} micrometres as the temperature: the relative share goes as the cube and at {temperature} °C reaches almost {impurity} per cent. Rubens and Kurlbaum measure it with a rock-salt plate in front of the thermopile, which fully absorbs the residual rays and transmits {transmitted} per cent of the impurity. The same crystal that reflects them will not let them through."
+    "researcher": "The heat at other wavelengths that survives the reflections grows as the fourth power of temperature, the signal at {wavelength} micrometres almost in proportion to the absolute temperature: the relative share goes as the cube and at {temperature} °C reaches almost {impurity} per cent. Rubens and Kurlbaum measure it with a rock-salt plate in front of the thermopile, which fully absorbs the residual rays and transmits {transmitted} per cent of the impurity. The same crystal that reflects them will not let them through."
   },
   "ch01.anecdote.wienNecessary": {
     "explorer": "On {day} October 1900, presenting his new formula, Planck at once makes an admission: before that very Society he had held that Wien's law \"must be necessarily true\".",
@@ -134,8 +134,8 @@
   },
   "ch01.ladder.askBy": "Rubens to Planck, October 1900 (as told by Hettner, 1922)",
   "ch01.predict.axis": {
-    "explorer": "Heat the black body from {reference} to {temperature} °C. Call the thermopile signal at {reference} °C one: what will it be at {temperature} °C?",
-    "enthusiast": "Heat the black body from {reference} to {temperature} °C. Call the thermopile signal at {reference} °C one: what will it be at {temperature} °C?",
+    "explorer": "Heat the black body from {reference} to {temperature} °C. The *thermopile* measures its light minus that of a screen at {room} °C; at {reference} °C this signal is one: what will it be at {temperature} °C?",
+    "enthusiast": "Heat the black body from {reference} to {temperature} °C. The thermopile measures its light minus that of a screen at {room} °C; at {reference} °C this signal is one: what will it be at {temperature} °C?",
     "researcher": "As in Rubens and Kurlbaum, the deflection is one at {reference} °C: black-body radiation minus that of the diaphragm at {room} °C. What will it be at {temperature} °C?"
   },
   "ch01.explore.measured": "Rubens and Kurlbaum measured up to {tmax} *K*.",

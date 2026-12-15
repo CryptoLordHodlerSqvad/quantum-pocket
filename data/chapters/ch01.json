@@ -46,7 +46,7 @@
       "person": "Wilhelm Wien",
       "year": 1896,
       "formula": "wien",
-      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896)",
+      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896); Lummer & Pringsheim, Verh. DPG 1, 215-235 (1899); Lummer & Pringsheim, Verh. DPG 2, 163-180 (1900)",
       "grade": "documented",
       "view": "then"
     },
@@ -254,7 +254,7 @@
     {
       "id": "catastrophe",
       "key": "ch01.history.catastrophe",
-      "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132-148 (1905); Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
+      "source": "Rayleigh, Phil. Mag. 49, 539-540 (1900); Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132-148 (1905); Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
       "grade": "documented",
       "view": "today",
       "note": "Einstein sec. 1"
