@@ -14,6 +14,7 @@ export function isJourneyEarned(progress, ids) {
 
 export function journeyForward(progress, ids, id) {
   if (!ids.includes(id)) return null;
+  if (isDone(progress, id)) return null;
   return ids.every((other) => other === id || isDone(progress, other)) ? JOURNEY : null;
 }
 

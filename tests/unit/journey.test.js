@@ -58,9 +58,17 @@ test('journeyForward opens only for the last unfinished chapter', () => {
   assert.equal(journeyForward(almost, ids, 'ch01'), null);
 
   const all = progressOf('ch01', snap({ stage: 'history' }), { ch02: { snapshot: snap({ stage: 'history' }) } });
-  assert.equal(journeyForward(all, ids, 'ch01'), JOURNEY);
-  assert.equal(journeyForward(all, ids, 'ch02'), JOURNEY);
+  assert.equal(journeyForward(all, ids, 'ch01'), null);
+  assert.equal(journeyForward(all, ids, 'ch02'), null);
   assert.equal(journeyForward(all, ids, 'ch09'), null);
+});
+
+test('journeyForward stays closed for a replay once the journey is earned', () => {
+  const ids = ['ch01', 'ch02'];
+  const open = progressOf('ch01', done(), { ch02: { snapshot: snap({ stage: 'explore' }) } });
+  assert.equal(journeyForward(open, ids, 'ch02'), JOURNEY);
+  const replay = progressOf('ch01', done(), { ch02: { snapshot: done() } });
+  assert.equal(journeyForward(replay, ids, 'ch02'), null);
 });
 
 test('journeyOf summarises a mixed save', () => {
