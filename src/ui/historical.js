@@ -21,10 +21,10 @@ function xMark(doc, chart, { value }) {
 }
 
 function yMark(doc, chart, { value }) {
-  const { right } = chart.plot;
+  const { left } = chart.plot;
   const y = chart.toY(value);
   return svgElement(doc, 'polygon', {
-    points: `${right - MARK_HEIGHT},${y} ${right},${y - MARK} ${right},${y + MARK}`,
+    points: `${left},${y} ${left + MARK_HEIGHT},${y - MARK} ${left + MARK_HEIGHT},${y + MARK}`,
   });
 }
 
@@ -36,7 +36,7 @@ function errorLine(doc, chart, { axis, value, uncertainty }) {
     const attributes = { x1: chart.toX(low), y1: y, x2: chart.toX(high), y2: y };
     return svgElement(doc, 'line', { ...attributes, class: 'chart-historical-error' });
   }
-  const x = chart.plot.right - ERROR_INSET;
+  const x = chart.plot.left + ERROR_INSET;
   const attributes = { x1: x, y1: chart.toY(low), x2: x, y2: chart.toY(high) };
   return svgElement(doc, 'line', { ...attributes, class: 'chart-historical-error' });
 }

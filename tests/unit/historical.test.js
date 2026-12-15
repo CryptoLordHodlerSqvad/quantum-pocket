@@ -48,7 +48,7 @@ function fakeChart(doc) {
     element: doc.createElementNS('http://www.w3.org/2000/svg', 'svg'),
     toX: (v) => v * 2,
     toY: (v) => 100 - v,
-    plot: { top: 24, right: 312 },
+    plot: { top: 24, left: 48, right: 312 },
   };
 }
 
@@ -86,15 +86,16 @@ describe('historical marks', () => {
     assert.equal(group.children.length, 1);
   });
 
-  test('a y-axis mark sits on the right edge and carries its error bar', () => {
+  test('a y-axis mark sits on the left edge and carries its error bar', () => {
     const doc = fakeDocument();
     const chart = fakeChart(doc);
     drawHistorical(chart, historicalPoints(ch10, 'enthusiast'));
     const group = chart.element.querySelector('[data-historical="aspect1982"]');
     const [polygon, error] = group.children;
     const tip = parsePoints(polygon)[0];
-    assert.ok(Math.abs(tip[0] - 302) < 1e-9);
+    assert.ok(Math.abs(tip[0] - 48) < 1e-9);
     assert.ok(Math.abs(tip[1] - (100 - 2.697)) < 1e-9);
+    assert.ok(Math.abs(Number(error.getAttribute('x1')) - 53) < 1e-9);
     assert.ok(Math.abs(Number(error.getAttribute('y1')) - (100 - 2.682)) < 1e-9);
     assert.ok(Math.abs(Number(error.getAttribute('y2')) - (100 - 2.712)) < 1e-9);
     assert.equal(error.getAttribute('class'), 'chart-historical-error');

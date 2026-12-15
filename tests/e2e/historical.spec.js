@@ -52,7 +52,7 @@ const CHAPTERS = [
     open: openChapter10,
     play: (page, depth) => ch10Play(page, depth, 'quantum', 'above'),
     text: ch10Text,
-    tip: { axis: 'y', from: 2, to: 3, side: 'right' },
+    tip: { axis: 'y', from: 2, to: 3, side: 'left' },
   },
 ];
 

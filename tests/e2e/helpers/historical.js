@@ -60,5 +60,8 @@ export async function expectTipBetween(page, id, { axis, from, to, side }) {
   expect(tipAt).toBeGreaterThan(Math.min(centre(a, axis), centre(b, axis)));
   expect(tipAt).toBeLessThan(Math.max(centre(a, axis), centre(b, axis)));
   if (side === 'top') expect(tip.y + tip.height).toBeLessThan(plot.y + plot.height / 2);
-  else expect(tip.x).toBeGreaterThan(plot.x + plot.width / 2);
+  else {
+    const yAxis = await chart.locator('.chart-axis').first().boundingBox();
+    expect(Math.abs(tip.x - yAxis.x)).toBeLessThanOrEqual(2);
+  }
 }
