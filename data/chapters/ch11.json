@@ -178,14 +178,23 @@
       "fringeSpacingNm": 700,
       "magnification": 2000,
       "wireVolts": 10,
-      "frames": [10, 100, 3000, 20000, 70000],
+      "frames": [
+        10,
+        100,
+        3000,
+        20000,
+        70000
+      ],
       "fringesShown": 5,
       "source": "Tonomura, Endo, Matsuda, Kawasaki & Ezawa, Am. J. Phys. 57, 117-120 (1989)",
       "grade": "documented",
       "note": "field-emission tip, 50 kV, lambda 0.054 Angstrom (eq. 7, relativistic); 1e3 electrons/s, 1.5 m source to screen, mean gap 150 km between successive electrons, packet about 1 micron; fringes in about 20 min; spacing 7000 Angstrom magnified 2000 times = 1.4 mm; wire at 10 V between two grounded plates (Mollenstedt & Duker 1956); fig. 5 at 10, 100, 3000, 20 000, 70 000 electrons (pp. 118-120). A biprism, not two slits: Tonomura writes «a kind of two-slit interference experiment». |psi|^2 = 4 cos^2(k_x x), eq. 4. Waves engine for #58: the moment of wonder shows the five frames of fig. 5 (caption read on the scan, p. 120, on 13/12/2026), each electron at x from biprismHit with the period as unit and ideal visibility 1, five periods across (fringesShown: «approximately 70 000, i.e., 14 000 electrons per fringe», p. 120), y uniform along the wire from the effects stream"
     },
     "bologna": {
-      "plateSeconds": [10, 100],
+      "plateSeconds": [
+        10,
+        100
+      ],
       "frameSeconds": 0.04,
       "fringeSpacingMicron": 300,
       "source": "Merli, Missiroli & Pozzi, Am. J. Phys. 44, 306-307 (1976)",
@@ -459,5 +468,177 @@
       "grade": "documented",
       "note": "eq. 7, classical alpha >= 1; quantum eq. 8 below 1"
     }
-  ]
+  ],
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch11.schematic.title",
+    "scale": "ch11.schematic.scale",
+    "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986)",
+    "grade": "documented",
+    "note": "read on a scan of the article, p. 174 and Fig. 1, p. 177 and Fig. 3: cascade whose first photon gates two photomultipliers (p. 174, Fig. 1); Mach-Zehnder around BS1, outputs MZ1 and MZ2 (Fig. 3); BS1 and BS2 two coatings on one 60 x 120 mm2 silica plate, beam diameter 40 mm, piezo-driven mirror, lenses at the outputs (p. 177). The interferometer is drawn turned 45 degrees so both outputs face the counters; then both splitters lie on one line, as on one plate. Nothing is printed: the band is diagonal and the orientation of the plate is not stated. The plate in one arm is the marker of Schwindt, Kwiat & Englert 1999, not in GRA. Left out: lenses, gate electronics. No light inside or after the interferometer, no angle on the marker. Plan approved on #383 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 4,
+        "width": 94,
+        "height": 214
+      },
+      "sample": {
+        "x": 100,
+        "y": 4,
+        "width": 150,
+        "height": 214
+      },
+      "detector": {
+        "x": 252,
+        "y": 4,
+        "width": 104,
+        "height": 214
+      }
+    },
+    "instruments": {
+      "cascade": {
+        "parts": [
+          {
+            "key": "ch11.schematic.cascade",
+            "callout": [
+              78,
+              188
+            ],
+            "paths": [
+              "M53 161 A7 7 0 1 0 67 161 A7 7 0 1 0 53 161",
+              "M10 120 H30 V128 H10 Z M10 136 H30 V144 H10 Z",
+              "M30 124 L56 156 M30 140 L54 158"
+            ]
+          },
+          {
+            "key": "ch11.schematic.trigger",
+            "callout": [
+              52,
+              206
+            ],
+            "paths": [
+              "M14 190 H30 V206 H14 Z M14 193 H30"
+            ],
+            "band": [
+              "M51.2 164.2 L35.2 180.2 L40.8 185.8 L56.8 169.8 Z"
+            ]
+          },
+          {
+            "key": "ch11.schematic.light",
+            "callout": [
+              82,
+              100
+            ],
+            "paths": [],
+            "band": [
+              "M63.2 152.2 L89.2 126.2 L94.8 131.8 L68.8 157.8 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "attenuated-lamp": {
+        "parts": [
+          {
+            "key": "ch11.schematic.lamp",
+            "callout": [
+              78,
+              188
+            ],
+            "paths": [
+              "M50 172 Q52 152 60 142 Q68 152 70 172 Z",
+              "M73.6 137.4 L83.6 147.4 L86.4 144.6 L76.4 134.6 Z"
+            ]
+          },
+          {
+            "key": "ch11.schematic.light",
+            "callout": [
+              82,
+              100
+            ],
+            "paths": [],
+            "band": [
+              "M63.2 152.2 L89.2 126.2 L94.8 131.8 L68.8 157.8 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "mach-zehnder": {
+        "parts": [
+          {
+            "key": "ch11.schematic.splitters",
+            "callout": [
+              170,
+              130
+            ],
+            "paths": [
+              "M104 109 H236 V113 H104 Z",
+              "M110 104 V118 M230 104 V118"
+            ]
+          },
+          {
+            "key": "ch11.schematic.mirrors",
+            "callout": [
+              200,
+              30
+            ],
+            "paths": [
+              "M158 49 H182 V53 H158 Z",
+              "M164 41 H176 V49 H164 Z",
+              "M158 169 H182 V173 H158 Z"
+            ]
+          },
+          {
+            "key": "ch11.schematic.marker",
+            "callout": [
+              118,
+              62
+            ],
+            "paths": [
+              "M132.6 76.4 L144.6 88.4 L147.4 85.6 L135.4 73.6 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "two-counters": {
+        "parts": [
+          {
+            "key": "ch11.schematic.tubes",
+            "callout": [
+              320,
+              111
+            ],
+            "paths": [
+              "M278 47 H294 V63 H278 Z M281 47 V63",
+              "M278 159 H294 V175 H278 Z M281 159 V175"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "plate": {
+        "parts": [
+          {
+            "key": "ch11.schematic.plate",
+            "callout": [
+              320,
+              111
+            ],
+            "paths": [
+              "M274 30 H280 V192 H274 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
+  }
 }

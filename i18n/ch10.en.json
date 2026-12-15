@@ -214,6 +214,17 @@
   "ch10.explore.s": "S = {s}, ideal value without losses",
   "ch10.explore.walls": "Local theories stay between the two walls, from {low} to {high}.",
   "ch10.outcome": "You predicted S = {predicted}; measured S = {measured} ± {error}.",
+  "ch10.schematic.title": "Schematic of the Aspect, Grangier and Roger experiment, Orsay 1982",
+  "ch10.schematic.scale": "Not to scale and folded: in the lab the sides are opposite.",
+  "ch10.schematic.atoms": "Calcium atoms excited by two lasers",
+  "ch10.schematic.pairs": "Light of the pairs: one band towards each side",
+  "ch10.schematic.lamp": "Incandescent light bulb",
+  "ch10.schematic.lampLight": "Light of the bulb towards the two sides",
+  "ch10.schematic.polarizers": "Polarizing cube with two outputs on each side",
+  "ch10.schematic.mirror": "Half-silvered mirror on each side",
+  "ch10.schematic.tubes": "Two photomultipliers behind each side",
+  "ch10.schematic.coincidences": "Coincidence counter: it compares the times of the four tubes",
+  "ch10.schematic.plates": "Photographic plate on each side",
   "ch10.formula.local": "the absolute value of S is at most two",
   "ch10.formula.quantum": "S equals two times the square root of two"
 }
