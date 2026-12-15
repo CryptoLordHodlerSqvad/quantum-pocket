@@ -19,7 +19,7 @@ describe('chapter 2 is wired to its own prediction, history and bench', () => {
 
   test('the bench passes its engine and checks readiness on its places', async () => {
     const source = await readSource('../../src/ui/chapter-bench.js');
-    assert.ok(source.includes('engine: chapter.engine'));
+    assert.ok((await readSource('../../src/ui/bench-views.js')).includes('engine: chapter.engine'));
     assert.ok(!source.includes('isReady(bench)'));
     assert.ok(source.includes('isReady(bench, places)'));
   });

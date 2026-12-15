@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 const root = new URL('../../', import.meta.url);
 const benchScene = await readFile(new URL('src/render/bench-scene.js', root), 'utf8');
-const chapterBench = await readFile(new URL('src/ui/chapter-bench.js', root), 'utf8');
+const chapterBench = await readFile(new URL('src/ui/bench-views.js', root), 'utf8');
 const sceneIndex = await readFile(new URL('src/render/scenes/index.js', root), 'utf8');
 const blackbody = await readFile(new URL('src/render/scenes/ch01-blackbody.js', root), 'utf8');
 
