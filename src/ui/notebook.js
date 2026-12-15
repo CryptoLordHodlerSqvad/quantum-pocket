@@ -92,7 +92,8 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
     refresh();
     title.focus({ preventScroll: true });
     const freshNode = fresh && nodes.get(fresh.id);
-    list.scrollTop = freshNode ? freshNode.offsetTop - list.offsetTop : 0;
+    const isFirst = freshNode?.parentElement.firstElementChild === freshNode;
+    list.scrollTop = freshNode && !isFirst ? freshNode.offsetTop - list.offsetTop : 0;
     onOpen();
   }
 
@@ -124,7 +125,7 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   refresh();
 
   function restore(snapshot) {
-    latest = notebook.unlock(passedBy(chapter, snapshot));
+    latest = [...latest, ...notebook.unlock(passedBy(chapter, snapshot))];
     moment = RESTORED;
     refresh();
   }
