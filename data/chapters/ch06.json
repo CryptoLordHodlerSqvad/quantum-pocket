@@ -582,7 +582,7 @@
         "at": { "angle": 90 },
         "source": { "authors": "Compton", "journal": "Phys. Rev.", "volume": 21, "pages": "483-502", "year": 1923, "locator": "fig. 4, p. 495" },
         "grade": "documented",
-        "note": "carried from experiment.may1923 (not re-read for #392): the modified line at 0.730 A on fig. 4 at 90 deg, primary 0.708 A; converted with 1 A = 100 pm to the game's axis in pm. No uncertainty published: Compton compares the shift 0.022 A with 0.024 A computed. Drawn only on the scan at at.angle, as a hollow triangle on the top edge; shown at enthusiast and researcher (lead acting as physics reviewer, 15/12/2026)"
+        "note": "carried from experiment.may1923 (not re-read for #392): the modified line at 0.730 A on fig. 4 at 90 deg, primary 0.708 A; converted with 1 A = 100 pm to the game's axis in pm. No uncertainty published: Compton compares the shift 0.022 A with 0.024 A computed. Drawn only on the scan at at.angle, as a solid triangle on the top edge; shown at enthusiast and researcher (lead acting as physics reviewer, 15/12/2026)"
       }
     ]
   }
