@@ -3,6 +3,7 @@ import { DOUBLE_TAP_MAX_MS } from '../../src/ui/bench-stage-view.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { HOME_YAW, doubleTap, emptyPoint, pinch, swipe, turnBench, view } from './helpers/view.js';
 import { screen, reachBench } from './helpers/game.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 const SKIP_REASON = 'touch gestures are dispatched through the Chromium CDP';
 
@@ -14,6 +15,7 @@ test('bench view: a horizontal swipe on empty space turns the bench and keeps th
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const before = (await screen(page)).bench.slots;
   await turnBench(page);
@@ -28,6 +30,7 @@ test('bench view: a vertical swipe does not turn the bench', async ({ page, brow
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const cdp = await page.context().newCDPSession(page);
   await swipe(cdp, await emptyPoint(page), 0, 150);
@@ -43,6 +46,7 @@ test('bench view: a pinch from 60 to 180 px zooms in and widens the place boxes'
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const sourceWidth = ({ bench }) => bench.scene.taps.source.right - bench.scene.taps.source.left;
   const before = sourceWidth(await screen(page));
@@ -65,6 +69,7 @@ test('bench view: reset after a turn brings the view home and hides the button',
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await turnBench(page);
   await page.tap('.bench-reset');
@@ -81,6 +86,7 @@ test('bench view: a double tap on empty space after a turn brings the view home'
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await turnBench(page);
   const cdp = await page.context().newCDPSession(page);
@@ -97,6 +103,7 @@ test('bench view: two taps further apart than a double tap leave the view turned
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await turnBench(page);
   const turned = (await view(page)).yaw;
@@ -116,6 +123,7 @@ test('bench view: after a turn a tap on the source place still mounts the picked
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await turnBench(page);
   await page.tap('[data-instrument="cavity"]');
@@ -137,6 +145,7 @@ test('bench view: with reduced motion the reset goes home at once', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await turnBench(page);
   await page.tap('.bench-reset');

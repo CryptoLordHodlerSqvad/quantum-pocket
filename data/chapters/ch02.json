@@ -378,5 +378,155 @@
     "source": "Millikan, Phys. Rev. 7, 385 (1916)",
     "grade": "documented",
     "note": "the words of ch02.ladder.ask paraphrase his estimate: standard candle at 3 m, at least 12000 s, 'the corpuscle is observed to shoot out the instant the light is turned on' (Ymir 12/12/2026)"
+  },
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch02.schematic.title",
+    "scale": "ch02.schematic.scale",
+    "source": "Millikan, Phys. Rev. 7, 355-388 (1916)",
+    "grade": "documented",
+    "note": "read on the APS scan, section 2 pp. 361-364 and Fig. 2 p. 362, drawn mirrored so the light runs left to right. Lamp: Heraeus 200 V quartz-mercury lamp; Hilger monochromator (p. 364). Light enters the tube at O; the freshly cut surface is turned normal to the beam (p. 363). Faraday cylinder of oxidized copper gauze inside solid copper, the gauze projecting beyond the metal (p. 363); electrometer on the electrodes (p. 365). Wheel w with cast cylinders of sodium, potassium and lithium (p. 362); rotary knife K moved by electromagnet F outside the tube (pp. 362-363). Printed: the 5 cm scale mark of Fig. 2, across the bore of the knife arm. Not printed: gauze mesh 1/20 cm, ebonite 3 mm, the 0.2 mm lift of the test plate S, the slit 0.01-0.04 inch. The window's material is not in the pages read and is not named. Not drawn: pump, test plate S. The light is a band; no electron is drawn. Plan approved on #381 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 18,
+        "width": 96,
+        "height": 200
+      },
+      "sample": {
+        "x": 238,
+        "y": 18,
+        "width": 118,
+        "height": 200
+      },
+      "detector": {
+        "x": 101,
+        "y": 18,
+        "width": 136,
+        "height": 200
+      }
+    },
+    "instruments": {
+      "mercury-lamp": {
+        "parts": [
+          {
+            "key": "ch02.schematic.lamp",
+            "callout": [
+              20,
+              44
+            ],
+            "paths": [
+              "M20 68 A12 12 0 1 0 20 92 A12 12 0 1 0 20 68 Z",
+              "M14 80 H26"
+            ]
+          },
+          {
+            "key": "ch02.schematic.monochromator",
+            "callout": [
+              64,
+              44
+            ],
+            "paths": [
+              "M38 66 H92 V94 H38 Z",
+              "M92 66 V77 M92 83 V94"
+            ]
+          },
+          {
+            "key": "ch02.schematic.light",
+            "callout": [
+              100,
+              100
+            ],
+            "paths": [],
+            "band": [
+              "M92 77 H244 V83 H92 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "collector": {
+        "parts": [
+          {
+            "key": "ch02.schematic.faraday",
+            "callout": [
+              215,
+              30
+            ],
+            "paths": [
+              "M118 54 H250 M118 106 H250",
+              "M124 60 H250 M124 100 H250",
+              "M118 54 V77 M118 83 V106"
+            ]
+          },
+          {
+            "key": "ch02.schematic.electrometer",
+            "callout": [
+              216,
+              168
+            ],
+            "paths": [
+              "M150 150 H196 V196 H150 Z",
+              "M173 190 L186 160",
+              "M170 106 V150"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "lithium": {
+        "parts": [
+          {
+            "key": "ch02.schematic.tube",
+            "callout": [
+              124,
+              140
+            ],
+            "paths": [
+              "M108 40 H290 M108 120 H290 M108 40 V77 M108 83 V120",
+              "M104 40 V77 M104 83 V120",
+              "M290 40 V56 M290 104 V120 M290 56 H356 M290 104 H356"
+            ]
+          },
+          {
+            "key": "ch02.schematic.wheel",
+            "callout": [
+              262,
+              28
+            ],
+            "paths": [
+              "M262 62 A18 18 0 1 0 262 98 A18 18 0 1 0 262 62 Z",
+              "M244 74 H250 V86 H244 Z",
+              "M268 64 L272 70 M268 96 L272 90"
+            ]
+          },
+          {
+            "key": "ch02.schematic.knife",
+            "callout": [
+              330,
+              30
+            ],
+            "paths": [
+              "M284 70 L292 80 L284 90",
+              "M292 80 H350",
+              "M330 46 H350 V56 H330 Z M330 104 H350 V114 H330 Z"
+            ]
+          }
+        ],
+        "dimensions": [
+          {
+            "from": 56,
+            "to": 104,
+            "x": 312,
+            "cm": 5
+          }
+        ]
+      }
+    }
   }
 }

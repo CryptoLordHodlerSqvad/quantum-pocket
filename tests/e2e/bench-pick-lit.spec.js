@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, reachBench } from './helpers/game.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 const INSET_PX = 2;
 
@@ -38,6 +39,7 @@ test('bench tap in the overlap: a lit thermopile takes the detector even when th
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await page.tap('[data-instrument="thermopile"]');
   const { taps } = (await screen(page)).bench.scene;
@@ -58,6 +60,7 @@ test('bench tap in the overlap with nothing picked: the source wins and shows it
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const { taps } = (await screen(page)).bench.scene;
   const p = overlapPoint(taps.source, taps.detector);

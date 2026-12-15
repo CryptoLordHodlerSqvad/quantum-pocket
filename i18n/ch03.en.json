@@ -215,5 +215,15 @@
     "enthusiast": "Right, that is the main difficulty: for so small an effect the source must be very intense and narrow. And the alphas must travel in an evacuated chamber, or the air absorbs and scatters them.",
     "researcher": "That is the main difficulty: owing to the smallness of the effect, the source must be very intense and narrow. And the path of the alphas must be in an evacuated chamber, to avoid absorption and scattering by the air."
   },
-  "ch03.outcome": "Beyond ninety degrees you predicted {predicted} per million; measured {measured} ± {error}."
+  "ch03.outcome": "Beyond ninety degrees you predicted {predicted} per million; measured {measured} ± {error}.",
+  "ch03.schematic.title": "Schematic of the Geiger and Marsden apparatus, Manchester 1913, seen from above",
+  "ch03.schematic.scale": "Source to foil and the screen's circle to scale; the rest not.",
+  "ch03.schematic.source": "Radium source in a lead block",
+  "ch03.schematic.diaphragm": "Diaphragm: a narrow pencil on the foil",
+  "ch03.schematic.pencil": "Pencil: the region where the alpha particles travel",
+  "ch03.schematic.foil": "Gold foil",
+  "ch03.schematic.platinum": "Thick platinum plate",
+  "ch03.schematic.screen": "Screen on the microscope; they turn around the foil",
+  "ch03.schematic.electroscope": "Electroscope on the same arm",
+  "ch03.schematic.box": "Box on a turning platform, pumped out by a tube"
 }

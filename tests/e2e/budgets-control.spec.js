@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { expectStage, screen } from './helpers/game.js';
 import { expectReopenAtBaseline, memoryCounts } from './helpers/budgets.js';
 import { matrixChapters, openChapter } from './helpers/matrix.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function toBench(page, chapter) {
   await page.tap('[data-depth="explorer"]');
@@ -28,6 +29,7 @@ test.describe('budget controls', () => {
     await openChapter(page, chapter);
     const baseline = await memoryCounts(page);
     await toBench(page, chapter);
+    await chooseBenchView(page, '3d');
     await expect.poll(async () => (await memoryCounts(page)).programs).toBeGreaterThanOrEqual(1);
     await expectReopenAtBaseline(page, baseline, 1);
     expect((await screen(page)).screen).toBe('chapter');

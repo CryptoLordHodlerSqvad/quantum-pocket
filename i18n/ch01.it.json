@@ -139,5 +139,14 @@
     "researcher": "Come in Rubens e Kurlbaum, la deflessione vale uno a {reference} °C: radiazione del corpo nero meno quella del diaframma a {room} °C. Quanto varrà a {temperature} °C?"
   },
   "ch01.explore.measured": "Rubens e Kurlbaum misuravano fino a {tmax} *K*.",
-  "ch01.outcome": "A {temperature} °C avevi previsto {predicted} volte; misurato {measured} ± {error}."
+  "ch01.outcome": "A {temperature} °C avevi previsto {predicted} volte; misurato {measured} ± {error}.",
+  "ch01.schematic.title": "Schema dell'apparato di Rubens e Kurlbaum, Berlino 1900",
+  "ch01.schematic.scale": "Misurata solo l'apertura; il resto non in scala.",
+  "ch01.schematic.blackBody": "Corpo nero: tubo scaldato a corrente",
+  "ch01.schematic.diaphragm": "Diaframma raffreddato ad acqua, foro tondo",
+  "ch01.schematic.rays": "Raggi: la regione dove viaggia la radiazione",
+  "ch01.schematic.secondDiaphragm": "Secondo diaframma: passa solo la parte interna",
+  "ch01.schematic.plates": "Lastre di sale in una cassa chiusa: più riflessioni",
+  "ch01.schematic.mirror": "Specchio concavo, argentato davanti",
+  "ch01.schematic.thermopile": "Termopila, collegata al galvanometro"
 }

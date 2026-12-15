@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { expectAsked, expectStage, reachBench, screen } from './helpers/game.js';
+import { expectAsked, expectStage, screen } from './helpers/game.js';
+import { openChapter6 } from './helpers/ch06.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import {
   expectNoConsoleErrors,
@@ -107,8 +108,11 @@ test('a chapter without a schematic shows no switch', async ({ page }) => {
   test.setTimeout(180000);
   const errors = trackConsoleErrors(page);
 
-  await page.goto('./?seed=7');
-  await reachBench(page);
+  await openChapter6(page);
+  await page.tap('#chapter-action');
+  await expectStage(page, 'hypotheses');
+  await page.tap('.chapter-card[data-hypothesis="thomson"] button:not(.term)');
+  await expectStage(page, 'bench');
   await expect(page.locator('#bench-switch')).toHaveCount(0);
   const state = await screen(page);
   expect(state.bench.view).toBe('3d');

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, expectStage, reachBench } from './helpers/game.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function chapterScrollTop(page) {
   return page.evaluate(() => document.querySelector('#chapter').scrollTop);
@@ -12,6 +13,7 @@ test('bench scene: the 3D bench shows ghost places and stays within its budget',
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const state = await screen(page);
   expect(state.bench.scene.shown).toBe(true);
@@ -34,6 +36,7 @@ test('bench scene: mounting an instrument keeps the rail and the stage in place'
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const railBefore = await page.locator('#bench-rail').boundingBox();
   const stageBefore = await page.locator('.bench-stage').boundingBox();
@@ -63,6 +66,7 @@ test('bench scene: a still bench does not redraw until an instrument is mounted'
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const still = await settledFrame(page);
   await page.waitForTimeout(1000);
@@ -80,6 +84,7 @@ test('bench scene: leaving the bench frees its geometries and restores the main 
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await expect.poll(async () => (await screen(page)).render.geometries).toBeGreaterThan(0);
   await page.tap('[data-instrument="cavity"]');
@@ -101,6 +106,7 @@ test('bench scene: a mounted instrument is still mounted after a reload', async 
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   await page.tap('[data-instrument="cavity"]');
   await page.tap('[data-slot="source"]');

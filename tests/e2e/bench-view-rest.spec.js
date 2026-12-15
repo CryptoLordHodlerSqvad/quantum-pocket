@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { HOME_YAW, turnBench, view } from './helpers/view.js';
 import { reachBench } from './helpers/game.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 const SKIP_REASON = 'touch gestures are dispatched through the Chromium CDP';
 const ROUNDS = 5;
@@ -15,6 +16,7 @@ test('bench view: repeated turn and reset with reduced motion always goes home',
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   for (let round = 0; round < ROUNDS; round += 1) {
     await turnBench(page);

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, reachBench } from './helpers/game.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function expectHint(page, key) {
   await expect.poll(async () => (await screen(page)).bench.hint).toBe(key);
@@ -60,6 +61,7 @@ test('bench hint follows a long-press pick over the stage and after a drop', asy
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const cavity = await centre(page, '[data-instrument="cavity"]');
   const release = await press(page, cavity, 450, await centre(page, '.bench-stage'));
