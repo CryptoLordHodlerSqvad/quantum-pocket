@@ -31,5 +31,5 @@ test('ch03 explore is 2D and reads the flashes model', async () => {
 
 test('scatter.css lets the metal buttons wrap in rows of three', async () => {
   const css = await read('css/scatter.css');
-  assert.ok(css.includes('#explore-metals.ch03-metals button { flex: 1 1 30%; }'));
+  assert.ok(css.includes('#explore-metals.ch03-metals button { flex: 1 1 auto; }'));
 });

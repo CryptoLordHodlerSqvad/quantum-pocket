@@ -21,7 +21,7 @@ test('the light plate environment defines the glass tokens', () => {
   assert.ok(block.includes('--glass-2: #0d0e11;'));
 });
 
-test('the verdict wears the plate with nature and no other stage does', () => {
+test('nature, verdict and explore share the plate', () => {
   assert.equal(STAGE_STYLE.nature, STAGE_STYLE.verdict);
-  assert.equal(STAGE_STYLE.explore, undefined);
+  assert.equal(STAGE_STYLE.explore, 'plate');
 });
