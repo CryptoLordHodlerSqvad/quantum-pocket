@@ -49,3 +49,13 @@ test('.lab-row buttons grow to fit their text instead of a fixed height', () => 
   assert.ok(body.includes('min-height: 44px'));
   assert.ok(!/(^|[^-])height:\s*44px/.test(body));
 });
+
+test('the language and progress button pairs wrap and let their buttons grow', async () => {
+  const settingsCss = await readFile(new URL('css/settings.css', root), 'utf8');
+  const pairRule = settingsCss.match(/\.lang-pair,\s*\.progress-pair\s*\{([^}]*)\}/);
+  assert.ok(pairRule, '.lang-pair, .progress-pair rule not found');
+  assert.ok(pairRule[1].includes('flex-wrap: wrap'));
+  const buttonRule = settingsCss.match(/\.lang-pair button,\s*\.progress-pair button\s*\{([^}]*)\}/);
+  assert.ok(buttonRule, '.lang-pair button, .progress-pair button rule not found');
+  assert.ok(buttonRule[1].includes('flex: 1 1 auto'));
+});
