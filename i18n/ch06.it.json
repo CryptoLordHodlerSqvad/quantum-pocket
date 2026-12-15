@@ -195,5 +195,10 @@
   "ch06.schematic.scattered": "Raggi diffusi: la regione che le fenditure lasciano passare",
   "ch06.schematic.crystal": "Cristallo di calcite: una lunghezza d'onda per ogni angolo",
   "ch06.schematic.chamber": "Camera a ionizzazione: misura l'intensità",
-  "ch06.schematic.prism": "Prisma di vetro sullo stesso braccio"
+  "ch06.schematic.prism": "Prisma di vetro sullo stesso braccio",
+  "ch06.historical": {
+    "explorer": "Misurato nel {year} da {authors}: {value} pm a {angle}° ({journal} {volume}, {pages})",
+    "enthusiast": "Misurato nel {year} da {authors}: {value} pm a {angle}° ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}): riga spostata a {angle}°, {value} pm, incertezza non pubblicata"
+  }
 }

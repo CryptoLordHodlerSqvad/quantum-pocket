@@ -195,5 +195,10 @@
   "ch07.schematic.crystal": "Cristallo singolo di nichel, la faccia verso il cannone",
   "ch07.schematic.polycrystal": "Nichel comune: tanti piccoli grani",
   "ch07.schematic.collector": "Collettore: una doppia scatola su un braccio attorno al cristallo",
-  "ch07.schematic.screen": "Schermo fluorescente sullo stesso braccio"
+  "ch07.schematic.screen": "Schermo fluorescente sullo stesso braccio",
+  "ch07.historical": {
+    "explorer": "Misurato nel {year} da {authors}: picco a {value}° con {voltage} V ({journal} {volume}, {pages})",
+    "enthusiast": "Misurato nel {year} da {authors}: picco a {value}° con {voltage} V ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}): fascio a {value}° dal fascio incidente con {voltage} V, incertezza non pubblicata"
+  }
 }

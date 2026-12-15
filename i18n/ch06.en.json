@@ -195,5 +195,10 @@
   "ch06.schematic.scattered": "Scattered rays: the region the slits let through",
   "ch06.schematic.crystal": "Calcite crystal: one wavelength at each angle",
   "ch06.schematic.chamber": "Ionization chamber: measures the intensity",
-  "ch06.schematic.prism": "Glass prism on the same arm"
+  "ch06.schematic.prism": "Glass prism on the same arm",
+  "ch06.historical": {
+    "explorer": "Measured in {year} by {authors}: {value} pm at {angle}° ({journal} {volume}, {pages})",
+    "enthusiast": "Measured in {year} by {authors}: {value} pm at {angle}° ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}): modified line at {angle}°, {value} pm, no uncertainty published"
+  }
 }

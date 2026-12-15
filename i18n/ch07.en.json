@@ -195,5 +195,10 @@
   "ch07.schematic.crystal": "Nickel single crystal, its face to the gun",
   "ch07.schematic.polycrystal": "Ordinary nickel: many small grains",
   "ch07.schematic.collector": "Collector: a double box on an arm around the crystal",
-  "ch07.schematic.screen": "Fluorescent screen on the same arm"
+  "ch07.schematic.screen": "Fluorescent screen on the same arm",
+  "ch07.historical": {
+    "explorer": "Measured in {year} by {authors}: peak at {value}° with {voltage} V ({journal} {volume}, {pages})",
+    "enthusiast": "Measured in {year} by {authors}: peak at {value}° with {voltage} V ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}): beam at {value}° from the incident beam with {voltage} V, no uncertainty published"
+  }
 }

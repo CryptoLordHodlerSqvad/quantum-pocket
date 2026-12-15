@@ -224,5 +224,10 @@
   "ch10.schematic.mirror": "Specchio semiriflettente su ciascun lato",
   "ch10.schematic.tubes": "Due fotomoltiplicatori dietro ciascun lato",
   "ch10.schematic.coincidences": "Contatore di coincidenze: confronta i tempi dei quattro tubi",
-  "ch10.schematic.plates": "Lastra fotografica su ciascun lato"
+  "ch10.schematic.plates": "Lastra fotografica su ciascun lato",
+  "ch10.historical": {
+    "explorer": "Misurato nel {year} da {authors}: S = {value} ± {error} ({journal} {volume}, {pages})",
+    "enthusiast": "Misurato nel {year} da {authors}: S = {value} ± {error} ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}): S = {value} ± {error}, una deviazione standard"
+  }
 }
