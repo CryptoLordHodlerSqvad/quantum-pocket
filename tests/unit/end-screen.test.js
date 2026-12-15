@@ -29,6 +29,10 @@ test('end-screen uses the journey, the story style, the shared stamp and the end
   }
 });
 
+test('end-screen gives the stamp the end-stamp id', () => {
+  assert.ok(endScreen.includes(".id = 'end-stamp'"));
+});
+
 test('index.html loads end.css right before explore.css', () => {
   assert.ok(indexHtml.includes("./css/end.css\">\n<link rel=\"stylesheet\" href=\"./css/characters.css\">"));
 });

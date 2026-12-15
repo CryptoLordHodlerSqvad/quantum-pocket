@@ -20,7 +20,7 @@ const PROGRESS_KEY = 'quantum-pocket.progress';
 
 test('finishing the last unfinished chapter leads to the screen', async ({ page }) => {
   const errors = trackConsoleErrors(page);
-  const snapshot = { stage: 'explore', hypothesis: 'bohr', prediction: 'two', tried: ['classical'], finished: false };
+  const snapshot = snapshotFor('ch05', { prediction: 'two', tried: ['classical'], finished: false });
   await seedProgress(page, progressFor({ chapter: 'ch05', snapshot }));
   await openHome(page);
   const texts = await textsOf(page);

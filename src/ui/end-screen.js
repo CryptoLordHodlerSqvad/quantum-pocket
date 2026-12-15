@@ -41,9 +41,11 @@ function chaptersList(doc, t, chapters, rows, lang) {
 
 function contentParts(doc, t, chapters, summary, lang) {
   const { matched, pages } = summary;
+  const stamp = stampNode(doc, t('end.stamp'), 'end-stamp');
+  stamp.id = 'end-stamp';
   const parts = [
     textNode(doc, 'h1', 'end-title', null, t('end.title', { params: { from: String(summary.from), to: String(summary.to) } })),
-    stampNode(doc, t('end.stamp'), 'end-stamp'),
+    stamp,
     textNode(doc, 'p', 'end-recognition', null, t('end.recognition')),
   ];
   if (matched.total > 0) {
