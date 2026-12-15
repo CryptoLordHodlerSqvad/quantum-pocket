@@ -14,7 +14,7 @@
   "ch04.known.ch01": {
     "explorer": "l'energia si scambia a piccoli pacchetti",
     "enthusiast": "l'energia si scambia a pacchetti che crescono con la frequenza",
-    "researcher": "gli elementi di energia di Planck, ε = hν"
+    "researcher": "gli elementi di energia di Planck hν"
   },
   "ch04.instrument.tube": "Tubo a scarica pieno di idrogeno",
   "ch04.instrument.grating": "Reticolo di diffrazione",
@@ -34,12 +34,12 @@
   "ch04.hypothesis.classical": {
     "explorer": "La fisica classica: un elettrone che gira intorno al *nucleo* manda luce, perde energia e scende verso il centro girando sempre più in fretta. La luce cambierebbe colore di continuo: un arcobaleno, non righe.",
     "enthusiast": "Mettiamo un *elettrone* in *orbita* intorno al *nucleo* di Rutherford. Per l'elettromagnetismo classico una carica che gira irraggia: perde energia, l'orbita si stringe e la *frequenza* del giro cresce. La luce emessa scorrerebbe su tutte le frequenze, uno spettro continuo, e l'atomo non sarebbe stabile.",
-    "researcher": "Atomo nucleare più elettrodinamica classica. Una carica accelerata irraggia con la potenza data da Larmor; per l'*elettrone* in *orbita*, scrive Bohr, l'energia persa fa avvicinare l'elettrone al *nucleo* su orbite sempre più piccole e con *frequenza* sempre maggiore. La radiazione scorre con continuità sulle frequenze. Nel modello di Thomson invece le vibrazioni stabili erano discrete: lo spettro continuo è il guaio dell'atomo nucleare, non di ogni modello classico. Nessuno dei due ricava la legge di Balmer. In formula: {formula}."
+    "researcher": "Atomo nucleare più elettrodinamica classica. Una carica accelerata irraggia con la potenza data da Larmor; per l'*elettrone* in *orbita*, scrive Bohr, l'energia persa fa avvicinare l'elettrone al *nucleo* su orbite sempre più piccole e con *frequenza* sempre maggiore. La radiazione scorre con continuità sulle frequenze. Nel modello di Thomson invece le vibrazioni stabili erano discrete: lo spettro continuo è il guaio dell'atomo nucleare, non di ogni modello classico. Nessuno dei due ricava la legge di Balmer."
   },
   "ch04.hypothesis.bohr": {
     "explorer": "Bohr: l'elettrone può stare solo in certi *stati*, ognuno con la sua energia, e lì non irraggia. Quando salta da uno stato a uno più basso manda un lampo di luce di un colore solo.",
     "enthusiast": "Bohr, nel 1913: l'atomo ha solo certi stati permessi, ognuno con un'energia precisa, e in questi stati non irraggia, contro la *fisica classica*. La luce esce solo quando l'*elettrone* passa da uno stato a un altro, e l'energia del quanto è la differenza fra le due energie. Poche energie, quindi poche righe.",
-    "researcher": "Bohr ammette *stati stazionari* in cui l'*elettrone* non irraggia, contro l'elettrodinamica classica. Nel passaggio fra due stati l'atomo emette una radiazione omogenea, con energia h per la *frequenza* pari alla differenza delle energie. Fissando l'energia degli stati con la *costante di Planck* ricava la formula di Balmer e calcola la costante di Rydberg dalle costanti dell'elettrone. Il *momento angolare* multiplo di h su due pi greco arriva solo alla fine, come interpretazione, e Bohr ne dà il merito a Nicholson. In formula: {formula}."
+    "researcher": "Bohr ammette *stati stazionari* in cui l'*elettrone* non irraggia, contro l'elettrodinamica classica. Nel passaggio fra due stati l'atomo emette una radiazione omogenea, con energia h per la *frequenza* pari alla differenza delle energie. Fissando l'energia degli stati con la *costante di Planck* ricava la formula di Balmer e calcola la costante di Rydberg dalle costanti dell'elettrone. Il *momento angolare* multiplo di h su due pi greco arriva solo alla fine, come interpretazione, e Bohr ne dà il merito a Nicholson."
   },
   "ch04.choice.rainbow": "Un arcobaleno continuo",
   "ch04.choice.lines": "Righe separate",
@@ -205,5 +205,7 @@
   "ch04.schematic.light": "Luce: la regione dove viaggia fino al campione",
   "ch04.schematic.grating": "Reticolo rigato",
   "ch04.schematic.lens": "Lente semplice",
-  "ch04.schematic.camera": "Camera con una lastra fotografica"
+  "ch04.schematic.camera": "Camera con una lastra fotografica",
+  "ch04.formula.larmor": "P uguale due e al quadrato a al quadrato su tre c al cubo",
+  "ch04.formula.bohr": "nu uguale due pi greco al quadrato m e alla quarta su h al cubo, per uno su tau due al quadrato meno uno su tau uno al quadrato"
 }

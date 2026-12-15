@@ -25,12 +25,12 @@
   "ch03.hypothesis.thomson": {
     "explorer": "Thomson: ogni atomo devia l'alfa di pochissimo. Tante piccole deviazioni a caso si sommano, e quasi mai arrivano a farla tornare indietro.",
     "enthusiast": "Nell'atomo di Thomson la carica è sparsa in tutta la sfera, e un atomo solo devia un'alfa di pochissimo. Dopo centinaia di atomi le piccole deviazioni si sommano a caso. Superare novanta gradi non è impossibile, ma la *probabilità* è piccolissima.",
-    "researcher": "Diffusione composta, come la riporta Rutherford: la deviazione in un singolo atomo è piccola, e dopo m incontri la deviazione media cresce come radice di m. La *probabilità* di superare un angolo cala come un esponenziale del quadrato dell'angolo: oltre novanta gradi è «vanishingly small», piccolissima ma non nulla. In formula: {formula}."
+    "researcher": "Diffusione composta, come la riporta Rutherford: la deviazione in un singolo atomo è piccola, e dopo m incontri la deviazione media cresce come radice di m. La *probabilità* di superare un angolo cala come un esponenziale del quadrato dell'angolo: oltre novanta gradi è «vanishingly small», piccolissima ma non nulla."
   },
   "ch03.hypothesis.rutherford": {
     "explorer": "Rutherford: al centro dell'atomo c'è una carica concentrata in un punto minuscolo. Un'alfa che le passa vicino viene deviata molto, a volte all'indietro, con un urto solo.",
     "enthusiast": "Rutherford, nel 1911: al centro dell'atomo c'è una carica grande, chiusa in una regione minuscola. Un'alfa che ci passa vicino subisce un solo urto grande. I conteggi calano con l'angolo, ma non vanno mai a zero, neanche all'indietro.",
-    "researcher": "Una carica centrale ±Ne, circondata da una carica opposta distribuita in una sfera: il segno non conta per la diffusione e Rutherford lo assume positivo «per comodità». L'alfa descrive un'iperbole e la deviazione dipende dalla distanza a cui passa dal centro. Le *scintillazioni* per unità di superficie dello schermo vanno come la cosecante alla quarta della metà dell'angolo. In formula: {formula}."
+    "researcher": "Una carica centrale ±Ne, circondata da una carica opposta distribuita in una sfera: il segno non conta per la diffusione e Rutherford lo assume positivo «per comodità». L'alfa descrive un'iperbole e la deviazione dipende dalla distanza a cui passa dal centro. Le *scintillazioni* per unità di superficie dello schermo vanno come la cosecante alla quarta della metà dell'angolo."
   },
   "ch03.choice.small": "Tutte deviate di pochissimo",
   "ch03.choice.back": "Qualcuna torna indietro",
@@ -225,5 +225,7 @@
   "ch03.schematic.platinum": "Lastra spessa di platino",
   "ch03.schematic.screen": "Schermo sul microscopio; girano attorno alla lamina",
   "ch03.schematic.electroscope": "Elettroscopio sullo stesso braccio",
-  "ch03.schematic.box": "Scatola su una piattaforma girevole, svuotata da un tubo"
+  "ch03.schematic.box": "Scatola su una piattaforma girevole, svuotata da un tubo",
+  "ch03.formula.thomson": "p uguale e alla meno phi al quadrato su theta t al quadrato",
+  "ch03.formula.rutherford": "y uguale n t b al quadrato Q, per cosecante alla quarta di phi mezzi, su sedici r al quadrato"
 }

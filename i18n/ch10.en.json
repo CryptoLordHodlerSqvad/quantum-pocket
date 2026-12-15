@@ -40,12 +40,12 @@
   "ch10.hypothesis.local": {
     "explorer": "Every *local theory*: the two photons leave with their instructions already written, like two gloves in two boxes. Bell finds the limit of these theories: S never passes the wall.",
     "enthusiast": "Bell, in 1964, does not defend this idea: he finds its limit. If each *photon* carries instructions for every angle, and the result on one side does not depend on how the other *polarizer* is turned, the correlations have a ceiling. In the 1969 form, with four pairs of angles, the ceiling is called S.",
-    "researcher": "The rule Bell derives for every *local theory* with additional parameters: the result on one side depends on the shared parameter and on that side's setting, never on the other's. Bell writes his inequality in 1964 assuming perfect anticorrelation; Clauser, Horne, Shimony and Holt in 1969 bring it to the form with four correlations, suited to real detectors. It is the hypothesis of Einstein's programme, not a formula of Einstein's. As a formula: {formula}."
+    "researcher": "The rule Bell derives for every *local theory* with additional parameters: the result on one side depends on the shared parameter and on that side's setting, never on the other's. Bell writes his inequality in 1964 assuming perfect anticorrelation; Clauser, Horne, Shimony and Holt in 1969 bring it to the form with four correlations, suited to real detectors. It is the hypothesis of Einstein's programme, not a formula of Einstein's."
   },
   "ch10.hypothesis.quantum": {
     "explorer": "Quantum mechanics: the pair has one shared state, and neither photon has one of its own. With the right angles S passes the wall.",
     "enthusiast": "For *quantum mechanics* the pair has a single shared state. The correlation depends on the difference between the two *polarizer* angles, as the cosine of twice the difference. Clauser, Horne, Shimony and Holt calculate that with four well-chosen angles S goes beyond the local limit, and propose how to test it.",
-    "researcher": "For the polarization state of the cascade the correlation is the cosine of twice the difference between the angles. At the optimal angles the combination S exceeds the limit of every *local theory*, up to two times the square root of two. Clauser, Horne, Shimony and Holt turn it into a test with real detectors and propose extending Kocher and Commins's experiment on the calcium cascade. As a formula: {formula}."
+    "researcher": "For the polarization state of the cascade the correlation is the cosine of twice the difference between the angles. At the optimal angles the combination S exceeds the limit of every *local theory*, up to two times the square root of two. Clauser, Horne, Shimony and Holt turn it into a test with real detectors and propose extending Kocher and Commins's experiment on the calcium cascade."
   },
   "ch10.choice.below": "S stays below the wall",
   "ch10.choice.above": "S passes the wall",
@@ -224,5 +224,7 @@
   "ch10.schematic.mirror": "Half-silvered mirror on each side",
   "ch10.schematic.tubes": "Two photomultipliers behind each side",
   "ch10.schematic.coincidences": "Coincidence counter: it compares the times of the four tubes",
-  "ch10.schematic.plates": "Photographic plate on each side"
+  "ch10.schematic.plates": "Photographic plate on each side",
+  "ch10.formula.local": "the absolute value of S is at most two",
+  "ch10.formula.quantum": "S equals two times the square root of two"
 }

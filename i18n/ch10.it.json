@@ -40,12 +40,12 @@
   "ch10.hypothesis.local": {
     "explorer": "Ogni *teoria locale*: i due fotoni partono con le istruzioni già scritte, come due guanti in due scatole. Bell trova il limite di queste teorie: S non supera mai il muro.",
     "enthusiast": "Bell, nel 1964, non difende questa idea: ne trova il limite. Se ogni *fotone* porta con sé le istruzioni per ogni angolo, e il risultato di un lato non dipende da come è girato l'altro *polarizzatore*, le correlazioni hanno un tetto. Nella forma del 1969, con quattro coppie di angoli, il tetto si chiama S.",
-    "researcher": "La regola che Bell ricava per ogni *teoria locale* con parametri aggiuntivi: il risultato su un lato dipende dal parametro comune e dall'impostazione di quel lato, mai da quella dell'altro. Bell scrive la sua disuguaglianza nel 1964 assumendo anticorrelazione perfetta; Clauser, Horne, Shimony e Holt nel 1969 la portano nella forma con quattro correlazioni, adatta a rivelatori reali. È l'ipotesi del programma di Einstein, non una formula di Einstein. Come formula: {formula}."
+    "researcher": "La regola che Bell ricava per ogni *teoria locale* con parametri aggiuntivi: il risultato su un lato dipende dal parametro comune e dall'impostazione di quel lato, mai da quella dell'altro. Bell scrive la sua disuguaglianza nel 1964 assumendo anticorrelazione perfetta; Clauser, Horne, Shimony e Holt nel 1969 la portano nella forma con quattro correlazioni, adatta a rivelatori reali. È l'ipotesi del programma di Einstein, non una formula di Einstein."
   },
   "ch10.hypothesis.quantum": {
     "explorer": "Meccanica quantistica: la coppia ha uno stato comune, e nessuno dei due fotoni ne ha uno suo. Con gli angoli giusti S passa il muro.",
     "enthusiast": "Per la *meccanica quantistica* la coppia ha un solo stato comune. La correlazione dipende dalla differenza fra gli angoli dei due *polarizzatori*, come il coseno del doppio della differenza. Clauser, Horne, Shimony e Holt calcolano che con quattro angoli ben scelti S supera il limite locale, e propongono come provarlo.",
-    "researcher": "Per lo stato di polarizzazione della cascata la correlazione vale il coseno del doppio della differenza fra gli angoli. Agli angoli ottimali la combinazione S supera il limite di ogni *teoria locale*, fino a due radici di due. Clauser, Horne, Shimony e Holt la rendono un test con rivelatori reali e propongono di estendere l'esperimento di Kocher e Commins sulla cascata del calcio. Come formula: {formula}."
+    "researcher": "Per lo stato di polarizzazione della cascata la correlazione vale il coseno del doppio della differenza fra gli angoli. Agli angoli ottimali la combinazione S supera il limite di ogni *teoria locale*, fino a due radici di due. Clauser, Horne, Shimony e Holt la rendono un test con rivelatori reali e propongono di estendere l'esperimento di Kocher e Commins sulla cascata del calcio."
   },
   "ch10.choice.below": "S resta sotto il muro",
   "ch10.choice.above": "S passa il muro",
@@ -224,5 +224,7 @@
   "ch10.schematic.mirror": "Specchio semiriflettente su ciascun lato",
   "ch10.schematic.tubes": "Due fotomoltiplicatori dietro ciascun lato",
   "ch10.schematic.coincidences": "Contatore di coincidenze: confronta i tempi dei quattro tubi",
-  "ch10.schematic.plates": "Lastra fotografica su ciascun lato"
+  "ch10.schematic.plates": "Lastra fotografica su ciascun lato",
+  "ch10.formula.local": "il valore assoluto di S è al più due",
+  "ch10.formula.quantum": "S uguale due per la radice quadrata di due"
 }

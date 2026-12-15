@@ -192,7 +192,7 @@ describe('hypothesis cards after a refuted test', () => {
 });
 
 test('hypothesisCard retests a refuted card instead of opening the bench', async () => {
-  const source = await readFile(new URL('../../src/ui/chapter-views.js', import.meta.url), 'utf8');
-  const card = source.slice(source.indexOf('function hypothesisCard('), source.indexOf('function choiceButton('));
+  const source = await readFile(new URL('../../src/ui/hypothesis-card.js', import.meta.url), 'utf8');
+  const card = source.slice(source.indexOf('function hypothesisCard('));
   assert.ok(card.includes('context.aid.retest(hypothesis.id)'));
 });

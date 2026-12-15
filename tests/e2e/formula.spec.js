@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen } from './helpers/game.js';
+import { formulaPieces } from '../../src/chapters/formula-depth.js';
 
 function chapterData() {
   const url = new URL('../../data/chapters/ch01.json', import.meta.url);
@@ -23,6 +24,6 @@ test('the planck card shows its formula from the chapter data', async ({ page })
   await page.tap('#chapter-action');
   await expect.poll(async () => (await screen(page)).stage).toBe('hypotheses');
   const planck = chapterData().formulas.find((formula) => formula.id === 'planck');
-  await expect(page.locator('[data-hypothesis="planck"] p').first()).toContainText(planck.text);
+  await expect(page.locator('[data-hypothesis="planck"] .formula > [aria-hidden="true"]')).toHaveText(formulaPieces(planck.text).map((piece) => piece.text).join(''));
   expectNoConsoleErrors(errors);
 });

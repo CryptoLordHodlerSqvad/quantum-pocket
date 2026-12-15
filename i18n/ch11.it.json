@@ -39,12 +39,12 @@
   "ch11.hypothesis.einstein": {
     "explorer": "Einstein, racconta Bohr, propone un trucco: capire da che parte è passata la particella e vedere comunque le frange. Se si può, il marcatore non cambia niente.",
     "enthusiast": "Bohr racconta che nel 1927 Einstein propose di leggere da quale fenditura passa la particella dal piccolo colpo che dà al diaframma attraversato prima, e di vedere nello stesso tempo le *frange*. Applicato qui: la lamina scrive la strada nel *fotone*, e le oscillazioni restano piene.",
-    "researcher": "Nel suo racconto del 1949 Bohr scrive che Einstein, nel 1927, suggerì di controllare l'*impulso* trasferito al primo diaframma per decidere da quale fenditura fosse passato l'*elettrone* prima di arrivare alla lastra, senza perdere l'interferenza. Nei verbali stampati del congresso Solvay la scena non c'è: è un ricordo di Bohr. Applicata al marcatore: la strada si legge e la visibilità resta piena. In formula: {formula}."
+    "researcher": "Nel suo racconto del 1949 Bohr scrive che Einstein, nel 1927, suggerì di controllare l'*impulso* trasferito al primo diaframma per decidere da quale fenditura fosse passato l'*elettrone* prima di arrivare alla lastra, senza perdere l'interferenza. Nei verbali stampati del congresso Solvay la scena non c'è: è un ricordo di Bohr. Applicata al marcatore: la strada si legge e la visibilità resta piena."
   },
   "ch11.hypothesis.woottersZurek": {
     "explorer": "Wootters e Zurek: più la strada è scritta bene, più le frange calano. Ma calano piano: anche sapendo parecchio, le frange restano quasi piene.",
     "enthusiast": "Nel 1979 Wootters e Zurek fanno il conto per una strada nota solo in parte. Risultato: le *frange* calano con continuità, non tutte insieme, e restano sorprendentemente nette anche quando la strada è nota abbastanza bene. Lo presentano come una forma quantitativa della complementarità di Bohr.",
-    "researcher": "Wootters e Zurek, nel 1979, trattano un'informazione sul cammino incompleta e trovano che la figura resta sorprendentemente netta anche quando le traiettorie sono determinate con buona precisione. Il passaggio fra i due estremi di Bohr è continuo. Con un marcatore puro che ruota la polarizzazione di un angolo φ in un braccio, la visibilità vale {formula}; la distinguibilità del cammino è |sin φ|."
+    "researcher": "Wootters e Zurek, nel 1979, trattano un'informazione sul cammino incompleta e trovano che la figura resta sorprendentemente netta anche quando le traiettorie sono determinate con buona precisione. Il passaggio fra i due estremi di Bohr è continuo. Con un marcatore puro che ruota la polarizzazione di un angolo φ in un braccio, la visibilità vale |cos φ|; la distinguibilità del cammino è |sin φ|."
   },
   "ch11.choice.full": "Oscillazioni piene, come senza lamina",
   "ch11.choice.shrinks": "Oscillazioni più basse, ma non spente",
@@ -235,5 +235,7 @@
   "ch11.schematic.mirrors": "Due specchi; un piezo ne sposta uno: cambia la differenza di cammino",
   "ch11.schematic.marker": "Lamina in un braccio: il marcatore, da un esperimento successivo",
   "ch11.schematic.tubes": "Due fotomoltiplicatori, uno per uscita",
-  "ch11.schematic.plate": "Lastra fotografica sulle due uscite"
+  "ch11.schematic.plate": "Lastra fotografica sulle due uscite",
+  "ch11.formula.einstein": "V uguale uno",
+  "ch11.formula.visibility": "V uguale il valore assoluto del coseno di phi"
 }

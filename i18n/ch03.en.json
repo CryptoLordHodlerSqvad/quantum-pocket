@@ -25,12 +25,12 @@
   "ch03.hypothesis.thomson": {
     "explorer": "Thomson: each atom deflects the alpha very slightly. Many small random deflections add up, and almost never turn it back.",
     "enthusiast": "In Thomson's atom the charge is spread through the whole sphere, and one atom deflects an alpha very slightly. After hundreds of atoms the small deflections add up at random. Going beyond ninety degrees is not impossible, but the *probability* is tiny.",
-    "researcher": "Compound scattering, as Rutherford reports it: the deflection in a single atom is small, and after m encounters the average deflection grows as the square root of m. The *probability* of exceeding an angle falls as an exponential of the square of the angle: beyond ninety degrees it is «vanishingly small», tiny but not zero. As a formula: {formula}."
+    "researcher": "Compound scattering, as Rutherford reports it: the deflection in a single atom is small, and after m encounters the average deflection grows as the square root of m. The *probability* of exceeding an angle falls as an exponential of the square of the angle: beyond ninety degrees it is «vanishingly small», tiny but not zero."
   },
   "ch03.hypothesis.rutherford": {
     "explorer": "Rutherford: at the centre of the atom a charge is packed into a tiny spot. An alpha passing close to it is deflected a lot, sometimes backwards, in a single collision.",
     "enthusiast": "Rutherford, in 1911: at the centre of the atom there is a large charge, packed into a tiny region. An alpha passing close to it undergoes one large collision. The counts fall with the angle, but never reach zero, not even backwards.",
-    "researcher": "A central charge ±Ne, surrounded by an opposite charge spread through a sphere: the sign does not matter for scattering, and Rutherford takes it as positive «for convenience». The alpha follows a hyperbola and its deflection depends on how close it passes to the centre. The *scintillations* per unit area of the screen go as the fourth power of the cosecant of half the angle. As a formula: {formula}."
+    "researcher": "A central charge ±Ne, surrounded by an opposite charge spread through a sphere: the sign does not matter for scattering, and Rutherford takes it as positive «for convenience». The alpha follows a hyperbola and its deflection depends on how close it passes to the centre. The *scintillations* per unit area of the screen go as the fourth power of the cosecant of half the angle."
   },
   "ch03.choice.small": "All deflected very slightly",
   "ch03.choice.back": "Some come back",
@@ -225,5 +225,7 @@
   "ch03.schematic.platinum": "Thick platinum plate",
   "ch03.schematic.screen": "Screen on the microscope; they turn around the foil",
   "ch03.schematic.electroscope": "Electroscope on the same arm",
-  "ch03.schematic.box": "Box on a turning platform, pumped out by a tube"
+  "ch03.schematic.box": "Box on a turning platform, pumped out by a tube",
+  "ch03.formula.thomson": "p equals e to the minus phi squared over theta t squared",
+  "ch03.formula.rutherford": "y equals n t b squared Q, times cosecant to the fourth of phi over two, over sixteen r squared"
 }

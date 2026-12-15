@@ -3,16 +3,11 @@ import { moreButton } from './more.js';
 import { stepFor, clampToAxis } from './predict-axis.js';
 import { curveThumb, unknownThumb } from './thumbs.js';
 import { characterView } from './character-view.js';
-import { element, button, text } from './view-parts.js';
-import { stamp as stampOf } from './stamp.js';
+import { element, text } from './view-parts.js';
+import { hypothesisCard } from './hypothesis-card.js';
 import { skipsStory, storyLink, storySkip } from './story-skip.js';
 
 export { element, button, text } from './view-parts.js';
-
-function formulaText(chapter, id) {
-  const formula = (chapter.formulas ?? []).find((entry) => entry.id === id);
-  return formula?.text ?? '';
-}
 
 export function roundTo(value, digits) {
   return Number(value.toFixed(digits));
@@ -61,33 +56,6 @@ export function ghostOf(chapter, prediction) {
   }
   const choice = chapter.prediction.choices.find((c) => c.id === prediction);
   return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
-}
-
-function hypothesisCard(context, hypothesis) {
-  const { doc, t, chapter, tried, onTest } = context;
-  const discarded = tried.includes(hypothesis.id);
-  const card = element(doc, 'article', null, discarded ? 'chapter-card discarded' : 'chapter-card');
-  card.dataset.hypothesis = hypothesis.id;
-  const title = element(doc, 'h3');
-  title.textContent = t('chapter.person', {
-    params: { person: hypothesis.person, year: String(hypothesis.year) },
-  });
-  const body = element(doc, 'p');
-  const params = { ...(hypothesis.params ?? {}), formula: formulaText(chapter, hypothesis.formula) };
-  body.textContent = t(hypothesis.key, { params });
-  const source = element(doc, 'p', null, 'chapter-source');
-  source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
-  const thumb = curveThumb(doc, t, chapter, hypothesis, context.aid.points(hypothesis.id));
-  context.details.thumb(thumb, hypothesis.id);
-  card.append(title, body, thumb, source);
-  if (discarded) {
-    const stamp = stampOf(doc, t, false);
-    const tested = element(doc, 'p', null, 'chapter-tested');
-    tested.textContent = t('chapter.tested');
-    card.append(stamp, tested);
-  }
-  card.append(button(doc, t(discarded ? 'action.testAgain' : 'action.test'), () => (discarded ? context.aid.retest(hypothesis.id) : onTest(hypothesis.id))));
-  return card;
 }
 
 function choiceButton(context, choice) {
