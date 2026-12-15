@@ -34,7 +34,7 @@ function wireCard(doc, card) {
     else if (event.target.closest('.term-card-close')) card.close(true);
   });
   doc.addEventListener(
-    'click',
+    'pointerup',
     (event) => {
       const panel = openCard();
       if (panel && !panel.contains(event.target) && !event.target.closest('button.term')) card.close(false);
