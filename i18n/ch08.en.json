@@ -189,5 +189,11 @@
   "ch08.explore.shells.one": "{name}: one empty shell, at {radii} pm",
   "ch08.explore.shells.other": "{name}: {count} empty shells, at {radii} pm",
   "ch08.explore.noCloud": "This device cannot draw the cloud.",
-  "ch08.outcome": "Beyond {radius} pm you predicted {predicted} of {count}; measured {measured} ± {error}."
+  "ch08.outcome": "Beyond {radius} pm you predicted {predicted} of {count}; measured {measured} ± {error}.",
+  "ch08.schematic.title": "Schematic of an ideal position measurement on hydrogen atoms",
+  "ch08.schematic.scale": "Not to scale: an ideal experiment, no length is printed.",
+  "ch08.schematic.cell": "Glass cell with many hydrogen atoms, all prepared alike",
+  "ch08.schematic.trap": "One atom held in a ring trap",
+  "ch08.schematic.detector": "Flat position detector facing the cell",
+  "ch08.schematic.camera": "Camera on a post"
 }

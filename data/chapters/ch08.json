@@ -61,6 +61,104 @@
       "note": "a stationary state has no trajectory to film; the points are outcomes on different atoms, never stages of a path (design.md, chapter 8 risks)"
     }
   ],
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch08.schematic.title",
+    "scale": "ch08.schematic.scale",
+    "source": "Schrodinger, Ann. Phys. 79, 361-376 (1926)",
+    "grade": "documented",
+    "note": "an ideal modern experiment (experiment.note), not an apparatus of 1926: no source read this session describes one, so the layout is a game choice and no length is printed. Side view: the cell of atoms prepared alike, a flat detector facing it. The detector is blank: no point, no cloud, no ring; no band and no path between cell and detector. Plan approved on #382 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 18,
+        "width": 176,
+        "height": 200
+      },
+      "detector": {
+        "x": 181,
+        "y": 18,
+        "width": 175,
+        "height": 200
+      }
+    },
+    "instruments": {
+      "many-atoms": {
+        "parts": [
+          {
+            "key": "ch08.schematic.cell",
+            "callout": [
+              90,
+              178
+            ],
+            "paths": [
+              "M30 80 H150 V140 H30 Z",
+              "M48 98 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0",
+              "M80 118 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0",
+              "M112 96 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0",
+              "M58 126 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0",
+              "M128 124 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0",
+              "M96 104 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "one-atom": {
+        "parts": [
+          {
+            "key": "ch08.schematic.trap",
+            "callout": [
+              90,
+              178
+            ],
+            "paths": [
+              "M70 110 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0",
+              "M86 110 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "position-detector": {
+        "parts": [
+          {
+            "key": "ch08.schematic.detector",
+            "callout": [
+              300,
+              190
+            ],
+            "paths": [
+              "M270 60 H280 V160 H270 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "tracking-camera": {
+        "parts": [
+          {
+            "key": "ch08.schematic.camera",
+            "callout": [
+              300,
+              190
+            ],
+            "paths": [
+              "M250 90 H300 V130 H250 Z",
+              "M240 100 H250 V120 H240 Z",
+              "M275 130 V170"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
+  },
   "hypotheses": [
     {
       "id": "ring",

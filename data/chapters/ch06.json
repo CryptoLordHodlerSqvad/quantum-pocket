@@ -70,6 +70,162 @@
       "grade": "documented"
     }
   ],
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch06.schematic.title",
+    "scale": "ch06.schematic.scale",
+    "source": "Compton, Phys. Rev. 21, 494-495 (1923)",
+    "grade": "documented",
+    "note": "read this session: Phys. Rev. 21, 494-495 and Fig. 4 (scan): Mo target, graphite scattering at right angles, the same slits and crystal, calcite; footnote 2 p. 494 defers the apparatus to Phys. Rev. 22, 409, whose Fig. 1 was not read this session. Plan view, layout a game choice; the arm at 90 deg as on the bench (design 2). Nothing to scale, no length printed (the 2 cm and 18 cm of 22, 410 not reread). Nothing after the crystal: no reflected band, no wavelength. Plan approved on #382 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 18,
+        "width": 146,
+        "height": 92
+      },
+      "sample": {
+        "x": 151,
+        "y": 18,
+        "width": 64,
+        "height": 92
+      },
+      "detector": {
+        "x": 151,
+        "y": 111,
+        "width": 205,
+        "height": 107
+      }
+    },
+    "instruments": {
+      "molybdenum-tube": {
+        "parts": [
+          {
+            "key": "ch06.schematic.tube",
+            "callout": [
+              124,
+              96
+            ],
+            "paths": [
+              "M20 64 C20 40 96 40 96 64 C96 88 20 88 20 64 Z",
+              "M96 56 H112 V72 H96 Z"
+            ]
+          },
+          {
+            "key": "ch06.schematic.primary",
+            "callout": [
+              130,
+              40
+            ],
+            "paths": [],
+            "band": [
+              "M112 61 H178 V67 H112 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "sodium-lamp": {
+        "parts": [
+          {
+            "key": "ch06.schematic.sodium",
+            "callout": [
+              124,
+              96
+            ],
+            "paths": [
+              "M36 64 A22 22 0 1 0 80 64 A22 22 0 1 0 36 64 Z",
+              "M50 86 H66 V100 H50 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "graphite-block": {
+        "parts": [
+          {
+            "key": "ch06.schematic.graphite",
+            "callout": [
+              183,
+              32
+            ],
+            "paths": [
+              "M176 54 H190 V74 H176 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "calcite-spectrometer": {
+        "parts": [
+          {
+            "key": "ch06.schematic.slits",
+            "callout": [
+              216,
+              137
+            ],
+            "paths": [
+              "M170 124 H180 M186 124 H196",
+              "M170 150 H180 M186 150 H196"
+            ]
+          },
+          {
+            "key": "ch06.schematic.scattered",
+            "callout": [
+              216,
+              166
+            ],
+            "paths": [],
+            "band": [
+              "M180 112 H186 V176 H180 Z"
+            ]
+          },
+          {
+            "key": "ch06.schematic.crystal",
+            "callout": [
+              183,
+              204
+            ],
+            "paths": [
+              "M170 176 H196 V184 H170 Z"
+            ]
+          },
+          {
+            "key": "ch06.schematic.chamber",
+            "callout": [
+              270,
+              198
+            ],
+            "paths": [
+              "M244 146 H304 V174 H244 Z",
+              "M252 154 H262 V166 H252 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "glass-prism": {
+        "parts": [
+          {
+            "key": "ch06.schematic.prism",
+            "callout": [
+              183,
+              204
+            ],
+            "paths": [
+              "M170 192 L196 192 L183 168 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
+  },
   "hypotheses": [
     {
       "id": "thomson",
