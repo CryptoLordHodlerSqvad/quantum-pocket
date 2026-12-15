@@ -7,10 +7,10 @@
 .schematic-slot { fill: transparent; pointer-events: all; cursor: pointer; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .schematic-slot.lit { stroke: var(--mark); stroke-width: 3; stroke-dasharray: none; }
 .schematic-callout circle { fill: var(--bg); stroke: var(--text); stroke-width: 1.2; }
-.schematic-callout text, .schematic-dim text { fill: var(--text); font-family: var(--font-mono); font-size: var(--fs-s); }
+.schematic-callout text, .schematic-dim text { fill: var(--text); font-family: var(--font-mono); font-size: 12px; }
 .schematic-dim line { stroke: var(--text-2); stroke-width: 1; }
 .schematic-legend { margin: 0; padding-left: 2.2em; font-family: var(--font-mono); font-size: var(--fs-s); color: var(--text); overflow-wrap: anywhere; }
-.schematic-scale { margin: 0; font-family: var(--font-mono); font-size: var(--fs-s); color: var(--text-2); }
+#chapter .schematic-scale { margin: 0; font-family: var(--font-mono); font-size: var(--fs-s); color: var(--text-2); }
 .bench-switch { display: flex; gap: 8px; }
 .bench-switch-btn { flex: 1 1 0; min-width: 0; min-height: 44px; font-family: var(--font-mono); color: var(--text); background: var(--surface); border: 2px dashed var(--line); overflow-wrap: anywhere; }
 .bench-switch-btn[aria-pressed='true'] { color: var(--on-accent); background: var(--accent); border: 2px solid var(--accent); }
