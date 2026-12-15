@@ -3,7 +3,7 @@ import { expect } from '@playwright/test';
 import { expectStage, reachBench, screen, waitForGame } from './game.js';
 import { tapSchematicSlot } from './schematic.js';
 
-export const CHAPTER_IDS = ['ch01', 'ch02', 'ch03', 'ch04'];
+export const CHAPTER_IDS = ['ch01', 'ch02', 'ch03', 'ch04', 'ch09', 'ch10', 'ch11'];
 
 function loadChapter(id) {
   return JSON.parse(readFileSync(new URL(`../../../data/chapters/${id}.json`, import.meta.url), 'utf8'));

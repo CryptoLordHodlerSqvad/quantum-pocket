@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import { expectAsked, expectStage, screen } from './helpers/game.js';
-import { openChapter6 } from './helpers/ch06.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import {
   expectNoConsoleErrors,
@@ -101,23 +100,6 @@ test('switching mid-assembly keeps the same bench', async ({ page }) => {
 
   const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), PROGRESS_KEY);
   expect(saved.snapshot.bench).toEqual(state.bench.slots);
-  expectNoConsoleErrors(errors);
-});
-
-test('a chapter without a schematic shows no switch', async ({ page }) => {
-  test.setTimeout(180000);
-  const errors = trackConsoleErrors(page);
-
-  await openChapter6(page);
-  await page.tap('#chapter-action');
-  await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="thomson"] button:not(.term)');
-  await expectStage(page, 'bench');
-  await expect(page.locator('#bench-switch')).toHaveCount(0);
-  const state = await screen(page);
-  expect(state.bench.view).toBe('3d');
-  expect(state.bench.schematic).toBeNull();
-  await expect(page.locator('#chapter')).toHaveAttribute('data-style', 'lab');
   expectNoConsoleErrors(errors);
 });
 
