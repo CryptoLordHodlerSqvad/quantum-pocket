@@ -591,7 +591,7 @@
             "key": "ch03.schematic.diaphragm",
             "callout": [
               140,
-              60
+              40
             ],
             "paths": [
               "M140 86 V101 M140 109 V124"
@@ -624,7 +624,7 @@
             "key": "ch03.schematic.foil",
             "callout": [
               180,
-              60
+              36
             ],
             "paths": [
               "M179 84 H181 V126 H179 Z"
@@ -639,7 +639,7 @@
             "key": "ch03.schematic.platinum",
             "callout": [
               180,
-              60
+              36
             ],
             "paths": [
               "M174 80 H186 V130 H174 Z",
@@ -695,7 +695,7 @@
             "key": "ch03.schematic.box",
             "callout": [
               300,
-              186
+              172
             ],
             "paths": [
               "M275 105 A95 95 0 1 0 85 105 A95 95 0 1 0 275 105 Z",

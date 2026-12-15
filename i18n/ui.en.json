@@ -179,6 +179,7 @@
   "timeline.at": "Stage {n} of {total}: {name}",
   "timeline.again": "Again, stage {n} of {total}: {name}",
   "intro.known": "Taken as known here: {idea}. It is shown in",
+  "intro.knownOpen": "Open the chapter {title}",
   "home.order": "Play the chapters in order: each one builds on the ones before.",
   "home.labs": "Labs",
   "progress.title": "Your progress",

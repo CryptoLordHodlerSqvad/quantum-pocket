@@ -196,7 +196,7 @@
   "term.bohrRadius.word": "raggio di Bohr",
   "term.bohrRadius.text": "Il raggio dell'orbita più piccola nel modello di Bohr, circa cinquantatré picometri. Oggi è la distanza più probabile dell'elettrone dal nucleo nello stato più basso dell'idrogeno.",
   "term.bellInequality.word": "disuguaglianza di Bell|disuguaglianze di Bell",
-  "term.bellInequality.text": "Un limite alle correlazioni fra misure lontane che ogni teoria locale deve rispettare. La meccanica quantistica prevede, e gli esperimenti trovano, correlazioni oltre quel limite.",
+  "term.bellInequality.text": "Un limite alle correlazioni fra misure lontane che ogni teoria a variabili nascoste locali deve rispettare. La meccanica quantistica prevede, e gli esperimenti trovano, correlazioni oltre quel limite.",
   "term.hiddenVariable.word": "variabili nascoste",
   "term.hiddenVariable.text": "Grandezze in più, oltre allo stato quantistico, che fisserebbero in anticipo il risultato di ogni misura.",
   "term.coincidence.word": "coincidenze|coincidenza",
