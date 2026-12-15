@@ -1,7 +1,7 @@
 {
   "ch04.title": "Copenhagen, 1913: the lines of hydrogen",
   "ch04.intro": {
-    "explorer": "Hydrogen light, sent through a grating, is not a rainbow: in the visible it is four thin lines. In 1885 Balmer, a teacher in Basel, finds a formula that puts them all in place. Nobody knows why it works.",
+    "explorer": "Hydrogen light, sent through a *grating*, is not a rainbow: in the *visible* it is four thin *lines*. In 1885 Balmer, a teacher in Basel, finds a formula that puts them all in place. Nobody knows why it works.",
     "enthusiast": "In 1885 Balmer, a teacher in Basel, takes the four visible lines of hydrogen measured by Ångström and finds a simple formula that reproduces them all. In 1890 Rydberg rewrites it with wave numbers. It works very well, but nobody knows where it comes from. In 1913 Bohr starts from Rutherford's nucleus and tries to derive it from the atom.",
     "researcher": "In 1885 Balmer, working on the four hydrogen lines measured by Ångström, finds that the wavelengths are a fixed number, which he calls the fundamental number of hydrogen, multiplied by a fraction of whole squares: the agreement is better than one part in forty thousand. In 1890 Rydberg writes it with wave numbers, with a constant that now bears his name. It is an empirical rule: no model of the atom derives it. In 1913 Bohr starts from Rutherford's nuclear atom, an electron around a positive charge, and looks for where exactly those lines come from."
   },
@@ -22,12 +22,12 @@
     "researcher": "A lens forms an image but disperses wavelengths very little: the lines overlap. A grating sends each wavelength at a different angle, and from the angle the wavelength follows with the precision Balmer needed."
   },
   "ch04.hypothesis.classical": {
-    "explorer": "Classical physics: an electron going around the nucleus gives off light, loses energy and falls towards the centre, circling ever faster. The light would change colour continuously: a rainbow, not lines.",
+    "explorer": "Classical physics: an electron going around the *nucleus* gives off light, loses energy and falls towards the centre, circling ever faster. The light would change colour continuously: a rainbow, not lines.",
     "enthusiast": "Put an electron in orbit around Rutherford's nucleus. In classical electromagnetism a circling charge radiates: it loses energy, the orbit shrinks and the frequency of revolution grows. The light emitted would sweep through all frequencies, a continuous spectrum, and the atom would not be stable.",
     "researcher": "Nuclear atom plus classical electrodynamics. An accelerated charge radiates with the power given by Larmor; for the orbiting electron, Bohr writes, the energy lost brings the electron towards the nucleus on smaller and smaller orbits with greater and greater frequency. The radiation sweeps continuously over frequencies. In Thomson's model, instead, the stable vibrations were discrete: the continuous spectrum is the trouble of the nuclear atom, not of every classical model. Neither derives Balmer's law. As a formula: {formula}."
   },
   "ch04.hypothesis.bohr": {
-    "explorer": "Bohr: the electron can be only in certain states, each with its own energy, and there it does not radiate. Jumping from one state to a lower one, it sends out a flash of light of a single colour.",
+    "explorer": "Bohr: the electron can be only in certain *states*, each with its own energy, and there it does not radiate. Jumping from one state to a lower one, it sends out a flash of light of a single colour.",
     "enthusiast": "Bohr, in 1913: the atom has only certain allowed states, each with a precise energy, and in these states it does not radiate, against classical physics. Light comes out only when the electron passes from one state to another, and the energy of the quantum is the difference between the two energies. Few energies, so few lines.",
     "researcher": "Bohr admits stationary states in which the electron does not radiate, against classical electrodynamics. In the passing between two states the atom emits one homogeneous radiation, with energy h times the frequency equal to the difference of the energies. Fixing the energy of the states with Planck's constant he derives Balmer's formula and computes Rydberg's constant from the constants of the electron. The angular momentum as a multiple of h over two pi comes only at the end, as an interpretation, and Bohr credits Nicholson for it. As a formula: {formula}."
   },
@@ -40,7 +40,7 @@
     "researcher": "The first three Balmer lines, in vacuum, are at {first}, {second} and {third} nanometres. Where does the fourth fall? The gaps between the lines are not equal: they shrink."
   },
   "ch04.anecdote.fifthLine": {
-    "explorer": "Balmer already knew the fourth line. With his formula he computes a fifth, at {fifth} nanometres, and writes that he knew nothing of it. Then he finds out it had already been measured.",
+    "explorer": "Balmer already knew the fourth line. With his formula he computes a fifth, at {fifth} *nanometres*, and writes that he knew nothing of it. Then he finds out it had already been measured.",
     "enthusiast": "Balmer had the four visible lines from Ångström. With his formula he computes a fifth, at {fifth} nanometres in air, and writes that he knew nothing of that line. Hagenbach tells him that Vogel and Huggins have measured more lines, also in the light of white stars: his is among them.",
     "researcher": "Balmer's true prediction is not the fourth line, which he knew from Ångström, but the fifth: the formula puts it at {fifth} nanometres in air, and Balmer writes that nothing was known to him of this line. Hagenbach points him to Vogel's measurements in tubes and Huggins's photographs of white stars. In a postscript Balmer compares the formula with the following lines, well beyond the visible."
   },
@@ -50,17 +50,17 @@
     "researcher": "Johann Jakob Balmer taught at the girls' secondary school in Basel from 1859 until his death, and was a Privatdozent at the university. He writes the hydrogen paper, signed in January 1885, at almost sixty; in its first lines he thanks Professor Hagenbach for the encouragement."
   },
   "ch04.anecdote.twelveLines": {
-    "explorer": "In laboratory tubes at most {tube} hydrogen lines are seen, in the stars {stars}. Bohr explains it: the high states are huge and need very rarefied gases.",
+    "explorer": "In laboratory tubes at most {tube} hydrogen lines are seen, in the stars {stars}. Bohr explains it: the high states are huge and need very *rarefied* gases.",
     "enthusiast": "Bohr notes that in discharge tubes no more than {tube} Balmer lines are seen, while in the light of stars {stars} are counted. For him the highest states have huge orbits, and work only in a gas so rarefied that the atoms do not disturb each other.",
     "researcher": "Bohr notes that in vacuum tubes no more than {tube} Balmer lines are observed, while in the spectra of some stars {stars} are observed. In his model the orbit of high states grows with the square of the state's number, up to about a ten-thousandth of a millimetre: it needs a very rarefied gas, as in the atmospheres of stars."
   },
   "ch04.anecdote.otherOrders": {
-    "explorer": "Balmer imagines other series of hydrogen lines, which nobody has ever seen. Perhaps, he writes, they will appear under new conditions.",
+    "explorer": "Balmer imagines other *series* of hydrogen lines, which nobody has ever seen. Perhaps, he writes, they will appear under new conditions.",
     "enthusiast": "In his formula Balmer changes the other whole number too and gets other series of lines, which nobody has seen. Perhaps, he writes, they will appear at different temperatures and pressures. The series outside the visible do arrive, years later.",
     "researcher": "Balmer tries changing the second whole number of the formula too: series of lines of another order follow, never observed. He writes that they may appear under particular conditions of temperature and pressure. Bohr in 1913 links them to the lower states: one series for each state the electron lands on."
   },
   "ch04.anecdote.ionisation": {
-    "explorer": "Franck and Hertz find that electrons lose energy in mercury in steps of {voltage} volts. They call it the ionization voltage: they do not think of Bohr.",
+    "explorer": "Franck and Hertz find that electrons lose energy in mercury in steps of {voltage} *volts*. They call it the *ionization* voltage: they do not think of Bohr.",
     "enthusiast": "In 1914 Franck and Hertz send electrons through mercury vapour: below {voltage} volts they bounce off without losing energy, at {voltage} volts they lose it all. They call it the \"ionization voltage\" and do not cite Bohr. Only later will it be read as a jump between two levels.",
     "researcher": "Franck and Hertz, in 1914, find that electrons collide elastically with mercury atoms up to {voltage} volts, and beyond that give up that energy; the vapour then emits the ultraviolet line whose quantum corresponds to that energy, and from it they derive Planck's constant. They call it \"Ionisierungsspannung\", ionization voltage, and Bohr does not appear in their papers."
   },
@@ -90,7 +90,7 @@
     "researcher": "The spectrum is made of sharp lines crowding towards a limit, as Balmer's formula requires. An electron radiating and spiralling in emits continuously over all frequencies: no lines, and no stable atom."
   },
   "ch04.wonder": {
-    "explorer": "The hydrogen atom has only certain energy levels. Each line is a jump between two levels: in the visible there are four lines, exactly where the formula put them.",
+    "explorer": "The hydrogen atom has only certain *energy levels*. Each line is a jump between two levels: in the visible there are four lines, exactly where the formula put them.",
     "enthusiast": "Each line is a jump between two energy levels of the atom. In the visible there are four lines, all with the same arrival level. Bohr's levels are still right today, apart from very small corrections; the circular orbits are not, and we will see it later.",
     "researcher": "The energy levels of Bohr's model, inversely proportional to the square of the state's number, are still today's, apart from the fine structure. The four visible lines are the jumps to the second level from the third to the sixth state. The circular orbits with fixed angular momentum are the 1913 model: quantum mechanics replaces them."
   },
@@ -132,7 +132,7 @@
     "researcher": "The Balmer lines are jumps to the second level, with energies inversely proportional to the square of the state's number."
   },
   "ch04.then.classical": "In 1913 classical physics gave an unstable nuclear atom.",
-  "ch04.then.bohr": "In 1913 Bohr derived Balmer's formula from stationary states.",
+  "ch04.then.bohr": "In 1913 Bohr derived Balmer's formula from *stationary states*.",
   "ch04.nextQuestion": "Does an atom in a magnetic field point any which way?",
   "ch04.openProblem": {
     "explorer": "The model works for hydrogen, but not for atoms with more electrons. And Bohr cannot explain why the allowed states do not radiate: he just assumes it.",
@@ -140,7 +140,7 @@
     "researcher": "Bohr admits that there can be no mechanical foundation for the stationary states, and that the passing between two states cannot be treated by ordinary mechanics. For atoms with more electrons he gives only qualitative indications, and neutral helium stays out. Nor does he explain how intense the lines are. Seen from today: the angular momentum of the ground state is zero, while for Bohr it is h over two pi; we will see it with Schrödinger."
   },
   "ch04.explore.explain": {
-    "explorer": "Choose the starting state and the arrival state. Each jump is a line: to the first state it falls in the ultraviolet, to the second in the visible and just beyond violet, to the third in the infrared.",
+    "explorer": "Choose the starting state and the arrival state. Each jump is a line: to the first state it falls in the ultraviolet, to the second in the visible and just beyond violet, to the third in the *infrared*.",
     "enthusiast": "Each line is a jump between two levels. The series are split by the arrival level: to the first the far ultraviolet, to the second the visible and near ultraviolet, to the third the infrared. Starting from higher and higher levels the lines crowd towards a limit.",
     "researcher": "The frequency of each line is the difference between two terms, each inversely proportional to the square of the state's number. Fixing the arrival state gives a series, which converges to its limit as the starting state grows. The engine uses today's constants and the reduced mass, and gives wavelengths in vacuum; those measured by Ångström, on which Balmer worked, were in air, slightly shorter."
   },

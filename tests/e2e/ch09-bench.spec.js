@@ -8,7 +8,7 @@ async function reachChamberBench(page) {
   await page.tap('[data-depth="explorer"]');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="positive"] button');
+  await page.tap('.chapter-card[data-hypothesis="positive"] button:not(.term)');
   await expectStage(page, 'bench');
 }
 

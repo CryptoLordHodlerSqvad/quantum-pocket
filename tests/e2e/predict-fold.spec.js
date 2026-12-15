@@ -13,7 +13,7 @@ async function reachPredict(page, depth) {
   await expect(page.locator('.depth-card')).toHaveCount(0);
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="planck"] button');
+  await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
   await expectStage(page, 'predict');

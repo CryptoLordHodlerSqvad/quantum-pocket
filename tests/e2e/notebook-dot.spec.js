@@ -49,7 +49,7 @@ test('the dot lights only for a page just added and names its person', async ({ 
 
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await expect(page.locator('.notebook-dot')).toBeVisible();
   expect(await page.locator('#notebook-open').getAttribute('aria-label')).toContain(rubens);

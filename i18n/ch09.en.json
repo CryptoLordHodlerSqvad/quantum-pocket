@@ -1,7 +1,7 @@
 {
   "ch09.title": "Pasadena, 1932: the track that goes up",
   "ch09.intro": {
-    "explorer": "Cosmic rays rain from the sky. Anderson photographs them in a cloud chamber inside a magnet: each particle leaves a trail of droplets, and the magnet bends it. One trail bends the wrong way.",
+    "explorer": "*Cosmic rays* rain from the sky. Anderson photographs them in a *cloud chamber* inside a magnet: each particle leaves a trail of droplets, and the magnet bends it. One trail bends the wrong way.",
     "enthusiast": "In Pasadena Carl Anderson photographs cosmic rays in a vertical cloud chamber, inside a field of {gauss} gauss. The field bends charged particles: negative ones one way, positive ones the other. The positive ones should be protons. But some positive tracks are too thin and too long for a proton.",
     "researcher": "Pasadena, 1932. Anderson has a vertical Wilson chamber in a field of {gauss} gauss, designed with Millikan in 1930. From the radius of a track he gets the momentum, from the sense of curvature the sign of the charge. But only if he knows which way the particle goes: cosmic rays come down, and he reads the tracks that way. The positive ones are then protons. Yet some ionize as little as an electron and cross the chamber without stopping."
   },
@@ -28,7 +28,7 @@
     "researcher": "In his June 1932 article Anderson assumes the particles travel downward. With the observed curvature, a particle going down is negative: an electron. The radius gives the momentum through {formula}. For the photo of {day} August it would mean entering above the plate at {up} million volts and leaving below at {down}: more energy after the lead than before."
   },
   "ch09.hypothesis.positive": {
-    "explorer": "Another reading: the particle goes up, so it is positive. But it is far lighter than a proton, with a mass comparable to an electron's.",
+    "explorer": "Another reading: the particle goes up, so it is positive. But it is far lighter than a *proton*, with a mass comparable to an electron's.",
     "enthusiast": "If the particle goes up, the same curvature means a positive charge. Yet the track is thin and long like an electron's. A light positive particle: in 1932 nobody knows of one.",
     "researcher": "If the motion is upward, the same curvature gives a positive charge. The ionization is an electron's, and the path does not end inside the chamber. With {formula} and the loss in the lead, a mass comparable to the electron's: a light positive particle, never seen before."
   },
@@ -77,7 +77,7 @@
     "researcher": "Anderson recalls, in 1980: he knew Dirac's theory, but it played no part whatsoever in the discovery. The articles agree: neither Science 1932 nor Physical Review 1933 cites Dirac. In 1933 Anderson thinks positrons are fragments ejected from nuclei. The link with Dirac is made by Blackett and Occhialini."
   },
   "ch09.anecdote.negatron": {
-    "explorer": "In 1933 the new particles get a name: positrons. Anderson also proposes negatrons for electrons. The first name stays, the second does not.",
+    "explorer": "In 1933 the new particles get a name: *positrons*. Anderson also proposes negatrons for electrons. The first name stays, the second does not.",
     "enthusiast": "Physical Review, 1933: these particles will be called positrons. For symmetry Anderson proposes to call the electron a negatron. Positron is in every book; hardly anyone uses negatron.",
     "researcher": "In the abstract of the 1933 article, signed by the editor: these particles will be called positrons. In the text Anderson contracts positive electron to positron and proposes, for symmetry, negatron for the electron. The first name stays; the second barely survives in a few nuclear physics texts."
   },
@@ -102,7 +102,7 @@
     "researcher": "Blackett and Occhialini, 1933: two counters in coincidence trigger the chamber, which finds tracks in {percent} per cent of the photographs. They see showers with pairs of positrons and electrons born together, and read the pair with Dirac's theory: making one takes at least the energy of two electron masses, and positron and electron annihilate into two photons. They confirm Anderson; they do not take positrons as fragments of nuclei."
   },
   "ch09.history.today": {
-    "explorer": "Today: the positron has the same mass as the electron and the opposite charge. It is the first antiparticle known.",
+    "explorer": "Today: the positron has the same mass as the electron and the opposite charge. It is the first *antiparticle* known.",
     "enthusiast": "Today we know that positron and electron have the same mass and opposite charge, measured with great precision. The positron is the first antiparticle discovered. The word antimatter is today's, not Anderson's.",
     "researcher": "Today: equal mass and opposite charge, within the precision of the measurements. Every charged particle has its antiparticle, as Dirac had proposed in 1931 for electron and proton. In 1933 Anderson could only say less than twenty electron masses: the equality is today's knowledge."
   },
@@ -153,7 +153,7 @@
     "researcher": "Early in 1933, three questions. Why had nobody ever seen a positive electron, if cosmic rays produce them? Where does it come from: a fragment ejected from the nucleus, as Anderson thinks, or a pair created from energy, as Blackett and Occhialini read it with Dirac's theory? And the mass: Anderson can only say less than twenty electron masses."
   },
   "ch09.explore.explain": {
-    "explorer": "Today: change the field and the momentum, and watch how the circle of the track changes.",
+    "explorer": "Today: change the field and the *momentum*, and watch how the circle of the track changes.",
     "enthusiast": "Today we can compute every track: the radius grows with momentum and shrinks with the field. Try changing one and the other, and put a proton in place of the positron.",
     "researcher": "Today's engine: radius equals momentum over charge times field, with the relativistic momentum. At twenty-two million volts the non-relativistic momentum gives a radius almost five times too small, and the gap grows with energy. For the same radius a proton has the same momentum, but a much smaller kinetic energy."
   },

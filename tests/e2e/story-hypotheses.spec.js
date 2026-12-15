@@ -121,7 +121,7 @@ test('a tested hypothesis is dashed and stamped', async ({ page }) => {
 test('the stage after the hypotheses leaves Story', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await openHypotheses(page, 'ch01');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await expect(page.locator('#chapter')).toHaveAttribute('data-style', 'lab');
   expectNoConsoleErrors(errors);

@@ -37,7 +37,7 @@ test('chapter 3 stages fit with text at 200% at 320 px', async ({ page }) => {
   await expectStage(page, 'hypotheses');
   await expectInsideChapter(page);
 
-  await page.tap('.chapter-card[data-hypothesis="thomson"] button');
+  await page.tap('.chapter-card[data-hypothesis="thomson"] button:not(.term)');
   await expectStage(page, 'bench');
   await expectInsideChapter(page);
 
@@ -58,7 +58,7 @@ test('chapter 3 stages fit with text at 200% at 320 px', async ({ page }) => {
 
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="rutherford"] button');
+  await page.tap('.chapter-card[data-hypothesis="rutherford"] button:not(.term)');
   await expectStage(page, 'bench');
   await expectInsideChapter(page);
 

@@ -19,7 +19,7 @@ export async function expectSceneBudget(page) {
 }
 
 export async function expectBenchBudget(page, chapter) {
-  await page.tap(`.chapter-card[data-hypothesis="${chapter.hypotheses[0].id}"] button`);
+  await page.tap(`.chapter-card[data-hypothesis="${chapter.hypotheses[0].id}"] button:not(.term)`);
   await expectStage(page, 'bench');
   await assembleRightBench(page, chapter);
   await expectSceneBudget(page);

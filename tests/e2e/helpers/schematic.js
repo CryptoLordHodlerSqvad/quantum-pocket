@@ -7,7 +7,7 @@ export async function reachChapter5Bench(page, hypothesis = 'classical') {
   await page.tap('[data-depth="explorer"]');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap(`.chapter-card[data-hypothesis="${hypothesis}"] button`);
+  await page.tap(`.chapter-card[data-hypothesis="${hypothesis}"] button:not(.term)`);
   await expectStage(page, 'bench');
 }
 

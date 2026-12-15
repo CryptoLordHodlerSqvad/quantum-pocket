@@ -84,7 +84,7 @@ test('nature chart draws its curves and the counter rolls', async ({ page }) => 
   await waitForGame(page);
   await page.addStyleTag({ content: '.chart-curves.chart-draw { animation-duration: 60s !important; }' });
   await openHypotheses(page, 'explorer');
-  await page.tap('.chapter-card[data-hypothesis="planck"] button');
+  await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
   await predict(page, 'explorer', 'flat');
@@ -132,7 +132,7 @@ test('reduced motion: no stamp, no drawing, no roll', async ({ page }) => {
   expect(thumbs.length).toBeGreaterThan(0);
   expect(thumbs.every((clip) => clip === 'none')).toBe(true);
 
-  await page.tap('.chapter-card[data-hypothesis="planck"] button');
+  await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
   await predict(page, 'explorer', 'flat');

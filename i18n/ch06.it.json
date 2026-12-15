@@ -1,11 +1,11 @@
 {
   "ch06.title": "Saint Louis, 1923: il quanto che rimbalza",
   "ch06.intro": {
-    "explorer": "Raggi X contro un blocco di grafite. Quelli che escono di lato sono un po' più «morbidi» di quelli che entrano. Per la teoria delle onde dovrebbero essere identici. Compton vuole capire perché.",
+    "explorer": "*Raggi X* contro un blocco di *grafite*. Quelli che escono di lato sono un po' più «*morbidi*» di quelli che entrano. Per la teoria delle onde dovrebbero essere identici. Compton vuole capire perché.",
     "enthusiast": "Da anni si sa che i raggi X diffusi da un materiale leggero escono meno penetranti, più «morbidi», di quelli che arrivano. Per la teoria di Thomson un elettrone colpito da un'onda vibra e rimanda un'onda della stessa lunghezza. Compton, a Saint Louis, prima pensa alla fluorescenza. Poi misura la lunghezza d'onda dei raggi diffusi con uno spettrometro a cristallo.",
     "researcher": "I raggi X diffusi da elementi leggeri risultano più assorbibili del fascio primario, e la differenza cresce con l'angolo. Nella teoria di Thomson l'elettrone libero, forzato dall'onda, irraggia alla stessa frequenza: nessuno spostamento. Compton nel 1921 aveva letto i raggi più morbidi come fluorescenza. Alla fine del 1922 cambia strada: tratta ogni quanto di raggi X come qualcosa che cede energia e impulso a un solo elettrone, e mette alla prova la previsione misurando la lunghezza d'onda con uno spettrometro di Bragg a cristallo di calcite."
   },
-  "ch06.problem": "Un raggio X diffuso da un elettrone cambia lunghezza d'onda?",
+  "ch06.problem": "Un raggio X diffuso da un elettrone cambia *lunghezza d'onda*?",
   "ch06.instrument.tube": "Tubo a raggi X al molibdeno",
   "ch06.instrument.graphite": "Blocco di grafite",
   "ch06.instrument.spectrometer": "Spettrometro a calcite con camera di ionizzazione",
@@ -50,7 +50,7 @@
     "researcher": "Compton stima l'intensità diffusa circa {fraction} volte più debole di quella primaria: con la camera di ionizzazione il segnale è minimo, e i punti delle sue curve sono, scrive, «a little erratic». Le forme dei picchi restano chiare."
   },
   "ch06.anecdote.fluorescence": {
-    "explorer": "Due anni prima Compton pensava che i raggi più morbidi fossero fluorescenza della grafite. Alla fine del 1922 cambia idea.",
+    "explorer": "Due anni prima Compton pensava che i raggi più morbidi fossero *fluorescenza* della grafite. Alla fine del 1922 cambia idea.",
     "enthusiast": "Nel 1921 Compton aveva spiegato i raggi diffusi più morbidi come fluorescenza: il materiale che emette raggi suoi. Nel 1923, in una nota, scrive che le nuove considerazioni portano dall'altra parte.",
     "researcher": "Nel 1921, sul Philosophical Magazine, Compton aveva attribuito la radiazione secondaria più morbida a una fluorescenza del diffusore. Nell'articolo del 1923, in nota, scrive che le considerazioni nuove indicano un'altra spiegazione: lo spostamento è nella diffusione stessa, non in un'emissione propria del materiale."
   },
@@ -70,7 +70,7 @@
     "researcher": "Samuel Allison, coautore di Duane, ricorda quarant'anni dopo: il «dibattito» fra Compton e Duane alla riunione di Natale del 1923 della American Physical Society, continuato nell'estate del 1924 a Toronto, alla British Association, presieduto da W. H. Bragg. Duane ritira le obiezioni a una riunione della società nello stesso anno. È un ricordo, non un verbale."
   },
   "ch06.anecdote.cloudChamber": {
-    "explorer": "Compton e Simon scattano quasi {photos} fotografie di una camera a nebbia per vedere l'elettrone che rincula e dove va il raggio diffuso.",
+    "explorer": "Compton e Simon scattano quasi {photos} fotografie di una *camera a nebbia* per vedere l'elettrone che rincula e dove va il raggio diffuso.",
     "enthusiast": "In una camera a nebbia Compton e Simon cercano l'elettrone di rinculo e l'elettrone che il quanto diffuso libera più in là. Su quasi {photos} fotografie trovano {pairs} coppie utili; in {right} la direzione è quella prevista dall'urto, quattro volte più del caso.",
     "researcher": "Compton e Simon scattano quasi {photos} fotografie stereoscopiche di una camera a nebbia, illuminata da fili di tungsteno fatti esplodere. Nelle ultime serie trovano {pairs} casi con una traccia di rinculo e la traccia di un elettrone liberato dal quanto diffuso; in {right} casi la direzione cade entro venti gradi da quella prevista per il singolo urto, circa quattro volte quanto darebbe il caso."
   },
@@ -90,7 +90,7 @@
     "researcher": "Fra il 1923 e il 1924 due vie evitano il quanto con impulso. Clark e Duane spiegano i raggi morbidi con una radiazione terziaria dei fotoelettroni. Bohr, Kramers e Slater, nel 1924, propongono una visione statistica: energia e impulso conservati solo in media, non evento per evento. Compton e Simon, nel 1925, la dichiarano inconciliabile con i loro dati. Qui la proposta è riportata come la riassumono Compton e Simon."
   },
   "ch06.history.coincidences": {
-    "explorer": "Nel 1925 due esperimenti guardano gli urti uno per uno: l'elettrone e il raggio diffuso partono insieme e nella direzione giusta. Energia e impulso si conservano in ogni urto.",
+    "explorer": "Nel 1925 due esperimenti guardano gli urti uno per uno: l'elettrone e il raggio diffuso partono insieme e nella direzione giusta. Energia e *impulso* si conservano in ogni urto.",
     "enthusiast": "Nel 1925 Bothe e Geiger, con due contatori, vedono l'elettrone di rinculo e il quanto diffuso arrivare nello stesso istante. Compton e Simon, con la camera a nebbia, vedono che il quanto parte nella direzione dettata dal rinculo. La teoria di Bohr, Kramers e Slater viene abbandonata.",
     "researcher": "Nel 1925 arrivano le coincidenze. Bothe e Geiger contano con due contatori l'elettrone di rinculo e il quanto diffuso: arrivano nello stesso istante. Compton e Simon, nella camera a nebbia, trovano che la direzione del quanto diffuso segue quella del rinculo, urto per urto. Il primo è la simultaneità, il secondo la direzione: insieme dicono che energia e impulso si conservano nel singolo urto. La visione statistica di Bohr, Kramers e Slater viene abbandonata."
   },
@@ -135,7 +135,7 @@
   "ch06.then.compton": "Nel 1923 Compton spiegava lo spostamento con un quanto che urta.",
   "ch06.nextQuestion": "Se la luce ha impulso, l'elettrone ha una lunghezza d'onda?",
   "ch06.openProblem": {
-    "explorer": "Restano domande. Perché una parte dei raggi non si sposta? E se la luce è fatta di quanti che urtano, perché un cristallo la diffrange come un'onda?",
+    "explorer": "Restano domande. Perché una parte dei raggi non si sposta? E se la luce è fatta di quanti che urtano, perché un cristallo la *diffrange* come un'onda?",
     "enthusiast": "Compton lascia aperte due cose. Una parte dei raggi resta non spostata, e la loro distribuzione per lui è «sconcertante». E lo spostamento lo misura proprio con la diffrazione su un cristallo, un fenomeno d'onda: come stanno insieme interferenza e quanti?",
     "researcher": "Compton chiude il primo articolo sulla «difficile questione» del rapporto fra interferenza e teoria dei quanti: il quanto con impulso si misura per diffrazione su un cristallo, un effetto d'onda. Resta da capire la riga non spostata, che a novembre chiama «sconcertante». E fino al 1925 resta in piedi la proposta di Bohr, Kramers e Slater: la conservazione vale nel singolo urto o solo in media?"
   },

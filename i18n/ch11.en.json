@@ -1,11 +1,11 @@
 {
   "ch11.title": "Orsay, 1986: one quantum at a time",
   "ch11.intro": {
-    "explorer": "In 1909 Taylor photographs the shadow of a needle in very feeble light: the fringes stay. But feeble light does not prove that one photon arrives at a time. In 1986, in Orsay, someone really manages it.",
+    "explorer": "In 1909 Taylor photographs the shadow of a needle in very feeble light: the *fringes* stay. But feeble light does not prove that one *photon* arrives at a time. In 1986, in Orsay, someone really manages it.",
     "enthusiast": "In 1909 J. J. Thomson thinks that in very feeble light the fringes would change. The young Taylor tries: light from a dimmed flame, exposures of months, fringes as sharp as ever. But the light of a flame, however dim, behaves like a classical wave in its counts. In 1986 Grangier, Roger and Aspect build a source that really gives a single photon.",
     "researcher": "In 1909 Taylor, communicated by J. J. Thomson, photographs the diffraction of a needle with light dimmed by smoked glass: Thomson thought energy travelled in indivisible units and that at very low intensity diffraction would change. It does not. For decades this and other experiments are read as single-photon interference, but dimmed thermal light has the same statistics as a classical wave. In 1986 Grangier, Roger and Aspect, at the Institut d'Optique in Orsay, use an atomic cascade: the first photon announces the second, and counts are taken only in that window. Then they send those photons into an interferometer."
   },
-  "ch11.problem": "A single quantum, sent alone, does it still interfere?",
+  "ch11.problem": "A single *quantum*, sent alone, does it still interfere?",
   "ch11.instrument.cascade": "Atomic cascade with a herald photon",
   "ch11.instrument.interferometer": "Mach-Zehnder with a plate in one arm",
   "ch11.instrument.counters": "Two photomultipliers at the two outputs",
@@ -75,7 +75,7 @@
     "researcher": "In the acknowledgements of the 1976 paper the electron microscope with image intensifier belongs to the Institute of Human Anatomy in Milan, of professors Bairati. A physics experiment from Bologna, done on an anatomy instrument in Milan, with cinematographic assistance from Lucio Morettini."
   },
   "ch11.anecdote.film": {
-    "explorer": "The Bologna work became a CNR film, awarded at a scientific film festival in Brussels.",
+    "explorer": "The Bologna work became a *CNR* film, awarded at a scientific film festival in Brussels.",
     "enthusiast": "The CNR made it into a film, Electron Interference, directed by Lucio Morettini. In 1976 it won first prize for physics at the international scientific film festival in Brussels.",
     "researcher": "The Bologna footage becomes a CNR film, Electron Interference, directed by Lucio Morettini, first prize in the physics section of the international scientific film festival in Brussels in 1976. It is this film, not the paper, that Tonomura will cite in 1989."
   },
@@ -100,7 +100,7 @@
     "researcher": "In no case, Taylor writes, does the sharpness of the pattern diminish. The conclusion is cautious: an upper limit on the energy of Thomson's indivisible units. The reading as single-photon interference comes later, and Grangier, Roger and Aspect show in 1986 why it does not hold: dimmed thermal light stays classical in its statistics."
   },
   "ch11.history.clauser": {
-    "explorer": "In 1974 Clauser shows that the photons of an atomic cascade do not behave like a classical wave.",
+    "explorer": "In 1974 Clauser shows that the photons of an *atomic cascade* do not behave like a classical wave.",
     "enthusiast": "In 1974 John Clauser counts coincidences between photomultipliers on the photons of an atomic cascade. The result goes against every theory in which the probability of a click follows the intensity of a classical wave.",
     "researcher": "Clauser, in 1974, measures coincidences between photomultipliers on cascade photons and finds them incompatible with semiclassical theories, where the probability of photoemission is proportional to the classical intensity of the field. Grangier, Roger and Aspect cite him among the earlier experiments showing nonclassical effects."
   },
@@ -115,7 +115,7 @@
     "researcher": "Englert, 1996: the sum of the squares of visibility and distinguishability does not exceed one, with equality for pure marker states. Heisenberg's relation does not enter the proof in any form: the loss of fringes comes from the correlation with the marker. A similar result was given by Jaeger, Shimony and Vaidman in 1995."
   },
   "ch11.history.eraser": {
-    "explorer": "You can put a filter after the interferometer and find the oscillations again in part of the photons. The total, though, stays as it was.",
+    "explorer": "You can put a filter after the *interferometer* and find the oscillations again in part of the photons. The total, though, stays as it was.",
     "enthusiast": "The quantum eraser: a polarizer after the interferometer splits the photons into two groups, and in each group the oscillations come back full, shifted against each other. Added up, the two groups give back the same total as before. The past is not erased: subsets are selected.",
     "researcher": "Schwindt, Kwiat and Englert, 1999: an analyser at forty-five degrees after the interferometer separates fringes and anti-fringes, shifted by half a period, into two subsets. The total counts do not change. They write that the essential feature of quantum erasure is not destroying the path information, but sorting the photons into sub-ensembles: the oscillations come back even when there was no information to erase."
   },
@@ -152,10 +152,10 @@
     "researcher": "Visibility and distinguishability obey Englert's inequality, with equality for pure markers."
   },
   "ch11.then.einstein": "In 1927 Einstein wanted to read the path and keep the fringes.",
-  "ch11.then.woottersZurek": "In 1979 the visibility falls continuously as the path becomes known.",
+  "ch11.then.woottersZurek": "In 1979 the *visibility* falls continuously as the path becomes known.",
   "ch11.nextQuestion": "The theory says how many photons go each way, not which. Why?",
   "ch11.openProblem": {
-    "explorer": "Each photon fires one detector only, and the theory says only with what probability which. Why that one? On this, physicists still do not agree.",
+    "explorer": "Each photon fires one detector only, and the theory says only with what *probability* which. Why that one? On this, physicists still do not agree.",
     "enthusiast": "Quantum mechanics predicts precisely how many photons will leave one way and how many the other. It does not say which output the next one will take, nor what happens between the source and the click. This is the measurement problem, and the interpretations differ.",
     "researcher": "Each photon fires a single detector and the theory gives only the probability of which. What decides the single outcome, and what the state is before the click, has no shared answer: it is the measurement problem. The textbook collapse, many worlds, the pilot wave, decoherence as part of the picture: the interpretations give the same predictions and tell different stories. A 2011 poll of specialists confirms it."
   },

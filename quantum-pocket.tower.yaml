@@ -612,9 +612,14 @@ layers:
         label: Testi i18n
         runtime: telefono
         status: planned
-        description: "#7. t(key, {depth, params}) su italiano e inglese e tre profondità; numeri con Intl; lingua scelta nelle impostazioni (#25) o da navigator.languages, e <html lang>; chiave mancante = console.error e lingua di riserva. Test statico: lingue, profondità, segnaposto, tetto di parole, frasi vietate, numeri fuori dai segnaposto."
+        description: "#7. t(key, {depth, params}) su italiano e inglese e tre profondità; numeri con Intl; lingua scelta nelle impostazioni (#25) o da navigator.languages, e <html lang>; chiave mancante = console.error e lingua di riserva. Test statico: lingue, profondità, segnaposto, tetto di parole, frasi vietate, numeri fuori dai segnaposto. #66: *termine* = pulsante che apre la definizione (i18n/terms.*.json)."
         files:
           - { path: src/i18n/t.js, optional: true }
+          - { path: src/i18n/terms.js, optional: true }
+          - { path: src/ui/terms.js, optional: true }
+          - { path: src/ui/term-card.js, optional: true }
+          - { path: css/terms.css, optional: true }
+          - { path: scripts/guards/terms.mjs, optional: true }
           - { path: src/i18n/format.js, optional: true }
           - { path: data/forbidden-phrases.json, optional: true }
       - id: check-veloce

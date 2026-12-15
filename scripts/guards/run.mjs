@@ -5,6 +5,7 @@ import { SUPPORTED } from '../../src/i18n/lang.js';
 import { checkEnginePurity } from './engine-purity.mjs';
 import { checkFileLength } from './file-length.mjs';
 import { checkI18n } from './i18n.mjs';
+import { checkTerms } from './terms.mjs';
 import { checkUiStrings } from './ui-strings.mjs';
 
 const SKIPPED_DIRS = new Set([
@@ -77,19 +78,21 @@ function checkI18nFamily(root, family, dictionaries) {
   return [...missing, ...checkI18n(family, dictionaries, { caps, forbidden, exemptions })];
 }
 
-function checkAllI18n(root, files) {
-  return [...groupI18nFamilies(files)].flatMap(([family, dictionaries]) =>
+function checkAllI18n(root, families) {
+  return [...families].flatMap(([family, dictionaries]) =>
     checkI18nFamily(root, family, dictionaries),
   );
 }
 
 export function runGuards(root) {
   const files = collectFiles(root);
+  const families = groupI18nFamilies(files);
   return [
     ...checkEnginePurity(files),
     ...checkFileLength(files),
     ...checkUiStrings(files, readAllowList(root)),
-    ...checkAllI18n(root, files),
+    ...checkAllI18n(root, families),
+    ...checkTerms(families),
   ];
 }
 

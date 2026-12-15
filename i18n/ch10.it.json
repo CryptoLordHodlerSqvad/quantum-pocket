@@ -1,7 +1,7 @@
 {
   "ch10.title": "Orsay, 1982: il muro di Bell",
   "ch10.intro": {
-    "explorer": "Nel 1935 Einstein, Podolsky e Rosen scrivono che la meccanica quantistica è incompleta. Trent'anni dopo Bell trova un modo di metterla alla prova con una misura. Servono coppie di fotoni e due polarizzatori lontani.",
+    "explorer": "Nel 1935 Einstein, Podolsky e Rosen scrivono che la *meccanica quantistica* è incompleta. Trent'anni dopo Bell trova un modo di metterla alla prova con una misura. Servono coppie di *fotoni* e due *polarizzatori* lontani.",
     "enthusiast": "Nel 1935 Einstein, Podolsky e Rosen descrivono due particelle che hanno interagito e poi si separano: misurando una si può prevedere con certezza l'altra senza toccarla. Concludono che la funzione d'onda non dice tutto. Nel 1964 John Bell mostra che la domanda si può decidere con un esperimento: ogni teoria locale ha un limite che la meccanica quantistica supera.",
     "researcher": "Einstein, Podolsky e Rosen danno un criterio: se, senza disturbare un sistema, si può prevedere con certezza una grandezza, a quella grandezza corrisponde un elemento di realtà. Con due particelle correlate in posizione e impulso, e assumendo che una misura qui non cambi nulla laggiù, concludono che la descrizione quantistica non è completa, e che una teoria completa è possibile. Bohr risponde che il criterio è ambiguo. La questione resta senza un test decisivo fino al 1964, quando Bell la riscrive come proprietà misurabile delle correlazioni: ogni teoria locale con parametri aggiuntivi soddisfa una disuguaglianza che la meccanica quantistica viola."
   },
@@ -28,7 +28,7 @@
     "researcher": "Un divisore di fascio non polarizzante separa l'intensità senza riferimento a un asse: non definisce un'impostazione da variare. La disuguaglianza confronta correlazioni a quattro coppie di angoli dei polarizzatori; Aspect usava cubi polarizzatori a due uscite, che chiamava analoghi ottici dei filtri di Stern e Gerlach."
   },
   "ch10.hypothesis.local": {
-    "explorer": "Ogni teoria locale: i due fotoni partono con le istruzioni già scritte, come due guanti in due scatole. Bell trova il limite di queste teorie: S non supera mai il muro.",
+    "explorer": "Ogni *teoria locale*: i due fotoni partono con le istruzioni già scritte, come due guanti in due scatole. Bell trova il limite di queste teorie: S non supera mai il muro.",
     "enthusiast": "Bell, nel 1964, non difende questa idea: ne trova il limite. Se ogni fotone porta con sé le istruzioni per ogni angolo, e il risultato di un lato non dipende da come è girato l'altro polarizzatore, le correlazioni hanno un tetto. Nella forma del 1969, con quattro coppie di angoli, il tetto si chiama S.",
     "researcher": "La regola che Bell ricava per ogni teoria locale con parametri aggiuntivi: il risultato su un lato dipende dal parametro comune e dall'impostazione di quel lato, mai da quella dell'altro. Bell scrive la sua disuguaglianza nel 1964 assumendo anticorrelazione perfetta; Clauser, Horne, Shimony e Holt nel 1969 la portano nella forma con quattro correlazioni, adatta a rivelatori reali. È l'ipotesi del programma di Einstein, non una formula di Einstein. Come formula: {formula}."
   },
@@ -71,7 +71,7 @@
     "researcher": "Physics, fondata da Matthias e Anderson, vive dal 1964 al 1968. Anderson ricorda che gli editori pagavano {cents} centesimi a parola e che arrivò un articolo di uno che nessuno dei due conosceva, John Bell. Meno di {citations} citazioni nei primi {years} anni. Perché Bell abbia scelto quella rivista, nessuna fonte lo dice."
   },
   "ch10.anecdote.brandeis": {
-    "explorer": "Bell scrive la prima versione del suo articolo durante un soggiorno negli Stati Uniti, lontano dal suo lavoro al CERN.",
+    "explorer": "Bell scrive la prima versione del suo articolo durante un soggiorno negli Stati Uniti, lontano dal suo lavoro al *CERN*.",
     "enthusiast": "Bell lavora al CERN sulla fisica delle particelle. La prima stesura dell'articolo la scrive in congedo, durante un soggiorno alla Brandeis University.",
     "researcher": "Bell firma l'articolo «in congedo da SLAC e CERN», con il sostegno della Commissione per l'energia atomica americana. Nei ringraziamenti scrive che la prima stesura è nata durante un soggiorno alla Brandeis University, e ringrazia i colleghi di lì e dell'Università del Wisconsin."
   },
@@ -101,7 +101,7 @@
     "researcher": "Freedman e Clauser, 1972: dopo circa duecento ore di conteggi, la loro forma della disuguaglianza è violata di molte deviazioni standard. Aspect, Grangier e Roger, luglio 1982: con polarizzatori a due uscite S supera il muro di decine di deviazioni standard, in accordo con la previsione per l'apparato reale. Dicembre 1982: commutatori acusto-ottici scelgono il polarizzatore mentre i fotoni viaggiano, più in fretta del tempo che la luce impiega fra i due lati. Aspect stesso scrive che la commutazione è quasi periodica, non casuale."
   },
   "ch10.history.loopholeFree": {
-    "explorer": "2015: tre gruppi, a Delft, Vienna e Boulder, chiudono insieme le due scappatoie rimaste. Il muro regge anche così: le teorie locali non bastano.",
+    "explorer": "2015: tre gruppi, a Delft, Vienna e Boulder, chiudono insieme le due *scappatoie* rimaste. Il muro regge anche così: le teorie locali non bastano.",
     "enthusiast": "Restavano due scappatoie: i rivelatori perdevano quasi tutti i fotoni, e i lati non erano sempre abbastanza separati. Nel 2015 a Delft, con spin di elettroni in diamanti a più di un chilometro, e a Vienna e Boulder, con fotoni e rivelatori superconduttori, le chiudono insieme.",
     "researcher": "Fino al 2015 ogni test lasciava aperta almeno una scappatoia: rivelazione, con efficienze di un millesimo, o località. A Delft Hensen e collaboratori usano spin elettronici in centri di colore del diamante a oltre un chilometro: S sopra due con poche centinaia di prove e un errore grande. A Vienna e a Boulder test con fotoni e rivelatori ad alta efficienza, su un'altra disuguaglianza, danno violazioni molto più nette. La libertà di scelta delle impostazioni si può spingere indietro, non chiudere per principio."
   },

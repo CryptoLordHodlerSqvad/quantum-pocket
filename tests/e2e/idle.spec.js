@@ -29,7 +29,7 @@ async function reachHypotheses(page) {
 async function reachBench(page) {
   await openChapter(page);
   await reachHypotheses(page);
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await frames(page);
 }
@@ -130,7 +130,7 @@ test('hypotheses: the idle line offers a ladder hint and keeps focus and scroll'
   expect(await page.evaluate(() => document.activeElement.id)).toBe(focusBefore);
   expect(await page.locator('#chapter').evaluate((node) => node.scrollTop)).toBe(scrollBefore);
 
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   expect((await screen(page)).idle).toBe(false);
   expectNoConsoleErrors(errors);
@@ -149,7 +149,7 @@ test('idle does not run on the read screen, and the notebook pauses it on the be
 
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await frames(page);
 

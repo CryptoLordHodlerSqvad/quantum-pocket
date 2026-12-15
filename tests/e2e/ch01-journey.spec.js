@@ -15,6 +15,7 @@ import {
 } from './helpers/journey.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, expectStage } from './helpers/game.js';
+import { shown } from './helpers/terms.js';
 
 const TEST_FILE = 'progress.json';
 
@@ -34,12 +35,12 @@ for (const depth of DEPTHS) {
     await expectStage(page, 'read');
     await expect(page.locator('.depth-card')).toHaveCount(3);
     await page.tap(`[data-depth="${depth}"]`);
-    await expect(page.locator('#chapter-intro')).toHaveText(texts['ch01.intro'][depth]);
+    await expect(page.locator('#chapter-intro')).toHaveText(shown(texts['ch01.intro'][depth]));
 
     await page.tap('#chapter-action');
     await expectStage(page, 'hypotheses');
     await expect(page.locator('.chapter-card[data-hypothesis="wien"] p').first()).toContainText(
-      texts['ch01.hypothesis.wien'][depth].split('{')[0],
+      shown(texts['ch01.hypothesis.wien'][depth].split('{')[0]),
     );
 
     expect((await screen(page)).bench.ready).toBe(false);
@@ -64,10 +65,10 @@ for (const depth of DEPTHS) {
     expect(resumed.tried).toContain('wien');
     await expect(page.locator('.depth-card')).toHaveCount(0);
     await expect(page.locator('.chapter-card[data-hypothesis="planck"] p').first()).toContainText(
-      texts['ch01.hypothesis.planck'][depth].split('{')[0],
+      shown(texts['ch01.hypothesis.planck'][depth].split('{')[0]),
     );
 
-    await page.tap('.chapter-card[data-hypothesis="planck"] button');
+    await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
     await expectStage(page, 'bench');
     expect((await screen(page)).bench.ready).toBe(true);
     await assembleBench(page);

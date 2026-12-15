@@ -49,7 +49,7 @@ for (const width of WIDTHS) {
     await expectHeadingTwoLinesMax(page);
     await expectChapterFits(page, width);
 
-    await page.tap('.chapter-card[data-hypothesis="wien"] button');
+    await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
     await expectStage(page, 'bench');
   await assembleBench(page);
     await expectHeadingTwoLinesMax(page);

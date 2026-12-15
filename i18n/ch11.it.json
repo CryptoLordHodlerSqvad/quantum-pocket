@@ -1,11 +1,11 @@
 {
   "ch11.title": "Orsay, 1986: un quanto alla volta",
   "ch11.intro": {
-    "explorer": "Nel 1909 Taylor fotografa l'ombra di un ago con una luce debolissima: le frange restano. Ma una luce debole non prova che arrivi un fotone alla volta. Nel 1986, a Orsay, qualcuno ci riesce davvero.",
+    "explorer": "Nel 1909 Taylor fotografa l'ombra di un ago con una luce debolissima: le *frange* restano. Ma una luce debole non prova che arrivi un *fotone* alla volta. Nel 1986, a Orsay, qualcuno ci riesce davvero.",
     "enthusiast": "Nel 1909 J. J. Thomson pensa che con una luce debolissima le frange cambierebbero. Il giovane Taylor prova: luce di una fiamma attenuata, esposizioni di mesi, frange nitide come sempre. Ma la luce di una fiamma, anche attenuata, nei conteggi si comporta come un'onda classica. Nel 1986 Grangier, Roger e Aspect costruiscono una sorgente che dà davvero un fotone solo.",
     "researcher": "Nel 1909 Taylor, presentato da J. J. Thomson, fotografa la diffrazione di un ago con luce attenuata da vetri affumicati: Thomson pensava che l'energia viaggiasse in unità indivisibili e che a intensità bassissima la diffrazione sarebbe cambiata. Non cambia. Per decenni questo e altri esperimenti vengono letti come interferenza di un fotone singolo, ma la luce termica attenuata ha le stesse statistiche di un'onda classica. Nel 1986 Grangier, Roger e Aspect, all'Institut d'Optique di Orsay, usano una cascata atomica: il primo fotone annuncia il secondo, e solo in quella finestra si conta. Poi mandano quei fotoni in un interferometro."
   },
-  "ch11.problem": "Un quanto solo, mandato da solo, fa ancora interferenza?",
+  "ch11.problem": "Un *quanto* solo, mandato da solo, fa ancora interferenza?",
   "ch11.instrument.cascade": "Atomi in cascata con fotone di annuncio",
   "ch11.instrument.interferometer": "Mach-Zehnder con una lamina in un braccio",
   "ch11.instrument.counters": "Due fotomoltiplicatori alle due uscite",
@@ -75,7 +75,7 @@
     "researcher": "Nei ringraziamenti dell'articolo del 1976 il microscopio elettronico con intensificatore d'immagine risulta dell'Istituto di Anatomia Umana di Milano, dei professori Bairati. Un esperimento di fisica di Bologna, fatto su uno strumento di anatomia di Milano, con l'assistenza cinematografica di Lucio Morettini."
   },
   "ch11.anecdote.film": {
-    "explorer": "Dal lavoro di Bologna nacque un film del CNR, premiato a un festival del film scientifico a Bruxelles.",
+    "explorer": "Dal lavoro di Bologna nacque un film del *CNR*, premiato a un festival del film scientifico a Bruxelles.",
     "enthusiast": "Il CNR ne fece un film, Interferenza di elettroni, con la regia di Lucio Morettini. Nel 1976 vinse il primo premio per la fisica al festival internazionale del film scientifico di Bruxelles.",
     "researcher": "Le riprese di Bologna diventano un film del CNR, Interferenza di elettroni, regia di Lucio Morettini, primo premio nella sezione di fisica al festival internazionale del film scientifico di Bruxelles del 1976. È questo film, non l'articolo, che Tonomura citerà nel 1989."
   },
@@ -100,7 +100,7 @@
     "researcher": "In nessun caso, scrive Taylor, la nitidezza della figura diminuisce. La conclusione è prudente: un limite superiore all'energia delle unità indivisibili di Thomson. La lettura come interferenza del fotone singolo arriva dopo, e Grangier, Roger e Aspect mostrano nel 1986 perché non regge: la luce termica attenuata resta classica nelle sue statistiche."
   },
   "ch11.history.clauser": {
-    "explorer": "Nel 1974 Clauser mostra che i fotoni di una cascata atomica non si comportano come un'onda classica.",
+    "explorer": "Nel 1974 Clauser mostra che i fotoni di una *cascata atomica* non si comportano come un'onda classica.",
     "enthusiast": "Nel 1974 John Clauser conta coincidenze fra fotomoltiplicatori sui fotoni di una cascata atomica. Il risultato va contro ogni teoria in cui la probabilità di un clic segue l'intensità di un'onda classica.",
     "researcher": "Clauser, nel 1974, misura coincidenze fra fotomoltiplicatori sui fotoni di una cascata e le trova incompatibili con le teorie semiclassiche, in cui la probabilità di fotoemissione è proporzionale all'intensità classica del campo. Grangier, Roger e Aspect lo citano fra gli esperimenti precedenti con effetti non classici."
   },
@@ -115,7 +115,7 @@
     "researcher": "Englert, 1996: la somma dei quadrati di visibilità e distinguibilità non supera uno, con l'uguaglianza per gli stati puri del marcatore. Nella dimostrazione la relazione di Heisenberg non entra in alcuna forma: la perdita di frange viene dalla correlazione con il marcatore. Un risultato simile era di Jaeger, Shimony e Vaidman nel 1995."
   },
   "ch11.history.eraser": {
-    "explorer": "Si può mettere un filtro dopo l'interferometro e ritrovare le oscillazioni in una parte dei fotoni. Il totale però resta com'era.",
+    "explorer": "Si può mettere un filtro dopo l'*interferometro* e ritrovare le oscillazioni in una parte dei fotoni. Il totale però resta com'era.",
     "enthusiast": "La gomma quantistica: un polarizzatore dopo l'interferometro divide i fotoni in due gruppi, e in ciascun gruppo le oscillazioni tornano piene, sfasate fra loro. Sommati, i due gruppi ridanno il totale di prima. Non si cancella il passato: si scelgono sottoinsiemi.",
     "researcher": "Schwindt, Kwiat ed Englert, 1999: un analizzatore a quarantacinque gradi dopo l'interferometro separa frange e antifrange, sfasate di mezzo periodo, in due sottoinsiemi. Il totale dei conteggi non cambia. Scrivono che l'essenziale della gomma quantistica non è distruggere l'informazione sul cammino, ma smistare i fotoni in sottoinsiemi: le oscillazioni tornano anche quando informazione da cancellare non ce n'era."
   },
@@ -152,10 +152,10 @@
     "researcher": "Visibilità e distinguibilità rispettano la disuguaglianza di Englert, con l'uguaglianza per marcatori puri."
   },
   "ch11.then.einstein": "Nel 1927 Einstein voleva leggere la strada e tenere le frange.",
-  "ch11.then.woottersZurek": "Nel 1979 la visibilità cala con continuità col cammino noto.",
+  "ch11.then.woottersZurek": "Nel 1979 la *visibilità* cala con continuità col cammino noto.",
   "ch11.nextQuestion": "La teoria dice quanti fotoni vanno da ogni parte, non quale. Perché?",
   "ch11.openProblem": {
-    "explorer": "Ogni fotone fa scattare un rivelatore solo, e la teoria dice solo con che probabilità quale. Perché proprio quello? Su questo i fisici non sono ancora d'accordo.",
+    "explorer": "Ogni fotone fa scattare un rivelatore solo, e la teoria dice solo con che *probabilità* quale. Perché proprio quello? Su questo i fisici non sono ancora d'accordo.",
     "enthusiast": "La meccanica quantistica prevede con precisione quanti fotoni usciranno da una parte e quanti dall'altra. Non dice quale uscita sceglierà il prossimo, né che cosa succede fra la sorgente e il clic. È il problema della misura, e le interpretazioni sono diverse.",
     "researcher": "Ogni fotone fa scattare un solo rivelatore e la teoria fornisce soltanto la probabilità di quale. Che cosa decida l'esito singolo, e che cosa sia lo stato prima del clic, non ha una risposta condivisa: è il problema della misura. Il collasso dei manuali, i molti mondi, l'onda pilota, la decoerenza come parte del quadro: le interpretazioni danno le stesse previsioni e raccontano storie diverse. Un sondaggio del 2011 fra specialisti lo conferma."
   },
