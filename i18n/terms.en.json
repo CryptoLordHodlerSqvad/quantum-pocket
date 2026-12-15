@@ -20,7 +20,7 @@
   "term.galvanometer.word": "galvanometer",
   "term.galvanometer.text": "An instrument that measures a weak electric current from how far a needle or a small mirror turns.",
   "term.thermopile.word": "thermopile",
-  "term.thermopile.text": "A row of tiny junctions between two metals. Warmed by the light that falls on them, they give a weak electric signal.",
+  "term.thermopile.text": "A row of tiny junctions between two metals. Warmed by the light that falls on them, they give a weak electric signal, which is zero for an object at room temperature.",
   "term.residualRays.word": "residual rays",
   "term.residualRays.text": "The infrared light left after several bounces off a crystal such as rock salt, which reflects well only one narrow band of waves.",
   "term.wavelength.word": "wavelength|wavelengths",
