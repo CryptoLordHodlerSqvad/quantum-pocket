@@ -10,7 +10,7 @@ async function reachNature(page, hypothesis, choice) {
   await page.goto('./?seed=7');
   await page.tap('#chapter-entry');
   await page.tap('#chapter-action');
-  await page.tap(`.chapter-card[data-hypothesis="${hypothesis}"] button`);
+  await page.tap(`.chapter-card[data-hypothesis="${hypothesis}"] button:not(.term)`);
   await assembleBench(page);
   await page.tap(`[data-choice="${choice}"]`);
   await expect.poll(async () => (await readStage(page))).toBe('nature');

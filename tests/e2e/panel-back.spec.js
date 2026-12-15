@@ -16,7 +16,7 @@ async function openChapter(page) {
 async function reachVerdict(page) {
   await openChapter(page);
   await page.tap('#chapter-action');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
   await page.tap('[data-choice]');

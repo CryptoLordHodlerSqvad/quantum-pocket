@@ -64,7 +64,7 @@ test('hidden while the player reasons', async ({ page }) => {
   await expectStage(page, 'hypotheses');
   await expect(page.locator('#notebook-open')).toBeHidden();
 
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await expect(page.locator('#notebook-open')).toBeVisible();
   expect((await screen(page)).notebook.found).toContain('ch01/rock-salt-plate');
@@ -80,7 +80,7 @@ test('a verdict unlocks its page and it survives a reload', async ({ page }) => 
   await openChapter(page);
 
   await page.tap('#chapter-action');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
   await page.tap('[data-choice]');

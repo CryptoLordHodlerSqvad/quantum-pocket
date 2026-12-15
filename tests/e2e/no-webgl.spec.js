@@ -26,7 +26,7 @@ test('no WebGL: the game starts and the chapter works without the lab', async ({
   await expectStage(page, 'read');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
 
   await page.tap('[data-instrument="cavity"]');

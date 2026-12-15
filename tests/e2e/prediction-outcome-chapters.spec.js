@@ -53,7 +53,7 @@ for (const chapter of CHAPTERS) {
       await page.tap(`[data-depth="${depth}"]`);
       await page.tap('#chapter-action');
       await expectStage(page, 'hypotheses');
-      await page.tap(`.chapter-card[data-hypothesis="${firstId}"] button`);
+      await page.tap(`.chapter-card[data-hypothesis="${firstId}"] button:not(.term)`);
       await expectStage(page, 'bench');
       await assembleRightBench(page, chapter);
       await page.tap('#chapter-action');

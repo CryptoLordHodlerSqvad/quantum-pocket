@@ -45,7 +45,7 @@ async function reachBench(page) {
   await openChapter(page);
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="planck"] button');
+  await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
   await expectStage(page, 'bench');
 }
 
