@@ -158,7 +158,7 @@
   "term.equipartition.word": "equipartizione",
   "term.equipartition.text": "La regola classica per cui, a una data temperatura, ogni modo indipendente di muoversi o di vibrare riceve in media la stessa energia. Applicata alla luce in una cavità, dà energia infinita.",
   "term.standardDeviation.word": "deviazione standard|deviazioni standard",
-  "term.standardDeviation.text": "La dispersione tipica di misure ripetute intorno alla loro media. Circa due risultati su tre cadono entro una deviazione standard da essa.",
+  "term.standardDeviation.text": "La dispersione tipica di misure ripetute intorno alla loro media. Per la consueta dispersione a campana, circa due risultati su tre cadono entro una deviazione standard da essa.",
   "term.workFunction.word": "lavoro di estrazione",
   "term.workFunction.text": "L'energia minima necessaria per strappare un elettrone dalla superficie di un metallo. Dipende dal metallo e dallo stato della sua superficie.",
   "term.stoppingPotential.word": "potenziale d'arresto",

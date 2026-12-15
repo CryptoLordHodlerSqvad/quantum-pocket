@@ -158,7 +158,7 @@
   "term.equipartition.word": "equipartition",
   "term.equipartition.text": "The classical rule that, at a given temperature, every independent way of moving or vibrating gets the same average energy. Applied to light in a cavity, it gives endless energy.",
   "term.standardDeviation.word": "standard deviation|standard deviations",
-  "term.standardDeviation.text": "The typical spread of repeated measurements around their average. About two results in three fall within one standard deviation of it.",
+  "term.standardDeviation.text": "The typical spread of repeated measurements around their average. For the usual bell-shaped spread, about two results in three fall within one standard deviation of it.",
   "term.workFunction.word": "work function",
   "term.workFunction.text": "The least energy needed to pull an electron out of a metal's surface. It depends on the metal and on the state of its surface.",
   "term.stoppingPotential.word": "stopping potential",
