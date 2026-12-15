@@ -21,7 +21,7 @@
   background: var(--glass);
 }
 
-[data-style='plate'] #explore-box .chart {
+[data-style='plate'] #chapter-stage #explore-box .chart {
   background: none;
   border: 0;
 }

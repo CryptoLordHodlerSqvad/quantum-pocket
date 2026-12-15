@@ -17,6 +17,10 @@ test('the explore box and 3D stage sit on the solid glass, never a gradient', ()
   assert.ok(!block.includes('gradient'));
 });
 
+test('the chart inside the explore box beats the chapter-stage chart rule', () => {
+  assert.ok(plateCss.includes("[data-style='plate'] #chapter-stage #explore-box .chart {"));
+});
+
 test('the explore label and strip use the mono face', () => {
   assert.ok(plateCss.includes("[data-style='plate'] .explore-label,\n[data-style='plate'] #explore-strip {\n  font-family: var(--font-mono);"));
 });

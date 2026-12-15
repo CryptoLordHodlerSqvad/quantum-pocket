@@ -94,6 +94,16 @@ for (const id of CHAPTERS) {
   });
 }
 
+test('the chart inside the Explore box drops its own glass panel', async ({ page }) => {
+  test.setTimeout(120000);
+  const errors = trackConsoleErrors(page);
+  await openExplore(page, 'ch06');
+  const chart = page.locator('#explore-box .chart').first();
+  expect(await chart.evaluate((element) => getComputedStyle(element).borderTopWidth)).toBe('0px');
+  expect(await chart.evaluate((element) => getComputedStyle(element).backgroundImage)).toBe('none');
+  expectNoConsoleErrors(errors);
+});
+
 test('a static Explore scene keeps its frame', async ({ page }) => {
   test.setTimeout(120000);
   const errors = trackConsoleErrors(page);
