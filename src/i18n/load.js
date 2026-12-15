@@ -12,9 +12,13 @@ export function loadOrbitalNames(fetchFn = fetch) {
 
 export async function loadDictionaries(fetchFn = fetch) {
   const [it, en] = await Promise.all(
-    SUPPORTED.map((lang) =>
-      loadJson(new URL(`../../i18n/ui.${lang}.json`, import.meta.url), fetchFn),
-    ),
+    SUPPORTED.map(async (lang) => {
+      const [ui, terms] = await Promise.all([
+        loadJson(new URL(`../../i18n/ui.${lang}.json`, import.meta.url), fetchFn),
+        loadJson(new URL(`../../i18n/terms.${lang}.json`, import.meta.url), fetchFn),
+      ]);
+      return { ...ui, ...terms };
+    }),
   );
   return { it, en };
 }

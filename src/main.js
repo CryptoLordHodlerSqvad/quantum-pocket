@@ -9,6 +9,8 @@ import { registerServiceWorker } from './sw/register.js';
 import { applyLang, pickLanguage } from './i18n/lang.js';
 import { loadDictionaries, loadJson, loadOrbitalNames } from './i18n/load.js';
 import { createTranslator } from './i18n/t.js';
+import { termIndex } from './i18n/terms.js';
+import { observeTerms } from './ui/terms.js';
 import { createPrefs } from './ui/prefs.js';
 import { createMotion } from './ui/motion.js';
 import { startSound } from './audio/sound.js';
@@ -55,6 +57,7 @@ async function start() {
   const withDepth = (options = {}) => ({ depth: settings.depth ?? 'explorer', ...options });
   const t = (key, options) => base(key, withDepth(options));
   t.lookup = (key, options) => base.lookup(key, withDepth(options));
+  observeTerms({ doc: document, index: termIndex(dictionaries[lang], lang), lang });
   const prefs = createPrefs({ settings, storage, motion, sound, lang, chooseLang, transfer: { chapter: active.chapter, current: () => { save(); return progress; }, replace: replaceProgress } });
   const screens = {
     qubit: createQubitScreen({ doc: document, t, seed }),
