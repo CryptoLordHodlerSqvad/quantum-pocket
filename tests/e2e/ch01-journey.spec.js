@@ -68,7 +68,7 @@ for (const depth of DEPTHS) {
       shown(texts['ch01.hypothesis.planck'][depth].split('{')[0]),
     );
 
-    await page.tap('.chapter-card[data-hypothesis="planck"] button');
+    await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
     await expectStage(page, 'bench');
     expect((await screen(page)).bench.ready).toBe(true);
     await assembleBench(page);

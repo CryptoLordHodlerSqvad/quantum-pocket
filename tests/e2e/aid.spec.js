@@ -21,7 +21,7 @@ async function openChapter(page) {
 }
 
 async function testHypothesis(page, id) {
-  await page.tap(`.chapter-card[data-hypothesis="${id}"] button`);
+  await page.tap(`.chapter-card[data-hypothesis="${id}"] button:not(.term)`);
   await expectStage(page, 'bench');
   await assembleBench(page);
 }
@@ -36,7 +36,7 @@ async function failWien(page) {
     .locator('.chapter-card[data-hypothesis="wien"]')
     .evaluate((node) => node.classList.contains('discarded'));
   if (discarded) {
-    await page.tap('.chapter-card[data-hypothesis="wien"] button');
+    await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
     await expectStage(page, 'hypotheses');
     return;
   }
@@ -76,7 +76,7 @@ test('aid ladder: a line, Rubens, then Show me, and the right hypothesis still w
   await expect(page.locator('#aid-ask')).toHaveCount(0);
   await expect(page.locator('.chapter-card[data-hypothesis="wien"]')).toHaveClass(/discarded/);
 
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'hypotheses');
 
   expect((await screen(page)).aid.level).toBe(2);

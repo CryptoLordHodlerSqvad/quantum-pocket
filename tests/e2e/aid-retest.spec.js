@@ -18,7 +18,7 @@ async function readUi(page) {
 }
 
 async function failWien(page) {
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
   await page.tap('[data-choice="flat"]');
@@ -50,8 +50,8 @@ test('a refuted card keeps its points and its button asks for a retest', async (
   await expect(page.locator('.chapter-card[data-hypothesis="wien"] .chapter-tested')).toHaveText(
     ui['chapter.tested'],
   );
-  await expect(page.locator('.chapter-card[data-hypothesis="wien"] button')).toHaveText(ui['action.testAgain']);
-  await expect(page.locator('.chapter-card[data-hypothesis="planck"] button')).toHaveText(ui['action.test']);
+  await expect(page.locator('.chapter-card[data-hypothesis="wien"] button:not(.term)')).toHaveText(ui['action.testAgain']);
+  await expect(page.locator('.chapter-card[data-hypothesis="planck"] button:not(.term)')).toHaveText(ui['action.test']);
   await expect(thumbPoints(page, 'wien')).toHaveCount(state.total);
   await expect(thumbPoints(page, 'planck')).toHaveCount(0);
   await expect(page.locator('#chapter-step')).toContainText(ui['chapter.step2']);
@@ -62,7 +62,7 @@ test('testing a refuted hypothesis again opens the aid ladder, not the bench', a
   await failWien(page);
   const total = (await screen(page)).total;
 
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   const stages = [];
   for (let i = 0; i < 5; i++) {
     await page.waitForTimeout(200);
@@ -77,7 +77,7 @@ test('testing a refuted hypothesis again opens the aid ladder, not the bench', a
   expect(await page.evaluate(() => document.activeElement.id)).toBe('chapter-aid-line');
   await expect(thumbPoints(page, 'wien')).toHaveCount(total);
 
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   expect((await screen(page)).aid.level).toBe(3);
   await expect(page.locator('#aid-show')).toBeVisible();
   await expectNoAxeViolations(page);
@@ -110,7 +110,7 @@ test('a refuted ch03 card shows its points and retests to the aid ladder', async
   await expect.poll(() => thumbPoints(page, 'thomson').count()).toBeGreaterThan(0);
   await expect(thumbPoints(page, 'rutherford')).toHaveCount(0);
 
-  await page.tap('.chapter-card[data-hypothesis="thomson"] button');
+  await page.tap('.chapter-card[data-hypothesis="thomson"] button:not(.term)');
   await expectStage(page, 'hypotheses');
   expect((await screen(page)).aid.level).toBe(2);
 });

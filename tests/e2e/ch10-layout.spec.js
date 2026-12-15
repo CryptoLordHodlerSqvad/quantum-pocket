@@ -26,7 +26,7 @@ test('chapter 10 reflows at 320 px with text at 200 % and keeps 44 px targets', 
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
 
-  await page.tap('.chapter-card[data-hypothesis="quantum"] button');
+  await page.tap('.chapter-card[data-hypothesis="quantum"] button:not(.term)');
   await expectStage(page, 'bench');
   await expectLayout(page);
 
@@ -71,7 +71,7 @@ test('chapter 10 keeps the focus above the action band and explore stays still',
   await expectStage(page, 'hypotheses');
   await expectFocusAboveBand(page);
 
-  await page.tap('.chapter-card[data-hypothesis="quantum"] button');
+  await page.tap('.chapter-card[data-hypothesis="quantum"] button:not(.term)');
   await expectStage(page, 'bench');
   await expectFocusAboveBand(page);
   await assembleBellBench(page);

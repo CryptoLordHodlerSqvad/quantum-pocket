@@ -13,7 +13,7 @@ async function reachLocalBench(page) {
   await page.tap('[data-depth="explorer"]');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="local"] button');
+  await page.tap('.chapter-card[data-hypothesis="local"] button:not(.term)');
   await expectStage(page, 'bench');
 }
 
@@ -91,7 +91,7 @@ test('without WebGL the chapter 10 bench still runs to the verdict', async ({ pa
   await page.tap('[data-depth="explorer"]');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="local"] button');
+  await page.tap('.chapter-card[data-hypothesis="local"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBellBench(page);
   await page.tap('#chapter-action');
