@@ -57,9 +57,9 @@ function openSection(doc, t, chapter, depth, forward, onReplay) {
   const heading = element(doc, 'h2');
   heading.textContent = t('chapter.openProblem');
   const item = sourcedEntry(doc, t, 'chapter-open-item', chapter.openProblem);
-  const { key, params, source } = chapter.openProblem;
+  const { key, params } = chapter.openProblem;
   const [body] = item.children;
-  body.after(moreButton({ doc, t, paragraph: body, key, params, source, depth: depth() }));
+  body.after(moreButton({ doc, t, paragraph: body, key, params, depth: depth() }));
   if (chapter.openProblem.translation) item.append(note(doc, t('chapter.translated')));
   const next = element(doc, 'h3', 'chapter-next');
   next.textContent = t(chapter.nextQuestion.key);
@@ -90,8 +90,8 @@ function epilogueParts(doc, t, chapter, depth) {
   const title = element(doc, 'h3', null, 'chapter-epilogue-title');
   title.textContent = t('chapter.epilogue');
   const item = sourcedEntry(doc, t, 'chapter-epilogue', chapter.epilogue);
-  const { key, source } = chapter.epilogue;
+  const { key } = chapter.epilogue;
   const [body] = item.children;
-  body.after(moreButton({ doc, t, paragraph: body, key, source, depth: depth() }));
+  body.after(moreButton({ doc, t, paragraph: body, key, depth: depth() }));
   return [title, item];
 }
