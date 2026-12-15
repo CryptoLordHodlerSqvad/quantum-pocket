@@ -414,5 +414,156 @@
       "grade": "documented",
       "note": "radius of the track in the field B; p relativistic momentum; Hrho = pc/e, the article's «volts» = Hrho x 300"
     }
-  ]
+  ],
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch09.schematic.title",
+    "scale": "ch09.schematic.scale",
+    "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
+    "grade": "documented",
+    "note": "read on the APS scan, p. 491, Fig. 1 caption p. 492, p. 493. Vertical Wilson chamber in a field of 15,000 gauss (p. 491); effective depth 1 cm along the line of sight, which is the direction of the lines of force, effective diameter 14 cm at right angles (p. 493); 6 mm lead plate (Fig. 1 caption). Side section and front view side by side, 1 cm = 10 units: the 14 cm and 1 cm are printed, the plate is drawn 6 units thick but not dimensioned. The magnet shape and place are our choice (the article gives only the field); camera, piston and lamp left out. No track, no curvature, no field sign: they are the prediction. Plan approved on #383 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 4,
+        "width": 352,
+        "height": 34
+      },
+      "accessory": {
+        "x": 4,
+        "y": 40,
+        "width": 68,
+        "height": 178
+      },
+      "detector": {
+        "x": 74,
+        "y": 40,
+        "width": 66,
+        "height": 178
+      },
+      "sample": {
+        "x": 142,
+        "y": 40,
+        "width": 214,
+        "height": 178
+      }
+    },
+    "instruments": {
+      "cosmic-rays": {
+        "parts": [
+          {
+            "key": "ch09.schematic.cosmic",
+            "callout": [
+              340,
+              21
+            ],
+            "paths": [],
+            "band": [
+              "M179 10 H319 V34 H179 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "electromagnet": {
+        "parts": [
+          {
+            "key": "ch09.schematic.magnet",
+            "callout": [
+              16,
+              54
+            ],
+            "paths": [
+              "M30 60 H66 V200 H30 Z",
+              "M30 80 H66 M30 100 H66 M30 120 H66 M30 140 H66 M30 160 H66 M30 180 H66"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "cloud-chamber": {
+        "parts": [
+          {
+            "key": "ch09.schematic.chamber",
+            "callout": [
+              88,
+              80
+            ],
+            "paths": [
+              "M101 60 H111 V200 H101 Z",
+              "M98 60 H114 M98 200 H114"
+            ]
+          }
+        ],
+        "dimensions": [
+          {
+            "from": 101,
+            "to": 111,
+            "y": 44,
+            "cm": 1
+          },
+          {
+            "from": 60,
+            "to": 200,
+            "x": 124,
+            "cm": 14
+          }
+        ]
+      },
+      "zinc-sulphide-screen": {
+        "parts": [
+          {
+            "key": "ch09.schematic.zincScreen",
+            "callout": [
+              88,
+              80
+            ],
+            "paths": [
+              "M101 60 H109 V200 H101 Z",
+              "M101 80 L109 72 M101 110 L109 102 M101 140 L109 132 M101 170 L109 162"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "counter-alone": {
+        "parts": [
+          {
+            "key": "ch09.schematic.counter",
+            "callout": [
+              88,
+              80
+            ],
+            "paths": [
+              "M98 90 H114 V170 H98 Z",
+              "M106 94 V166",
+              "M106 170 V182"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "lead-plate": {
+        "parts": [
+          {
+            "key": "ch09.schematic.plate",
+            "callout": [
+              160,
+              70
+            ],
+            "paths": [
+              "M179 130 A70 70 0 1 0 319 130 A70 70 0 1 0 179 130",
+              "M180 127 H318 V133 H180 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
+  }
 }

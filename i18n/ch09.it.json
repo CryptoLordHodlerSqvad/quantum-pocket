@@ -203,5 +203,13 @@
   "ch09.explore.less": "Meno impulso",
   "ch09.explore.more": "Più impulso",
   "ch09.explore.momentumText": "{value} MeV/c",
-  "ch09.outcome": "Sopra la lastra avevi previsto {predicted} cm di traccia; misurati {measured} cm."
+  "ch09.outcome": "Sopra la lastra avevi previsto {predicted} cm di traccia; misurati {measured} cm.",
+  "ch09.schematic.title": "Schema della camera a nebbia di Anderson, Pasadena 1932, in due viste",
+  "ch09.schematic.scale": "Camera e lastra in scala; la forma del magnete è nostra.",
+  "ch09.schematic.cosmic": "Raggi cosmici: arrivano da fuori, nel laboratorio non c'è una sorgente",
+  "ch09.schematic.magnet": "Elettromagnete: il suo campo corre lungo la linea di vista",
+  "ch09.schematic.chamber": "Camera a nebbia verticale in sezione: la fotocamera guarda lungo il campo",
+  "ch09.schematic.zincScreen": "Schermo al solfuro di zinco al posto della camera",
+  "ch09.schematic.counter": "Contatore Geiger da solo, al posto della camera",
+  "ch09.schematic.plate": "Lastra di piombo attraverso il centro della camera, vista frontale"
 }

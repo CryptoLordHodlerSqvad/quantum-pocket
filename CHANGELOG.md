@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Laboratory schematics for chapters 9 to 11: Anderson's cloud chamber (Pasadena 1932) with its 14 cm diameter and 1 cm depth, the Aspect, Grangier and Roger polarimeters (Orsay 1982) and the Grangier, Roger and Aspect interferometer (Orsay 1986) get a 2D drawing with the Schematic / 3D switch, numbered parts and a legend (#383).
 - Laboratory schematics for chapters 1 to 4: the benches of Rubens and Kurlbaum (Berlin 1900), Millikan (Chicago 1916), Geiger and Marsden (Manchester 1913) and a hydrogen spectrograph get a 2D technical drawing with the Schematic / 3D switch, numbered parts and a legend, and the lengths the original articles give (#381).
 - Definitions on tap: at explorer depth the words a newcomer may not know (thermopile, far infrared, residual rays, quanta, spin and about seventy more across the eleven chapters) are underlined; a tap or Enter opens a one- or two-sentence definition under the paragraph, in the style of the screen, and Escape, Close or a tap elsewhere closes it (#66).
 - Researcher depth: the chapter introduction has a "Skip the story" button above the story that goes straight to the hypotheses; a "The story" link on the hypotheses brings it back, its notebook pages are kept, and the explorer and enthusiast screens do not change (#391).

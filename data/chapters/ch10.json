@@ -443,5 +443,177 @@
       "note": "with E = cos 2(a − b) at a = 0°, a′ = 45°, b = 22.5°, b′ = 67.5°",
       "grade": "documented"
     }
-  ]
+  ],
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch10.schematic.title",
+    "scale": "ch10.schematic.scale",
+    "source": "Aspect, Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
+    "grade": "documented",
+    "note": "read on the APS scan, pp. 91-93, Fig. 2 and its caption p. 92: calcium-40 cascade excited by two single-mode lasers (p. 92); two polarimeters I and II, each a two-channel polarizing cube with two photomultipliers, rotatable around the beam axis, and a fourfold coincidence counter (Fig. 2, p. 92). No length in the pages read: nothing is printed and the layout is our choice. In the lab the two sides face each other across the source; the drawing folds both to the right to fit a phone. No angle on the cubes, no light after them, no line between the two sides: wires go only from the tubes to the counter. Plan approved on #383 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 4,
+        "width": 74,
+        "height": 214
+      },
+      "sample": {
+        "x": 80,
+        "y": 4,
+        "width": 46,
+        "height": 214
+      },
+      "detector": {
+        "x": 128,
+        "y": 4,
+        "width": 228,
+        "height": 214
+      }
+    },
+    "instruments": {
+      "calcium-cascade": {
+        "parts": [
+          {
+            "key": "ch10.schematic.atoms",
+            "callout": [
+              20,
+              88
+            ],
+            "paths": [
+              "M33 111 A7 7 0 1 0 47 111 A7 7 0 1 0 33 111",
+              "M10 160 H30 V168 H10 Z M10 178 H30 V186 H10 Z",
+              "M30 164 L37 118 M30 182 L42 117"
+            ]
+          },
+          {
+            "key": "ch10.schematic.pairs",
+            "callout": [
+              62,
+              111
+            ],
+            "paths": [],
+            "band": [
+              "M43.2 102.2 L71.2 74.2 L76.8 79.8 L48.8 107.8 Z",
+              "M48.8 114.2 L76.8 142.2 L71.2 147.8 L43.2 119.8 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "incandescent-lamp": {
+        "parts": [
+          {
+            "key": "ch10.schematic.lamp",
+            "callout": [
+              20,
+              88
+            ],
+            "paths": [
+              "M26 111 A14 14 0 1 0 54 111 A14 14 0 1 0 26 111",
+              "M34 125 H46 V133 H34 Z",
+              "M35 111 L38 106 L42 116 L45 111"
+            ]
+          },
+          {
+            "key": "ch10.schematic.lampLight",
+            "callout": [
+              62,
+              111
+            ],
+            "paths": [],
+            "band": [
+              "M43.2 102.2 L71.2 74.2 L76.8 79.8 L48.8 107.8 Z",
+              "M48.8 114.2 L76.8 142.2 L71.2 147.8 L43.2 119.8 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "two-channel-polarizers": {
+        "parts": [
+          {
+            "key": "ch10.schematic.polarizers",
+            "callout": [
+              103,
+              111
+            ],
+            "paths": [
+              "M99 39 L112 52 L99 65 L86 52 Z",
+              "M86 52 H112",
+              "M99 157 L112 170 L99 183 L86 170 Z",
+              "M86 170 H112"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "half-silvered-mirror": {
+        "parts": [
+          {
+            "key": "ch10.schematic.mirror",
+            "callout": [
+              103,
+              111
+            ],
+            "paths": [
+              "M86 51 H112 V53 H86 Z",
+              "M86 169 H112 V171 H86 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "photomultipliers": {
+        "parts": [
+          {
+            "key": "ch10.schematic.tubes",
+            "callout": [
+              190,
+              55
+            ],
+            "paths": [
+              "M140 12 H156 V28 H140 Z M143 12 V28",
+              "M140 82 H156 V98 H140 Z M143 82 V98",
+              "M140 124 H156 V140 H140 Z M143 124 V140",
+              "M140 194 H156 V210 H140 Z M143 194 V210"
+            ]
+          },
+          {
+            "key": "ch10.schematic.coincidences",
+            "callout": [
+              290,
+              150
+            ],
+            "paths": [
+              "M260 96 H320 V126 H260 Z",
+              "M156 20 H240 V100 H260 M156 90 H232 V106 H260 M156 132 H232 V116 H260 M156 202 H240 V122 H260"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "photographic-plate": {
+        "parts": [
+          {
+            "key": "ch10.schematic.plates",
+            "callout": [
+              190,
+              55
+            ],
+            "paths": [
+              "M140 8 H146 V100 H140 Z",
+              "M140 122 H146 V214 H140 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
+  }
 }
