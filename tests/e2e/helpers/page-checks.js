@@ -38,6 +38,19 @@ export async function expectNoHorizontalScroll(page) {
   expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth);
 }
 
+export async function expectActionInReach(page, selector = '#chapter-action') {
+  const reach = await page.evaluate((target) => {
+    const element = document.querySelector(target);
+    element.scrollIntoView({ block: 'nearest' });
+    const { top, bottom, left, right } = element.getBoundingClientRect();
+    const atPoint = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+    return { top, bottom, height: window.innerHeight, hit: element.contains(atPoint) };
+  }, selector);
+  expect(reach.top).toBeGreaterThanOrEqual(0);
+  expect(reach.bottom).toBeLessThanOrEqual(reach.height);
+  expect(reach.hit).toBe(true);
+}
+
 export async function setTextScale(page, factor) {
   await page.evaluate((percent) => {
     document.documentElement.style.fontSize = percent;
