@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 import { assembleBench } from './helpers/bench.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen } from './helpers/game.js';
+import { shown } from './helpers/terms.js';
 
 function readJson(path) {
   return JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -23,7 +24,7 @@ test('"Tell me more" steps the paragraph through the depths without changing the
 
   await page.tap('[data-depth="explorer"]');
   await expect(page.locator('.depth-card')).toHaveCount(0);
-  await expect(page.locator('#chapter-intro')).toHaveText(chapter['ch01.intro'].explorer);
+  await expect(page.locator('#chapter-intro')).toHaveText(shown(chapter['ch01.intro'].explorer));
 
   const more = page.locator('#chapter-intro + .more');
   await more.tap();
