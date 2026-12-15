@@ -20,7 +20,7 @@
   "term.galvanometer.word": "galvanometro",
   "term.galvanometer.text": "Uno strumento che misura una debole corrente elettrica da quanto ruota un ago o un piccolo specchio.",
   "term.thermopile.word": "termopila",
-  "term.thermopile.text": "Una fila di minuscole giunzioni tra due metalli. Scaldate dalla luce che le colpisce, danno un debole segnale elettrico.",
+  "term.thermopile.text": "Una fila di minuscole giunzioni tra due metalli. Scaldate dalla luce che le colpisce, danno un debole segnale elettrico, che vale zero per un oggetto alla temperatura della stanza.",
   "term.residualRays.word": "raggi residui",
   "term.residualRays.text": "La luce infrarossa che resta dopo vari rimbalzi su un cristallo come il salgemma, che riflette bene solo una stretta banda di onde.",
   "term.wavelength.word": "lunghezza d'onda|lunghezze d'onda",
