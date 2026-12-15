@@ -785,6 +785,17 @@ thing for itself. The drive comes from autonomy, competence and relatedness. Ins
   predicted, what happened. Unexpected, informative acknowledgements in one sentence: "You predicted the bounce
   before seeing it: Geiger and Marsden had not". Never announced in advance.
 - **Hypotheses discarded by your own hands**: the stamped card stays in the chapter.
+- **The end of the game** (#393): when the chapter being finished is the last unfinished one, the main button of
+  "How it went" reads **Your journey** instead of going forward, and opens the end screen. It is a Story page: the
+  years from the first chapter to the last, one ink stamp ("Every chapter played", the shared stamp of
+  `src/ui/stamp.js` in the accent ink, without the fall under reduced motion), one recognition sentence, two totals
+  and, chapter by chapter, the year, the title, the prediction and the hypotheses that did not hold, then one
+  closing line on what is still open (the measurement problem, gravity). It shows only what the save holds
+  (`src/state/journey.js`, pure): a prediction among choices counts as matched when its hypothesis is the one that
+  held, a number is shown as it was marked, without a verdict (the measurement is not saved), "I don't know" is
+  said as such; a chapter being played again shows its current play. No score, no ranking, no time. Every chapter
+  finished is the only condition, and "Play again" keeps a chapter finished, so the screen is never lost; the home
+  shows a **Your journey** button under its header from then on. Opening it writes nothing.
 
 ### Reasons to come back
 
