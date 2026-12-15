@@ -33,6 +33,8 @@ const PAIRS = [
   ['--accent', '--glass-2', 4.5],
   ['--yes', '--glass', 4.5],
   ['--no', '--glass', 4.5],
+  ['--yes', '--glass-2', 4.5],
+  ['--no', '--glass-2', 4.5],
   ['--line', '--glass', 3],
   ['--line', '--glass-2', 3],
 ];

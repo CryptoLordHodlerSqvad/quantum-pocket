@@ -59,6 +59,14 @@ export async function openNature(page, id, index = -1) {
   await advance(page, 1000);
 }
 
+export async function advanceToVerdict(page) {
+  for (let step = 0; step < 600 && (await screen(page)).stage === 'nature'; step++) {
+    await advance(page, 200);
+  }
+  await expectStage(page, 'verdict');
+  await expect(page.locator('#chapter')).toHaveAttribute('data-style', 'plate');
+}
+
 function collectMarks(selector) {
   const round = (value) => Math.round(value * 100) / 100;
   const svgs = [...document.querySelectorAll('#chapter-stage svg')];

@@ -1,10 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, expectTargetsAtLeast, setTextScale, trackConsoleErrors } from './helpers/page-checks.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
-import { screen, expectStage } from './helpers/game.js';
-import { advance } from './helpers/explore.js';
 import {
-  CHAPTERS, PLATE_BLACK, expectDataUntouchedByPlate, openNature,
+  CHAPTERS, PLATE_BLACK, advanceToVerdict, expectDataUntouchedByPlate, openNature,
 } from './helpers/plate.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
@@ -16,11 +15,13 @@ const INDICES = [-1, 0];
 async function openVerdict(page, id, index) {
   await openNature(page, id, index);
   const ground = await page.locator('#chapter').evaluate((element) => getComputedStyle(element).backgroundColor);
-  for (let step = 0; step < 600 && (await screen(page)).stage === 'nature'; step++) {
-    await advance(page, 200);
-  }
-  await expectStage(page, 'verdict');
+  await advanceToVerdict(page);
   return ground;
+}
+
+async function readUi(page) {
+  const lang = await page.evaluate(() => document.documentElement.lang);
+  return JSON.parse(readFileSync(new URL(`../../i18n/ui.${lang}.json`, import.meta.url), 'utf8'));
 }
 
 async function expectVerdictPlate(page, ground) {
@@ -30,8 +31,10 @@ async function expectVerdictPlate(page, ground) {
   expect(ground).toBe(PLATE_BLACK);
   const stamp = page.locator('.chapter-stamp');
   await expect(stamp).toBeVisible();
-  expect((await stamp.textContent()).trim()).not.toBe('');
+  const ui = await readUi(page);
+  expect(ui['chapter.holds']).not.toBe(ui['chapter.notHolds']);
   const holds = await stamp.evaluate((element) => element.classList.contains('holds'));
+  expect((await stamp.textContent()).trim()).toBe(holds ? ui['chapter.holds'] : ui['chapter.notHolds']);
   const colour = await stamp.evaluate((element) => getComputedStyle(element).color);
   expect(colour).toBe(holds ? HOLDS_COLOUR : GAP_COLOUR);
   await expectDataUntouchedByPlate(page);

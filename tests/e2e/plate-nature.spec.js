@@ -1,10 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, expectTargetsAtLeast, setTextScale, trackConsoleErrors } from './helpers/page-checks.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
-import { screen, expectStage } from './helpers/game.js';
-import { advance } from './helpers/explore.js';
 import {
-  CHAPTERS, PLATE_BLACK, expectDataUntouchedByPlate, openNature,
+  CHAPTERS, PLATE_BLACK, advanceToVerdict, expectDataUntouchedByPlate, openNature,
 } from './helpers/plate.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
@@ -21,14 +19,6 @@ async function expectPlate(page) {
   expect(family).toContain('QP Mono');
   const figures = await count.evaluate((element) => getComputedStyle(element).fontVariantNumeric);
   expect(figures).toContain('tabular-nums');
-}
-
-async function advanceToVerdict(page) {
-  for (let step = 0; step < 600 && (await screen(page)).stage === 'nature'; step++) {
-    await advance(page, 200);
-  }
-  await expectStage(page, 'verdict');
-  await expect(page.locator('#chapter')).toHaveAttribute('data-style', 'plate');
 }
 
 for (const id of CHAPTERS) {
