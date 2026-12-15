@@ -29,7 +29,7 @@ function choiceOf(chapter, hypothesis) {
   return choices.find((entry) => entry.hypothesis === hypothesis) ?? choices[0];
 }
 
-async function seedSnapshot(page, id, stage, index = -1) {
+export async function seedSnapshot(page, id, stage, index = -1) {
   const chapter = readChapter(id);
   const hypothesis = chapter.hypotheses.at(index).id;
   const snapshot = {
