@@ -38,6 +38,6 @@ export async function expectReopenAtBaseline(page, baseline, cycles = 3) {
     await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
     await expectStage(page, stage);
     await settledFrame(page);
-    expect(await memoryCounts(page)).toEqual(open);
+    await expect.poll(() => memoryCounts(page)).toEqual(open);
   }
 }
