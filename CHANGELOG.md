@@ -27,6 +27,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- "Tell me more" keeps the text you read and adds the next depth below it, in every chapter; it is hidden where the next depth would only repeat the same words, and How it went no longer prints the same source twice at researcher depth. Chapter 1 at explorer depth speaks plain words: the chart says "Light", the instruments are an electric oven and salt mirrors with a heat sensor, wavelengths are in micrometres, and the introduction's next paragraph names three people instead of four (#401).
 - Chapter 1, the verdict: the error bar it cites is now explained where it appears (one standard deviation of the measurement noise, smaller than the dot on the chart) at enthusiast and researcher depth; at researcher depth the gap with Wien is given in error bars, and the Rayleigh 1900 and 1905 laws, Lummer and Pringsheim's first deviations and the signal measured against a screen at room temperature are told apart (#400).
 - The Explore cavity no longer flashes its light-theme side on the dark plate for one frame when Explore opens (#445).
 - Phone screens from 320 to 430 px with text up to 200 %: long labels in Explore, the light list and the notebook sources wrap instead of running over their neighbours, the bench shows full instrument names, the plate's sliders show their whole track and its charts keep their axis title off the border, disabled steps in chapter 8 are dashed, and the notebook keeps clear of a landscape notch (#378).
