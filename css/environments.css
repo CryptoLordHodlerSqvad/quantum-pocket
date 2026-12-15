@@ -57,6 +57,8 @@
   --grid-v: transparent;
   --grid-size: 20px;
   --shade: #000000;
+  --glass: #050506;
+  --glass-2: #0d0e11;
 }
 [data-style='notes'] {
   --bg: #fbf5e1;
