@@ -6,7 +6,7 @@ import {
   expectTargetsAtLeast,
   trackConsoleErrors,
 } from './helpers/page-checks.js';
-import { screen } from './helpers/game.js';
+import { screen, waitForGame } from './helpers/game.js';
 
 async function openLab(page) {
   await page.tap('#lab-entry');
@@ -169,6 +169,7 @@ test('the view width is a positive integer', async ({ page }) => {
 test('leaving the lab frees the cloud GPU memory and reopening draws again', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./');
+  await waitForGame(page);
   await expect(page.locator('#main-action')).toBeVisible();
   const shellGeometries = (await screen(page)).render.geometries;
   await openLab(page);
