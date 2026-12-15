@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { expectStage, screen } from './helpers/game.js';
 import { expectedTextInPage, openChapter7 } from './helpers/ch07.js';
 import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function reachTransparentBench(page) {
   await openChapter7(page);
@@ -10,6 +11,7 @@ async function reachTransparentBench(page) {
   await expectStage(page, 'hypotheses');
   await page.tap('.chapter-card[data-hypothesis="transparent"] button:not(.term)');
   await expectStage(page, 'bench');
+  await chooseBenchView(page, '3d');
 }
 
 async function swapInto(page, placed, instrument, slot) {
