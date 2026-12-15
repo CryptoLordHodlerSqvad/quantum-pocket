@@ -29,11 +29,11 @@ function choiceOf(chapter, hypothesis) {
   return choices.find((entry) => entry.hypothesis === hypothesis) ?? choices[0];
 }
 
-async function seedNature(page, id, index = -1) {
+async function seedSnapshot(page, id, stage, index = -1) {
   const chapter = readChapter(id);
   const hypothesis = chapter.hypotheses.at(index).id;
   const snapshot = {
-    stage: 'predict', hypothesis, prediction: null, tried: [], temperature: null, challenges: [], bench: benchOf(chapter),
+    stage, hypothesis, prediction: null, tried: [], temperature: null, challenges: [], bench: benchOf(chapter),
   };
   await page.addInitScript(([progressKey, progress, settingsKey, settings]) => {
     if (!sessionStorage.getItem('seeded')) {
@@ -43,6 +43,21 @@ async function seedNature(page, id, index = -1) {
     }
   }, [PROGRESS_KEY, JSON.stringify({ version: 1, chapter: id, snapshot }), SETTINGS_KEY, JSON.stringify(SETTINGS)]);
   return choiceOf(chapter, hypothesis).id;
+}
+
+async function seedNature(page, id, index = -1) {
+  return seedSnapshot(page, id, 'predict', index);
+}
+
+export async function openExplore(page, id) {
+  await seedSnapshot(page, id, 'explore');
+  await page.goto('./?seed=7');
+  await page.waitForFunction(() => Boolean(window.__game));
+  await advance(page, 0);
+  if ((await screen(page)).screen !== 'chapter') await page.tap('#main-action');
+  await expectStage(page, 'explore');
+  expect((await screen(page)).chapter).toBe(id);
+  await advance(page, 1000);
 }
 
 export async function openNature(page, id, index = -1) {
