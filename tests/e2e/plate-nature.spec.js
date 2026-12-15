@@ -13,7 +13,6 @@ const SETTINGS = { version: 1, depth: 'explorer', sound: false, lang: 'en', moti
 const MARK_SELECTOR = 'circle, path, line, rect, polyline, polygon, ellipse';
 const PLATE_BLACK = 'rgb(11, 12, 14)';
 const GHOST_STROKE = 'rgb(185, 179, 166)';
-const AXE_CHAPTERS = ['ch01', 'ch04', 'ch08', 'ch11'];
 const CHAPTERS = JSON.parse(readFileSync(new URL('../../data/chapters/index.json', import.meta.url), 'utf8')).chapters.map(
   ({ id }) => id,
 );
@@ -151,7 +150,7 @@ test('the prediction ghost stays readable on black', async ({ page }) => {
 });
 
 for (const colorScheme of ['light', 'dark']) {
-  for (const id of AXE_CHAPTERS) {
+  for (const id of CHAPTERS) {
     test(`axe is clean on ${id} Nature answers in ${colorScheme}`, async ({ page }) => {
       const errors = trackConsoleErrors(page);
       await page.emulateMedia({ colorScheme });
@@ -162,7 +161,7 @@ for (const colorScheme of ['light', 'dark']) {
   }
 }
 
-for (const id of ['ch03', 'ch08']) {
+for (const id of CHAPTERS) {
   test(`Nature answers of ${id} reflow at 320 px with 200 % text`, async ({ page }) => {
     const errors = trackConsoleErrors(page);
     await page.setViewportSize({ width: 320, height: 640 });
