@@ -38,6 +38,7 @@ Frames and memory: rotating the lab with 20,000 points at 4x CPU gives 3 to 7 dr
 Results per item: all done. "App in background" is checked with a simulated hide, because a headless page never becomes hidden; the system killing a background tab is the same as "tab closed and reopened". The real hide stays for the real-phone check.
 
 Screenshots and scripts of the lead stay outside the repository.
+
 ## Phone run on the new look (15/12/2026, dev 21fc245, #379)
 
 Every chapter played end to end with touch only (taps, one timestamped swipe on each bench): intro, hypotheses,
@@ -47,7 +48,7 @@ Playwright 1.65.1 in podman (3 CPUs, 4 GB, SwiftShader) on a shared 8-core host.
 | Environment | Descriptor | CPU | Chapters |
 |---|---|---|---|
 | Low-end Android | `Moto G4`, 360×640, DPR 3, Chromium | 6x | 1-11 and end screen |
-| Mid Android | `Pixel 7` at 390×844, Chromium | 6x | 1-11 and end screen |
+| Mid Android | 390×844 (Pixel 7 descriptor, viewport overridden), Chromium | 6x | 1-11 and end screen |
 | Pixel 7 | `Pixel 7`, 412×915, Chromium | 6x | 1-11 and end screen |
 | Low-end Android, text 200 % | `Moto G4`, 360×640 | 6x | 1-6 |
 
@@ -62,8 +63,8 @@ longest gap between frames was 0.4-1.3 s on the first open of a 3D bench: SwiftS
 under 6x, not a phone figure. The matrix walk now checks, at verdict, Explore and How it went of every chapter, that
 the main action is on screen and not covered and that the page does not scroll sideways.
 
-Not run this time: 200 % text on chapters 7-11, researcher depth in English with the skipped story, WebKit at 390
-and 375 px, light and dark in both languages per width, start time on Fast 3G (the 12/12/2026 table stands).
+Not run this time (moved to #61): 200 % text on chapters 7-11, researcher depth in English with the skipped story, WebKit at 390
+and 375 px, light and dark in both languages per width, the start-time table with the fonts in (the 12/12/2026 table stands until #61 repeats it).
 
 ## On a real phone (ten minutes, before v1.0)
 
