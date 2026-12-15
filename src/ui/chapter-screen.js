@@ -15,7 +15,7 @@ import { createDetails } from './details/details.js';
 import { setStyle, stageStyle } from './screen-style.js';
 
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {}, stamp() {} };
-export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d, names, forward = { kind: 'coming' }, onForward, onJourney = null }) {
+export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d, names, forward = { kind: 'coming' }, onForward, onJourney = null, known }) {
   const { createRun, createExplore, createPredict, markText } = uiFor(chapter);
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
@@ -48,7 +48,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const aid = createAid({ doc, t, chapter, tried, seed, refresh: render });
   const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
   const details = createDetails({ doc, sound, win: doc.defaultView });
-  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict, onSkip: () => goTo('hypotheses'), onStory: () => goTo('read') };
+  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict, onSkip: () => goTo('hypotheses'), onStory: () => goTo('read'), known };
   const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => bench.answerUnsuitable() || (prediction === null ? goTo('predict') : enterNature()), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay, toForward: forward.kind === 'open' ? () => onForward(forward.id) : null, toJourney: onJourney, toTimeline: forward.kind === 'open' ? null : exit };
 
   function pushEntry(state) {
