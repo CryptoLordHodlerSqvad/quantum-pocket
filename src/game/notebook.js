@@ -77,6 +77,16 @@ export function createNotebook(saved) {
   });
 }
 
+export function byPerson(entries) {
+  const groups = new Map();
+  for (const entry of entries) {
+    const { person } = entry.anecdote;
+    if (!groups.has(person)) groups.set(person, []);
+    groups.get(person).push(entry);
+  }
+  return [...groups].map(([person, list]) => ({ person, pages: list }));
+}
+
 export function pages(chapter, notebook) {
   return chapter.anecdotes.map((anecdote) => {
     const id = pageId(chapter.id, anecdote);

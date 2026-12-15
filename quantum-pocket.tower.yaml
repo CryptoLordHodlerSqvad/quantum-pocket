@@ -278,11 +278,13 @@ layers:
         label: Taccuino
         runtime: telefono
         status: planned
-        description: "Aneddoti del capitolo sbloccati giocando (campo at di data/chapters/ch01.json: tappa o verdetto di un'ipotesi), letti in un foglio a metà altezza con fonte e silhouette dei mancanti (#34). Al ripristino (#183) arrivano come nuove le pagine dei momenti già superati (passedBy), anche dai salvataggi senza notebook. Trovati e visti nel campo notebook del salvataggio."
+        description: "Aneddoti del capitolo sbloccati giocando (campo at), letti in un foglio a metà altezza in ambiente Notes (#377): una linguetta per persona (campo person), cartoncini con fonte, silhouette dei mancanti, posto per la scheda formula. Al ripristino (#183) le pagine dei momenti superati arrivano come nuove (passedBy). Trovati e visti nel campo notebook del salvataggio."
         files:
           - { path: src/game/notebook.js, optional: true }
           - { path: src/ui/notebook.js, optional: true }
           - { path: css/notebook.css, optional: true }
+          - { path: src/ui/notebook-tabs.js, optional: true }
+          - { path: css/notebook-notes.css, optional: true }
       - id: progressi
         type: memory
         label: Progressi

@@ -210,6 +210,7 @@
   "anecdotes": [
     {
       "id": "fifth-line",
+      "person": "Balmer",
       "key": "ch04.anecdote.fifthLine",
       "params": {
         "fifth": 396.97
@@ -222,6 +223,7 @@
     },
     {
       "id": "girls-school",
+      "person": "Balmer",
       "key": "ch04.anecdote.girlsSchool",
       "source": "Dictionary of Scientific Biography, Balmer, Johann Jakob (C. L. Maier); Balmer, Ann. Phys. 25, 80 (1885)",
       "grade": "documented",
@@ -230,6 +232,7 @@
     },
     {
       "id": "twelve-lines",
+      "person": "Bohr",
       "key": "ch04.anecdote.twelveLines",
       "params": {
         "tube": 12,
@@ -242,6 +245,7 @@
     },
     {
       "id": "other-orders",
+      "person": "Balmer",
       "key": "ch04.anecdote.otherOrders",
       "source": "Balmer, Ann. Phys. 25, 84-85 (1885)",
       "grade": "documented",
@@ -250,6 +254,7 @@
     },
     {
       "id": "ionisation",
+      "person": "Franck, Hertz",
       "key": "ch04.anecdote.ionisation",
       "params": {
         "voltage": 4.9
@@ -262,6 +267,7 @@
     },
     {
       "id": "not-observed",
+      "person": "Bohr",
       "key": "ch04.anecdote.notObserved",
       "source": "Bohr, Phil. Mag. 26, 9 (1913)",
       "grade": "documented",

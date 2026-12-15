@@ -149,6 +149,7 @@
   "anecdotes": [
     {
       "id": "nonsense",
+      "person": "Stern",
       "key": "ch05.anecdote.nonsense",
       "source": "Schmidt-Boecking et al., Eur. Phys. J. H 41, 327-364 (2016)",
       "grade": "told",
@@ -157,6 +158,7 @@
     },
     {
       "id": "warm-bed",
+      "person": "Stern",
       "key": "ch05.anecdote.warmBed",
       "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003)",
       "grade": "told",
@@ -165,6 +167,7 @@
     },
     {
       "id": "einstein-magnet",
+      "person": "Einstein",
       "key": "ch05.anecdote.einsteinMagnet",
       "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
       "grade": "documented",
@@ -173,6 +176,7 @@
     },
     {
       "id": "goldman",
+      "person": "Born",
       "key": "ch05.anecdote.goldman",
       "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003)",
       "grade": "told",
@@ -181,6 +185,7 @@
     },
     {
       "id": "cigar",
+      "person": "Stern",
       "key": "ch05.anecdote.cigar",
       "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003)",
       "grade": "told",
@@ -189,6 +194,7 @@
     },
     {
       "id": "alone",
+      "person": "Gerlach",
       "key": "ch05.anecdote.alone",
       "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
       "grade": "documented",
@@ -197,6 +203,7 @@
     },
     {
       "id": "telegram",
+      "person": "Gerlach",
       "key": "ch05.anecdote.telegram",
       "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003)",
       "grade": "told",
@@ -206,6 +213,7 @@
     },
     {
       "id": "postcard",
+      "person": "Gerlach",
       "key": "ch05.anecdote.postcard",
       "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003)",
       "grade": "documented",
@@ -215,6 +223,7 @@
     },
     {
       "id": "einstein-hundred-years",
+      "person": "Einstein",
       "key": "ch05.anecdote.hundredYears",
       "params": {
         "years": 100
@@ -226,6 +235,7 @@
     },
     {
       "id": "not-understood",
+      "person": "Stern",
       "key": "ch05.anecdote.notUnderstood",
       "source": "Schmidt-Boecking et al., Eur. Phys. J. H 41, 327-364 (2016)",
       "grade": "told",
