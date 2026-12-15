@@ -34,11 +34,15 @@ function stateOf(t, snapshot) {
   };
 }
 
-export function pickChapter(entries, snapshot, id) {
-  const statusOf = (entry) => chapterStatus(entry.id === id ? snapshot : null);
+export function savedSnapshot(entryId, snapshot, id, others) {
+  return entryId === id ? snapshot : (others[entryId]?.snapshot ?? null);
+}
+
+export function pickChapter(entries, snapshot, id, others = {}) {
+  const statusOf = (entry) => chapterStatus(savedSnapshot(entry.id, snapshot, id, others));
   const own = entries.find((entry) => entry.id === id);
   if (own && ['resume', 'again'].includes(statusOf(own))) return own;
-  return entries.find((entry) => statusOf(entry) !== 'done') ?? own ?? entries[0];
+  return entries.find((entry) => statusOf(entry) !== 'done') ?? own ?? entries[0] ?? null;
 }
 
 function buildCard(doc, t, entry, id, onOpen) {
@@ -88,10 +92,10 @@ export function createTimeline({ doc, t, chapters, onOpen }) {
     element: root,
     update(snapshot, id = firstPlayableId, others = {}) {
       views.forEach((view) =>
-        paint(view, stateOf(t, view.chapterId === id ? snapshot : (others[view.chapterId]?.snapshot ?? null))),
+        paint(view, stateOf(t, savedSnapshot(view.chapterId, snapshot, id, others))),
       );
       if (views.length < 2) return;
-      const picked = pickChapter(playable, snapshot, id).id;
+      const picked = pickChapter(playable, snapshot, id, others).id;
       views.forEach((view, i) => {
         view.card.className = view.chapterId === picked ? 'timeline-card recommended' : 'timeline-card';
         const waiting = i > 0 && views[i - 1].card.dataset.status !== 'done';

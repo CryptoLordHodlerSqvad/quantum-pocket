@@ -1,5 +1,5 @@
 import { createShellMenu } from './shell-menu.js';
-import { createTimeline, pickChapter } from './timeline.js';
+import { createTimeline, pickChapter, savedSnapshot } from './timeline.js';
 import { element, button } from './chapter-views.js';
 import { SUPPORTED } from '../i18n/lang.js';
 import { chapterStatus } from '../state/progress.js';
@@ -64,9 +64,10 @@ function labButton(doc, label, onTap, id) {
   return node;
 }
 
-export function mainActionOf({ t, playable, snapshot, id }) {
-  const target = pickChapter(playable, snapshot, id);
-  const key = mainActionKey(target.id === id ? snapshot : null);
+export function mainActionOf({ t, playable, snapshot, id, others = {} }) {
+  const target = pickChapter(playable, snapshot, id, others);
+  if (!target) return null;
+  const key = mainActionKey(savedSnapshot(target.id, snapshot, id, others));
   const label =
     playable.length < 2
       ? t(key)
@@ -87,9 +88,10 @@ export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, 
   function show(progress) {
     const id = progress.chapter ?? playable[0]?.id;
     menu.hidden = false;
-    timeline.update(progress.snapshot, id, progress.others ?? {});
-    const action = mainActionOf({ t, playable, snapshot: progress.snapshot, id });
-    shell.setMainAction(action.label, () => openChapter(action.id));
+    const others = progress.others ?? {};
+    timeline.update(progress.snapshot, id, others);
+    const action = mainActionOf({ t, playable, snapshot: progress.snapshot, id, others });
+    if (action) shell.setMainAction(action.label, () => openChapter(action.id));
     setStyle(menu, 'story');
     setStyle(doc.getElementById('main-action'), 'story');
     dismissBoot(doc);
