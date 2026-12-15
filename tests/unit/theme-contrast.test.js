@@ -25,6 +25,16 @@ const PAIRS = [
   ['--line', '--surface', 3],
   ['--mark', '--bg', 3],
   ['--text', '--tab', 4.5],
+  ['--text', '--glass', 4.5],
+  ['--text', '--glass-2', 4.5],
+  ['--text-2', '--glass', 4.5],
+  ['--text-2', '--glass-2', 4.5],
+  ['--accent', '--glass', 4.5],
+  ['--accent', '--glass-2', 4.5],
+  ['--yes', '--glass', 4.5],
+  ['--no', '--glass', 4.5],
+  ['--line', '--glass', 3],
+  ['--line', '--glass-2', 3],
 ];
 
 function luminance(hex) {
@@ -132,8 +142,8 @@ test('no screen root resets the environment grid with the background shorthand',
 });
 
 test('each environment keeps its own extra tokens in both schemes', () => {
-  const EXTRAS = { lab: ['--mark'], notes: ['--tab', '--cover', '--margin', '--tape'], story: [], plate: [] };
-  const ALL_EXTRAS = ['--mark', '--tab', '--cover', '--margin', '--tape'];
+  const EXTRAS = { lab: ['--mark'], notes: ['--tab', '--cover', '--margin', '--tape'], story: [], plate: ['--glass', '--glass-2'] };
+  const ALL_EXTRAS = ['--mark', '--tab', '--cover', '--margin', '--tape', '--glass', '--glass-2'];
   for (const env of ENVS) {
     const { light, dark } = palette(env);
     for (const scheme of [light, dark]) {

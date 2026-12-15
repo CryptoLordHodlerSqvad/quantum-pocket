@@ -9,3 +9,9 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
+
+[data-style='plate'] #chapter-stage .chart:not(.chart-thumb) {
+  background: linear-gradient(var(--glass-2), var(--glass));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}

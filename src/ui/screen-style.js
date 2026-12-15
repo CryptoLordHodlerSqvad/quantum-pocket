@@ -1,4 +1,4 @@
-export const STAGE_STYLE = Object.freeze({ read: 'story', hypotheses: 'story', nature: 'plate', history: 'story' });
+export const STAGE_STYLE = Object.freeze({ read: 'story', hypotheses: 'story', nature: 'plate', verdict: 'plate', history: 'story' });
 
 export function setStyle(node, style) {
   if (typeof style === 'string' && style !== '') node.dataset.style = style;
