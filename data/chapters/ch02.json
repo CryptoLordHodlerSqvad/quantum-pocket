@@ -439,8 +439,8 @@
           {
             "key": "ch02.schematic.light",
             "callout": [
-              180,
-              30
+              100,
+              100
             ],
             "paths": [],
             "band": [
@@ -456,7 +456,7 @@
             "key": "ch02.schematic.faraday",
             "callout": [
               215,
-              140
+              30
             ],
             "paths": [
               "M118 54 H250 M118 106 H250",
