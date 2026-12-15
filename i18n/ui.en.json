@@ -188,5 +188,9 @@
   "chapter.outcome.differs": "You expected: {choice}. It went differently.",
   "chapter.outcome.unknown": "You said you did not know. Now you have seen it.",
   "chapter.outcome.within": "Your prediction is inside the error bar.",
-  "chapter.outcome.outside": "Your prediction is outside the error bar."
+  "chapter.outcome.outside": "Your prediction is outside the error bar.",
+  "bench.viewSchematic": "Schematic",
+  "bench.view3d": "{dims}D",
+  "bench.viewSwitch": "Bench drawing",
+  "bench.schematicCm": "{value} cm"
 }

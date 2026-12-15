@@ -185,5 +185,16 @@
   "ch05.explore.keep": "Solo il fascio in alto o a destra prosegue nel magnete successivo.",
   "ch05.explore.last.z": "Ultimo magnete, verticale: {plus} in alto, {minus} in basso",
   "ch05.explore.last.x": "Ultimo magnete, orizzontale: {plus} a destra, {minus} a sinistra",
-  "ch05.outcome": "Larghezza della traccia: avevi previsto {predicted} mm; misurata {measured} mm."
+  "ch05.outcome": "Larghezza della traccia: avevi previsto {predicted} mm; misurata {measured} mm.",
+  "ch05.schematic.title": "Schema dell'apparato di Stern e Gerlach, Francoforte 1922",
+  "ch05.schematic.scale": "Lunghezze lungo il fascio in scala; fornetto, altezze e larghezze no.",
+  "ch05.schematic.oven": "Fornetto elettrico con argento, piccolo foro",
+  "ch05.schematic.aperture": "Diaframma circolare, di platino",
+  "ch05.schematic.slit": "Diaframma a fenditura, dove comincia il campo",
+  "ch05.schematic.beam": "Fascio: la regione dove viaggiano gli atomi d'argento",
+  "ch05.schematic.knifeEdge": "Poli del magnete: lama sopra, scanalatura sotto",
+  "ch05.schematic.flatPoles": "Poli del magnete: due facce piatte",
+  "ch05.schematic.section": "I poli visti lungo il fascio",
+  "ch05.schematic.plate": "Lastra di vetro alla fine della lama",
+  "ch05.schematic.zincScreen": "Schermo al solfuro di zinco"
 }
