@@ -178,6 +178,7 @@
   "timeline.done": "Finito",
   "timeline.at": "Tappa {n} di {total}: {name}",
   "timeline.again": "Di nuovo, tappa {n} di {total}: {name}",
+  "home.order": "Gioca i capitoli in ordine: ognuno si regge sui precedenti.",
   "home.labs": "Laboratori",
   "progress.title": "I tuoi progressi",
   "progress.note": "Per cambiare telefono. Safari può cancellarli dopo una settimana senza giocare.",
