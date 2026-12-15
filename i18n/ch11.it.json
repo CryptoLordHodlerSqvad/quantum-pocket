@@ -224,5 +224,16 @@
   "ch11.explore.value": "Visibilità {v}, distinguibilità {d}, V² + D² = {sum}",
   "ch11.explore.guess": "Strada indovinata dalla polarizzazione: giusta il {percent}% delle volte al massimo",
   "ch11.explore.axisY": "Probabilità",
-  "ch11.outcome": "Avevi previsto V = {predicted}; misurato V = {measured} ± {error}."
+  "ch11.outcome": "Avevi previsto V = {predicted}; misurato V = {measured} ± {error}.",
+  "ch11.schematic.title": "Schema dell'interferometro di Grangier, Roger e Aspect, Orsay 1986",
+  "ch11.schematic.scale": "Non in scala e ruotato; i due divisori sono su una lastra.",
+  "ch11.schematic.cascade": "Atomi della cascata, eccitati da due laser",
+  "ch11.schematic.trigger": "Tubo per il fotone di annuncio: apre la finestra di conteggio",
+  "ch11.schematic.light": "Luce verso l'interferometro",
+  "ch11.schematic.lamp": "Fiamma a gas dietro un vetro affumicato",
+  "ch11.schematic.splitters": "Due divisori di fascio, rivestimenti su una lastra",
+  "ch11.schematic.mirrors": "Due specchi; un piezo ne sposta uno: cambia la differenza di cammino",
+  "ch11.schematic.marker": "Lamina in un braccio: il marcatore, da un esperimento successivo",
+  "ch11.schematic.tubes": "Due fotomoltiplicatori, uno per uscita",
+  "ch11.schematic.plate": "Lastra fotografica sulle due uscite"
 }

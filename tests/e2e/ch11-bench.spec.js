@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { expectStage, screen } from './helpers/game.js';
 import { expectedTextInPage, openChapter11 } from './helpers/ch11.js';
 import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function reachEinsteinBench(page) {
   await openChapter11(page);
@@ -23,6 +24,7 @@ test('the chapter 11 bench shows three ghost places and stays within its budget'
   const errors = trackConsoleErrors(page);
 
   await reachEinsteinBench(page);
+  await chooseBenchView(page, '3d');
   const state = await screen(page);
   expect(state.bench.scene.places).toEqual({ source: 'ghost', sample: 'ghost', detector: 'ghost' });
 

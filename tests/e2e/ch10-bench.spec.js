@@ -7,6 +7,7 @@ import {
   playFromPrediction,
 } from './helpers/ch10.js';
 import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function reachLocalBench(page) {
   await openChapter10(page);
@@ -35,6 +36,7 @@ test('the chapter 10 bench shows three ghost places and stays within its budget'
   const errors = trackConsoleErrors(page);
 
   await reachLocalBench(page);
+  await chooseBenchView(page, '3d');
   const state = await screen(page);
   expect(state.bench.scene.places).toEqual({ source: 'ghost', sample: 'ghost', detector: 'ghost' });
 
