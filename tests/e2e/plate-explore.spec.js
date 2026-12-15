@@ -54,34 +54,34 @@ async function expectBoxInView(page) {
   expect(rect.hit).toBe(true);
 }
 
-test('Explore wears the plate in every chapter', async ({ page }) => {
-  test.setTimeout(120000);
-  const errors = trackConsoleErrors(page);
-  for (const id of CHAPTERS) {
-    await openExplore(page, id);
-    await expectExplorePlate(page);
-  }
-  expectNoConsoleErrors(errors);
-});
-
-for (const colorScheme of ['light', 'dark']) {
-  test(`axe is clean on every Explore screen in ${colorScheme}`, async ({ page }) => {
+for (const id of CHAPTERS) {
+  test(`Explore of ${id} wears the plate`, async ({ page }) => {
     test.setTimeout(120000);
     const errors = trackConsoleErrors(page);
-    await page.emulateMedia({ colorScheme });
-    for (const id of CHAPTERS) {
-      await openExplore(page, id);
-      await expectNoAxeViolations(page);
-    }
+    await openExplore(page, id);
+    await expectExplorePlate(page);
     expectNoConsoleErrors(errors);
   });
 }
 
-test('Explore reflows at 320 px with 200 % text in every chapter', async ({ page }) => {
-  test.setTimeout(120000);
-  const errors = trackConsoleErrors(page);
-  await page.setViewportSize({ width: 320, height: 640 });
+for (const colorScheme of ['light', 'dark']) {
   for (const id of CHAPTERS) {
+    test(`axe is clean on ${id} Explore in ${colorScheme}`, async ({ page }) => {
+      test.setTimeout(120000);
+      const errors = trackConsoleErrors(page);
+      await page.emulateMedia({ colorScheme });
+      await openExplore(page, id);
+      await expectNoAxeViolations(page);
+      expectNoConsoleErrors(errors);
+    });
+  }
+}
+
+for (const id of CHAPTERS) {
+  test(`Explore of ${id} reflows at 320 px with 200 % text`, async ({ page }) => {
+    test.setTimeout(120000);
+    const errors = trackConsoleErrors(page);
+    await page.setViewportSize({ width: 320, height: 640 });
     await openExplore(page, id);
     await setTextScale(page, 2);
     const chapter = await page.locator('#chapter').evaluate((element) => ({
@@ -90,9 +90,9 @@ test('Explore reflows at 320 px with 200 % text in every chapter', async ({ page
     }));
     expect(chapter.scrollWidth).toBeLessThanOrEqual(chapter.clientWidth);
     await expectTargetsAtLeast(page, 44);
-  }
-  expectNoConsoleErrors(errors);
-});
+    expectNoConsoleErrors(errors);
+  });
+}
 
 test('a static Explore scene keeps its frame', async ({ page }) => {
   test.setTimeout(120000);
