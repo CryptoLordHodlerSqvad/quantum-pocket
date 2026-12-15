@@ -31,23 +31,23 @@ export function createExploreStage({
     return camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
   }
 
-  function onColourSchemeChange() {
+  function syncBackground() {
     exploreScene.setBackground(background());
   }
 
   function startObserving() {
     observer = new ResizeObserver(() => {
       exploreScene.fit(aspect(), halfHeight(), camera.position.z);
-      exploreScene.setBackground(background());
+      syncBackground();
     });
     observer.observe(element);
     media = win.matchMedia(DARK_QUERY);
-    media.addEventListener('change', onColourSchemeChange);
+    media.addEventListener('change', syncBackground);
   }
 
   function stopObserving() {
     observer.disconnect();
-    media.removeEventListener('change', onColourSchemeChange);
+    media.removeEventListener('change', syncBackground);
     observer = null;
     media = null;
   }
@@ -67,6 +67,8 @@ export function createExploreStage({
       distance: camera.position.z,
     });
     startObserving();
+    // The caller attaches the element after show() returns: read its style before the first frame (#445).
+    queueMicrotask(syncBackground);
   }
 
   function hide() {
