@@ -28,7 +28,7 @@ test.describe('budget controls', () => {
     await openChapter(page, chapter);
     const baseline = await memoryCounts(page);
     await toBench(page, chapter);
-    expect((await memoryCounts(page)).programs).toBeGreaterThanOrEqual(1);
+    await expect.poll(async () => (await memoryCounts(page)).programs).toBeGreaterThanOrEqual(1);
     await expectReopenAtBaseline(page, baseline, 1);
     expect((await screen(page)).screen).toBe('chapter');
   });

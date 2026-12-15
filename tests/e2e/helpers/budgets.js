@@ -28,6 +28,7 @@ export async function expectBenchBudget(page, chapter) {
 }
 
 export async function expectReopenAtBaseline(page, baseline, cycles = 3) {
+  await settledFrame(page);
   const open = await memoryCounts(page);
   const { stage } = await screen(page);
   for (let cycle = 0; cycle < cycles; cycle++) {
