@@ -843,6 +843,35 @@ listed variants apply.
   object with instances or points** (one draw call for thousands of events).
 - **Weight**: first interactive screen within 1 s on 4G; each chapter loads its models when opened, at most 1.5 MB.
 
+### Budgets asserted (#60)
+
+Counts from `renderer.info` through `render_game_to_text()`, read after the frame settles, identical on WebKit
+(iPhone 13) and Chromium (Pixel 7). Only the bench and three "explore" views draw in 3D; the other stages and the
+"explore" of chapters 3 to 7 and 9 to 11 are DOM and draw nothing.
+
+| Chapter | Bench calls / triangles | Explore calls / triangles | Programs (bench, explore) |
+|---|---|---|---|
+| 1 | 23 / 460 | 5 / 528 | 2, 2 |
+| 2 | 12 / 256 | 3 / 316 | 2, 3 |
+| 3 | 13 / 360 | DOM | 1 |
+| 4 | 12 / 436 | DOM | 2 |
+| 5 | 15 / 300 | DOM | 2 |
+| 6 | 16 / 540 | DOM | 2 |
+| 7 | 17 / 328 | DOM | 1 |
+| 8 | 17 / 1460 | 1 / 0 (points) | 2, 1 |
+| 9 | 19 / 2848 | DOM | 2 |
+| 10 | 20 / 440 | DOM | 2 |
+| 11 | 22 / 604 | DOM | 2 |
+
+- **Triangles**: at most 50 000 per scene, the bench figure above applied to every 3D scene.
+- **Draw calls**: at most 24 per scene, the bench cap in the tests since #29, applied to every 3D scene. Events
+  and clouds are one object each, so their count does not grow with the number of events.
+- **Weight**: the whole gzipped build is at most 1.5 MB (`scripts/weight.mjs`, 1038 kB at v0.9.0); a chapter
+  loads a part of it, so each chapter is under the cap too.
+- **Memory**: leaving a chapter for the home frees every geometry, texture and program (all three at 0 on the
+  home), and reopening it three times gives the same counts each time.
+- **Static scene**: once settled, the frame number does not move.
+
 ### Battery
 
 - **On-demand drawing**: the 3D redraws only when something changes (touch, animation, incoming events). Static
