@@ -13,6 +13,7 @@ const STEP_CHAPTERS = {
   ch04: {
     'fifth-line': { at: 'verdict', hypothesis: 'bohr' },
   },
+  ch05: {},
 };
 
 const readChapter = (id) =>
