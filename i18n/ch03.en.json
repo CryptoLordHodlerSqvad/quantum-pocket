@@ -28,22 +28,22 @@
     "researcher": "Compound scattering, as Rutherford reports it: the deflection in a single atom is small, and after m encounters the average deflection grows as the square root of m. The *probability* of exceeding an angle falls as an exponential of the square of the angle: beyond ninety degrees it is «vanishingly small», tiny but not zero."
   },
   "ch03.hypothesis.rutherford": {
-    "explorer": "Rutherford: at the centre of the atom a charge is packed into a tiny spot. An alpha passing close to it is deflected a lot, sometimes backwards, in a single collision.",
-    "enthusiast": "Rutherford, in 1911: at the centre of the atom there is a large charge, packed into a tiny region. An alpha passing close to it undergoes one large collision. The counts fall with the angle, but never reach zero, not even backwards.",
+    "explorer": "Rutherford: at the centre of the atom a charge is packed into a tiny spot. An alpha passing close to it is deflected a lot in a single collision.",
+    "enthusiast": "Rutherford, in 1911: at the centre of the atom there is a large charge, packed into a tiny region. An alpha passing close to it undergoes one large collision.",
     "researcher": "A central charge ±Ne, surrounded by an opposite charge spread through a sphere: the sign does not matter for scattering, and Rutherford takes it as positive «for convenience». The alpha follows a hyperbola and its deflection depends on how close it passes to the centre. The *scintillations* per unit area of the screen go as the fourth power of the cosecant of half the angle."
   },
-  "ch03.choice.small": "All deflected very slightly",
-  "ch03.choice.back": "Some come back",
+  "ch03.choice.small": "As Thomson's drawing",
+  "ch03.choice.back": "As Rutherford's drawing",
   "ch03.choice.unknown": "I don't know",
   "ch03.predict.axis": {
-    "explorer": "You fire a million alphas at a gold foil {thickness} nanometres thick. How many come back, beyond ninety degrees?",
+    "explorer": "You fire a million alphas at a gold foil {thickness} nanometres thick. How many are turned beyond ninety degrees?",
     "enthusiast": "You fire a million alphas at a gold foil {thickness} *nanometres* thick. How many are deflected beyond ninety degrees?",
     "researcher": "Out of a million radium C alphas on a gold foil of {thickness} *nanometres*, like Geiger and Marsden's in 1913, how many are deflected beyond ninety degrees?"
   },
   "ch03.anecdote.platinum": {
-    "explorer": "In 1909 Geiger and Marsden aim the alphas at a thick platinum plate: about one in {ratio} comes back the way it came. It was not the gold foil.",
-    "enthusiast": "In 1909 Geiger and Marsden aim radium C alphas at a thick platinum plate: in three measurements about one in {ratio} comes back towards the source. The famous one in {ratio} belongs to platinum, not to the gold foil.",
-    "researcher": "In 1909 Geiger and Marsden aim radium C alphas at a thick platinum reflector: in three determinations about one in {ratio} is turned back. They note it is a volume effect, not a surface one. The famous one in {ratio} belongs to thick platinum, not to the gold foil."
+    "explorer": "In 1909 Geiger and Marsden aim the alphas at a thick platinum plate: about one in {ratio} comes back the way it came. Gold sends some back too.",
+    "enthusiast": "In 1909 Geiger and Marsden aim radium C alphas at a thick platinum plate: in three measurements about one in {ratio} comes back towards the source. The famous one in {ratio} belongs to platinum; their gold foils send some back too.",
+    "researcher": "In 1909 Geiger and Marsden aim radium C alphas at a thick platinum reflector: in three determinations about one in {ratio} is turned back. They note it is a volume effect, not a surface one. The famous one in {ratio} belongs to thick platinum; the same paper also finds alphas turned back by gold."
   },
   "ch03.anecdote.youngMarsden": {
     "explorer": "Rutherford tells it in 1936: Geiger asks him for a small research for young Marsden, who turns {age} in 1909. «Why not let him see if any alphas can be scattered through a large angle?» Rutherford did not believe it.",
@@ -56,8 +56,8 @@
     "researcher": "The alphas are counted by eye: *scintillations* on the zinc sulphide screen, through a microscope. Geiger and Marsden write that it is not possible to count with certainty more than {high} scintillations a minute, or fewer than about {low}: source and angles must be chosen to stay in that range. In all they count more than {total}."
   },
   "ch03.anecdote.surprising": {
-    "explorer": "Already in 1909 Geiger and Marsden write that it seems surprising: in a very thin layer of gold some alphas are turned through ninety degrees, and even more.",
-    "enthusiast": "Already in 1909 Geiger and Marsden write that it seems surprising: in a very thin layer of gold some alphas are turned through ninety degrees, and even more. With many small random deflections it should almost never happen.",
+    "explorer": "Already in 1909 Geiger and Marsden write that it seems surprising: within a thin layer of the gold, some alphas are turned through ninety degrees, and even more.",
+    "enthusiast": "Already in 1909 Geiger and Marsden write that it seems surprising: within a thin layer of the gold, some alphas are turned through ninety degrees, and even more. With many small random deflections it should almost never happen.",
     "researcher": "Already in 1909 Geiger and Marsden write: «it seems surprising that some of the α-particles, as the experiment shows, can be turned within a layer» of gold «through an angle of» ninety degrees, «and even more». The surprise is written down then; the explanation comes only in 1911."
   },
   "ch03.anecdote.shell": {
@@ -96,13 +96,13 @@
     "researcher": "The large deflections come from a single collision: the central charge sits in a sphere of radius below about three times ten to the minus twelve centimetres, against about ten to the minus eight for the atom. Today we know the gold *nucleus* is about twenty thousand times smaller than the atom."
   },
   "ch03.ladder.point": {
-    "explorer": "Think back to what you saw at the large angles: were there flashes or not? Look for the drawing with the same shape.",
-    "enthusiast": "At small angles the two ideas look alike: the large angles tell them apart. Were your counts there? Look for the drawing that lets them arrive.",
+    "explorer": "Think back to your counts at each angle. Look for the drawing with the same shape.",
+    "enthusiast": "At small angles the two ideas look alike: the large angles tell them apart. Compare your counts there with each drawing.",
     "researcher": "The two predictions part at large angles: one falls as an exponential of the square of the angle, the other as the fourth power of the cosecant. Compare the counts beyond ninety degrees with each drawing."
   },
   "ch03.ladder.idle": {
-    "explorer": "Look at the drawings under the cards: where do you expect the flashes?",
-    "enthusiast": "One drawing stays all forward, the other reaches backwards: which do you expect?",
+    "explorer": "Under each card, a drawing of what it expects at each angle. Which do you expect?",
+    "enthusiast": "Each drawing shows how the counts should fall with the angle. Which do you expect?",
     "researcher": "Exponential tail or fourth-power cosecant tail: which do you expect?"
   },
   "ch03.ladder.askName": "Geiger",
@@ -113,9 +113,9 @@
   },
   "ch03.ladder.askBy": "Geiger and Marsden, 1913",
   "ch03.depthSample": {
-    "explorer": "Almost all alphas go straight through the gold; a few come back.",
-    "enthusiast": "The counts fall quickly with the angle, but never reach zero, not even backwards.",
-    "researcher": "The number of scintillations per unit area goes as the fourth power of the cosecant of half the deflection angle."
+    "explorer": "Each flash on the screen is one alpha: you count them one by one, at each angle.",
+    "enthusiast": "Each flash on the screen is one alpha; how many arrive at each angle tells how the atom turns them.",
+    "researcher": "The count per unit area of the screen, at each angle, is compared with what each model of the atom predicts."
   },
   "ch03.then.thomson": "In 1909 Thomson's followers expected deflections of about a degree.",
   "ch03.then.rutherford": "In 1911 Rutherford's formula gave counts that never reach zero.",
@@ -193,9 +193,9 @@
   "ch03.characters.geiger.name": "Hans Geiger",
   "ch03.characters.geiger.portrait": "Ink sketch of Hans Geiger",
   "ch03.characters.line": {
-    "explorer": "In 1909 I asked Rutherford for a small research for young Marsden: his answer is below. Now we test two ideas of the atom. Either way, few flashes will reach large angles. How do we count them?",
-    "enthusiast": "In 1909 I asked Rutherford whether young Marsden could begin a small research: his answer is below. Now we have two ideas of the atom to test. Whichever is right, few flashes will reach the large angles. How do we count them well?",
-    "researcher": "In 1909 I asked Rutherford whether Marsden, whom I was training in radioactive methods, should begin a small research: his answer is below. Now we test two models of the atom on thin metal foils. Under either model the scintillations at large angles are few. How do we count them reliably?"
+    "explorer": "In 1909 I asked Rutherford for a small research for young Marsden: his answer is below. Now we test two ideas of the atom. How do we count the flashes?",
+    "enthusiast": "In 1909 I asked Rutherford whether young Marsden could begin a small research: his answer is below. Now we have two ideas of the atom to test. How do we count the flashes well?",
+    "researcher": "In 1909 I asked Rutherford whether Marsden, whom I was training in radioactive methods, should begin a small research: his answer is below. Now we test two models of the atom on thin metal foils. How do we count the scintillations reliably?"
   },
   "ch03.characters.quote": {
     "explorer": "«Why not let him see if any α particles can be scattered through a large angle?»",
@@ -240,5 +240,72 @@
   "ch03.card.symbol.approach": "closest approach of a head-on alpha to the centre",
   "ch03.card.symbol.alphas": "number of alpha particles falling on the foil",
   "ch03.card.symbol.angle": "angle of deflexion",
-  "ch03.card.symbol.distance": "distance from the foil to the screen"
+  "ch03.card.symbol.distance": "distance from the foil to the screen",
+  "ch03.step.count": "Step {n} of {total}",
+  "ch03.step.bet.yes": "Yes, it stays dark",
+  "ch03.step.bet.no": "No, flashes appear",
+  "ch03.step.bet.unknown": "I don't know",
+  "ch03.step.bet.right": "You expected it.",
+  "ch03.step.bet.wrong": "You expected the opposite.",
+  "ch03.step.bet.watched": "You chose to just watch.",
+  "ch03.step.curve.thomson": "Many small deflections",
+  "ch03.step.curve.rutherford": "Rutherford's formula",
+  "ch03.step.today": "How we see it today",
+  "ch03.step.thomson.place": "Cambridge, 1904",
+  "ch03.step.thomson.task": {
+    "explorer": "J. J. Thomson, who found the *electron*, pictures the atom: a ball of positive charge spread evenly, with the electrons inside it, moving on rings.",
+    "enthusiast": "Thomson pictures the atom as a sphere of positive electricity spread evenly, with the *electrons* moving on rings inside it. He asks which rings can stay stable.",
+    "researcher": "Thomson studies rings of negative corpuscles, his *electrons*, rotating inside a sphere of uniform positive electricity, and asks which arrangements are stable."
+  },
+  "ch03.step.thomson.argument": {
+    "explorer": "Some rings are stable, and their pattern repeats as electrons are added, a little like the table of the *elements*. Nothing measured goes against it.",
+    "enthusiast": "As electrons are added, stable rings fall into a pattern that repeats, which recalls the periodic table of the *elements*. It is a plausible atom, and no measurement goes against it yet.",
+    "researcher": "Stable configurations recur periodically as the number of corpuscles grows, mimicking the periodic law of the *elements*. No experiment yet probes the inside of the atom, so nothing contradicts the model."
+  },
+  "ch03.step.reflection.place": "Manchester, 1909",
+  "ch03.step.reflection.task": {
+    "explorer": "Geiger and young Marsden fire *alpha particles* at gold: they get through, turned only slightly. Marsden hides a screen on the source's side: a flash there means an alpha turned back.",
+    "enthusiast": "Rutherford asks Geiger and Marsden, aged {age}, to look for *alpha particles* turned through large angles. They fire them at gold and put a screen on the source's side, shielded from the beam by lead: each flash there is an alpha turned back.",
+    "researcher": "Geiger and Marsden look for large-angle scattering of *alpha particles*. A gold foil {thickness} *nanometres* thick, a *scintillation* screen on the source side shielded from the direct beam by a lead plate. The arrangement with a single foil is a reconstruction."
+  },
+  "ch03.step.reflection.ask": "Will the screen beyond ninety degrees stay dark?",
+  "ch03.step.reflection.holds": "The screen stays dark, as many small deflections expect.",
+  "ch03.step.reflection.fails": {
+    "explorer": "The screen flashes: some alphas come back from the gold. With many small deflections that should almost never happen. Nobody can explain it yet.",
+    "enthusiast": "A few alphas come back, beyond ninety degrees. With a thick platinum plate about one in {ratio} returns. Geiger and Marsden find it surprising, and nobody has an explanation.",
+    "researcher": "Alphas are turned back from the gold, far above what many small deflections allow; with a thick platinum reflector about one in {ratio} returns, more for heavier metals. Geiger and Marsden call it surprising and offer no explanation."
+  },
+  "ch03.step.geiger.place": "Manchester, 1910",
+  "ch03.step.geiger.task": {
+    "explorer": "Geiger measures the small turns with care: he counts flashes at small angles behind gold leaves, adding more and more leaves.",
+    "enthusiast": "Geiger studies the small deflections with care, counting flashes at small angles behind gold foils of growing thickness.",
+    "researcher": "Geiger measures the distribution of small-angle scattering behind gold foils of growing thickness, and its most probable angle."
+  },
+  "ch03.step.geiger.argument": {
+    "explorer": "The most common turn is tiny, about {angle} degrees, and it grows with thickness as many small random pushes would make it. The alphas thrown back stay a mystery: Geiger sets them aside.",
+    "enthusiast": "In gold {thickness} *nanometres* thick the most frequent angle is about {angle} degrees, and it grows with thickness as many small random deflections predict. The alphas turned back are left aside: Geiger writes that it is not yet profitable to discuss them.",
+    "researcher": "The most probable angle is {angle}° for gold {thickness} *nanometres* thick, growing first as the square root of the thickness, as a sum of many random deflections requires. The few alphas turned through large angles stay unexplained: «not profitable at present» to discuss, Geiger writes."
+  },
+  "ch03.step.rutherford.place": "Manchester, 1911",
+  "ch03.step.rutherford.task": {
+    "explorer": "Rutherford has an idea to explain the alphas that come back. Geiger will count the flashes from {low} to {high} degrees. Mount the bench and test it.",
+    "enthusiast": "Rutherford proposes that a charge of about {charge} *elementary charges* sits in a tiny centre of the gold atom. He works out how the count should fall with the angle; Geiger checks it from {low} to {high} degrees. Mount the bench.",
+    "researcher": "Rutherford: a central charge of about {charge} *elementary charges* for gold, sign left open, in a minute region; a single encounter turns the alpha. Geiger counts thin gold from {low}° to {high}°. Mount the bench."
+  },
+  "ch03.step.rutherford.go": "To the bench",
+  "ch03.step.laws.place": "Manchester, 1913",
+  "ch03.step.laws.task": {
+    "explorer": "Geiger and Marsden test Rutherford's formula on everything they can. You choose how thick the gold is, as a multiple of their thinnest leaf.",
+    "enthusiast": "Geiger and Marsden check Rutherford's formula point by point: angle, metal, speed and thickness. You choose the gold thickness, as a multiple of their thinnest foil; the formula says the counts grow in proportion.",
+    "researcher": "Geiger and Marsden, 1913: five tests of single scattering. Here the thickness: for thin foils the number scattered through a given angle should be proportional to the thickness. Choose a multiple of the thinnest gold foil."
+  },
+  "ch03.step.laws.ask": "How thick do you make the gold?",
+  "ch03.step.laws.option": "Thickness × {thickness}",
+  "ch03.step.laws.holds": "The counts follow Rutherford's formula at this thickness too.",
+  "ch03.step.laws.fails": "At this thickness the counts leave Rutherford's formula.",
+  "ch03.step.laws.today": {
+    "explorer": "Today the centre is called the *nucleus*. It is positive, holds almost all the mass of the atom, and in gold its charge is that of {gold} electrons.",
+    "enthusiast": "The central charge is now called the *nucleus*: positive, with almost all the mass, and a charge equal to the element's *atomic number*, {gold} for gold, as van den Broek and Moseley showed soon after.",
+    "researcher": "Today: the *nucleus* is positive, with charge Ze, Z the *atomic number* ({gold} for gold; van den Broek, Moseley). The fourth-power cosecant law fails only when the alpha reaches the nucleus itself."
+  }
 }
