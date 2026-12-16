@@ -248,8 +248,10 @@ confirmation is Geiger and Marsden's paper, reported in "How it went", not playe
 - Checked: Rutherford Langworthy Professor at Manchester 1907-1919 (Wikipedia, Ernest Rutherford); Marsden a
   20-year-old student in 1909, to Wellington in 1915 (Wikipedia, Ernest Marsden); Geiger in Manchester from
   1907, to the PTR in Charlottenburg in 1912 (Wikipedia, Hans Geiger).
-- To verify: Geiger left in 1912, so the scene stays before his departure; when the 1913 counts were taken and
-  whether Geiger took part in Manchester is not checked.
+- Checked (#62): Geiger at Manchester 1906-1912, then head of the radioactivity laboratory of the PTR in
+  Charlottenburg in 1912 (Fünfer, Neue Deutsche Biographie 6, 141, 1964), so the scene stays before his departure.
+- To verify: when the 1913 counts were taken; Phil. Mag. 25, 604 (1913) gives no affiliation or received date,
+  only Rutherford's radium emanation (p. 623).
 
 ### 4. Bohr, 1913-1914
 The spectra were measured elsewhere (Ångström's lines, as Balmer quotes them) and the Franck-Hertz curve in
@@ -261,8 +263,10 @@ reading (ionization) stated, and do not talk.
 - Checked: Bohr Privatdocent at Copenhagen from 1912, docent approved in July 1913, reader in Manchester from
   October 1914 (Wikipedia, Niels Bohr).
 - Chapter data: Balmer 1885 with Ångström's values; Franck-Hertz, Verh. DPG 16 (1914).
-- To verify: whether Bohr taught atomic spectra to students in 1913, rather than thermodynamics or medicine
-  courses; until then the role is a student reading the published data, not a pupil of a named course.
+- Checked (#62): Bohr lectured as privatdocent on the mechanical foundations of thermodynamics (16 October to
+  18 December 1912), and from the docentship of 16 July 1913 taught physics to medical students (Pais, Niels
+  Bohr's Times, 1991, pp. 135 and 163); no source has him teaching atomic spectra. The role stays a student
+  reading the published data, not a pupil of a named course.
 
 ### 5. Stern and Gerlach, 1922
 The player is a student assistant in Frankfurt in February 1922, beside Gerlach, who runs the apparatus at the
@@ -327,8 +331,10 @@ CNR film in "How it went": those two scenes are seen from outside, with no role 
 - Checked: affiliations of Europhys. Lett. 1, 173 (IOP abstract page): Grangier and Roger at the Institut
   d'Optique, Orsay; Aspect at the Collège de France and the ENS, Paris.
 - Chapter data: Taylor 1909; Merli-Missiroli-Pozzi, Am. J. Phys. 44, 306, and the CNR Bologna page.
-- To verify: whether Aspect, then at the Collège de France, was in the Orsay laboratory during the 1986
-  measurements; until then he does not talk on the bench.
+- Checked (#62): Europhys. Lett. 1, 173 was received on 11 November 1985, so the measurements are from 1985
+  or earlier; Aspect is affiliated with Orsay and also with the Collège de France and the ENS.
+- To verify: whether Aspect was in the Orsay laboratory during those measurements; until then he does not talk
+  on the bench.
 
 ## Legends not to use
 

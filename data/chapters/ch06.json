@@ -47,7 +47,7 @@
       "key": "ch06.instrument.spectrometer",
       "right": true,
       "source": "Compton, Phys. Rev. 22, 410-411 (1923)",
-      "note": "«Bragg spectrometer in the usual manner», fig. 1 labels CRYSTAL and IONIZATION CHAMBER, calcite p. 411; slits 18 cm apart, 0.01 cm wide. In fig. 1 slits and spectrometer stay fixed and the tube moves around the block (inference from the figure): the game's rotating detector is equivalent geometry, no text says Compton rotated it",
+      "note": "Phys. Rev. 22, 409-411 and its fig. 1 not reread on #62 (as the schematic note says): «Bragg spectrometer in the usual manner», fig. 1 labels CRYSTAL and IONIZATION CHAMBER, calcite p. 411; slits 18 cm apart, 0.01 cm wide. In fig. 1 slits and spectrometer stay fixed and the tube moves around the block (inference from the figure): the game's rotating detector is equivalent geometry, no text says Compton rotated it",
       "grade": "documented"
     },
     {
