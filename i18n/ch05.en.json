@@ -95,7 +95,7 @@
     "researcher": "Stern recalls, in Zurich in 1961: with the outcome of the experiment he understood nothing; to explain it you needed not only the new quantum theory but also the magnetic *electron*. The two traces of 1922 were right for a reason that in 1922 did not exist."
   },
   "ch05.history.article": {
-    "explorer": "In March 1922 Gerlach and Stern send off the article: two separate traces, no atom in between.",
+    "explorer": "In February 1922 Gerlach and Stern send off the article: two separate traces, no atom in between.",
     "enthusiast": "In March 1922 the Zeitschrift für Physik receives the article: after {hours} hours of *beam*, the plate shows two distinct traces and no undeflected atom. For the two authors it is direct proof of *space quantization*.",
     "researcher": "The Zeitschrift für Physik receives it on the first of March 1922. After {hours} hours of exposure the deposit has two traces that open and close like lips; in the middle no undeflected atom. The atoms attracted towards the knife edge are deflected a little more, because they pass where the field changes most. The authors: direct experimental proof of *space quantization*."
   },
@@ -152,7 +152,7 @@
   "ch05.epilogue": {
     "explorer": "In 1925 Pauli gives the electron a fourth number, with two values. Uhlenbeck and Goudsmit read it as an angular momentum of the electron, today called spin. Only in 1927 does someone link it to the two silver traces.",
     "enthusiast": "In 1925 Pauli proposes a fourth *quantum number*, with only two values, and the *exclusion principle*: two *electrons* cannot be in the same state. The same year Uhlenbeck and Goudsmit say that this number is an *angular momentum* of the electron itself: *spin*. Only in 1927 does someone write that the two silver traces come from it.",
-    "researcher": "Epilogue, today. In 1925 Pauli introduces a fourth *quantum number* with two values and the *exclusion principle*. A few months later Uhlenbeck and Goudsmit read it as an *angular momentum* of the *electron* itself, half of Bohr's unit: *spin*. It is not a little ball turning, and they knew it: its surface would exceed the speed of light. In 1927 Fraser links spin to the two silver traces, which in 1922 were read as orbits: in 1922 they proved *space quantization*."
+    "researcher": "Epilogue, today. In 1925 Pauli introduces a fourth *quantum number* with two values and the *exclusion principle*. A few months later Uhlenbeck and Goudsmit read it as an *angular momentum* of the *electron* itself, half of Bohr's unit: *spin*. It is not a little ball turning: Lorentz showed them its surface would exceed the speed of light. In 1927 Fraser links spin to the two silver traces, which in 1922 were read as orbits: in 1922 they proved *space quantization*."
   },
   "ch05.explore.explain": {
     "explorer": "Today: put two magnets one after the other. Keep only the atoms that went up, then turn the second magnet and see where they go.",

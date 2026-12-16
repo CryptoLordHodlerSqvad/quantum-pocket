@@ -105,9 +105,9 @@
     "researcher": "The modified peak is shifted to longer *wavelengths*, by an amount growing with the angle and independent of the target. Thomson scattering on an *electron* at rest keeps the *frequency*; the shift calls for a collision in which the electron carries away energy and *momentum*."
   },
   "ch06.wonder": {
-    "explorer": "The scattered peak has moved. Turn the detector: the larger the angle, the more it moves. Each light quantum hits an electron like a ball.",
+    "explorer": "The scattered peak has moved. Turn the detector: the larger the angle, the more it moves. Each light quantum gives up energy and momentum to a single electron, as in a collision.",
     "enthusiast": "The scattered peak is not where the incoming one was. Turning the detector the shift grows with the angle, and changing the target it stays the same. A *quantum* of light carries *momentum* and gives it up in a collision with a single *electron*.",
-    "researcher": "The shift depends only on the angle and on h, m, c: at ninety degrees it equals the *Compton wavelength* of the *electron*, a little over two picometres, whatever the light target. It is the first experiment in which the light quantum behaves as a carrier of *momentum* in a single collision: after 1923 Einstein's *quantum*, proposed in 1905 for energy and given momentum later, becomes hard to reject."
+    "researcher": "The shift depends only on the angle and on h, m, c: at ninety degrees it equals the *Compton wavelength* of the *electron*, a little over two picometres, whatever light element is the target. It is the first experiment in which the light quantum behaves as a carrier of *momentum* in a single collision: after 1923 Einstein's *quantum*, proposed in 1905 for energy and given momentum later, becomes hard to reject."
   },
   "ch06.unshifted": {
     "explorer": "Part of the rays stays where it was. Seen from today: if the electron is tightly bound to its atom, the whole atom recoils, much heavier, and the shift becomes too small to see.",

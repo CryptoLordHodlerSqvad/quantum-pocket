@@ -105,7 +105,7 @@
     "researcher": "Il picco modificato è spostato verso *lunghezze d'onda* maggiori, con uno spostamento che cresce con l'angolo e non dipende dal bersaglio. La diffusione di Thomson su un *elettrone* fermo conserva la *frequenza*; lo spostamento chiede un urto in cui l'elettrone porta via energia e *impulso*."
   },
   "ch06.wonder": {
-    "explorer": "Il picco diffuso si è spostato. Ruota il rilevatore: più l'angolo è grande, più si sposta. Ogni quanto di luce urta un elettrone come una pallina.",
+    "explorer": "Il picco diffuso si è spostato. Ruota il rilevatore: più l'angolo è grande, più si sposta. Ogni quanto di luce cede energia e impulso a un solo elettrone, come in un urto.",
     "enthusiast": "Il picco diffuso non è dove era quello in arrivo. Ruotando il rilevatore lo spostamento cresce con l'angolo, e cambiando bersaglio resta uguale. Un *quanto* di luce porta *impulso* e lo cede in un urto con un solo *elettrone*.",
     "researcher": "Lo spostamento dipende solo dall'angolo e da h, m, c: a novanta gradi vale la *lunghezza d'onda di Compton* dell'*elettrone*, poco più di due picometri, qualunque sia il bersaglio leggero. È il primo esperimento in cui il *quanto* di luce si comporta come portatore di *impulso* in un urto singolo: dopo il 1923 il quanto di Einstein, proposto nel 1905 per l'energia e dotato di impulso più tardi, diventa difficile da respingere."
   },
