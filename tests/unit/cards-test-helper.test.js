@@ -13,7 +13,7 @@ const SPECS = [
 
 test('cards-test helper serves chapter 1 without steps', () => {
   const helper = readRepo('tests/e2e/helpers/cards-test.js');
-  assert.ok(helper.includes('data/chapters/ch01.json'));
+  assert.ok(helper.includes('data/chapters/${id}.json'));
   assert.ok(helper.includes('delete chapter.steps'));
   assert.ok(helper.includes('delete anecdote.step'));
   assert.ok(helper.includes('route.fulfill'));
@@ -32,6 +32,12 @@ test('cards-test helper maps the anecdotes back to their original moments', () =
   assert.ok(helper.includes('export async function stripSteps'));
 });
 
+test('cards-test helper serves chapter 4 without steps', () => {
+  const helper = readRepo('tests/e2e/helpers/cards-test.js');
+  assert.ok(helper.includes('ch04:'));
+  assert.ok(helper.includes("'fifth-line'"));
+});
+
 test('card-flow specs import test and expect from the helper', () => {
   for (const name of SPECS) {
     const source = readRepo(`tests/e2e/${name}.spec.js`);
@@ -45,7 +51,7 @@ test('only the chapter 1 steps spec and helper-backed specs use the helper', () 
   const specs = readdirSync(new URL('../../tests/e2e/', import.meta.url)).filter((file) => file.endsWith('.spec.js'));
   for (const file of specs) {
     const source = readRepo(`tests/e2e/${file}`);
-    if (file === 'ch01-steps.spec.js') {
+    if (file.endsWith('-steps.spec.js')) {
       assert.ok(!source.includes(HELPER), `${file} must not import from the helper`);
     } else if (!source.includes(HELPER)) {
       assert.ok(!PLAYWRIGHT_TEST.test(source), `${file} must not import test from @playwright/test`);

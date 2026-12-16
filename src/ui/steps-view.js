@@ -32,6 +32,10 @@ export function createSteps({ doc, t, chapter, seed, depth, tried, onTest, onSte
     refresh();
   }
 
+  function judged(law) {
+    if (steps[index].act === 'bench' && steps[index].law === law) advance();
+  }
+
   function view() {
     if (steps[index].act === 'bench' && tried.includes(steps[index].law)) advance();
     const step = steps[index];
@@ -89,5 +93,5 @@ export function createSteps({ doc, t, chapter, seed, depth, tried, onTest, onSte
     restore({});
   }
 
-  return { view, state, snapshot, restore, reset };
+  return { view, judged, state, snapshot, restore, reset };
 }

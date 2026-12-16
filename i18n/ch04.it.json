@@ -1,9 +1,9 @@
 {
   "ch04.title": "Copenaghen, 1913: le righe dell'idrogeno",
   "ch04.intro": {
-    "explorer": "La luce dell'idrogeno, passata attraverso un *reticolo*, non è un arcobaleno: nel *visibile* sono quattro *righe* sottili. Nel 1885 Balmer, insegnante a Basilea, trova una formula che le mette tutte al posto giusto. Nessuno sa perché funziona.",
-    "enthusiast": "Nel 1885 Balmer, insegnante a Basilea, prende le quattro righe visibili dell'idrogeno misurate da Ångström e trova una formula semplice che le riproduce tutte. Nel 1890 Rydberg la riscrive coi *numeri d'onda*. Funziona benissimo, ma nessuno sa da dove venga. Nel 1913 Bohr parte dal *nucleo* di Rutherford e prova a ricavarla dall'atomo.",
-    "researcher": "Nel 1885 Balmer, sulle quattro righe dell'idrogeno misurate da Ångström, trova che le *lunghezze d'onda* sono un numero fisso, che chiama numero fondamentale dell'idrogeno, moltiplicato per una frazione di quadrati interi: l'accordo è migliore di una parte su quarantamila. Nel 1890 Rydberg la scrive coi *numeri d'onda*, con una costante che oggi porta il suo nome. È una regola empirica: nessun modello dell'atomo la ricava. Nel 1913 Bohr parte dall'atomo nucleare di Rutherford, un *elettrone* intorno a una carica positiva, e cerca da dove vengano proprio quelle righe."
+    "explorer": "La luce dell'idrogeno incandescente, mandata in un *reticolo*, si divide in *righe* sottili. Nel 1885 Balmer, insegnante a Basilea, trova una formula per le quattro misurate nel *visibile*. Nessuno sa perché funzioni.",
+    "enthusiast": "Nel 1885 Balmer, insegnante a Basilea, prende le quattro righe dell'idrogeno misurate da Ångström e trova per loro una formula semplice. Nel 1890 Rydberg la riscrive coi *numeri d'onda*. Nessuno sa da dove venga. Nel 1913 Bohr parte dal *nucleo* di Rutherford e prova a capirla a partire dall'atomo.",
+    "researcher": "Nel 1885 Balmer trova una regola empirica per le quattro *lunghezze d'onda* dell'idrogeno misurate da Ångström: un numero fisso, che chiama numero fondamentale dell'idrogeno, per una frazione di quadrati interi. Nessun modello dell'atomo la ricava. Nel 1913 Bohr parte dall'atomo nucleare di Rutherford, un *elettrone* attorno a una carica positiva."
   },
   "ch04.problem": "Perché l'idrogeno manda luce solo di certi colori precisi?",
   "ch04.known.ch03": {
@@ -46,8 +46,8 @@
   "ch04.choice.unknown": "Non lo so",
   "ch04.predict.axis": {
     "explorer": "Le prime tre righe dell'idrogeno sono a {first}, {second} e {third} nanometri. Dove cade la prossima?",
-    "enthusiast": "Le prime tre righe visibili dell'idrogeno sono a {first}, {second} e {third} *nanometri*, nel *vuoto*. Si stringono verso il viola. Dove cade la quarta?",
-    "researcher": "Le prime tre righe di Balmer, nel *vuoto*, sono a {first}, {second} e {third} *nanometri*. Dove cade la quarta? Gli intervalli fra le righe non sono uguali: si accorciano."
+    "enthusiast": "Le prime tre righe visibili dell'idrogeno sono a {first}, {second} e {third} *nanometri*, nel *vuoto*. Dove cade la quarta?",
+    "researcher": "Le prime tre righe di Balmer, nel *vuoto*, sono a {first}, {second} e {third} *nanometri*. Dove cade la quarta?"
   },
   "ch04.anecdote.fifthLine": {
     "explorer": "Balmer la quarta riga la conosceva già. Con la sua formula calcola una quinta, a {fifth} *nanometri*, e scrive che non ne sapeva nulla. Poi scopre che era già stata misurata.",
@@ -96,7 +96,7 @@
   },
   "ch04.hint.classical": {
     "explorer": "Guarda la lastra: non c'è un arcobaleno, ci sono righe sottili con il buio in mezzo. Un elettrone che scende a spirale darebbe tutti i colori.",
-    "enthusiast": "Sulla lastra ci sono righe nette separate dal buio. Un *elettrone* che perde energia con continuità darebbe tutte le *frequenze*, senza vuoti. Le righe vogliono stati con energie precise.",
+    "enthusiast": "Sulla lastra ci sono righe nette separate dal buio. Un *elettrone* che perde energia con continuità darebbe tutte le *frequenze*, senza vuoti.",
     "researcher": "Lo spettro è fatto di righe nette che si addensano verso un limite, come vuole la formula di Balmer. Un *elettrone* che irraggia e cade a spirale emette con continuità su tutte le *frequenze*: nessuna riga, e nessun atomo stabile."
   },
   "ch04.wonder": {
@@ -125,9 +125,9 @@
     "researcher": "Una previsione dà emissione continua su tutte le *frequenze*, l'altra righe isolate che si addensano verso un limite. Confronta la lastra con ogni disegno."
   },
   "ch04.ladder.idle": {
-    "explorer": "Guarda i disegni sotto le carte: tutti i colori o solo alcuni?",
-    "enthusiast": "Un disegno è un arcobaleno intero, l'altro poche righe: quale ti aspetti?",
-    "researcher": "Spettro continuo o righe discrete: quale ti aspetti?"
+    "explorer": "Guarda i disegni sotto le carte: quale ti aspetti?",
+    "enthusiast": "Due disegni, due previsioni: quale ti aspetti?",
+    "researcher": "Due previsioni: quale ti aspetti?"
   },
   "ch04.ladder.askName": "Bohr",
   "ch04.ladder.ask": {
@@ -137,9 +137,9 @@
   },
   "ch04.ladder.askBy": "Bohr, 1913",
   "ch04.depthSample": {
-    "explorer": "L'atomo di idrogeno manda luce solo di certi colori precisi.",
-    "enthusiast": "L'idrogeno manda quattro righe nel visibile, che si stringono verso il viola.",
-    "researcher": "Le righe di Balmer sono salti verso il secondo livello, con energie inversamente proporzionali al quadrato del numero dello stato."
+    "explorer": "L'idrogeno incandescente emette luce con uno schema che nessuno sa spiegare.",
+    "enthusiast": "Nel 1885 una formula descrive la luce dell'idrogeno, ma nessuno sa perché.",
+    "researcher": "Una regola empirica per le lunghezze d'onda dell'idrogeno aspetta un modello dell'atomo."
   },
   "ch04.then.classical": "Nel 1913 la fisica classica dava un atomo nucleare instabile.",
   "ch04.then.bohr": "Nel 1913 Bohr ricavava la formula di Balmer dagli *stati stazionari*.",
@@ -224,5 +224,91 @@
     "enthusiast": "Ångström nel vuoto, citato da {authors} ({journal} {volume}, {pages}, {year}): {lines}",
     "researcher": "Ångström via {authors}, {journal} {volume}, {pages} ({year}); dall'aria al vuoto: {lines}"
   },
-  "ch04.historicalLine": "{value} nm (livello {upper})"
+  "ch04.historicalLine": "{value} nm (livello {upper})",
+  "ch04.step.count": "Passo {n} di {total}",
+  "ch04.step.bet.yes": "Sì, sulle righe",
+  "ch04.step.bet.no": "No, accanto",
+  "ch04.step.bet.unknown": "Non lo so",
+  "ch04.step.bet.right": "Te lo aspettavi.",
+  "ch04.step.bet.wrong": "Ti aspettavi il contrario.",
+  "ch04.step.bet.watched": "Hai scelto di guardare e basta.",
+  "ch04.step.curve.balmer": "Formula di Balmer",
+  "ch04.step.curve.bohr": "Formula di Bohr",
+  "ch04.step.curve.rigid": "Formula di Bohr, nucleo fermo",
+  "ch04.step.today": "Come lo vediamo oggi",
+  "ch04.step.balmer.place": "Basilea, 1885",
+  "ch04.step.balmer.task": {
+    "explorer": "Balmer, un insegnante, ha quattro colori dell'idrogeno misurati da Ångström e una formula che li dà tutti e quattro. «Se è giusta, deve dare una quinta riga, oltre il violetto. Guardiamo lì.»",
+    "enthusiast": "Balmer ha trovato una formula che dà le quattro righe dell'idrogeno misurate da Ångström, a una parte su quarantamila. Nessuno sa perché funzioni. «Dà anche una quinta riga, oltre il violetto: se la formula è vera, la luce sarà lì.»",
+    "researcher": "Balmer: le quattro lunghezze d'onda di Ångström sono un numero fisso per una frazione di quadrati interi, un quadrato per ogni riga. «Il quadrato successivo dà una quinta riga, oltre il violetto. Una regola empirica si mette alla prova dove non è stata adattata.» La scena con Balmer è una ricostruzione."
+  },
+  "ch04.step.balmer.ask": "La luce cadrà sulla riga della formula?",
+  "ch04.step.balmer.holds": {
+    "explorer": "La luce cade sulla riga. Poi Balmer scopre che Vogel e Huggins l'avevano già vista: la formula è giusta, ma nessuno sa perché.",
+    "enthusiast": "La luce cade sulla riga. Hagenbach racconta a Balmer che Vogel e Huggins avevano già misurato righe nell'ultravioletto, e tornano con la formula. Perché funzioni, nessuno lo sa.",
+    "researcher": "La quinta riga è dove la mette la formula. Vogel e Huggins l'avevano già misurata, senza che Balmer lo sapesse; la formula regge, senza un modello dell'atomo dietro."
+  },
+  "ch04.step.balmer.fails": "La luce cade accanto alla riga della formula.",
+  "ch04.step.spiral.place": "Copenaghen, 1913",
+  "ch04.step.spiral.task": {
+    "explorer": "Bohr parte dall'atomo di Rutherford: un *nucleo* piccolo e pesante, con un *elettrone* che gli gira intorno. Si chiede che cosa dicono di quell'elettrone le leggi della luce di Maxwell.",
+    "enthusiast": "Bohr parte dall'atomo di Rutherford del 1911: un piccolo *nucleo* positivo con un *elettrone* in *orbita*. Prima di inventare qualcosa, segue fino in fondo le leggi del tempo, l'elettromagnetismo di Maxwell.",
+    "researcher": "Bohr prende l'atomo nucleare di Rutherford e applica all'*elettrone* in orbita l'elettrodinamica classica, come chiunque nel 1913."
+  },
+  "ch04.step.spiral.argument": {
+    "explorer": "Una carica che gira emette luce e perde energia. L'elettrone scenderebbe a spirale, sempre più veloce, e la luce cambierebbe colore di continuo. Niente righe nette, e nessun atomo che duri.",
+    "enthusiast": "Una carica accelerata irraggia. L'*elettrone* perderebbe energia e cadrebbe verso il nucleo su orbite sempre più piccole, girando sempre più in fretta. La sua luce scorrerebbe su tutte le *frequenze*: niente righe nette, e un atomo che non dura. Qualcosa nelle leggi deve cedere.",
+    "researcher": "L'*elettrone* che irraggia descriverebbe, con le parole di Bohr, orbite di dimensioni sempre minori e di *frequenza* sempre maggiore: un'emissione continua e nessun atomo stabile. L'elettrodinamica classica non ha una lunghezza che fissi la grandezza dell'atomo. Qualcosa deve cedere."
+  },
+  "ch04.step.bohr.place": "Copenaghen, 1913",
+  "ch04.step.bohr.task": {
+    "explorer": "Bohr prova una strada nuova: l'elettrone ha solo alcuni *stati* permessi, e manda luce solo quando passa da uno all'altro. Monta il tubo e mettila alla prova.",
+    "enthusiast": "Bohr rompe con le vecchie leggi: l'atomo ha solo certi stati permessi, dove non irraggia; la luce esce solo nel passaggio da uno all'altro. Monta il tubo a idrogeno e metti alla prova la sua idea.",
+    "researcher": "Bohr postula *stati stazionari*, fuori dall'elettrodinamica classica, e una radiazione omogenea per ogni passaggio fra due di essi. Monta il tubo a scarica e mettilo alla prova sulla lastra."
+  },
+  "ch04.step.bohr.go": "Al banco",
+  "ch04.step.helium.place": "Manchester, 1913",
+  "ch04.step.helium.task": {
+    "explorer": "Pickering ha visto righe strane in una stella; Fowler le ha ottenute da un tubo con idrogeno ed elio. Tutti dicono idrogeno. Bohr dice: elio che ha perso un *elettrone*. Evans riempie un tubo di solo elio.",
+    "enthusiast": "Righe trovate da Fleming e Pickering nella stella zeta Puppis, e da Fowler in un tubo con idrogeno ed elio, sono lette come una nuova serie dell'idrogeno. Bohr dice: elio con un *elettrone* in meno, una carica due. Evans accende un tubo di solo elio.",
+    "researcher": "La serie di Pickering in zeta Puppis e le righe di laboratorio di Fowler, da un tubo con idrogeno ed elio, passano per idrogeno. Bohr: la sua formula con carica nucleare doppia le dà, dunque sono elio ionizzato. Evans accende un tubo di elio; che non contenesse affatto idrogeno è una ricostruzione."
+  },
+  "ch04.step.helium.ask": "La luce dell'elio cadrà sulla riga di Bohr?",
+  "ch04.step.helium.holds": {
+    "explorer": "La riga c'è, con il solo elio. È elio che ha perso un elettrone, come diceva Bohr.",
+    "enthusiast": "Il solo elio dà la riga: non è idrogeno. La formula di Bohr, con carica due, l'aveva messa al posto giusto.",
+    "researcher": "La riga compare con il solo elio, dove la mette la formula con carica nucleare doppia: elio ionizzato, non idrogeno."
+  },
+  "ch04.step.helium.fails": "La luce dell'elio cade accanto alla riga di Bohr.",
+  "ch04.step.fowler.place": "Londra, 1913",
+  "ch04.step.fowler.task": {
+    "explorer": "Fowler misura con grande precisione. Ingrandisce la riga dell'elio, su meno di mezzo nanometro, e disegna dove la mette la formula di Bohr.",
+    "enthusiast": "Fowler, spettroscopista meticoloso, ingrandisce la stessa riga dell'elio: la finestra è larga meno di mezzo *nanometro*. Disegna la riga di Bohr esattamente come Bohr l'ha scritta a luglio.",
+    "researcher": "Fowler: la formula di Bohr fa la costante dell'elio esattamente quattro volte quella dell'idrogeno. Confronta ad alta risoluzione, su una finestra larga meno di mezzo *nanometro*, la formula di luglio con la riga misurata."
+  },
+  "ch04.step.fowler.ask": "La luce cadrà esattamente sulla riga di Bohr?",
+  "ch04.step.fowler.holds": "La luce cade esattamente sulla riga di Bohr.",
+  "ch04.step.fowler.fails": {
+    "explorer": "Vicinissima, ma non sopra. Fowler scrive a Bohr: i numeri non tornano del tutto.",
+    "enthusiast": "La riga è spostata di un soffio. Misurato, il rapporto fra le due costanti non è {exact} ma circa {measured}. Fowler lo fa notare su Nature.",
+    "researcher": "Il rapporto fra le costanti dell'elio e dell'idrogeno risulta circa {measured}, non {exact}: uno scarto alla quarta cifra decimale, ben sopra gli errori di misura. Fowler lo solleva su Nature."
+  },
+  "ch04.step.reducedMass.place": "Copenaghen, autunno 1913",
+  "ch04.step.reducedMass.task": {
+    "explorer": "Bohr risponde: il nucleo è pesante, ma non infinitamente. Si muove un poco anche lui, e quello dell'idrogeno più di quello dell'elio. Ridisegna la riga.",
+    "enthusiast": "Bohr risponde a Fowler: il *nucleo* non sta fermo. Elettrone e nucleo girano attorno al centro comune, e il nucleo leggero dell'idrogeno si muove più di quello dell'elio. Ridisegna la riga con questa correzione.",
+    "researcher": "Bohr risponde su Nature: elettrone e *nucleo* ruotano attorno al centro di massa, quindi alla massa dell'elettrone va sostituita la massa ridotta. Il nucleo dell'elio pesa circa quattro volte quello dell'idrogeno, e le due costanti non differiscono più esattamente di un fattore quattro."
+  },
+  "ch04.step.reducedMass.ask": "Ora la luce cadrà sulla riga di Bohr?",
+  "ch04.step.reducedMass.holds": {
+    "explorer": "Ora ci cade sopra. Fowler è d'accordo: Bohr aveva ragione.",
+    "enthusiast": "Ora la riga cade esattamente dove la mette la formula. Il rapporto diventa {corrected}, come misurato, e Fowler lo accetta.",
+    "researcher": "Il rapporto corretto è {corrected}, in accordo con le misure a cinque cifre. Fowler lo riconosce."
+  },
+  "ch04.step.reducedMass.fails": "La luce cade ancora accanto alla riga di Bohr.",
+  "ch04.step.reducedMass.today": {
+    "explorer": "Le orbite di Bohr sono state sostituite, ma i suoi livelli di energia, con il nucleo che si muove, sono ancora quasi esatti.",
+    "enthusiast": "Le orbite del 1913 sono state sostituite dalla meccanica quantistica nel 1926, ma i livelli di energia sono quelli di Bohr, massa ridotta compresa, a parte correzioni minime.",
+    "researcher": "La meccanica quantistica (1926) conserva i livelli di Bohr, con la massa ridotta, fino alla struttura fine e a correzioni minori; le orbite circolari non sopravvivono."
+  }
 }

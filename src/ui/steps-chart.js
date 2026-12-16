@@ -2,6 +2,7 @@ import { createChart, niceTicks } from './chart.js';
 import { celsius } from '../chapters/ch01.js';
 import { formatNumber } from '../i18n/format.js';
 import { drawCurves } from './details/curve-draw.js';
+import { plateStepChart } from './ch04-step-chart.js';
 
 export const POINT_DELAY_MS = 350;
 const STEP_CHART_HEIGHT = 220;
@@ -13,8 +14,7 @@ function yTickStep(yMax) {
   return yMax <= 2 ? 0.5 : 1;
 }
 
-/** Chart for one step of chapter 1, with the vertical range of that step. */
-export function stepChart({ doc, t, chapter, run }) {
+function radiationStepChart({ doc, t, chapter, run }) {
   const { experiment } = run;
   const temperatures = experiment.temperatures;
   const lang = doc.documentElement.lang;
@@ -37,6 +37,17 @@ export function stepChart({ doc, t, chapter, run }) {
     reference: REFERENCE_Y,
     height: STEP_CHART_HEIGHT,
   });
+}
+
+const STEP_CHARTS = { radiation: radiationStepChart, hydrogen: plateStepChart };
+
+/** Chart for one step, chosen by the chapter's engine. */
+export function stepChart(args) {
+  const { engine } = args.chapter;
+  if (!Object.hasOwn(STEP_CHARTS, engine)) {
+    throw new RangeError(`no step chart for engine: ${engine}`);
+  }
+  return STEP_CHARTS[engine](args);
 }
 
 /** Adds every measured point of the step; returns how many were added. */

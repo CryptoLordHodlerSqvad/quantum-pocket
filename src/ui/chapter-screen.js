@@ -78,6 +78,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
 
   function enterVerdict({ holds }) {
     if (!holds) tried.push(hypothesis);
+    steps?.judged(hypothesis);
     show('verdict');
   }
 
