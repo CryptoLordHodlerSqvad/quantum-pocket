@@ -3,25 +3,35 @@ import { test as base } from '@playwright/test';
 
 export { expect } from '@playwright/test';
 
-const CHAPTER = JSON.parse(readFileSync(new URL('../../../data/chapters/ch01.json', import.meta.url), 'utf8'));
-
-const ORIGINAL_MOMENTS = {
-  beckmann: { at: 'read' },
-  'wien-necessary': { at: 'verdict', hypothesis: 'wien' },
-  'same-session': { at: 'verdict', hypothesis: 'planck' },
+const STEP_CHAPTERS = {
+  ch01: {
+    beckmann: { at: 'read' },
+    'wien-necessary': { at: 'verdict', hypothesis: 'wien' },
+    'same-session': { at: 'verdict', hypothesis: 'planck' },
+  },
+  ch04: {
+    'fifth-line': { at: 'verdict', hypothesis: 'bohr' },
+  },
 };
 
+const readChapter = (id) =>
+  JSON.parse(readFileSync(new URL(`../../../data/chapters/${id}.json`, import.meta.url), 'utf8'));
+
+const CHAPTERS = new Map(Object.keys(STEP_CHAPTERS).map((id) => [id, readChapter(id)]));
+
 export async function stripSteps(target) {
-  await target.route('**/data/chapters/ch01.json', async (route) => {
-    const chapter = structuredClone(CHAPTER);
-    delete chapter.steps;
-    for (const anecdote of chapter.anecdotes) {
-      if (!('step' in anecdote)) continue;
-      delete anecdote.step;
-      Object.assign(anecdote, ORIGINAL_MOMENTS[anecdote.id]);
-    }
-    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(chapter) });
-  });
+  for (const [id, moments] of Object.entries(STEP_CHAPTERS)) {
+    await target.route(`**/data/chapters/${id}.json`, async (route) => {
+      const chapter = structuredClone(CHAPTERS.get(id));
+      delete chapter.steps;
+      for (const anecdote of chapter.anecdotes) {
+        if (!('step' in anecdote)) continue;
+        delete anecdote.step;
+        Object.assign(anecdote, moments[anecdote.id]);
+      }
+      await route.fulfill({ contentType: 'application/json', body: JSON.stringify(chapter) });
+    });
+  }
 }
 
 export const test = base.extend({
