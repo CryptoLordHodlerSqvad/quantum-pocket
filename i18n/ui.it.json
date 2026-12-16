@@ -298,5 +298,5 @@
   "circuit.opControlled": "{gate} controllata, controllo qubit {control}, bersaglio qubit {target}",
   "circuit.opPhase": "fase controllata {phi} rad, controllo qubit {control}, bersaglio qubit {target}",
   "circuit.opMark": "cambio di segno dell'ingresso {param} sui qubit da {from} a {to}",
-  "circuit.opModexp": "moltiplica per {param} alla x, mod {modulus}, sui qubit da {from} a {to}"
+  "circuit.opModexp": "per {param} alla x, mod {modulus}, qubit da {from} a {to}"
 }
