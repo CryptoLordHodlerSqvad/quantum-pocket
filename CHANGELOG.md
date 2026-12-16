@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Changed
 
+- Chapter 2 replays its history in nine steps: Hertz's spark, Hallwachs's zinc plate, Lenard's brighter arc, Einstein's argument, the narrow ultraviolet band where Ladenburg's curve and Einstein's line both fit, the bench, and Millikan's wide range, where only the straight line holds (#519).
 - Chapter 4 replays its history in six steps: Balmer's fifth line, Bohr's argument against the spiralling electron, the bench, the helium lines, Fowler's objection and the moving nucleus (#515).
 - The verdict names the hypothesis it judges ("Hypothesis by Max Planck, 1900") above its stamp, and your prediction sits apart under it, so a wrong prediction beside a stamp that holds no longer reads as a contradiction (#502).
 - The browser bar above the page takes the colour of the screen: paper, dark blue bench or dark plate, in light and dark theme (#503).

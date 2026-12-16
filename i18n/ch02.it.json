@@ -1,9 +1,9 @@
 {
   "ch02.title": "Chicago, 1916: la luce che strappa elettroni",
   "ch02.intro": {
-    "explorer": "Nel 1887 Hertz si accorge che la luce *ultravioletta* aiuta le scintille a saltare. Poi si scopre che la luce strappa *elettroni* ai metalli. Einstein, nel 1905, fa una previsione precisa. A Chicago Millikan la mette alla prova.",
-    "enthusiast": "Hertz nel 1887 vede che la luce *ultravioletta* allunga le scintille: il vetro ferma l'effetto, il *quarzo* no. Lenard nel 1902 trova che la velocità degli *elettroni* strappati non dipende da quanta luce arriva. Einstein nel 1905 prevede di più: l'energia degli elettroni cresce in linea retta con la *frequenza* della luce, con la stessa pendenza per ogni metallo. A Chicago Millikan lo mette alla prova.",
-    "researcher": "Hertz (1887) descrive senza teoria l'effetto dell'*ultravioletto* sulla scintilla; Lenard (1902) misura una velocità massima degli *elettroni* indipendente dall'intensità, ma non ne trova la legge con la *frequenza*. Einstein (1905) prevede che il *potenziale d'arresto* sia lineare nella frequenza, con una pendenza che non dipende dalla sostanza, e che l'intensità cambi solo il numero degli elettroni. Millikan, a Chicago, prepara superfici di sodio e litio rase nel *vuoto*, misura il *potenziale di contatto* e pubblica nel 1916."
+    "explorer": "Nel 1887 Hertz vede che la luce *ultravioletta* aiuta una scintilla a scoccare. Presto si scopre che la luce strappa *elettroni* ai metalli. Che cosa decide quanto veloci escono? Aiuta chi ci lavorò, un esperimento dopo l'altro.",
+    "enthusiast": "Nel 1887 Hertz vede che la luce *ultravioletta* allunga le scintille. In pochi anni si sa che la luce strappa *elettroni* ai metalli. Che cosa fissa la loro velocità: quanta luce arriva, il suo colore, il metallo? Per anni gli esperimenti non sanno dirlo. Aiuta chi li fece, in ordine, sapendo solo ciò che sapevano.",
+    "researcher": "Dalla scintilla di Hertz (1887) al tubo a vuoto di Millikan (1916): che cosa fissa l'energia degli *elettroni* che la luce libera da un metallo? L'intensità, la *frequenza*, il metallo, o qualcosa di immagazzinato nell'atomo? Segui gli esperimenti in ordine, compresi gli anni in cui i dati non potevano decidere."
   },
   "ch02.problem": "Luce rossa fortissima sul litio: ne escono elettroni?",
   "ch02.known.ch01": {
@@ -15,9 +15,9 @@
   "ch02.instrument.lithium": "Cilindro di litio raso nel vuoto",
   "ch02.instrument.collector": "Collettore ed elettrometro",
   "ch02.hypothesis.wave": {
-    "explorer": "Onda: la luce porta energia distribuita ovunque. Più luce, più energia agli elettroni; con luce debole bisogna aspettare che l'energia si accumuli.",
-    "enthusiast": "Per la teoria di Maxwell l'energia della luce è distribuita sul fronte d'onda. Una luce più intensa dovrebbe dare *elettroni* più veloci, e una luce debole dovrebbe farli uscire solo dopo un tempo di carica, qualunque sia il colore.",
-    "researcher": "Con l'energia distribuita in modo continuo sul fronte d'onda, un atomo raccoglie solo la luce che cade sulla sua piccola sezione. Millikan nel 1916 stima il tempo di carica per una candela campione a qualche metro: ore, prima di accumulare l'energia di un *elettrone*. L'energia dipenderebbe dall'intensità, non dalla *frequenza*."
+    "explorer": "Onda: l'energia della luce è distribuita ovunque. Un atomo deve raccoglierne abbastanza prima che un elettrone possa uscire, quindi con luce debole bisogna aspettare.",
+    "enthusiast": "Per la teoria di Maxwell l'energia della luce è distribuita sul fronte d'onda, e un atomo raccoglie solo quella che gli cade sopra. Se l'*elettrone* dovesse prendere la sua energia dalla luce, una luce debole lo libererebbe solo dopo un tempo di carica, qualunque sia il colore.",
+    "researcher": "Con l'energia distribuita in modo continuo sul fronte d'onda, un atomo raccoglie solo la luce che cade sulla sua piccola sezione; se l'energia dell'*elettrone* venisse dalla luce, una sorgente debole richiederebbe un tempo di carica. Nessuno pubblicò questo ritardo come ipotesi a sé: segue dalla teoria ondulatoria, e nel 1902 Lenard l'aveva già messa da parte per un innesco. Nel 1916 Millikan calcola quanto durerebbe l'attesa."
   },
   "ch02.hypothesis.einstein": {
     "explorer": "Einstein: la luce arriva in *quanti*, ognuno con energia che dipende dal colore. Se un quanto non basta a liberare l'elettrone, non esce niente, per quanta luce arrivi.",
@@ -99,7 +99,7 @@
   },
   "ch02.challenge.threshold": "Trova il colore sotto cui il litio non dà elettroni.",
   "ch02.challenge.slope": "Cambia metallo e confronta la pendenza della retta.",
-  "ch02.then.wave": "Nel 1916 la teoria ondulatoria prevedeva un tempo di carica.",
+  "ch02.then.wave": "Nel 1916 la teoria ondulatoria, alla lettera, implicava un tempo di carica.",
   "ch02.then.einstein": "Nel 1916 l'equazione di Einstein dava una retta per ogni metallo.",
   "ch02.wonder": {
     "explorer": "La luce rossa, per quanto forte, non stacca nemmeno un elettrone. Una luce viola debolissima li stacca subito, pochi e a caso. Conta il colore, non la quantità di luce.",
@@ -112,9 +112,9 @@
     "researcher": "Nessun tempo di carica: sotto *soglia* la corrente resta zero, sopra soglia il primo *elettrone* può arrivare al primo istante. L'intensità decide il ritmo, la *frequenza* l'energia."
   },
   "ch02.depthSample": {
-    "explorer": "La luce rossa, anche fortissima, non stacca elettroni dal litio; quella viola sì.",
-    "enthusiast": "L'energia massima degli elettroni strappati dalla luce cresce in linea retta con la frequenza, non con l'intensità.",
-    "researcher": "Il potenziale d'arresto è lineare nella frequenza, con pendenza h/e indipendente dal metallo."
+    "explorer": "La luce cade su un metallo e ne strappa elettroni. Che cosa decide quanto veloci volano?",
+    "enthusiast": "L'energia degli elettroni liberati dalla luce segue la sua intensità o il suo colore?",
+    "researcher": "Che cosa fissa il potenziale d'arresto dei fotoelettroni: intensità, frequenza o metallo?"
   },
   "ch02.explore.explain": {
     "explorer": "Cambia il colore della luce: sotto la *soglia* non esce niente, sopra gli elettroni escono con un'energia che cresce andando verso il viola e oltre. Prova anche un altro metallo.",
@@ -201,5 +201,128 @@
   "ch02.card.symbol.gas": "costante dei gas sul numero di molecole per mole",
   "ch02.card.symbol.beta": "costante della legge di Wien; (R/N)β oggi è h",
   "ch02.card.symbol.frequency": "frequenza della luce",
-  "ch02.card.symbol.work": "lavoro che un elettrone spende per uscire dal metallo"
+  "ch02.card.symbol.work": "lavoro che un elettrone spende per uscire dal metallo",
+  "ch02.step.count": "Passo {n} di {total}",
+  "ch02.step.bet.yes": "Sì, sulla curva",
+  "ch02.step.bet.no": "No, fuori",
+  "ch02.step.bet.unknown": "Non lo so",
+  "ch02.step.bet.right": "Te lo aspettavi.",
+  "ch02.step.bet.wrong": "Ti aspettavi il contrario.",
+  "ch02.step.bet.watched": "Hai scelto di guardare e basta.",
+  "ch02.step.curve.classical": "Energia che cresce con la luce (ricostruzione)",
+  "ch02.step.curve.ladenburg": "Velocità proporzionale alla frequenza, curva migliore",
+  "ch02.step.curve.einstein": "Retta di Einstein",
+  "ch02.step.today": "Come lo vediamo oggi",
+  "ch02.step.series": "Punti di {person}",
+  "ch02.step.axisIntensity": "Intensità della luce, volte la più debole",
+  "ch02.step.hertz.place": "Karlsruhe, 1887",
+  "ch02.step.hertz.task": {
+    "explorer": "Hertz fa scintille per studiare le onde elettriche. Una piccola seconda scintilla, B, si accorcia quando la chiude in una scatola. Aiutalo a trovare quale parete è colpevole, e che cosa blocca l'effetto.",
+    "enthusiast": "Hertz, a caccia di onde elettriche, vede che una piccola seconda scintilla, B, si accorcia dentro una scatola buia. Toglie le pareti una alla volta, poi mette lastre di vetro, mica, *quarzo* e acqua tra la scintilla principale, A, e la scintilla B.",
+    "researcher": "Hertz, studiando le oscillazioni elettriche, trova la scintilla secondaria B accorciata quando è racchiusa. Toglie le pareti della custodia una per una, poi interpone lastre tra la scintilla primaria A e la scintilla B, per trovare la causa."
+  },
+  "ch02.step.hertz.argument": {
+    "explorer": "Conta solo la parete rivolta verso la scintilla A. Il vetro ferma l'effetto, *quarzo* e acqua no, una rete di metallo non cambia nulla. È luce di A che l'occhio non vede: *ultravioletto*.",
+    "enthusiast": "Solo la parete rivolta verso A accorcia B. Vetro, mica e paraffina bloccano l'effetto; *quarzo* e acqua no; una rete metallica a maglie larghe non fa nulla, quindi non è uno schermo elettrico. Quanto la luce sembra brillante non conta affatto. È l'*ultravioletto* della scintilla A ad aiutare B. Hertz riporta i fatti senza una teoria.",
+    "researcher": "Agisce solo il lato rivolto verso A. Vetro, mica e paraffina assorbono; *quarzo* e acqua trasmettono; una rete metallica a maglie larghe non ha effetto, il che esclude uno schermo elettrostatico. La luminosità visibile non è affatto una misura. L'azione si rifrange e si riflette come la luce e si assorbe come l'*ultravioletto*: Hertz la riporta senza tentare una teoria."
+  },
+  "ch02.step.hallwachs.place": "Lipsia, dicembre 1887",
+  "ch02.step.hallwachs.task": {
+    "explorer": "Hallwachs fissa una lastra di zinco pulita a due foglie d'oro, che si aprono finché la lastra è carica. La carica negativa, poi positiva, e la illumina con una lampada ad arco.",
+    "enthusiast": "Hallwachs monta una lastra di zinco pulita su un elettroscopio: due foglie d'oro che restano aperte finché la lastra è carica. La carica negativa, poi positiva, e la illumina con una lampada ad arco. Poi mette lastre nel fascio.",
+    "researcher": "Hallwachs collega una lastra di zinco appena pulita a un elettroscopio a foglie d'oro e la illumina con una lampada ad arco. Confronta una carica negativa con una positiva, e mette lastre nel fascio."
+  },
+  "ch02.step.hallwachs.argument": {
+    "explorer": "Negativa: le foglie si chiudono in pochi secondi. Positiva: quasi non si muovono. Il vetro nel fascio lo ferma, il *quarzo* no. Qualcosa di negativo lascia lo zinco illuminato.",
+    "enthusiast": "Negativa: il {lost} per cento dell'apertura sparisce in {fast} secondi. Positiva: circa il {leak} per cento in {slow} secondi. Vetro e mica fermano l'effetto, il *quarzo* lo lascia passare, e funziona fino a {metres} metri di distanza. Le due cariche si comportano in modo diverso, quindi non è una perdita dell'isolamento: elettricità negativa lascia la superficie illuminata.",
+    "researcher": "Carica negativa: il {lost} per cento della divergenza perso in {fast} s, tutta in circa {all} s. Carica positiva: circa il {leak} per cento in {slow} s, che Hallwachs attribuisce a un'altra causa. Vetro e mica assorbono, il *quarzo* trasmette; l'azione arriva a {metres} m. L'asimmetria esclude una perdita: particelle elettrizzate negativamente lasciano la superficie illuminata."
+  },
+  "ch02.step.lenard.place": "Kiel, 1902",
+  "ch02.step.lenard.task": {
+    "explorer": "Lenard sa che la luce strappa *elettroni* al metallo. Più luce porta più energia, quindi si aspetta elettroni più veloci. Rendi la lampada {factor} volte più forte e guarda quanti *volt* servono a fermare i più veloci.",
+    "enthusiast": "Lenard illumina un metallo nel *vuoto* e misura gli *elettroni* più veloci con i *volt* che servono a fermarli: un volt ferma un elettrone da un *elettronvolt*. Più luce porta più energia, quindi si aspetta elettroni più veloci. Rende l'arco fino a {factor} volte più forte.",
+    "researcher": "Lenard misura il potenziale ritardante che ferma i fotoelettroni più veloci, nel *vuoto*, mentre l'intensità dell'arco cambia di un fattore circa {factor}. Si aspetta che l'energia presa dalla luce cresca con l'intensità. Il metallo, la riga e la curva disegnata sono una ricostruzione."
+  },
+  "ch02.step.lenard.ask": "L'energia seguirà la curva?",
+  "ch02.step.lenard.holds": "L'energia cresce con la luce, come previsto.",
+  "ch02.step.lenard.fails": {
+    "explorer": "{factor} volte più luce, e gli elettroni non sono più veloci: sono solo di più. Lenard pensa che la luce faccia solo da grilletto, e che l'energia fosse già nell'atomo.",
+    "enthusiast": "Con {factor} volte più luce la tensione d'arresto cambia meno del {change} per cento; cresce solo il numero di *elettroni*. Lenard conclude che la luce fa solo da innesco: l'energia viene da moti già presenti negli atomi.",
+    "researcher": "Su un fattore {factor} di intensità il potenziale d'arresto cambia meno del {change} per cento, mentre la corrente cresce con la luce. Lenard conclude che la luce innesca soltanto l'emissione, e che l'energia viene da moti già presenti nell'atomo. Luci diverse danno velocità diverse, ma non trova una legge."
+  },
+  "ch02.step.einstein.place": "Berna, 1905",
+  "ch02.step.einstein.task": {
+    "explorer": "Einstein, impiegato all'ufficio brevetti, legge i risultati di Lenard. Prova un'idea audace sulla luce. Segui il suo ragionamento.",
+    "enthusiast": "Einstein, esaminatore all'ufficio brevetti di Berna, legge i risultati di Lenard accanto alla legge della radiazione di Planck, e propone un'idea sulla luce che pochi accetteranno.",
+    "researcher": "Einstein sostiene, dalla statistica della radiazione, che la luce si comporta per certi aspetti come fatta di *quanti* di energia indipendenti, e applica l'idea ai dati fotoelettrici di Lenard."
+  },
+  "ch02.step.einstein.argument": {
+    "explorer": "La luce arriva in *quanti*, e ciascuno dà tutta la sua energia a un *elettrone*. L'energia cresce con la *frequenza*. Quindi gli elettroni più veloci dovrebbero stare su una retta, con la stessa pendenza per ogni metallo.",
+    "enthusiast": "Ogni *quanto* di luce ha un'energia proporzionale alla *frequenza* e la cede tutta a un *elettrone*, che spende un lavoro fisso per uscire dal metallo. Previsione: la tensione d'arresto cresce in linea retta con la frequenza, con la stessa pendenza per ogni metallo. La sua stima, circa {estimate} volt per l'ultravioletto, concorda con Lenard entro un fattore dieci. Quasi nessuno gli crede.",
+    "researcher": "Un quanto di luce è assorbito per intero da un *elettrone*, che spende un *lavoro di estrazione* caratteristico del solido. Quindi il potenziale d'arresto è lineare nella *frequenza*, con pendenza indipendente dalla sostanza; l'intensità cambia solo il numero di elettroni. La sua stima, circa {estimate} V, concorda con Lenard entro un ordine di grandezza. Non c'è ancora un esperimento che metta alla prova la retta."
+  },
+  "ch02.step.ladenburg.place": "Germania, 1907",
+  "ch02.step.ladenburg.task": {
+    "explorer": "Ladenburg illumina un metallo con cinque colori ultravioletti vicini. La sua regola: la velocità degli elettroni cresce al passo con la *frequenza*. La curva è la migliore che la regola permette; ogni barra mostra quanto può sbagliare una lettura.",
+    "enthusiast": "Ladenburg mette alla prova la *frequenza* della luce con cinque righe ultraviolette tra {from} e {to} *nanometri*. La sua regola: la velocità degli *elettroni* più veloci, non la loro energia, è proporzionale alla frequenza. La curva è la migliore di quella forma; ogni barra mostra l'incertezza di una lettura.",
+    "researcher": "Ladenburg misura potenziali d'arresto tra {from} e {to} *nanometri* e trova la velocità proporzionale alla *frequenza*: la radice quadrata della tensione lineare nella frequenza. La curva è l'adattamento ai minimi quadrati di quella forma. Le barre valgono una *deviazione standard*; un punto concorda se sta entro due. Lunghezze d'onda, metallo ed errori sono una ricostruzione."
+  },
+  "ch02.step.ladenburg.ask": "I punti resteranno sulla curva, entro le loro barre?",
+  "ch02.step.ladenburg.holds": {
+    "explorer": "Ogni punto sta sulla curva di Ladenburg. La sua regola sembra funzionare.",
+    "enthusiast": "I punti stanno sulla curva, entro la loro incertezza. Ladenburg pubblica: la velocità degli elettroni è proporzionale alla frequenza.",
+    "researcher": "Tutti i punti cadono entro due *deviazioni standard* dall'adattamento: su questa banda stretta i dati concordano con una velocità proporzionale alla frequenza."
+  },
+  "ch02.step.ladenburg.fails": "I punti escono dalla curva di Ladenburg.",
+  "ch02.step.ioffe.place": "Gli stessi punti, 1907",
+  "ch02.step.ioffe.task": {
+    "explorer": "Ioffe prende i punti di Ladenburg e ci disegna sopra, invece, la retta di Einstein.",
+    "enthusiast": "Ioffe prende gli stessi punti e ci stende sopra la retta di Einstein, con la pendenza data dalla costante di Planck.",
+    "researcher": "Ioffe riadatta i dati di Ladenburg con la relazione di Einstein: una retta la cui pendenza è fissata dalla costante di Planck."
+  },
+  "ch02.step.ioffe.ask": "Gli stessi punti resteranno anche sulla retta di Einstein?",
+  "ch02.step.ioffe.holds": {
+    "explorer": "Stanno anche sulla retta. Due regole diverse, un solo gruppo di punti: questi dati non sanno scegliere.",
+    "enthusiast": "I punti stanno sulla retta di Einstein bene quanto sulla curva di Ladenburg. Su una banda così stretta una curva e una retta si somigliano: i dati non possono decidere.",
+    "researcher": "Entrambe le forme passano entro gli errori. Su un intervallo di *frequenza* così corto, senza misurare il *potenziale di contatto*, si adatta quasi ogni curva regolare. Altri gruppi trovano pendenze diverse da metallo a metallo. La questione resta aperta."
+  },
+  "ch02.step.ioffe.fails": "I punti escono dalla retta di Einstein.",
+  "ch02.step.bench.place": "Chicago, 1916",
+  "ch02.step.bench.task": {
+    "explorer": "Millikan costruisce un tubo dove un coltello rade il metallo nel *vuoto*. Prima domanda: una luce rossa fortissima libera *elettroni* dal litio?",
+    "enthusiast": "Millikan cerca da anni una prova decisiva. Nel suo tubo un coltello mosso da fuori rade il litio nel *vuoto*, e lui misura il *potenziale di contatto* sulla stessa superficie. Prima luce rossa alla massima intensità, poi un violetto debole.",
+    "researcher": "La sua «officina meccanica nel vuoto», come la chiama Millikan: sodio, potassio e litio su una ruota, rasati nel *vuoto* da un coltello mosso da fuori, con il *potenziale di contatto* misurato sulla stessa superficie. Sul litio: una riga rossa alla massima intensità, una verde, un violetto debole."
+  },
+  "ch02.step.bench.go": "Al banco",
+  "ch02.step.millikan.place": "Chicago, 1916",
+  "ch02.step.millikan.task": {
+    "explorer": "Ora Millikan usa sei righe della sua lampada a mercurio, dal blu fino in fondo all'*ultravioletto*: un intervallo ampio. La curva è la migliore che la regola di Ladenburg permette.",
+    "enthusiast": "Millikan allarga la prova: sei righe del mercurio sul litio, da {from} a {to} *nanometri*, molto più della banda degli anni prima. La curva è la migliore della forma di Ladenburg per questi punti; ora le barre sono più piccole.",
+    "researcher": "Righe da {from} a {to} *nanometri* su litio appena rasato, potenziale di contatto misurato, con errori ben sotto quelli degli anni precedenti. La curva è il miglior adattamento della forma di Ladenburg; le barre valgono una *deviazione standard*."
+  },
+  "ch02.step.millikan.ask": "I punti resteranno sulla curva, entro le loro barre?",
+  "ch02.step.millikan.holds": "I punti restano sulla curva di Ladenburg.",
+  "ch02.step.millikan.fails": {
+    "explorer": "Su un intervallo ampio i punti escono dalla curva: la regola di Ladenburg non regge.",
+    "enthusiast": "Su un intervallo ampio la curva si piega dove i punti non lo fanno, e parecchi la mancano di più delle loro barre. Una velocità proporzionale alla frequenza è esclusa.",
+    "researcher": "Il miglior adattamento della forma di Ladenburg manca parecchi punti di più di due *deviazioni standard*: su una banda ampia la legge delle velocità cade."
+  },
+  "ch02.step.line.place": "Chicago, 1916",
+  "ch02.step.line.task": {
+    "explorer": "Millikan stende la retta di Einstein sugli stessi punti. La sua pendenza viene solo dalla *costante di Planck*.",
+    "enthusiast": "Millikan stende la retta di Einstein sugli stessi punti: la pendenza è fissata dalla *costante di Planck*, la stessa per ogni metallo.",
+    "researcher": "La relazione di Einstein sugli stessi punti: pendenza fissata a h/e, intercetta data dal *lavoro di estrazione* del litio."
+  },
+  "ch02.step.line.ask": "I punti resteranno sulla retta di Einstein?",
+  "ch02.step.line.holds": {
+    "explorer": "Ogni punto sta sulla retta. Millikan conferma l'equazione, eppure giudica insostenibile l'idea dei *quanti* di luce.",
+    "enthusiast": "Ogni punto sta sulla retta. Dalla pendenza Millikan ricava la costante di Planck a circa il {precision} per cento. Scrive che l'equazione è esatta, ma che la teoria dei *quanti* di luce dietro di essa gli sembra del tutto insostenibile.",
+    "researcher": "La retta passa per ogni punto; la pendenza dà la costante di Planck a circa il {precision} per cento. Millikan: l'equazione prevede esattamente ogni risultato, mentre la teoria semicorpuscolare è del tutto insostenibile, perché non spiega l'interferenza."
+  },
+  "ch02.step.line.fails": "I punti escono dalla retta di Einstein.",
+  "ch02.step.line.today": {
+    "explorer": "Oggi la luce si descrive con i *fotoni*: ciascuno cede tutta la sua energia a un elettrone, come diceva Einstein. Il Nobel 1921 di Einstein cita questa legge.",
+    "enthusiast": "Nel 1923 Compton vede quanti di luce rimbalzare sugli elettroni, e il *fotone* viene accettato. Nella lezione Nobel del 1924 Millikan dice che il risultato arrivò contro le sue stesse aspettative. Il Nobel di Einstein cita questa legge.",
+    "researcher": "La diffusione Compton (1923) rese credibile il quanto; il nome *fotone* è del 1926. Nel 1924 Millikan disse che il suo risultato era arrivato contro le sue stesse aspettative, con la prima prova diretta nel 1914. Il Nobel 1921 a Einstein cita la legge dell'effetto fotoelettrico."
+  }
 }
