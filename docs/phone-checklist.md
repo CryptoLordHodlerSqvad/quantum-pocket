@@ -66,6 +66,46 @@ the main action is on screen and not covered and that the page does not scroll s
 Not run this time (moved to #61): 200 % text on chapters 7-11, researcher depth in English with the skipped story, WebKit at 390
 and 375 px, light and dark in both languages per width, the start-time table with the fonts in (the 12/12/2026 table stands until #61 repeats it).
 
+## Phone run, the rest (16/12/2026, dev c333903, #61)
+
+The combinations #379 left out, on a game that since gained schematics in every chapter, definitions on tap,
+formulas by depth, formula cards, historical values and new first screens. Touch only, every chapter end to end,
+each bench seen in the schematic and in the 3D view. Same setup as #379 (Playwright 1.65.1 in podman, 3 CPUs,
+4 GB, software GL); text at 200 % is the root font size at 200 %.
+
+| Environment | Descriptor | Depth, language | Chapters | Result |
+|---|---|---|---|---|
+| iPhone, WebKit | `iPhone 13`, 390×844 | explorer, Italian | 1-11 and end screen | no fault |
+| Small iPhone, WebKit, text 200 % | `iPhone SE`, 320×568 | explorer, Italian | 1-11 and end screen | #476, #477 |
+| iPhone SE 2/3, WebKit, text 200 % | 375×667 | explorer, Italian | 1-11 and end screen | no fault |
+| Low-end Android, story skipped | `Moto G4`, 360×640, CPU 6x | researcher, English | 1-11 and end screen | no fault |
+| Low-end Android, text 200 % | `Moto G4`, 360×640, CPU 6x | explorer, Italian | 7-11 and end screen | no fault |
+
+At every stage (979 in all): no sideways scroll, no target under 44 px but inline terms, the main action in view
+and not covered, no console error. At researcher depth every hypothesis card shows its formula, every schematic
+its source line, the verdict charts of chapters 6, 7 and 10 their historical mark, and a definition opens on tap
+in every chapter. Faults: at 320 px with text at 200 % the view switch breaks "Schema" mid-word (#476) and the
+notebook count "10 di 10" is cut at the edge (#477); both fit at 375 px. The chapter 8 source line spelled
+Schrödinger without its umlaut (fixed here). The matrix walk now also checks targets of 44 px at verdict,
+Explore and How it went.
+
+Start time on Pages, median of 6, Chromium Pixel 7 (3D ready not measured this time):
+
+| Profile | Cache | Useful content | Fonts in | Transferred | 12/12/2026 |
+|---|---|---|---|---|---|
+| Pixel 7 | empty | 2.0 s | 2.2 s | 1,084 kB | 2.5 s, 554 kB |
+| Pixel 7 | full | 1.0 s | 1.1 s | 0 | 1.8 s |
+| Slow phone | empty | 9.9 s | 11.0 s | 1,015 kB | 11.8 s, 554 kB |
+| Slow phone | full | 1.3 s | 1.4 s | 0 | 3.6 s |
+
+The full cache is now under the 3 s threshold on the slow phone; the empty cache stays slow (#275), with twice the
+bytes of 12/12 and 248 modules preloaded.
+
+What emulation cannot tell: the real GPU (every 3D frame here is software), thermal throttling over minutes of
+Nature, memory pressure and the tab killed in the background, the browser chrome and the real safe area, Safari
+audio and the silent switch, and system font scaling (iOS Dynamic Type, Android font size) as the phone applies
+it rather than a root font size. Those stay on the list below.
+
 ## On a real phone (ten minutes, before v1.0)
 
 One iPhone (Safari) and one Android of 3-4 years (Chrome), Pages build, Italian, explorer:
@@ -76,7 +116,7 @@ One iPhone (Safari) and one Android of 3-4 years (Chrome), Pages build, Italian,
 4. With the ringer off (iPhone silent switch) and on: the sound follows the system.
 5. Switch app for a minute and come back: same stage, the 3D redraws.
 6. Lock the screen during Nature and unlock: same stage, no error.
-7. Set system text to the largest size: the home, a bench and the notebook stay readable, nothing cut, the main button reachable with the thumb.
+7. Set system text to the largest size: the home, a bench in both views and the notebook of chapter 5 (ten pages) stay readable, nothing cut, the main button reachable with the thumb.
 8. Chapter 5 bench in Schema and 3D: both readable at arm's length.
 9. Open the notebook and read a page; close it with the button.
 10. On the iPhone, the main button stays above the home bar; on Android, Back returns to the home.
