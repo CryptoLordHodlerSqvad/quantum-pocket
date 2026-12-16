@@ -217,7 +217,7 @@
   "ch02.step.axisIntensity": "Light intensity, times the faintest",
   "ch02.step.hertz.place": "Karlsruhe, 1887",
   "ch02.step.hertz.task": {
-    "explorer": "Hertz makes sparks to study electric waves. A small second spark, B, gets shorter when he shuts it in a box. Help him find which wall is to blame, and what blocks the effect.",
+    "explorer": "Hertz makes sparks to study electric waves. A small second spark, B, gets shorter when he shuts it in a box. Follow how he finds which wall is to blame, and what blocks the effect.",
     "enthusiast": "Hertz, chasing electric waves, sees that a small second spark, B, gets shorter inside a dark box. He removes the walls one at a time, then puts plates of glass, mica, *quartz* and water between the main spark, A, and spark B.",
     "researcher": "Hertz, studying electric oscillations, finds the secondary spark B shortened when it is enclosed. He removes the walls of the case one by one, then puts plates between the primary spark A and spark B, to locate the cause."
   },

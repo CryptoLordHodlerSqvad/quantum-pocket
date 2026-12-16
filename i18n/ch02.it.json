@@ -217,7 +217,7 @@
   "ch02.step.axisIntensity": "Intensità della luce, volte la più debole",
   "ch02.step.hertz.place": "Karlsruhe, 1887",
   "ch02.step.hertz.task": {
-    "explorer": "Hertz fa scintille per studiare le onde elettriche. Una piccola seconda scintilla, B, si accorcia quando la chiude in una scatola. Aiutalo a trovare quale parete è colpevole, e che cosa blocca l'effetto.",
+    "explorer": "Hertz fa scintille per studiare le onde elettriche. Una piccola seconda scintilla, B, si accorcia quando la chiude in una scatola. Segui come trova quale parete è colpevole, e che cosa blocca l'effetto.",
     "enthusiast": "Hertz, a caccia di onde elettriche, vede che una piccola seconda scintilla, B, si accorcia dentro una scatola buia. Toglie le pareti una alla volta, poi mette lastre di vetro, mica, *quarzo* e acqua tra la scintilla principale, A, e la scintilla B.",
     "researcher": "Hertz, studiando le oscillazioni elettriche, trova la scintilla secondaria B accorciata quando è racchiusa. Toglie le pareti della custodia una per una, poi interpone lastre tra la scintilla primaria A e la scintilla B, per trovare la causa."
   },
