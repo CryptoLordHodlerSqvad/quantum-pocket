@@ -95,7 +95,7 @@
     "researcher": "Stern ricorda, a Zurigo nel 1961: con l'esito dell'esperimento non capiva niente; per spiegarlo servivano non solo la nuova teoria dei quanti ma anche l'*elettrone* magnetico. Le due tracce del 1922 avevano ragione per una ragione che nel 1922 non c'era."
   },
   "ch05.history.article": {
-    "explorer": "Nel marzo del 1922 Gerlach e Stern mandano l'articolo: due tracce separate, nessun atomo in mezzo.",
+    "explorer": "Nel febbraio del 1922 Gerlach e Stern mandano l'articolo: due tracce separate, nessun atomo in mezzo.",
     "enthusiast": "Nel marzo del 1922 la Zeitschrift für Physik riceve l'articolo: dopo {hours} ore di *fascio*, sulla lastra ci sono due tracce distinte e nessun atomo indeflesso. Per i due autori è la prova diretta della *quantizzazione spaziale*.",
     "researcher": "La Zeitschrift für Physik lo riceve il primo marzo 1922. Dopo {hours} ore di esposizione il deposito ha due tracce che si aprono e si richiudono come labbra; al centro nessun atomo non deviato. Gli atomi attratti verso la lama deviano un po' più degli altri, perché passano dove il campo cambia di più. Gli autori: prova sperimentale diretta della *quantizzazione spaziale*."
   },
@@ -152,7 +152,7 @@
   "ch05.epilogue": {
     "explorer": "Nel 1925 Pauli dà all'elettrone un quarto numero, con due valori. Uhlenbeck e Goudsmit lo leggono come un momento angolare dell'elettrone, oggi chiamato spin. Solo nel 1927 qualcuno lo collega alle due tracce d'argento.",
     "enthusiast": "Nel 1925 Pauli propone un quarto *numero quantico*, con due soli valori, e il *principio di esclusione*: due *elettroni* non possono stare nello stesso stato. Lo stesso anno Uhlenbeck e Goudsmit dicono che quel numero è un *momento angolare* dell'elettrone stesso: lo *spin*. Solo nel 1927 qualcuno scrive che le due tracce d'argento vengono da lì.",
-    "researcher": "Epilogo, oggi. Nel 1925 Pauli introduce un quarto *numero quantico* a due valori e il *principio di esclusione*. Pochi mesi dopo Uhlenbeck e Goudsmit lo interpretano come un *momento angolare* proprio dell'*elettrone*, metà dell'unità di Bohr: lo *spin*. Non è una pallina che ruota, e loro lo sapevano: la superficie supererebbe la velocità della luce. Nel 1927 Fraser collega lo spin alle due tracce dell'argento, che nel 1922 si leggevano come orbite: nel 1922 provavano la *quantizzazione spaziale*."
+    "researcher": "Epilogo, oggi. Nel 1925 Pauli introduce un quarto *numero quantico* a due valori e il *principio di esclusione*. Pochi mesi dopo Uhlenbeck e Goudsmit lo interpretano come un *momento angolare* proprio dell'*elettrone*, metà dell'unità di Bohr: lo *spin*. Non è una pallina che ruota: la sua superficie dovrebbe superare la velocità della luce. Nel 1927 Fraser collega lo spin alle due tracce dell'argento, che nel 1922 si leggevano come orbite: nel 1922 provavano la *quantizzazione spaziale*."
   },
   "ch05.explore.explain": {
     "explorer": "Oggi: metti due magneti uno dopo l'altro. Tieni solo gli atomi andati su, poi gira il secondo magnete e guarda dove vanno.",

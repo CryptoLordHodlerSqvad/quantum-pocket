@@ -57,7 +57,7 @@
   "ch08.hint.ring": {
     "explorer": "Look at the points: they are not on a circle. Some are close to the nucleus, many farther out. No fixed orbit.",
     "enthusiast": "The points do not all fall at the same distance: they are scattered, dense near the *nucleus* and sparser and sparser outside. More than half fall beyond the *Bohr radius*. A fixed *orbit* would put them all on a circle.",
-    "researcher": "The distribution of distances is not a single peak: it is broad, with its maximum right at the *Bohr radius* but with much *probability* beyond. A circular *orbit* would give every measurement at the same radius, which the points refute."
+    "researcher": "The distribution of distances is not a sharp line at one radius: it is broad, with its maximum right at the *Bohr radius* but with much *probability* beyond. A circular *orbit* would give every measurement at the same radius, which the points refute."
   },
   "ch08.hint.charge": {
     "explorer": "Look at how they arrive: one whole point at a time, never a bit of mist. The mist shows only when the points are many.",
@@ -157,7 +157,7 @@
   "ch08.nextQuestion": "What are the negative energies of a relativistic equation?",
   "ch08.openProblem": {
     "explorer": "Schrödinger's equation ignores *relativity*. Schrödinger knows it: the relativistic version he tries gives wrong results. Another equation is needed.",
-    "enthusiast": "The 1926 equation is not relativistic, and Schrödinger says so from the first page. The relativistic problem, he writes, gives half *quantum numbers* where there should be none, and he postpones the full version. In 1928 Dirac writes a relativistic equation for the *electron*, and negative energies come out of it too.",
+    "enthusiast": "The 1926 equation is not relativistic, and Schrödinger says so from the first page. The relativistic problem, he writes, gives half *quantum numbers* where there should be none, and he postpones the full version. In 1928 Dirac writes a relativistic equation for the *electron*, and it also admits states of negative energy that nobody can explain.",
     "researcher": "Schrödinger treats the non-relativistic, unperturbed atom. Done with the same rule, the relativistic Kepler problem leads, he writes, strangely to half-integer partial quanta; in the fourth part he sets aside the relativistic and magnetic formulation, still imperfect. In 1928 Dirac finds a relativistic equation for the *electron* that gives the *fine structure*, but also admits states of negative energy: what they are remains open."
   },
   "ch08.explore.explain": {

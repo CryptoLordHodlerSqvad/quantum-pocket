@@ -13,7 +13,7 @@
   "ch03.instrument.platinum": "Lastra spessa di platino",
   "ch03.instrument.electroscope": "Elettroscopio",
   "ch03.hint.platinum": {
-    "explorer": "Qualche alfa torna, ma non sai da quanto in profondità né a che velocità. Serve una lamina sottile.",
+    "explorer": "In una lastra spessa le alfa rallentano e possono essere deviate molte volte: il conteggio non si confronterebbe con nessuna teoria. Serve una lamina sottile.",
     "enthusiast": "In una lastra spessa le alfa rallentano e possono deviare più volte: non sai da che profondità tornano. La teoria vuole una lamina così sottile che una grande deviazione avvenga una volta sola.",
     "researcher": "Con una lastra spessa la velocità cala lungo il cammino e la *probabilità* di un secondo urto grande non è più trascurabile: il conteggio non si confronta con una teoria dell'urto singolo. Serve una lamina sottile, di spessore noto."
   },
@@ -230,7 +230,7 @@
   "ch03.formula.rutherford": "y uguale n t b al quadrato Q, per cosecante alla quarta di phi mezzi, su sedici r al quadrato",
   "ch03.card.idea": {
     "explorer": "Quasi tutta la massa di un atomo sta in un centro carico piccolissimo: le particelle alfa passano quasi tutte dritte, e poche tornano indietro a grandi angoli.",
-    "enthusiast": "Rutherford, 1911: una particella alfa è deviata da un solo nucleo carico piccolissimo, non da tante piccole spinte. I lampi sullo schermo calano come uno sulla quarta potenza del seno di metà angolo. Geiger e Marsden lo mettono alla prova nel 1913.",
+    "enthusiast": "Rutherford, 1911: una particella alfa è deviata da una sola carica centrale piccolissima, non da tante piccole spinte. I lampi sullo schermo calano come uno sulla quarta potenza del seno di metà angolo. Geiger e Marsden lo mettono alla prova nel 1913.",
     "researcher": "Diffusione singola da una carica centrale Ne: l'alfa segue un'iperbole, e le scintillazioni per unità di area vanno come la quarta potenza della cosecante di metà angolo, in proporzione allo spessore della lamina e al quadrato della carica centrale, attraverso b. Geiger e Marsden, nel 1913, contano le scintillazioni su un ampio intervallo di angoli e con lamine di metalli e spessori diversi, e trovano la legge."
   },
   "ch03.card.experiment": "Geiger e Marsden, scintillazioni da lamine d'oro e d'argento, Manchester",

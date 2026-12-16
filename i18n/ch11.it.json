@@ -2,7 +2,7 @@
   "ch11.title": "Orsay, 1986: un quanto alla volta",
   "ch11.intro": {
     "explorer": "Nel 1909 Taylor fotografa l'ombra di un ago con una luce debolissima: le *frange* restano. Ma una luce debole non prova che arrivi un *fotone* alla volta. Nel 1986, a Orsay, qualcuno ci riesce davvero.",
-    "enthusiast": "Nel 1909 J. J. Thomson pensa che con una luce debolissima le *frange* cambierebbero. Il giovane Taylor prova: luce di una fiamma attenuata, esposizioni di mesi, frange nitide come sempre. Ma la luce di una fiamma, anche attenuata, nei conteggi si comporta come un'onda classica. Nel 1986 Grangier, Roger e Aspect costruiscono una sorgente che dà davvero un *fotone* solo.",
+    "enthusiast": "Nel 1909 J. J. Thomson pensa che con una luce debolissima le *frange* cambierebbero. Il giovane Taylor prova: luce di una fiamma attenuata, esposizioni fino a tre mesi, frange nitide come sempre. Ma la luce di una fiamma, anche attenuata, nei conteggi si comporta come un'onda classica. Nel 1986 Grangier, Roger e Aspect costruiscono una sorgente che dà davvero un *fotone* solo.",
     "researcher": "Nel 1909 Taylor, presentato da J. J. Thomson, fotografa la diffrazione di un ago con luce attenuata da vetri affumicati: Thomson pensava che l'energia viaggiasse in unità indivisibili e che a intensità bassissima la diffrazione sarebbe cambiata. Non cambia. Per decenni questo e altri esperimenti vengono letti come interferenza di un *fotone* singolo, ma la luce termica attenuata ha le stesse statistiche di un'onda classica. Nel 1986 Grangier, Roger e Aspect, all'Institut d'Optique di Orsay, usano una *cascata atomica*: il primo fotone annuncia il secondo, e solo in quella finestra si conta. Poi mandano quei fotoni in un *interferometro*."
   },
   "ch11.problem": "Un *quanto* solo, mandato da solo, fa ancora interferenza?",
@@ -72,7 +72,7 @@
   "ch11.anecdote.fiveTimes": {
     "explorer": "Un'onda classica avrebbe fatto scattare insieme i due rivelatori almeno {expected} volte. Scattarono insieme {found} volte.",
     "enthusiast": "Dietro il *divisore di fascio*, un'onda classica divisa in due avrebbe dato almeno {expected} scatti in *coincidenza* in qualche ora di misura. Grangier, Roger e Aspect ne contano {found}: cinque volte meno del minimo classico.",
-    "researcher": "Con i loro conteggi la teoria classica imponeva almeno {expected} *coincidenze* fra i due lati del divisore nell'intera misura. Ne trovano {found}. Il rapporto α viene ben sotto uno, con una violazione del limite classico di più di tredici *deviazioni standard*. Il *fotone* non si divide sul divisore."
+    "researcher": "Con i loro conteggi la teoria classica imponeva almeno {expected} *coincidenze* fra i due lati del divisore nell'intera misura. Ne trovano {found}. Il rapporto α viene ben sotto uno, con una violazione del limite classico di più di tredici *deviazioni standard*. Un singolo *fotone* non viene mai rivelato insieme sui due lati del divisore."
   },
   "ch11.anecdote.farApart": {
     "explorer": "Nell'esperimento di Tonomura, fra un elettrone e il successivo ci sono in media {km} chilometri. Ogni elettrone arriva da solo.",
@@ -126,8 +126,8 @@
   },
   "ch11.history.eraser": {
     "explorer": "Si può mettere un filtro dopo l'*interferometro* e ritrovare le oscillazioni in una parte dei fotoni. Il totale però resta com'era.",
-    "enthusiast": "La gomma quantistica: un *polarizzatore* dopo l'*interferometro* divide i *fotoni* in due gruppi, e in ciascun gruppo le oscillazioni tornano piene, sfasate fra loro. Sommati, i due gruppi ridanno il totale di prima. Non si cancella il passato: si scelgono sottoinsiemi.",
-    "researcher": "Schwindt, Kwiat ed Englert, 1999: un analizzatore a quarantacinque gradi dopo l'*interferometro* separa *frange* e antifrange, sfasate di mezzo periodo, in due sottoinsiemi. Il totale dei conteggi non cambia. Scrivono che l'essenziale della gomma quantistica non è distruggere l'informazione sul cammino, ma smistare i *fotoni* in sottoinsiemi: le oscillazioni tornano anche quando informazione da cancellare non ce n'era."
+    "enthusiast": "La gomma quantistica: un *polarizzatore* dopo l'*interferometro* divide i *fotoni* in due gruppi e, quando la strada è scritta del tutto, in ciascun gruppo le oscillazioni tornano piene, sfasate fra loro. Sommati, i due gruppi ridanno il totale di prima. Non si cancella il passato: si scelgono sottoinsiemi.",
+    "researcher": "Schwindt, Kwiat ed Englert, 1999: con i due bracci marcati a novanta gradi, un analizzatore a quarantacinque gradi dopo l'*interferometro* separa *frange* e antifrange, sfasate di mezzo periodo, in due sottoinsiemi. Il totale dei conteggi non cambia. Scrivono che l'essenziale della gomma quantistica non è distruggere l'informazione sul cammino, ma smistare i *fotoni* in sottoinsiemi."
   },
   "ch11.history.snapshot": {
     "explorer": "Nel 2011, a una conferenza, {people} specialisti rispondono a un questionario sui fondamenti della teoria, misura compresa. Le risposte non vanno d'accordo.",
@@ -172,7 +172,7 @@
   "ch11.explore.explain": {
     "explorer": "Gira la lamina con il cursore. Più la ruoti, più la strada è scritta nel fotone e più le oscillazioni si abbassano. Nessuno guarda il fotone.",
     "enthusiast": "Il cursore ruota la polarizzazione in un solo braccio. Il cammino non cambia: cambia solo quanto le due strade sono distinguibili. La visibilità cala con continuità, la distinguibilità cresce, e la somma dei loro quadrati resta uno. L'informazione sul cammino è scritta nel *fotone* stesso.",
-    "researcher": "Il cursore è l'angolo φ fra le polarizzazioni dei due bracci: visibilità |cos φ|, distinguibilità |sin φ|, uguaglianza di Englert per un marcatore puro. Nella realtà una lamina a mezz'onda ruota la polarizzazione del doppio del proprio angolo. Con un *polarizzatore* a quarantacinque gradi dopo l'*interferometro* il totale non cambia; le oscillazioni piene tornano solo nei sottoinsiemi selezionati dopo."
+    "researcher": "Il cursore è l'angolo φ fra le polarizzazioni dei due bracci: visibilità |cos φ|, distinguibilità |sin φ|, uguaglianza di Englert per un marcatore puro. Nella realtà una lamina a mezz'onda ruota la polarizzazione del doppio del proprio angolo. Con i bracci marcati a novanta gradi e un *polarizzatore* a quarantacinque gradi dopo l'*interferometro*, il totale non cambia; le oscillazioni piene tornano solo nei due sottoinsiemi selezionati dopo."
   },
   "ch11.challenge.half": "Trova l'angolo che dimezza la visibilità.",
   "ch11.challenge.threeInFour": "Indovina la strada tre volte su quattro e guarda le frange.",
@@ -200,7 +200,7 @@
   },
   "ch11.gap.woottersZurek": {
     "explorer": "La visibilità è venuta {v} ± {error}, lontano da {ideal}.",
-    "enthusiast": "Dai conteggi la visibilità è {v} ± {error}: {sigmas} barre d'errore dal valore {ideal} di Wootters e Zurek.",
+    "enthusiast": "Dai conteggi la visibilità è {v} ± {error}: {sigmas} barre d'errore dal valore previsto {ideal}.",
     "researcher": "Visibilità ai minimi quadrati {v} ± {error}, {sigmas} errori standard da |cos φ| = {ideal}."
   },
   "ch11.hint.woottersZurek": {

@@ -17,7 +17,7 @@
   "ch07.instrument.polycrystal": "Blocco di nichel comune",
   "ch07.instrument.screen": "Schermo fluorescente",
   "ch07.hint.polycrystal": {
-    "explorer": "Il nichel comune è fatto di tantissimi cristalli minuscoli, girati ognuno a modo suo. Gli elettroni escono in tutte le direzioni, senza picchi. Serve un cristallo solo, grande.",
+    "explorer": "Il nichel comune è fatto di tantissimi cristalli minuscoli, girati ognuno a modo suo. Gli elettroni escono in tutte le direzioni, con una sola gobba dolce e nessun picco netto. Serve un cristallo solo, grande.",
     "enthusiast": "Con il nichel comune, fatto di moltissimi cristalli piccoli orientati a caso, Davisson e Germer vedevano una curva liscia con un solo massimo. I picchi comparvero solo quando il bersaglio diventò pochi cristalli grandi: serve un *reticolo* di atomi ordinato.",
     "researcher": "Prima dell'incidente il bersaglio era nichel policristallino: la corrente diffusa contro l'angolo era una curva liscia con un solo massimo, come mostra la prima figura del loro articolo. Dopo la ricottura il blocco era diventato una decina di cristalli grandi, e comparvero fasci netti. Per un fascio serve un *reticolo* regolare abbastanza esteso: tanti cristallini orientati a caso sommano le loro figure e le confondono in una curva liscia."
   },
@@ -67,7 +67,7 @@
   "ch07.anecdote.firstBump": {
     "explorer": "Il primo picco compare a {found} *volt*. Il conto ne prevedeva {calculated}: non tornava. Sul quaderno Germer scrive comunque: prima apparizione del fascio di elettroni.",
     "enthusiast": "Gennaio 1927: sul quaderno si legge che si cerca il «gobbo quantistico» a un angolo intermedio. Compare a {found} *volt*, contro i {calculated} calcolati. Sotto, Germer annota: prima apparizione del fascio di *elettroni*. Il picco famoso arriva dopo.",
-    "researcher": "Il quaderno, gennaio 1927, nella grafia di Calbick: tentativo di mostrare il «gobbo quantistico» a un angolo intermedio; il gobbo si sviluppa a {found} *volt*, contro un valore calcolato di {calculated}. Sotto, Germer: prima apparizione del fascio di *elettroni*. La prima prova sbagliava la tensione di quasi un quinto, eppure era il fascio che cercavano."
+    "researcher": "Il quaderno, gennaio 1927, nella grafia di Calbick: tentativo di mostrare il «gobbo quantistico» a un angolo intermedio; il gobbo si sviluppa a {found} *volt*, contro un valore calcolato di {calculated}. Sotto, Germer: prima apparizione del fascio di *elettroni*. La prima prova mancava la tensione calcolata di circa un sesto, eppure era il fascio che cercavano."
   },
   "ch07.anecdote.fearful": {
     "explorer": "Davisson ha paura di essere battuto: sa di altri {others} gruppi che provano lo stesso esperimento.",

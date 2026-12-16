@@ -37,6 +37,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Physics audit of the eleven chapters: the quantum eraser of chapter 11 returns full oscillations only with the path fully marked, the single photon is described by what Grangier, Roger and Aspect detected, the |cos φ| value is no longer credited to Wootters and Zurek, the local theory is defined by locality rather than by pre-written results, and smaller corrections of dates, wording and pictures across chapters 2 to 10, the definitions and the end screen (#62).
 - Bench schematic of chapter 10: the source sits between the two sides, each with its polarizing cube and two photomultipliers, the coincidence counter above joined by wires; the light of the pairs reaches the cubes.
 - Bench schematics: the callout numbers of chapters 1 to 5 no longer sit on a dashed slot edge, and the chapter 9 chamber shows its front view as soon as it is mounted.
 - Bench schematics: at enthusiast and researcher depth a line under the scale note cites the drawing's source, and screen readers hear the lengths printed on the drawing.

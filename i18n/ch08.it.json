@@ -57,7 +57,7 @@
   "ch08.hint.ring": {
     "explorer": "Guarda i punti: non stanno su un cerchio. Alcuni sono vicini al nucleo, molti più lontani. Nessuna orbita fissa.",
     "enthusiast": "I punti non cadono tutti alla stessa distanza: sono sparsi, fitti vicino al *nucleo* e sempre più radi fuori. Più di metà cadono oltre il *raggio di Bohr*. Un'*orbita* fissa li metterebbe tutti su un cerchio.",
-    "researcher": "La distribuzione delle distanze non è un picco solo: è larga, con il massimo proprio al *raggio di Bohr* ma con molta *probabilità* oltre. Un'*orbita* circolare darebbe ogni misura allo stesso raggio, cosa che i punti smentiscono."
+    "researcher": "La distribuzione delle distanze non è una riga netta a un solo raggio: è larga, con il massimo proprio al *raggio di Bohr* ma con molta *probabilità* oltre. Un'*orbita* circolare darebbe ogni misura allo stesso raggio, cosa che i punti smentiscono."
   },
   "ch08.hint.charge": {
     "explorer": "Guarda come arrivano: un punto intero alla volta, mai un pezzetto di nebbia. La nebbia si vede solo quando i punti sono tanti.",
@@ -157,7 +157,7 @@
   "ch08.nextQuestion": "Che cosa sono le energie negative di un'equazione relativistica?",
   "ch08.openProblem": {
     "explorer": "L'equazione di Schrödinger ignora la *relatività*. Schrödinger lo sa: la versione relativistica che prova dà risultati sbagliati. Serve un'altra equazione.",
-    "enthusiast": "L'equazione del 1926 non è relativistica, e Schrödinger lo dichiara dalla prima pagina. Il problema relativistico, scrive, dà mezzi *numeri quantici* dove non dovrebbero esserci, e la versione completa la rimanda. Nel 1928 Dirac scrive un'equazione relativistica per l'*elettrone*, e ne escono anche energie negative.",
+    "enthusiast": "L'equazione del 1926 non è relativistica, e Schrödinger lo dichiara dalla prima pagina. Il problema relativistico, scrive, dà mezzi *numeri quantici* dove non dovrebbero esserci, e la versione completa la rimanda. Nel 1928 Dirac scrive un'equazione relativistica per l'*elettrone*, che ammette però stati a energia negativa che nessuno sa spiegare.",
     "researcher": "Schrödinger tratta l'atomo non relativistico e imperturbato. Fatto con la stessa regola, il problema di Keplero relativistico porta, scrive, stranamente a quanti parziali seminteri; nella quarta parte rinuncia alla formulazione relativistica e magnetica, ancora imperfetta. Nel 1928 Dirac trova un'equazione relativistica per l'*elettrone* che dà la *struttura fine*, ma ammette anche stati a energia negativa: che cosa siano resta aperto."
   },
   "ch08.explore.explain": {
