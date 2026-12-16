@@ -54,7 +54,11 @@ export function spectrum(chapter, targetId, angleDeg) {
     shifted * lineShape(chapter, x, line);
 }
 
-export function points(chapter, seed, angleDeg = chapter.prediction.axis.angle) {
+export function angleOf(chapter) {
+  return chapter.experiment.angle ?? chapter.prediction.axis.angle;
+}
+
+export function points(chapter, seed, angleDeg = angleOf(chapter)) {
   const { target, noise } = chapter.experiment;
   const stream = createStream(seed, 'physics');
   const spectrumAt = spectrum(chapter, target, angleDeg);
@@ -65,9 +69,13 @@ export function points(chapter, seed, angleDeg = chapter.prediction.axis.angle) 
   );
 }
 
-export function lineOf(chapter, formula, angleDeg = chapter.prediction.axis.angle) {
+export function lineOf(chapter, formula, angleDeg = angleOf(chapter)) {
   if (formula === 'thomson') return chapter.experiment.lambda0Pm;
   if (formula === 'compton') return shiftedLine(chapter, angleDeg);
+  if (formula === 'tertiary') {
+    const { tertiaryAngle } = chapter.experiment;
+    return typeof tertiaryAngle === 'number' ? shiftedLine(chapter, tertiaryAngle) : null;
+  }
   return null;
 }
 
@@ -84,7 +92,7 @@ export function curve(
   chapter,
   formula,
   xs = evenGrid(chapter.experiment.scan.min, chapter.experiment.scan.max, CURVE_SAMPLES),
-  angleDeg = chapter.prediction.axis.angle,
+  angleDeg = angleOf(chapter),
 ) {
   const centre = lineOf(chapter, formula, angleDeg);
   if (centre === null) return [];
