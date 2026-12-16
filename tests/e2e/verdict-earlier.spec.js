@@ -9,12 +9,12 @@ function readJson(path) {
   return JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 }
 
-const ch01 = readJson('../../../data/chapters/ch01.json');
-const ch10 = readJson('../../../data/chapters/ch10.json');
+const ch01 = readJson('../../data/chapters/ch01.json');
+const ch10 = readJson('../../data/chapters/ch10.json');
 
 async function uiStrings(page) {
   const lang = await page.evaluate(() => document.documentElement.lang);
-  return readJson(`../../../i18n/ui.${lang}.json`);
+  return readJson(`../../i18n/ui.${lang}.json`);
 }
 
 test('a choice prediction carried over from a refuted test does not read as the first test choice', async ({ page }) => {
