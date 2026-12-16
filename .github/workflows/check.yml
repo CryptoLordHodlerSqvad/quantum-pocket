@@ -43,8 +43,16 @@ jobs:
         run: npx --no-install playwright install chromium webkit
       - name: Drop the runner's Microsoft apt source, which the browsers do not need (#420)
         run: grep -rl packages.microsoft.com /etc/apt/sources.list.d | xargs -rt sudo rm -f
-      - timeout-minutes: 5
-        run: npx --no-install playwright install-deps chromium webkit
+      - name: Install the browsers' system packages, three attempts of 3 minutes (#538)
+        timeout-minutes: 10
+        run: |
+          for attempt in 1 2 3; do
+            timeout -k 10 180 npx --no-install playwright install-deps chromium webkit && exit 0
+            echo "::warning::install-deps attempt $attempt failed"
+            sudo pkill -x apt-get || true
+            sudo dpkg --configure -a
+          done
+          exit 1
       - run: bash scripts/check.sh --full --project="$PROJECT" --shard="$SHARD/3" --reporter=list,github
         env:
           CI: 'true'
