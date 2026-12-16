@@ -8,9 +8,10 @@ import {
   isText,
 } from './schema-base.js';
 
-export const STEP_ACTS = Object.freeze(['bet', 'choose', 'bench', 'overlay', 'scene']);
+export const STEP_ACTS = Object.freeze(['bet', 'choose', 'bench', 'overlay', 'scene', 'paper']);
 
 const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const isPaper = (value) => isRecord(value) && isBoolean(value.holds);
 const isPositive = (value) => Number.isFinite(value) && value > 0;
 const isParams = (value) => isRecord(value) && Object.values(value).every(Number.isFinite);
 const isOnList = (value) => Array.isArray(value) && value.length > 0;
@@ -34,6 +35,11 @@ function checkLaw(path, node, hypothesisIds) {
 
 function checkExperimentFor(path, act, experiment) {
   return act === 'bet' || act === 'choose' ? check(`${path}.experiment`, experiment, isRecord) : [];
+}
+
+function checkPaperFor(path, act, paper) {
+  if (act === 'paper') return check(`${path}.paper`, paper, isPaper);
+  return paper === undefined ? [] : [`${path}.paper: only a paper step has paper`];
 }
 
 function checkVaryFor(path, act, vary) {
@@ -60,6 +66,7 @@ function checkStep(path, step, hypothesisIds, earlier) {
     ...check(`${path}.act`, node.act, (value) => STEP_ACTS.includes(value)),
     ...checkLaw(path, node, hypothesisIds),
     ...checkExperimentFor(path, node.act, node.experiment),
+    ...checkPaperFor(path, node.act, node.paper),
     ...checkVaryFor(path, node.act, node.vary),
     ...checkOn(path, node.act, node.on, earlier),
     ...checkOptional(`${path}.params`, node.params, isParams),
