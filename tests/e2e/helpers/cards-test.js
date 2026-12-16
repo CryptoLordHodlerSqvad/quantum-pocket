@@ -32,6 +32,7 @@ const STEP_CHAPTERS = {
     'dirac-protons': { at: 'read' },
     'millikan-plate': { at: 'bench' },
   },
+  ch07: { accident: { at: 'read' }, oxford: { at: 'history' }, 'first-bump': { at: 'history' } },
 };
 
 const readChapter = (id) =>

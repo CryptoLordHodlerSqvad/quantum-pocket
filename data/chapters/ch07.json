@@ -330,7 +330,7 @@
       "source": "Davisson & Germer, Phys. Rev. 30, 705-706 (1927); Gehrenbeck, Physics Today 31(1), 37-38 (1978)",
       "grade": "documented",
       "note": "article: «an accident which occurred in this laboratory in April 1925 ... a liquid-air bottle exploded at a time when the target was at a high temperature»; notebook in Germer's hand (Gehrenbeck fig. 4): «FEB 5 1925», «target badly oxidized»; repairs finished 6 April 1925, new curves from mid-May. That «April» is the restart is inference: said as two dates, not explained",
-      "at": "read"
+      "step": "accident"
     },
     {
       "id": "elsasser",
@@ -349,7 +349,7 @@
       "source": "Gehrenbeck, Physics Today 31(1), 37-38 (1978)",
       "grade": "documented",
       "note": "letters quoted by Gehrenbeck: «a second honeymoon»; at the British Association meeting Born cites the 1923 curves of Davisson and Kunsman (platinum target) as evidence of de Broglie waves; the westward voyage spent on Schrodinger's papers. Davisson did not meet de Broglie there",
-      "at": "history"
+      "step": "oxford"
     },
     {
       "id": "first-bump",
@@ -363,7 +363,7 @@
       "grade": "documented",
       "translation": true,
       "note": "notebook, 6 January 1927, Calbick's hand: «Bump develops at 65 V, compared with calculated value for «quantum bump» of V = 78 V»; Germer below: «First Appearance of Electron Beam». The card does not tie the 65/78 gap to the contraction factor: Gehrenbeck does not",
-      "at": "history"
+      "step": "january"
     },
     {
       "id": "fearful",
@@ -607,5 +607,113 @@
         "note": "carried from prediction.axis (not re-read for #392): colatitude of the azimuth {111} beam at 54 V, after the alignment correction and background subtraction (raw curve 51-52 deg, fig. 12). The game's x axis is the same colatitude from the incident beam: no conversion. No uncertainty published. Drawn as a solid triangle on the top edge on every chart of the stage, the legend says at at.voltage; shown at enthusiast and researcher (lead acting as physics reviewer, 15/12/2026)"
       }
     ]
-  }
+  },
+  "steps": [
+    {
+      "id": "shells",
+      "person": "Clinton Davisson, Charles Kunsman",
+      "year": 1921,
+      "act": "scene",
+      "source": "Gehrenbeck, Physics Today 31(1), 34-41 (1978), pp. 35-36, fig. 2",
+      "grade": "documented",
+      "note": "read on the scan: about 1 % of the beam scattered back with virtually no loss of energy; Davisson's words: atomic explorations like Rutherford's, with an electron as the probe; Science paper with a shell model; next two years five other metals, results uniformly unimpressive, Kunsman leaves, Davisson abandons the project by the end of 1923. No wave, no de Broglie: not known to them before 1926",
+      "params": {
+        "sweep": 135
+      }
+    },
+    {
+      "id": "accident",
+      "person": "Lester Germer, Clinton Davisson",
+      "year": 1925,
+      "act": "scene",
+      "source": "Gehrenbeck, Physics Today 31(1), 34-41 (1978), pp. 36-37, fig. 4-5; Davisson & Germer, Phys. Rev. 30, 705-706 (1927)",
+      "grade": "documented",
+      "note": "Gehrenbeck (read): notebook of 5 February 1925, cracked trap and badly oxidised target; prolonged heating in vacuum and hydrogen; back in operation 6 April; curves like 1921 at first, then in mid-May unprecedented results; cut open with F. F. Lucas: about ten crystal facets; they decide on one large single crystal. The 1927 paper (as cited by the chapter) dates it April 1925 and says a liquid-air bottle exploded: both accounts are given, the cause is not chosen",
+      "params": {
+        "day": 5
+      }
+    },
+    {
+      "id": "april",
+      "person": "Clinton Davisson, Lester Germer",
+      "year": 1926,
+      "act": "scene",
+      "source": "Gehrenbeck, Physics Today 31(1), 34-41 (1978), p. 37",
+      "grade": "documented",
+      "note": "read: by April 1926 a single crystal from Howard Reeve, collector turning in colatitude and azimuth; they expected transparent directions along the unoccupied lattice directions; colatitude curves showed essentially nothing, azimuth curves at best a weak threefold symmetry. The voltages they used are not read: the run is not played (#527)"
+    },
+    {
+      "id": "oxford",
+      "person": "Clinton Davisson",
+      "year": 1926,
+      "act": "scene",
+      "source": "Gehrenbeck, Physics Today 31(1), 34-41 (1978), pp. 37-38",
+      "grade": "documented",
+      "note": "read: British Association, Oxford, summer 1926; Born cites Davisson and Kunsman's 1923 platinum curves as evidence for de Broglie's electron waves; Davisson shows his new curves to Born, Franck, Hartree and others; the westward voyage spent on Schroedinger. Late 1926: voltage curves at fixed colatitude and azimuth uninformative, very feeble peaks in December. The formula lambda = h/(2mE)^1/2 is first shown here, as a tool"
+    },
+    {
+      "id": "january",
+      "person": "Chester Calbick, Lester Germer, Clinton Davisson",
+      "year": 1927,
+      "act": "bet",
+      "law": "debroglie",
+      "today": true,
+      "experiment": {
+        "collectorFixedDeg": 40,
+        "voltageScan": {
+          "min": 50,
+          "max": 96,
+          "step": 2
+        },
+        "rowSpacingAngstrom": 2.15,
+        "layerSpacingAngstrom": 2.03,
+        "layerOrderThirds": 8,
+        "innerPotentialV": 15,
+        "peakWidthDeg": 25,
+        "envelope": {
+          "sigmaV": 7
+        },
+        "peakToBackground": {
+          "clean": 7
+        },
+        "noise": 0.015,
+        "toleranceV": 4
+      },
+      "params": {
+        "voltage": 78,
+        "angle": 40,
+        "spacing": 2.15,
+        "strongest": 45,
+        "factor": 0.7
+      },
+      "source": "Gehrenbeck, Physics Today 31(1), 34-41 (1978), p. 38, fig. 6",
+      "grade": "told",
+      "note": "read: 6 January 1927, Calbick's hand, attempt to show the quantum bump at an intermediate colatitude, bump at 65 V against a calculated 78 V; collector at 40 degrees that day (p. 38, 7 January). How 78 V was calculated is not read: the plane grating formula at 40 degrees with d = 2.15 A gives 78.8 V (engine), a reconstruction. Nature in the run: the engine's collector curve, beam angle from the plane grating, strength weighted around the voltage where the layers parallel to the face send back in phase (order 8/3 of the fcc (111) stacking, layer spacing a/sqrt(3) with a = 3.52 A), with an inner potential of 15 V: 67.2 V. The inner potential is today's knowledge (Bethe 1928, not read), not 1927's: the value is a reconstruction, hence told. Width, envelope sigma, background and noise as the chapter bench"
+    },
+    {
+      "id": "bench",
+      "person": "Clinton Davisson, Lester Germer",
+      "year": 1927,
+      "act": "bench",
+      "law": "debroglie",
+      "source": "Davisson & Germer, Phys. Rev. 30, 705-740 (1927)",
+      "grade": "documented",
+      "note": "the chapter bench: 54 V is the 1927 paper's beam (Table I p. 722), measured after the January beam, not the first one seen"
+    },
+    {
+      "id": "physRev",
+      "person": "Clinton Davisson, Lester Germer",
+      "year": 1927,
+      "act": "scene",
+      "today": true,
+      "source": "Davisson & Germer, Phys. Rev. 30, 705 and 730-732 (1927); Gehrenbeck, Physics Today 31(1), 34-41 (1978), pp. 39-40",
+      "grade": "documented",
+      "note": "as the chapter data already cite DG: angles follow the plane grating within about a degree, voltages of the maxima only with a contraction factor 0.7-0.9, merely as a matter of description; Gehrenbeck read: Nature note with a contraction factor about 0.7, cautious title. Today layer: the electron speeds up entering the metal (inner potential, Bethe 1928, not read); Thomson and Reid's rings",
+      "params": {
+        "top": 370,
+        "low": 0.7,
+        "high": 0.9
+      }
+    }
+  ]
 }
