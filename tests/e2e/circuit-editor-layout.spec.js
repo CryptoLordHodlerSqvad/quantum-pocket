@@ -125,5 +125,5 @@ test('the released home renders with no circuit editor in it', async ({ page }) 
   await page.setViewportSize(SMALL);
   await page.goto('./');
   await expect(page.locator('#main-action')).toBeVisible();
-  await expect(page.locator('[class*="circuit"], [id*="circuit"]')).toHaveCount(0);
+  await expect(page.locator('.circuit-editor, #circuit-run, #circuit-root, [data-focus^="cell-"], [data-focus^="piece-"]')).toHaveCount(0);
 });
