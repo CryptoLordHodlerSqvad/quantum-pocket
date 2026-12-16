@@ -8,6 +8,8 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-16
+
 ### Added
 
 - Historical values beside the engine at enthusiast and researcher depth in chapters 1 and 4: Rubens and Kurlbaum's 1.246 at 1250 °C (1901, Table II, on the scale set at 1000 °C) as a triangle on the chart, and Ångström's four hydrogen lines as Balmer quotes them (1885), converted from air to vacuum, as triangles on the plate's edge (#467).
