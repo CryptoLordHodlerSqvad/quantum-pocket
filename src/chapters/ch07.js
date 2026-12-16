@@ -1,5 +1,12 @@
 import { peakAngleDeg, runReadings, scanAngles, scanPeaks } from './ch07-scan.js';
 import { evenGrid } from './spectrum.js';
+import {
+  isVoltageScan,
+  voltageCurve,
+  voltageDomain,
+  voltageJudge,
+  voltagePoints,
+} from './ch07-voltage-scan.js';
 
 export const RANGE_TOP = 5;
 export const CURVE_SAMPLES = 81;
@@ -81,10 +88,21 @@ export function total(chapter) {
 
 export const kind = Object.freeze({
   total,
-  points,
-  curve,
-  judge,
-  domain: (chapter) => [chapter.experiment.sweep.min, chapter.experiment.sweep.max],
-  range: (chapter) => [...chapter.experiment.collectorDeg],
+  points: (chapter, seed) =>
+    isVoltageScan(chapter.experiment) ? voltagePoints(chapter, seed) : points(chapter, seed),
+  curve: (chapter, formula, xs) =>
+    isVoltageScan(chapter.experiment)
+      ? voltageCurve(chapter, formula, xs)
+      : curve(chapter, formula, xs),
+  judge: (chapter, measured, formula) =>
+    isVoltageScan(chapter.experiment)
+      ? voltageJudge(chapter, measured, formula)
+      : judge(chapter, measured, formula),
+  domain: (chapter) =>
+    isVoltageScan(chapter.experiment)
+      ? voltageDomain(chapter)
+      : [chapter.experiment.sweep.min, chapter.experiment.sweep.max],
+  range: (chapter) =>
+    isVoltageScan(chapter.experiment) ? [0, 1] : [...chapter.experiment.collectorDeg],
   thumbKeys: Object.freeze({ x: 'ch07.thumbX', y: 'ch07.thumbY' }),
 });
