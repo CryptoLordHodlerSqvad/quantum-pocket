@@ -202,8 +202,14 @@ hold a merge: they become issues. A playable chapter now beats a polished one la
 - e2e under local load fail on timing (`expectStaticFrame` on the bench, double tap, 30 s webServer timeouts with
   load above 4). Before blaming the branch, run the same test alone and on `dev` with the same load. In CI, a job
   `cancelled` with exit 143 and no red test was stopped from outside: `gh run rerun --failed`, then the gate.
-- The CI suite runs as eight `e2e` jobs (project and shard) and the `full` job that needs them. A flaky leg, like
-  the webkit-it axe contrast of #282, is rerun alone with `gh run rerun <run> --failed`; the others keep their result.
+- The CI suite runs as twelve `e2e` jobs (four projects, three shards) and the `full` job that needs them; only
+  `full` and `fast` are required checks. A flaky leg, like the webkit-it axe contrast of #282, is rerun alone with
+  `gh run rerun <run> --failed`; the others keep their result.
+- A job `cancelled` by `timeout-minutes` with no failed test is the runner, not the change: `gh run rerun <run>
+  --failed`, and on `dev` the deploy follows. Every e2e job of a green run stays under 70 % of its 20 minutes; the
+  install steps stop at 5 minutes each (#472). When a green run's test step passes 14 minutes, add a shard.
+- GitHub allows 5000 API requests an hour per account, shared by every shell and agent, plus a burst limit. Poll CI
+  at most once a minute (`gh run watch <run> --interval 60`), never with the default interval in several shells.
 - A failure that does not reproduce under load is not proven absent: probe it (log the page's events, stretch an
   animation) and count. Under 2 CPUs and 2 workers, 330 runs of the bench and ch02 specs passed while a probe of
   the same reset tap failed 2 in 40 (#420).

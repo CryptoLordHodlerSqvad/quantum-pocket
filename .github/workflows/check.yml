@@ -14,14 +14,14 @@ concurrency:
 
 jobs:
   e2e:
-    name: e2e ${{ matrix.project }} ${{ matrix.shard }}/2
+    name: e2e ${{ matrix.project }} ${{ matrix.shard }}/3
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         project: [webkit-it, webkit-en, chromium-it, chromium-en]
-        shard: [1, 2]
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,11 +39,13 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
       - if: steps.pw-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 5
         run: npx --no-install playwright install chromium webkit
       - name: Drop the runner's Microsoft apt source, which the browsers do not need (#420)
         run: grep -rl packages.microsoft.com /etc/apt/sources.list.d | xargs -rt sudo rm -f
-      - run: npx --no-install playwright install-deps chromium webkit
-      - run: bash scripts/check.sh --full --project="$PROJECT" --shard="$SHARD/2" --reporter=list,github
+      - timeout-minutes: 5
+        run: npx --no-install playwright install-deps chromium webkit
+      - run: bash scripts/check.sh --full --project="$PROJECT" --shard="$SHARD/3" --reporter=list,github
         env:
           CI: 'true'
           PROJECT: ${{ matrix.project }}
