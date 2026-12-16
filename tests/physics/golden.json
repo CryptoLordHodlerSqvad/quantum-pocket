@@ -1732,6 +1732,25 @@
       },
       "source": "distance-d repetition code, one round, perfect syndrome measurement, independent flips p, majority vote: p_L = Σ_{j > d/2} C(d, j) p^j (1 − p)^(d−j); p = 10%: 2.8% (d = 3), 0.856% (d = 5); p = 60%: 64.8%, 68.256%: above threshold a longer code is worse. Not the chapter 17 bench model (rounds, noisy measurement)"
     },
+    "repetition_code_lambda": {
+      "cases": [
+        {
+          "p": 0.1,
+          "d": 3,
+          "value": 3.2710280373831777
+        },
+        {
+          "p": 0.6,
+          "d": 3,
+          "value": 0.949367088607595
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "error suppression factor Λ = p_L(d) / p_L(d + 2) for the distance-d repetition code in the model of repetition_code_logical_error (one round, perfect syndrome measurement, independent flips p, majority or minimum-weight decoding): p = 10%: 0.028 / 0.00856 = 3.271 > 1, below threshold each two added qubits divide the error by Λ; p = 60%: 0.648 / 0.68256 = 0.949 < 1, above threshold a longer code is worse. Measured values are compared in standard deviations of the ratio of two binomial rates (Fowler et al. 2012; Google Quantum AI 2023 and 2024 for Λ on hardware)"
+    },
     "porter_thomas_sampled": {
       "cases": [
         {

@@ -8,6 +8,14 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+### Changed
+
+- The verdict names the hypothesis it judges ("Hypothesis by Max Planck, 1900") above its stamp, and your prediction sits apart under it, so a wrong prediction beside a stamp that holds no longer reads as a contradiction (#502).
+- The browser bar above the page takes the colour of the screen: paper, dark blue bench or dark plate, in light and dark theme (#503).
+- At explorer depth the hypothesis cards keep their source one tap away, behind "Show source" (#504).
+
+## [0.10.0] - 2026-12-16
+
 ### Added
 
 - Chapter 1 retraces the history in five steps: Paschen sees Wien's law hold in the near infrared, Lummer and Pringsheim push it to longer waves where it fails, Rubens and Kurlbaum measure at 51 micrometres, Rayleigh's argument fits there and not at short waves, and Planck's formula of 19 October 1900 fits everything; each step is set by its person in the terms of the time, nothing shows an outcome before the player commits, and notebook pages that name a later idea unlock only after the step that earns them (#507, #482, #505, #506).

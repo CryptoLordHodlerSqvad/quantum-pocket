@@ -27,6 +27,7 @@ import { forwardOf, loadRegistry, mergeDictionaries } from './chapters/registry.
 import { knownNotebook } from './game/notebook.js';
 import { missingPrerequisites } from './state/prerequisites.js';
 import { knownLines } from './ui/known-line.js';
+import { watchThemeColor } from './ui/theme-color.js';
 import { tryCreateRenderer } from './render/renderer.js';
 
 const shell = createShell(document);
@@ -183,6 +184,7 @@ async function start() {
 
   showShell();
   if (resume) openScreen('chapter', savedChapter());
+  watchThemeColor(document, window);
 }
 
 start().catch((error) => console.error(error));

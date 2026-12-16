@@ -7,7 +7,7 @@ import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
 import { outcomeLine } from './outcome-line.js';
-import { stamp as stampOf } from './stamp.js';
+import { stamp as stampOf, verdictLabel } from './stamp.js';
 
 export const MARK_HALF_SPAN = 5;
 export const X_TICK = 30;
@@ -184,6 +184,6 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, tracks, ver
   const [stamp, ...rest] = verdict.holds
     ? holdsStamp(doc, t, chapter, depth)
     : notHoldsStamp(doc, t, chapter, chosen, verdict);
-  view.append(stamp, ...(line ? [line] : []), ...rest);
+  view.append(verdictLabel(doc, t, chosen), stamp, ...(line ? [line] : []), ...rest);
   return view;
 }
