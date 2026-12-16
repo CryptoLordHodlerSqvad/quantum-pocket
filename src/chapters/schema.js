@@ -1,31 +1,28 @@
 import { SLOTS } from '../game/bench.js';
 import { checkCharacters } from './characters.js';
 import { checkCard } from './schema-card.js';
+import { checkSteps, checkStepRef } from './schema-steps.js';
+import {
+  GRADES,
+  at,
+  check,
+  checkList,
+  checkOptional,
+  isBoolean,
+  isText,
+} from './schema-base.js';
 
-export const GRADES = Object.freeze(['documented', 'told']);
+export { GRADES, at, check, checkList, checkOptional, isText } from './schema-base.js';
 export const VIEWS = Object.freeze(['then', 'today']);
 export const ANECDOTE_MOMENTS = Object.freeze(['read', 'bench', 'verdict', 'explore', 'history']);
 
 const CHAPTER_ID = /^ch\d{2}$/;
 
-export const at = (value) => (value !== null && typeof value === 'object' ? value : {});
-export const isText = (value) => typeof value === 'string' && value.trim() !== '';
-const isBoolean = (value) => typeof value === 'boolean';
 const isGrade = (value) => GRADES.includes(value);
 const isView = (value) => VIEWS.includes(value);
 const isChapterId = (value) => isText(value) && CHAPTER_ID.test(value);
 const isSlot = (value) => SLOTS.includes(value);
 const isMoment = (value) => ANECDOTE_MOMENTS.includes(value);
-
-export function check(path, value, isValid) {
-  if (isValid(value)) return [];
-  const reason = value === undefined ? 'missing' : `invalid ${JSON.stringify(value)}`;
-  return [`${path}: ${reason}`];
-}
-
-function checkOptional(path, value, isValid) {
-  return value === undefined ? [] : check(path, value, isValid);
-}
 
 function checkItem(path, item) {
   const node = at(item);
@@ -38,7 +35,7 @@ function checkItem(path, item) {
   ];
 }
 
-function checkAnecdote(hypothesisIds) {
+function checkAnecdote(hypothesisIds, steps) {
   return (path, item) => {
     const node = at(item);
     const verdict = node.at === 'verdict';
@@ -49,6 +46,7 @@ function checkAnecdote(hypothesisIds) {
       ...checkItem(path, item),
       ...check(`${path}.person`, node.person, isText),
       ...checkOptional(`${path}.at`, node.at, isMoment),
+      ...checkStepRef(path, node, steps),
       ...hypothesisProblems,
     ];
   };
@@ -56,19 +54,6 @@ function checkAnecdote(hypothesisIds) {
 
 function checkOptionalItem(path, item) {
   return item === undefined ? [] : checkItem(path, item);
-}
-
-function checkDuplicateIds(name, list) {
-  const ids = list.map((entry) => at(entry).id).filter((id) => id !== undefined);
-  const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
-  return [...new Set(duplicates)].map((id) => `${name}: duplicate id ${JSON.stringify(id)}`);
-}
-
-export function checkList(name, value, checkEntry, min) {
-  if (!Array.isArray(value)) return [`${name}: missing`];
-  const tooFew = value.length < min ? [`${name}: needs at least ${min}`] : [];
-  const entries = value.flatMap((entry, index) => checkEntry(`${name}[${index}]`, entry));
-  return [...tooFew, ...checkDuplicateIds(name, value), ...entries];
 }
 
 function checkInstrument(path, instrument) {
@@ -186,7 +171,8 @@ export function validateChapter(chapter, dictionaries) {
     ...checkList('hypotheses', node.hypotheses, checkHypothesis(formulaIds), 2),
     ...checkPrediction(node.prediction, hypothesisIds),
     ...checkExperiment(node.experiment),
-    ...checkList('anecdotes', node.anecdotes, checkAnecdote(hypothesisIds), 0),
+    ...(node.steps === undefined ? [] : checkSteps(node.steps, hypothesisIds)),
+    ...checkList('anecdotes', node.anecdotes, checkAnecdote(hypothesisIds, node.steps), 0),
     ...checkList('history', node.history, checkItem, 0),
     ...(node.characters === undefined ? [] : checkCharacters(node.characters, node.id, dictionaries)),
     ...(node.card === undefined ? [] : checkCard(node.card, node.id, formulaIds ?? [], dictionaries)),
