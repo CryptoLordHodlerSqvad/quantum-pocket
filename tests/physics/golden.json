@@ -882,6 +882,43 @@
         "relative": 1e-12
       },
       "source": "Kennard, Z. Phys. 44, 326 (1927): sigma_x sigma_p = hbar / 2 for the minimum-uncertainty Gaussian; hbar from CODATA 2022"
+    },
+    "grating_voltage": {
+      "cases": [
+        {
+          "colatitude": 40,
+          "value": 78.7536624606435
+        }
+      ],
+      "unit": "V",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "inverse of the plane grating condition d sin(theta) = lambda with lambda = h / sqrt(2 m e V): V = h^2 / (2 m e d^2 sin^2 theta), d = 2.15 A (Davisson & Germer, Phys. Rev. 30, 724 (1927)), colatitude in degrees; Gehrenbeck, Physics Today 31(1), 38 (1978): collector at 40 deg, calculated 78 V on 6 January 1927"
+    },
+    "layer_resonance": {
+      "cases": [
+        {
+          "thirds": 7,
+          "inner_potential": 15,
+          "value": 52.28186392189189
+        },
+        {
+          "thirds": 8,
+          "inner_potential": 15,
+          "value": 67.17792812272619
+        },
+        {
+          "thirds": 8,
+          "inner_potential": 0,
+          "value": 82.17792812272619
+        }
+      ],
+      "unit": "V",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "layers parallel to the face scatter in phase, normal incidence, back-scattered beam on the rod of the row spacing d: inside the metal k_in^2 = k^2 + K0^2 with K0^2 = 2 m e V0 / hbar^2; condition k_in + sqrt(k_in^2 - (2 pi / d)^2) = 2 pi (thirds / 3) / c, solved k_in / 2 pi = (q^2 + g^2) / (2 q) with q = thirds / (3 c), g = 1 / d; V = h^2 / (2 m e) (k_in / 2 pi)^2 - V0. d = 2.15 A, c = 2.03 A (fcc (111) layer spacing a / sqrt(3), a = 3.52 A), thirds from the ABC stacking. Inner potential: today's order of magnitude for nickel (Bethe 1928, not read)"
     }
   },
   "bell": {

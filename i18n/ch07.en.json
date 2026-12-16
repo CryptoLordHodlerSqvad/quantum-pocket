@@ -1,11 +1,11 @@
 {
-  "ch07.title": "New York, 1927: electrons on a crystal",
+  "ch07.title": "New York, 1921-1927: electrons on nickel",
   "ch07.intro": {
-    "explorer": "In 1924 de Broglie proposes that an electron has a wave too, shorter the faster it moves. In New York, Davisson and Germer fire electrons at a piece of nickel to study something else.",
-    "enthusiast": "In 1924, in his thesis in Paris, Louis de Broglie proposes that every particle carries a wave, whose length is *Planck's constant* divided by the *momentum*. A year earlier he had written that a beam of *electrons* through a small hole should *diffract*. At Bell Labs in New York, Davisson and Germer fire electrons at nickel, but to study atoms, not waves.",
-    "researcher": "In his 1924 thesis, printed in the Annales de Physique in 1925, de Broglie gives every particle a wave of length h/p. Already in 1923, in the Comptes Rendus, he had written that a stream of *electrons* through a small enough opening should show diffraction, and that confirmation should perhaps be sought there. At the Bell Telephone Laboratories in New York, Davisson and Germer bombard a nickel target with slow electrons and measure how many come back at each angle. They are after the structure of atoms. After an accident they study how the scattering depends on the *crystal*'s direction, and what they find, they write, is quite at variance with their expectations."
+    "explorer": "In 1921, in New York, Clinton Davisson fires slow *electrons* at nickel and counts those that bounce back. He hopes to map the inside of the atom. You are his assistant.",
+    "enthusiast": "At Western Electric in New York, from 1921, Clinton Davisson bombards nickel with slow *electrons* and measures how many come back at each angle. He hopes to map the inside of the atom, as Rutherford did with alpha particles. You assist him through six years of work.",
+    "researcher": "From 1921 Davisson, at Western Electric in New York, measures the elastic scattering of slow *electrons* from nickel against angle, hoping to deduce the field of the atom from the deflections, as Rutherford had done with alpha particles. The work goes through a dead end, an accident and a new tube before it settles anything."
   },
-  "ch07.problem": "Why do electrons leave the *crystal* only in certain directions?",
+  "ch07.problem": "What do slow *electrons* bounced off nickel reveal?",
   "ch07.known.ch06": {
     "explorer": "a quantum of light also carries a push, a momentum",
     "enthusiast": "a light quantum carries momentum h/λ, as Compton's shift shows",
@@ -17,9 +17,9 @@
   "ch07.instrument.polycrystal": "Block of ordinary nickel",
   "ch07.instrument.screen": "Fluorescent screen",
   "ch07.hint.polycrystal": {
-    "explorer": "Ordinary nickel is made of countless tiny crystals, each turned its own way. Electrons come out in every direction, with one smooth hump and no sharp peaks. You need one big crystal.",
-    "enthusiast": "With ordinary nickel, made of very many small crystals in random orientations, Davisson and Germer saw a smooth curve with a single maximum. The peaks appeared only when the target became a few large crystals: you need an ordered lattice of atoms.",
-    "researcher": "Before the accident the target was polycrystalline nickel: the scattered current against angle was a smooth curve with a single maximum, as the first figure of their paper shows. After annealing the block had become about ten large crystals, and sharp beams appeared. A beam needs a regular lattice of some extent: many small crystals in random orientations add up their patterns and blur them into a smooth curve."
+    "explorer": "Ordinary nickel is countless tiny crystals, each turned its own way. With it Davisson only ever saw smooth curves. Think back to what changed after the accident.",
+    "enthusiast": "Ordinary nickel is made of very many small crystals in random orientations, and with it the curves stayed smooth. Think back to what the long heating of 1925 did to the target.",
+    "researcher": "Before the accident the target was polycrystalline nickel and the current against angle was smooth, as the first figure of their paper shows. Think back to what the annealing of 1925 did to it, and to what Davisson and Germer mounted next."
   },
   "ch07.hint.screen": {
     "explorer": "Seeing electrons this slow on a screen took a trick invented years later. Davisson and Germer measured the current with a collector that turns around the crystal.",
@@ -50,9 +50,9 @@
     "researcher": "Normal incidence, {voltage} *volt* *electrons*. The rows of atoms on the *crystal* face are {spacing} ångström apart. At what *colatitude*, measured from the incident beam, does the first-order maximum fall?"
   },
   "ch07.anecdote.accident": {
-    "explorer": "On {day} February 1925 a bottle of *liquid air* explodes, the tube breaks and the red-hot nickel oxidises. To clean it they heat it for a long time: it turns into a few large crystals. No accident, no peaks.",
-    "enthusiast": "The lab notebook says {day} February 1925: a bottle of *liquid air* explodes while the target is very hot, the tube breaks and the nickel oxidises. To clean it they heat it for a long time, and without meaning to they turn it into about ten large crystals. The 1927 paper dates the accident to April 1925.",
-    "researcher": "In the 1927 paper the accident is dated April 1925: a liquid-air bottle explodes while the target is at a high temperature, the tube breaks and the nickel is heavily oxidised. The notebook, in Germer's hand, gives instead {day} February 1925; repairs are finished in April, and the new curves come in mid-May. The long heating to remove the oxide recrystallises the target into about ten large crystals."
+    "explorer": "On {day} February 1925 the notebook records a cracked trap and the hot nickel badly oxidised. Long heating to clean it turned it into about ten large crystals. The 1927 paper blames an exploding bottle of *liquid air*.",
+    "enthusiast": "The notebook, {day} February 1925, in Germer's hand: a cracked trap, a badly oxidised target. Cleaning it by long heating turned it, without anyone meaning to, into about ten large crystals. The 1927 paper tells it as a bottle of *liquid air* that exploded, in April 1925.",
+    "researcher": "The notebook, in Germer's hand, gives {day} February 1925: a cracked trap and a badly oxidised target. The 1927 paper dates the accident to April 1925 and says a bottle of *liquid air* exploded while the target was hot. Repairs end in early April and the new curves come in mid-May. The long heating that removed the oxide recrystallised the target into about ten large crystals."
   },
   "ch07.anecdote.elsasser": {
     "explorer": "Two years earlier a young German physicist, Elsasser, had predicted exactly this: electrons on a crystal to see de Broglie's waves.",
@@ -115,9 +115,9 @@
     "researcher": "One prediction gives beams fixed by the *crystal*'s geometry, the other an angle that depends on the *wavelength*, so on the voltage. Compare the peaks measured at different voltages."
   },
   "ch07.ladder.idle": {
-    "explorer": "Look at the drawings under the cards: does the peak stay put or move?",
-    "enthusiast": "One drawing keeps its peaks in the same place, the other does not: which do you expect?",
-    "researcher": "A fixed angle or an angle that depends on the voltage: which do you expect?"
+    "explorer": "Look at the drawings under the cards: which one do you expect?",
+    "enthusiast": "Two drawings, two predictions: which do you expect?",
+    "researcher": "Two predictions: which do you expect?"
   },
   "ch07.ladder.askName": "de Broglie",
   "ch07.ladder.ask": {
@@ -127,9 +127,9 @@
   },
   "ch07.ladder.askBy": "de Broglie, 1924",
   "ch07.depthSample": {
-    "explorer": "Electrons leave the crystal only in certain directions, like a wave.",
-    "enthusiast": "The peak moves with the voltage, as de Broglie's wave requires.",
-    "researcher": "The first-order maximum follows the grating formula with the wavelength h/p."
+    "explorer": "Slow electrons bounce off nickel. What do they tell about the metal?",
+    "enthusiast": "From 1921 Davisson counts the electrons a nickel target sends back at each angle.",
+    "researcher": "Elastic scattering of slow electrons from nickel, from a polycrystal to a single crystal."
   },
   "ch07.then.transparent": "In 1926 they expected beams along fixed directions of the crystal.",
   "ch07.then.debroglie": "In 1927 the peak's angle matches de Broglie's wave.",
@@ -214,5 +214,101 @@
     "explorer": "Measured in {year} by {authors}: peak at {value}° with {voltage} V ({journal} {volume}, {pages})",
     "enthusiast": "Measured in {year} by {authors}: peak at {value}° with {voltage} V ({journal} {volume}, {pages})",
     "researcher": "{authors}, {journal} {volume}, {pages} ({year}): beam at {value}° from the incident beam with {voltage} V, no uncertainty published"
+  },
+  "ch07.step.count": "Step {n} of {total}",
+  "ch07.step.today": "How we see it today",
+  "ch07.step.bet.yes": "Yes, right there",
+  "ch07.step.bet.no": "No, elsewhere",
+  "ch07.step.bet.unknown": "I don't know",
+  "ch07.step.bet.right": "You expected it.",
+  "ch07.step.bet.wrong": "You expected the opposite.",
+  "ch07.step.bet.watched": "You chose to just watch.",
+  "ch07.step.curve.debroglie": "Where the formula puts the beam",
+  "ch07.step.axisX": "Voltage in volts",
+  "ch07.step.axisY": "Current at the collector",
+  "ch07.step.shells.place": "New York, 1921",
+  "ch07.step.shells.task": {
+    "explorer": "Davisson and Charles Kunsman fire slow *electrons* at a piece of nickel. A collector swings around it and catches those that bounce back at full speed. About one in a hundred does.",
+    "enthusiast": "At Western Electric in New York, Davisson and his new colleague Kunsman shoot slow *electrons* at nickel. About one in a hundred bounces back with almost no loss of speed. A collector swinging through {sweep} degrees counts them, angle by angle.",
+    "researcher": "Davisson and Kunsman find that about one in a hundred of a slow *electron* beam on nickel is scattered back with virtually no loss of energy. A collector turning through {sweep} degrees measures that current against angle."
+  },
+  "ch07.step.shells.argument": {
+    "explorer": "The curve has gentle bumps. Davisson reads them as a map of the electrons around each atom, the way Rutherford used alphas. Five more metals and two years later: nothing convincing. The project stops.",
+    "enthusiast": "The current has small bumps with angle. Davisson pictures an electron caught by an atom and turned, as Rutherford's alphas were: the bumps should map the shells of electrons in the atom. Five more metals, better vacuum: results uniformly unimpressive. By the end of 1923 Kunsman leaves and Davisson drops it.",
+    "researcher": "Davisson's model: an incident *electron* caught in the atom's field is turned through a large angle without losing energy, so the distribution in angle should reveal the field, as alpha scattering revealed the nucleus. They propose a shell model in Science. Two more years and five other metals give results uniformly unimpressive; by the end of 1923 the project is abandoned."
+  },
+  "ch07.step.accident.place": "New York, 1925",
+  "ch07.step.accident.task": {
+    "explorer": "Lester Germer takes Kunsman's place. On {day} February 1925 he finds a glass part of the tube cracked and the hot nickel covered in oxide. To clean it, they heat it for a long time.",
+    "enthusiast": "Lester Germer joins Davisson in October 1924. On {day} February 1925 the notebook records a cracked trap and a badly oxidised target. To clean the nickel they heat it for a long time, in vacuum and in hydrogen. The 1927 paper tells it differently: April 1925, a bottle of *liquid air* exploded.",
+    "researcher": "Germer is back on the project in October 1924. Notebook, {day} February 1925: cracked trap, target badly oxidised. The oxide is reduced by prolonged heating in vacuum and hydrogen. The 1927 paper dates the accident to April 1925 and blames an exploding bottle of *liquid air*."
+  },
+  "ch07.step.accident.argument": {
+    "explorer": "In April the curves look like 1921 again. Then, in mid-May, sharp peaks appear. Under the microscope the nickel has become about ten large crystals. They decide to try one single crystal.",
+    "enthusiast": "From early April the curves look like those of 1921. In mid-May, suddenly, sharp peaks. They cut the tube open: the heating has turned the target into about ten large *crystal* faces. So the pattern comes from how the atoms are arranged, not from the atom itself. They decide to grow one single crystal.",
+    "researcher": "Back in operation in early April, the tube first gives curves like 1921; in mid-May unprecedented maxima appear. With the microscopist F. F. Lucas they find the target recrystallised into about ten large facets. The arrangement of the atoms in the *crystal*, not the structure of the atom, shapes the scattering: they set out to prepare a single crystal of known orientation."
+  },
+  "ch07.step.april.place": "New York, April 1926",
+  "ch07.step.april.task": {
+    "explorer": "Now the target is one single *crystal* of nickel, and the collector can also turn around the beam. Davisson and Germer expect electrons to stream out along the open corridors between rows of atoms.",
+    "enthusiast": "A single *crystal* of nickel, cut and mounted in a new tube. The collector now turns both away from the beam and around it. Davisson and Germer expect strong beams along the open corridors between rows of atoms, where electrons should move most easily.",
+    "researcher": "A single *crystal* from the company's metallurgist is mounted in a tube whose collector moves in *colatitude*, the angle from the incident beam, and in azimuth around it. The expectation: beams along transparent directions, the unoccupied directions of the lattice."
+  },
+  "ch07.step.april.argument": {
+    "explorer": "After a year of work: almost nothing. The curves against angle are flat, and turning around the beam shows only a faint hint of a pattern repeating three times. Davisson is disheartened.",
+    "enthusiast": "After a whole year of preparation the results are even less interesting than in 1921. The curves against angle show essentially nothing; turning around the beam gives at best a weak hint of the crystal's threefold symmetry. The corridors find no support.",
+    "researcher": "Colatitude curves show essentially nothing; azimuth curves give at best a weak indication of the threefold symmetry about the incident beam. The transparent directions find no support, and nothing yet replaces them."
+  },
+  "ch07.step.oxford.place": "Oxford, summer 1926",
+  "ch07.step.oxford.task": {
+    "explorer": "Davisson goes to a physics meeting in Oxford. In a lecture Max Born shows Davisson's own old curves, from 1923, as evidence for an idea of Louis de Broglie: an electron has a wave.",
+    "enthusiast": "British Association meeting in Oxford. Davisson, who has missed the new quantum theory, hears Max Born cite his and Kunsman's 1923 curves on platinum as evidence for Louis de Broglie's electron waves. He shows Born his new curves: much discussion.",
+    "researcher": "At the British Association meeting in Oxford Born cites the 1923 platinum curves of Davisson and Kunsman as evidence for de Broglie's electron waves. Davisson, largely unaware of wave mechanics, shows his single-crystal curves to Born, Franck and Hartree: much discussion."
+  },
+  "ch07.step.oxford.argument": {
+    "explorer": "De Broglie's rule: the faster the electron, the shorter its wave. Rows of atoms on the crystal face could send waves back like the lines of a *grating*. On the ship home Davisson studies it.",
+    "enthusiast": "For de Broglie the *wavelength* of an electron is *Planck's constant* divided by its *momentum*: the higher the voltage, the shorter the wave. Rows of atoms on the crystal face would act as a *grating*, sending a beam only where waves from neighbouring rows add up. Davisson studies the new papers all the way home.",
+    "researcher": "For de Broglie the *wavelength* is *Planck's constant* divided by the *momentum* the electron gains from the accelerating voltage. Rows of atoms on the face act as a plane *grating*: a beam leaves where the row spacing times the sine of the colatitude equals one wavelength. Davisson spends the westward voyage on Schrödinger's papers and plans an experiment to test the theory."
+  },
+  "ch07.step.january.place": "New York, January 1927",
+  "ch07.step.january.task": {
+    "explorer": "Chester Calbick, a young engineer, runs the tube. The collector waits at {angle} degrees from the beam. By de Broglie's rule the beam should reach it at {voltage} *volts*. You raise the voltage step by step.",
+    "enthusiast": "Chester Calbick, a young engineer, now runs the experiment. The collector is set {angle} degrees from the beam. With de Broglie's wave and the spacing of the rows of atoms, the beam should cross it at {voltage} *volts*, the voltage that speeds the electrons up. You raise it step by step and read the current.",
+    "researcher": "Calbick sets the collector at a colatitude of {angle} degrees and steps the accelerating voltage. The plane grating condition with de Broglie's λ and rows {spacing} ångström apart puts the beam on the collector at {voltage} *volts*."
+  },
+  "ch07.step.january.ask": "Will the current peak at {voltage} volts?",
+  "ch07.step.january.holds": "The current peaks where the formula said.",
+  "ch07.step.january.fails": {
+    "explorer": "A strong current, but well below {voltage} *volts*. Germer writes in the notebook: «First appearance of electron beam». Yet the formula missed the voltage, and nobody knows why.",
+    "enthusiast": "The current peaks well below {voltage} *volts*. A real beam at last: Germer writes «First appearance of electron beam» in the notebook. But the simple formula misses the voltage, and they cannot say why.",
+    "researcher": "The maximum falls well below the {voltage} *volts* of the grating condition. In the following days they find the beam at its strongest near {strongest} degrees, with threefold symmetry. In their note to Nature they match data and wave formula only with an ad hoc contraction factor of about {factor} for the crystal spacing."
+  },
+  "ch07.step.january.today": {
+    "explorer": "Today we know why: inside the metal the electron is pulled in and speeds up, so its wave there is shorter. The layers of atoms then send back together at a lower voltage.",
+    "enthusiast": "Entering the nickel the electron is pulled in and speeds up, so inside its wave is shorter. The angle of the beam is set by the rows on the surface and does not change; the voltage at which the layers underneath send back in step does, and comes lower than the simple formula says.",
+    "researcher": "The angle obeys the surface grating, because the momentum along the face is conserved on entry. The strength of the beam needs the layers parallel to the face to scatter in phase, and inside the metal the electron's kinetic energy is raised by the inner potential, about fifteen volts in nickel: the condition is met at a lower outside voltage. Bethe gave this explanation in 1928."
+  },
+  "ch07.step.bench.place": "New York, 1927",
+  "ch07.step.bench.task": {
+    "explorer": "Now the careful test. At one voltage after another, the collector sweeps through every angle. Do the beams sit in fixed directions of the crystal, or does de Broglie's wave set them? Mount the apparatus.",
+    "enthusiast": "Through the spring of 1927 Davisson and Germer sweep the collector through every angle at one voltage, then at another. Their old idea of fixed corridors and de Broglie's waves are both on the table. Mount the apparatus.",
+    "researcher": "Systematic colatitude scans at several voltages, beam at normal incidence. Transparent directions give beams fixed by the lattice; de Broglie's waves give an angle set by the wavelength. Mount the apparatus."
+  },
+  "ch07.step.bench.go": "To the bench",
+  "ch07.step.physRev.place": "New York, December 1927",
+  "ch07.step.physRev.task": {
+    "explorer": "Davisson and Germer publish the long paper. They have found thirty sets of beams.",
+    "enthusiast": "The full paper appears in the Physical Review: thirty sets of beams below a few hundred *volts*.",
+    "researcher": "Physical Review, December 1927: thirty sets of beams below {top} *volts*, twenty-nine of them accounted for."
+  },
+  "ch07.step.physRev.argument": {
+    "explorer": "Every beam leaves at the angle de Broglie's wave gives. But the voltage where each is strongest fits only if the crystal is imagined squashed. They call that just a description.",
+    "enthusiast": "The angles of the beams follow de Broglie's wave within about a degree. The voltages at which they are strongest fit only if the crystal is imagined squashed, as if its layers were closer: they write it is merely a description.",
+    "researcher": "The angles follow the plane grating with de Broglie's wavelength within about a degree. The voltages of the maxima fit only if the crystal is described as contracted normal to its surface, by a factor {low} to {high}, offered merely as a matter of description. Reading it as a refractive index, as Eckart suggested, they leave an open question."
+  },
+  "ch07.step.physRev.today": {
+    "explorer": "Today the squashed crystal is gone: the electron speeds up inside the metal and its wave shortens there. And in Aberdeen George Thomson sends fast electrons through thin films: rings appear.",
+    "enthusiast": "Today the contraction is read as refraction: the electron speeds up as it enters the metal, and its wave there is shorter. The same year, in Aberdeen, George Thomson and Alexander Reid send fast electrons through thin films and see rings on the plate.",
+    "researcher": "The contraction factor is refraction: inside the metal the electron's wave is shortened by the inner potential, and with it the voltages fall into place (Bethe, 1928). In 1927 Thomson and Reid, in Aberdeen, see diffraction rings from fast electrons through thin films, in transmission."
   }
 }
