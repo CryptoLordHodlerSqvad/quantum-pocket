@@ -27,7 +27,7 @@ test('nine steps in order', async ({ page }) => {
   await startSteps(page);
   const texts = await readTexts(page);
 
-  for (const id of ['hertz', 'hallwachs', 'einstein']) {
+  for (const id of ['hertz', 'hallwachs']) {
     await enter(page, id);
     await expectCopy(page.locator('#step-argument'), explorerText(texts, `ch02.step.${id}.argument`));
     await expect(page.locator('[data-bet]')).toHaveCount(0);
@@ -40,6 +40,9 @@ test('nine steps in order', async ({ page }) => {
   await expectCopy(page.locator('#step-bet-line'), texts['ch02.step.bet.right']);
   await expect(page.locator('#step-conclusion')).toBeVisible();
   await page.tap('#step-next');
+
+  await enter(page, 'einstein');
+  await playScene(page);
 
   await enter(page, 'ladenburg');
   await page.tap('[data-bet="yes"]');
@@ -86,6 +89,8 @@ test('the chart and the law are drawn and no point before the bet', async ({ pag
   await expect(points).toHaveCount(3);
   await page.tap('#step-next');
 
+  await enter(page, 'einstein');
+  await PLAYS.einstein(page);
   await enter(page, 'ladenburg');
   const ladenburgChart = await expectQuestionChart(page, texts, 'ladenburg');
   await expectCopy(ladenburgChart, texts['ch02.axisX'], { contains: true });

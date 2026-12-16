@@ -18,10 +18,12 @@ export function explorerText(texts, key) {
 }
 
 // Texts with a {placeholder} depend on the run, so only their visibility is checked.
+// The game strips the *term* markers before drawing, so they are removed from the expected text too.
 export async function expectCopy(locator, value, { contains = false } = {}) {
+  const plain = value.replace(/\*([^*]+)\*/g, '$1');
   if (value.includes('{')) await expect(locator).toBeVisible();
-  else if (contains) await expect(locator).toContainText(value);
-  else await expect(locator).toHaveText(value);
+  else if (contains) await expect(locator).toContainText(plain);
+  else await expect(locator).toHaveText(plain);
 }
 
 async function stepId(page) {
