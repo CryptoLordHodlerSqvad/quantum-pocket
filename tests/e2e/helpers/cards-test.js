@@ -34,6 +34,12 @@ const STEP_CHAPTERS = {
   },
   ch07: { accident: { at: 'read' }, oxford: { at: 'history' }, 'first-bump': { at: 'history' } },
   ch10: { newspaper: { at: 'read' }, letter: { at: 'read' }, journal: { at: 'history' }, brandeis: { at: 'history' }, hours: { at: 'bench' } },
+  ch11: {
+    thomson: { at: 'read' },
+    'three-months': { at: 'bench' },
+    'same-source': { at: 'bench' },
+    'five-times': { at: 'history' },
+  },
 };
 
 const readChapter = (id) =>

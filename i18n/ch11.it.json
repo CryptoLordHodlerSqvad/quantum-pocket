@@ -1,9 +1,9 @@
 {
   "ch11.title": "Orsay, 1986: un quanto alla volta",
   "ch11.intro": {
-    "explorer": "Nel 1909 Taylor vede le *frange* restare con una luce debolissima, ma questo non prova un *fotone* alla volta. A Orsay, nel 1986, ci riescono. Sul nostro banco una lamina in un braccio dell'*interferometro* scrive la strada nel fotone.",
-    "enthusiast": "Nel 1909 J. J. Thomson pensa che con una luce debolissima le *frange* cambierebbero. Il giovane Taylor prova: luce di una fiamma attenuata, esposizioni fino a tre mesi, frange nitide come sempre. Ma la luce di una fiamma, anche attenuata, nei conteggi si comporta come un'onda classica. Nel 1986 Grangier, Roger e Aspect costruiscono una sorgente che dà davvero un *fotone* solo.",
-    "researcher": "Nel 1909 Taylor, presentato da J. J. Thomson, fotografa la diffrazione di un ago con luce attenuata da vetri affumicati: Thomson pensava che l'energia viaggiasse in unità indivisibili e che a intensità bassissima la diffrazione sarebbe cambiata. Non cambia. Per decenni questo e altri esperimenti vengono letti come interferenza di un *fotone* singolo, ma la luce termica attenuata ha le stesse statistiche di un'onda classica. Nel 1986 Grangier, Roger e Aspect, all'Institut d'Optique di Orsay, usano una *cascata atomica*: il primo fotone annuncia il secondo, e solo in quella finestra si conta. Poi mandano quei fotoni in un *interferometro*."
+    "explorer": "La luce fa *frange*, strisce chiare e scure, dove due parti di un'onda si sovrappongono. La luce arriva anche a pezzi, e un pezzo solo fa strisce? Da Cambridge nel 1909 a Orsay nel 1985, aiuti chi ci ha provato.",
+    "enthusiast": "La luce fa *frange* dove due parti di un'onda si sovrappongono. Nel 1909 i *quanti* di luce di Einstein sono un'eresia, e nessuno sa mandare la luce un quanto alla volta. Dalle fotografie di Taylor a Cambridge agli atomi di Orsay nel 1985, segui le prove in ordine, anche quelle che non decidono.",
+    "researcher": "Dalle unità indivisibili di Thomson del 1907 a Grangier, Roger e Aspect all'Institut d'Optique (articolo ricevuto nel novembre 1985, pubblicato nel 1986): quale esperimento può mostrare un solo *quanto* di luce, e quel quanto interferisce? Assisti a ogni prova in ordine, comprese quelle che non potevano decidere."
   },
   "ch11.problem": "Un *quanto* solo, mandato da solo, fa ancora interferenza?",
   "ch11.known.ch02": {
@@ -22,9 +22,9 @@
   "ch11.instrument.lamp": "Fiamma attenuata con vetri affumicati",
   "ch11.instrument.plate": "Lastra fotografica",
   "ch11.hint.lamp": {
-    "explorer": "Le frange le dà, come a Taylor. Ma una luce debole si comporta come un'onda debole: non prova che arrivi un quanto solo. Serve una sorgente che annunci ogni fotone.",
-    "enthusiast": "La fiamma attenuata dà *frange*, come nel 1909. Il guaio è un altro: la luce di una fiamma, per quanto debole, ha le stesse statistiche di un'onda classica. Due rivelatori dopo un divisore scattano insieme quanto prevede un'onda. Serve una sorgente in cui un primo *fotone* annunci il secondo.",
-    "researcher": "Con luce caotica, anche molto attenuata, le *coincidenze* dietro un *divisore di fascio* rispettano il limite classico: il rapporto α di Grangier, Roger e Aspect resta almeno uno. Le *frange* ci sono, ma non dicono nulla sul quanto. Nella *cascata atomica* la rivelazione del primo *fotone* apre una finestra breve, e dentro la finestra due fotoni insieme sono molto improbabili."
+    "explorer": "Ricorda le lastre di Taylor e la lampada del 1956: una fiamma attenuata dà strisce, ma i suoi scatti si comportano come quelli di un'onda debole. Serve una sorgente che annunci ogni fotone.",
+    "enthusiast": "La fiamma attenuata dà *frange*, come nel 1909. Ma la sua luce, per quanto debole, scatta come un'onda classica, come ha mostrato la lampada del 1956. Serve una sorgente in cui un primo *fotone* annuncia il secondo.",
+    "researcher": "Con luce caotica, anche molto attenuata, le *coincidenze* dietro un *divisore di fascio* rispettano il limite classico: il rapporto α di Grangier, Roger e Aspect resta almeno uno. Le *frange* ci sono, ma non dicono nulla sul *quanto*. Nella *cascata atomica* la rivelazione del primo *fotone* apre una finestra breve."
   },
   "ch11.hint.plate": {
     "explorer": "Questo interferometro non disegna frange su uno schermo. Ha due uscite, e conta quanti fotoni escono da una e quanti dall'altra.",
@@ -42,9 +42,9 @@
     "researcher": "Nel suo racconto del 1949 Bohr scrive che Einstein, nel 1927, suggerì di controllare l'*impulso* trasferito al primo diaframma per decidere da quale fenditura fosse passato l'*elettrone* prima di arrivare alla lastra, senza perdere l'interferenza. Nei verbali stampati del congresso Solvay la scena non c'è: è un ricordo di Bohr. Applicata al marcatore: la strada si legge e la visibilità resta piena."
   },
   "ch11.hypothesis.woottersZurek": {
-    "explorer": "Wootters e Zurek: più la strada è scritta bene, più le frange calano. Ma calano piano: anche sapendo parecchio, le frange restano quasi piene.",
-    "enthusiast": "Nel 1979 Wootters e Zurek fanno il conto per una strada nota solo in parte. Risultato: le *frange* calano con continuità, non tutte insieme, e restano sorprendentemente nette anche quando la strada è nota abbastanza bene. Lo presentano come una forma quantitativa della complementarità di Bohr.",
-    "researcher": "Wootters e Zurek, nel 1979, trattano un'informazione sul cammino incompleta e trovano che la figura resta sorprendentemente netta anche quando le traiettorie sono determinate con buona precisione. Il passaggio fra i due estremi di Bohr è continuo. Con un marcatore puro che ruota la polarizzazione di un angolo φ in un braccio, la visibilità vale |cos φ|; la distinguibilità del cammino è |sin φ|."
+    "explorer": "Wootters e Zurek: meglio è scritta la strada nel fotone, più basse sono le oscillazioni, che calano a poco a poco e non tutte insieme.",
+    "enthusiast": "Nel 1979 Wootters e Zurek calcolano che cosa succede quando la strada è nota solo in parte. La loro risposta: le *frange* non spariscono di colpo, calano con continuità man mano che la strada è nota meglio. La presentano come una forma quantitativa della complementarità di Bohr.",
+    "researcher": "Wootters e Zurek, 1979, trattano un'informazione incompleta sulla strada e la presentano come una formulazione quantitativa della complementarità di Bohr: la figura svanisce con continuità fra i due estremi di Bohr. Per un marcatore puro che ruota la polarizzazione di φ in un braccio, ciò dà visibilità |cos φ| e distinguibilità della strada |sin φ|."
   },
   "ch11.choice.full": "Oscillazioni piene, come senza lamina",
   "ch11.choice.shrinks": "Oscillazioni più basse, ma non spente",
@@ -140,13 +140,13 @@
     "researcher": "Ogni *fotone* annunciato fa scattare una sola uscita, e la *probabilità* di quale oscilla con la differenza di cammino: le due strade contribuiscono entrambe alla probabilità. Il marcatore non tocca il cammino: l'informazione sul cammino ora è scritta nel fotone stesso, e la visibilità scende come il modulo del prodotto scalare fra le due polarizzazioni. Il marcatore del gioco è dell'esperimento del 1999; il fotone singolo è quello del 1986."
   },
   "ch11.ladder.point": {
-    "explorer": "Ripensa alla lamina: girandola poco, le oscillazioni crollavano o calavano piano?",
-    "enthusiast": "Con la lamina appena girata, la strada è scritta solo un poco. Le oscillazioni spariscono subito o calano piano piano?",
-    "researcher": "Una carta lascia la visibilità piena per ogni angolo, l'altra la fa scendere come il coseno dell'angolo. Confronta con quello che hai misurato a mezza strada."
+    "explorer": "Rileggi le due carte: che cosa dice ciascuna che la lamina fa al salire e scendere?",
+    "enthusiast": "Ogni carta fa la sua previsione per una lamina ruotata di poco. Quale ti aspetti?",
+    "researcher": "Una carta tiene la visibilità piena a ogni angolo, l'altra la fa dipendere dall'angolo. Quale ti aspetti a questo angolo?"
   },
   "ch11.ladder.idle": {
-    "explorer": "Guarda i disegni sotto le carte: le oscillazioni restano piene o si abbassano?",
-    "enthusiast": "Un disegno ha le oscillazioni sempre piene, l'altro più basse: quale ti aspetti?",
+    "explorer": "Rileggi le due carte: che cosa dice ciascuna che fa la lamina?",
+    "enthusiast": "Ogni carta prevede la sua altezza per le oscillazioni: quale ti aspetti?",
     "researcher": "Visibilità piena o visibilità che dipende dall'angolo: quale ti aspetti?"
   },
   "ch11.ladder.askName": "Grangier, Roger e Aspect",
@@ -157,9 +157,9 @@
   },
   "ch11.ladder.askBy": "Grangier, Roger e Aspect, 1986",
   "ch11.depthSample": {
-    "explorer": "Le oscillazioni calano perché la strada è scritta nel fotone.",
-    "enthusiast": "La visibilità scende con continuità man mano che il cammino diventa distinguibile.",
-    "researcher": "Visibilità e distinguibilità rispettano la disuguaglianza di Englert, con l'uguaglianza per marcatori puri."
+    "explorer": "Due rivelatori, una finestra breve: scattano insieme?",
+    "enthusiast": "Un primo fotone apre una finestra breve per due rivelatori.",
+    "researcher": "Il rapporto α fra coincidenze e coincidenze casuali mette alla prova ogni modello di onda classica."
   },
   "ch11.then.einstein": "Nel 1927 Einstein voleva leggere la strada e tenere le frange.",
   "ch11.then.woottersZurek": "Nel 1979 la *visibilità* cala con continuità col cammino noto.",
@@ -246,5 +246,126 @@
   "ch11.card.experiment": "Schwindt, Kwiat ed Englert, cammino marcato dalla polarizzazione",
   "ch11.card.symbol.visibility": "visibilità delle frange",
   "ch11.card.symbol.distinguishability": "quanto bene si distinguono i due cammini",
-  "ch11.formula.duality": "V al quadrato più D al quadrato è al più uno"
+  "ch11.formula.duality": "V al quadrato più D al quadrato è al più uno",
+  "ch11.step.count": "Passo {n} di {total}",
+  "ch11.step.today": "Come lo vediamo oggi",
+  "ch11.step.bet.yes": "Sì",
+  "ch11.step.bet.no": "No",
+  "ch11.step.bet.unknown": "Non lo so",
+  "ch11.step.bet.right": "Te lo aspettavi.",
+  "ch11.step.bet.wrong": "Ti aspettavi il contrario.",
+  "ch11.step.bet.watched": "Hai scelto di guardare e basta.",
+  "ch11.step.curve.sharp": "Strisce nitide come in luce forte",
+  "ch11.step.curve.chance": "Scatti insieme per puro caso",
+  "ch11.step.curve.wave": "Il minimo che ogni onda permette",
+  "ch11.step.curve.visibility": "Salita e discesa piene",
+  "ch11.step.plateX": "Posto sulla lastra, in strisce",
+  "ch11.step.plateY": "Grani anneriti",
+  "ch11.step.gatesX": "Finestre aperte, in migliaia",
+  "ch11.step.gatesY": "Scatti insieme ÷ caso",
+  "ch11.step.taylor.place": "Cambridge, 1909",
+  "ch11.step.taylor.task": {
+    "explorer": "J. J. Thomson pensa che l'energia della luce viaggi a pezzi separati, lontani se la luce è debole. Allora le strisce dietro un ago potrebbero cambiare. Geoffrey Taylor attenua una fiamma a gas con vetro affumicato e le fotografa.",
+    "enthusiast": "La teoria di Thomson: l'energia della luce sta in unità indivisibili sparse in modo disuguale sull'onda; attenuare la luce le allontana soltanto. Se ne passano solo poche alla volta, suggerisce, le *frange* dietro un ostacolo dovrebbero cambiare. Taylor fotografa l'ombra di un ago con luce ridotta da vetri affumicati, con pose sempre più lunghe. Nel grafico ogni punto conta i grani della lastra anneriti in un posto.",
+    "researcher": "Thomson (1907): energia distribuita in modo disuguale sul fronte d'onda, in regioni che non si rimpiccioliscono quando l'intensità cala. Riducendo l'intensità finché solo poche unità cadono insieme su una zona di Huygens, suggerisce, la diffrazione dovrebbe cambiare. Taylor: l'ombra di un ago, una fenditura davanti a una fiamma a gas, schermi di vetro affumicato, tempi di posa in rapporto inverso alle intensità, il più lungo di {hours} ore. Ogni punto: grani anneriti in un posto della lastra."
+  },
+  "ch11.step.taylor.ask": "Con una luce così debole, le strisce resteranno nitide?",
+  "ch11.step.taylor.holds": {
+    "explorer": "Nitide come sempre. Taylor conclude solo che i pezzi di Thomson, se esistono, portano pochissima energia. Sul fatto che la luce arrivi a pezzi non si prova nulla.",
+    "enthusiast": "In nessun caso la figura è meno nitida. Taylor ne ricava solo un limite superiore all'energia di un'unità di Thomson, e non parla di quanti di luce.",
+    "researcher": "«In no case was there any diminution in the sharpness of the pattern», in nessun caso la nitidezza diminuisce. Secondo Thomson la densità di energia della luce più debole è un limite superiore all'energia di un'unità indivisibile. Nessuna affermazione sui quanti singoli."
+  },
+  "ch11.step.taylor.fails": {
+    "explorer": "Questa volta le strisce sono venute sfocate: una fluttuazione rara di un numero finito di grani.",
+    "enthusiast": "Questa volta le strisce sono venute meno nitide: con un numero finito di grani succede, molto di rado.",
+    "researcher": "La visibilità stimata cade oltre il numero ammesso di errori standard: una fluttuazione rara di un campione finito di grani."
+  },
+  "ch11.step.taylor.today": {
+    "explorer": "Oggi sappiamo che questa prova non può decidere. Anche un'onda debole annerisce i grani uno per uno, di più dove è più intensa, e disegna le stesse strisce.",
+    "enthusiast": "Oggi sappiamo che la prova non può decidere: un'onda classica, per quanto debole, annerisce i grani di una lastra a caso, più spesso dove è più intensa. Pezzi e onde deboli lasciano la stessa immagine.",
+    "researcher": "Visto oggi: con un rivelatore quantizzato, un campo classico dà grani a caso con un ritmo proporzionale all'intensità, la stessa statistica della luce di una fiamma attenuata. Grangier, Roger e Aspect notano nel 1986 che nessuno di questi esperimenti ha usato stati a un fotone."
+  },
+  "ch11.step.hbt.place": "Jodrell Bank, 1956",
+  "ch11.step.hbt.task": {
+    "explorer": "Robert Hanbury Brown e Richard Twiss dividono in due la luce di una lampada a mercurio con uno specchio semiargentato, un *divisore di fascio*. Un rivelatore per lato scatta quando arriva luce. In brevi finestre contano gli scatti insieme.",
+    "enthusiast": "Hanbury Brown e Twiss vogliono misurare le stelle. Prima una prova: luce al mercurio, uno specchio semiargentato come *divisore di fascio*, un rivelatore per lato. In ogni breve finestra di tempo annotano se sono scattati tutti e due i lati. Il caso da solo dà un numero noto di *coincidenze*; il grafico divide il conteggio per quel numero.",
+    "researcher": "Una riga del mercurio, un *divisore di fascio* semiargentato, due fotomoltiplicatori. Qui la misura è ripresa come finestre di conteggio brevi: il grafico mostra le *coincidenze* divise per il prodotto dei ritmi dei due lati, che vale uno per scatti non correlati."
+  },
+  "ch11.step.hbt.ask": "Scatteranno insieme solo quanto dà il caso?",
+  "ch11.step.hbt.holds": "Scattano insieme solo quanto dà il caso.",
+  "ch11.step.hbt.fails": {
+    "explorer": "No: circa il doppio del caso. La luce arriva a pezzi? Edward Purcell mostra che lo fanno anche le onde comuni: la luminosità di una lampada tremola, e i due lati vedono lo stesso tremolio.",
+    "enthusiast": "Circa il doppio delle *coincidenze* del caso. Qualcuno ci legge una prova dei quanti di luce, altri dicono che i quanti lo vietano. Purcell risponde che le onde classiche lo spiegano: l'intensità di una lampada fluttua, e le due metà fluttuano insieme.",
+    "researcher": "Il rapporto viene vicino a due. Purcell (1956) lo spiega come un effetto di fluttuazione delle onde classiche: l'intensità della luce caotica fluttua e le due metà del fascio fluttuano insieme. Nessuna prova dei quanti di luce, in nessuna direzione."
+  },
+  "ch11.step.hbt.today": {
+    "explorer": "Oggi il raddoppio è lo stesso nel quadro ondulatorio e nella teoria quantistica: contare scatti insieme sulla luce di una lampada non distingue pezzi da un'onda che tremola.",
+    "enthusiast": "Oggi si chiama raggruppamento: la luce termica dà il doppio delle *coincidenze* del caso, nel quadro ondulatorio come nella teoria quantistica. Per vedere qualcosa che nessuna onda sa fare servono meno coincidenze del caso.",
+    "researcher": "Oggi: la luce termica ha correlazione normalizzata del secondo ordine pari a due a ritardo nullo, classica e quantistica allo stesso modo. Solo un valore sotto uno, l'antiraggruppamento, è fuori portata di ogni campo classico."
+  },
+  "ch11.step.cascade.place": "Berkeley 1974, Rochester 1977",
+  "ch11.step.cascade.task": {
+    "explorer": "John Clauser a Berkeley conta gli scatti insieme sulla luce di atomi che emettono due *fotoni* di fila, una *cascata atomica*. A Rochester Kimble, Dagenais e Mandel osservano la luce di atomi singoli.",
+    "enthusiast": "Clauser conta le *coincidenze* fra fotomoltiplicatori sui *fotoni* di una *cascata atomica*. Tre anni dopo Kimble, Dagenais e Mandel guardano la luce diffusa da atomi singoli in un fascio laser.",
+    "researcher": "Clauser (Phys. Rev. D, 1974): coincidenze fra fotomoltiplicatori su *fotoni* di cascata, contro le teorie semiclassiche in cui la *probabilità* di fotoemissione segue l'intensità classica. Kimble, Dagenais e Mandel (Phys. Rev. Lett., 1977): fluorescenza di risonanza di atomi singoli."
+  },
+  "ch11.step.cascade.argument": {
+    "explorer": "Entrambi vedono meno scatti insieme di quanti ne permetta ogni onda classica. Indizi forti, ma ancora nessuna prova pulita di un *fotone* contro un *divisore di fascio*.",
+    "enthusiast": "Entrambi i risultati vanno contro un campo classico. Ma nessuno ha ancora mandato un *fotone* ben annunciato su un *divisore di fascio* controllando che cosa registrano i due lati.",
+    "researcher": "Grangier, Roger e Aspect li citano entrambi fra gli effetti non classici già dimostrati, e aggiungono: non c'è ancora stata una prova di stati a un fotone su un divisore di fascio."
+  },
+  "ch11.step.orsay.place": "Orsay, 1985",
+  "ch11.step.orsay.task": {
+    "explorer": "Philippe Grangier, Gérard Roger e Alain Aspect usano atomi che emettono due *fotoni* di fila. Il primo apre una finestra di {window} miliardesimi di secondo; solo allora i due rivelatori dietro un *divisore di fascio* contano.",
+    "enthusiast": "La sorgente è una *cascata atomica*: il primo *fotone* annuncia che un secondo è in arrivo. La sua rivelazione apre una finestra di {window} nanosecondi, un nanosecondo è un miliardesimo di secondo, e solo in quella finestra contano i rivelatori ai due lati di un *divisore di fascio*. Il grafico divide gli scatti insieme per quanto dà il caso.",
+    "researcher": "Rivelazione a finestra: il primo *fotone* della cascata apre una finestra di {window} ns per i due fotomoltiplicatori dietro il *divisore di fascio*. Il rapporto α è la probabilità di una coincidenza in una finestra divisa per il prodotto delle probabilità di uno scatto per lato; ogni onda classica dà α almeno uno."
+  },
+  "ch11.step.orsay.ask": "I due lati scatteranno insieme almeno quanto dà il caso?",
+  "ch11.step.orsay.holds": "I due lati scattano insieme almeno quanto dà il caso.",
+  "ch11.step.orsay.fails": {
+    "explorer": "Molto meno. Ciò che entra nella finestra è rivelato una volta, da un lato solo: nessuna onda divisa in due fa così.",
+    "enthusiast": "Molte meno *coincidenze* del caso. Un'onda classica divisa in due deve far scattare i due lati insieme almeno per caso: qui qualcosa è rivelato una volta, da un lato solo.",
+    "researcher": "α viene ben sotto uno, il limite di ogni modello di onda classica. Grangier, Roger e Aspect misurano α = {alpha} ± {error}, più di {sigmas} *deviazioni standard* sotto uno."
+  },
+  "ch11.step.orsay.today": {
+    "explorer": "Oggi lo chiamiamo un *fotone*: è rivelato una volta, mai dai due lati. I pochi scatti insieme vengono da altri atomi che emettono nella stessa finestra.",
+    "enthusiast": "È uno stato a un *fotone*, come lo descrive la teoria quantistica. Le poche *coincidenze* rimaste vengono da altri atomi della sorgente che emettono nella stessa finestra: con più atomi per finestra, α sale verso uno.",
+    "researcher": "La teoria quantistica dà α in funzione di Nw, il numero di cascate in una finestra, e di f, vicino a uno: α è piccolo quando Nw è piccolo e sale verso uno quando Nw cresce. Le coincidenze rimaste sono fotoni di altri atomi nella stessa finestra."
+  },
+  "ch11.step.fringes.place": "Orsay, 1985",
+  "ch11.step.fringes.task": {
+    "explorer": "Stessa sorgente, stessa finestra. Ora la luce entra in un *interferometro*: due strade che si separano e si ritrovano, con un rivelatore a ogni uscita. Uno specchio si sposta per allungare una strada poco alla volta.",
+    "enthusiast": "Stessa sorgente e stessa finestra. La luce ora attraversa un *interferometro* di Mach-Zehnder: due strade che si ritrovano a un secondo *divisore di fascio*, un rivelatore a ogni uscita. Uno specchio allunga una strada passo per passo; nel grafico, una lunghezza d'onda è un'onda intera di questa luce.",
+    "researcher": "Stessa cascata e stessa finestra, il *divisore di fascio* ora è il primo di un Mach-Zehnder; la differenza di cammino cambia passo per passo con uno specchio mosso da un piezo, conteggi alle due uscite dentro la finestra. Grafico: scatti di un'uscita per passo contro la differenza di cammino in lunghezze d'onda."
+  },
+  "ch11.step.fringes.ask": "Uno alla volta, i conteggi saliranno e scenderanno?",
+  "ch11.step.fringes.holds": {
+    "explorer": "Sì. Ogni fotone fa scattare un solo rivelatore, eppure i conteggi salgono e scendono con la strada, come farebbero quelli di un'onda.",
+    "enthusiast": "I conteggi salgono e scendono a piena altezza: ogni *fotone* fa scattare un solo rivelatore, eppure le due uscite oscillano come le due uscite di un'onda.",
+    "researcher": "Le due uscite oscillano in opposizione; GRA trovano una visibilità sopra il {visibility} % per ogni α. Un quanto annunciato è rivelato una volta, eppure interferisce."
+  },
+  "ch11.step.fringes.fails": "I conteggi sono rimasti piatti: una fluttuazione rara.",
+  "ch11.step.bench.place": "Los Alamos, 1999",
+  "ch11.step.bench.task": {
+    "explorer": "Paul Schwindt, Paul Kwiat e Berthold-Georg Englert mettono una lamina in un braccio. Lì ruota la direzione in cui vibra la luce, così ogni fotone porta un segno della sua strada. Il salire e scendere cambia?",
+    "enthusiast": "Schwindt, Kwiat ed Englert mettono una lamina in un braccio dell'*interferometro*. Ruota la polarizzazione, la direzione in cui vibra la luce, solo in quel braccio: la strada ora è scritta nel *fotone*. Monta l'apparato e misura.",
+    "researcher": "Schwindt, Kwiat ed Englert, 1999: una lamina a mezz'onda in un braccio marca la strada nella polarizzazione, con φ pari al doppio dell'angolo della lamina. Nessuno legge il segno. Monta l'apparato e misura la visibilità."
+  },
+  "ch11.step.bench.go": "Al banco",
+  "ch11.step.duality.place": "Los Alamos, 1999",
+  "ch11.step.duality.task": {
+    "explorer": "Schwindt, Kwiat ed Englert ruotano la lamina a un angolo dopo l'altro. A ogni angolo misurano il salire e scendere, e quanto bene il segno del fotone dice la sua strada.",
+    "enthusiast": "A ogni angolo della lamina il gruppo misura due cose: la *visibilità* delle oscillazioni, e quanto bene si potrebbe distinguere la strada dalla polarizzazione del *fotone*.",
+    "researcher": "Per una serie di angoli della lamina misurano la *visibilità* V e, a parte, la distinguibilità D della strada ricavabile dalla polarizzazione."
+  },
+  "ch11.step.duality.argument": {
+    "explorer": "Meglio si distingue la strada, più basso è il salire e scendere. I due condividono un solo budget, e a ogni angolo lo usano tutto.",
+    "enthusiast": "Visibilità e distinguibilità si scambiano: quando una cresce, l'altra cala, lungo la curva prevista dalla relazione di Englert.",
+    "researcher": "Le coppie misurate stanno sulla curva della relazione di dualità di Englert: V al quadrato più D al quadrato vale uno per un marcatore puro, e non lo supera mai."
+  },
+  "ch11.step.duality.today": {
+    "explorer": "Nessuno legge il segno e niente spinge il fotone. Basta che la strada sia scritta da qualche parte.",
+    "enthusiast": "La dimostrazione di Englert del 1996 non usa alcuna relazione di indeterminazione: le *frange* calano perché la strada è correlata al marcatore, non per una spinta a caso.",
+    "researcher": "Englert, 1996: la relazione di Heisenberg non entra nella dimostrazione in alcuna forma. La perdita di visibilità viene dalla correlazione fra strada e marcatore."
+  }
 }

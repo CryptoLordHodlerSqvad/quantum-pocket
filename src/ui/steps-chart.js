@@ -9,6 +9,7 @@ import { spectrumStepChart } from './ch06-step-chart.js';
 import { chamberStepChart } from './ch09-step-chart.js';
 import { wavesStepChart } from './ch07-step-chart.js';
 import { bellStepChart } from './ch10-step-chart.js';
+import { interferometerStepChart } from './ch11-step-chart.js';
 
 export const POINT_DELAY_MS = 350;
 const STEP_CHART_HEIGHT = 220;
@@ -54,6 +55,7 @@ const STEP_CHARTS = {
   classical: chamberStepChart,
   waves: wavesStepChart,
   bell: bellStepChart,
+  interferometer: interferometerStepChart,
 };
 
 /** Chart for one step, chosen by the chapter's engine. */

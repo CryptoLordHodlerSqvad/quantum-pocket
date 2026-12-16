@@ -441,10 +441,11 @@ layers:
         label: Interferometro
         runtime: telefono
         status: planned
-        description: "#325, capitolo 11. interferometer.js: Mach-Zehnder come vista a 2 qubit (cammino, polarizzazione) sul vettore di stato, marcatore φ nel braccio b, P(D1) = (1 + cos φ cos Δφ)/2, V e D dal vettore di stato, un clic per fotone; L = (1 + D)/2, la migliore ipotesi sulla strada (#58). anticorrelation.js: α = P_c/(P_t P_r) dopo un divisore 50/50, esatto dal numero di fotoni (singolo 0, Poisson 1) e stimato dai conteggi."
+        description: "#325, capitolo 11. interferometer.js: Mach-Zehnder come vista a 2 qubit (cammino, polarizzazione) sul vettore di stato, marcatore φ nel braccio b, P(D1) = (1 + cos φ cos Δφ)/2, V e D dal vettore di stato, un clic per fotone; L = (1 + D)/2, la migliore ipotesi sulla strada (#58). anticorrelation.js: α = P_c/(P_t P_r) dopo un divisore 50/50, esatto dal numero di fotoni (singolo 0, Poisson 1) e stimato dai conteggi; numero di fotoni termico (α = 2) e annunciato con fotoni di altri atomi (eq. 8 di GRA, α contro Nw) (#540). feeble-light.js: grani di una lastra estratti da un'intensità classica 1 + V cos (#540)."
         files:
           - { path: src/engine/interferometer.js, optional: true }
           - { path: src/engine/anticorrelation.js, optional: true }
+          - { path: src/engine/feeble-light.js, optional: true }
       - id: caso
         type: tool
         label: Caso con seme

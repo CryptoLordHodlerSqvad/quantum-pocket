@@ -1051,6 +1051,108 @@
     }
   },
   "interferometer": {
+    "thermal_alpha": {
+      "cases": [
+        {
+          "mean": 0.2,
+          "efficiency": 0.5,
+          "value": 1.909090909090909
+        },
+        {
+          "mean": 0.01,
+          "efficiency": 0.1,
+          "value": 1.9990009990009991
+        },
+        {
+          "mean": 1,
+          "efficiency": 1,
+          "value": 1.5
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "thermal (Bose-Einstein) photon number p_n = mu^n/(1+mu)^(n+1) behind a 50/50 splitter, each photon clicking T with eta/2, R with eta/2: E[x^n] = 1/(1 + mu(1 - x)); P_t = 1 - E[(1-eta/2)^n], P_c = 1 - 2E[(1-eta/2)^n] + E[(1-eta)^n]; with a = mu eta/2, alpha = P_c/P_t^2 = 2(1 + a)/(1 + 2a), which tends to 2 (bunching, Hanbury Brown & Twiss 1956) as mu eta tends to 0. Derived for the game; ch11 step hbt"
+    },
+    "heralded_alpha": {
+      "cases": [
+        {
+          "herald": 1,
+          "mean": 0.1214,
+          "efficiency": 0.1,
+          "value": 0.20531872438183343
+        },
+        {
+          "herald": 1,
+          "mean": 0.1214,
+          "efficiency": 0.001,
+          "value": 0.20480060174580356
+        },
+        {
+          "herald": 1,
+          "mean": 1,
+          "efficiency": 0.1,
+          "value": 0.7562363269828876
+        },
+        {
+          "herald": 0.9,
+          "mean": 0.5,
+          "efficiency": 0.5,
+          "value": 0.6053256731822765
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "herald photon present with probability f plus a Poisson number of mean Nw of photons from other atoms (Grangier, Roger & Aspect, Europhys. Lett. 1, 173 (1986), eq. 7a-7c): E[x^n] = (1 - f + f x) exp(-Nw (1 - x)); P_t = 1 - E[(1-eta/2)^n], P_c = 1 - 2E[(1-eta/2)^n] + E[(1-eta)^n], alpha = P_c/P_t^2. ch11 step orsay: f = 1, Nw = (8800 - 300)/70000 = 0.1214 read on GRA fig. 2 and p. 177, eta = 0.1"
+    },
+    "heralded_alpha_limit": {
+      "value": 0.20479537651491653,
+      "unit": "1",
+      "tolerance": {
+        "relative": 0.001
+      },
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 176 (1986), eq. 8: alpha = (2 f Nw + (Nw)^2)/(f + Nw)^2 at f = 1, Nw = 0.1214; the exact gate value at eta = 0.001 must agree within the tolerance (the eq. holds for small efficiencies)"
+    },
+    "plate_probability": {
+      "cases": [
+        {
+          "visibility": 1,
+          "position": 0,
+          "value": 0.041666666666666664
+        },
+        {
+          "visibility": 1,
+          "position": 12,
+          "value": 0.0
+        },
+        {
+          "visibility": 1,
+          "position": 6,
+          "value": 0.020833333333333332
+        },
+        {
+          "visibility": 0.5,
+          "position": 0,
+          "value": 0.03125
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "classical intensity 1 + V cos(2 pi k / 24) over 48 positions (two whole stripes): one grain lands at position k with probability (1 + V cos(2 pi k / 24)) / 48, the cosine summing to zero over whole stripes (semiclassical photodetection: grains at random at a rate proportional to the intensity). ch11 step taylor"
+    },
+    "plate_visibility_error": {
+      "value": 0.02282177322938192,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "least-squares visibility from G grains over whole stripes, V = 2 sum g_k cos(2 pi k/24) / G; Var(cos) under p_k is 1/2 - V^2/4, so the error is sqrt((2 - V^2)/G); at V = 1, G = 1920: sqrt(1/1920). ch11 step taylor"
+    },
     "fringe": {
       "cases": [
         {
