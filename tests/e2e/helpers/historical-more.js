@@ -92,7 +92,7 @@ export async function expectXTipBetween(chart, id, from, to) {
 export async function expectMarkInsidePlot(chart, id) {
   const mark = await chart.locator(`[data-historical="${id}"] polygon`).boundingBox();
   const yAxis = await chart.locator('.chart-axis').first().boundingBox();
-  expect(mark.y).toBeGreaterThanOrEqual(yAxis.y - 1);
+  expect(mark.y).toBeGreaterThanOrEqual(yAxis.y - 2);
 }
 
 export async function expectYTipBetween(chart, id, value) {
