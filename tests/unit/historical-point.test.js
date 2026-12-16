@@ -129,3 +129,14 @@ describe('point-axis historical mark', () => {
     assert.match(css, /\.legend-historical\[data-axis="y"\]::before\s*\{[^}]*clip-path/);
   });
 });
+
+describe('historical points need a chosen depth', () => {
+  test('no depth shows no historical mark', () => {
+    assert.deepEqual(historicalPoints(ch01, null), []);
+    assert.deepEqual(historicalPoints(ch01, undefined), []);
+  });
+
+  test('enthusiast depth shows the chapter points', () => {
+    assert.equal(historicalPoints(ch01, 'enthusiast'), ch01.historical.points);
+  });
+});

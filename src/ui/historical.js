@@ -7,8 +7,10 @@ const MARK = 6;
 const MARK_HEIGHT = 10;
 const ERROR_INSET = 5;
 
+const SHOWN_AT = ['enthusiast', 'researcher'];
+
 export function historicalPoints(chapter, depth) {
-  if (depth === 'explorer') return [];
+  if (!SHOWN_AT.includes(depth)) return [];
   return chapter.historical?.points ?? [];
 }
 
