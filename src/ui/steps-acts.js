@@ -109,8 +109,7 @@ function chooseNodes(act) {
 }
 
 function benchNodes(act) {
-  const { doc, t, chapter, step, onTest, s } = act;
-  if (s.assembled) return betNodes(act);
+  const { doc, t, chapter, step, onTest } = act;
   const go = button(doc, t(`${chapter.id}.step.${step.id}.go`), () => onTest(step.law));
   go.id = 'step-go';
   return [go];

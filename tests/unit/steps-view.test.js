@@ -22,7 +22,7 @@ function create() {
 }
 
 test('steps start at the first step in the ask phase', () => {
-  assert.deepEqual(create().state(), { index: 0, id: 'paschen', act: 'bet', phase: 'ask', assembled: false });
+  assert.deepEqual(create().state(), { index: 0, id: 'paschen', act: 'bet', phase: 'ask' });
 });
 
 test('restore moves to the saved step', () => {
@@ -52,19 +52,4 @@ test('restore clamps a saved step to the sequence', () => {
   assert.equal(steps.state().index, 0);
   steps.restore({ step: 'x' });
   assert.equal(steps.state().index, 0);
-});
-
-test('benchReady marks the bench assembled until the step is reset', () => {
-  const steps = create();
-  steps.restore({ step: 2 });
-  assert.equal(steps.state().assembled, false);
-  steps.benchReady();
-  assert.equal(steps.state().assembled, true);
-  steps.reset();
-  assert.equal(steps.state().assembled, false);
-});
-
-test('steps-view no longer infers the bench step from the tried laws', () => {
-  const source = readFileSync(new URL('../../src/ui/steps-view.js', import.meta.url), 'utf8');
-  assert.equal(source.includes('tried'), false);
 });

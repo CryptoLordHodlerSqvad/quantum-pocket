@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { assembleBench } from './helpers/bench.js';
 import { screen, expectStage, waitForGame } from './helpers/game.js';
 
 function readJson(name) {
@@ -25,6 +26,10 @@ async function startSteps(page) {
   await expectStage(page, 'hypotheses');
 }
 
+async function advance(page, ms) {
+  await page.evaluate((amount) => window.__game.advanceTime(amount), ms);
+}
+
 async function stepId(page) {
   return (await screen(page)).steps.id;
 }
@@ -43,12 +48,10 @@ async function playLummerPringsheim(page) {
 async function playRubensKurlbaum(page) {
   await page.tap('#step-go');
   await expectStage(page, 'bench');
-  if (!(await screen(page)).bench.ready) {
-    await page.tap('[data-instrument="cavity"]');
-    await page.tap('[data-slot="source"]');
-    await page.tap('[data-instrument="thermopile"]');
-    await page.tap('[data-slot="detector"]');
-  }
+  await assembleBench(page);
+  await page.tap('[data-choice="line"]');
+  await advance(page, 20000);
+  await expectStage(page, 'verdict');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
   await page.tap('[data-bet="no"]');

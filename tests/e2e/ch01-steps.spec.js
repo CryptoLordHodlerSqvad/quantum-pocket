@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { assembleBench } from './helpers/bench.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import {
   expectNoConsoleErrors,
@@ -51,19 +52,11 @@ async function playLummerPringsheim(page) {
 async function playRubensKurlbaum(page) {
   await page.tap('#step-go');
   await expectStage(page, 'bench');
-  if (!(await screen(page)).bench.ready) {
-    await page.tap('[data-instrument="cavity"]');
-    await page.tap('[data-slot="source"]');
-    await page.tap('[data-instrument="thermopile"]');
-    await page.tap('[data-slot="detector"]');
-  }
-  await page.tap('#chapter-action');
-  await expectStage(page, 'hypotheses');
-  expect((await screen(page)).steps.id).toBe('rubensKurlbaum');
-  expect((await screen(page)).steps.assembled).toBe(true);
-  await page.tap('[data-bet="no"]');
-  await expect(page.locator('#step-conclusion')).toBeVisible();
-  await page.tap('#step-next');
+  await assembleBench(page);
+  await page.tap('[data-choice="line"]');
+  await advance(page, 20000);
+  await expectStage(page, 'verdict');
+  expect((await screen(page)).verdict.holds).toBe(false);
 }
 
 async function playRayleigh(page) {
@@ -76,6 +69,7 @@ async function playTo(page, id) {
   for (let i = 0; i < ORDER.indexOf(id); i += 1) {
     await expect.poll(() => stepId(page)).toBe(ORDER[i]);
     await plays[i](page);
+    if (i === 2) await page.tap('#chapter-action');
   }
   await expect.poll(() => stepId(page)).toBe(id);
 }
@@ -102,6 +96,9 @@ test('five steps in order, each with its own result', async ({ page }) => {
   await expect.poll(() => stepId(page)).toBe('rubensKurlbaum');
   await expect(page.locator('#step-count')).toHaveText(countText(3));
   await playRubensKurlbaum(page);
+  await expect(page.locator('#chapter-action')).toHaveText(texts['action.next']);
+  await page.tap('#chapter-action');
+  await expectStage(page, 'hypotheses');
 
   await expect.poll(() => stepId(page)).toBe('rayleigh');
   await expect(page.locator('#step-count')).toHaveText(countText(4));
@@ -151,6 +148,8 @@ test('notebook pages unlock only at the step that earns them', async ({ page }) 
   await playTo(page, 'rubensKurlbaum');
   expect(await found()).not.toContain(WIEN_PAGE);
   await playRubensKurlbaum(page);
+  await page.tap('#chapter-action');
+  await expectStage(page, 'hypotheses');
   expect(await found()).toContain(WIEN_PAGE);
 
   await playRayleigh(page);

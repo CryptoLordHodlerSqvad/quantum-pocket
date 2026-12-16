@@ -9,17 +9,16 @@ function textNode(doc, tag, id, value, className = null) {
 }
 
 /** Returns the step sequence of one chapter: its state, its screen and its snapshot. */
-export function createSteps({ doc, t, chapter, seed, depth, onTest, onStep, onDone, refresh }) {
+export function createSteps({ doc, t, chapter, seed, depth, tried, onTest, onStep, onDone, refresh }) {
   const steps = chapter.steps;
   let index = 0;
-  const s = { phase: 'ask', bet: null, chosen: {}, used: [], result: null, assembled: false };
+  const s = { phase: 'ask', bet: null, chosen: {}, used: [], result: null };
 
   function fresh() {
     s.phase = 'ask';
     s.bet = null;
     s.used = [];
     s.result = null;
-    s.assembled = false;
   }
 
   function advance() {
@@ -38,6 +37,7 @@ export function createSteps({ doc, t, chapter, seed, depth, onTest, onStep, onDo
   }
 
   function view() {
+    if (steps[index].act === 'bench' && tried.includes(steps[index].law)) advance();
     const step = steps[index];
     const params = step.params ?? {};
     const d = depth() ?? DEPTHS[0];
@@ -76,11 +76,7 @@ export function createSteps({ doc, t, chapter, seed, depth, onTest, onStep, onDo
 
   function state() {
     const step = steps[index];
-    return { index, id: step.id, act: step.act, phase: s.phase, assembled: s.assembled };
-  }
-
-  function benchReady() {
-    s.assembled = true;
+    return { index, id: step.id, act: step.act, phase: s.phase };
   }
 
   function snapshot() {
