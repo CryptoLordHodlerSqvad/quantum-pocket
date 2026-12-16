@@ -1,5 +1,5 @@
 {
-  "ch05.title": "Frankfurt, 1922: two silver traces",
+  "ch05.title": "Frankfurt, 1921-1922: silver through a magnet",
   "ch05.intro": {
     "explorer": "Since 1916 quantum theory says that an atom in a *magnetic field* can point in only a few directions. Many think it is a rule for calculating. Stern wants to see it with silver atoms.",
     "enthusiast": "In 1916 Sommerfeld and Debye write that an atom in a *magnetic field* can be oriented in only a few directions: they call it *space quantization*. Many physicists take it for a calculating device. In 1921 Stern proposes to put it to the test: a *beam* of silver atoms through a magnetic field that changes from one point to another.",
@@ -120,14 +120,14 @@
     "researcher": "Every atom ends up in one of the two traces: none in the middle, none between them. The continuous band expected classically does not form. The projection of the *magnetic moment* on the field has only two values, as *space quantization* required; why two, will be understood only after 1925."
   },
   "ch05.ladder.point": {
-    "explorer": "Think back to the plate: was there a full band or two traces with nothing between? Look for the card with the same shape.",
-    "enthusiast": "A continuous band and two separate traces are easy to tell apart: between the traces there is no silver. Look for the card that leaves the middle empty.",
-    "researcher": "A prediction with continuous orientations fills the middle; one with only two projections leaves it empty. Compare the shape of the deposit."
+    "explorer": "Think back to the plate: a full band, or separate traces? How many, and was there silver in the middle? Look for the card with the same shape.",
+    "enthusiast": "Count the traces on the plate and look at the middle: did any silver land there? Look for the card that draws the same.",
+    "researcher": "Continuous orientations fill the middle; three projections leave a trace in the middle; two leave it empty. Compare with the deposit."
   },
   "ch05.ladder.idle": {
-    "explorer": "Look at the drawings under the cards: a band or two traces?",
-    "enthusiast": "One drawing is a full band, the other two traces: which do you expect?",
-    "researcher": "Continuous band or two separate traces: which do you expect?"
+    "explorer": "Look at the drawings under the cards: which one do you expect?",
+    "enthusiast": "Three drawings, three predictions: which do you expect?",
+    "researcher": "Three predictions: which do you expect?"
   },
   "ch05.ladder.askName": "Gerlach",
   "ch05.ladder.ask": {
@@ -135,11 +135,11 @@
     "enthusiast": "After hours of *beam*, the silver on the glass shows two separate traces and not a single atom that went straight. We see in it direct experimental evidence of *space quantization*.",
     "researcher": "The *beam* splits into two discrete beams, and we find no undeflected atoms. We regard this as direct experimental evidence of *space quantization* in the *magnetic field*."
   },
-  "ch05.ladder.askBy": "Gerlach, 1922",
+  "ch05.ladder.askBy": "Gerlach and Stern, 1922",
   "ch05.depthSample": {
-    "explorer": "A silver atom in a magnetic field goes only up or down.",
-    "enthusiast": "The silver beam splits into two traces: no atoms in between.",
-    "researcher": "The projection of the magnetic moment on the field has only two values, and the beam splits."
+    "explorer": "Silver atoms fly through a magnet. Where do they land?",
+    "enthusiast": "In 1921 Stern sets out to test whether an atom in a magnetic field can point any which way.",
+    "researcher": "A silver beam in an inhomogeneous field tests whether space quantization is physical."
   },
   "ch05.then.classical": "In 1921 the classical expectation was a continuous band.",
   "ch05.then.bohr": "In 1922 Gerlach and Stern saw two traces, as Bohr required.",
@@ -212,5 +212,59 @@
   "ch05.card.experiment": "Gerlach and Stern, silver beam in an uneven magnetic field, Frankfurt",
   "ch05.card.symbol.force": "force on the atom along the field",
   "ch05.card.symbol.moment": "magnetic moment of the atom, one Bohr magneton",
-  "ch05.card.symbol.gradient": "how fast the field changes across the beam"
+  "ch05.card.symbol.gradient": "how fast the field changes across the beam",
+  "ch05.hypothesis.triplet": {
+    "explorer": "Some, probably Sommerfeld, also allow a third direction: sideways to the field. Those atoms get no push. Three traces on the plate: one up, one down, one in the middle.",
+    "enthusiast": "Not everyone excludes the sideways orientation. If it is allowed, some atoms feel no push and fly straight on: three traces, the middle one undeflected. Sommerfeld probably expected this triplet.",
+    "researcher": "If the orientation perpendicular to the field is allowed, the projection of the *magnetic moment* takes three values: along, across and against the field. Three beams, the central one undeflected. Whether the *beam* would split in two or in three was disputed; Sommerfeld probably expected a triplet."
+  },
+  "ch05.choice.three": "Three traces",
+  "ch05.then.triplet": "In 1922 some expected a third trace, undeflected, in the middle.",
+  "ch05.hint.triplet": {
+    "explorer": "Look at the middle of the plate: it is empty. Atoms pointing sideways would fly straight and leave a trace right there.",
+    "enthusiast": "On the plate no atom went straight on. A sideways orientation feels no push: if it existed, a third trace would sit in the middle.",
+    "researcher": "The deposit has no undeflected atoms. A perpendicular orientation gives zero force and a central beam; none is there. Only two projections occur."
+  },
+  "ch05.formula.triplet": "F equals plus or minus mu times the partial derivative of B with respect to z, or zero",
+  "ch05.step.count": "Step {n} of {total}",
+  "ch05.step.proposal.place": "Frankfurt, 1921",
+  "ch05.step.proposal.task": {
+    "explorer": "Stern has an idea. A silver atom is a tiny magnet, and a magnet in an uneven *magnetic field* is pushed, not only turned. Send a *beam* of silver atoms through one and see where they land.",
+    "enthusiast": "At Born's institute in Frankfurt, Stern wants to test *space quantization*: the rule that an atom in a *magnetic field* can point only in a few directions. A silver atom is a small magnet; in a field that changes from point to point it is pushed, more or less according to how it points.",
+    "researcher": "Stern proposes a direct test of *space quantization*. A silver atom carries a *magnetic moment*; in an inhomogeneous field the force depends on the projection of the moment on the field. A *beam* through such a field writes the projections on a plate."
+  },
+  "ch05.step.proposal.argument": {
+    "explorer": "If any direction is possible, every atom gets a different push: the spot only spreads into a band. If only a few directions are allowed, the beam breaks into a few separate pieces. Many doubt the rule is real.",
+    "enthusiast": "Classically the field only makes each atom turn around it, keeping its angle: every angle gives a different push, and the spot spreads into a band. With *space quantization* the beam breaks into a few pieces. For Stern the test would settle it. Debye had called the orientations a timetable for the electrons; Born saw a symbolic expression.",
+    "researcher": "Classically, by Larmor's theorem, each moment turns about the field at a fixed angle; the projections take every value and the *beam* only broadens. With *space quantization* only a few projections exist and the beam splits. Stern: the experiment would decide unequivocally between the quantum and the classical view. For Born, the quantization was a kind of symbolic expression."
+  },
+  "ch05.step.november.place": "Frankfurt, November 1921",
+  "ch05.step.november.task": {
+    "explorer": "Stern has gone to teach in Rostock. Gerlach goes on alone. With the field off, the silver atoms leave one small round spot on the glass. Now he turns the field on.",
+    "enthusiast": "Stern left for Rostock in October. Gerlach makes the first run alone: the beam passes a small round hole, then the magnet, and lands on glass. With the field off it leaves one small round spot. He switches the field on.",
+    "researcher": "With Stern in Rostock since October, Gerlach makes the first run with the field on. A round aperture shapes the *beam*; with no field it leaves a single small spot on the glass."
+  },
+  "ch05.step.november.argument": {
+    "explorer": "The spot gets wider, and that is all. A band, or a few pieces too close to tell apart? The picture is too blurred to say. One thing is sure: the silver atom is a magnet.",
+    "enthusiast": "The spot broadens. So the field does push the atoms: the silver atom is a magnet. But a band and a few pieces lying close together look the same at this sharpness. Gerlach and Stern claim no more than that.",
+    "researcher": "The spot broadens. Gerlach and Stern conclude only that the silver atom has a *magnetic moment*. A continuous band and a split smeared by the image of the round aperture cannot be told apart at this resolution: the run does not decide between the two views."
+  },
+  "ch05.step.february.place": "Frankfurt, February 1922",
+  "ch05.step.february.task": {
+    "explorer": "Gerlach swaps the round hole for a thin slit and runs the beam all night. Without quanta: a band. Bohr: two directions only. Others add a third, sideways, where atoms fly straight. Mount the apparatus.",
+    "enthusiast": "After a meeting in Göttingen the round hole becomes a thin slit, and Gerlach runs the *beam* for eight hours. Three expectations: a continuous band, the classical one; two traces, because Bohr's theory excludes the sideways orientation; three traces, with an undeflected one in the middle, as others expect. Mount the apparatus.",
+    "researcher": "After the Göttingen meeting the round aperture is replaced by a slit; the exposure lasts eight hours along a knife-edge magnet. Classical precession gives a continuous band; Bohr's theory, which excludes the perpendicular orientation, two beams; with that orientation allowed, three, the central one undeflected. Mount the apparatus."
+  },
+  "ch05.step.february.go": "To the bench",
+  "ch05.step.reply.place": "Copenhagen, 1922",
+  "ch05.step.reply.task": {
+    "explorer": "Gerlach mails Bohr a postcard with two photographs of the glass: without the field and with it.",
+    "enthusiast": "Gerlach mails Bohr a postcard with two photographs of the glass, without the field and with it, and congratulates him on the confirmation of his theory.",
+    "researcher": "In February Gerlach sends Bohr a postcard with the two photographs, without and with field: the experimental proof of *space quantization*, with congratulations on the confirmation of his theory."
+  },
+  "ch05.step.reply.argument": {
+    "explorer": "Bohr writes back with one question: are the atoms really only along the field or against it, never sideways? On the glass no atom went straight. Why only two, nobody can say yet.",
+    "enthusiast": "Bohr answers with a question: are the atoms only parallel or opposed to the field, never across it? The middle of the plate is empty. Why there are only two directions, and how the atoms line up so fast, nobody in 1922 can explain.",
+    "researcher": "Bohr replies asking whether the atoms are only parallel or opposed to the field, never perpendicular. No undeflected atom is on the plate. Why two projections, and how the atoms align without collisions, stays open in 1922."
+  }
 }

@@ -244,5 +244,6 @@
   "notebook.card.title": "Formula card",
   "notebook.card.symbols": "Symbols",
   "notebook.card.tested": "Tested by {experiment}",
-  "notebook.card.source": "{authors}, {journal} {volume}, {pages} ({year})"
+  "notebook.card.source": "{authors}, {journal} {volume}, {pages} ({year})",
+  "steps.paper": "Data from the paper: reported, not computed by the game."
 }

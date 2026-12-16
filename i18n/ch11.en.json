@@ -1,9 +1,9 @@
 {
   "ch11.title": "Orsay, 1986: one quantum at a time",
   "ch11.intro": {
-    "explorer": "In 1909 Taylor sees the *fringes* stay in feeble light, which does not prove one *photon* at a time. In 1986 Orsay manages it. On our bench a wave plate in one *interferometer* arm writes the path into the photon.",
-    "enthusiast": "In 1909 J. J. Thomson thinks that in very feeble light the *fringes* would change. The young Taylor tries: light from a dimmed flame, exposures of up to three months, fringes as sharp as ever. But the light of a flame, however dim, behaves like a classical wave in its counts. In 1986 Grangier, Roger and Aspect build a source that really gives a single *photon*.",
-    "researcher": "In 1909 Taylor, communicated by J. J. Thomson, photographs the diffraction of a needle with light dimmed by smoked glass: Thomson thought energy travelled in indivisible units and that at very low intensity diffraction would change. It does not. For decades this and other experiments are read as single-photon interference, but dimmed thermal light has the same statistics as a classical wave. In 1986 Grangier, Roger and Aspect, at the Institut d'Optique in Orsay, use an *atomic cascade*: the first *photon* announces the second, and counts are taken only in that window. Then they send those photons into an *interferometer*."
+    "explorer": "Light makes *fringes*, light and dark stripes, where two parts of a wave overlap. Does light also come in lumps, and does one lump alone make stripes? From Cambridge in 1909 to Orsay in 1985, you help those who tried.",
+    "enthusiast": "Light makes *fringes* where two parts of a wave overlap. In 1909 Einstein's light *quanta* are a heresy, and nobody can send light one quantum at a time. From Taylor's photographs in Cambridge to the atoms of Orsay in 1985, you follow the tests in order, the undecided ones too.",
+    "researcher": "From Thomson's indivisible units of 1907 to Grangier, Roger and Aspect at the Institut d'Optique (paper received in November 1985, published in 1986): which experiment can show a single *quantum* of light, and does that quantum interfere? You assist at each test in turn, those that could not decide included."
   },
   "ch11.problem": "A single *quantum*, sent alone, does it still interfere?",
   "ch11.known.ch02": {
@@ -22,9 +22,9 @@
   "ch11.instrument.lamp": "Flame dimmed with smoked glass",
   "ch11.instrument.plate": "Photographic plate",
   "ch11.hint.lamp": {
-    "explorer": "It gives fringes, as it did for Taylor. But feeble light behaves like a feeble wave: it does not prove a single quantum arrives. You need a source that announces each photon.",
-    "enthusiast": "The dimmed flame gives *fringes*, as in 1909. The trouble is elsewhere: the light of a flame, however feeble, has the same statistics as a classical wave. Two detectors behind a *beam splitter* fire together as often as a wave predicts. You need a source where a first *photon* announces the second.",
-    "researcher": "With chaotic light, even strongly attenuated, the *coincidences* behind a *beam splitter* respect the classical limit: the ratio α of Grangier, Roger and Aspect stays at least one. The *fringes* are there, but they say nothing about the *quantum*. In the *atomic cascade* the detection of the first *photon* opens a short window, and inside the window two photons together are very unlikely."
+    "explorer": "Remember Taylor's plates and the lamp of 1956: a dimmed flame gives stripes, but its clicks behave like those of a faint wave. You need a source that announces each photon.",
+    "enthusiast": "The dimmed flame gives *fringes*, as in 1909. But its light, however feeble, clicks like a classical wave, as the lamp of 1956 showed. You need a source where a first *photon* announces the second.",
+    "researcher": "With chaotic light, even strongly attenuated, the *coincidences* behind a *beam splitter* respect the classical limit: the ratio α of Grangier, Roger and Aspect stays at least one. The *fringes* are there, but they say nothing about the *quantum*. In the *atomic cascade* the detection of the first *photon* opens a short window."
   },
   "ch11.hint.plate": {
     "explorer": "This interferometer does not draw fringes on a screen. It has two outputs, and it counts how many photons leave by one and how many by the other.",
@@ -42,9 +42,9 @@
     "researcher": "In his 1949 account Bohr writes that Einstein, in 1927, suggested controlling the *momentum* transferred to the first diaphragm to decide which slit the *electron* had passed before reaching the plate, without losing the interference. The scene is not in the printed Solvay proceedings: it is Bohr's recollection. Applied to the marker: the path can be read and the visibility stays full."
   },
   "ch11.hypothesis.woottersZurek": {
-    "explorer": "Wootters and Zurek: the better the path is written, the lower the fringes. But they fall slowly: even knowing quite a lot, the fringes stay almost full.",
-    "enthusiast": "In 1979 Wootters and Zurek do the calculation for a path known only in part. Result: the *fringes* fall continuously, not all at once, and stay surprisingly sharp even when the path is known fairly well. They present it as a quantitative form of Bohr's complementarity.",
-    "researcher": "Wootters and Zurek, in 1979, treat incomplete which-path information and find that the pattern stays surprisingly sharp even when the trajectories are determined with fair accuracy. The passage between Bohr's two extremes is continuous. With a pure marker turning the polarization by an angle φ in one arm, the visibility is |cos φ|; the path distinguishability is |sin φ|."
+    "explorer": "Wootters and Zurek: the better the path is written in the photon, the lower the oscillations, falling bit by bit rather than all at once.",
+    "enthusiast": "In 1979 Wootters and Zurek calculate what happens when the path is known only in part. Their answer: the *fringes* do not vanish all at once, they fall continuously as the path becomes better known. They present it as a quantitative form of Bohr's complementarity.",
+    "researcher": "Wootters and Zurek, 1979, treat incomplete which-path information and present it as a quantitative formulation of Bohr's complementarity: the pattern fades continuously between Bohr's two extremes. For a pure marker turning the polarization by φ in one arm, this gives visibility |cos φ| and path distinguishability |sin φ|."
   },
   "ch11.choice.full": "Full oscillations, as without the wave plate",
   "ch11.choice.shrinks": "Lower oscillations, but not gone",
@@ -140,13 +140,13 @@
     "researcher": "Each heralded *photon* fires one output only, and the *probability* of which oscillates with the path difference: both paths contribute to the probability. The marker does not touch the path: the which-path information is now written in the photon itself, and the visibility falls as the overlap of the two polarizations. The game's marker comes from the 1999 experiment; the single photon is the one of 1986."
   },
   "ch11.ladder.point": {
-    "explorer": "Think back to the wave plate: turning it a little, did the oscillations collapse or fall slowly?",
-    "enthusiast": "With the wave plate barely turned, the path is written only a little. Do the oscillations vanish at once or fall little by little?",
-    "researcher": "One card keeps the visibility full at every angle, the other makes it fall as the cosine of the angle. Compare with what you measured halfway."
+    "explorer": "Read the two cards again: what does each one say the wave plate does to the rise and fall?",
+    "enthusiast": "Each card makes its own prediction for a plate turned only a little. Which do you expect?",
+    "researcher": "One card keeps the visibility full at every angle, the other makes it depend on the angle. Which do you expect at this angle?"
   },
   "ch11.ladder.idle": {
-    "explorer": "Look at the drawings under the cards: do the oscillations stay full or get lower?",
-    "enthusiast": "One drawing has the oscillations always full, the other lower: which do you expect?",
+    "explorer": "Read the two cards again: what does each one say the wave plate does?",
+    "enthusiast": "Each card predicts its own height for the oscillations: which do you expect?",
     "researcher": "Full visibility or visibility that depends on the angle: which do you expect?"
   },
   "ch11.ladder.askName": "Grangier, Roger and Aspect",
@@ -157,9 +157,9 @@
   },
   "ch11.ladder.askBy": "Grangier, Roger and Aspect, 1986",
   "ch11.depthSample": {
-    "explorer": "The oscillations fall because the path is written in the photon.",
-    "enthusiast": "The visibility falls continuously as the path becomes distinguishable.",
-    "researcher": "Visibility and distinguishability obey Englert's inequality, with equality for pure markers."
+    "explorer": "Two detectors, one short window: do they click together?",
+    "enthusiast": "A first photon opens a short window for two detectors.",
+    "researcher": "The ratio α of coincidences to accidental coincidences tests every classical wave model."
   },
   "ch11.then.einstein": "In 1927 Einstein wanted to read the path and keep the fringes.",
   "ch11.then.woottersZurek": "In 1979 the *visibility* falls continuously as the path becomes known.",
@@ -246,5 +246,126 @@
   "ch11.card.experiment": "Schwindt, Kwiat and Englert, path marked by polarization",
   "ch11.card.symbol.visibility": "visibility of the fringes",
   "ch11.card.symbol.distinguishability": "how well the two paths can be told apart",
-  "ch11.formula.duality": "V squared plus D squared is at most one"
+  "ch11.formula.duality": "V squared plus D squared is at most one",
+  "ch11.step.count": "Step {n} of {total}",
+  "ch11.step.today": "How we see it today",
+  "ch11.step.bet.yes": "Yes",
+  "ch11.step.bet.no": "No",
+  "ch11.step.bet.unknown": "I don't know",
+  "ch11.step.bet.right": "You expected it.",
+  "ch11.step.bet.wrong": "You expected the opposite.",
+  "ch11.step.bet.watched": "You chose to just watch.",
+  "ch11.step.curve.sharp": "Stripes as sharp as in bright light",
+  "ch11.step.curve.chance": "Clicks together by pure chance",
+  "ch11.step.curve.wave": "The fewest any wave allows",
+  "ch11.step.curve.visibility": "Full rise and fall",
+  "ch11.step.plateX": "Place across the plate, in stripes",
+  "ch11.step.plateY": "Darkened grains",
+  "ch11.step.gatesX": "Windows opened, in thousands",
+  "ch11.step.gatesY": "Clicks together ÷ chance",
+  "ch11.step.taylor.place": "Cambridge, 1909",
+  "ch11.step.taylor.task": {
+    "explorer": "J. J. Thomson thinks the energy of light travels in separate lumps, far apart when light is faint. Then the stripes behind a needle might change. Geoffrey Taylor dims a gas flame with smoked glass and photographs them.",
+    "enthusiast": "Thomson's theory: the energy of light sits in indivisible units spread unevenly over the wave; dimming the light only spaces them out. If only a few units pass at once, he suggests, the *fringes* behind an obstacle should change. Taylor photographs the shadow of a needle in light cut down by smoked glass, with ever longer exposures. Each point on the chart: grains darkened at one place.",
+    "researcher": "Thomson (1907): energy distributed unevenly over the wave front, in regions that do not shrink as the intensity falls. Reduce the intensity until only a few units fall on a Huygens zone at once, he suggests, and diffraction should be modified. Taylor: the shadow of a needle, a slit in front of a gas flame, smoked-glass screens, exposure times in the inverse ratio of the intensities, the longest {hours} hours. Each point: grains darkened at one place of the plate."
+  },
+  "ch11.step.taylor.ask": "In light this feeble, will the stripes stay sharp?",
+  "ch11.step.taylor.holds": {
+    "explorer": "As sharp as ever. Taylor concludes only that Thomson's lumps, if they exist, carry very little energy. Nothing is proved about light coming in lumps.",
+    "enthusiast": "In no case is the pattern less sharp. Taylor draws only an upper limit on the energy of one of Thomson's units, and says nothing of light quanta.",
+    "researcher": "«In no case was there any diminution in the sharpness of the pattern.» The energy density of the feeblest light sets, according to Thomson, an upper limit to the energy of one indivisible unit. No claim about single quanta is made."
+  },
+  "ch11.step.taylor.fails": {
+    "explorer": "The stripes came out blurred this time: a rare fluctuation of a finite number of grains.",
+    "enthusiast": "The stripes came out less sharp this time: with a finite number of grains this happens, very rarely.",
+    "researcher": "The fitted visibility lies beyond the allowed number of standard errors: a rare fluctuation of a finite sample of grains."
+  },
+  "ch11.step.taylor.today": {
+    "explorer": "Today we know this test cannot decide. A faint wave also darkens grains one by one, more where it is brighter, and draws the same stripes.",
+    "enthusiast": "Today we know the test cannot decide: a classical wave, however faint, darkens the grains of a plate at random, more often where it is brighter. Lumps and faint waves leave the same picture.",
+    "researcher": "Seen today: with a quantized detector, a classical field gives grains at random with a rate proportional to the intensity, the same statistics as the light of a dimmed flame. Grangier, Roger and Aspect point out in 1986 that no such experiment used single-photon states."
+  },
+  "ch11.step.hbt.place": "Jodrell Bank, 1956",
+  "ch11.step.hbt.task": {
+    "explorer": "Robert Hanbury Brown and Richard Twiss split the light of a mercury lamp in two with a half-silvered mirror, a *beam splitter*. A detector on each side clicks when light arrives. In short windows of time, they count clicks together.",
+    "enthusiast": "Hanbury Brown and Twiss want to measure stars. First, a test: mercury light, a half-silvered mirror as *beam splitter*, a detector on each side. In each short window of time they note whether both sides clicked. Chance alone gives a known number of *coincidences*; the chart divides the count by it.",
+    "researcher": "A mercury line, a half-silvered *beam splitter*, two photomultipliers. Here the measurement is replayed as short counting windows: the chart shows the *coincidences* divided by the product of the single-side rates, which is one for uncorrelated clicks."
+  },
+  "ch11.step.hbt.ask": "Will they click together only as often as chance?",
+  "ch11.step.hbt.holds": "They click together only as often as chance.",
+  "ch11.step.hbt.fails": {
+    "explorer": "No: about twice as often as chance. Is light coming in lumps? Edward Purcell shows that plain waves do it too: the brightness of lamp light flickers, and both sides see the same flicker.",
+    "enthusiast": "About twice as many *coincidences* as chance. Some read it as proof of light quanta, others say quanta forbid it. Purcell answers that classical waves explain it: the intensity of a lamp fluctuates, and the two halves fluctuate together.",
+    "researcher": "The ratio comes out near two. Purcell (1956) explains it as a fluctuation effect of classical waves: the intensity of chaotic light fluctuates and the two halves of the beam fluctuate together. No proof of light quanta, in either direction."
+  },
+  "ch11.step.hbt.today": {
+    "explorer": "Today the doubling is the same in the wave picture and in quantum theory: counting clicks together on lamp light cannot tell lumps from a flickering wave.",
+    "enthusiast": "Today this is called bunching: thermal light gives twice the chance *coincidences*, in the wave picture as in quantum theory. To see something no wave can do, you need fewer coincidences than chance.",
+    "researcher": "Today: thermal light has a normalised second-order correlation of two at zero delay, classical and quantum alike. Only a value below one, antibunching, is out of reach of every classical field."
+  },
+  "ch11.step.cascade.place": "Berkeley 1974, Rochester 1977",
+  "ch11.step.cascade.task": {
+    "explorer": "John Clauser at Berkeley counts clicks together on light from atoms that emit two *photons* in a row, an *atomic cascade*. In Rochester, Kimble, Dagenais and Mandel watch the light of single atoms.",
+    "enthusiast": "Clauser counts *coincidences* between photomultipliers on the *photons* of an *atomic cascade*. Three years later Kimble, Dagenais and Mandel look at light scattered by single atoms in a laser beam.",
+    "researcher": "Clauser (Phys. Rev. D, 1974): coincidences among photomultipliers on cascade *photons*, against semiclassical theories where the photoemission *probability* follows the classical intensity. Kimble, Dagenais and Mandel (Phys. Rev. Lett., 1977): resonance fluorescence of single atoms."
+  },
+  "ch11.step.cascade.argument": {
+    "explorer": "Both see fewer clicks together than any classical wave allows. Strong hints, but no clean test yet of one *photon* meeting a *beam splitter*.",
+    "enthusiast": "Both results go against a classical field. But nobody has yet sent one well-announced *photon* on a *beam splitter* and checked what the two sides record.",
+    "researcher": "Grangier, Roger and Aspect cite both among the nonclassical effects already demonstrated, and add: there has still been no test of single-photon states on a beam splitter."
+  },
+  "ch11.step.orsay.place": "Orsay, 1985",
+  "ch11.step.orsay.task": {
+    "explorer": "Philippe Grangier, Gérard Roger and Alain Aspect use atoms that emit two *photons* in a row. The first one opens a window of {window} billionths of a second; only then do the two detectors behind a *beam splitter* count.",
+    "enthusiast": "The source is an *atomic cascade*: the first *photon* announces that a second is on its way. Its detection opens a window of {window} nanoseconds, a nanosecond being a billionth of a second, and only in that window do the detectors on the two sides of a *beam splitter* count. The chart divides the clicks together by what chance gives.",
+    "researcher": "Triggered detection: the first *photon* of the cascade opens a gate of {window} ns for the two photomultipliers behind the *beam splitter*. The ratio α is the probability of a coincidence in a gate divided by the product of the probabilities of a click on each side; any classical wave gives α of at least one."
+  },
+  "ch11.step.orsay.ask": "Will both sides click together at least as often as chance?",
+  "ch11.step.orsay.holds": "The two sides click together at least as often as chance.",
+  "ch11.step.orsay.fails": {
+    "explorer": "Far less often. What enters the window is detected once, on one side only: no wave split in two does that.",
+    "enthusiast": "Far fewer *coincidences* than chance. A classical wave split in two must fire both sides together at least by chance: here something is detected once, on one side only.",
+    "researcher": "α comes out well below one, the bound of every classical wave model. Grangier, Roger and Aspect measure α = {alpha} ± {error}, more than {sigmas} *standard deviations* below one."
+  },
+  "ch11.step.orsay.today": {
+    "explorer": "Today we call it one *photon*: it is detected once, never on both sides. The few clicks together come from other atoms that emit in the same window.",
+    "enthusiast": "This is a single-*photon* state, as quantum theory describes it. The few remaining *coincidences* come from other atoms of the source emitting in the same window: with more atoms per window, α climbs towards one.",
+    "researcher": "Quantum theory gives α from Nw, the number of cascades in one gate, and f, close to one: α is small when Nw is small and climbs towards one as Nw grows. The remaining coincidences are photons from other atoms in the same gate."
+  },
+  "ch11.step.fringes.place": "Orsay, 1985",
+  "ch11.step.fringes.task": {
+    "explorer": "Same source, same window. Now the light enters an *interferometer*: two paths that split and meet again, with a detector at each exit. A mirror moves to lengthen one path a little at a time.",
+    "enthusiast": "Same source and same window. The light now crosses a Mach-Zehnder *interferometer*: two paths that meet again at a second *beam splitter*, a detector at each exit. A mirror lengthens one path step by step; on the chart, one wavelength is one whole wave of this light.",
+    "researcher": "Same cascade and gate, the *beam splitter* now the first of a Mach-Zehnder; the path difference changes step by step by a piezo-driven mirror, counts at both outputs inside the gate. Chart: clicks of one output per step against path difference in wavelengths."
+  },
+  "ch11.step.fringes.ask": "One at a time, will the counts rise and fall?",
+  "ch11.step.fringes.holds": {
+    "explorer": "Yes. Each photon fires one detector only, and yet the counts rise and fall with the path, as a wave's would.",
+    "enthusiast": "The counts rise and fall with full height: each *photon* fires a single detector, and still the two exits oscillate like the two outputs of a wave.",
+    "researcher": "The two outputs oscillate in opposition; GRA find a visibility above {visibility} % at any α. One heralded quantum is detected once and yet interferes."
+  },
+  "ch11.step.fringes.fails": "The counts stayed flat: a rare fluctuation.",
+  "ch11.step.bench.place": "Los Alamos, 1999",
+  "ch11.step.bench.task": {
+    "explorer": "Paul Schwindt, Paul Kwiat and Berthold-Georg Englert put a wave plate in one arm. It turns the direction in which the light vibrates there, so each photon carries a mark of its path. Does the rise and fall change?",
+    "enthusiast": "Schwindt, Kwiat and Englert place a wave plate in one arm of the *interferometer*. It turns the polarization, the direction in which the light vibrates, in that arm only: the path is now written in the *photon*. Mount the apparatus and measure.",
+    "researcher": "Schwindt, Kwiat and Englert, 1999: a half-wave plate in one arm marks the path in the polarization, φ being twice the plate's angle. Nobody reads the mark. Mount the apparatus and measure the visibility."
+  },
+  "ch11.step.bench.go": "To the bench",
+  "ch11.step.duality.place": "Los Alamos, 1999",
+  "ch11.step.duality.task": {
+    "explorer": "Schwindt, Kwiat and Englert turn the wave plate to one angle after another. At each angle they measure the rise and fall, and how well the photon's mark tells its path.",
+    "enthusiast": "At each angle of the wave plate the team measures two things: the *visibility* of the oscillations, and how well the path could be told apart from the *photon*'s polarization.",
+    "researcher": "For a series of plate angles they measure the *visibility* V and, separately, the which-path distinguishability D obtainable from the polarization."
+  },
+  "ch11.step.duality.argument": {
+    "explorer": "The better the path can be told, the lower the rise and fall. The two share one budget, and at every angle they use it all.",
+    "enthusiast": "Visibility and distinguishability trade against each other: as one grows, the other falls, along the curve Englert's relation predicts.",
+    "researcher": "The measured pairs lie on the curve of Englert's duality relation: V squared plus D squared equals one for a pure marker, and never exceeds it."
+  },
+  "ch11.step.duality.today": {
+    "explorer": "Nobody reads the mark and nothing pushes the photon. It is enough that the path is written somewhere.",
+    "enthusiast": "Englert's proof of 1996 uses no uncertainty relation at all: the *fringes* fall because the path is correlated with the marker, not because of a random push.",
+    "researcher": "Englert, 1996: Heisenberg's relation does not enter the proof in any form. The loss of visibility comes from the correlation between path and marker."
+  }
 }

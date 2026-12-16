@@ -33,6 +33,10 @@ export function createSteps({ doc, t, chapter, seed, depth, onTest, onStep, onDo
     refresh();
   }
 
+  function judged(law) {
+    if (steps[index].act === 'bench' && steps[index].law === law) advance();
+  }
+
   function view() {
     const step = steps[index];
     const params = step.params ?? {};
@@ -93,5 +97,5 @@ export function createSteps({ doc, t, chapter, seed, depth, onTest, onStep, onDo
     restore({});
   }
 
-  return { view, state, snapshot, restore, reset, benchReady };
+  return { view, judged, state, snapshot, restore, reset };
 }

@@ -1,11 +1,11 @@
 {
-  "ch07.title": "New York, 1927: elettroni su un cristallo",
+  "ch07.title": "New York, 1921-1927: elettroni sul nichel",
   "ch07.intro": {
-    "explorer": "Nel 1924 de Broglie propone che anche un elettrone abbia la sua onda, più corta quanto più va veloce. A New York, Davisson e Germer sparano elettroni su un pezzo di nichel per studiare altro.",
-    "enthusiast": "Nel 1924, nella sua tesi a Parigi, Louis de Broglie propone che ogni particella porti con sé un'onda, con lunghezza pari alla *costante di Planck* divisa per la quantità di moto. Un anno prima aveva scritto che un fascio di *elettroni* attraverso un foro piccolo dovrebbe diffrangersi. Ai Bell Labs di New York, Davisson e Germer sparano elettroni sul nichel, ma per studiare gli atomi, non le onde.",
-    "researcher": "Nella tesi del 1924, stampata negli Annales de Physique nel 1925, de Broglie associa a ogni particella un'onda con lunghezza h/p. Già nel 1923, ai Comptes Rendus, aveva scritto che un fascio di *elettroni* attraverso un'apertura abbastanza piccola dovrebbe dare diffrazione, e che lì forse andavano cercate le conferme. Ai Bell Telephone Laboratories di New York, Davisson e Germer bombardano un bersaglio di nichel con elettroni lenti e misurano quanti ne tornano indietro a ogni angolo. Cercano la struttura degli atomi. Dopo un incidente studiano come la diffusione dipende dalla direzione del *cristallo*, e quello che trovano, scrivono, è del tutto in contrasto con le loro attese."
+    "explorer": "Nel 1921, a New York, Clinton Davisson spara *elettroni* lenti contro il nichel e conta quelli che rimbalzano. Spera di disegnare l'interno dell'atomo. Tu sei il suo assistente.",
+    "enthusiast": "Alla Western Electric di New York, dal 1921, Clinton Davisson bombarda il nichel con *elettroni* lenti e misura quanti tornano indietro a ogni angolo. Spera di esplorare l'interno dell'atomo, come Rutherford con le particelle alfa. Lo assisti in sei anni di lavoro.",
+    "researcher": "Dal 1921 Davisson, alla Western Electric di New York, misura la diffusione elastica di *elettroni* lenti dal nichel in funzione dell'angolo, sperando di ricavare dalle deviazioni il campo dell'atomo, come Rutherford con le particelle alfa. Il lavoro passa per un vicolo cieco, un incidente e un tubo nuovo prima di stabilire qualcosa."
   },
-  "ch07.problem": "Perché gli elettroni escono dal *cristallo* solo in certe direzioni?",
+  "ch07.problem": "Che cosa rivelano gli *elettroni* lenti rimbalzati dal nichel?",
   "ch07.known.ch06": {
     "explorer": "un quanto di luce porta anche una spinta, una quantità di moto",
     "enthusiast": "un quanto di luce porta una quantità di moto h/λ, come mostra lo spostamento di Compton",
@@ -17,9 +17,9 @@
   "ch07.instrument.polycrystal": "Blocco di nichel comune",
   "ch07.instrument.screen": "Schermo fluorescente",
   "ch07.hint.polycrystal": {
-    "explorer": "Il nichel comune è fatto di tantissimi cristalli minuscoli, girati ognuno a modo suo. Gli elettroni escono in tutte le direzioni, con una sola gobba dolce e nessun picco netto. Serve un cristallo solo, grande.",
-    "enthusiast": "Con il nichel comune, fatto di moltissimi cristalli piccoli orientati a caso, Davisson e Germer vedevano una curva liscia con un solo massimo. I picchi comparvero solo quando il bersaglio diventò pochi cristalli grandi: serve un *reticolo* di atomi ordinato.",
-    "researcher": "Prima dell'incidente il bersaglio era nichel policristallino: la corrente diffusa contro l'angolo era una curva liscia con un solo massimo, come mostra la prima figura del loro articolo. Dopo la ricottura il blocco era diventato una decina di cristalli grandi, e comparvero fasci netti. Per un fascio serve un *reticolo* regolare abbastanza esteso: tanti cristallini orientati a caso sommano le loro figure e le confondono in una curva liscia."
+    "explorer": "Il nichel comune è fatto di innumerevoli cristallini, ognuno girato a modo suo. Con quello Davisson vide sempre curve lisce. Ripensa a che cosa cambiò dopo l'incidente.",
+    "enthusiast": "Il nichel comune è fatto di moltissimi piccoli cristalli orientati a caso, e con quello le curve restavano lisce. Ripensa a che cosa fece al bersaglio il lungo riscaldamento del 1925.",
+    "researcher": "Prima dell'incidente il bersaglio era nichel policristallino e la corrente in funzione dell'angolo era liscia, come mostra la prima figura del loro articolo. Ripensa a che cosa gli fece la ricottura del 1925, e a che cosa montarono poi Davisson e Germer."
   },
   "ch07.hint.screen": {
     "explorer": "Per vedere elettroni così lenti su uno schermo servì un trucco inventato anni dopo. Davisson e Germer misuravano la corrente con un collettore che gira intorno al cristallo.",
@@ -50,9 +50,9 @@
     "researcher": "Incidenza normale, *elettroni* da {voltage} *volt*. Le file di atomi sulla faccia del *cristallo* distano {spacing} ångström. A quale *colatitudine*, contata dal fascio incidente, cade il massimo del primo ordine?"
   },
   "ch07.anecdote.accident": {
-    "explorer": "Il {day} febbraio 1925 una bottiglia di *aria liquida* esplode, il tubo si rompe e il nichel rovente si ossida. Per ripulirlo lo scaldano a lungo: diventa pochi cristalli grandi. Senza l'incidente, niente picchi.",
-    "enthusiast": "Il quaderno di laboratorio dice {day} febbraio 1925: una bottiglia di *aria liquida* esplode mentre il bersaglio è caldissimo, il tubo si rompe e il nichel si ossida. Per pulirlo lo scaldano a lungo, e senza volerlo lo trasformano in una decina di cristalli grandi. L'articolo del 1927 data l'incidente ad aprile 1925.",
-    "researcher": "Nell'articolo del 1927 l'incidente è di aprile 1925: una bottiglia di *aria liquida* esplode mentre il bersaglio è ad alta temperatura, il tubo si rompe e il nichel si ossida pesantemente. Il quaderno, nella grafia di Germer, porta invece la data del {day} febbraio 1925; le riparazioni finiscono ad aprile, e le curve nuove arrivano a metà maggio. Il riscaldamento prolungato per togliere l'ossido ricristallizza il bersaglio in una decina di cristalli grandi."
+    "explorer": "Il {day} febbraio 1925 il quaderno annota una trappola incrinata e il nichel caldo molto ossidato. Il lungo riscaldamento per pulirlo ne fece una decina di cristalli grandi. L'articolo del 1927 parla di una bottiglia di *aria liquida* esplosa.",
+    "enthusiast": "Il quaderno, {day} febbraio 1925, nella grafia di Germer: una trappola incrinata, un bersaglio molto ossidato. Pulirlo con un lungo riscaldamento lo trasformò, senza che nessuno lo volesse, in una decina di cristalli grandi. L'articolo del 1927 lo racconta come una bottiglia di *aria liquida* esplosa, ad aprile 1925.",
+    "researcher": "Il quaderno, nella grafia di Germer, porta la data del {day} febbraio 1925: una trappola incrinata e un bersaglio molto ossidato. L'articolo del 1927 data l'incidente ad aprile 1925 e dice che una bottiglia di *aria liquida* esplose mentre il bersaglio era caldo. Le riparazioni finiscono ai primi di aprile e le curve nuove arrivano a metà maggio. Il lungo riscaldamento che tolse l'ossido ricristallizzò il bersaglio in una decina di cristalli grandi."
   },
   "ch07.anecdote.elsasser": {
     "explorer": "Due anni prima un giovane fisico tedesco, Elsasser, aveva previsto proprio questo: elettroni su un cristallo per vedere le onde di de Broglie.",
@@ -115,9 +115,9 @@
     "researcher": "Una previsione dà fasci fissi per la geometria del *cristallo*, l'altra un angolo che dipende dalla *lunghezza d'onda*, quindi dalla tensione. Confronta i picchi misurati a tensioni diverse."
   },
   "ch07.ladder.idle": {
-    "explorer": "Guarda i disegni sotto le carte: il picco resta fermo o si sposta?",
-    "enthusiast": "Un disegno ha i picchi sempre allo stesso posto, l'altro no: quale ti aspetti?",
-    "researcher": "Angolo fisso o angolo che dipende dalla tensione: quale ti aspetti?"
+    "explorer": "Guarda i disegni sotto le carte: quale ti aspetti?",
+    "enthusiast": "Due disegni, due previsioni: quale ti aspetti?",
+    "researcher": "Due previsioni: quale ti aspetti?"
   },
   "ch07.ladder.askName": "de Broglie",
   "ch07.ladder.ask": {
@@ -127,9 +127,9 @@
   },
   "ch07.ladder.askBy": "de Broglie, 1924",
   "ch07.depthSample": {
-    "explorer": "Gli elettroni escono dal cristallo solo in certe direzioni, come un'onda.",
-    "enthusiast": "Il picco si sposta con la tensione, come vuole l'onda di de Broglie.",
-    "researcher": "Il massimo del primo ordine segue la formula del reticolo con la lunghezza d'onda h/p."
+    "explorer": "Elettroni lenti rimbalzano sul nichel. Che cosa dicono del metallo?",
+    "enthusiast": "Dal 1921 Davisson conta gli elettroni che un bersaglio di nichel rimanda indietro a ogni angolo.",
+    "researcher": "Diffusione elastica di elettroni lenti dal nichel, da un policristallo a un cristallo singolo."
   },
   "ch07.then.transparent": "Nel 1926 si aspettavano fasci lungo direzioni fisse del cristallo.",
   "ch07.then.debroglie": "Nel 1927 l'angolo del picco torna con l'onda di de Broglie.",
@@ -214,5 +214,101 @@
     "explorer": "Misurato nel {year} da {authors}: picco a {value}° con {voltage} V ({journal} {volume}, {pages})",
     "enthusiast": "Misurato nel {year} da {authors}: picco a {value}° con {voltage} V ({journal} {volume}, {pages})",
     "researcher": "{authors}, {journal} {volume}, {pages} ({year}): fascio a {value}° dal fascio incidente con {voltage} V, incertezza non pubblicata"
+  },
+  "ch07.step.count": "Passo {n} di {total}",
+  "ch07.step.today": "Come lo vediamo oggi",
+  "ch07.step.bet.yes": "Sì, proprio lì",
+  "ch07.step.bet.no": "No, altrove",
+  "ch07.step.bet.unknown": "Non lo so",
+  "ch07.step.bet.right": "Te lo aspettavi.",
+  "ch07.step.bet.wrong": "Ti aspettavi il contrario.",
+  "ch07.step.bet.watched": "Hai scelto di guardare e basta.",
+  "ch07.step.curve.debroglie": "Dove la formula mette il fascio",
+  "ch07.step.axisX": "Tensione in volt",
+  "ch07.step.axisY": "Corrente al collettore",
+  "ch07.step.shells.place": "New York, 1921",
+  "ch07.step.shells.task": {
+    "explorer": "Davisson e Charles Kunsman sparano *elettroni* lenti contro un pezzo di nichel. Un collettore gli gira attorno e raccoglie quelli che rimbalzano a piena velocità. Circa uno su cento.",
+    "enthusiast": "Alla Western Electric di New York, Davisson e il nuovo collega Kunsman lanciano *elettroni* lenti sul nichel. Circa uno su cento rimbalza indietro senza quasi perdere velocità. Un collettore che ruota per {sweep} gradi li conta, angolo per angolo.",
+    "researcher": "Davisson e Kunsman trovano che circa uno su cento degli elettroni di un fascio di *elettroni* lenti sul nichel torna indietro praticamente senza perdere energia. Un collettore che ruota per {sweep} gradi misura quella corrente in funzione dell'angolo."
+  },
+  "ch07.step.shells.argument": {
+    "explorer": "La curva ha gobbe leggere. Davisson le legge come una mappa degli elettroni attorno a ogni atomo, come Rutherford con le alfa. Altri cinque metalli e due anni dopo: niente di convincente. Il progetto si ferma.",
+    "enthusiast": "La corrente ha piccole gobbe con l'angolo. Davisson immagina un elettrone catturato da un atomo e deviato, come le alfa di Rutherford: le gobbe dovrebbero disegnare i gusci di elettroni dell'atomo. Altri cinque metalli, vuoto migliore: risultati uniformemente deludenti. Alla fine del 1923 Kunsman se ne va e Davisson lascia perdere.",
+    "researcher": "Il modello di Davisson: un *elettrone* incidente catturato dal campo dell'atomo viene deviato di un grande angolo senza perdere energia, quindi la distribuzione angolare dovrebbe rivelare il campo, come la diffusione delle alfa rivelò il nucleo. Su Science propongono un modello a gusci. Altri due anni e cinque metalli danno risultati uniformemente deludenti; alla fine del 1923 il progetto è abbandonato."
+  },
+  "ch07.step.accident.place": "New York, 1925",
+  "ch07.step.accident.task": {
+    "explorer": "Lester Germer prende il posto di Kunsman. Il {day} febbraio 1925 trova incrinata una parte di vetro del tubo e il nichel caldo coperto di ossido. Per pulirlo, lo scaldano a lungo.",
+    "enthusiast": "Lester Germer raggiunge Davisson nell'ottobre 1924. Il {day} febbraio 1925 il quaderno annota una trappola incrinata e un bersaglio molto ossidato. Per pulire il nichel lo scaldano a lungo, nel vuoto e nell'idrogeno. L'articolo del 1927 lo racconta diversamente: aprile 1925, una bottiglia di *aria liquida* esplosa.",
+    "researcher": "Germer torna sul progetto nell'ottobre 1924. Quaderno, {day} febbraio 1925: trappola incrinata, bersaglio molto ossidato. L'ossido viene ridotto con un riscaldamento prolungato nel vuoto e nell'idrogeno. L'articolo del 1927 data l'incidente ad aprile 1925 e lo attribuisce a una bottiglia di *aria liquida* esplosa."
+  },
+  "ch07.step.accident.argument": {
+    "explorer": "Ad aprile le curve sono di nuovo come nel 1921. Poi, a metà maggio, compaiono picchi netti. Al microscopio il nichel è diventato una decina di cristalli grandi. Decidono di provare un cristallo solo.",
+    "enthusiast": "Dai primi di aprile le curve somigliano a quelle del 1921. A metà maggio, all'improvviso, picchi netti. Aprono il tubo: il riscaldamento ha trasformato il bersaglio in una decina di grandi facce di *cristallo*. Quindi la figura viene da come sono disposti gli atomi, non dall'atomo stesso. Decidono di far crescere un cristallo singolo.",
+    "researcher": "Di nuovo in funzione ai primi di aprile, il tubo dà prima curve come nel 1921; a metà maggio compaiono massimi mai visti. Con il microscopista F. F. Lucas trovano il bersaglio ricristallizzato in una decina di grandi facce. È la disposizione degli atomi nel *cristallo*, non la struttura dell'atomo, a dare forma alla diffusione: si mettono a preparare un cristallo singolo di orientazione nota."
+  },
+  "ch07.step.april.place": "New York, aprile 1926",
+  "ch07.step.april.task": {
+    "explorer": "Ora il bersaglio è un unico *cristallo* di nichel, e il collettore può anche girare attorno al fascio. Davisson e Germer si aspettano elettroni che escono lungo i corridoi aperti tra le file di atomi.",
+    "enthusiast": "Un *cristallo* singolo di nichel, tagliato e montato in un tubo nuovo. Il collettore ora si allontana dal fascio e gli gira anche attorno. Davisson e Germer si aspettano fasci intensi lungo i corridoi aperti tra le file di atomi, dove gli elettroni dovrebbero passare più facilmente.",
+    "researcher": "Un *cristallo* singolo del metallurgista dell'azienda è montato in un tubo il cui collettore si muove in *colatitudine*, l'angolo dal fascio incidente, e in azimut attorno a esso. L'attesa: fasci lungo le direzioni trasparenti, le direzioni libere del reticolo cristallino."
+  },
+  "ch07.step.april.argument": {
+    "explorer": "Dopo un anno di lavoro: quasi niente. Le curve con l'angolo sono piatte, e girando attorno al fascio si vede solo un debole accenno di una figura che si ripete tre volte. Davisson è scoraggiato.",
+    "enthusiast": "Dopo un intero anno di preparazione i risultati sono ancora meno interessanti di quelli del 1921. Le curve con l'angolo non mostrano in sostanza niente; girando attorno al fascio si vede al più un debole accenno della simmetria per tre del cristallo. I corridoi non trovano conferma.",
+    "researcher": "Le curve in colatitudine non mostrano in sostanza niente; quelle in azimut danno al più una debole indicazione della simmetria per tre attorno al fascio incidente. Le direzioni trasparenti non trovano conferma, e niente ancora le sostituisce."
+  },
+  "ch07.step.oxford.place": "Oxford, estate 1926",
+  "ch07.step.oxford.task": {
+    "explorer": "Davisson va a un convegno di fisica a Oxford. In una lezione Max Born mostra le vecchie curve di Davisson, del 1923, come prova di un'idea di Louis de Broglie: un elettrone ha un'onda.",
+    "enthusiast": "Convegno della British Association a Oxford. Davisson, che si è perso la nuova teoria quantistica, sente Max Born citare le curve sul platino sue e di Kunsman, del 1923, come prova delle onde dell'elettrone di Louis de Broglie. Mostra a Born le curve nuove: molta discussione.",
+    "researcher": "Al convegno della British Association a Oxford Born cita le curve sul platino di Davisson e Kunsman del 1923 come prova delle onde dell'elettrone di de Broglie. Davisson, che della meccanica ondulatoria sa poco, mostra le sue curve sul cristallo singolo a Born, Franck e Hartree: molta discussione."
+  },
+  "ch07.step.oxford.argument": {
+    "explorer": "La regola di de Broglie: più l'elettrone è veloce, più la sua onda è corta. Le file di atomi sulla faccia del cristallo potrebbero rimandare le onde come le righe di un *reticolo*. Sulla nave Davisson la studia.",
+    "enthusiast": "Per de Broglie la *lunghezza d'onda* di un elettrone è la *costante di Planck* divisa per il suo *impulso*: più alta la tensione, più corta l'onda. Le file di atomi sulla faccia del cristallo farebbero da *reticolo*, mandando un fascio solo dove le onde di file vicine si sommano. Davisson studia i nuovi articoli per tutto il viaggio di ritorno.",
+    "researcher": "Per de Broglie la *lunghezza d'onda* è la *costante di Planck* divisa per l'*impulso* che l'elettrone acquista dalla tensione di accelerazione. Le file di atomi sulla faccia fanno da *reticolo* piano: un fascio esce dove la distanza tra le file per il seno della colatitudine è pari a una lunghezza d'onda. Davisson passa la traversata verso ovest sugli articoli di Schrödinger e progetta un esperimento per mettere alla prova la teoria."
+  },
+  "ch07.step.january.place": "New York, gennaio 1927",
+  "ch07.step.january.task": {
+    "explorer": "Chester Calbick, un giovane ingegnere, manda il tubo. Il collettore aspetta a {angle} gradi dal fascio. Con la regola di de Broglie il fascio dovrebbe arrivarci a {voltage} *volt*. Alzi la tensione passo per passo.",
+    "enthusiast": "Chester Calbick, un giovane ingegnere, ora conduce l'esperimento. Il collettore è a {angle} gradi dal fascio. Con l'onda di de Broglie e la distanza tra le file di atomi, il fascio dovrebbe attraversarlo a {voltage} *volt*, la tensione che accelera gli elettroni. La alzi passo per passo e leggi la corrente.",
+    "researcher": "Calbick mette il collettore a una colatitudine di {angle} gradi e varia a passi la tensione di accelerazione. La condizione del reticolo piano con la λ di de Broglie e file a {spacing} ångström mette il fascio sul collettore a {voltage} *volt*."
+  },
+  "ch07.step.january.ask": "La corrente avrà il massimo a {voltage} volt?",
+  "ch07.step.january.holds": "La corrente ha il massimo dove diceva la formula.",
+  "ch07.step.january.fails": {
+    "explorer": "Una corrente forte, ma ben sotto i {voltage} *volt*. Germer scrive nel quaderno: «First appearance of electron beam», prima comparsa del fascio. Eppure la formula ha sbagliato la tensione, e nessuno sa perché.",
+    "enthusiast": "La corrente ha il massimo ben sotto i {voltage} *volt*. Finalmente un fascio vero: Germer scrive nel quaderno «First appearance of electron beam», prima comparsa del fascio di elettroni. Ma la formula semplice sbaglia la tensione, e non sanno dire perché.",
+    "researcher": "Il massimo cade ben sotto i {voltage} *volt* della condizione del reticolo. Nei giorni seguenti trovano il fascio più intenso verso {strongest} gradi, con simmetria per tre. Nella nota a Nature accordano dati e formula ondulatoria solo con un fattore di contrazione ad hoc di circa {factor} per la spaziatura del cristallo."
+  },
+  "ch07.step.january.today": {
+    "explorer": "Oggi sappiamo perché: dentro il metallo l'elettrone è attirato e accelera, così lì la sua onda è più corta. Gli strati di atomi rimandano insieme a una tensione più bassa.",
+    "enthusiast": "Entrando nel nichel l'elettrone è attirato e accelera, così dentro la sua onda è più corta. L'angolo del fascio è fissato dalle file in superficie e non cambia; la tensione a cui gli strati sottostanti rimandano in passo invece sì, e viene più bassa di quanto dica la formula semplice.",
+    "researcher": "L'angolo obbedisce al reticolo di superficie, perché l'impulso lungo la faccia si conserva entrando. L'intensità del fascio richiede che gli strati paralleli alla faccia diffondano in fase, e dentro il metallo l'energia cinetica dell'elettrone cresce del potenziale interno, circa quindici volt nel nichel: la condizione è soddisfatta a una tensione esterna più bassa. Bethe diede questa spiegazione nel 1928."
+  },
+  "ch07.step.bench.place": "New York, 1927",
+  "ch07.step.bench.task": {
+    "explorer": "Ora la prova accurata. A una tensione dopo l'altra, il collettore percorre tutti gli angoli. I fasci stanno in direzioni fisse del cristallo, o li decide l'onda di de Broglie? Monta l'apparato.",
+    "enthusiast": "Nella primavera del 1927 Davisson e Germer fanno percorrere al collettore tutti gli angoli a una tensione, poi a un'altra. La loro vecchia idea dei corridoi fissi e le onde di de Broglie sono entrambe sul tavolo. Monta l'apparato.",
+    "researcher": "Scansioni sistematiche in colatitudine a più tensioni, fascio a incidenza normale. Le direzioni trasparenti danno fasci fissati dal reticolo; le onde di de Broglie un angolo fissato dalla lunghezza d'onda. Monta l'apparato."
+  },
+  "ch07.step.bench.go": "Al banco",
+  "ch07.step.physRev.place": "New York, dicembre 1927",
+  "ch07.step.physRev.task": {
+    "explorer": "Davisson e Germer pubblicano l'articolo lungo. Hanno trovato trenta gruppi di fasci.",
+    "enthusiast": "L'articolo completo esce sulla Physical Review: trenta gruppi di fasci sotto qualche centinaio di *volt*.",
+    "researcher": "Physical Review, dicembre 1927: trenta gruppi di fasci sotto i {top} *volt*, ventinove dei quali spiegati."
+  },
+  "ch07.step.physRev.argument": {
+    "explorer": "Ogni fascio esce all'angolo che dà l'onda di de Broglie. Ma la tensione a cui ciascuno è più forte torna solo se si immagina il cristallo schiacciato. La chiamano solo una descrizione.",
+    "enthusiast": "Gli angoli dei fasci seguono l'onda di de Broglie entro circa un grado. Le tensioni a cui sono più intensi tornano solo se si immagina il cristallo schiacciato, come se i suoi strati fossero più vicini: scrivono che è solo una descrizione.",
+    "researcher": "Gli angoli seguono il reticolo piano con la lunghezza d'onda di de Broglie entro circa un grado. Le tensioni dei massimi tornano solo descrivendo il cristallo come contratto perpendicolarmente alla superficie, di un fattore tra {low} e {high}, proposto solo come descrizione. La lettura come indice di rifrazione, suggerita da Eckart, la lasciano una questione aperta."
+  },
+  "ch07.step.physRev.today": {
+    "explorer": "Oggi il cristallo schiacciato non serve più: dentro il metallo l'elettrone accelera e la sua onda si accorcia. E ad Aberdeen George Thomson manda elettroni veloci attraverso pellicole sottili: compaiono anelli.",
+    "enthusiast": "Oggi la contrazione si legge come rifrazione: l'elettrone accelera entrando nel metallo, e lì la sua onda è più corta. Lo stesso anno, ad Aberdeen, George Thomson e Alexander Reid mandano elettroni veloci attraverso pellicole sottili e vedono anelli sulla lastra.",
+    "researcher": "Il fattore di contrazione è rifrazione: dentro il metallo l'onda dell'elettrone è accorciata dal potenziale interno, e con esso le tensioni tornano (Bethe, 1928). Nel 1927 Thomson e Reid, ad Aberdeen, vedono anelli di diffrazione di elettroni veloci attraverso pellicole sottili, in trasmissione."
   }
 }

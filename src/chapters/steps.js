@@ -14,6 +14,10 @@ export function stepExperiment(chapter, step, value = null) {
       return { ...step.experiment, [step.vary.param]: value ?? step.vary.values[0] };
     case 'overlay':
       throw new RangeError(`overlay step has no experiment: ${step.id}`);
+    case 'scene':
+      throw new RangeError(`scene step has no experiment: ${step.id}`);
+    case 'paper':
+      throw new RangeError(`paper step has no experiment: ${step.id}`);
   }
 }
 
