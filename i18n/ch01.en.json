@@ -181,7 +181,7 @@
   "ch01.step.today": "How we see it today",
   "ch01.step.paschen.place": "Hanover, 1897",
   "ch01.step.paschen.task": {
-    "explorer": "Paschen puts you to work: «Wien has just written a law for the light of a hot body. Let us heat the oven and measure its light at one colour, in the near infrared.»",
+    "explorer": "Paschen puts you to work: «Wien has just written a law for the light of a hot body. Let us heat the oven and measure its light at one colour, in the near *infrared*.»",
     "enthusiast": "Paschen puts you to work: «In 1896 Wien derived a law for the light of a black body. Let us measure the light at {wavelength} micrometres, in the near infrared, heating the black body from {low} to {high} °C. If the law is right, the points will lie on its curve.»",
     "researcher": "Paschen: «In Wien's formula the light depends on the product of wavelength and temperature through a constant c. Let us measure the isochromatic at {wavelength} μm from {low} to {high} °C, normalised at {reference} °C: if c really is a constant, the points lie on the curve.» Wavelength and temperatures are reconstructed: Paschen's tables have not been read."
   },

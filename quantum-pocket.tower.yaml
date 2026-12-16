@@ -42,6 +42,19 @@ layers:
           - { path: css/timeline.css, optional: true }
           - { path: css/home.css, optional: true }
           - { path: src/main.js, optional: true }
+      - id: accoglienza
+        type: process
+        label: Accoglienza
+        runtime: telefono
+        status: planned
+        description: "#509: alla prima visita un'introduzione in tre pagine sopra la home (chi sei, come si gioca, quanto dura), saltabile; poi una guida sul passo 1 del capitolo 1: un comando alla volta, una frase ciascuno, il successivo nascosto finché non hai usato il precedente. Le voci sono dati (data/guide.json) legate a schermata, tappa, passo, fase e id del comando, mai a una posizione. Finisce da sola dopo il passo 1, si salta, si rilancia da «Come si gioca» nella home. Stato in localStorage, chiave a parte."
+        files:
+          - { path: data/guide.json, optional: true }
+          - { path: src/ui/intro.js, optional: true }
+          - { path: src/ui/guide-view.js, optional: true }
+          - { path: src/state/onboarding.js, optional: true }
+          - { path: src/game/guide.js, optional: true }
+          - { path: css/onboarding.css, optional: true }
       - id: intro
         type: process
         label: Introduzione
@@ -336,6 +349,8 @@ layers:
         decision: { output: choice, candidates: [valido, rifiutato, versione-nuova], fail: closed }
     edges:
       - mappa -> intro
+      - "mappa -> accoglienza: prima visita o «Come si gioca»"
+      - "accoglienza -> intro: guida sul passo 1 del capitolo 1"
       - intro -> problema
       - problema -> contesto
       - contesto -> scelta

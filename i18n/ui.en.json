@@ -244,5 +244,72 @@
   "notebook.card.title": "Formula card",
   "notebook.card.symbols": "Symbols",
   "notebook.card.tested": "Tested by {experiment}",
-  "notebook.card.source": "{authors}, {journal} {volume}, {pages} ({year})"
+  "notebook.card.source": "{authors}, {journal} {volume}, {pages} ({year})",
+  "action.howToPlay": "How to play",
+  "action.skip": "Skip",
+  "action.gotIt": "Got it",
+  "action.skipGuide": "Skip the guide",
+  "intro.label": "Introduction",
+  "intro.who.title": "You are the assistant",
+  "intro.who": {
+    "explorer": "You work in the laboratories where quantum physics was born, beside the people who discovered it. You know only what they knew on the day they give you a task.",
+    "enthusiast": "You work in the laboratories where quantum physics was born, beside the people who discovered it. You know only what they knew on the day they give you a task.",
+    "researcher": "You work in the laboratories where quantum physics was born, beside the people who discovered it. You know only what they knew on the day they give you a task."
+  },
+  "intro.loop.title": "How to play",
+  "intro.loop": {
+    "explorer": "Each chapter is a series of historical experiments. In each you read the task, sometimes set up the instruments, bet whether the measurements will follow the law under test, then see the points. The notebook collects the pages you unlock.",
+    "enthusiast": "Each chapter is a series of historical experiments. In each you read the task, sometimes set up the instruments, bet whether the measurements will follow the law under test, then see the points. The notebook collects the pages you unlock.",
+    "researcher": "Each chapter is a series of historical experiments. In each you read the task, sometimes set up the instruments, bet whether the measurements will follow the law under test, then see the points. The notebook collects the pages you unlock."
+  },
+  "intro.time.title": "How long it takes",
+  "intro.time": {
+    "explorer": "A chapter takes about ten minutes. You can stop whenever you like: the game remembers where you got to. In the first experiment a guide shows you the controls one at a time.",
+    "enthusiast": "A chapter takes about ten minutes. You can stop whenever you like: the game remembers where you got to. In the first experiment a guide shows you the controls one at a time.",
+    "researcher": "A chapter takes about ten minutes. You can stop whenever you like: the game remembers where you got to. In the first experiment a guide shows you the controls one at a time."
+  },
+  "guide.label": "Guide",
+  "guide.start": "This button opens the first chapter. Tap it to begin.",
+  "guide.depth": {
+    "explorer": "Choose how deep to go: Explorer uses plain words, the other levels add formulas and detail. You can change it at any time from the button at the top right.",
+    "enthusiast": "Choose how deep to go: Explorer uses plain words, the other levels add formulas and detail. You can change it at any time from the button at the top right.",
+    "researcher": "Choose how deep to go: Explorer uses plain words, the other levels add formulas and detail. You can change it at any time from the button at the top right."
+  },
+  "guide.header": {
+    "explorer": "{notebook} collects the pages of history you unlock as you play. {back} returns to the previous screen.",
+    "enthusiast": "{notebook} collects the pages of history you unlock as you play. {back} returns to the previous screen.",
+    "researcher": "{notebook} collects the pages of history you unlock as you play. {back} returns to the previous screen."
+  },
+  "guide.play": "When you are ready, tap here to enter the first experiment.",
+  "guide.task": {
+    "explorer": "You are Paschen's assistant. Here you read the task he gives you, with the place and the year. You know only what was known then.",
+    "enthusiast": "You are Paschen's assistant. Here you read the task he gives you, with the place and the year. You know only what was known then.",
+    "researcher": "You are Paschen's assistant. Here you read the task he gives you, with the place and the year. You know only what was known then."
+  },
+  "guide.terms": "Underlined words can be tapped: a short explanation opens.",
+  "guide.told": {
+    "explorer": "This label means the scene is reconstructed: no document records these words.",
+    "enthusiast": "This label means the scene is reconstructed: no document records these words.",
+    "researcher": "This label means the scene is reconstructed: no document records these words."
+  },
+  "guide.chart": {
+    "explorer": "In the chart, further right the oven is hotter, higher up more light comes out. The line is how much light Wien's law predicts at each temperature.",
+    "enthusiast": "In the chart, further right the oven is hotter, higher up more light comes out. The line is how much light Wien's law predicts at each temperature.",
+    "researcher": "In the chart, further right the oven is hotter, higher up more light comes out. The line is how much light Wien's law predicts at each temperature."
+  },
+  "guide.bet": {
+    "explorer": "Now bet: will the measured points follow the line? Any answer is fine, even “{unknown}”: right after, you will see the measurements.",
+    "enthusiast": "Now bet: will the measured points follow the line? Any answer is fine, even “{unknown}”: right after, you will see the measurements.",
+    "researcher": "Now bet: will the measured points follow the line? Any answer is fine, even “{unknown}”: right after, you will see the measurements."
+  },
+  "guide.result": {
+    "explorer": "The points are the measurements. The stamp says whether the law holds on these points; the sentence below says what the person who gave you the task concluded.",
+    "enthusiast": "The points are the measurements. The stamp says whether the law holds on these points; the sentence below says what the person who gave you the task concluded.",
+    "researcher": "The points are the measurements. The stamp says whether the law holds on these points; the sentence below says what the person who gave you the task concluded."
+  },
+  "guide.next": {
+    "explorer": "“{next}” takes you to the following experiment. From here you go on alone: the guide reopens from “{howToPlay}” on the first screen.",
+    "enthusiast": "“{next}” takes you to the following experiment. From here you go on alone: the guide reopens from “{howToPlay}” on the first screen.",
+    "researcher": "“{next}” takes you to the following experiment. From here you go on alone: the guide reopens from “{howToPlay}” on the first screen."
+  }
 }

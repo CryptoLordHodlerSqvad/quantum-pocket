@@ -8,6 +8,12 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+### Added
+
+- A first visit opens a short introduction (who you are, how a step works, how long a chapter takes) and a
+  guide that shows the controls of the first experiment one at a time; both can be skipped and reopened from
+  "How to play" on the home (#509).
+
 ### Changed
 
 - The verdict names the hypothesis it judges ("Hypothesis by Max Planck, 1900") above its stamp, and your prediction sits apart under it, so a wrong prediction beside a stamp that holds no longer reads as a contradiction (#502).

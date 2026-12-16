@@ -181,7 +181,7 @@
   "ch01.step.today": "Come lo vediamo oggi",
   "ch01.step.paschen.place": "Hannover, 1897",
   "ch01.step.paschen.task": {
-    "explorer": "Paschen ti mette al lavoro: «Wien ha appena scritto una legge per la luce di un corpo caldo. Scaldiamo il forno e misuriamo la sua luce a un solo colore, nell'infrarosso vicino. Vediamo se segue la curva di Wien.»",
+    "explorer": "Paschen ti mette al lavoro: «Wien ha appena scritto una legge per la luce di un corpo caldo. Scaldiamo il forno e misuriamo la sua luce a un solo colore, nell'*infrarosso* vicino. Vediamo se segue la curva di Wien.»",
     "enthusiast": "Paschen ti mette al lavoro: «Nel 1896 Wien ha ricavato una legge per la luce del corpo nero. Misuriamo la luce a {wavelength} micrometri, nell'infrarosso vicino, scaldando il corpo nero da {low} a {high} °C. Se la legge è giusta, i punti staranno sulla sua curva.»",
     "researcher": "Paschen: «Nella formula di Wien la luce dipende dal prodotto tra lunghezza d'onda e temperatura attraverso una costante c. Misuriamo l'isocromatica a {wavelength} μm da {low} a {high} °C, normalizzata a {reference} °C: se c è davvero una costante, i punti stanno sulla curva.» Lunghezza d'onda e temperature sono ricostruite: le tabelle di Paschen non sono state lette."
   },

@@ -1,0 +1,41 @@
+{
+  "chapter": "ch01",
+  "entries": [
+    { "id": "start", "screen": "home", "control": "#main-action", "until": "tap" },
+    { "id": "depth", "screen": "chapter", "stage": "read", "control": ".depth-card", "until": "ack" },
+    {
+      "id": "header",
+      "screen": "chapter",
+      "stage": "read",
+      "control": "#notebook-open",
+      "until": "ack",
+      "params": { "notebook": "notebook.open", "back": "action.back" }
+    },
+    { "id": "play", "screen": "chapter", "stage": "read", "control": "#chapter-action", "until": "tap" },
+    { "id": "task", "screen": "chapter", "stage": "hypotheses", "step": "paschen", "phase": "ask", "control": "#step-task", "until": "ack" },
+    { "id": "terms", "screen": "chapter", "stage": "hypotheses", "step": "paschen", "phase": "ask", "control": "#step-task button.term", "until": "ack" },
+    { "id": "told", "screen": "chapter", "stage": "hypotheses", "step": "paschen", "phase": "ask", "control": ".step-told", "until": "ack" },
+    { "id": "chart", "screen": "chapter", "stage": "hypotheses", "step": "paschen", "phase": "ask", "control": "#steps .chart", "until": "ack" },
+    {
+      "id": "bet",
+      "screen": "chapter",
+      "stage": "hypotheses",
+      "step": "paschen",
+      "phase": "ask",
+      "control": "[data-bet]",
+      "until": "tap",
+      "params": { "unknown": "ch01.step.bet.unknown" }
+    },
+    { "id": "result", "screen": "chapter", "stage": "hypotheses", "step": "paschen", "phase": "result", "control": ".step-result", "until": "ack" },
+    {
+      "id": "next",
+      "screen": "chapter",
+      "stage": "hypotheses",
+      "step": "paschen",
+      "phase": "result",
+      "control": "#step-next",
+      "until": "tap",
+      "params": { "next": "action.next", "howToPlay": "action.howToPlay" }
+    }
+  ]
+}
