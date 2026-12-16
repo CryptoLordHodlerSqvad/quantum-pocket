@@ -2,7 +2,7 @@ import { MAX_QUBITS, MAX_ROWS } from './circuit-pieces.js';
 import { emptyCircuit, place } from './circuit.js';
 
 export const SERIAL_VERSION = 1;
-export const MAX_SERIAL_LENGTH = 4096;
+export const MAX_SERIAL_LENGTH = 8192;
 
 const MAX_GATES = MAX_ROWS * MAX_QUBITS;
 const TOP_KEYS = ['v', 'qubits', 'gates'];

@@ -1,6 +1,5 @@
 import { pieceOf } from './circuit-pieces.js';
 
-const SINGLE = Object.freeze(['H', 'X', 'Y', 'Z', 'S', 'T']);
 const CLOSED_DEPTHS = Object.freeze(['explorer', 'enthusiast']);
 const CLOSED = Object.freeze({ closed: true });
 
@@ -43,7 +42,7 @@ function groverOps(qubits, marked) {
 /** Expands one placed gate into the plain ops the engine runs (see circuit-compile.js). */
 export function expandGate(gate) {
   const { piece, cols } = gate;
-  if (SINGLE.includes(piece)) return freezeOps([gateOp(piece, cols[0])]);
+  if (pieceOf(piece)?.kind === 'single') return freezeOps([gateOp(piece, cols[0])]);
   switch (piece) {
     case 'CNOT':
       return freezeOps([controlledOp('X', cols[0], cols[1])]);

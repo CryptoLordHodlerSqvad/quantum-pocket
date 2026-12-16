@@ -32,6 +32,7 @@ export function columnGroups(qubits) {
 }
 
 export function openBundle(groups, current, index) {
+  if (!Number.isInteger(index) || index < 0 || index >= groups.length) return null;
   if (groups[index].cols.length < 2) return null;
   return index === current ? null : index;
 }

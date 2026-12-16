@@ -9,7 +9,7 @@ const VALUE_BITS = 4;
 
 function matrixOf(op) {
   if (op.gate === 'P') return phase(op.phi);
-  if (FIXED[op.gate] === undefined) throw new RangeError(`unknown gate ${op.gate}`);
+  if (!Object.hasOwn(FIXED, op.gate)) throw new RangeError(`unknown gate ${op.gate}`);
   return FIXED[op.gate];
 }
 
