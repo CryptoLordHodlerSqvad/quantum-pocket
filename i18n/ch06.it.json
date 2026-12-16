@@ -209,5 +209,10 @@
   "ch06.card.symbol.planck": "costante di Planck",
   "ch06.card.symbol.mass": "massa dell'elettrone",
   "ch06.card.symbol.light": "velocità della luce",
-  "ch06.card.symbol.angle": "angolo di diffusione"
+  "ch06.card.symbol.angle": "angolo di diffusione",
+  "ch06.historical": {
+    "explorer": "Misurato nel {year} da {authors}: {value} pm a {angle}° ({journal} {volume}, {pages})",
+    "enthusiast": "Misurato nel {year} da {authors}: {value} pm a {angle}° ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}): riga spostata a {angle}°, {value} pm, incertezza non pubblicata"
+  }
 }

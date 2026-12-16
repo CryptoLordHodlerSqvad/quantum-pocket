@@ -138,7 +138,7 @@ export function createCollectorRun({ doc, t, chapter, seed, isVisible, onDone, d
     run.wonder = voltage;
     const scan = readings(chapter, seed, voltage);
     const ghost = voltage === chapter.experiment.voltage ? run.ghost : null;
-    const next = scanChart({ doc, t, chapter, chosen: run.chosen, ghost, voltage, readings: scan });
+    const next = scanChart({ doc, t, chapter, chosen: run.chosen, ghost, voltage, readings: scan, depth: depth() });
     run.chart.element.replaceWith(next.element);
     run.chart = next;
     doc.getElementById('ch07-scans')?.replaceWith(scanLegend(doc, t, [voltage]));

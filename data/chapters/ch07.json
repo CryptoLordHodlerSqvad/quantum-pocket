@@ -592,5 +592,20 @@
       "pages": "22-128",
       "year": 1925
     }
+  },
+  "historical": {
+    "points": [
+      {
+        "id": "davissonGermer1927",
+        "axis": "x",
+        "value": 50,
+        "unit": "deg",
+        "decimals": 0,
+        "at": { "voltage": 54 },
+        "source": { "authors": "Davisson & Germer", "journal": "Phys. Rev.", "volume": 30, "pages": "705-740", "year": 1927, "locator": "Table I, p. 722" },
+        "grade": "documented",
+        "note": "carried from prediction.axis (not re-read for #392): colatitude of the azimuth {111} beam at 54 V, after the alignment correction and background subtraction (raw curve 51-52 deg, fig. 12). The game's x axis is the same colatitude from the incident beam: no conversion. No uncertainty published. Drawn as a solid triangle on the top edge on every chart of the stage, the legend says at at.voltage; shown at enthusiast and researcher (lead acting as physics reviewer, 15/12/2026)"
+      }
+    ]
   }
 }

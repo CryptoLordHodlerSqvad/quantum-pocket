@@ -234,5 +234,10 @@
   },
   "ch10.card.experiment": "Aspect, Grangier and Roger, photon pairs from calcium, Orsay",
   "ch10.card.symbol.sum": "sum of four correlations at four pairs of angles",
-  "ch10.card.symbol.correlation": "correlation of the two results at angles a and b"
+  "ch10.card.symbol.correlation": "correlation of the two results at angles a and b",
+  "ch10.historical": {
+    "explorer": "Measured in {year} by {authors}: S = {value} ± {error} ({journal} {volume}, {pages})",
+    "enthusiast": "Measured in {year} by {authors}: S = {value} ± {error} ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}): S = {value} ± {error}, one standard deviation"
+  }
 }

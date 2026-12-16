@@ -6,6 +6,7 @@ import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
 import { gapParts, holdsParts } from './verdict-parts.js';
+import { drawHistorical, historicalLegends, historicalPoints } from './historical.js';
 
 function hasMark(ghost) {
   return typeof ghost?.mark?.value === 'number';
@@ -73,10 +74,11 @@ export function scanLine(chart, index, shown) {
   );
 }
 
-export function scanChart({ doc, t, chapter, chosen, ghost, voltage, readings }) {
+export function scanChart({ doc, t, chapter, chosen, ghost, voltage, readings, depth = 'explorer' }) {
   const chart = collectorChart({ doc, t, chapter, chosen, ghost, voltages: [voltage] });
   for (const { x, y } of readings) chart.addPoint({ x, y, sigma: 0 });
   scanLine(chart, 0, readings);
+  drawHistorical(chart, historicalPoints(chapter, depth).filter((p) => p.at.voltage === voltage));
   return chart;
 }
 
@@ -166,10 +168,13 @@ export function verdictView({
   picker = null,
 }) {
   const view = element(doc, 'div');
+  const points = historicalPoints(chapter, depth()).filter((p) => scans.includes(p.at.voltage));
+  drawHistorical(chart, points);
   view.append(
     chart.element,
     scanLegend(doc, t, scans),
     ...legends({ doc, t, chapter, chosen, ghost }),
+    ...historicalLegends({ doc, t, chapter, points, depth: depth() }),
     peaksLine(doc, t, verdict.peaks),
     ...verdictParts({ doc, t, chapter, chosen, verdict, depth, picker }),
   );

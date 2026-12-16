@@ -191,10 +191,5 @@ export function createChart({
     points += 1;
   }
 
-  return {
-    element,
-    setCurve,
-    addPoint,
-    pointCount: () => points,
-  };
+  return { element, setCurve, addPoint, pointCount: () => points, toX, toY, plot };
 }
