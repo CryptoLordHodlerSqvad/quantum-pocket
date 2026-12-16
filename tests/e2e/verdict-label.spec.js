@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { expectNoAxeViolations } from './helpers/a11y.js';
+import { expectNoAxeViolations, settleAnimations } from './helpers/a11y.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { uiTexts } from './helpers/journey.js';
 import { expectStage } from './helpers/game.js';
@@ -24,16 +24,26 @@ async function verdictLabelInPage(page, hypothesis) {
 async function expectLabelAboveStamp(page, hypothesis) {
   const label = page.locator('.chapter-verdict-of');
   const stamp = page.locator('.chapter-stamp');
-  const outcome = page.locator('#chapter-outcome');
   await expect(label).toBeVisible();
   await expect(label).toHaveText(await verdictLabelInPage(page, hypothesis));
   const next = await label.evaluate((node) => node.nextElementSibling?.className ?? '');
   expect(next).toContain('chapter-stamp');
   await expect(stamp.first()).toBeVisible();
-  const boxes = await Promise.all([label.boundingBox(), stamp.first().boundingBox(), outcome.boundingBox()]);
-  const [labelBox, stampBox, outcomeBox] = boxes;
-  expect(labelBox.y + labelBox.height).toBeLessThanOrEqual(stampBox.y + 0.5);
-  expect(stampBox.y + stampBox.height).toBeLessThanOrEqual(outcomeBox.y + 0.5);
+  await settleAnimations(page);
+  const layout = await page.evaluate(() => {
+    const nodes = [
+      document.querySelector('.chapter-verdict-of'),
+      document.querySelector('.chapter-stamp'),
+      document.querySelector('#chapter-outcome'),
+    ];
+    const [label, stamp, outcome] = nodes;
+    const sameParent = nodes.every((node) => node.offsetParent === label.offsetParent);
+    const box = (node) => ({ top: node.offsetTop, bottom: node.offsetTop + node.offsetHeight });
+    return { sameParent, label: box(label), stamp: box(stamp), outcome: box(outcome) };
+  });
+  expect(layout.sameParent).toBe(true);
+  expect(layout.label.bottom).toBeLessThanOrEqual(layout.stamp.top + 0.5);
+  expect(layout.stamp.bottom).toBeLessThanOrEqual(layout.outcome.top + 0.5);
   await expectStampBeforeOutcome(page);
 }
 
