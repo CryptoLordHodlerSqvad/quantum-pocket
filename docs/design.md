@@ -19,6 +19,39 @@ First play of a chapter: 8-12 minutes, in **three stages** of 2-4 minutes. A sta
 stage ends at a natural resume point: the screen says where you are ("Stage 2 of 3: the bench") and the main
 button offers the next stage.
 
+### Historical steps (#507, replaces Screens 2, 4 and 5 for a chapter whose data has `steps`)
+
+The owner, 16/12/2026: "If we have to retrace the history, let us really do it: if earlier there were experiments
+that did not work, let us do them, so that we see the observations and the reasoning of the time and how they
+evolved." A chapter whose data has a `steps` array plays them in order after the story, in place of the hypothesis
+cards; its bench, measurement and verdict appear inside the step that needs them. Chapters without `steps` keep
+Screens 2 to 5 as written below until their sequence is documented. The data shape is in #507.
+
+- **Each step is framed by its person, place and year**, and the task is given in the terms of the time. The
+  player acts at every step, and the act changes from step to step: a bet on a law's curve before the points
+  arrive (`bet`), a choice of where to measure (`choose`), the bench with its prediction (`bench`), a bet on
+  whether a law follows data already measured (`overlay`).
+- **Knowledge of the time.** Every text readable during a step (task, question, conclusion, legend, notebook page
+  unlocked so far) uses only what its person knew at that date: no later law or person before its step, no later
+  formula presented as theirs, and their reasoning shown as theirs, wrong beliefs included, never corrected in
+  advance. Modern knowledge goes only in the step's "How we see it today" layer, shown after the step is done, or
+  in a page unlocked by a later step. Replaces the rule that every hypothesis is visible from the start (Screen 2).
+- **Nothing revealed early.** No curve, drawing, sample or aid line shows the outcome of a measurement before the
+  player has committed. Only the claim under test may be drawn before the data (the law being tested, not the
+  data); data are drawn first, then the curves that are judged against them. Replaces: the graph of what each
+  hypothesis predicts under each card (Screen 2), the explorer's prediction drawings copied from the cards
+  (Screen 4), the hypothesis curve and ghost on the empty chart (Screen 5), the depth sample that stated the
+  result, and the aid lines that pointed at the card drawings.
+- **Notebook unlock at the player's success.** A page that names or describes a later idea unlocks when the
+  player completes the step whose result it describes (`"step"` in the anecdote), never at the story or after a
+  failed test. Replaces the moment `read` for such pages and the unlock at a refuted hypothesis's verdict.
+- **No position cue.** The idea that holds is where the sequence of measurements leads, not the last card of a
+  list (#505); the correct answer of each bet falls on different options from step to step.
+- **No screen only repeats.** The second test of a refuted card (one tap, bench already mounted) does not exist
+  in a stepped chapter; the prediction is still asked once, at the bench step (#398).
+- Every step's numbers come from the chapter's exact engine with that experiment's settings (range, wavelength,
+  noise); reconstructed settings and lines are labelled ("Account, not document").
+
 ### Stage 1: understand the context (2-3 min)
 
 **Screen 0. Timeline** (5-10 s, vertical thumb scroll, tap on a chapter)
