@@ -603,6 +603,7 @@
       {
         "id": "angstromHAlpha",
         "axis": "x",
+        "inside": true,
         "value": 656.39,
         "unit": "nm",
         "decimals": 2,
@@ -618,11 +619,12 @@
           "locator": "table of Angstrom's four lines, pp. 81-82"
         },
         "grade": "documented",
-        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 6562.10 (1e-7 mm, in air) for the line 3 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle on the top edge of the plate; shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
+        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 6562.10 (1e-7 mm, in air) for the line 3 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle hanging inside the plate from its top edge (inside: the axis title sits above the edge); shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
       },
       {
         "id": "angstromHBeta",
         "axis": "x",
+        "inside": true,
         "value": 486.21,
         "unit": "nm",
         "decimals": 2,
@@ -638,11 +640,12 @@
           "locator": "table of Angstrom's four lines, pp. 81-82"
         },
         "grade": "documented",
-        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 4860.74 (1e-7 mm, in air) for the line 4 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle on the top edge of the plate; shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
+        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 4860.74 (1e-7 mm, in air) for the line 4 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle hanging inside the plate from its top edge (inside: the axis title sits above the edge); shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
       },
       {
         "id": "angstromHGamma",
         "axis": "x",
+        "inside": true,
         "value": 434.13,
         "unit": "nm",
         "decimals": 2,
@@ -658,11 +661,12 @@
           "locator": "table of Angstrom's four lines, pp. 81-82"
         },
         "grade": "documented",
-        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 4340.1 (1e-7 mm, in air) for the line 5 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle on the top edge of the plate; shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
+        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 4340.1 (1e-7 mm, in air) for the line 5 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle hanging inside the plate from its top edge (inside: the axis title sits above the edge); shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
       },
       {
         "id": "angstromHDelta",
         "axis": "x",
+        "inside": true,
         "value": 410.24,
         "unit": "nm",
         "decimals": 2,
@@ -678,7 +682,7 @@
           "locator": "table of Angstrom's four lines, pp. 81-82"
         },
         "grade": "documented",
-        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 4101.2 (1e-7 mm, in air) for the line 6 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle on the top edge of the plate; shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
+        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 4101.2 (1e-7 mm, in air) for the line 6 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle hanging inside the plate from its top edge (inside: the axis title sits above the edge); shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
       }
     ]
   }
