@@ -67,19 +67,19 @@ async function expectFitsPhone(page) {
   expect(width).toBeLessThanOrEqual(360);
 }
 
-test('four steps in order', async ({ page }) => {
+test('five steps in order', async ({ page }) => {
   test.setTimeout(180000);
   const errors = trackConsoleErrors(page);
   await startSteps(page);
   const texts = await readTextsForPage(page);
 
   await expect.poll(() => stepId(page)).toBe('dirac');
-  await expect(page.locator('#step-count')).toContainText('4');
+  await expect(page.locator('#step-count')).toContainText('5');
   await expect(page.locator('#step-argument')).toHaveText(explorerText(texts, 'ch09.step.dirac.argument'));
   await page.tap('#step-next');
 
   await expect.poll(() => stepId(page)).toBe('downward');
-  await expect(page.locator('#step-count')).toContainText('4');
+  await expect(page.locator('#step-count')).toContainText('5');
   await expect(page.locator('#steps .chart')).toHaveCount(0);
   await expect(page.locator('[data-value="1"]')).toHaveText(texts['ch09.step.downward.option.1']);
   await expect(page.locator('[data-value="2"]')).toHaveText(texts['ch09.step.downward.option.2']);
@@ -91,7 +91,7 @@ test('four steps in order', async ({ page }) => {
   await page.tap('#step-next');
 
   await expect.poll(() => stepId(page)).toBe('plate');
-  await expect(page.locator('#step-count')).toContainText('4');
+  await expect(page.locator('#step-count')).toContainText('5');
   await expect(page.locator('#step-ask')).toHaveText(texts['ch09.step.plate.ask']);
   await expect(page.locator('#steps .chart')).toBeVisible();
   await expect(page.locator('#steps .chart .chart-reference').first()).toBeAttached();
@@ -103,7 +103,7 @@ test('four steps in order', async ({ page }) => {
   await page.tap('#step-next');
 
   await expect.poll(() => stepId(page)).toBe('photo');
-  await expect(page.locator('#step-count')).toContainText('4');
+  await expect(page.locator('#step-count')).toContainText('5');
   await page.tap('#step-go');
   await expectStage(page, 'bench');
   await assembleChamberBench(page);
@@ -111,6 +111,16 @@ test('four steps in order', async ({ page }) => {
   await playFromPrediction(page, 'explorer', 'positive');
   await expectStage(page, 'verdict');
   expect((await screen(page)).verdict.holds).toBe(true);
+  await page.tap('#chapter-action');
+  await expectStage(page, 'hypotheses');
+  await expect.poll(() => stepId(page)).toBe('positron');
+  await expect(page.locator('#step-count')).toContainText('5');
+  await expect(page.locator('#step-argument')).not.toBeEmpty();
+  await page.tap('#step-today');
+  await expect(page.locator('#step-today-text')).toBeVisible();
+  await expect(page.locator('#step-next')).toHaveText(texts['action.explore']);
+  await page.tap('#step-next');
+  await expectStage(page, 'explore');
   expectNoConsoleErrors(errors);
 });
 
