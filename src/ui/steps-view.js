@@ -1,4 +1,5 @@
 import { actNodes } from './steps-acts.js';
+import { DEPTHS } from '../i18n/t.js';
 import { element } from './view-parts.js';
 
 function textNode(doc, tag, id, value, className = null) {
@@ -35,7 +36,7 @@ export function createSteps({ doc, t, chapter, seed, depth, tried, onTest, onSte
     if (steps[index].act === 'bench' && tried.includes(steps[index].law)) advance();
     const step = steps[index];
     const params = step.params ?? {};
-    const d = depth();
+    const d = depth() ?? DEPTHS[0];
     const root = element(doc, 'div', 'steps');
     root.dataset.step = step.id;
     root.dataset.phase = s.phase;

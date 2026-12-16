@@ -1,10 +1,10 @@
 import { createChart, niceTicks } from './chart.js';
 import { celsius } from '../chapters/ch01.js';
 import { formatNumber } from '../i18n/format.js';
-import { natureHeight } from './nature-rules.js';
 import { drawCurves } from './details/curve-draw.js';
 
 export const POINT_DELAY_MS = 350;
+const STEP_CHART_HEIGHT = 220;
 const X_TICK_STEP = 400;
 const KELVIN = 273.15;
 const REFERENCE_Y = 1;
@@ -35,7 +35,7 @@ export function stepChart({ doc, t, chapter, run }) {
       y: niceTicks(0, run.yMax, yStep).map((value) => ({ value, label: label(value) })),
     },
     reference: REFERENCE_Y,
-    height: natureHeight(doc.defaultView?.innerHeight ?? 0),
+    height: STEP_CHART_HEIGHT,
   });
 }
 
