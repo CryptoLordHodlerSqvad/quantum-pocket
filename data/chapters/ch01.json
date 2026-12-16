@@ -565,5 +565,30 @@
       "pages": "202-204",
       "year": 1900
     }
+  },
+  "historical": {
+    "points": [
+      {
+        "id": "rubensKurlbaum1901",
+        "axis": "point",
+        "x": 1523.15,
+        "value": 1.246,
+        "unit": "",
+        "decimals": 3,
+        "at": {
+          "celsius": 1250
+        },
+        "source": {
+          "authors": "Rubens & Kurlbaum",
+          "journal": "ApJ",
+          "volume": 14,
+          "pages": "335-348",
+          "year": 1901,
+          "locator": "Table II, p. 348"
+        },
+        "grade": "documented",
+        "note": "read for #467 on the ADS scan (1901ApJ....14..335R, p. 348): rock salt residual rays at 51.2 um, E obs. +164.5 at +1250 C on a scale that is 0 at +20 C and 132 at +1000 C (Wien 141, Planck 166 in the same table). The game plots the same signal with the same zero divided by its value at 1000 C, so value = 164.5 / 132 = 1.246, a divisor printed in the table, not a fit. x is 1250 C in kelvin, the game's axis. No uncertainty published. One row only: the highest inside the game's range (1500 C is beyond 1474 C), where Wien and Planck are furthest apart. Drawn as a solid triangle with its tip at the point; shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
+      }
+    ]
   }
 }
