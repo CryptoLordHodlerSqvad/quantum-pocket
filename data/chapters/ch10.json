@@ -643,5 +643,21 @@
       "pages": "880-884",
       "year": 1969
     }
+  },
+  "historical": {
+    "points": [
+      {
+        "id": "aspect1982",
+        "axis": "y",
+        "value": 2.697,
+        "uncertainty": 0.015,
+        "unit": "",
+        "decimals": 3,
+        "at": {},
+        "source": { "authors": "Aspect, Grangier & Roger", "journal": "Phys. Rev. Lett.", "volume": 49, "pages": "91-94", "year": 1982, "locator": "eq. 4, p. 93" },
+        "grade": "documented",
+        "note": "carried from experiment.aspect1982 (not re-read for #392): CHSH S with static two-channel polarizers at the game's four angles, one Poisson standard deviation. Dimensionless, the game's y axis is the same S: no conversion. AGR's number of pairs is not the game's x: the mark sits on the y axis (its tip at the value, inside the plot at 8 pairs, where the estimate is still far below), with its error bar, never among the checkpoints; the last checkpoint is drawn on the right edge, so the right edge is not free; shown at enthusiast and researcher (lead acting as physics reviewer, 15/12/2026)"
+      }
+    ]
   }
 }

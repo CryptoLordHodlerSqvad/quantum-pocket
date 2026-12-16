@@ -6,6 +6,7 @@ import { formatTimes, GUESS_DECIMALS } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
 import { gapParts, holdsParts } from './verdict-parts.js';
+import { drawHistorical, historicalLegends, historicalPoints } from './historical.js';
 import { curve, pairTicks, xOf } from '../chapters/ch10.js';
 import { FIRST_ROUND, idealS } from '../chapters/ch10-pairs.js';
 
@@ -145,12 +146,15 @@ export function verdictView({
   shares,
 }) {
   const view = element(doc, 'div');
+  const points = historicalPoints(chapter, depth());
+  drawHistorical(chart, points);
   view.append(
     countRow(doc, t, count),
     estimateRow(doc, t, estimate),
     sidesRow(doc, t, shares),
     chart.element,
     ...legends({ doc, t, chapter, chosen, ghost }),
+    ...historicalLegends({ doc, t, chapter, points, depth: depth() }),
     ...verdictParts({ doc, t, chapter, chosen, verdict, depth }),
   );
   return view;

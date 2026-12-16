@@ -56,6 +56,8 @@ const EXCEPTIONS = new Map([
   ['theme.css | .legend-hypothesis::before, .legend-planck::before, .legend-wien::before, .legend-today::before, .legend-ghost::before | width', 'legend line sample, decorative pseudo-element'],
   ['theme.css | .legend-ghost::before | width', 'legend line sample, decorative pseudo-element'],
   ['theme.css | .legend-ghost::before | height', 'legend line sample, decorative pseudo-element'],
+  ['theme.css | .legend-historical::before | width', 'legend triangle sample, decorative pseudo-element'],
+  ['theme.css | .legend-historical::before | height', 'legend triangle sample, decorative pseudo-element'],
   ['theme.css | #explore-challenges li::before | width', 'check circle, decorative pseudo-element'],
   ['theme.css | #explore-challenges li::before | height', 'check circle, decorative pseudo-element'],
   ['timeline.css | .timeline-year::before | width', 'timeline dot, decorative pseudo-element'],

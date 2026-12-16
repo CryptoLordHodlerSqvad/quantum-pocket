@@ -209,5 +209,10 @@
   "ch06.card.symbol.planck": "Planck's constant",
   "ch06.card.symbol.mass": "mass of the electron",
   "ch06.card.symbol.light": "speed of light",
-  "ch06.card.symbol.angle": "scattering angle"
+  "ch06.card.symbol.angle": "scattering angle",
+  "ch06.historical": {
+    "explorer": "Measured in {year} by {authors}: {value} pm at {angle}° ({journal} {volume}, {pages})",
+    "enthusiast": "Measured in {year} by {authors}: {value} pm at {angle}° ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}): modified line at {angle}°, {value} pm, no uncertainty published"
+  }
 }
