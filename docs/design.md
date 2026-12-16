@@ -49,8 +49,7 @@ button offers the next stage.
   set up the experiment, and nature answers. The bottom button of the home sits on a band of page background so
   it never covers half a card. On the depth choice the note that the depth can be changed comes right under the
   question, and the main button names the highlighted depth it confirms (**Play as Explorer**). The hypotheses
-  open with the choice before the aid, in the same line ("Pick a hypothesis to test. Unsure? Start with the most
-  convincing one.").
+  open with the choice before the aid, in the same line ("Pick one to test: start with the most convincing.").
 - Finished chapters: tap to go back to "explore"; they stay finished after visiting explore again. "Play again" at the bottom of "How it went" replays from stage 1 and keeps the chapter finished, the explore challenges and the notebook; while replaying the card reads "Again, stage N of 3" with all three segments full (#251).
 
 **Screen 1. Introduction and problem** (30-45 s, reading and one tap)

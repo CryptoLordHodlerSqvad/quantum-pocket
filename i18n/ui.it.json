@@ -53,7 +53,7 @@
   "action.start": "Inizia",
   "action.retry": "Torna alle ipotesi",
   "action.history": "Com'è andata",
-  "chapter.choose": "Scegli l'ipotesi da provare. Nel dubbio, parti dalla più convincente.",
+  "chapter.choose": "Scegline una da provare: parti dalla più convincente.",
   "chapter.predict": "Cosa ti aspetti quando la temperatura sale?",
   "chapter.prediction": "La tua previsione: {choice}",
   "chapter.points.one": "{count} punto misurato su {total}",

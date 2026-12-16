@@ -53,7 +53,7 @@
   "action.start": "Start",
   "action.retry": "Back to hypotheses",
   "action.history": "How it went",
-  "chapter.choose": "Pick a hypothesis to test. Unsure? Start with the most convincing one.",
+  "chapter.choose": "Pick one to test: start with the most convincing.",
   "chapter.predict": "What do you expect as the temperature rises?",
   "chapter.prediction": "Your prediction: {choice}",
   "chapter.points.one": "{count} point measured out of {total}",
