@@ -3,16 +3,16 @@
   flex-direction: column;
   min-height: 100svh;
   gap: 0.5rem;
-  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  padding-inline: max(min(1rem, 4vw), env(safe-area-inset-left)) max(min(1rem, 4vw), env(safe-area-inset-right));
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--bg);
   color: var(--text);
 }
-.circuit-state { flex: 0 0 auto; min-height: 30svh; }
-.circuit-board-wrap { flex: 1 0 auto; min-height: max(30svh, 13.5rem); overflow-y: auto; overflow-x: hidden; }
+.circuit-state { flex: 0 1 auto; min-height: 25svh; }
+.circuit-board-wrap { flex: 1 1 auto; min-height: max(30svh, 13.5rem); max-height: 45svh; overflow-y: auto; overflow-x: hidden; }
 .circuit-board { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .circuit-caption { font-size: var(--fs-s); color: var(--text-2); text-align: start; caption-side: top; padding-bottom: 0.25rem; }
-.circuit-step { width: 2rem; }
+.circuit-step { width: min(2rem, 10vw); }
 .circuit-board th { overflow-wrap: normal; word-break: normal; font-size: var(--fs-s); line-height: 1.1; }
 .circuit-board td { overflow-wrap: anywhere; }
 .circuit-cell, .circuit-bundle-cell, .circuit-bundle-head, .circuit-piece, .circuit-editor button {
@@ -32,8 +32,8 @@
 .circuit-cell.is-block:not(.block-start) { border-left-width: 0; }
 .circuit-cell.is-block:not(.block-end) { border-right-width: 0; }
 .circuit-bundle-cell, .circuit-bundle-head { border: 2px dashed var(--line); border-radius: 6px; background: transparent; color: var(--text); }
-.circuit-bundle-cell { overflow-wrap: anywhere; }
-.circuit-bundle-head { overflow-wrap: normal; word-break: normal; font-size: var(--fs-s); line-height: 1.1; }
+.circuit-bundle-cell { width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+.circuit-bundle-head { width: 100%; box-sizing: border-box; overflow-wrap: normal; word-break: normal; font-size: var(--fs-s); line-height: 1.1; }
 .circuit-cell.is-lit { outline: 2px dashed var(--accent); outline-offset: -4px; animation: circuit-pulse 900ms ease-in-out 2; }
 .circuit-cell.is-selected, .circuit-piece[aria-pressed='true'] { transform: translateY(-4px); outline: 3px solid var(--accent); }
 .circuit-piece { overflow-wrap: anywhere; }
