@@ -77,3 +77,15 @@ test('cards-test helper serves chapter 5 without steps', () => {
   const helper = readRepo('tests/e2e/helpers/cards-test.js');
   assert.ok(helper.includes('ch05: {}'));
 });
+
+test('cards-test helper serves chapter 7 without steps', () => {
+  const helper = readRepo('tests/e2e/helpers/cards-test.js');
+  assert.ok(helper.includes('ch07:'));
+  assert.ok(helper.includes("'first-bump': { at: 'history' }"));
+});
+
+test('cards-test helper serves chapter 10 without steps', () => {
+  const helper = readRepo('tests/e2e/helpers/cards-test.js');
+  assert.ok(helper.includes('ch10:'));
+  assert.ok(helper.includes("brandeis: { at: 'history' }"));
+});

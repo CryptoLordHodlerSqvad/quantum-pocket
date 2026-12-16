@@ -15,6 +15,14 @@ export function expectNoConsoleErrors(errors) {
   expect(errors).toEqual([]);
 }
 
+// WebKit reports this when the test resizes faster than a frame: #453, #546
+const RESIZE_OBSERVER_DEFERRAL = 'ResizeObserver loop completed with undelivered notifications.';
+
+export function expectNoErrorsBesideOneDeferral(errors) {
+  expect(errors.filter((text) => text === RESIZE_OBSERVER_DEFERRAL).length).toBeLessThanOrEqual(1);
+  expectNoConsoleErrors(errors.filter((text) => text !== RESIZE_OBSERVER_DEFERRAL));
+}
+
 export async function expectTargetsAtLeast(page, min = 44) {
   const targets = await page.locator(TARGET_SELECTOR).evaluateAll((elements) =>
     elements

@@ -28,6 +28,18 @@ const STEP_CHAPTERS = {
     debate: { at: 'history' },
     coincidences: { at: 'history' },
   },
+  ch09: {
+    'dirac-protons': { at: 'read' },
+    'millikan-plate': { at: 'bench' },
+  },
+  ch07: { accident: { at: 'read' }, oxford: { at: 'history' }, 'first-bump': { at: 'history' } },
+  ch10: { newspaper: { at: 'read' }, letter: { at: 'read' }, journal: { at: 'history' }, brandeis: { at: 'history' }, hours: { at: 'bench' } },
+  ch11: {
+    thomson: { at: 'read' },
+    'three-months': { at: 'bench' },
+    'same-source': { at: 'bench' },
+    'five-times': { at: 'history' },
+  },
   ch08: { footnote: { at: 'verdict', hypothesis: 'dots' }, 'four-days': { at: 'history' } },
 };
 

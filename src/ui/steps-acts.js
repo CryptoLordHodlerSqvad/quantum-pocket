@@ -76,9 +76,11 @@ function pickValue(act, value) {
 function valueButtons(act) {
   const { doc, t, chapter, step, s } = act;
   return step.vary.values.map((value) => {
-    const label = t(`${chapter.id}.step.${step.id}.option`, {
-      params: { [step.vary.param]: displayValue(step, value) },
-    });
+    const label = step.vary.labelled === true
+      ? t(`${chapter.id}.step.${step.id}.option.${value}`)
+      : t(`${chapter.id}.step.${step.id}.option`, {
+        params: { [step.vary.param]: displayValue(step, value) },
+      });
     const node = button(doc, label, () => pickValue(act, value));
     node.setAttribute('data-value', String(value));
     node.disabled = s.used.includes(value);
@@ -157,12 +159,26 @@ function sceneNodes(act) {
   return [argumentNode(act), resultNode(act, { holds: null, bet: null, stamped: false, delay: 0 })];
 }
 
+function paperNodes(act) {
+  const { doc, t, chapter, step, depth, s } = act;
+  if (s.phase === 'ask') return [askNode(act), ...betButtons(act, pickBet(act))];
+  return [
+    textElement(doc, 'p', 'step-paper', t('steps.paper'), 'step-paper'),
+    textElement(doc, 'p', 'step-reported', t(`${chapter.id}.step.${step.id}.reported`, {
+      depth,
+      params: step.params ?? {},
+    })),
+    resultNode(act, { holds: step.paper.holds, bet: s.bet, stamped: true, delay: 0 }),
+  ];
+}
+
 const ACTS = {
   bet: betNodes,
   choose: chooseNodes,
   bench: benchNodes,
   overlay: overlayNodes,
   scene: sceneNodes,
+  paper: paperNodes,
 };
 
 /** Returns the nodes of the act part of one step screen, dispatching on `step.act`. */

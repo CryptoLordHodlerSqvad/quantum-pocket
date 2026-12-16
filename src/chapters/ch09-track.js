@@ -1,4 +1,11 @@
-import { kineticFromMomentum, momentumFromRigidity, PROTON_REST_ENERGY_MEV, trackRadiusCm } from '../engine/cloud-chamber.js';
+import {
+  ELECTRON_REST_ENERGY_MEV,
+  kineticFromMomentum,
+  momentumFromRigidity,
+  PROTON_REST_ENERGY_MEV,
+  trackRadiusCm,
+} from '../engine/cloud-chamber.js';
+import { electronEnergyAfterLeadMeV } from '../engine/lead-loss.js';
 import { protonRangeAirCm } from '../engine/range-air.js';
 import { createStream } from '../engine/rng.js';
 import { gaussian } from './ch01.js';
@@ -16,12 +23,21 @@ export function plateHalfCm(chapter) {
   return chapter.experiment.leadMm / 20;
 }
 
+function momentumAfterLead(chapter, momentum) {
+  const total = Math.hypot(momentum, ELECTRON_REST_ENERGY_MEV);
+  const exit = electronEnergyAfterLeadMeV(total, chapter.experiment.leadMm / 10);
+  return Math.sqrt(exit ** 2 - ELECTRON_REST_ENERGY_MEV ** 2);
+}
+
 export function momentumBelow(chapter) {
-  return momentumFromRigidity(chapter.experiment.hRhoBelowGaussCm);
+  const e = chapter.experiment;
+  if (typeof e.hRhoBelowGaussCm === 'number') return momentumFromRigidity(e.hRhoBelowGaussCm);
+  return momentumAfterLead(chapter, momentumAbove(chapter));
 }
 
 export function momentumAbove(chapter) {
-  return momentumFromRigidity(chapter.experiment.hRhoAboveGaussCm);
+  const e = chapter.experiment;
+  return momentumFromRigidity(e.electronEntersGaussCm ?? e.hRhoAboveGaussCm);
 }
 
 export function radiusBelowCm(chapter) {
@@ -141,13 +157,18 @@ function spotsOn(arc, length, spacing) {
   return Array.from({ length: n + 1 }, (_, k) => arcPoint(arc, k * spacing));
 }
 
-export function droplets(chapter, seed) {
+function dropletSpots(chapter) {
   const { run, trackAboveCm } = chapter.experiment;
+  const lower = spotsOn(lowerArc(chapter), lowerLengthCm(chapter), run.dropletSpacingCm);
+  const upper = spotsOn(upperArc(chapter), trackAboveCm, run.dropletSpacingCm);
+  if (typeof chapter.experiment.electronEntersGaussCm === 'number') return [...upper.reverse(), ...lower];
+  return [...lower, ...upper];
+}
+
+export function droplets(chapter, seed) {
+  const { run } = chapter.experiment;
   const effects = createStream(seed, 'effects');
-  const spots = [
-    ...spotsOn(lowerArc(chapter), lowerLengthCm(chapter), run.dropletSpacingCm),
-    ...spotsOn(upperArc(chapter), trackAboveCm, run.dropletSpacingCm),
-  ];
+  const spots = dropletSpots(chapter);
   return Object.freeze(
     spots.map((p, j) => {
       const ev = effects.event(j);
