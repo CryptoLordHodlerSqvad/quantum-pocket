@@ -94,6 +94,22 @@ describe('point-axis historical mark', () => {
     assert.ok(groups.every((group) => group.getAttribute('data-axis') === 'x'));
   });
 
+  test('an x mark flagged inside hangs from the plot top; an unflagged one points up to it', async () => {
+    const ch06 = await load('ch06', 'ch06');
+    const doc = fakeDocument();
+    const chart = fakeChart(doc);
+    drawHistorical(chart, historicalPoints(ch04, 'researcher').slice(0, 1));
+    drawHistorical(chart, historicalPoints(ch06, 'enthusiast').slice(0, 1));
+    const [inside, outside] = ['angstromHAlpha', 'compton1923'].map(
+      (id) => chart.element.querySelector(`[data-historical="${id}"]`).children[0],
+    );
+    const [a, b, tip] = parsePoints(inside);
+    assert.equal(a[1], chart.plot.top);
+    assert.equal(b[1], chart.plot.top);
+    assert.equal(tip[1], chart.plot.top + 10);
+    assert.equal(parsePoints(outside)[2][1], chart.plot.top);
+  });
+
   test('legends carry the axis of their point', async () => {
     const doc = fakeDocument('en');
     const [c01] = historicalLegends({ doc, t, chapter: ch01, points: ch01.historical.points, depth: 'enthusiast' });

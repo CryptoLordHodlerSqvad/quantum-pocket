@@ -6,6 +6,7 @@ import {
   ch01LegendText,
   expectLegends,
   expectMarks,
+  expectMarkInsidePlot,
   expectXTipBetween,
   expectYTipBetween,
   reachChapter1Verdict,
@@ -70,6 +71,7 @@ test.describe('chapter 4 historical marks', () => {
     for (const point of ch04Points) {
       const [from, to] = CH04_RANGES[point.id];
       await expectXTipBetween(historicalChart(page, point.id), point.id, from, to);
+      await expectMarkInsidePlot(historicalChart(page, point.id), point.id);
     }
     expectNoConsoleErrors(errors);
   });

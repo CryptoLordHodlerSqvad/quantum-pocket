@@ -12,11 +12,13 @@ export function historicalPoints(chapter, depth) {
   return chapter.historical?.points ?? [];
 }
 
-function xMark(doc, chart, { value }) {
+function xMark(doc, chart, { value, inside }) {
   const x = chart.toX(value);
   const { top } = chart.plot;
+  const base = inside === true ? top : top - MARK_HEIGHT;
+  const tip = inside === true ? top + MARK_HEIGHT : top;
   return svgElement(doc, 'polygon', {
-    points: `${x - MARK},${top - MARK_HEIGHT} ${x + MARK},${top - MARK_HEIGHT} ${x},${top}`,
+    points: `${x - MARK},${base} ${x + MARK},${base} ${x},${tip}`,
   });
 }
 
