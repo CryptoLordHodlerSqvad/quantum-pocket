@@ -57,13 +57,20 @@ function gateClasses(gate, col) {
   return [...base, col === gate.cols[0] ? 'is-control' : 'is-target'];
 }
 
+function wireEnds(gate, col) {
+  if (gate === null || pieceOf(gate.piece)?.kind !== 'two') return [];
+  if (col === Math.min(...gate.cols)) return ['wire-left'];
+  if (col === Math.max(...gate.cols)) return ['wire-right'];
+  return [];
+}
+
 function cellClasses(state, circuit, row, col, gate) {
   const classes = [];
   if (isLit(state, row, col)) classes.push('is-lit');
   if (isSelected(state, circuit, gate)) classes.push('is-selected');
   if (gate === null && isWire(circuit, row, col)) classes.push('is-wire');
   if (state.pending?.row === row && state.pending?.control === col) classes.push('is-pending');
-  return [...classes, ...gateClasses(gate, col)];
+  return [...classes, ...gateClasses(gate, col), ...wireEnds(gate, col)];
 }
 
 function glyph(t, gate, col) {
@@ -155,8 +162,9 @@ function bodyRow(doc, t, state, groups, row, handlers) {
 
 function gridTable(doc, t, state, groups, handlers) {
   const table = el(doc, 'table', 'circuit-board');
-  const caption = el(doc, 'caption', 'visually-hidden');
-  caption.textContent = t('circuit.board');
+  table.setAttribute('aria-label', t('circuit.board'));
+  const caption = el(doc, 'caption', 'circuit-caption');
+  caption.textContent = t('circuit.boardCaption');
   const tbody = el(doc, 'tbody');
   tbody.append(...Array.from({ length: MAX_ROWS }, (_, row) => bodyRow(doc, t, state, groups, row, handlers)));
   table.append(caption, headRow(doc, t, groups, handlers.onBundle), tbody);

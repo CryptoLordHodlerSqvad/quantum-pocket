@@ -32,7 +32,11 @@ function buildFrame(doc, t, root) {
   const hint = el(doc, 'p', 'circuit-hint');
   hint.setAttribute('aria-live', 'polite');
   const stateView = el(doc, 'section', 'circuit-state');
-  stateView.setAttribute('aria-label', t('circuit.stateView'));
+  const stateTitle = el(doc, 'h2', 'circuit-state-title');
+  stateTitle.id = 'circuit-state-title';
+  stateTitle.textContent = t('circuit.stateView');
+  stateView.setAttribute('aria-labelledby', stateTitle.id);
+  stateView.append(stateTitle);
   const boardWrap = el(doc, 'div', 'circuit-board-wrap');
   const controls = el(doc, 'div');
   const drawer = el(doc, 'div');
