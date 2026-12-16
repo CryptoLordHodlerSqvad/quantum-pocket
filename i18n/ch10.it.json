@@ -2,8 +2,8 @@
   "ch10.title": "Orsay, 1982: il muro di Bell",
   "ch10.intro": {
     "explorer": "Nel 1935 Einstein, Podolsky e Rosen scrivono che la *meccanica quantistica* è incompleta. Trent'anni dopo Bell trova un modo di metterla alla prova con una misura. Servono coppie di *fotoni* e due *polarizzatori* lontani.",
-    "enthusiast": "Nel 1935 Einstein, Podolsky e Rosen descrivono due particelle che hanno interagito e poi si separano: misurando una si può prevedere con certezza l'altra senza toccarla. Concludono che la *funzione d'onda* non dice tutto. Nel 1964 John Bell mostra che la domanda si può decidere con un esperimento: ogni *teoria locale* ha un limite che la *meccanica quantistica* supera.",
-    "researcher": "Einstein, Podolsky e Rosen danno un criterio: se, senza disturbare un sistema, si può prevedere con certezza una grandezza, a quella grandezza corrisponde un elemento di realtà. Con due particelle correlate in posizione e *impulso*, e assumendo che una misura qui non cambi nulla laggiù, concludono che la descrizione quantistica non è completa, e che una teoria completa è possibile. Bohr risponde che il criterio è ambiguo. La questione resta senza un test decisivo fino al 1964, quando Bell la riscrive come proprietà misurabile delle correlazioni: ogni *teoria locale* con parametri aggiuntivi soddisfa una disuguaglianza che la *meccanica quantistica* viola."
+    "enthusiast": "Nel 1935 Einstein, Podolsky e Rosen descrivono due particelle che hanno interagito e poi si separano: misurando una si può prevedere con certezza l'altra senza toccarla. Concludono che la *funzione d'onda* non dice tutto. Decenni dopo la domanda diventa una domanda per il laboratorio.",
+    "researcher": "Einstein, Podolsky e Rosen danno un criterio: se, senza disturbare un sistema, si può prevedere con certezza una grandezza, a quella grandezza corrisponde un elemento di realtà. Con due particelle correlate in posizione e *impulso*, e assumendo che una misura qui non cambi nulla laggiù, concludono che la descrizione quantistica non è completa, e che una teoria completa è possibile. Bohr risponde che il criterio è ambiguo. Per decenni nessun esperimento sembra in grado di decidere."
   },
   "ch10.problem": "Le coppie di fotoni seguono istruzioni scritte alla partenza?",
   "ch10.known.ch05": {
@@ -38,12 +38,12 @@
     "researcher": "Un *divisore di fascio* non polarizzante separa l'intensità senza riferimento a un asse: non definisce un'impostazione da variare. La disuguaglianza confronta correlazioni a quattro coppie di angoli dei *polarizzatori*; Aspect usava cubi polarizzatori a due uscite, che chiamava analoghi ottici dei filtri di Stern e Gerlach."
   },
   "ch10.hypothesis.local": {
-    "explorer": "Ogni *teoria locale*: i due fotoni partono con le istruzioni già scritte, come due guanti in due scatole. Bell trova il limite di queste teorie: S non supera mai il muro.",
-    "enthusiast": "Bell, nel 1964, non difende questa idea: ne trova il limite. Se ogni *fotone* porta con sé le istruzioni per ogni angolo, e il risultato di un lato non dipende da come è girato l'altro *polarizzatore*, le correlazioni hanno un tetto. Nella forma del 1969, con quattro coppie di angoli, il tetto si chiama S.",
+    "explorer": "Ogni *teoria locale*: i due fotoni partono con le istruzioni già scritte, come due guanti in due scatole. Einstein, Podolsky e Rosen speravano in una teoria così. Bell ne trovò il limite: S non supera mai il muro.",
+    "enthusiast": "Einstein, Podolsky e Rosen speravano in una teoria più completa di questo tipo. Bell, nel 1964, ne trova il limite: se ogni *fotone* porta con sé le istruzioni per ogni angolo, e il risultato di un lato non dipende da come è girato l'altro *polarizzatore*, le correlazioni hanno un tetto. Nella forma del 1969, con quattro coppie di angoli, il tetto si chiama S.",
     "researcher": "La regola che Bell ricava per ogni *teoria locale* con parametri aggiuntivi: il risultato su un lato dipende dal parametro comune e dall'impostazione di quel lato, mai da quella dell'altro. Bell scrive la sua disuguaglianza nel 1964 assumendo anticorrelazione perfetta; Clauser, Horne, Shimony e Holt nel 1969 la portano nella forma con quattro correlazioni, adatta a rivelatori reali. È l'ipotesi del programma di Einstein, non una formula di Einstein."
   },
   "ch10.hypothesis.quantum": {
-    "explorer": "Meccanica quantistica: la coppia ha uno stato comune, e nessuno dei due fotoni ne ha uno suo. Con gli angoli giusti S passa il muro.",
+    "explorer": "Meccanica quantistica: la coppia ha uno stato comune, e nessuno dei due fotoni ne ha uno suo. Agli angoli giusti prevede S sopra il muro.",
     "enthusiast": "Per la *meccanica quantistica* la coppia ha un solo stato comune. La correlazione dipende dalla differenza fra gli angoli dei due *polarizzatori*, come il coseno del doppio della differenza. Clauser, Horne, Shimony e Holt calcolano che con quattro angoli ben scelti S supera il limite locale, e propongono come provarlo.",
     "researcher": "Per lo stato di polarizzazione della cascata la correlazione vale il coseno del doppio della differenza fra gli angoli. Agli angoli ottimali la combinazione S supera il limite di ogni *teoria locale*, fino a due radici di due. Clauser, Horne, Shimony e Holt la rendono un test con rivelatori reali e propongono di estendere l'esperimento di Kocher e Commins sulla cascata del calcio."
   },
@@ -131,7 +131,7 @@
     "researcher": "Una previsione tiene S entro il limite locale, l'altra lo porta oltre. Confronta il valore assestato e la sua barra d'errore con il muro."
   },
   "ch10.ladder.idle": {
-    "explorer": "Una carta tiene S sotto il muro, l'altra lo porta sopra. Quale scegli?",
+    "explorer": "Istruzioni scritte alla partenza, o uno stato comune della coppia: quale ti aspetti?",
     "enthusiast": "Istruzioni scritte alla partenza o stato comune della coppia: quale ti aspetti?",
     "researcher": "Limite locale o violazione quantistica: quale ti aspetti?"
   },
@@ -143,9 +143,9 @@
   },
   "ch10.ladder.askBy": "Aspect, 1982",
   "ch10.depthSample": {
-    "explorer": "Ogni lato da solo è una moneta, ma insieme superano il muro.",
-    "enthusiast": "Le correlazioni della coppia superano il limite di ogni teoria locale.",
-    "researcher": "La violazione della disuguaglianza esclude i modelli a variabili nascoste locali."
+    "explorer": "Ogni lato da solo è una moneta: conta quanto spesso i due lati vanno d'accordo.",
+    "enthusiast": "La prova confronta i due registri, mai un lato da solo.",
+    "researcher": "Il limite segue dalla sola località, qualunque siano i parametri in più."
   },
   "ch10.then.local": "Nel 1982 le teorie locali restavano sotto un muro superato.",
   "ch10.then.quantum": "Nel 1982 la previsione quantistica coincideva con la misura.",
@@ -173,8 +173,8 @@
   "ch10.thumbY": "S",
   "ch10.axisX": "Coppie misurate (scala logaritmica)",
   "ch10.axisY": "Stima di S",
-  "ch10.wall": "Linea spessa, muro {wall}: limite di ogni teoria con variabili nascoste locali",
-  "ch10.curve.local": "Limite di ogni teoria con variabili nascoste locali",
+  "ch10.wall": "Linea spessa: il muro a {wall}",
+  "ch10.curve.local": "La tua carta: le teorie locali restano al muro o sotto",
   "ch10.curve.quantum": "Meccanica quantistica",
   "ch10.pairs.one": "{count} coppia",
   "ch10.pairs.other": "{count} coppie",
@@ -239,5 +239,136 @@
     "explorer": "Misurato nel {year} da {authors}: S = {value} ± {error} ({journal} {volume}, {pages})",
     "enthusiast": "Misurato nel {year} da {authors}: S = {value} ± {error} ({journal} {volume}, {pages})",
     "researcher": "{authors}, {journal} {volume}, {pages} ({year}): S = {value} ± {error}, una deviazione standard"
+  },
+  "ch10.step.count": "Passo {n} di {total}",
+  "ch10.step.today": "Come lo vediamo oggi",
+  "ch10.step.bet.yes": "Sì",
+  "ch10.step.bet.no": "No",
+  "ch10.step.bet.unknown": "Non lo so",
+  "ch10.step.bet.right": "Te lo aspettavi.",
+  "ch10.step.bet.wrong": "Ti aspettavi il contrario.",
+  "ch10.step.bet.watched": "Hai scelto di guardare e basta.",
+  "ch10.step.curve.local": "Linea dello zero: il massimo che una teoria locale permette",
+  "ch10.step.axisX": "Coppie contate a ogni angolo (scala logaritmica)",
+  "ch10.step.axisY": "delta, il numero di Freedman",
+  "ch10.step.epr.place": "Princeton, 1935",
+  "ch10.step.epr.task": {
+    "explorer": "Einstein, Podolsky e Rosen immaginano due particelle che si sono incontrate e poi allontanate. Misuri una e puoi prevedere l'altra senza toccarla. Quindi, dicono, quella lontana aveva già quel valore.",
+    "enthusiast": "Einstein, Podolsky e Rosen immaginano due particelle che hanno interagito e poi si sono separate. Misurare la posizione di una predice con certezza la posizione dell'altra; misurarne l'*impulso* predice l'impulso dell'altra. Niente di ciò che si fa qui dovrebbe cambiare ciò che c'è laggiù.",
+    "researcher": "Il loro criterio: se, senza agire in alcun modo su un sistema, si può prevedere con certezza una grandezza, le corrisponde un elemento di realtà. Due particelle correlate in posizione e *impulso*, e l'ipotesi che una misura su una non cambi nulla nell'altra, li portano a un dilemma."
+  },
+  "ch10.step.epr.argument": {
+    "explorer": "Concludono che la *meccanica quantistica* lascia fuori qualcosa, e credono possibile una teoria più completa. Bohr risponde che il loro criterio è ambiguo. Quasi tutti i fisici stanno con Bohr. Nessuno propone un esperimento.",
+    "enthusiast": "La loro conclusione: la *funzione d'onda* non descrive tutto, e una teoria più completa dovrebbe essere possibile. Bohr risponde che va considerato l'insieme, particelle e strumenti di misura insieme. Quasi tutti i fisici danno ragione a Bohr senza entrare nel merito, e la dimostrazione di von Neumann del 1932 sembra comunque escludere grandezze in più.",
+    "researcher": "EPR chiudono con una speranza: una descrizione completa, credono, è possibile. Bohr risponde, con lo stesso titolo, che il criterio di realtà è ambiguo se si considera l'intero apparato sperimentale. La risposta è presa come risolutiva, insieme alla dimostrazione di von Neumann del 1932 contro le *variabili nascoste*; l'articolo EPR resta poi quasi senza citazioni per decenni."
+  },
+  "ch10.step.wuShaknov.place": "New York, 1950",
+  "ch10.step.wuShaknov.task": {
+    "explorer": "Alla Columbia, Chien-Shiung Wu e Irving Shaknov raccolgono i due lampi di luce che restano quando un elettrone incontra un *positrone*. Ogni lampo rimbalza su un blocco di materia, e dei contatori vedono dove va.",
+    "enthusiast": "Quando un elettrone incontra un *positrone*, due *fotoni* molto energetici partono in direzioni opposte. Alla Columbia, Wu e Shaknov fanno rimbalzare ciascuno su un diffusore e contano, con due rivelatori, quante volte rimbalzano entrambi nello stesso piano e quante in piani ad angolo retto.",
+    "researcher": "Radiazione di annichilazione da una sorgente di positroni: ciascuno dei due *fotoni* subisce diffusione Compton, e si contano le *coincidenze* con i due piani di diffusione paralleli o perpendicolari. Il rapporto dei conteggi misura come sono legate le due polarizzazioni."
+  },
+  "ch10.step.wuShaknov.argument": {
+    "explorer": "I conteggi nelle due disposizioni sono diversi, come la teoria quantistica prevedeva per la coppia. È preso come un bel controllo della teoria dei due fotoni, niente di più.",
+    "enthusiast": "I conteggi con i piani ad angolo retto e paralleli differiscono di circa quanto la teoria quantistica prevedeva. Il risultato è letto come un controllo della teoria della coppia di annichilazione. La domanda di Einstein non c'entra.",
+    "researcher": "Il rapporto dei conteggi nelle due disposizioni concorda con la previsione per una coppia con polarizzazioni perpendicolari. Nel 1950 è un test dell'elettrodinamica quantistica dell'annichilazione, non di una questione di variabili nascoste."
+  },
+  "ch10.step.wuShaknov.today": {
+    "explorer": "Nel 1957 Bohm e Aharonov notano che questi conteggi mostrano già che i due fotoni condividono uno stato. Ma un rimbalzo non è un sì o no netto lungo una direzione scelta: non può mettere alla prova le teorie locali.",
+    "enthusiast": "Bohm e Aharonov mostrarono nel 1957 che i conteggi del 1950 rivelano già lo stato comune della coppia. Ma un rimbalzo Compton è un cattivo *polarizzatore*: non dà un passa o non passa netto lungo un asse scelto. Nel 1969 Clauser, Horne, Shimony e Holt giudicarono questi risultati insufficienti a provare le *teorie locali*.",
+    "researcher": "Bohm e Aharonov (1957) leggono i risultati del 1950 come una prova di entanglement. A queste energie non esistono analizzatori efficienti: ciò che darebbero polarizzatori ideali va dedotto dalla diffusione Compton, quindi questi dati non possono provare una disuguaglianza di tipo Bell, come notano CHSH nel 1969."
+  },
+  "ch10.step.bell.place": "Waltham, Massachusetts, 1964",
+  "ch10.step.bell.task": {
+    "explorer": "John Bell, in congedo dal *CERN*, prende sul serio la domanda di Einstein. Supponiamo che ogni particella porti le sue istruzioni, e che niente di ciò che si fa da un lato cambi l'altro. Come potrebbero essere i due registri?",
+    "enthusiast": "In congedo dal *CERN*, John Bell riprende il paradosso in una versione con gli spin. Supponiamo che ogni particella porti con sé la risposta a ogni misura, e che il risultato da un lato non dipenda da come è regolato l'apparato dell'altro. Che cosa segue per le correlazioni?",
+    "researcher": "Bell prende la versione con gli spin del paradosso e ammette parametri aggiuntivi qualsiasi, con un'ipotesi vitale: il risultato da un lato dipende dai parametri e dalla regolazione di quel lato, mai da quella dell'altro."
+  },
+  "ch10.step.bell.argument": {
+    "explorer": "Bell dimostra un limite: con istruzioni del genere, una certa combinazione dei due registri non supera mai un valore fisso. La *meccanica quantistica* prevede che a certi angoli lo superi. Nel 1969 quattro fisici ne fanno un esperimento.",
+    "enthusiast": "Bell dimostra che ogni *teoria locale* di questo tipo dà correlazioni con un tetto, mentre la *meccanica quantistica* prevede di più a certe regolazioni. Nel 1969 Clauser, Horne, Shimony e Holt riscrivono il tetto per *polarizzatori* e rivelatori reali, e propongono coppie di *fotoni* da una *cascata atomica* del calcio. Pochi fisici se ne accorgono.",
+    "researcher": "La disuguaglianza di Bell limita le correlazioni di ogni teoria locale ed è violata dalle previsioni quantistiche. CHSH (1969) la generalizzano a esperimenti realizzabili con rivelatori imperfetti e propongono di estendere la cascata del calcio di Kocher e Commins; notano che nessun risultato esistente può decidere. Per anni l'interesse resta confinato a una manciata di fisici."
+  },
+  "ch10.step.freedmanClauser.place": "Berkeley, 1972",
+  "ch10.step.freedmanClauser.task": {
+    "explorer": "Il calcio manda due *fotoni* opposti attraverso due *polarizzatori*. Freedman e Clauser contano le coppie che passano entrambi, coi filtri a {near} e poi {far} gradi. Ne esce un numero, delta: le teorie locali lo tengono a zero o meno.",
+    "enthusiast": "Ogni atomo di calcio manda due *fotoni* in direzioni opposte, ciascuno verso un *polarizzatore* girevole e un rivelatore. Freedman e Clauser contano le coppie che passano entrambi, con i polarizzatori a {near} gradi l'uno dall'altro e poi a {far}, e dividono per le coppie contate a polarizzatori tolti. delta è la prima frazione meno la seconda, meno un quarto. Ogni *teoria locale* tiene delta a zero o sotto.",
+    "researcher": "Cascata del calcio, *polarizzatori* a pila di lastre a un solo canale, *coincidenze* contate a un angolo relativo e a polarizzatori tolti. La forma di Freedman del limite CHSH: la frazione che passa entrambi a {near} gradi meno quella a {far} gradi, meno un quarto, dà delta, mai sopra zero in una *teoria locale*, purché la rivelazione non dipenda dal fatto che un fotone abbia attraversato un polarizzatore."
+  },
+  "ch10.step.freedmanClauser.ask": "delta resterà a zero o sotto?",
+  "ch10.step.freedmanClauser.holds": "delta resta a zero o sotto: le teorie locali superano questa prova.",
+  "ch10.step.freedmanClauser.fails": {
+    "explorer": "delta esce sopra lo zero, di parecchie barre d'errore, dopo circa {hours} ore di conteggi. Nessuna teoria in cui ogni fotone porta le sue istruzioni lo dà. I conteggi seguono la meccanica quantistica.",
+    "enthusiast": "delta è nettamente sopra lo zero, dopo circa {hours} ore di conteggi: il limite delle *teorie locali* è rotto, e i conteggi seguono la previsione quantistica calcolata per questi stessi polarizzatori. Freedman e Clauser la chiamano una prova forte contro le variabili nascoste locali.",
+    "researcher": "delta è positivo di parecchie *deviazioni standard*, in accordo con la previsione quantistica calcolata dalle efficienze misurate dei polarizzatori e dagli angoli solidi: prova forte contro le teorie a variabili nascoste locali, entro l'ipotesi sulla rivelazione."
+  },
+  "ch10.step.freedmanClauser.today": {
+    "explorer": "I rivelatori perdono quasi tutti i fotoni, quindi la prova assume che le coppie prese siano un campione onesto di tutte. Gli esperimenti successivi hanno dovuto chiudere questa falla.",
+    "enthusiast": "I contatori prendevano meno di due fotoni su mille. La prova assume quindi che la rivelazione di un fotone non dipenda dal polarizzatore: una *scappatoia* rimasta aperta fino al 2015.",
+    "researcher": "Efficienze dei contatori sotto i due per mille: la disuguaglianza vale solo con l'ipotesi del lavoro che la rivelazione non dipenda dal polarizzatore, la *scappatoia* della rivelazione, chiusa solo nel 2015."
+  },
+  "ch10.step.holtPipkin.place": "Cambridge, Massachusetts, 1973",
+  "ch10.step.holtPipkin.task": {
+    "explorer": "A Harvard, Richard Holt e Francis Pipkin fanno lo stesso tipo di prova con atomi di mercurio invece che di calcio. Stessa idea: contare coppie a due angoli, ricavare delta, confrontarlo con zero.",
+    "enthusiast": "A Harvard, Holt e Pipkin costruiscono un esperimento molto simile a quello di Berkeley, con una cascata in atomi di mercurio di un solo isotopo. Contano coppie attraverso due *polarizzatori* e ricavano lo stesso delta, il cui limite locale è zero.",
+    "researcher": "Holt e Pipkin: una cascata in un isotopo del mercurio a spin nucleare nullo, *polarizzatori* a un solo canale, lo stesso metodo delle coincidenze e lo stesso limite, delta al massimo zero. Il gioco non può calcolare questa misura: il suo risultato venne dall'apparato, quindi è mostrato come riportato."
+  },
+  "ch10.step.holtPipkin.ask": "Il loro delta resterà a zero o sotto?",
+  "ch10.step.holtPipkin.reported": {
+    "explorer": "Riportano un risultato in accordo con il limite locale, a quasi {sigmas} *deviazioni standard* dalla previsione quantistica.",
+    "enthusiast": "Holt e Pipkin riportano un risultato in discreto accordo con il limite locale, e a quasi {sigmas} *deviazioni standard* dalla previsione quantistica.",
+    "researcher": "Riportato: discreto accordo con il limite CHSH, disaccordo con la previsione quantistica di quasi {sigmas} *deviazioni standard*. Il risultato resta nella tesi di Holt del 1973."
+  },
+  "ch10.step.holtPipkin.holds": {
+    "explorer": "Due laboratori, due risposte: Berkeley dice che le teorie locali cadono, Harvard che reggono. Nessuno sa ancora quale apparato sbagli.",
+    "enthusiast": "Un pareggio: Berkeley ha trovato il limite locale rotto, Harvard rispettato. Entrambi gli esperimenti sembrano accurati; in uno dei due qualcosa non va, e nessuno sa in quale.",
+    "researcher": "Due esperimenti a cascata discordano di parecchie deviazioni standard. Senza un difetto noto in nessuno dei due, la questione torna aperta."
+  },
+  "ch10.step.holtPipkin.fails": "Il loro delta esce sopra zero: le teorie locali cadono ancora.",
+  "ch10.step.holtPipkin.today": {
+    "explorer": "Più tardi Clauser suggerisce una causa: il bulbo di vetro con il mercurio era sotto tensione, e il vetro sotto tensione ruota la polarizzazione della luce.",
+    "enthusiast": "Clauser suggerì più tardi che il bulbo di Pyrex con il vapore di mercurio fosse sotto sforzo, e quindi otticamente attivo: ruotava la polarizzazione della luce prima dei polarizzatori.",
+    "researcher": "La spiegazione proposta da Clauser: lo sforzo nel bulbo di Pyrex lo rendeva otticamente attivo, ruotando la polarizzazione prima dell'analisi."
+  },
+  "ch10.step.repeats.place": "Berkeley e College Station, 1976",
+  "ch10.step.repeats.task": {
+    "explorer": "Due gruppi provano a sciogliere il pareggio. Clauser ripete l'esperimento di Harvard con un altro tipo di mercurio. In Texas, Edward Fry e Randall Thompson eccitano il mercurio con un laser e raccolgono i dati in {minutes} minuti.",
+    "enthusiast": "Clauser ripete l'esperimento di Holt e Pipkin con un altro isotopo del mercurio e una disposizione che differisce di poco dalla loro. A Texas A&M, Fry e Thompson eccitano un'altra cascata del mercurio con un laser accordabile: la luce è tanto intensa che bastano {minutes} minuti di dati.",
+    "researcher": "Clauser: stessa cascata ed eccitazione di Harvard, un altro isotopo del mercurio a spin nucleare nullo. Fry e Thompson: una cascata in un terzo isotopo del mercurio, eccitata da un laser a colorante accordabile a banda stretta, con lo stato atomico iniziale misurato esplicitamente; {minutes} minuti di dati. Entrambi provano il limite di Freedman, delta al massimo zero."
+  },
+  "ch10.step.repeats.ask": "Questa volta delta resterà a zero o sotto?",
+  "ch10.step.repeats.reported": {
+    "explorer": "Clauser non ritrova il risultato di Harvard. Fry e Thompson misurano delta {delta} ± {error}; la meccanica quantistica prevede {predicted} ± {predictedError}.",
+    "enthusiast": "Clauser non vede l'anomalia di Harvard: il suo risultato concorda con la meccanica quantistica. Fry e Thompson misurano delta {delta} ± {error}, contro {predicted} ± {predictedError} previsto dalla meccanica quantistica.",
+    "researcher": "Clauser: la correlazione anomala non si osserva. Fry e Thompson: delta {delta} ± {error}, delta previsto {predicted} ± {predictedError}."
+  },
+  "ch10.step.repeats.holds": "delta resta a zero o sotto.",
+  "ch10.step.repeats.fails": {
+    "explorer": "delta è di nuovo sopra lo zero, in due esperimenti nuovi. Il pareggio è sciolto: le teorie locali cadono, come nel 1972.",
+    "enthusiast": "Entrambi i nuovi esperimenti rompono il limite locale e concordano con la meccanica quantistica. Il pareggio con Harvard è sciolto.",
+    "researcher": "Due violazioni indipendenti del limite di Freedman, in accordo con le previsioni quantistiche, risolvono il disaccordo del 1973."
+  },
+  "ch10.step.bench.place": "Orsay, 1982",
+  "ch10.step.bench.task": {
+    "explorer": "Alain Aspect, Philippe Grangier e Gérard Roger usano laser e *polarizzatori* a due uscite: ogni fotone risponde passa o non passa. Da quattro coppie di angoli ricavano S. Le teorie locali tengono S a {wall} o sotto.",
+    "enthusiast": "Aspect, Grangier e Roger eccitano il calcio con due laser, e mandano ogni *fotone* a un *polarizzatore* a due uscite, ciascuna sorvegliata da un rivelatore: nessun fotone si perde semplicemente in un filtro. Quattro coppie di angoli danno quattro correlazioni; la loro combinazione S vale al massimo {wall} in ogni *teoria locale*. Monta l'apparato.",
+    "researcher": "Cubi polarizzatori a due canali e conteggio di *coincidenze* quadruple danno ogni correlazione direttamente, senza misure ausiliarie. La combinazione CHSH S di quattro correlazioni resta fra meno {wall} e {wall} in ogni *teoria locale*. Monta l'apparato."
+  },
+  "ch10.step.bench.go": "Al banco",
+  "ch10.step.switches.place": "Orsay, dicembre 1982",
+  "ch10.step.switches.task": {
+    "explorer": "Aspect scrive che restano due falle. I rivelatori prendono pochissimi fotoni, e i polarizzatori stanno fermi mentre i fotoni volano. Affronta subito la seconda.",
+    "enthusiast": "Nel loro articolo Aspect, Grangier e Roger nominano due *scappatoie* rimaste alle teorie locali: rivelatori che perdono quasi tutti i *fotoni*, e polarizzatori regolati molto prima che i fotoni arrivino. Un esperimento con i tempi è già in corso.",
+    "researcher": "AGR elencano due *scappatoie* rimaste: la bassa efficienza dei rivelatori, e il carattere statico di tutti gli esperimenti finora. Con Jean Dalibard e Roger, Aspect costruisce commutatori che cambiano l'analizzatore mentre i fotoni sono in volo."
+  },
+  "ch10.step.switches.argument": {
+    "explorer": "Commutatori fatti di acqua e suono mandano ogni fotone a uno di due polarizzatori, cambiando circa ogni {switchNs} miliardesimi di secondo. La luce impiega {flightNs} miliardesimi per passare da un lato all'altro. Il limite è rotto di nuovo.",
+    "enthusiast": "Ultrasuoni in piccole celle d'acqua spostano ogni fascio fra due polarizzatori circa ogni {switchNs} nanosecondi, mentre la luce impiega circa {flightNs} nanosecondi fra i due lati. Il limite locale è rotto di nuovo. La commutazione è periodica, non casuale.",
+    "researcher": "Commutatori acusto-ottici dirigono ogni fotone fra due analizzatori circa ogni {switchNs} ns, contro {flightNs} ns di tempo di luce fra loro; la commutazione è quasi periodica, non davvero casuale. La disuguaglianza è violata di nuovo, in accordo con la meccanica quantistica."
+  },
+  "ch10.step.switches.today": {
+    "explorer": "Nel 2015 tre gruppi, a Delft, Vienna e Boulder, chiudono entrambe le falle insieme. A Delft i due lati distano {km} km, e S = {s} ± {error}.",
+    "enthusiast": "Nel 2015 Delft, Vienna e Boulder chiudono insieme le *scappatoie* della rivelazione e della località. A Delft, spin di elettroni a {km} km di distanza danno S = {s} ± {error}: le teorie locali non bastano.",
+    "researcher": "2015: test senza scappatoie a Delft (spin di elettroni a {km} km, S = {s} ± {error} su {trials} prove), Vienna e Boulder (fotoni, un'altra disuguaglianza)."
   }
 }

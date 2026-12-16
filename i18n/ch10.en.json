@@ -2,8 +2,8 @@
   "ch10.title": "Orsay, 1982: Bell's wall",
   "ch10.intro": {
     "explorer": "In 1935 Einstein, Podolsky and Rosen write that *quantum mechanics* is incomplete. Thirty years later Bell finds a way to test it with a measurement. It takes pairs of *photons* and two distant *polarizers*.",
-    "enthusiast": "In 1935 Einstein, Podolsky and Rosen describe two particles that have interacted and then separate: measuring one, the other can be predicted with certainty without touching it. They conclude that the *wave function* does not tell everything. In 1964 John Bell shows the question can be settled by experiment: every *local theory* has a limit that *quantum mechanics* goes beyond.",
-    "researcher": "Einstein, Podolsky and Rosen give a criterion: if, without disturbing a system, a quantity can be predicted with certainty, an element of reality corresponds to it. With two particles correlated in position and *momentum*, and assuming that a measurement here changes nothing over there, they conclude that the quantum description is not complete, and that a complete theory is possible. Bohr replies that the criterion is ambiguous. The question has no decisive test until 1964, when Bell rewrites it as a measurable property of correlations: every *local theory* with additional parameters obeys an inequality that *quantum mechanics* violates."
+    "enthusiast": "In 1935 Einstein, Podolsky and Rosen describe two particles that have interacted and then separate: measuring one, the other can be predicted with certainty without touching it. They conclude that the *wave function* does not tell everything. Decades later the question becomes one for the laboratory.",
+    "researcher": "Einstein, Podolsky and Rosen give a criterion: if, without disturbing a system, a quantity can be predicted with certainty, an element of reality corresponds to it. With two particles correlated in position and *momentum*, and assuming that a measurement here changes nothing over there, they conclude that the quantum description is not complete, and that a complete theory is possible. Bohr replies that the criterion is ambiguous. For decades no experiment seems able to decide."
   },
   "ch10.problem": "Do photon pairs follow instructions written when they set off?",
   "ch10.known.ch05": {
@@ -38,12 +38,12 @@
     "researcher": "A non-polarizing *beam splitter* divides intensity with no reference axis: it defines no setting to vary. The inequality compares correlations at four pairs of *polarizer* angles; Aspect used two-output polarizing cubes, which he called optical analogues of Stern and Gerlach's filters."
   },
   "ch10.hypothesis.local": {
-    "explorer": "Every *local theory*: the two photons leave with their instructions already written, like two gloves in two boxes. Bell finds the limit of these theories: S never passes the wall.",
-    "enthusiast": "Bell, in 1964, does not defend this idea: he finds its limit. If each *photon* carries instructions for every angle, and the result on one side does not depend on how the other *polarizer* is turned, the correlations have a ceiling. In the 1969 form, with four pairs of angles, the ceiling is called S.",
+    "explorer": "Every *local theory*: the two photons leave with their instructions already written, like two gloves in two boxes. Einstein, Podolsky and Rosen hoped for such a theory. Bell found its limit: S never passes the wall.",
+    "enthusiast": "Einstein, Podolsky and Rosen hoped for a more complete theory of this kind. Bell, in 1964, finds its limit: if each *photon* carries instructions for every angle, and the result on one side does not depend on how the other *polarizer* is turned, the correlations have a ceiling. In the 1969 form, with four pairs of angles, the ceiling is called S.",
     "researcher": "The rule Bell derives for every *local theory* with additional parameters: the result on one side depends on the shared parameter and on that side's setting, never on the other's. Bell writes his inequality in 1964 assuming perfect anticorrelation; Clauser, Horne, Shimony and Holt in 1969 bring it to the form with four correlations, suited to real detectors. It is the hypothesis of Einstein's programme, not a formula of Einstein's."
   },
   "ch10.hypothesis.quantum": {
-    "explorer": "Quantum mechanics: the pair has one shared state, and neither photon has one of its own. With the right angles S passes the wall.",
+    "explorer": "Quantum mechanics: the pair has one shared state, and neither photon has one of its own. At the right angles it predicts S above the wall.",
     "enthusiast": "For *quantum mechanics* the pair has a single shared state. The correlation depends on the difference between the two *polarizer* angles, as the cosine of twice the difference. Clauser, Horne, Shimony and Holt calculate that with four well-chosen angles S goes beyond the local limit, and propose how to test it.",
     "researcher": "For the polarization state of the cascade the correlation is the cosine of twice the difference between the angles. At the optimal angles the combination S exceeds the limit of every *local theory*, up to two times the square root of two. Clauser, Horne, Shimony and Holt turn it into a test with real detectors and propose extending Kocher and Commins's experiment on the calcium cascade."
   },
@@ -131,7 +131,7 @@
     "researcher": "One prediction keeps S within the local limit, the other takes it beyond. Compare the settled value and its error bar with the wall."
   },
   "ch10.ladder.idle": {
-    "explorer": "One card keeps S below the wall, the other takes it above. Which do you choose?",
+    "explorer": "Instructions written at the start, or one shared state of the pair: which do you expect?",
     "enthusiast": "Instructions written at the start or a shared state of the pair: which do you expect?",
     "researcher": "Local limit or quantum violation: which do you expect?"
   },
@@ -143,9 +143,9 @@
   },
   "ch10.ladder.askBy": "Aspect, 1982",
   "ch10.depthSample": {
-    "explorer": "Each side alone is a coin, but together they pass the wall.",
-    "enthusiast": "The pair's correlations exceed the limit of every local theory.",
-    "researcher": "Violating the inequality rules out local hidden-variable models."
+    "explorer": "Each side alone is a coin: what counts is how often the two sides agree.",
+    "enthusiast": "The test compares the two records, never one side alone.",
+    "researcher": "The bound follows from locality alone, whatever the extra parameters."
   },
   "ch10.then.local": "In 1982 local theories stayed below a wall already passed.",
   "ch10.then.quantum": "In 1982 the quantum prediction matched the measurement.",
@@ -173,8 +173,8 @@
   "ch10.thumbY": "S",
   "ch10.axisX": "Pairs measured (log scale)",
   "ch10.axisY": "Estimate of S",
-  "ch10.wall": "Thick line, wall {wall}: limit of every theory with local hidden variables",
-  "ch10.curve.local": "Limit of every theory with local hidden variables",
+  "ch10.wall": "Thick line: the wall at {wall}",
+  "ch10.curve.local": "Your card: local theories stay at or below the wall",
   "ch10.curve.quantum": "Quantum mechanics",
   "ch10.pairs.one": "{count} pair",
   "ch10.pairs.other": "{count} pairs",
@@ -239,5 +239,136 @@
     "explorer": "Measured in {year} by {authors}: S = {value} ± {error} ({journal} {volume}, {pages})",
     "enthusiast": "Measured in {year} by {authors}: S = {value} ± {error} ({journal} {volume}, {pages})",
     "researcher": "{authors}, {journal} {volume}, {pages} ({year}): S = {value} ± {error}, one standard deviation"
+  },
+  "ch10.step.count": "Step {n} of {total}",
+  "ch10.step.today": "How we see it today",
+  "ch10.step.bet.yes": "Yes",
+  "ch10.step.bet.no": "No",
+  "ch10.step.bet.unknown": "I don't know",
+  "ch10.step.bet.right": "You expected it.",
+  "ch10.step.bet.wrong": "You expected the opposite.",
+  "ch10.step.bet.watched": "You chose to just watch.",
+  "ch10.step.curve.local": "Line at zero: the most any local theory allows",
+  "ch10.step.axisX": "Pairs counted at each angle (log scale)",
+  "ch10.step.axisY": "delta, Freedman's number",
+  "ch10.step.epr.place": "Princeton, 1935",
+  "ch10.step.epr.task": {
+    "explorer": "Einstein, Podolsky and Rosen imagine two particles that met and then flew apart. Measure one, and you can predict the other without touching it. So, they argue, the far one had that value all along.",
+    "enthusiast": "Einstein, Podolsky and Rosen imagine two particles that interacted and then separated. Measuring the position of one predicts the position of the other with certainty; measuring its *momentum* predicts the other's momentum. Nothing done here should change what is over there.",
+    "researcher": "Their criterion: if, without in any way acting on a system, a quantity can be predicted with certainty, an element of reality corresponds to it. Two particles correlated in position and *momentum*, and the assumption that a measurement on one changes nothing at the other, lead them to a dilemma."
+  },
+  "ch10.step.epr.argument": {
+    "explorer": "They conclude that *quantum mechanics* leaves something out, and believe a more complete theory is possible. Bohr replies that their criterion is ambiguous. Most physicists side with Bohr. Nobody proposes an experiment.",
+    "enthusiast": "Their conclusion: the *wave function* does not describe everything, and a more complete theory should be possible. Bohr answers that one must consider the whole arrangement, particles and measuring devices together. Most physicists take Bohr's answer as right without going into it, and von Neumann's 1932 proof seems to rule out any extra quantities anyway.",
+    "researcher": "EPR end on a hope: such a complete description, they believe, is possible. Bohr replies, under the same title, that the criterion of reality is ambiguous once the whole experimental arrangement is considered. The reply is widely taken as settling the matter, alongside von Neumann's 1932 proof against *hidden variables*; the EPR paper then lies almost uncited for decades."
+  },
+  "ch10.step.wuShaknov.place": "New York, 1950",
+  "ch10.step.wuShaknov.task": {
+    "explorer": "At Columbia, Chien-Shiung Wu and Irving Shaknov catch the two flashes of light left when an electron meets a *positron*. Each flash bounces off a block of matter, and counters see where it goes.",
+    "enthusiast": "When an electron meets a *positron*, two very energetic *photons* fly off in opposite directions. At Columbia, Wu and Shaknov let each one bounce off a scatterer and count, with two detectors, how often both bounce in the same plane and how often in planes at right angles.",
+    "researcher": "Annihilation radiation from a positron source: each of the two *photons* is Compton-scattered, and the *coincidences* are counted with the two scattering planes parallel or perpendicular. The ratio of the counts measures how the two polarizations are related."
+  },
+  "ch10.step.wuShaknov.argument": {
+    "explorer": "The counts in the two arrangements differ, as quantum theory predicted for the pair. It is taken as a fine check of the theory of the two photons, nothing more.",
+    "enthusiast": "The counts with the planes at right angles and parallel differ by about the amount quantum theory predicted. The result is read as a check of the theory of the annihilation pair. Einstein's question is not part of it.",
+    "researcher": "The ratio of the counts in the two arrangements agrees with the prediction for a pair with perpendicular polarizations. In 1950 it is a test of quantum electrodynamics of the annihilation, not of any hidden-variable question."
+  },
+  "ch10.step.wuShaknov.today": {
+    "explorer": "In 1957 Bohm and Aharonov point out that these counts already show the two photons share one state. But a bounce is not a clean yes or no along a chosen direction, so it cannot test local theories.",
+    "enthusiast": "Bohm and Aharonov showed in 1957 that the 1950 counts already reveal the shared state of the pair. Yet a Compton bounce is a poor *polarizer*: it gives no clean pass or stop along a chosen axis. In 1969 Clauser, Horne, Shimony and Holt judged such results insufficient to test *local theories*.",
+    "researcher": "Bohm and Aharonov (1957) read the 1950 results as already showing entanglement. No efficient analyzers exist at these energies: what ideal polarizers would give must be inferred from Compton scattering, so these data cannot test a Bell-type inequality, as CHSH noted in 1969."
+  },
+  "ch10.step.bell.place": "Waltham, Massachusetts, 1964",
+  "ch10.step.bell.task": {
+    "explorer": "John Bell, on leave from *CERN*, takes Einstein's question seriously. Suppose each particle carries its own instructions, and nothing done on one side changes the other. What could two records then look like?",
+    "enthusiast": "On leave from *CERN*, John Bell goes back to the paradox in a version with spins. Suppose each particle carries with it the answer to every measurement, and the result on one side does not depend on how the other side's apparatus is set. What follows for the correlations?",
+    "researcher": "Bell takes the spin version of the paradox and allows any additional parameters, with one vital assumption: the result on one side depends on the parameters and on that side's setting, never on the other side's setting."
+  },
+  "ch10.step.bell.argument": {
+    "explorer": "Bell proves a limit: with such instructions, a certain mix of the two records can never pass a fixed value. *Quantum mechanics* predicts that at some angles it does. In 1969 four physicists make it an experiment with light.",
+    "enthusiast": "Bell proves that every such *local theory* gives correlations with a ceiling, while *quantum mechanics* predicts more at some settings. In 1969 Clauser, Horne, Shimony and Holt rewrite the ceiling for real *polarizers* and detectors, and propose pairs of *photons* from an *atomic cascade* of calcium. Few physicists take notice.",
+    "researcher": "Bell's inequality bounds the correlations of every local theory and is violated by the quantum predictions. CHSH (1969) generalize it to realizable experiments with imperfect detectors and propose extending Kocher and Commins's calcium cascade; they note that no existing result can decide. For years interest stays confined to a handful of physicists."
+  },
+  "ch10.step.freedmanClauser.place": "Berkeley, 1972",
+  "ch10.step.freedmanClauser.task": {
+    "explorer": "Calcium atoms send two *photons* opposite ways, through two *polarizers*. Freedman and Clauser count pairs passing both, with the filters {near} and then {far} degrees apart. The counts give a number, delta. Local theories keep it at zero or below.",
+    "enthusiast": "Each calcium atom sends two *photons* in opposite directions, each to a turnable *polarizer* and a detector. Freedman and Clauser count pairs passing both, with the polarizers {near} degrees apart and then {far}, and divide by the pairs counted with the polarizers out. delta is the first share minus the second, minus a quarter. Every *local theory* keeps delta at zero or below.",
+    "researcher": "Calcium cascade, single-channel pile-of-plates *polarizers*, *coincidences* counted at a relative angle and with both polarizers out. Freedman's form of the CHSH bound: the pass-both share at {near} degrees minus the share at {far} degrees, minus a quarter, gives delta, never above zero in a *local theory*, if detection does not depend on whether a photon crossed a polarizer."
+  },
+  "ch10.step.freedmanClauser.ask": "Will delta stay at zero or below?",
+  "ch10.step.freedmanClauser.holds": "delta stays at zero or below: local theories survive this test.",
+  "ch10.step.freedmanClauser.fails": {
+    "explorer": "delta comes out above zero, by several error bars, after about {hours} hours of counting. No theory where each photon carries its own instructions gives that. The counts match quantum mechanics.",
+    "enthusiast": "delta is clearly above zero, after about {hours} hours of counting: the bound of *local theories* is broken, and the counts follow the quantum prediction worked out for these very polarizers. Freedman and Clauser call it strong evidence against local hidden variables.",
+    "researcher": "delta is positive by several *standard deviations*, in agreement with the quantum prediction computed from the measured polarizer efficiencies and solid angles: strong evidence against local hidden-variable theories, within the assumption on detection."
+  },
+  "ch10.step.freedmanClauser.today": {
+    "explorer": "The detectors miss almost every photon, so the test assumes the pairs caught are a fair sample of all pairs. Later experiments had to close that gap.",
+    "enthusiast": "The counters caught fewer than two photons in a thousand. The test therefore assumes that whether a photon is detected does not depend on the polarizer: a *loophole* that stayed open until 2015.",
+    "researcher": "Counter efficiencies below two per thousand: the inequality holds only with the paper's assumption that detection does not depend on the polarizer, the detection *loophole*, closed only in 2015."
+  },
+  "ch10.step.holtPipkin.place": "Cambridge, Massachusetts, 1973",
+  "ch10.step.holtPipkin.task": {
+    "explorer": "At Harvard, Richard Holt and Francis Pipkin run the same kind of test with mercury atoms instead of calcium. Same idea: count pairs at two angles, work out delta, compare it with zero.",
+    "enthusiast": "At Harvard, Holt and Pipkin build an experiment very much like Berkeley's, with a cascade in mercury atoms of a single isotope. They count pairs through two *polarizers* and work out the same delta, whose local limit is zero.",
+    "researcher": "Holt and Pipkin: a cascade in a mercury isotope of zero nuclear spin, single-channel *polarizers*, the same coincidence method and the same bound, delta at most zero. The game cannot compute this run: its result came from the apparatus, so it is shown as reported."
+  },
+  "ch10.step.holtPipkin.ask": "Will their delta stay at zero or below?",
+  "ch10.step.holtPipkin.reported": {
+    "explorer": "They report a result that agrees with the local limit, nearly {sigmas} *standard deviations* away from the quantum prediction.",
+    "enthusiast": "Holt and Pipkin report a result in fairly good agreement with the local limit, and nearly {sigmas} *standard deviations* away from the quantum prediction.",
+    "researcher": "Reported: fair agreement with the CHSH bound, disagreement with the quantum prediction by nearly {sigmas} *standard deviations*. The result stays in Holt's 1973 thesis."
+  },
+  "ch10.step.holtPipkin.holds": {
+    "explorer": "Two laboratories, two answers: Berkeley says local theories fail, Harvard says they hold. Nobody can yet say which apparatus is wrong.",
+    "enthusiast": "A tie: Berkeley found the local limit broken, Harvard found it respected. Both experiments look careful; something in one of them must be off, and nobody knows which.",
+    "researcher": "Two cascade experiments disagree by several standard deviations. Without a known fault in either, the question is open again."
+  },
+  "ch10.step.holtPipkin.fails": "Their delta comes out above zero: local theories fail again.",
+  "ch10.step.holtPipkin.today": {
+    "explorer": "Clauser later suggests a cause: the glass bulb holding the mercury was strained, and strained glass turns the polarization of light.",
+    "enthusiast": "Clauser later suggested that the Pyrex bulb with the mercury vapour was under stress, and so optically active: it turned the light's polarization on the way to the polarizers.",
+    "researcher": "Clauser's suggested explanation: stress in the Pyrex bulb made it optically active, rotating the polarization before analysis."
+  },
+  "ch10.step.repeats.place": "Berkeley and College Station, 1976",
+  "ch10.step.repeats.task": {
+    "explorer": "Two groups try to break the tie. Clauser repeats Harvard's experiment with another kind of mercury. In Texas, Edward Fry and Randall Thompson excite mercury with a laser and collect their data in {minutes} minutes.",
+    "enthusiast": "Clauser repeats Holt and Pipkin's experiment with a different mercury isotope and an arrangement that differs only slightly from theirs. At Texas A&M, Fry and Thompson excite a different mercury cascade with a tunable laser: the light is so strong that {minutes} minutes of data are enough.",
+    "researcher": "Clauser: same cascade and excitation as Harvard, another mercury isotope of zero nuclear spin. Fry and Thompson: a cascade in a third mercury isotope, excited by a narrow-band tunable dye laser, with the initial atomic state measured explicitly; {minutes} minutes of data. Both test Freedman's bound, delta at most zero."
+  },
+  "ch10.step.repeats.ask": "Will delta stay at zero or below this time?",
+  "ch10.step.repeats.reported": {
+    "explorer": "Clauser does not find Harvard's result. Fry and Thompson measure delta {delta} ± {error}; quantum mechanics predicts {predicted} ± {predictedError}.",
+    "enthusiast": "Clauser does not see Harvard's anomaly: his result agrees with quantum mechanics. Fry and Thompson measure delta {delta} ± {error}, against {predicted} ± {predictedError} predicted by quantum mechanics.",
+    "researcher": "Clauser: the anomalous correlation is not observed. Fry and Thompson: delta {delta} ± {error}, delta predicted {predicted} ± {predictedError}."
+  },
+  "ch10.step.repeats.holds": "delta stays at zero or below.",
+  "ch10.step.repeats.fails": {
+    "explorer": "delta is above zero again, in two new experiments. The tie is broken: local theories fail, as in 1972.",
+    "enthusiast": "Both new experiments break the local limit and agree with quantum mechanics. The tie with Harvard is broken.",
+    "researcher": "Two independent violations of Freedman's bound, in agreement with the quantum predictions, settle the 1973 disagreement."
+  },
+  "ch10.step.bench.place": "Orsay, 1982",
+  "ch10.step.bench.task": {
+    "explorer": "Alain Aspect, Philippe Grangier and Gérard Roger use lasers and *polarizers* with two outputs: every photon answers pass or not. From four pairs of angles they build S. Local theories keep S at {wall} or below.",
+    "enthusiast": "Aspect, Grangier and Roger excite calcium with two lasers, and send each *photon* to a *polarizer* with two outputs, each watched by a detector: no photon is simply lost in a filter. Four pairs of angles give four correlations; their combination S is at most {wall} in every *local theory*. Mount the apparatus.",
+    "researcher": "Two-channel polarizing cubes and fourfold *coincidence* counting give each correlation directly, with no auxiliary runs. The CHSH combination S of four correlations stays between minus {wall} and {wall} in every *local theory*. Mount the apparatus."
+  },
+  "ch10.step.bench.go": "To the bench",
+  "ch10.step.switches.place": "Orsay, December 1982",
+  "ch10.step.switches.task": {
+    "explorer": "Aspect writes that two gaps remain. The detectors catch very few photons, and the polarizers stand still while the photons fly. He tackles the second one next.",
+    "enthusiast": "In their paper Aspect, Grangier and Roger name two *loopholes* left for local theories: detectors that miss most *photons*, and polarizers set long before the photons arrive. A timing experiment is already running.",
+    "researcher": "AGR list two remaining *loopholes*: low detector efficiency, and the static character of all experiments so far. With Jean Dalibard and Roger, Aspect builds switches that change the analyser while the photons are in flight."
+  },
+  "ch10.step.switches.argument": {
+    "explorer": "Switches made of water and sound send each photon to one of two polarizers, changing about every {switchNs} billionths of a second. Light needs {flightNs} billionths to cross from one side to the other. The limit is broken again.",
+    "enthusiast": "Ultrasound in small cells of water flips each beam between two polarizers about every {switchNs} nanoseconds, while light needs about {flightNs} nanoseconds to cross between the two sides. The local limit is broken again. The switching is periodic, not random.",
+    "researcher": "Acousto-optic switches redirect each photon between two analysers about every {switchNs} ns, against {flightNs} ns of light time between them; the switching is quasiperiodic, not truly random. The inequality is violated again, in agreement with quantum mechanics."
+  },
+  "ch10.step.switches.today": {
+    "explorer": "In 2015 three groups, in Delft, Vienna and Boulder, close both gaps at once. In Delft the two sides are {km} km apart, and S = {s} ± {error}.",
+    "enthusiast": "In 2015 Delft, Vienna and Boulder close the detection and locality *loopholes* together. In Delft, electron spins {km} km apart give S = {s} ± {error}: local theories are not enough.",
+    "researcher": "2015: loophole-free tests in Delft (electron spins {km} km apart, S = {s} ± {error} over {trials} trials), Vienna and Boulder (photons, a different inequality)."
   }
 }

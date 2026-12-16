@@ -391,13 +391,14 @@ layers:
         label: Motore qubit
         runtime: telefono
         status: planned
-        description: "Vettore di stato a n qubit (#15): ampiezze complesse, porte singole e controllate, misura di un qubit col caso a contatore. Viste: qubit.js n = 1 (polarizzatori, Stern-Gerlach), qubit2.js n = 2 (#16: coppia (|HH⟩ + |VV⟩)/√2, E = cos 2(a − b)). bell.js: S di CHSH esatto e stimato da coppie misurate con barra d'errore (capitolo 10). Mach-Zehnder e anticorrelazione nel nodo Interferometro (#325)."
+        description: "Vettore di stato a n qubit (#15): ampiezze complesse, porte singole e controllate, misura di un qubit col caso a contatore. Viste: qubit.js n = 1 (polarizzatori, Stern-Gerlach), qubit2.js n = 2 (#16: coppia (|HH⟩ + |VV⟩)/√2, E = cos 2(a − b)). bell.js: S di CHSH esatto e stimato da coppie misurate con barra d'errore (capitolo 10). polarizers.js: polarizzatori reali, coppie che passano entrambi i polarizzatori a un canale e delta di Freedman, contrasto a due canali (#541). Mach-Zehnder e anticorrelazione nel nodo Interferometro (#325)."
         files:
           - { path: src/engine/complex.js, optional: true }
           - { path: src/engine/statevector.js, optional: true }
           - { path: src/engine/qubit.js, optional: true }
           - { path: src/engine/qubit2.js, optional: true }
           - { path: src/engine/bell.js, optional: true }
+          - { path: src/engine/polarizers.js, optional: true }
       - id: motore-atomo
         type: tool
         label: Materia e luce
