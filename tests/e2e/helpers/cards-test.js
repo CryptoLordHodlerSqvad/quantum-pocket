@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { test as base } from '@playwright/test';
 
 export { expect } from '@playwright/test';
+
+const CHAPTER = JSON.parse(readFileSync(new URL('../../../data/chapters/ch01.json', import.meta.url), 'utf8'));
 
 const ORIGINAL_MOMENTS = {
   beckmann: { at: 'read' },
@@ -10,8 +13,7 @@ const ORIGINAL_MOMENTS = {
 
 export async function stripSteps(target) {
   await target.route('**/data/chapters/ch01.json', async (route) => {
-    const response = await route.fetch();
-    const chapter = await response.json();
+    const chapter = structuredClone(CHAPTER);
     delete chapter.steps;
     for (const anecdote of chapter.anecdotes) {
       if (!('step' in anecdote)) continue;
