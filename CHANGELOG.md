@@ -11,6 +11,7 @@ major when an old save no longer loads.
 ### Changed
 
 - Chapter 11 replays its history in seven steps: Taylor's feeble light, the two detectors of 1956 on lamp light, the cascades of the 1970s, Orsay's window where the two sides almost never click together, single photons in the interferometer, the 1999 wave-plate bench, and the duality of visibility and path (#540).
+- Chapter 9 replays its history in five steps: Dirac's holes read as protons, a 1931 track where a negative particle going down and a positive going up fit the same curve, the lead plate that slows an electron, the photograph of 2 August 1932, and the fifteen tracks of 1933 (#537).
 - Chapter 2 replays its history in nine steps: Hertz's spark, Hallwachs's zinc plate, Lenard's brighter arc, Einstein's argument, the narrow ultraviolet band where Ladenburg's curve and Einstein's line both fit, the bench, and Millikan's wide range, where only the straight line holds (#519).
 - Chapter 3 replays its history in five steps: Thomson's atom, Geiger and Marsden's alphas thrown back from gold, Geiger's small angles, the bench with Rutherford's central charge, and the thickness law of 1913 (#521).
 - Chapter 4 replays its history in six steps: Balmer's fifth line, Bohr's argument against the spiralling electron, the bench, the helium lines, Fowler's objection and the moving nucleus (#515).
