@@ -1,7 +1,7 @@
 {
   "ch11.title": "Orsay, 1986: one quantum at a time",
   "ch11.intro": {
-    "explorer": "In 1909 Taylor photographs the shadow of a needle in very feeble light: the *fringes* stay. But feeble light does not prove that one *photon* arrives at a time. In 1986, in Orsay, someone really manages it.",
+    "explorer": "In 1909 Taylor sees the *fringes* stay in feeble light, which does not prove one *photon* at a time. In 1986 Orsay manages it. On our bench a wave plate in one *interferometer* arm writes the path into the photon.",
     "enthusiast": "In 1909 J. J. Thomson thinks that in very feeble light the *fringes* would change. The young Taylor tries: light from a dimmed flame, exposures of up to three months, fringes as sharp as ever. But the light of a flame, however dim, behaves like a classical wave in its counts. In 1986 Grangier, Roger and Aspect build a source that really gives a single *photon*.",
     "researcher": "In 1909 Taylor, communicated by J. J. Thomson, photographs the diffraction of a needle with light dimmed by smoked glass: Thomson thought energy travelled in indivisible units and that at very low intensity diffraction would change. It does not. For decades this and other experiments are read as single-photon interference, but dimmed thermal light has the same statistics as a classical wave. In 1986 Grangier, Roger and Aspect, at the Institut d'Optique in Orsay, use an *atomic cascade*: the first *photon* announces the second, and counts are taken only in that window. Then they send those photons into an *interferometer*."
   },
@@ -17,7 +17,7 @@
     "researcher": "Born's rule: |ψ|² gives the probability of each result"
   },
   "ch11.instrument.cascade": "Atomic cascade with a herald photon",
-  "ch11.instrument.interferometer": "Mach-Zehnder with a plate in one arm",
+  "ch11.instrument.interferometer": "Mach-Zehnder with a wave plate in one arm",
   "ch11.instrument.counters": "Two photomultipliers at the two outputs",
   "ch11.instrument.lamp": "Flame dimmed with smoked glass",
   "ch11.instrument.plate": "Photographic plate",
@@ -32,13 +32,13 @@
     "researcher": "Interference in a Mach-Zehnder is read in the counts of the two outputs, which oscillate in opposition as the phase changes. A plate integrates the intensity: it loses exactly the information that matters here, that each heralded *photon* fires a single detector."
   },
   "ch11.hint.einstein": {
-    "explorer": "Turn the plate: the oscillations get lower. The path written in the photon does not leave the fringes untouched.",
-    "enthusiast": "With the plate turned, the *photon*'s polarization tells, at least in part, which arm it took, even though nobody reads it. And the better it tells, the lower the oscillations. Having the path and full *fringes* together is not possible.",
+    "explorer": "Turn the wave plate: the oscillations get lower. The path written in the photon does not leave the fringes untouched.",
+    "enthusiast": "With the wave plate turned, the *photon*'s polarization tells, at least in part, which arm it took, even though nobody reads it. And the better it tells, the lower the oscillations. Having the path and full *fringes* together is not possible.",
     "researcher": "The marker does not touch the path, it only changes the polarization in one arm. That is enough: the more distinguishable the polarization states of the two arms, the lower the visibility, as |cos φ|. Reading the path while keeping full *fringes*, as Einstein proposed, is ruled out by Englert's relation."
   },
   "ch11.hypothesis.einstein": {
-    "explorer": "Einstein, Bohr recalls, proposes a trick: find out which way the particle went and still see the fringes. If that works, the marker changes nothing.",
-    "enthusiast": "Bohr recalls that in 1927 Einstein proposed to read which slit the particle went through from the small kick it gives the diaphragm it crosses first, and to see the *fringes* at the same time. Applied here: the plate writes the path into the *photon*, and the oscillations stay full.",
+    "explorer": "Einstein, Bohr recalls, proposes a trick: find out which way the particle went and still see the fringes. If that works, the wave plate changes nothing.",
+    "enthusiast": "Bohr recalls that in 1927 Einstein proposed to read which slit the particle went through from the small kick it gives the diaphragm it crosses first, and to see the *fringes* at the same time. Applied here: the wave plate writes the path into the *photon*, and the oscillations stay full.",
     "researcher": "In his 1949 account Bohr writes that Einstein, in 1927, suggested controlling the *momentum* transferred to the first diaphragm to decide which slit the *electron* had passed before reaching the plate, without losing the interference. The scene is not in the printed Solvay proceedings: it is Bohr's recollection. Applied to the marker: the path can be read and the visibility stays full."
   },
   "ch11.hypothesis.woottersZurek": {
@@ -46,12 +46,12 @@
     "enthusiast": "In 1979 Wootters and Zurek do the calculation for a path known only in part. Result: the *fringes* fall continuously, not all at once, and stay surprisingly sharp even when the path is known fairly well. They present it as a quantitative form of Bohr's complementarity.",
     "researcher": "Wootters and Zurek, in 1979, treat incomplete which-path information and find that the pattern stays surprisingly sharp even when the trajectories are determined with fair accuracy. The passage between Bohr's two extremes is continuous. With a pure marker turning the polarization by an angle φ in one arm, the visibility is |cos φ|; the path distinguishability is |sin φ|."
   },
-  "ch11.choice.full": "Full oscillations, as without the plate",
+  "ch11.choice.full": "Full oscillations, as without the wave plate",
   "ch11.choice.shrinks": "Lower oscillations, but not gone",
   "ch11.choice.unknown": "I don't know",
   "ch11.predict.axis": {
-    "explorer": "The plate turns the polarization in one arm by {angle} degrees. How high do the oscillations stay, from zero to one?",
-    "enthusiast": "In one arm the plate turns the polarization by {angle} degrees. The path does not change. What is the visibility of the oscillations, from zero (flat) to one (full)?",
+    "explorer": "The wave plate turns the polarization in one arm by {angle} degrees. How high do the oscillations stay, from zero to one?",
+    "enthusiast": "In one arm the wave plate turns the polarization by {angle} degrees. The path does not change. What is the visibility of the oscillations, from zero (flat) to one (full)?",
     "researcher": "Pure marker: polarization turned by {angle} degrees in one arm only. Visibility defined as maximum minus minimum over maximum plus minimum of one output's counts as the phase changes. What value do you predict?"
   },
   "ch11.anecdote.thomson": {
@@ -135,13 +135,13 @@
     "researcher": "Schlosshauer, Kofler and Zeilinger poll {people} participants of a conference in Traunkirchen, in 2011, with multiple answers allowed. On the measurement problem opinions split between pseudo-problem, solved by *decoherence*, solved in another way and severe difficulty. They conclude that no consensus has been reached on the essential questions."
   },
   "ch11.wonder": {
-    "explorer": "Each photon fires one detector only. But turning the plate the oscillations fall: the path is now written in the photon itself, and nobody is looking at it.",
+    "explorer": "Each photon fires one detector only. But turning the wave plate the oscillations fall: the path is now written in the photon itself, and nobody is looking at it.",
     "enthusiast": "The *photons* arrive one at a time, each in one detector only, and yet the counts oscillate with the phase like a wave. The *fringes* fall because the which-path information is now written in the photon itself, in its polarization. Nobody reads it, nobody hits the photon.",
     "researcher": "Each heralded *photon* fires one output only, and the *probability* of which oscillates with the path difference: both paths contribute to the probability. The marker does not touch the path: the which-path information is now written in the photon itself, and the visibility falls as the overlap of the two polarizations. The game's marker comes from the 1999 experiment; the single photon is the one of 1986."
   },
   "ch11.ladder.point": {
-    "explorer": "Think back to the plate: turning it a little, did the oscillations collapse or fall slowly?",
-    "enthusiast": "With the plate barely turned, the path is written only a little. Do the oscillations vanish at once or fall little by little?",
+    "explorer": "Think back to the wave plate: turning it a little, did the oscillations collapse or fall slowly?",
+    "enthusiast": "With the wave plate barely turned, the path is written only a little. Do the oscillations vanish at once or fall little by little?",
     "researcher": "One card keeps the visibility full at every angle, the other makes it fall as the cosine of the angle. Compare with what you measured halfway."
   },
   "ch11.ladder.idle": {
@@ -170,14 +170,14 @@
     "researcher": "Each *photon* fires a single detector and the theory gives only the *probability* of which. What decides the single outcome, and what the state is before the click, has no shared answer: it is the measurement problem. The textbook collapse, many worlds, the pilot wave, *decoherence* as part of the picture: the interpretations give the same predictions and tell different stories. A 2011 poll of specialists confirms it."
   },
   "ch11.explore.explain": {
-    "explorer": "Turn the plate with the slider. The more you turn it, the more the path is written in the photon and the lower the oscillations. Nobody looks at the photon.",
+    "explorer": "Turn the wave plate with the slider. The more you turn it, the more the path is written in the photon and the lower the oscillations. Nobody looks at the photon.",
     "enthusiast": "The slider turns the polarization in one arm only. The path does not change: only how distinguishable the two paths are. The visibility falls continuously, the distinguishability grows, and the sum of their squares stays one. The which-path information is written in the *photon* itself.",
     "researcher": "The slider is the angle φ between the polarizations of the two arms: visibility |cos φ|, distinguishability |sin φ|, Englert's equality for a pure marker. In the lab a half-wave plate turns the polarization by twice its own angle. With the arms marked at ninety degrees and a *polarizer* at forty-five degrees after the *interferometer*, the total does not change; full oscillations return only in the two subsets selected afterwards."
   },
   "ch11.challenge.half": "Find the angle that halves the visibility.",
   "ch11.challenge.threeInFour": "Guess the path three times in four and watch the fringes.",
   "ch11.challenge.dark": "Switch the oscillations off completely.",
-  "ch11.predict.prompt": "With the plate turned, how high do the oscillations stay?",
+  "ch11.predict.prompt": "With the wave plate writing the path, how much interference remains?",
   "ch11.predict.value": "V = {value}",
   "ch11.predict.valueText": "Visibility {value}",
   "ch11.ghostMark": "Your prediction: V = {value}",
@@ -190,7 +190,7 @@
   "ch11.photons.other": "{count} photons",
   "ch11.detector": "Detector {n}",
   "ch11.clicks": "Detector {n}: {count}",
-  "ch11.phase.start": "Photons one at a time; plate at {angle} degrees in one arm",
+  "ch11.phase.start": "Single photons; wave plate at {angle} degrees in one arm",
   "ch11.phase.end": "{count} photons: visibility {v} ± {error}",
   "ch11.estimate": "Visibility from the counts: {v} ± {error}",
   "ch11.gap.einstein": {

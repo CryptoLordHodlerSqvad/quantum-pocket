@@ -8,6 +8,8 @@ import {
   kind,
   measurements,
   points,
+  THUMB_ASPECT,
+  VIEW_HALF_CM,
 } from '../../src/chapters/ch09.js';
 import { droplets, hypothesisPath, protonRangeCm } from '../../src/chapters/ch09-track.js';
 import { kindOf } from '../../src/chapters/kinds.js';
@@ -34,8 +36,8 @@ describe('chapter 9 kind', () => {
     assert.equal(kindOf(chapter), kind);
     assert.equal(kind.total(chapter), 3);
     const [from, to] = kind.domain(chapter);
-    near(from, -29.25, 1e-9);
-    near(to, 29.25, 1e-9);
+    near(from, -VIEW_HALF_CM * THUMB_ASPECT, 1e-9);
+    near(to, VIEW_HALF_CM * THUMB_ASPECT, 1e-9);
     assert.deepEqual(kind.range(chapter), [-7.5, 7.5]);
     assert.deepEqual(kind.thumbKeys, { x: 'ch09.thumbX', y: 'ch09.thumbY' });
   });

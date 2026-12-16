@@ -1,4 +1,5 @@
 import {
+  chamberRadiusCm,
   droplets,
   hypothesisPath,
   momentumAbove,
@@ -10,7 +11,10 @@ import {
 } from './ch09-track.js';
 
 export const VIEW_HALF_CM = 7.5;
-export const THUMB_ASPECT = 3.9;
+export const THUMB_ASPECT = 2.23;
+export const THUMB_HEIGHT = 180;
+const ARROW_FROM = 20;
+const ARROW_TO = 28;
 export const MEASUREMENTS = Object.freeze(['below', 'above', 'length']);
 
 export function measurements(chapter) {
@@ -81,6 +85,18 @@ export function curve(chapter, formula, xs, hypothesis) {
   return hypothesisPath(chapter, hypothesis);
 }
 
+export function thumbMarks(chapter, id) {
+  const path = hypothesisPath(chapter, id);
+  if (path.length === 0) return null;
+  const r = chamberRadiusCm(chapter);
+  return Object.freeze({
+    plate: Object.freeze([Object.freeze({ x: -r, y: 0 }), Object.freeze({ x: r, y: 0 })]),
+    arrow: Object.freeze({ from: path[ARROW_FROM], to: path[ARROW_TO] }),
+    heavy: id === 'proton',
+    alt: `ch09.thumbAlt.${id}`,
+  });
+}
+
 export function total() {
   return MEASUREMENTS.length;
 }
@@ -90,6 +106,8 @@ export const kind = Object.freeze({
   points,
   curve,
   thumbCurve: (chapter, id) => hypothesisPath(chapter, id),
+  thumbMarks,
+  thumbHeight: THUMB_HEIGHT,
   judge,
   domain: () => [-VIEW_HALF_CM * THUMB_ASPECT, VIEW_HALF_CM * THUMB_ASPECT],
   range: () => [-VIEW_HALF_CM, VIEW_HALF_CM],
