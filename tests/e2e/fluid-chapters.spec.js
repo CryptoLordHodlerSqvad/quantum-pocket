@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectFluid, SOME_SIZES } from './helpers/fluid.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, expectStage, waitForGame } from './helpers/game.js';

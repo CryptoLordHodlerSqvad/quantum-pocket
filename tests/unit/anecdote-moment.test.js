@@ -27,9 +27,9 @@ describe('anecdote moment', () => {
   });
 
   test('an anecdote at "predict" is reported on its at path', () => {
-    const problems = mutate((c) => { c.anecdotes[0].at = 'predict'; });
+    const problems = mutate((c) => { c.anecdotes[1].at = 'predict'; });
     assert.equal(problems.length, 1);
-    assert.ok(problems[0].includes('anecdotes[0].at'));
+    assert.ok(problems[0].includes('anecdotes[1].at'));
   });
 
   test('a verdict anecdote without hypothesis is reported', () => {

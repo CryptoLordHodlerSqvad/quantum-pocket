@@ -12,6 +12,7 @@ import { createAid } from './aid-view.js';
 import { screenState } from './chapter-state.js';
 import { createChapterIdle } from './chapter-idle.js';
 import { createDetails } from './details/details.js';
+import { createSteps } from './steps-view.js';
 import { setStyle, stageStyle } from './screen-style.js';
 
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {}, stamp() {} };
@@ -46,15 +47,13 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   doc.getElementById('app').append(section);
 
   const aid = createAid({ doc, t, chapter, tried, seed, refresh: render });
+  const steps = chapter.steps ? createSteps({ doc, t, chapter, seed, depth, tried, onTest, onStep: (id) => notes.sync('step', id), onDone: () => goTo('explore'), refresh: render }) : null;
   const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
   const details = createDetails({ doc, sound, win: doc.defaultView });
   const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict, onSkip: () => goTo('hypotheses'), onStory: () => goTo('read'), known };
   const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => bench.answerUnsuitable() || (prediction === null ? goTo('predict') : enterNature()), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay, toForward: forward.kind === 'open' ? () => onForward(forward.id) : null, toJourney: onJourney, toTimeline: forward.kind === 'open' ? null : exit };
 
-  function pushEntry(state) {
-    push(state);
-    pushed += 1;
-  }
+  function pushEntry(state) { push(state); pushed += 1; }
 
   function show(next) {
     if (next === 'history') finished = true;
@@ -68,15 +67,9 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
     show(next);
   }
 
-  function onTest(id) {
-    hypothesis = id;
-    goTo('bench');
-  }
+  function onTest(id) { hypothesis = id; goTo('bench'); }
 
-  function onPick(id) {
-    prediction = id;
-    enterNature();
-  }
+  function onPick(id) { prediction = id; enterNature(); }
 
   function enterNature() {
     run.start(hypothesisOf(chapter, hypothesis), ghostOf(chapter, prediction, tried.length > 0));
@@ -88,10 +81,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
     show('verdict');
   }
 
-  function togglePause() {
-    run.togglePause();
-    updateMain();
-  }
+  function togglePause() { run.togglePause(); updateMain(); }
 
   function retry() {
     goTo('hypotheses');
@@ -103,6 +93,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
     tried.length = 0;
     run.reset();
     aid.reset();
+    steps?.reset();
     bench.restore(null);
     restarting = true;
     if (pushed > 0) history.go(-pushed); else restart();
@@ -124,7 +115,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
 
   function stageView() {
     if (stage === 'read') return readView(context);
-    if (stage === 'hypotheses') return hypothesesView(context);
+    if (stage === 'hypotheses') return steps ? steps.view() : hypothesesView(context);
     if (stage === 'bench') return bench.view();
     if (stage === 'predict') return predictView(context);
     if (stage === 'nature' || stage === 'verdict') return run.view();
@@ -133,7 +124,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   }
 
   function updateMain() {
-    const action = mainActionFor(stage, run.state(), handlers, bench.ready(), depth() === null ? 'explorer' : null);
+    const action = mainActionFor(stage, run.state(), handlers, bench.ready(), depth() === null ? 'explorer' : null, Boolean(steps));
     mainAction.hidden = !action;
     if (action) {
       mainAction.textContent = t(action.key, { params: action.depth ? { depth: t(`depth.${action.depth}`) } : {} });
@@ -151,6 +142,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       pushed = 0;
       restarting = false;
       tried.splice(0, tried.length, ...(snapshot?.tried ?? []));
+      steps?.restore(snapshot ?? {});
       for (const part of [aid, run, details]) part.reset();
       if (snapshot) explore.restore(snapshot);
       bench.restore(snapshot);
@@ -159,7 +151,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       section.hidden = false;
     },
     snapshot() {
-      return { stage, hypothesis, prediction, tried: [...tried], finished, ...explore.snapshot(), ...bench.snapshot() };
+      return { stage, hypothesis, prediction, tried: [...tried], finished, ...explore.snapshot(), ...bench.snapshot(), ...steps?.snapshot() };
     },
     close() {
       picker.close();
@@ -186,7 +178,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
       show(resumeStage(state.stage ?? 'read', prediction !== null && stage !== 'nature'));
     },
     state() {
-      return screenState({ chapter, stage, hypothesis, prediction, tried, run, explore, bench, aid, notes, idle });
+      return screenState({ chapter, stage, hypothesis, prediction, tried, run, explore, bench, aid, notes, idle, steps });
     },
     notebook: () => notebook.data(),
     advance(ms) {

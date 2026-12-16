@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, reachBench } from './helpers/game.js';
 

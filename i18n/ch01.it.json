@@ -81,7 +81,7 @@
   "ch01.depthSample": {
     "explorer": "Più scaldi un corpo, più luce emette, e il suo colore passa dal rosso al bianco.",
     "enthusiast": "Scaldando un corpo nero il picco del suo spettro si sposta verso lunghezze d'onda più corte: il prodotto tra lunghezza d'onda del picco e temperatura resta costante.",
-    "researcher": "La densità spettrale è proporzionale, per la legge di Planck, al cubo della frequenza diviso per l'esponenziale di hν/kT diminuito di uno."
+    "researcher": "Rubens e Kurlbaum seguono nel lontano infrarosso il segnale della termopila mentre la temperatura del corpo nero sale."
   },
   "ch01.then.wien": "Nel 1900 chi seguiva Wien si aspettava un segnale che si appiattisse.",
   "ch01.then.planck": "Nel 1900 la formula di Planck dava una salita quasi rettilinea.",
@@ -166,5 +166,78 @@
     "explorer": "Misurato nel {year} da {authors}: {value} volte il segnale a 1000 °C, a {celsius} °C ({journal} {volume}, {pages})",
     "enthusiast": "Misurato nel {year} da {authors}: {value} volte il segnale a 1000 °C, a {celsius} °C ({journal} {volume}, {pages})",
     "researcher": "{authors}, {journal} {volume}, {pages} ({year}), tabella II: {value} a {celsius} °C, sulla scala fissata a 1000 °C, incertezza non pubblicata"
-  }
+  },
+  "ch01.step.count": "Passo {n} di {total}",
+  "ch01.step.bet.yes": "Sì, la seguiranno",
+  "ch01.step.bet.no": "No, se ne staccheranno",
+  "ch01.step.bet.unknown": "Non lo so",
+  "ch01.step.bet.right": "Avevi previsto bene.",
+  "ch01.step.bet.wrong": "Avevi previsto il contrario.",
+  "ch01.step.bet.watched": "Hai scelto di guardare e basta.",
+  "ch01.step.series": "{person}, {wavelength} μm",
+  "ch01.step.curve.wien": "Legge di Wien",
+  "ch01.step.curve.rayleighJeans": "Rayleigh: proporzionale alla temperatura",
+  "ch01.step.curve.planck": "Formula di Planck",
+  "ch01.step.today": "Come lo vediamo oggi",
+  "ch01.step.paschen.place": "Hannover, 1897",
+  "ch01.step.paschen.task": {
+    "explorer": "Paschen ti mette al lavoro: «Wien ha appena scritto una legge per la luce di un corpo caldo. Scaldiamo il forno e misuriamo la sua luce a un solo colore, nell'infrarosso vicino. Vediamo se segue la curva di Wien.»",
+    "enthusiast": "Paschen ti mette al lavoro: «Nel 1896 Wien ha ricavato una legge per la luce del corpo nero. Misuriamo la luce a {wavelength} micrometri, nell'infrarosso vicino, scaldando il corpo nero da {low} a {high} °C. Se la legge è giusta, i punti staranno sulla sua curva.»",
+    "researcher": "Paschen: «Nella formula di Wien la luce dipende dal prodotto tra lunghezza d'onda e temperatura attraverso una costante c. Misuriamo l'isocromatica a {wavelength} μm da {low} a {high} °C, normalizzata a {reference} °C: se c è davvero una costante, i punti stanno sulla curva.» Lunghezza d'onda e temperature sono ricostruite: le tabelle di Paschen non sono state lette."
+  },
+  "ch01.step.paschen.ask": "I punti seguiranno la curva di Wien?",
+  "ch01.step.paschen.holds": {
+    "explorer": "Paschen è soddisfatto: la legge di Wien descrive le sue misure. Nessuno ha motivo di dubitarne.",
+    "enthusiast": "Paschen è soddisfatto: a ogni temperatura la legge di Wien descrive le sue misure. Nel 1897 per molti è la legge giusta.",
+    "researcher": "Paschen trova sempre un accordo esatto con la formula di Wien (Rubens e Kurlbaum, 1901). Con lunghezze d'onda corte e temperature moderate λT resta piccolo."
+  },
+  "ch01.step.paschen.fails": "I punti si staccano dalla curva di Wien.",
+  "ch01.step.lummerPringsheim.place": "Berlino, Reichsanstalt, 1899-1900",
+  "ch01.step.lummerPringsheim.task": {
+    "explorer": "Lummer e Pringsheim vogliono spingere la prova: «Paschen ha misurato dove la legge funziona. Scegli tu il colore, anche più lontano nell'infrarosso, e vediamo se regge ancora.»",
+    "enthusiast": "Lummer e Pringsheim vogliono spingere la prova: «Le misure di Paschen stanno a lunghezze d'onda corte. Scegli dove misurare, anche molto più in là nell'infrarosso: lì il prodotto tra lunghezza d'onda e temperatura cresce, e una legge sbagliata si vedrebbe.»",
+    "researcher": "Lummer e Pringsheim: «Per tenere i dati sulla formula di Wien, c dovrebbe essere una costante. Misuriamo isocromatiche anche a lunghezze d'onda grandi, dove λT cresce.» Le lunghezze d'onda sono le loro; le temperature sono ricostruite."
+  },
+  "ch01.step.lummerPringsheim.ask": "A quale lunghezza d'onda misuri?",
+  "ch01.step.lummerPringsheim.option": "{wavelength} μm",
+  "ch01.step.lummerPringsheim.holds": "Qui la legge di Wien regge ancora. Lummer: «Proviamo più lontano.»",
+  "ch01.step.lummerPringsheim.fails": {
+    "explorer": "Più lontano nell'infrarosso i punti si staccano dalla curva di Wien. Lummer e Pringsheim non hanno ancora una legge da mettere al suo posto.",
+    "enthusiast": "A onde lunghe i punti salgono più della curva di Wien. Lummer e Pringsheim lo annunciano a Berlino, ma non hanno ancora una legge che descriva tutte le misure.",
+    "researcher": "Per far tornare i conti c deve crescere con la temperatura: a {first} μm da {c1} a {c2}, a {second} μm da {c3} a {c4} (Rubens e Kurlbaum, 1901). Una costante che cambia non è più una costante."
+  },
+  "ch01.step.rubensKurlbaum.place": "Berlino, Reichsanstalt, 1900",
+  "ch01.step.rubensKurlbaum.task": {
+    "explorer": "Rubens e Kurlbaum vogliono andare ancora più lontano: «Con i raggi del salgemma arriviamo a {wavelength} micrometri, e scaldiamo fino a {high} °C. Monta il forno e il rivelatore.»",
+    "enthusiast": "Rubens e Kurlbaum: «Il salgemma riflette bene solo una banda vicina a {wavelength} micrometri: dopo vari rimbalzi resta quella. Arriviamo a valori di λT tre volte più grandi di prima. Monta il forno e il rivelatore, poi di' cosa ti aspetti.»",
+    "researcher": "Rubens e Kurlbaum: «Con i raggi residui del salgemma, {wavelength} μm, e il corpo nero da {low} a {high} °C raggiungiamo valori di λT tre volte più grandi di quelli della dispersione. Monta il forno e il rivelatore.»"
+  },
+  "ch01.step.rubensKurlbaum.go": "Al banco",
+  "ch01.step.rayleigh.place": "Berlino, 1900",
+  "ch01.step.rayleigh.task": {
+    "explorer": "Rubens ha letto una nota di Lord Rayleigh: «Con la legge di Wien la luce smetterebbe di crescere anche a temperature altissime. Rayleigh lo trova improbabile: per le onde lunghe propone che cresca in proporzione alla temperatura.»",
+    "enthusiast": "Rubens ha letto la nota di Lord Rayleigh del 1900: «Per Rayleigh è improbabile che a ogni lunghezza d'onda l'intensità resti finita anche a temperatura infinita, come dice Wien. Per le onde lunghe propone un'intensità proporzionale alla temperatura.»",
+    "researcher": "Rubens legge la nota di Rayleigh del 1900: la formula di Wien dà intensità finite per temperature infinite, ed è improbabile; la sua proposta, per onde lunghe, dà E proporzionale a T. La retta qui sotto è solo questo: E proporzionale a T, normalizzata a {reference} °C."
+  },
+  "ch01.step.rayleigh.holds": "La retta segue tutte e due le serie di punti.",
+  "ch01.step.rayleigh.ask": "La retta seguirà sia questi punti sia quelli di Paschen?",
+  "ch01.step.rayleigh.fails": {
+    "explorer": "La retta segue i punti di Rubens e Kurlbaum, a {far} micrometri. A {near} micrometri i punti di Paschen se ne staccano: Rayleigh parlava delle onde lunghe.",
+    "enthusiast": "La retta segue i punti a {far} micrometri: lì la luce cresce con la temperatura. A {near} micrometri i punti di Paschen se ne staccano: Rayleigh parlava delle onde lunghe, e Lummer e Pringsheim avevano visto che alle onde corte la sua proposta non basta.",
+    "researcher": "A {far} μm la retta segue i punti; a {near} μm se ne staccano. Lummer e Pringsheim hanno mostrato che l'espressione di Rayleigh non descrive le onde corte, e Rubens e Kurlbaum la trovano sistematicamente fuori anche nel lontano infrarosso (Rubens e Kurlbaum, 1901): la sua formula del 1900 ha anche un fattore esponenziale, e qui è disegnata solo la sua parte proporzionale a T."
+  },
+  "ch01.step.rayleigh.today": {
+    "explorer": "Nel 1905 Jeans completa la formula di Rayleigh. In quella forma la luce crescerebbe senza limite alle onde corte, e questo è impossibile.",
+    "enthusiast": "Nel 1905 Rayleigh e Jeans scrivono la formula senza il fattore esponenziale. In quella forma l'intensità cresce senza limite alle onde corte; Ehrenfest nel 1911 la chiama catastrofe ultravioletta.",
+    "researcher": "Nel 1905 Rayleigh e Jeans tolgono il fattore esponenziale: la densità cresce come il quadrato della frequenza, e la luce totale su tutte le frequenze risulterebbe infinita. Il nome di catastrofe ultravioletta è di Ehrenfest, 1911."
+  },
+  "ch01.step.planck.place": "Berlino, {day} ottobre 1900",
+  "ch01.step.planck.task": {
+    "explorer": "Planck ha visto i numeri di Rubens. Cerca una formula che faccia come Wien alle onde corte e come Rayleigh alle onde lunghe, e la presenta alla Società di fisica. Mettila alla prova su tutte le tue misure.",
+    "enthusiast": "Planck conosce i numeri di Rubens: cerca una formula che diventi quella di Wien alle onde corte e cresca come la temperatura alle onde lunghe. Il {day} ottobre la presenta alla Società tedesca di fisica. Mettila alla prova su tutte le tue misure.",
+    "researcher": "Planck cerca una formula che per λT piccolo diventi quella di Wien e per λT grande cresca come T. La presenta il {day} ottobre come un'interpolazione, senza ancora una ragione. Provala sulle tre serie di misure."
+  },
+  "ch01.step.planck.ask": "La formula seguirà tutte e tre le serie di punti?",
+  "ch01.step.planck.holds": "Regge su tutte e tre le serie. Planck non sa ancora perché.",
+  "ch01.step.planck.fails": "La formula non segue tutte le serie."
 }

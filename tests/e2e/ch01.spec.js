@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, stripSteps } from './helpers/cards-test.js';
 import { assembleBench } from './helpers/bench.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import {
@@ -119,6 +119,7 @@ test('the same seed gives the same measurements, another seed a different one', 
 }) => {
   const measuredWith = async (seed) => {
     const context = await browser.newContext();
+    await stripSteps(context);
     const page = await context.newPage();
     const errors = trackConsoleErrors(page);
     await page.goto(`./?seed=${seed}`);

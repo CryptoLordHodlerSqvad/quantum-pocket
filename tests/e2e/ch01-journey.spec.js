@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { DEPTHS } from '../../src/i18n/t.js';
 import { assembleBench } from './helpers/bench.js';
 import { advance } from './helpers/explore.js';

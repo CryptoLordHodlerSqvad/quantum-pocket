@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectedTextInPage } from './helpers/ch04.js';
 import { historicalChart, legendParams, readChapter } from './helpers/historical.js';
 import { expectMarks, reachChapter4Verdict } from './helpers/historical-more.js';

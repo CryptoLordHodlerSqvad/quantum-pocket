@@ -14,11 +14,11 @@ const ch01 = JSON.parse(
 );
 
 test('unlockedBy maps each moment to its anecdotes', () => {
-  assert.deepEqual(unlockedBy(ch01, 'read', null), ['ch01/beckmann']);
+  assert.deepEqual(unlockedBy(ch01, 'read', null), []);
   assert.deepEqual(unlockedBy(ch01, 'bench', null), ['ch01/rock-salt-plate']);
   assert.deepEqual(unlockedBy(ch01, 'explore', null), ['ch01/rubens-visit']);
-  assert.deepEqual(unlockedBy(ch01, 'verdict', 'wien'), ['ch01/infinity', 'ch01/wien-necessary']);
-  assert.deepEqual(unlockedBy(ch01, 'verdict', 'planck'), ['ch01/same-session']);
+  assert.deepEqual(unlockedBy(ch01, 'verdict', 'wien'), ['ch01/infinity']);
+  assert.deepEqual(unlockedBy(ch01, 'verdict', 'planck'), []);
   assert.deepEqual(unlockedBy(ch01, 'history', null), ['ch01/electron-charge', 'ch01/despair']);
   assert.deepEqual(unlockedBy(ch01, 'predict', null), []);
   assert.deepEqual(unlockedBy(ch01, 'nature', null), []);
@@ -61,7 +61,7 @@ test('pages lists every anecdote with its found flag and step', () => {
   const entries = pages(ch01, notebook);
   assert.equal(entries.length, 8);
   assert.deepEqual(entries.map((entry) => entry.found), [false, false, true, false, false, false, false, false]);
-  assert.deepEqual(entries.map((entry) => entry.step), [1, 2, 2, 2, 2, 3, 3, 3]);
+  assert.deepEqual(entries.map((entry) => entry.step), [2, 2, 2, 2, 2, 3, 3, 3]);
 });
 
 test('knownNotebook keeps each known page once and drops the rest', () => {

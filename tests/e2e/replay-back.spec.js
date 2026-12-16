@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { PROGRESS_KEY } from '../../src/state/progress.js';
 import { expectStage } from './helpers/game.js';

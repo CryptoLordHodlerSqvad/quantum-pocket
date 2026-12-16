@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { assembleHydrogenBench, openChapter4, playFromPrediction } from './helpers/ch04.js';
 import { expectStage, screen } from './helpers/game.js';
 import {

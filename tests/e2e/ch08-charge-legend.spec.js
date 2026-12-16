@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectStage } from './helpers/game.js';
 import { openChapter8, reachPrediction } from './helpers/ch08.js';
 import { predictFor, runNature } from './helpers/matrix.js';

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { waitForGame, screen } from './helpers/game.js';
 import { setTextScale, expectNoHorizontalScroll } from './helpers/page-checks.js';
 

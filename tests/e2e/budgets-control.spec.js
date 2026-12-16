@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectStage, screen } from './helpers/game.js';
 import { expectReopenAtBaseline, memoryCounts } from './helpers/budgets.js';
 import { matrixChapters, openChapter } from './helpers/matrix.js';

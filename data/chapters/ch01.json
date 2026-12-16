@@ -136,7 +136,7 @@
       },
       "source": "Rubens & Kurlbaum, ApJ 14, 338-339 (1901)",
       "grade": "documented",
-      "at": "read"
+      "step": "rubensKurlbaum"
     },
     {
       "id": "rock-salt-plate",
@@ -178,8 +178,7 @@
       "grade": "documented",
       "translation": true,
       "note": "second sentence, Kangro 1972 p. 35",
-      "at": "verdict",
-      "hypothesis": "wien"
+      "step": "planck"
     },
     {
       "id": "same-session",
@@ -191,8 +190,7 @@
       "source": "Planck, Verh. DPG 2, 202 (1900)",
       "grade": "documented",
       "note": "first sentence of the paper, Kangro 1972 p. 35",
-      "at": "verdict",
-      "hypothesis": "planck"
+      "step": "planck"
     },
     {
       "id": "rubens-visit",
@@ -590,5 +588,127 @@
         "note": "read for #467 on the ADS scan (1901ApJ....14..335R, p. 348): rock salt residual rays at 51.2 um, E obs. +164.5 at +1250 C on a scale that is 0 at +20 C and 132 at +1000 C (Wien 141, Planck 166 in the same table). The game plots the same signal with the same zero divided by its value at 1000 C, so value = 164.5 / 132 = 1.246, a divisor printed in the table, not a fit. x is 1250 C in kelvin, the game's axis. No uncertainty published. One row only: the highest inside the game's range (1500 C is beyond 1474 C), where Wien and Planck are furthest apart. Drawn as a solid triangle with its tip at the point; shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
       }
     ]
-  }
+  },
+  "steps": [
+    {
+      "id": "paschen",
+      "params": {
+        "wavelength": 2,
+        "low": 200,
+        "high": 1400,
+        "reference": 1000
+      },
+      "person": "Friedrich Paschen",
+      "year": 1897,
+      "act": "bet",
+      "law": "wien",
+      "experiment": {
+        "wavelength": 0.000002,
+        "thermopile": 293.15,
+        "reference": 1273.15,
+        "temperatures": [
+          473.15,
+          673.15,
+          873.15,
+          1073.15,
+          1273.15,
+          1473.15,
+          1673.15
+        ],
+        "noise": 0.02
+      },
+      "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901), p. 335: Paschen \"always obtains exact agreement\" with Wien",
+      "grade": "told",
+      "note": "Paschen, Wied. Ann. 58, 455 (1896); 60, 662 (1897). Wavelength and temperatures reconstructed: his tables not read"
+    },
+    {
+      "id": "lummerPringsheim",
+      "params": {
+        "first": 12.3,
+        "second": 17.9,
+        "c1": 14200,
+        "c2": 24000,
+        "c3": 17200,
+        "c4": 27600
+      },
+      "person": "Otto Lummer, Ernst Pringsheim",
+      "year": 1900,
+      "act": "choose",
+      "law": "wien",
+      "vary": {
+        "param": "wavelength",
+        "scale": 1000000,
+        "values": [0.0000012, 0.0000123, 0.0000179]
+      },
+      "experiment": {
+        "wavelength": 0.0000012,
+        "thermopile": 293.15,
+        "reference": 1273.15,
+        "temperatures": [
+          473.15,
+          673.15,
+          873.15,
+          1073.15,
+          1273.15,
+          1473.15,
+          1673.15
+        ],
+        "noise": 0.02
+      },
+      "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901), p. 336: c from 13 900 (1.2 um) to 16 400 (5 um); 14 200 to 24 000 at 12.3 um; 17 200 to 27 600 at 17.9 um",
+      "grade": "told",
+      "note": "Lummer & Pringsheim, Verh. DPG 1, 23 and 215 (1899); 2, 163 (1900). Temperatures reconstructed"
+    },
+    {
+      "id": "rubensKurlbaum",
+      "params": {
+        "wavelength": 51.2,
+        "low": -188,
+        "high": 1474
+      },
+      "person": "Heinrich Rubens, Ferdinand Kurlbaum",
+      "year": 1900,
+      "act": "bench",
+      "law": "wien",
+      "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901), pp. 339-348, Table II",
+      "grade": "documented"
+    },
+    {
+      "id": "rayleigh",
+      "today": true,
+      "params": {
+        "reference": 1000,
+        "far": 51.2,
+        "near": 2
+      },
+      "person": "Heinrich Rubens",
+      "year": 1900,
+      "act": "overlay",
+      "law": "rayleighJeans",
+      "on": [
+        "rubensKurlbaum",
+        "paschen"
+      ],
+      "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901), p. 336 (Rayleigh, Phil. Mag. 49, 539, 1900: finite intensity at infinite temperature is improbable) and p. 348 (Lummer and Pringsheim: Rayleigh fails at short waves)",
+      "grade": "told",
+      "note": "The line drawn is E proportional to T, normalised at 1000 C: Rayleigh 1900 and Rayleigh-Jeans 1905 agree on it in the far infrared; the 1905 form is only in the today layer"
+    },
+    {
+      "id": "planck",
+      "params": {
+        "day": 19
+      },
+      "person": "Max Planck",
+      "year": 1900,
+      "act": "overlay",
+      "law": "planck",
+      "on": [
+        "paschen",
+        "lummerPringsheim",
+        "rubensKurlbaum"
+      ],
+      "source": "Planck, Verh. DPG 2, 202-204 (1900); Rubens & Kurlbaum, ApJ 14, 335-348 (1901), pp. 346-348",
+      "grade": "documented"
+    }
+  ]
 }

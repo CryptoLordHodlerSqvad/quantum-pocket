@@ -1,0 +1,54 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+
+const readRepo = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+
+const SPECS = [
+  'aid-retest', 'aid', 'back', 'bench-reenter', 'ch01-journey', 'ch01', 'details', 'fluid', 'idle',
+  'layout', 'measure-legend', 'notebook-dot', 'notebook-open', 'notebook', 'no-webgl', 'panel-back',
+  'prediction-outcome-reload', 'prediction-outcome', 'predict-layout', 'story-hypotheses',
+  'terms-screens', 'verdict-earlier',
+];
+
+test('cards-test helper serves chapter 1 without steps', () => {
+  const helper = readRepo('tests/e2e/helpers/cards-test.js');
+  assert.ok(helper.includes('data/chapters/ch01.json'));
+  assert.ok(helper.includes('delete chapter.steps'));
+  assert.ok(helper.includes('delete anecdote.step'));
+  assert.ok(helper.includes('route.fulfill'));
+});
+
+test('cards-test helper reads the chapter from disk, not the network', () => {
+  const helper = readRepo('tests/e2e/helpers/cards-test.js');
+  assert.ok(!helper.includes('route.fetch'));
+  assert.ok(helper.includes('readFileSync'));
+});
+
+test('cards-test helper maps the anecdotes back to their original moments', () => {
+  const helper = readRepo('tests/e2e/helpers/cards-test.js');
+  assert.ok(helper.includes("'wien-necessary'"));
+  assert.ok(helper.includes("'same-session'"));
+  assert.ok(helper.includes('export async function stripSteps'));
+});
+
+test('card-flow specs import test and expect from the helper', () => {
+  for (const name of SPECS) {
+    const source = readRepo(`tests/e2e/${name}.spec.js`);
+    assert.ok(source.includes("from './helpers/cards-test.js'"), `${name} must import from the helper`);
+  }
+});
+
+test('only the chapter 1 steps spec and helper-backed specs use the helper', () => {
+  const HELPER = "from './helpers/cards-test.js'";
+  const PLAYWRIGHT_TEST = /import \{[^}]*\btest\b[^}]*\} from '@playwright\/test'/;
+  const specs = readdirSync(new URL('../../tests/e2e/', import.meta.url)).filter((file) => file.endsWith('.spec.js'));
+  for (const file of specs) {
+    const source = readRepo(`tests/e2e/${file}`);
+    if (file === 'ch01-steps.spec.js') {
+      assert.ok(!source.includes(HELPER), `${file} must not import from the helper`);
+    } else if (!source.includes(HELPER)) {
+      assert.ok(!PLAYWRIGHT_TEST.test(source), `${file} must not import test from @playwright/test`);
+    }
+  }
+});

@@ -21,7 +21,8 @@ export function createChapterHeader({ doc, t, chapter, picker, onBack }) {
     nav,
     bar,
     update(stage, tried = []) {
-      const n = stage === 'hypotheses' && tried.length > 0 ? stepOf('bench') : stepOf(stage);
+      const inBench = stage === 'hypotheses' && (tried.length > 0 || chapter.steps);
+      const n = inBench ? stepOf('bench') : stepOf(stage);
       stepLine.textContent = t('chapter.stepOf', {
         params: { n, total: STEP_TOTAL, name: t(`chapter.step${n}`) },
       });
