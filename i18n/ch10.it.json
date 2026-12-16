@@ -311,7 +311,7 @@
   "ch10.step.holtPipkin.task": {
     "explorer": "A Harvard, Richard Holt e Francis Pipkin fanno lo stesso tipo di prova con atomi di mercurio invece che di calcio. Stessa idea: contare coppie a due angoli, ricavare delta, confrontarlo con zero.",
     "enthusiast": "A Harvard, Holt e Pipkin costruiscono un esperimento molto simile a quello di Berkeley, con una cascata in atomi di mercurio di un solo isotopo. Contano coppie attraverso due *polarizzatori* e ricavano lo stesso delta, il cui limite locale è zero.",
-    "researcher": "Holt e Pipkin: una cascata in un isotopo del mercurio a spin nucleare nullo, *polarizzatori* a un solo canale, lo stesso metodo delle coincidenze e lo stesso limite, delta al massimo zero. Il gioco non può calcolare questa misura: il suo risultato venne dall'apparato, quindi è mostrato come riportato."
+    "researcher": "Holt e Pipkin: una cascata in un isotopo del mercurio a spin nucleare nullo, *polarizzatori* a un solo canale, lo stesso metodo delle coincidenze e lo stesso limite, delta al massimo zero. Il gioco non calcola questa misura: il suo risultato è mostrato come riportato."
   },
   "ch10.step.holtPipkin.ask": "Il loro delta resterà a zero o sotto?",
   "ch10.step.holtPipkin.reported": {

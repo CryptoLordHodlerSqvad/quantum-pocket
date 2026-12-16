@@ -311,7 +311,7 @@
   "ch10.step.holtPipkin.task": {
     "explorer": "At Harvard, Richard Holt and Francis Pipkin run the same kind of test with mercury atoms instead of calcium. Same idea: count pairs at two angles, work out delta, compare it with zero.",
     "enthusiast": "At Harvard, Holt and Pipkin build an experiment very much like Berkeley's, with a cascade in mercury atoms of a single isotope. They count pairs through two *polarizers* and work out the same delta, whose local limit is zero.",
-    "researcher": "Holt and Pipkin: a cascade in a mercury isotope of zero nuclear spin, single-channel *polarizers*, the same coincidence method and the same bound, delta at most zero. The game cannot compute this run: its result came from the apparatus, so it is shown as reported."
+    "researcher": "Holt and Pipkin: a cascade in a mercury isotope of zero nuclear spin, single-channel *polarizers*, the same coincidence method and the same bound, delta at most zero. The game does not compute this run: its result is shown as reported."
   },
   "ch10.step.holtPipkin.ask": "Will their delta stay at zero or below?",
   "ch10.step.holtPipkin.reported": {
