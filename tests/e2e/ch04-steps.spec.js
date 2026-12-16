@@ -149,7 +149,7 @@ test('the plate is drawn and nothing is revealed before the bet', async ({ page 
 
   await expect.poll(() => stepId(page)).toBe('helium');
   await expectQuestionPlate(page, texts, 'bohr');
-  await playHelium(page);
+  await playYesBet(page);
 
   await expect.poll(() => stepId(page)).toBe('fowler');
   await expectQuestionPlate(page, texts, 'rigid');
