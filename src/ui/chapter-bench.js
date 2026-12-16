@@ -5,7 +5,7 @@ import { createBenchViews } from './bench-views.js';
 import { attachDrawerDrag } from './bench-drag-view.js';
 import { markSlot, markIdle, railView, drawerView } from './bench-parts.js';
 
-export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = null, settings = null }) {
+export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = null, settings = null, depth = null }) {
   const { instruments } = chapter;
   const places = railSlots(instruments);
   const root = element(doc, 'div', null, 'chapter-bench');
@@ -21,7 +21,7 @@ export function createBenchView({ doc, t, chapter, sound, onChange, stage3d = nu
   status.setAttribute('aria-live', 'polite');
   const body = element(doc, 'div', null, 'bench-body');
   root.append(body, status);
-  const stage = createBenchViews({ doc, t, chapter, stage3d, settings, places, onPick: (slot) => tapSlot(slot) });
+  const stage = createBenchViews({ doc, t, chapter, stage3d, settings, places, depth, onPick: (slot) => tapSlot(slot) });
   if (stage) root.prepend(stage.element);
 
   const byId = (id) => instruments.find((item) => item.id === id);

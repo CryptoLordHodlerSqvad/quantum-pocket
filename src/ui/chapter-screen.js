@@ -31,7 +31,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   let restarting = false;
   const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d, visible, names, seed });
   const run = createRun({ doc, t, chapter, visible, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
-  const bench = createBenchView({ doc, t, chapter, sound, stage3d, settings, onChange: () => { updateMain(); onChange(); } });
+  const bench = createBenchView({ doc, t, chapter, sound, stage3d, settings, depth, onChange: () => { updateMain(); onChange(); } });
 
   const exit = () => history.go(-(pushed + 1));
   const chapterHeader = createChapterHeader({ doc, t, chapter, picker, onBack: exit });
