@@ -703,6 +703,21 @@
         "day": 2,
         "millimetres": 6
       }
+    },
+    {
+      "id": "positron",
+      "person": "Carl Anderson",
+      "year": 1933,
+      "act": "scene",
+      "today": true,
+      "params": {
+        "photos": 1300,
+        "tracks": 15,
+        "times": 20
+      },
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933), abstract, pp. 491, 493",
+      "grade": "documented",
+      "note": "received 28 February 1933: 15 positive tracks in 1300 photographs, mass less than twenty electron masses, charge less than twice; «positrons» in the abstract; read as fragments ejected from nuclei (p. 494), no mention of Dirac. Today layer: Blackett and Occhialini 1933, Dirac's anti-electron (history cards)"
     }
   ]
 }

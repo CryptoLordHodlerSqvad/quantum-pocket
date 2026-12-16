@@ -286,5 +286,21 @@
     "enthusiast": "Photograph of {day} August 1932: one track crosses the {millimetres} mm plate. Measure the two radii and the length above the plate, and test the three readings: electron going down, light positive going up, proton.",
     "researcher": "{day} August 1932: a single track crosses the lead. Radius below, radius above, visible length above the plate: three measurements for direction, charge and mass. Test the readings."
   },
-  "ch09.step.photo.go": "To the bench"
+  "ch09.step.photo.go": "To the bench",
+  "ch09.step.positron.place": "Pasadena, 1933",
+  "ch09.step.positron.task": {
+    "explorer": "Anderson keeps photographing. Is the track of August alone?",
+    "enthusiast": "Anderson goes on taking photographs through the winter. One track is not enough: are there others like it?",
+    "researcher": "Through the winter Anderson collects more photographs, to count the light positive tracks and bound their mass and charge."
+  },
+  "ch09.step.positron.argument": {
+    "explorer": "In {photos} photographs he finds {tracks} positive tracks. The particle weighs less than {times} electrons. He calls it the *positron*.",
+    "enthusiast": "In {photos} photographs Anderson counts {tracks} positive tracks. The mass is less than {times} times the *electron*'s, the charge less than twice. The new particle is called *positron*; Anderson thinks it is knocked out of nuclei.",
+    "researcher": "{tracks} positive tracks in {photos} photographs: mass below {times} electron masses, charge below twice the electron's. Named *positron* in March 1933. Anderson reads it as a fragment ejected from nuclei by *cosmic rays*, and does not cite Dirac."
+  },
+  "ch09.step.positron.today": {
+    "explorer": "Today: the positron has the same mass as the electron and the opposite charge. It is the *antiparticle* of the electron, the hole Dirac had imagined.",
+    "enthusiast": "Today: positron and *electron* have equal mass and opposite charge. In 1933 Blackett and Occhialini see them born in pairs and link them to Dirac's holes: the positron is the first *antiparticle*.",
+    "researcher": "Today: equal mass, opposite charge, within the precision of every measurement. Blackett and Occhialini (1933) read the pairs with Dirac's theory: the positron is Dirac's hole, the first *antiparticle* known."
+  }
 }

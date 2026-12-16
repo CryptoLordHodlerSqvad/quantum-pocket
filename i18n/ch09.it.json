@@ -286,5 +286,21 @@
     "enthusiast": "Foto del {day} agosto 1932: una traccia attraversa la lastra di {millimetres} mm. Misura i due raggi e la lunghezza sopra la lastra, e metti alla prova le tre letture: elettrone che scende, positiva leggera che sale, protone.",
     "researcher": "{day} agosto 1932: una sola traccia attraversa il piombo. Raggio sotto, raggio sopra, lunghezza visibile sopra la lastra: tre misure per verso, carica e massa. Metti alla prova le letture."
   },
-  "ch09.step.photo.go": "Al banco"
+  "ch09.step.photo.go": "Al banco",
+  "ch09.step.positron.place": "Pasadena, 1933",
+  "ch09.step.positron.task": {
+    "explorer": "Anderson continua a fotografare. La traccia di agosto è sola?",
+    "enthusiast": "Anderson continua a scattare foto per tutto l'inverno. Una traccia non basta: ce ne sono altre uguali?",
+    "researcher": "Per tutto l'inverno Anderson raccoglie altre foto, per contare le tracce positive leggere e limitarne massa e carica."
+  },
+  "ch09.step.positron.argument": {
+    "explorer": "In {photos} foto trova {tracks} tracce positive. La particella pesa meno di {times} elettroni. La chiama *positrone*.",
+    "enthusiast": "In {photos} foto Anderson conta {tracks} tracce positive. La massa è meno di {times} volte quella dell'*elettrone*, la carica meno del doppio. La nuova particella si chiama *positrone*; Anderson pensa che venga strappata ai nuclei.",
+    "researcher": "{tracks} tracce positive in {photos} foto: massa sotto {times} masse elettroniche, carica sotto il doppio di quella dell'elettrone. Chiamata *positrone* nel marzo 1933. Anderson la legge come un frammento espulso dai nuclei dai *raggi cosmici*, e non cita Dirac."
+  },
+  "ch09.step.positron.today": {
+    "explorer": "Oggi: il positrone ha la stessa massa dell'elettrone e carica opposta. È l'*antiparticella* dell'elettrone, il buco che Dirac aveva immaginato.",
+    "enthusiast": "Oggi: positrone ed *elettrone* hanno massa uguale e carica opposta. Nel 1933 Blackett e Occhialini li vedono nascere in coppia e li legano ai buchi di Dirac: il positrone è la prima *antiparticella*.",
+    "researcher": "Oggi: massa uguale, carica opposta, entro la precisione di ogni misura. Blackett e Occhialini (1933) leggono le coppie con la teoria di Dirac: il positrone è il buco di Dirac, la prima *antiparticella* nota."
+  }
 }
