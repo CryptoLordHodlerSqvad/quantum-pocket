@@ -1,9 +1,9 @@
 {
   "ch08.title": "Zurich and Göttingen, 1926: where is the electron?",
   "ch08.intro": {
-    "explorer": "In 1926 Schrödinger finds an equation for the electron of the atom: Bohr's energies come out by themselves, with no added rules. But what does his function describe? He thinks of a smeared charge, Born of a *probability*.",
-    "enthusiast": "In January 1926 Schrödinger, in Zurich, sends the Annalen a wave equation for the hydrogen atom. Bohr's energies come out the way the *nodes* of a vibrating string do, with no rules about whole numbers. The question remains: what is the *wave function*? In June Schrödinger reads it as a smeared electric charge; four days later Born, in Göttingen, ties it to a *probability*.",
-    "researcher": "At the end of January 1926 the Annalen der Physik receive from Zurich Schrödinger's first paper, Quantisierung als Eigenwertproblem. A stationary wave equation for the hydrogen atom, derived from a variational problem, gives Bohr's *eigenvalues*: the integers arise like the number of *nodes* of a string. In this part the function is real and has no precise physical meaning yet. In June, in the fourth part, Schrödinger reads it as a density of electric charge. Four days later Born, in Göttingen, in a note on collisions, gives it a meaning of *probability*. Two different readings of the same function."
+    "explorer": "In 1926 Schrödinger finds an equation for the electron of the atom: Bohr's energies come out by themselves, with no added rules. But what does his wave describe? You assist him, and then those who doubt him.",
+    "enthusiast": "In January 1926 Schrödinger, in Zurich, sends the Annalen a wave equation for the hydrogen atom. Bohr's energies come out the way the *nodes* of a vibrating string do, with no rules about whole numbers. The question remains: what is the wave? In June Schrödinger reads it as a smeared electric charge. Not everyone is convinced.",
+    "researcher": "At the end of January 1926 the Annalen der Physik receive from Zurich Schrödinger's first paper, Quantisierung als Eigenwertproblem. A stationary wave equation for the hydrogen atom, derived from a variational problem, gives Bohr's *eigenvalues*: the integers arise like the number of *nodes* of a string. In this part the function is real and has no precise physical meaning yet. In June, in the fourth part, Schrödinger reads it as a density of electric charge. Within days others read it differently."
   },
   "ch08.problem": "If you measure where the electron is, what do you find?",
   "ch08.known.ch04": {
@@ -21,9 +21,9 @@
   "ch08.instrument.positionDetector": "Position detector, one point per atom",
   "ch08.instrument.trackingCamera": "Camera that follows the electron",
   "ch08.hint.oneAtom": {
-    "explorer": "After the first measurement the atom is no longer as before. To see what the state is like you need a new atom for each point, always prepared the same way.",
-    "enthusiast": "A position measurement changes the state of the atom: measuring it again no longer tells what the starting state was like. Each point must come from a different atom, prepared in the same state as the others.",
-    "researcher": "After a position measurement the atom is no longer in the starting state. To sample the distribution of that state you need many copies prepared the same way: one point per copy, never two measurements on the same atom."
+    "explorer": "Each measurement must be made on the state you want to know, fresh. Prepare many atoms the same way and measure each one only once.",
+    "enthusiast": "You want to know what one prepared state is like, so every measurement must start from that state. Prepare many atoms in the same state and measure each one only once.",
+    "researcher": "To sample the distribution of a state, each measurement must act on a copy prepared in that state: many copies prepared alike, one position measurement per copy."
   },
   "ch08.hint.trackingCamera": {
     "explorer": "There is no path to film. Each measurement gives one point only, and the next point comes from another atom.",
@@ -31,19 +31,19 @@
     "researcher": "A *stationary state* has no trajectory: its density does not change in time. A position measurement returns a point. The figure comes from accumulating outcomes on different atoms, and joining the points into a path would invent a motion the theory does not contain."
   },
   "ch08.hypothesis.ring": {
-    "explorer": "Bohr, 1913: the electron goes round a circle of fixed radius. Every measurement finds it at the same distance from the nucleus.",
-    "enthusiast": "In Bohr's 1913 model the *electron* of the lowest state is on a circular *orbit* of fixed radius. If you measure its distance from the *nucleus*, you always find the same: no measurement falls farther out or closer in.",
+    "explorer": "Bohr, 1913: the electron goes round a circle of fixed radius. If so, every measurement would find it at the same distance from the nucleus.",
+    "enthusiast": "In Bohr's 1913 model the *electron* of the lowest state is on a circular *orbit* of fixed radius. If so, measuring its distance from the *nucleus* would always give the same value: none farther out, none closer in.",
     "researcher": "In 1913 Bohr fixes for the lowest state a circular *orbit* whose radius comes from the charge and mass of the *electron* and *Planck's constant*. Sommerfeld adds ellipses, but for the lowest state the circle stays. Every distance measurement would give the same value."
   },
   "ch08.hypothesis.charge": {
-    "explorer": "Schrödinger, 1926: the electron is a charge smeared around the nucleus, like a still mist. There are no points: there is more charge in some places and less in others.",
+    "explorer": "Schrödinger, 1926: the electron is a charge smeared around the nucleus, like a still mist. If so, there would be no points: more charge in some places and less in others.",
     "enthusiast": "For Schrödinger, in June 1926, his function describes an electric charge smeared through space. In a *stationary state* the charge stands still, and that explains why the atom does not radiate. A measurement would find a piece of charge in every region, not a whole *electron* at a point.",
-    "researcher": "In the fourth part, received in June 1926, Schrödinger computes the density of electricity from the function times its conjugate and takes it as real, electrodynamically active. With a single eigenstate the distribution is static: the ground state does not radiate, a solution he calls astonishingly simple. There are no points: the fraction beyond a radius is a fraction of charge."
+    "researcher": "In the fourth part, received in June 1926, Schrödinger computes the density of electricity from the function times its conjugate and takes it as real, electrodynamically active. With a single eigenstate the distribution is static: the ground state does not radiate. For one electron the density lives in ordinary space; for several, in configuration space. There would be no points: the fraction beyond a radius would be a fraction of charge."
   },
   "ch08.hypothesis.dots": {
-    "explorer": "Born for collisions, Pauli for positions, 1926: the function says how likely it is to find the electron in a place. Each measurement finds it whole, at a single point, and the points pile up.",
-    "enthusiast": "Born, in 1926, ties the *wave function* to a *probability*: he does it for collisions, and the square appears in a note. Pauli, in October, says it for positions. Each measurement finds the whole *electron* at a point; where the function is large the points are dense, where it is small they are sparse.",
-    "researcher": "Born, in his June 1926 note on collisions, writes that the function of the scattered wave determines the *probability* of a direction; in a note added in proof he specifies that its square is what counts. Pauli, in October, extends the rule to coordinates: the squared modulus of the function, times the volume element, is the probability of finding the system there. Each measurement gives a whole *electron* at a point; the average over many measurements equals Schrödinger's charge fraction."
+    "explorer": "Born for collisions, Pauli for positions, 1926: the wave says how likely it is to find the electron in a place. If so, each measurement would find it whole, at one point.",
+    "enthusiast": "Born, in 1926, ties the wave to a *probability*: he does it for collisions, and the square appears in a note. Pauli, in October, says it for positions. If so, each measurement would find the whole *electron* at a point, more often where the function is large.",
+    "researcher": "Born, in his June 1926 note on collisions, writes that the function of the scattered wave determines the *probability* of a direction; in a note added in proof he specifies that its square is what counts. Pauli, in October, extends the rule to coordinates: the squared modulus of the function, times the volume element, is the probability of finding the system there. Each measurement would give a whole *electron* at a point."
   },
   "ch08.choice.ring": "All on the circle",
   "ch08.choice.smear": "A mist with no points",
@@ -130,14 +130,14 @@
     "researcher": "In his 1935 essay on the present situation in *quantum mechanics* Schrödinger grants that the cloud of electricity around the *nucleus* is a convenient picture, but raises serious doubts when the indeterminacy reaches things visible to the eye. Then he builds, in his words, a quite burlesque case: the cat in a steel chamber, alive and dead smeared in equal parts in the function. It is a criticism of taking that model as reality. A few pages later he calls Verschränkung the link between the predictions for two bodies: we will meet it again as entanglement."
   },
   "ch08.ladder.point": {
-    "explorer": "Look at how the points fall: all at the same distance, or scattered? Look for the drawing with the same shape.",
-    "enthusiast": "An *orbit* puts every point at the same distance; a smeared charge would give no points; a *probability* gives scattered points. Compare the points with each drawing.",
-    "researcher": "One prediction gives a single radius, one a continuous density with no point outcomes, one point outcomes distributed according to a density. Compare the histogram of distances with each."
+    "explorer": "Look at where the points fall, then read what each card says a measurement would give.",
+    "enthusiast": "Compare the distances you measured with what each card predicts: an *orbit*, a smeared charge, or Born's reading.",
+    "researcher": "Compare the histogram of distances with each prediction: a single radius, a continuous density with no point outcomes, or point outcomes distributed by a density."
   },
   "ch08.ladder.idle": {
-    "explorer": "Look at the drawings under the cards: all at one distance, a smooth mist or many points?",
-    "enthusiast": "One distance only, a mist with no points or scattered points: which do you expect?",
-    "researcher": "Fixed radius, continuous charge or point outcomes: which do you expect?"
+    "explorer": "Each card predicts where the measurements fall. Which do you expect?",
+    "enthusiast": "Each card makes its own prediction for the distances. Which do you expect?",
+    "researcher": "Each card predicts a different distribution of outcomes. Which do you expect?"
   },
   "ch08.ladder.askName": "Pauli",
   "ch08.ladder.ask": {
@@ -147,9 +147,9 @@
   },
   "ch08.ladder.askBy": "Pauli, 1926",
   "ch08.depthSample": {
-    "explorer": "The electron does not go round an orbit: each measurement finds it somewhere else.",
-    "enthusiast": "The points of the measurements pile up into a cloud, dense near the nucleus.",
-    "researcher": "The probability density of the position is the square of the wave function."
+    "explorer": "Schrödinger has an equation for the electron. What does his wave describe?",
+    "enthusiast": "Schrödinger's levels are Bohr's; what his wave is remains open, and Lorentz has doubts.",
+    "researcher": "Is ψψ̄ a charge density, and in which space? The letters of June 1926 argue it."
   },
   "ch08.then.ring": "In 1913 Bohr put the electron on a fixed circle.",
   "ch08.then.charge": "In 1926 Schrödinger saw a smeared, still electric charge.",
@@ -224,5 +224,108 @@
   "ch08.card.symbol.energy": "energy of the state",
   "ch08.card.symbol.charge": "charge of the electron",
   "ch08.card.symbol.distance": "distance from the nucleus",
-  "ch08.formula.schrodinger": "delta psi, plus two m over K squared, times E plus e squared over r, times psi, equals zero"
+  "ch08.formula.schrodinger": "delta psi, plus two m over K squared, times E plus e squared over r, times psi, equals zero",
+  "ch08.step.count": "Step {n} of {total}",
+  "ch08.step.today": "How we see it today",
+  "ch08.step.bet.yes": "Yes",
+  "ch08.step.bet.no": "No",
+  "ch08.step.bet.unknown": "I don't know",
+  "ch08.step.bet.right": "You expected it.",
+  "ch08.step.bet.wrong": "You expected the opposite.",
+  "ch08.step.bet.watched": "You chose to just watch.",
+  "ch08.step.curve.schrodinger": "Line of Schrödinger's levels",
+  "ch08.step.curve.compact": "The lump as it started",
+  "ch08.step.axis.plateX": "Wavelength in nm",
+  "ch08.step.axis.plateY": "Light on the plate",
+  "ch08.step.axis.packetX": "Angle around the circle in degrees",
+  "ch08.step.axis.packetY": "How much wave is there",
+  "ch08.step.bohr.place": "Copenhagen, 1913",
+  "ch08.step.bohr.task": {
+    "explorer": "Hot hydrogen gives light of a few sharp colours, its *lines*. Bohr puts the electron on circles of fixed size, one for each energy, and light comes out only in a jump between two. You played this in chapter {chapter}.",
+    "enthusiast": "Heated hydrogen shines in a few sharp *lines*. Bohr's 1913 model puts the *electron* on circular orbits, each with its own energy; light comes out only in a jump from one to another, its colour set by the difference.",
+    "researcher": "Bohr, Philosophical Magazine 1913: stationary circular orbits, angular momentum a whole multiple of Planck's constant over two pi, emission only in transitions between them. Chapter {chapter} tested it on the Balmer *lines*."
+  },
+  "ch08.step.bohr.argument": {
+    "explorer": "The circles work: from the charge and mass of the electron the colours of hydrogen come out right. So the electron is on a circle of fixed size, as far as anyone can tell.",
+    "enthusiast": "From the charge and mass of the electron and Planck's constant, Bohr gets the Balmer lines and the Rydberg constant with no free number. In the lowest state the electron is on a circle about {radius} picometres from the nucleus.",
+    "researcher": "The Rydberg constant follows from e, m and h, with no adjustable parameter. Sommerfeld adds ellipses, but for the lowest state the orbit stays a circle of radius of about {radius} pm. Why the electron does not radiate on it, the model does not say."
+  },
+  "ch08.step.levels.place": "Zurich, January 1926",
+  "ch08.step.levels.task": {
+    "explorer": "Schrödinger writes an equation for a wave around the nucleus. Only some energies give a wave that fits, like the notes of a string: no rule about whole numbers is added. The plate will show hydrogen's red light.",
+    "enthusiast": "Schrödinger, following de Broglie's electron waves, writes a wave equation for hydrogen. Only certain energies give an acceptable wave: its *eigenvalues*. No whole-number rule is put in by hand. The plate will show hydrogen's red *line*, near {wavelength} *nanometres*.",
+    "researcher": "Quantisierung als Eigenwertproblem, received {day} January 1926: a stationary wave equation from a variational problem; finite, single-valued solutions exist only at certain negative energies. The plate will show the photons of hydrogen's red Balmer *line* (vacuum wavelength)."
+  },
+  "ch08.step.levels.ask": "Will the light fall on the line of Schrödinger's levels?",
+  "ch08.step.levels.holds": {
+    "explorer": "The light falls on the line. Schrödinger's energies are Bohr's, and nobody had to impose them. But what is his wave? He does not say yet.",
+    "enthusiast": "The light falls on the line: the allowed energies of the equation are Bohr's, and the whole numbers come out like the *nodes* of a vibrating string. What the wave itself is, the January paper leaves open.",
+    "researcher": "The light falls on the line: the eigenvalues reproduce Bohr's terms, with the integers arising as numbers of *nodes*. In this first part ψ is real and has no stated physical meaning."
+  },
+  "ch08.step.levels.fails": "The light falls beside the line of Schrödinger's levels.",
+  "ch08.step.oscillator.place": "Zurich, June 1926",
+  "ch08.step.oscillator.task": {
+    "explorer": "Schrödinger hopes the electron is a small lump of his wave going round. He tries a charge held by springs. The line is the lump at the start; dots, the wave after {turns} turns, computed.",
+    "enthusiast": "Schrödinger reads his wave as charge spread through space, and hopes a moving electron is a compact lump of waves, a wave packet. He tries a charge held by springs, here going round a circle. The line is the lump at the start; the dots, the wave after {turns} turns, computed with his equation.",
+    "researcher": "Schrödinger (Naturwissenschaften, 1926) builds a wave group from oscillator states of high quantum number. Here: circular states of the two-dimensional oscillator, levels {low} to {high} around {centre}, and the density along the circle after {turns} periods. For one particle his density lives in ordinary space; for several, in configuration space."
+  },
+  "ch08.step.oscillator.ask": "After {turns} turns, is the lump still a lump?",
+  "ch08.step.oscillator.holds": {
+    "explorer": "Still a lump, as tall as before, back where it started. Schrödinger expects the same for the electron of hydrogen.",
+    "enthusiast": "The lump is still a lump, as tall as before: the levels of a spring are evenly spaced, so every part of the wave goes round in step. Schrödinger expects the same for hydrogen.",
+    "researcher": "The group 'always remains compact' (Schrödinger's words, in translation): with equally spaced levels every component returns in phase each period. He expects the same for the electron on a hydrogen orbit."
+  },
+  "ch08.step.oscillator.fails": "The lump has spread along the circle.",
+  "ch08.step.lorentz.place": "Haarlem, {day} June 1926",
+  "ch08.step.lorentz.task": {
+    "explorer": "Lorentz, an old master, writes to Schrödinger. He has tried the idea on hydrogen, on a very large orbit. Same test: the line is the lump at the start, the dots the wave after {turns} turns.",
+    "enthusiast": "Lorentz tries Schrödinger's idea first on the spring, then on hydrogen, on a very high orbit, in a calculation of twelve pages. Here the lump is made of hydrogen's circular states around level {centre}, followed for {turns} turns.",
+    "researcher": "Lorentz to Schrödinger, {day} June 1926: tested on the linear oscillator, then on high Bohr orbits of hydrogen. Here: circular hydrogen states, levels {low} to {high}, density along the orbit after {turns} classical periods of level {centre}."
+  },
+  "ch08.step.lorentz.ask": "After {turns} turns, is the lump still a lump?",
+  "ch08.step.lorentz.holds": "Still a lump after {turns} turns.",
+  "ch08.step.lorentz.fails": {
+    "explorer": "The lump has spread around the circle. Hydrogen's levels are not evenly spaced, so the parts of the wave go round at different speeds. Lorentz writes that his joy faded at once: such a lump cannot be the electron.",
+    "enthusiast": "The lump has spread around the circle. Hydrogen's levels crowd together as they rise, so the parts of the wave go round at different speeds and drift apart. For Lorentz a lump of wave cannot be the electron of an atom.",
+    "researcher": "The packet disperses: the level spacing of hydrogen changes with n, so the components dephase within a few periods. Lorentz concludes that wave packets cannot represent the electron; Schrödinger's picture of a compact charge loses its best support."
+  },
+  "ch08.step.lorentz.today": {
+    "explorer": "Today lasers make such lumps in atoms with one electron far out. They spread within a few turns, as Lorentz found, and later partly gather again.",
+    "enthusiast": "For some decades now, short laser pulses make such lumps in highly excited atoms. They spread within a few turns, as Lorentz computed, and after many turns partly gather again: the levels are not evenly spaced, but not at random either.",
+    "researcher": "Rydberg wave packets, made with picosecond laser pulses for some decades now, show the dispersion Lorentz found, followed by partial and full revivals set by how the level spacing changes. Nothing in them is a localised electron following an orbit."
+  },
+  "ch08.step.born.place": "Göttingen, {day} June 1926",
+  "ch08.step.born.task": {
+    "explorer": "Born studies electrons thrown at atoms, which bounce off in all directions. He uses Schrödinger's equation, but asks a different question: where will each electron go?",
+    "enthusiast": "Born studies collisions: an *electron* hits an atom and leaves in some direction. He solves them with Schrödinger's equation, but reads the outgoing wave in his own way.",
+    "researcher": "Born, Zur Quantenmechanik der Stoßvorgänge, received {day} June 1926: a collision treated with Schrödinger's equation, the scattered wave expanded over the final states."
+  },
+  "ch08.step.born.argument": {
+    "explorer": "For Born the wave does not say where a charge is spread: it says how likely each result is, and each electron is found whole. In a footnote he adds: what counts is the square of the wave.",
+    "enthusiast": "For Born the scattered wave does not carry pieces of electron: it gives the *probability* that the whole electron leaves in a direction. In the text he writes that the function determines the probability; a note added in *proofs* says it is proportional to its square.",
+    "researcher": "In the text the function 'determines the probability' of the transition (translation); a note added in *proofs* corrects it to 'proportional to the square'. Born writes that he is inclined to give up *determinism* in the atomic world. The *wave function* becomes a rule for results, not a charge."
+  },
+  "ch08.step.bench.place": "Today, an ideal experiment",
+  "ch08.step.bench.task": {
+    "explorer": "No experiment in 1926 could see where the electron of one atom is. Today we can imagine one: many atoms prepared alike, one position measurement each. On the bench, Bohr, Schrödinger and Born each predict something different.",
+    "enthusiast": "In 1926 nobody could measure where the electron of a hydrogen atom is: the dispute is argued, not measured. The bench is an ideal modern experiment: many atoms in the same state, one position measurement on each. Bohr's circle, Schrödinger's charge and Born's reading each predict a different result.",
+    "researcher": "No experiment of the time measured the position of the electron in hydrogen. The bench is an ideal modern measurement on an ensemble of atoms in the lowest state, one position per atom; Pauli's October 1926 reading of the squared modulus as a position probability is what it would test against Bohr's radius and Schrödinger's charge."
+  },
+  "ch08.step.bench.go": "To the bench",
+  "ch08.step.momentum.place": "Adelaide, 1981",
+  "ch08.step.momentum.task": {
+    "explorer": "Real experiments came much later and measure other things. At Flinders University, Lohmann and Weigold knock the electron out of hydrogen atoms, one atom at a time.",
+    "enthusiast": "Real experiments on the hydrogen *electron* come decades later. In 1981 Lohmann and Weigold, at Flinders University, knock it out of single atoms with fast electrons and measure where both go.",
+    "researcher": "Lohmann and Weigold, Phys. Lett. A 1981: electron-impact ionisation of atomic hydrogen at Flinders, coincident detection of the scattered and ejected *electrons*."
+  },
+  "ch08.step.momentum.argument": {
+    "explorer": "From each knock-out they learn how fast the electron was moving inside the atom. Atom after atom, the results spread as Schrödinger's equation says, read Born's way.",
+    "enthusiast": "Each event gives the *momentum* the electron had in the atom. Many events build a distribution, and it matches the square of the wave, written for momentum instead of position.",
+    "researcher": "The measured momentum distribution of the ground state agrees with |φ(p)|², the square of the momentum-space wave function. A momentum measurement, not a position one: the bench you played stays ideal."
+  },
+  "ch08.step.momentum.today": {
+    "explorer": "Today every measurement on atoms agrees with this reading: the wave gives the chances, and each result is one whole electron.",
+    "enthusiast": "Today the square of the wave function is the working rule of every atomic measurement: it gives the chances of the results, and each result is one whole electron.",
+    "researcher": "Born's rule, extended to positions by Pauli, is now the standard link between ψ and the statistics of outcomes; what ψ is beyond that rule is still argued."
+  }
 }

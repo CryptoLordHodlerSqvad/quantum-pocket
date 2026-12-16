@@ -2077,5 +2077,79 @@
       },
       "source": "mean continuous loss dE/dx = -a - E/X0, a = 1.122 x 11.35 MeV/cm, X0 = 6.37/11.35 cm: E(t) = (E0 + a X0) exp(-t/X0) - a X0, floored at the electron rest energy 0.51099895069 MeV (CODATA 2022) when the electron stops; E0 for Anderson's Hrho 2.1e5 G cm: hypot(62.95641618, 0.511)"
     }
+  },
+  "wave_packet": {
+    "hydrogen_circular_overlap": {
+      "cases": [
+        {
+          "n": 1,
+          "m": 2,
+          "value": 0.4654211338651549
+        },
+        {
+          "n": 2,
+          "m": 3,
+          "value": 0.6514406526483808
+        },
+        {
+          "n": 100,
+          "m": 101,
+          "value": 0.9900867157866688
+        },
+        {
+          "n": 100,
+          "m": 102,
+          "value": 0.9611215130971779
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "overlap of |psi| of the circular states n, l = m_l = n - 1 and m, l = m_l = m - 1, phase e^{i m_l phi} left out: radial integral of r^{n+m} e^{-r(1/n+1/m)} r^0 dr (a.u., N_n^2 = (2/n)^{2n+1}/(2n)!) times polar integral of sin^{l+k+1}, normalised; checked by direct quadrature for (2, 3)"
+    },
+    "oscillator_circular_overlap": {
+      "cases": [
+        {
+          "n": 1,
+          "m": 2,
+          "value": 0.9399856029866258
+        },
+        {
+          "n": 100,
+          "m": 101,
+          "value": 0.9987631468268793
+        },
+        {
+          "n": 100,
+          "m": 102,
+          "value": 0.9950859653474085
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "2D isotropic oscillator, circular states r^n e^{-r^2/2} e^{i n phi} (units hbar = m = omega = 1): Gamma((n+m)/2 + 1) / sqrt(n! m!); checked by direct quadrature for (3, 4)"
+    },
+    "hydrogen_angular_density": {
+      "cases": [
+        { "turns": 0, "value": 1.1015740988640355 },
+        { "turns": 1, "value": 0.8678288248354982 },
+        { "turns": 5, "value": 0.28059737869216445 }
+      ],
+      "unit": "1/rad",
+      "tolerance": { "relative": 1e-9 },
+      "source": "probability per radian at phi = 0 of the packet sum over n = n0 - 8 .. n0 + 8, n0 = 100, amplitudes exp(-(n - n0)^2 / (4 * 1.5^2)) normalised: (1/2pi) sum c_n c_m S_nm cos((l_n - l_m) phi - (E_n - E_m) t), t = turns * T; hydrogen circular states, E_n = -1/(2 n^2), l = n - 1, T = 2 pi n0^3 (a.u.). At phi = 0 these are also the maxima over 72 angles 5 degrees apart"
+    },
+    "oscillator_angular_density": {
+      "cases": [
+        { "turns": 0, "value": 1.1835332008220496 },
+        { "turns": 5, "value": 1.1835332008220496 }
+      ],
+      "unit": "1/rad",
+      "tolerance": { "relative": 1e-9 },
+      "source": "probability per radian at phi = 0 of the packet sum over n = n0 - 8 .. n0 + 8, n0 = 100, amplitudes exp(-(n - n0)^2 / (4 * 1.5^2)) normalised: (1/2pi) sum c_n c_m S_nm cos((l_n - l_m) phi - (E_n - E_m) t), t = turns * T; oscillator circular states, E_n = n, l = n, T = 2 pi. At phi = 0 these are also the maxima over 72 angles 5 degrees apart"
+    }
   }
 }

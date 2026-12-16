@@ -1,0 +1,64 @@
+.circuit-editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  gap: 0.5rem;
+  padding-inline: max(min(1rem, 4vw), env(safe-area-inset-left)) max(min(1rem, 4vw), env(safe-area-inset-right));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--bg);
+  color: var(--text);
+}
+.circuit-state { flex: 0 1 auto; min-height: 25svh; }
+.circuit-board-wrap { flex: 1 1 auto; min-height: max(30svh, 13.5rem); max-height: 45svh; overflow-y: auto; overflow-x: hidden; }
+.circuit-board { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.circuit-caption { font-size: var(--fs-s); color: var(--text-2); text-align: start; caption-side: top; padding-bottom: 0.25rem; }
+.circuit-step { width: min(2rem, 10vw); }
+.circuit-board th { overflow-wrap: normal; word-break: normal; font-size: var(--fs-s); line-height: 1.1; }
+.circuit-board td { overflow-wrap: anywhere; }
+.circuit-cell, .circuit-bundle-cell, .circuit-bundle-head, .circuit-piece, .circuit-editor button {
+  min-width: 48px;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+.circuit-cell { display: flex; align-items: center; justify-content: center; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); font-size: var(--fs-l); }
+.circuit-cell:not(.is-occupied) { touch-action: pan-y; }
+.circuit-cell.is-occupied { touch-action: none; border: 2px solid var(--line); }
+.circuit-cell.is-pending { border: 3px solid var(--accent); font-size: var(--fs-xl); font-weight: 700; }
+.circuit-cell.is-wire { background-image: linear-gradient(var(--text), var(--text)); background-size: 100% 2px; background-position: center; background-repeat: no-repeat; }
+.circuit-cell.is-control, .circuit-cell.is-target, .circuit-cell.is-swap { font-size: var(--fs-xl); font-weight: 700; background-image: radial-gradient(circle closest-side, var(--bg) 70%, transparent 72%), linear-gradient(var(--text), var(--text)); background-size: 100% 100%, 100% 2px; background-position: center; background-repeat: no-repeat; }
+.circuit-cell.wire-left { background-size: 100% 100%, 50% 2px; background-position: center, right center; }
+.circuit-cell.wire-right { background-size: 100% 100%, 50% 2px; background-position: center, left center; }
+.circuit-cell.is-block { border-width: 3px; }
+.circuit-cell.is-block.block-start { border-right-width: 3px; }
+.circuit-cell.is-block:not(.block-start) { border-left-width: 0; }
+.circuit-cell.is-block:not(.block-end) { border-right-width: 0; }
+.circuit-bundle-cell, .circuit-bundle-head { border: 2px dashed var(--line); border-radius: 6px; background: transparent; color: var(--text); }
+.circuit-bundle-cell { width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+.circuit-bundle-head { width: 100%; box-sizing: border-box; overflow-wrap: normal; word-break: normal; font-size: var(--fs-s); line-height: 1.1; }
+.circuit-cell.is-lit { outline: 2px dashed var(--accent); outline-offset: -4px; animation: circuit-pulse 900ms ease-in-out 2; }
+.circuit-cell.is-selected, .circuit-piece[aria-pressed='true'] { transform: translateY(-4px); outline: 3px solid var(--accent); }
+.circuit-piece { overflow-wrap: anywhere; }
+.circuit-cell.is-invalid, .circuit-piece.is-invalid { animation: circuit-slide 240ms ease-in-out; }
+.circuit-cell, .circuit-piece { transition: transform 120ms ease-out; }
+.circuit-drawer { display: flex; flex-wrap: wrap; gap: 8px; }
+.circuit-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.circuit-controls button, .circuit-run { overflow-wrap: anywhere; }
+.circuit-run { width: 100%; }
+.circuit-editor button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.circuit-cell:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.circuit-hint { overflow-wrap: anywhere; }
+
+@keyframes circuit-pulse {
+  50% { outline: 3px solid var(--accent); outline-offset: 2px; }
+}
+@keyframes circuit-slide {
+  0% { transform: translateX(0); }
+  33% { transform: translateX(24px); }
+  100% { transform: translateX(0); }
+}
+
+:root[data-motion='reduce'] .circuit-cell.is-lit { animation: none; outline: 3px dashed var(--accent); outline-offset: 2px; }
+:root[data-motion='reduce'] .circuit-cell.is-invalid,
+:root[data-motion='reduce'] .circuit-piece.is-invalid { animation: none; }
+:root[data-motion='reduce'] .circuit-cell,
+:root[data-motion='reduce'] .circuit-piece { transition: none; }
