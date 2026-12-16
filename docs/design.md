@@ -610,6 +610,17 @@ How a bench wears its schematic (#380, chapter 5; the pattern for #381-#383):
   numbers on the drawing, the names in an HTML list under it, so text reflows at 320 px / 200 %. The SVG is one
   image with a label; keyboard and screen readers assemble through the rail and the drawer, which stay in both
   views. The drawing never shows the result the chapter asks the player to predict.
+- **Legend and screen readers** (#442, #463; the lead's decisions, reversible by the owner). Under the scale note,
+  at enthusiast and researcher depth only, one short line cites the drawing's `source` from the chapter's data
+  (`bench.schematicSource`); the explorer does not see it. The lengths printed on the drawing are also in the
+  image's accessible description (`bench.schematicLengths`), so a screen reader hears them. A callout number keeps
+  at least 11 drawing units (its radius 9 plus 2) from every slot edge, as from every circle
+  (`tests/unit/schematic-geometry.test.js`).
+- **Chapter 10** (#463, the lead acting as physics reviewer). The source is in the middle and the two sides are on
+  opposite sides of it, each a polarizing cube with its two photomultipliers; the coincidence counter is above,
+  joined to the four tubes by wires. One tap row per instrument (source below, cubes in the middle, tubes above)
+  makes the two beams a V; the scale note says that in the lab they run on one line. No line joins the two sides,
+  no light leaves a cube.
 - **Same bench.** A tap on a slot box calls the same `tapSlot` as the rail and the 3D; the bench state and the saved
   bench do not depend on the view. While the schematic is shown the canvas is back in `#app` and draws no frame.
 - **Switch.** Two buttons, Schematic and 3D (`aria-pressed`, 44 px), under the view; the choice is
@@ -894,6 +905,9 @@ listed variants apply.
 - **Screens**: comfortable from 360 to 430 px wide (Android such as Samsung and Nothing Phone, iPhone), still
   usable at 320 px with text at 200%. No fixed widths, no fixed heights on text, safe areas respected, targets at
   least 44 px (the main button keeps 56 px).
+- **Chapter header** (#463, the lead's decision, reversible by the owner). The bar with the step and the depth
+  button stays on one row at normal text; at 320 px with text at 200 % it may wrap, with the depth button on the
+  next row, so the step is never squeezed into three lines.
 - **Touch response**: something visible within 100 ms; input handling within 50 ms.
 - **Frames**: 60 per second while dragging or while the experiment happens, about 10 ms of code per frame.
   Acceptable to drop to 30 in "explore" with 100 thousand points, never below.

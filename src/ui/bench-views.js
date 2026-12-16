@@ -2,7 +2,7 @@ import { createBenchStage } from './bench-stage.js';
 import { createSchematic } from './schematic.js';
 import { createViewSwitch, initialView } from './bench-view-switch.js';
 
-export function createBenchViews({ doc, t, chapter, stage3d, places, settings, onPick }) {
+export function createBenchViews({ doc, t, chapter, stage3d, places, settings, onPick, depth = null }) {
   const stage = stage3d
     ? createBenchStage({
         doc,
@@ -13,7 +13,7 @@ export function createBenchViews({ doc, t, chapter, stage3d, places, settings, o
         viewLabels: { group: t('bench.view'), left: t('bench.turnLeft'), right: t('bench.turnRight'), out: t('bench.zoomOut'), in: t('bench.zoomIn'), reset: t('bench.resetView') },
       })
     : null;
-  const schematic = chapter.schematic ? createSchematic({ doc, t, schematic: chapter.schematic, places, onSlot: onPick }) : null;
+  const schematic = chapter.schematic ? createSchematic({ doc, t, schematic: chapter.schematic, places, onSlot: onPick, depth }) : null;
   if (!stage && !schematic) return null;
 
   let view = initialView({ hasSchematic: Boolean(schematic), has3d: Boolean(stage), chosen: settings?.benchView?.() ?? null });

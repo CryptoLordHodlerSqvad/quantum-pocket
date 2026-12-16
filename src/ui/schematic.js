@@ -1,4 +1,5 @@
 import { slotBox, partPaths, callout, dimension, svgNode } from './schematic-draw.js';
+import { formatList } from '../i18n/format.js';
 
 export function numberedParts(schematic, bench, places) {
   const list = [];
@@ -17,6 +18,10 @@ function slotState(bench, lit, slot) {
   return bench[slot] ? 'mounted' : 'empty';
 }
 
+function cmLabel(t, dim) {
+  return t('bench.schematicCm', { params: { value: dim.cm } });
+}
+
 function mountedNodes(doc, t, schematic, bench, places) {
   const nodes = [];
   for (const slot of places) {
@@ -24,17 +29,27 @@ function mountedNodes(doc, t, schematic, bench, places) {
     if (!id) continue;
     const { parts, dimensions } = schematic.instruments[id];
     for (const part of parts) nodes.push(...partPaths(doc, part, 'schematic-part'));
-    for (const dim of dimensions) {
-      nodes.push(dimension(doc, dim, t('bench.schematicCm', { params: { value: dim.cm } })));
-    }
+    for (const dim of dimensions) nodes.push(dimension(doc, dim, cmLabel(t, dim)));
   }
   return nodes;
 }
 
+function printedLabels(t, schematic, bench, places) {
+  return places
+    .filter((slot) => bench[slot])
+    .flatMap((slot) => schematic.instruments[bench[slot]].dimensions.map((dim) => cmLabel(t, dim)));
+}
+
+function lengthsText(doc, t, labels) {
+  if (labels.length === 0) return '';
+  const lang = doc.documentElement?.lang || 'en';
+  return t('bench.schematicLengths', { params: { lengths: formatList(lang, labels) } });
+}
+
 function ghostNodes(doc, schematic, picked, lit) {
-  if (!picked) return [];
+  if (!picked || lit.length === 0) return [];
   const paths = schematic.instruments[picked].parts.flatMap((part) => part.paths);
-  return lit.flatMap(() => paths.map((d) => svgNode(doc, 'path', { d, class: 'schematic-ghost' })));
+  return paths.map((d) => svgNode(doc, 'path', { d, class: 'schematic-ghost' }));
 }
 
 function legendItems(doc, t, numbered) {
@@ -56,7 +71,7 @@ function taps(element, rects) {
   );
 }
 
-export function createSchematic({ doc, t, schematic, places, onSlot }) {
+export function createSchematic({ doc, t, schematic, places, onSlot, depth = null }) {
   const element = doc.createElement('div');
   element.className = 'bench-schematic';
   const svg = svgNode(doc, 'svg', {
@@ -65,13 +80,23 @@ export function createSchematic({ doc, t, schematic, places, onSlot }) {
     preserveAspectRatio: 'xMidYMid meet',
     role: 'img',
     'aria-label': t(schematic.label),
+    'aria-describedby': 'schematic-lengths',
   });
   const legend = doc.createElement('ol');
   legend.className = 'schematic-legend';
   const scale = doc.createElement('p');
   scale.className = 'schematic-scale';
   scale.textContent = t(schematic.scale);
-  element.append(svg, legend, scale);
+  const source = doc.createElement('p');
+  source.className = 'schematic-source';
+  source.textContent = t('bench.schematicSource', { params: { source: schematic.source } });
+  const lengths = doc.createElement('p');
+  lengths.id = 'schematic-lengths';
+  lengths.className = 'visually-hidden';
+
+  const currentDepth = () => (typeof depth === 'function' ? depth() : depth);
+  const sourceNodes = () => (currentDepth() === 'enthusiast' || currentDepth() === 'researcher' ? [source] : []);
+  element.append(svg, legend, scale, ...sourceNodes(), lengths);
 
   let last = { bench: {}, picked: null, lit: [] };
   let rects = {};
@@ -97,6 +122,8 @@ export function createSchematic({ doc, t, schematic, places, onSlot }) {
       ...slotNodes(bench, lit),
     );
     legend.replaceChildren(...legendItems(doc, t, numbered));
+    element.replaceChildren(svg, legend, scale, ...sourceNodes(), lengths);
+    lengths.textContent = lengthsText(doc, t, printedLabels(t, schematic, bench, places));
   }
 
   function state() {

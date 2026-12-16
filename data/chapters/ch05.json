@@ -422,7 +422,7 @@
           },
           {
             "key": "ch05.schematic.slit",
-            "callout": [184, 30],
+            "callout": [172, 30],
             "paths": ["M190 56 V78.5 M190 81.5 V104"]
           },
           {
@@ -456,7 +456,7 @@
           },
           {
             "key": "ch05.schematic.section",
-            "callout": [274, 168],
+            "callout": [271, 184],
             "paths": ["M216 152 H256 L236 180 Z", "M208 216 L216 188 H230 V198 H242 V188 H256 L264 216 Z"],
             "band": ["M232 182 H240 V186 H232 Z"]
           }
@@ -479,7 +479,7 @@
           },
           {
             "key": "ch05.schematic.section",
-            "callout": [274, 168],
+            "callout": [271, 184],
             "paths": ["M212 152 H260 V174 H212 Z", "M212 192 H260 V216 H212 Z"],
             "band": ["M232 181 H240 V185 H232 Z"]
           }

@@ -36,6 +36,11 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- Bench schematic of chapter 10: the source sits between the two sides, each with its polarizing cube and two photomultipliers, the coincidence counter above joined by wires; the light of the pairs reaches the cubes.
+- Bench schematics: the callout numbers of chapters 1 to 5 no longer sit on a dashed slot edge, and the chapter 9 chamber shows its front view as soon as it is mounted.
+- Bench schematics: at enthusiast and researcher depth a line under the scale note cites the drawing's source, and screen readers hear the lengths printed on the drawing.
+- Chapter header at 320 px with text at 200 %: the depth button moves to its own row instead of squeezing the step into three lines.
+- Formula cards: chapter 6 cites Compton, Phys. Rev. 21, 483-502 (1923) for the formula, and chapter 9 no longer prints the same Anderson citation twice.
 - Chapter introduction: the line naming what a chapter takes as known is one compact block in smaller type, the chapter's name follows its sentence, and a screen reader hears "Open the chapter" before the name (#455).
 - Notebook at large text: the head takes less of the sheet, so the page shows more lines on a small phone (#455).
 - Schematics: in chapter 3 the part numbers no longer sit on the screen's circle, and in chapter 2 the Faraday cylinder stays inside its own place on the bench (#455).

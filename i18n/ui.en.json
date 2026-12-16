@@ -210,6 +210,8 @@
   "bench.view3d": "{dims}D",
   "bench.viewSwitch": "Bench drawing",
   "bench.schematicCm": "{value} cm",
+  "bench.schematicSource": "Source: {source}",
+  "bench.schematicLengths": "Lengths on the drawing: {lengths}.",
   "action.journey": "Your journey",
   "end.title": "From {from} to {to}",
   "end.stamp": "Every chapter played",

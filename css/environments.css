@@ -42,6 +42,7 @@
   --grid-size: 20px;
   --shade: #0c2b57;
   --mark: #ffd65a;
+  --band: rgb(238 244 255 / 30%);
 }
 [data-style='plate'] {
   --bg: #0b0c0e;
@@ -106,6 +107,7 @@
     --grid: #13305a;
     --shade: #04101f;
     --mark: #f2c94c;
+    --band: rgb(230 238 252 / 30%);
   }
   [data-style='notes'] {
     --bg: #1f2228;

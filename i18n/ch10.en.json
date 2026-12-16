@@ -215,7 +215,7 @@
   "ch10.explore.walls": "Local theories stay between the two walls, from {low} to {high}.",
   "ch10.outcome": "You predicted S = {predicted}; measured S = {measured} ± {error}.",
   "ch10.schematic.title": "Schematic of the Aspect, Grangier and Roger experiment, Orsay 1982",
-  "ch10.schematic.scale": "Not to scale and folded: in the lab the sides are opposite.",
+  "ch10.schematic.scale": "Not to scale: in the lab both beams share one line.",
   "ch10.schematic.atoms": "Calcium atoms excited by two lasers",
   "ch10.schematic.pairs": "Light of the pairs: one band towards each side",
   "ch10.schematic.lamp": "Incandescent light bulb",
