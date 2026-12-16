@@ -31,11 +31,27 @@ const CH04_RANGES = {
 };
 
 async function ch04Legends(page) {
-  return Promise.all(
-    ch04Points.map(async (point) =>
-      expectedTextInPage(page, 'ch04.historical', 'researcher', await legendParams(page, point)),
-    ),
+  const lines = await Promise.all(
+    ch04Points.map(async (point) => {
+      const { value, upper } = await legendParams(page, point);
+      return expectedTextInPage(page, 'ch04.historicalLine', 'researcher', { value, upper });
+    }),
   );
+  const joined = await page.evaluate(
+    (lines) => new Intl.ListFormat(document.documentElement.lang, { style: 'long', type: 'conjunction' }).format(lines),
+    lines,
+  );
+  const { authors, journal, volume, pages, year } = await legendParams(page, ch04Points[0]);
+  return [
+    await expectedTextInPage(page, 'ch04.historicalAll', 'researcher', {
+      authors,
+      journal,
+      volume,
+      pages,
+      year,
+      lines: joined,
+    }),
+  ];
 }
 
 test.describe('chapter 1 historical mark', () => {
@@ -61,7 +77,7 @@ test.describe('chapter 1 historical mark', () => {
 });
 
 test.describe('chapter 4 historical marks', () => {
-  test('at the researcher depth the four marks and legends come from the data', async ({ page }) => {
+  test('at the researcher depth the four marks and the combined legend come from the data', async ({ page }) => {
     test.setTimeout(180000);
     const errors = trackConsoleErrors(page);
     await reachChapter4Verdict(page, 'researcher');
@@ -93,13 +109,13 @@ test.describe('chapter 4 historical marks', () => {
     await expectNoAxeViolations(page);
   });
 
-  test('the four legends fit at 320 px with text at 200 %', async ({ page }) => {
+  test('the combined legend fits at 320 px with text at 200 %', async ({ page }) => {
     test.setTimeout(180000);
     await page.setViewportSize({ width: 320, height: 640 });
     await reachChapter4Verdict(page, 'researcher');
     await setTextScale(page, 2);
     const legends = page.locator('.legend-historical');
-    await expect(legends).toHaveCount(ch04Points.length);
+    await expect(legends).toHaveCount(1);
     for (const legend of await legends.all()) {
       await expect(legend).toBeVisible();
     }
