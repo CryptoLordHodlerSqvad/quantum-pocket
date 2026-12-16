@@ -21,6 +21,12 @@ const STEP_CHAPTERS = {
     'fifth-line': { at: 'verdict', hypothesis: 'bohr' },
   },
   ch05: {},
+  ch06: {
+    fluorescence: { at: 'read' },
+    duane: { at: 'verdict', hypothesis: 'compton' },
+    debate: { at: 'history' },
+    coincidences: { at: 'history' },
+  },
 };
 
 const readChapter = (id) =>
