@@ -215,9 +215,6 @@
     "researcher": "Rubens e Kurlbaum: «Con i raggi residui del salgemma, {wavelength} μm, e il corpo nero da {low} a {high} °C raggiungiamo valori di λT tre volte più grandi di quelli della dispersione. Monta il forno e il rivelatore.»"
   },
   "ch01.step.rubensKurlbaum.go": "Al banco",
-  "ch01.step.rubensKurlbaum.ask": "I punti seguiranno la curva di Wien?",
-  "ch01.step.rubensKurlbaum.holds": "I punti seguono la curva di Wien anche a {wavelength} micrometri.",
-  "ch01.step.rubensKurlbaum.fails": "A {wavelength} micrometri i punti si staccano dalla curva di Wien.",
   "ch01.step.rayleigh.place": "Berlino, 1900",
   "ch01.step.rayleigh.task": {
     "explorer": "Rubens ha letto una nota di Lord Rayleigh: «Con la legge di Wien la luce smetterebbe di crescere anche a temperature altissime. Rayleigh lo trova improbabile: per le onde lunghe propone che cresca in proporzione alla temperatura.»",

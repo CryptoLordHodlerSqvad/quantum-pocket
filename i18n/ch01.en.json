@@ -215,9 +215,6 @@
     "researcher": "Rubens and Kurlbaum: «With the residual rays of rock salt, {wavelength} μm, and the black body from {low} to {high} °C we reach values of λT three times those of dispersion. Mount the oven and the detector.»"
   },
   "ch01.step.rubensKurlbaum.go": "To the bench",
-  "ch01.step.rubensKurlbaum.ask": "Will the points follow Wien's curve?",
-  "ch01.step.rubensKurlbaum.holds": "The points follow Wien's curve at {wavelength} micrometres too.",
-  "ch01.step.rubensKurlbaum.fails": "At {wavelength} micrometres the points leave Wien's curve.",
   "ch01.step.rayleigh.place": "Berlin, 1900",
   "ch01.step.rayleigh.task": {
     "explorer": "Rubens has read a note by Lord Rayleigh: «With Wien's law the light would stop growing even at enormous temperatures. Rayleigh finds that improbable: for long waves he proposes that it grows in proportion to temperature.»",
