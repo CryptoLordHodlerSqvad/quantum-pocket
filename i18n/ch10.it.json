@@ -111,7 +111,7 @@
     "researcher": "Freedman e Clauser, 1972: dopo circa duecento ore di conteggi, la loro forma della disuguaglianza è violata di molte *deviazioni standard*. Aspect, Grangier e Roger, luglio 1982: con *polarizzatori* a due uscite S supera il muro di decine di deviazioni standard, in accordo con la previsione per l'apparato reale. Dicembre 1982: commutatori acusto-ottici scelgono il polarizzatore mentre i *fotoni* viaggiano, più in fretta del tempo che la luce impiega fra i due lati. Aspect stesso scrive che la commutazione è quasi periodica, non casuale."
   },
   "ch10.history.loopholeFree": {
-    "explorer": "2015: tre gruppi, a Delft, Vienna e Boulder, chiudono insieme le due *scappatoie* rimaste. Il muro regge anche così: le teorie locali non bastano.",
+    "explorer": "2015: tre gruppi, a Delft, Vienna e Boulder, chiudono insieme le due *scappatoie* rimaste. S passa il muro anche così: le teorie locali non bastano.",
     "enthusiast": "Restavano due *scappatoie*: i rivelatori perdevano quasi tutti i *fotoni*, e i lati non erano sempre abbastanza separati. Nel 2015 a Delft, con spin di *elettroni* in diamanti a più di un chilometro, e a Vienna e Boulder, con fotoni e rivelatori superconduttori, le chiudono insieme.",
     "researcher": "Fino al 2015 ogni test lasciava aperta almeno una *scappatoia*: rivelazione, con efficienze di un millesimo, o località. A Delft Hensen e collaboratori usano spin elettronici in centri di colore del diamante a oltre un chilometro: S sopra due con poche centinaia di prove e un errore grande. A Vienna e a Boulder test con *fotoni* e rivelatori ad alta efficienza, su un'altra disuguaglianza, danno violazioni molto più nette. La libertà di scelta delle impostazioni si può spingere indietro, non chiudere per principio."
   },
@@ -173,8 +173,8 @@
   "ch10.thumbY": "S",
   "ch10.axisX": "Coppie misurate (scala logaritmica)",
   "ch10.axisY": "Stima di S",
-  "ch10.wall": "Linea spessa: il muro, il limite {wall} di ogni teoria locale",
-  "ch10.curve.local": "Limite di ogni teoria locale",
+  "ch10.wall": "Linea spessa, muro {wall}: limite di ogni teoria con variabili nascoste locali",
+  "ch10.curve.local": "Limite di ogni teoria con variabili nascoste locali",
   "ch10.curve.quantum": "Meccanica quantistica",
   "ch10.pairs.one": "{count} coppia",
   "ch10.pairs.other": "{count} coppie",

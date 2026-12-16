@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Historical values beside the engine at enthusiast and researcher depth in chapters 1 and 4: Rubens and Kurlbaum's 1.246 at 1250 °C (1901, Table II, on the scale set at 1000 °C) as a triangle on the chart, and Ångström's four hydrogen lines as Balmer quotes them (1885), converted from air to vacuum, as triangles on the plate's edge (#467).
 - The home says in one line what the player does in each chapter, and why the chapters follow the story of the ideas rather than the calendar; the depth choice names the depth its button confirms and shows that it can be changed later; the hypotheses screen asks for the choice first (#402).
 - Historical values beside the engine at enthusiast and researcher depth, in chapters 6, 7 and 10: Compton's 73.0 pm at 90° (1923), Davisson and Germer's beam at 50° with 54 V (1927) and Aspect, Grangier and Roger's S = 2.697 ± 0.015 (1982) appear on the result chart as a solid triangle on the edge of the plot, with a legend line giving the source (#392).
 - A formula card in the notebook of every finished chapter: the formula as its author wrote it, its symbols, the experiment that tested it and both sources; the explorer reads the idea in words, the enthusiast opens the formula with "Tell me more", the researcher sees it all. An old save of a finished chapter shows its card (#390).
@@ -38,6 +39,7 @@ major when an old save no longer loads.
 ### Fixed
 
 - Chapter 8: the source line under the schematic spells Schrödinger with its umlaut (#61).
+- Physics audit of the eleven chapters: the quantum eraser of chapter 11 returns full oscillations only with the path fully marked, the single photon is described by what Grangier, Roger and Aspect detected, the |cos φ| value is no longer credited to Wootters and Zurek, the local theory is defined by locality rather than by pre-written results, and smaller corrections of dates, wording and pictures across chapters 2 to 10, the definitions and the end screen (#62).
 - Bench schematic of chapter 10: the source sits between the two sides, each with its polarizing cube and two photomultipliers, the coincidence counter above joined by wires; the light of the pairs reaches the cubes.
 - Bench schematics: the callout numbers of chapters 1 to 5 no longer sit on a dashed slot edge, and the chapter 9 chamber shows its front view as soon as it is mounted.
 - Bench schematics: at enthusiast and researcher depth a line under the scale note cites the drawing's source, and screen readers hear the lengths printed on the drawing.

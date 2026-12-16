@@ -111,7 +111,7 @@
     "researcher": "Freedman and Clauser, 1972: after about two hundred hours of counting, their form of the inequality is violated by many *standard deviations*. Aspect, Grangier and Roger, July 1982: with two-output *polarizers* S exceeds the wall by tens of standard deviations, in agreement with the prediction for the real apparatus. December 1982: acousto-optic switches choose the polarizer while the *photons* travel, faster than the time light takes between the two sides. Aspect himself writes that the switching is quasiperiodic, not random."
   },
   "ch10.history.loopholeFree": {
-    "explorer": "2015: three groups, in Delft, Vienna and Boulder, close the two remaining *loopholes* together. The wall still holds: local theories are not enough.",
+    "explorer": "2015: three groups, in Delft, Vienna and Boulder, close the two remaining *loopholes* together. S still passes the wall: local theories are not enough.",
     "enthusiast": "Two *loopholes* remained: detectors lost almost all *photons*, and the sides were not always far enough apart. In 2015 in Delft, with *electron* spins in diamonds more than a kilometre apart, and in Vienna and Boulder, with photons and superconducting detectors, they close them together.",
     "researcher": "Until 2015 every test left at least one *loophole* open: detection, with efficiencies of a thousandth, or locality. In Delft Hensen and colleagues use *electron* spins in colour centres of diamond over a kilometre apart: S above two with a few hundred trials and a large error. In Vienna and Boulder tests with *photons* and high-efficiency detectors, on another inequality, give much sharper violations. The freedom to choose the settings can be pushed back, not closed by principle."
   },
@@ -173,8 +173,8 @@
   "ch10.thumbY": "S",
   "ch10.axisX": "Pairs measured (log scale)",
   "ch10.axisY": "Estimate of S",
-  "ch10.wall": "Thick line: the wall, the limit {wall} of every local theory",
-  "ch10.curve.local": "Limit of every local theory",
+  "ch10.wall": "Thick line, wall {wall}: limit of every theory with local hidden variables",
+  "ch10.curve.local": "Limit of every theory with local hidden variables",
   "ch10.curve.quantum": "Quantum mechanics",
   "ch10.pairs.one": "{count} pair",
   "ch10.pairs.other": "{count} pairs",

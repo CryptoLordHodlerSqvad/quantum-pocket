@@ -70,7 +70,7 @@
     "researcher": "Balmer tries changing the second whole number of the formula too: series of lines of another order follow, never observed. He writes that they may appear under particular conditions of temperature and pressure. Bohr in 1913 links them to the lower states: one series for each state the *electron* lands on."
   },
   "ch04.anecdote.ionisation": {
-    "explorer": "Franck and Hertz find that electrons lose energy in mercury in steps of {voltage} *volts*. They call it the *ionization* voltage: they do not think of Bohr.",
+    "explorer": "Franck and Hertz find that electrons lose energy in mercury in steps of {voltage} *volts*. They call it the *ionization* voltage: they do not cite Bohr.",
     "enthusiast": "In 1914 Franck and Hertz send *electrons* through mercury vapour: below {voltage} *volts* they bounce off without losing energy, at {voltage} volts they lose it all. They call it the \"*ionization* voltage\" and do not cite Bohr. Only later will it be read as a jump between two levels.",
     "researcher": "Franck and Hertz, in 1914, find that *electrons* collide elastically with mercury atoms up to {voltage} *volts*, and beyond that give up that energy; the vapour then emits the *ultraviolet* line whose quantum corresponds to that energy, and from it they derive *Planck's constant*. They call it \"Ionisierungsspannung\", *ionization* voltage, and Bohr does not appear in their papers."
   },
@@ -218,5 +218,10 @@
   "ch04.card.symbol.mass": "mass of the electron",
   "ch04.card.symbol.charge": "charge of the electron",
   "ch04.card.symbol.planck": "Planck's constant",
-  "ch04.card.symbol.states": "whole numbers of the two stationary states"
+  "ch04.card.symbol.states": "whole numbers of the two stationary states",
+  "ch04.historical": {
+    "explorer": "Measured by Ångström, as {authors} quotes him in {year}: line from level {upper}, {value} nm in vacuum, converted from air ({journal} {volume}, {pages})",
+    "enthusiast": "Measured by Ångström, as {authors} quotes him in {year}: line from level {upper}, {value} nm in vacuum, converted from air ({journal} {volume}, {pages})",
+    "researcher": "Ångström as quoted by {authors}, {journal} {volume}, {pages} ({year}): line from level {upper} down to the second, {value} nm in vacuum (converted from air), no uncertainty published"
+  }
 }

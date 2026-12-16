@@ -70,7 +70,7 @@
     "researcher": "Balmer prova a cambiare anche il secondo intero della formula: ne vengono serie di righe di altro ordine, mai osservate. Scrive che forse appariranno in condizioni particolari di temperatura e pressione. Bohr nel 1913 le collega agli stati più bassi: una serie per ogni stato su cui l'*elettrone* arriva."
   },
   "ch04.anecdote.ionisation": {
-    "explorer": "Franck e Hertz trovano che gli elettroni perdono energia nel mercurio a salti di {voltage} *volt*. Lo chiamano potenziale di *ionizzazione*: non pensano a Bohr.",
+    "explorer": "Franck e Hertz trovano che gli elettroni perdono energia nel mercurio a salti di {voltage} *volt*. Lo chiamano potenziale di *ionizzazione*: non citano Bohr.",
     "enthusiast": "Nel 1914 Franck e Hertz lanciano *elettroni* nel vapore di mercurio: sotto i {voltage} *volt* rimbalzano senza perdere energia, a {voltage} volt la perdono tutta. Lo chiamano «potenziale di *ionizzazione*» e non citano Bohr. Solo più tardi si leggerà come un salto fra due livelli.",
     "researcher": "Franck e Hertz, nel 1914, trovano che gli *elettroni* urtano gli atomi di mercurio in modo elastico fino a {voltage} *volt*, e oltre cedono quell'energia; il vapore emette allora la riga *ultravioletta* il cui quanto corrisponde a quell'energia, e ne ricavano la *costante di Planck*. Lo chiamano «Ionisierungsspannung», potenziale di *ionizzazione*, e Bohr non compare nei loro articoli."
   },
@@ -218,5 +218,10 @@
   "ch04.card.symbol.mass": "massa dell'elettrone",
   "ch04.card.symbol.charge": "carica dell'elettrone",
   "ch04.card.symbol.planck": "costante di Planck",
-  "ch04.card.symbol.states": "numeri interi dei due stati stazionari"
+  "ch04.card.symbol.states": "numeri interi dei due stati stazionari",
+  "ch04.historical": {
+    "explorer": "Misurato da Ångström, come lo cita {authors} nel {year}: riga dal livello {upper}, {value} nm nel vuoto, convertito dall'aria ({journal} {volume}, {pages})",
+    "enthusiast": "Misurato da Ångström, come lo cita {authors} nel {year}: riga dal livello {upper}, {value} nm nel vuoto, convertito dall'aria ({journal} {volume}, {pages})",
+    "researcher": "Ångström citato da {authors}, {journal} {volume}, {pages} ({year}): riga dal livello {upper} al secondo, {value} nm nel vuoto (convertito dall'aria), incertezza non pubblicata"
+  }
 }
