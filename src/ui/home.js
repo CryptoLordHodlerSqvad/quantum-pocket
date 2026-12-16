@@ -76,7 +76,7 @@ export function mainActionOf({ t, playable, snapshot, id, others = {} }) {
   return { id: target.id, label };
 }
 
-export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, openChapter, openEnd, openQubit, openLab, depth }) {
+export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, openChapter, openEnd, openQubit, openLab, onHowToPlay, depth }) {
   const menu = createShellMenu(doc, []);
   const playable = chapters.filter((entry) => !entry.coming);
   const timeline = createTimeline({ doc, t, chapters, onOpen: openChapter });
@@ -84,6 +84,8 @@ export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, 
   journey.id = 'journey-entry';
   const what = element(doc, 'p', 'home-what');
   what.textContent = t('home.what');
+  const howToPlay = button(doc, t('action.howToPlay'), () => onHowToPlay());
+  howToPlay.id = 'how-to-play';
   const order = element(doc, 'p', 'home-order', 'home-order');
   order.textContent = t('home.order');
   const story = element(doc, 'p', 'home-story');
@@ -92,6 +94,7 @@ export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, 
     createHeader({ doc, t, lang, chooseLang }),
     journey,
     what,
+    howToPlay,
     order,
     story,
     timeline.element,
