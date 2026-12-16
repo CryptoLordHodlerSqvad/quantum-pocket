@@ -10,6 +10,9 @@ major when an old save no longer loads.
 
 ### Changed
 
+- Chapter 1 steps read more plainly: one counter that says how the five experiments sit in the test, micrometres
+  as a word with a definition, the chart axis saying that 1 is the light at 1000 °C, a sentence under each stamp,
+  and step 3 back on the same bet screen after the bench (#514).
 - The verdict names the hypothesis it judges ("Hypothesis by Max Planck, 1900") above its stamp, and your prediction sits apart under it, so a wrong prediction beside a stamp that holds no longer reads as a contradiction (#502).
 - The browser bar above the page takes the colour of the screen: paper, dark blue bench or dark plate, in light and dark theme (#503).
 - At explorer depth the hypothesis cards keep their source one tap away, behind "Show source" (#504).

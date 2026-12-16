@@ -60,9 +60,9 @@
   "chapter.points.other": "{count} punti misurati su {total}",
   "chapter.axisX": "Temperatura in °C",
   "chapter.axisY": {
-    "explorer": "Luce rispetto a {reference} °C",
-    "enthusiast": "Segnale rispetto a {reference} °C",
-    "researcher": "Segnale rispetto a {reference} °C"
+    "explorer": "Luce: quante volte quella a {reference} °C",
+    "enthusiast": "Segnale: quante volte quello a {reference} °C",
+    "researcher": "Segnale: quante volte quello a {reference} °C"
   },
   "chapter.thumbX": "Temperatura",
   "chapter.thumbY": "Luce",
