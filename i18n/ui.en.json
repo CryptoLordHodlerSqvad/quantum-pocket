@@ -294,5 +294,9 @@
   "circuit.piece.SWAP": "SWAP",
   "circuit.piece.grover": "Grover",
   "circuit.piece.qft": "QFT",
-  "circuit.piece.modexp15": "Modular power"
+  "circuit.piece.modexp15": "Modular power",
+  "circuit.opControlled": "controlled {gate}, control qubit {control}, target qubit {target}",
+  "circuit.opPhase": "controlled phase {phi} rad, control qubit {control}, target qubit {target}",
+  "circuit.opMark": "sign flip of input {param} on qubits {from} to {to}",
+  "circuit.opModexp": "multiply by {param} to the power x, mod {modulus}, on qubits {from} to {to}"
 }
