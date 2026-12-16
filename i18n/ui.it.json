@@ -79,6 +79,7 @@
   "chapter.person": "{person}, {year}",
   "depth.choose": "Quanto vuoi andare a fondo?",
   "action.more": "Dimmi di più",
+  "action.sources": "Storia e fonti",
   "action.explore": "Esplora",
   "action.chapter": "{action}: {year}",
   "explore.colder": "Più freddo",
@@ -231,12 +232,12 @@
   "end.pages.one": "Pagina del taccuino trovata: {count} su {total}",
   "end.pages.other": "Pagine del taccuino trovate: {count} su {total}",
   "end.summary": "Capitolo per capitolo",
-  "end.discarded.one": "{count} ipotesi non ha retto",
-  "end.discarded.other": "{count} ipotesi non hanno retto",
+  "end.discarded.one": "{count} ipotesi scartata",
+  "end.discarded.other": "{count} ipotesi scartate",
   "end.closing": {
-    "explorer": "La storia non finisce qui. Ogni singolo fotone va da una parte o dall'altra a caso, e i fisici discutono ancora che cosa significhi. E la gravità non ha ancora trovato posto nella fisica quantistica.",
-    "enthusiast": "La teoria incontrata in questi capitoli ha superato finora ogni verifica, e laser, transistor e risonanze magnetiche si basano su di essa. Eppure che cosa sia una misura, e come la gravità si accordi con i quanti, restano domande aperte. Anche il taccuino resta aperto.",
-    "researcher": "La meccanica quantistica ha superato finora ogni verifica sperimentale, compresi i test di Bell del 2015 che hanno chiuso insieme le scappatoie principali. Restano aperte due cose: come leggerla, tra il problema della misura e interpretazioni che danno le stesse previsioni, e come unirla alla gravità."
+    "explorer": "Dal forno incandescente del {from} al fotone singolo del {to}. La storia resta aperta: ogni fotone va da una parte o dall'altra a caso, i fisici discutono che cosa significhi, e la gravità non fa ancora parte della fisica quantistica.",
+    "enthusiast": "Dal forno incandescente del {from} al fotone singolo del {to}, ogni capitolo ha messo un'idea dell'epoca di fronte ai dati. La teoria incontrata in questi capitoli ha superato finora ogni verifica, e laser, transistor e risonanze magnetiche si basano su di essa. Eppure che cosa sia una misura, e come la gravità si accordi con i quanti, restano domande aperte. Anche il taccuino resta aperto.",
+    "researcher": "Dalla radiazione di corpo nero del {from} all'interferenza di fotoni singoli del {to}, il quanto è passato da ipotesi formale a cuore della fisica. La meccanica quantistica ha superato finora ogni verifica sperimentale, compresi i test di Bell del 2015 che hanno chiuso insieme le scappatoie principali. Restano aperte due cose: come leggerla, tra il problema della misura e interpretazioni che danno le stesse previsioni, e come unirla alla gravità."
   },
   "notebook.card.title": "Scheda della formula",
   "notebook.card.symbols": "Simboli",

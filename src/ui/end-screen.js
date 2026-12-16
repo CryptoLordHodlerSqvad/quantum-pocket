@@ -29,7 +29,10 @@ function rowNode(doc, t, chapter, row, lang) {
   );
   const prediction = predictionText(t, chapter, row.prediction, lang);
   if (prediction !== null) item.append(textNode(doc, 'p', null, 'end-row-prediction', prediction));
-  item.append(textNode(doc, 'p', null, 'end-row-discarded', t('end.discarded', { params: { count: row.discarded } })));
+  item.append(textNode(doc, 'p', null, 'end-row-line', t(`${row.id}.wonder`, { depth: 'explorer' })));
+  if (row.discarded > 0) {
+    item.append(textNode(doc, 'p', null, 'end-row-discarded', t('end.discarded', { params: { count: row.discarded } })));
+  }
   return item;
 }
 
@@ -46,6 +49,7 @@ function contentParts(doc, t, chapters, summary, lang) {
   const parts = [
     textNode(doc, 'h1', 'end-title', null, t('end.title', { params: { from: String(summary.from), to: String(summary.to) } })),
     stamp,
+    textNode(doc, 'p', 'end-closing', null, t('end.closing', { params: { from: String(summary.from), to: String(summary.to) } })),
     textNode(doc, 'p', 'end-recognition', null, t('end.recognition')),
   ];
   if (matched.total > 0) {
@@ -55,7 +59,6 @@ function contentParts(doc, t, chapters, summary, lang) {
     textNode(doc, 'p', 'end-pages', null, t('end.pages', { params: { count: pages.count, total: pages.total } })),
     textNode(doc, 'h2', 'end-summary', null, t('end.summary')),
     chaptersList(doc, t, chapters, summary.rows, lang),
-    textNode(doc, 'p', 'end-closing', null, t('end.closing')),
   );
   return parts;
 }
