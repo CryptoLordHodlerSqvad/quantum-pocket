@@ -196,7 +196,7 @@
       "source": "Dirac, Proc. R. Soc. A 126, 360-365 (1930)",
       "grade": "documented",
       "note": "received 6 December 1929, p. 363: «the holes … are the protons». The 1930 mistake",
-      "at": "read"
+      "step": "dirac"
     },
     {
       "id": "mass-1850",
@@ -217,7 +217,7 @@
       "source": "Anderson, Engineering & Science, 13-14 (1982)",
       "grade": "told",
       "note": "Anderson's 1980 recollection, a report prepared for the Fermilab meeting of historians of physics (E&S November 1982 pp. 13-14; volume and issue not verified): Millikan held they were downward-moving protons; the lead plate went in to tell the direction. Written as «Anderson recalls»",
-      "at": "bench"
+      "step": "plate"
     },
     {
       "id": "fifteen",
@@ -601,5 +601,107 @@
       "pages": "491-494",
       "year": 1933
     }
-  }
+  },
+  "steps": [
+    {
+      "id": "dirac",
+      "person": "Paul Dirac",
+      "year": 1930,
+      "act": "scene",
+      "source": "Dirac, Proc. R. Soc. A 126, 360-365 (1930)",
+      "grade": "documented",
+      "note": "received 6 December 1929, p. 363: the holes in the filled sea of negative-energy states are «the protons». In 1930 only two particles are known, electron and proton. A scene: an argument, no experiment"
+    },
+    {
+      "id": "downward",
+      "person": "Robert Millikan, Carl Anderson",
+      "year": 1931,
+      "act": "choose",
+      "law": "reading",
+      "vary": {
+        "param": "reading",
+        "scale": 1,
+        "values": [
+          1,
+          2
+        ]
+      },
+      "experiment": {
+        "fieldGauss": 15000,
+        "leadMm": 0,
+        "chamberDiameterCm": 14,
+        "chamberDepthCm": 1,
+        "hRhoBelowGaussCm": 210000,
+        "hRhoAboveGaussCm": 210000,
+        "crossing": {
+          "xCm": -0.5,
+          "tiltDeg": 12.5
+        },
+        "trackAboveCm": 6,
+        "run": {
+          "stepMs": 900,
+          "dropletSpacingCm": 0.15,
+          "dropletJitterCm": 0.02
+        },
+        "reading": 1
+      },
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933), p. 491; Anderson, Engineering & Science, 13-14 (1982)",
+      "grade": "told",
+      "note": "chamber and field from PR43 p. 491 (designed summer 1930); the 1931 tracks curve both ways, and particles were taken to come down (PR41, June 1932; Millikan's reading is Anderson's 1980 recollection, told). The track is a reconstruction with no plate and the rigidity of the lower half of fig. 1 (2.1e5 G cm); reading 1 is a negative particle going down, 2 a positive going up. The kind computes each reading's circle from charge sign and direction and compares it with the droplets: both fit, the field alone cannot give the sign",
+      "params": {
+        "gauss": 15000
+      }
+    },
+    {
+      "id": "plate",
+      "person": "Carl Anderson",
+      "year": 1932,
+      "act": "bet",
+      "law": "same",
+      "today": true,
+      "experiment": {
+        "fieldGauss": 15000,
+        "leadMm": 6,
+        "chamberDiameterCm": 14,
+        "chamberDepthCm": 1,
+        "electronEntersGaussCm": 210000,
+        "crossing": {
+          "xCm": -0.5,
+          "tiltDeg": 12.5
+        },
+        "trackAboveCm": 6,
+        "run": {
+          "stepMs": 900,
+          "dropletSpacingCm": 0.15,
+          "dropletJitterCm": 0.02
+        }
+      },
+      "source": "Anderson, Engineering & Science, 13-14 (1982); PDG, Atomic and nuclear properties of lead (2024)",
+      "grade": "told",
+      "note": "Anderson's 1980 recollection (told): the lead plate went in to tell the direction. The step sends an electron down into 6 mm of lead at Hrho 2.1e5 G cm (62.96 MeV/c); the lead-loss engine gives the mean exit energy with dE/dx = -a - E/X0, a = 1.122 MeV cm2/g x 11.35 g/cm3 (minimum ionization, PDG), X0 = 6.37 g/cm2 = 0.5612 cm (PDG, read 16/12/2026): 16.9 MeV, radius 3.76 cm against 14.0 above. The formula is today's (Bethe-Heitler 1934), the qualitative loss was known in 1932: hence the today layer",
+      "params": {
+        "millimetres": 6,
+        "megavolts": 63,
+        "before": 14,
+        "after": 4,
+        "lengthCm": 0.56,
+        "perCm": 12.7,
+        "leaves": 17
+      }
+    },
+    {
+      "id": "photo",
+      "person": "Carl Anderson",
+      "year": 1932,
+      "act": "bench",
+      "law": "positive",
+      "source": "Anderson, Phys. Rev. 43, 491-494 (1933), fig. 1 p. 492",
+      "grade": "documented",
+      "note": "photograph of 2 August 1932, Norman Bridge Laboratory: the chapter bench",
+      "params": {
+        "day": 2,
+        "millimetres": 6
+      }
+    }
+  ]
 }

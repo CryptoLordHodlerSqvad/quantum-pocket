@@ -1,9 +1,9 @@
 {
   "ch09.title": "Pasadena, 1932: la traccia che sale",
   "ch09.intro": {
-    "explorer": "Dal cielo piovono *raggi cosmici*. Anderson li fotografa in una *camera a nebbia* dentro un magnete: ogni particella lascia una scia di goccioline, e il magnete la piega. Una scia si piega nel verso sbagliato.",
-    "enthusiast": "A Pasadena Carl Anderson fotografa i *raggi cosmici* in una *camera a nebbia* verticale, dentro un campo di {gauss} gauss. Il campo curva le particelle cariche: le negative da una parte, le positive dall'altra. Le positive dovrebbero essere protoni. Ma alcune tracce positive sono troppo sottili e troppo lunghe per un *protone*.",
-    "researcher": "Pasadena, 1932. Anderson ha una *camera di Wilson* verticale in un campo di {gauss} gauss, progettata con Millikan nel 1930. Dal raggio della traccia ricava l'*impulso*, dal verso di curvatura il segno della carica. Ma solo se sa da che parte va la particella: i *raggi cosmici* scendono, e lui legge le tracce così. Le positive allora sono protoni. Alcune però ionizzano poco come un *elettrone* e attraversano la camera senza fermarsi."
+    "explorer": "Dal cielo piovono *raggi cosmici*. Anderson li fotografa in una *camera a nebbia* dentro un magnete: ogni particella lascia una scia di goccioline, e il magnete la piega.",
+    "enthusiast": "A Pasadena Carl Anderson fotografa i *raggi cosmici* in una *camera a nebbia* verticale, dentro un campo di {gauss} gauss. Il campo curva le particelle cariche: le negative da una parte, le positive dall'altra. Le positive dovrebbero essere protoni.",
+    "researcher": "Pasadena, 1932. Anderson ha una *camera di Wilson* verticale in un campo di {gauss} gauss, progettata con Millikan nel 1930. Dal raggio della traccia ricava l'*impulso*, dal verso di curvatura il segno della carica, ma solo se sa da che parte va la particella. I *raggi cosmici* scendono, e lui legge le tracce così."
   },
   "ch09.problem": "Questa traccia curva come un elettrone che scende. Lo è davvero?",
   "ch09.instrument.cosmic": "Raggi cosmici",
@@ -25,12 +25,12 @@
   "ch09.hypothesis.electron": {
     "explorer": "La lettura ovvia: i raggi cosmici vengono dall'alto, quindi la particella scende. Allora è un comune elettrone negativo.",
     "enthusiast": "Anderson stesso parte da qui: le particelle dei *raggi cosmici* scendono. Con quel verso di curvatura una particella che scende è negativa: un *elettrone*. Nella foto vorrebbe dire entrare sopra a {up} milioni di volt e uscire sotto a {down}.",
-    "researcher": "Nell'articolo di giugno 1932 Anderson assume che le particelle viaggino verso il basso. Con la curvatura osservata, una particella che scende è negativa: un *elettrone*. Il raggio nel campo dà l'*impulso*. Per la foto del {day} agosto vorrebbe dire entrare sopra la lastra a {up} milioni di volt e uscirne sotto a {down}: più energia dopo il piombo che prima."
+    "researcher": "Nell'articolo di giugno 1932 Anderson assume che le particelle viaggino verso il basso. Con la curvatura osservata, una particella che scende è negativa: un *elettrone*. Il raggio nel campo dà l'*impulso*. Per la foto del {day} agosto vorrebbe dire entrare sopra la lastra a {up} milioni di volt e uscirne sotto a {down}."
   },
   "ch09.hypothesis.positive": {
-    "explorer": "Un'altra lettura: la particella sale, e allora è positiva. Ma è molto più leggera di un *protone*, con una massa paragonabile a quella di un elettrone.",
-    "enthusiast": "Se la particella sale, la stessa curvatura vuol dire carica positiva. La traccia però è sottile e lunga come quella di un *elettrone*. Una particella positiva e leggera: nel 1932 non se ne conosce nessuna.",
-    "researcher": "Se il moto è verso l'alto, la stessa curvatura dà carica positiva. La ionizzazione è quella di un *elettrone*, e il percorso non finisce dentro la camera. Con l'*impulso* dato dal raggio e la perdita nel piombo, una massa paragonabile a quella dell'elettrone: una particella positiva leggera, che nessuno ha mai visto."
+    "explorer": "Un'altra lettura: la particella sale, quindi con questa curva è positiva, e non è un *protone*.",
+    "enthusiast": "Se la particella sale, la stessa curvatura vuol dire carica positiva. Una particella positiva che non è un *protone*: nel 1932 non se ne conosce nessuna.",
+    "researcher": "Se il moto è verso l'alto, la stessa curvatura dà carica positiva. Se la lunghezza del percorso esclude un *protone*, la particella è positiva e leggera: nel 1932 non se ne conosce nessuna."
   },
   "ch09.hypothesis.proton": {
     "explorer": "La sola particella conosciuta con una carica positiva elementare è il protone. Se la traccia è positiva, deve essere un protone.",
@@ -47,14 +47,14 @@
     "researcher": "Nella metà superiore il raggio di curvatura è di circa {radius} centimetri. Stima la lunghezza visibile della traccia sopra la lastra, in centimetri: un *protone* si fermerebbe, una particella leggera attraversa la camera."
   },
   "ch09.anecdote.diracProtons": {
-    "explorer": "Nel 1930 Dirac ha una teoria con dei buchi in un mare di elettroni. Pensa che i buchi siano protoni. Si sbaglia.",
-    "enthusiast": "Nel 1930 Dirac propone che il vuoto sia un mare di *elettroni* a energia negativa. Un buco nel mare si comporta come una carica positiva, e Dirac scrive che i buchi sono i protoni. L'anno dopo cambia idea.",
-    "researcher": "Dirac, articolo ricevuto nel dicembre 1929: gli stati a energia negativa sono tutti occupati, e un posto vuoto si comporta come una particella positiva. Dirac scrive che i buchi sono i protoni. Poi Weyl mostra che il buco dovrebbe pesare come l'*elettrone*. Nel 1931 Dirac cambierà idea."
+    "explorer": "Nel 1930 Dirac ha una teoria con dei buchi in un mare di elettroni. Un buco si comporterebbe come una carica positiva. L'unica particella positiva nota è il protone: pensa che i buchi siano protoni.",
+    "enthusiast": "Nel 1930 Dirac propone che il vuoto sia un mare di *elettroni* a energia negativa. Un buco nel mare si comporta come una carica positiva, e Dirac scrive che i buchi sono i protoni, le sole particelle positive note.",
+    "researcher": "Dirac, articolo ricevuto nel dicembre 1929: gli stati a energia negativa sono tutti occupati, e un posto vuoto si comporta come una particella di carica positiva. Si conoscono due sole particelle, l'*elettrone* e il *protone*: Dirac scrive che i buchi sono i protoni."
   },
   "ch09.anecdote.mass1850": {
     "explorer": "L'articolo di Anderson comincia così: l'elettrone positivo, la carica positiva elementare, si è sempre trovato con una massa {times} volte quella dell'elettrone. Cioè il protone.",
     "enthusiast": "La prima frase dell'articolo su Science dice da dove si parte: l'elettrone positivo, la carica positiva elementare, si è sempre trovato legato a una massa {times} volte quella dell'elettrone. Nel 1932 vuol dire il *protone*.",
-    "researcher": "Science, settembre 1932, prima frase: finora l'elettrone positivo, la carica positiva elementare, si è sempre trovato associato a una massa {times} volte quella dell'elettrone. È il *protone*. Anderson mette in testa la regola che la sua foto rompe."
+    "researcher": "Science, settembre 1932, prima frase: finora l'elettrone positivo, la carica positiva elementare, si è sempre trovato associato a una massa {times} volte quella dell'elettrone. È il *protone*. Anderson apre con la regola com'era."
   },
   "ch09.anecdote.millikanPlate": {
     "explorer": "Anderson ricorda: Millikan diceva che erano protoni che scendono. Per sapere da che parte andavano, misero una lastra di piombo in mezzo alla camera.",
@@ -127,7 +127,7 @@
     "researcher": "Prima il verso del moto dalla perdita nel piombo, poi il segno della carica dalla curvatura, poi la massa dalla lunghezza del percorso."
   },
   "ch09.ladder.idle": {
-    "explorer": "Scende o sale? Guarda dove la traccia curva di più.",
+    "explorer": "Scende o sale? Quale lettura metti alla prova?",
     "enthusiast": "Elettrone che scende, positivo che sale, o protone: quale ti aspetti?",
     "researcher": "Verso, carica, massa: quale ipotesi regge su tutte e tre?"
   },
@@ -139,9 +139,9 @@
   },
   "ch09.ladder.askBy": "Anderson, 1932",
   "ch09.depthSample": {
-    "explorer": "Una traccia sale e curva come una carica positiva.",
-    "enthusiast": "Dopo il piombo la traccia curva di più: la particella sale ed è positiva.",
-    "researcher": "Il verso del moto viene dalla lastra, il segno della carica dalla curvatura nel campo."
+    "explorer": "Una traccia curva nel magnete. Da che parte è andata la particella?",
+    "enthusiast": "Il campo piega la traccia; la lastra di piombo toglie energia alla particella.",
+    "researcher": "Il verso del moto, il segno della carica, la massa: tre domande per una foto."
   },
   "ch09.then.electron": "Nel giugno 1932 Anderson leggeva le tracce come particelle che scendono.",
   "ch09.then.positive": "Nel settembre 1932 Anderson vedeva una particella positiva leggera salire.",
@@ -225,5 +225,66 @@
   "ch09.card.symbol.radius": "raggio della traccia curva",
   "ch09.card.symbol.momentum": "quantità di moto della particella",
   "ch09.card.symbol.charge": "carica della particella",
-  "ch09.card.symbol.field": "campo magnetico attraverso la camera"
+  "ch09.card.symbol.field": "campo magnetico attraverso la camera",
+  "ch09.step.count": "Passo {n} di {total}",
+  "ch09.step.today": "Come lo vediamo oggi",
+  "ch09.step.curve.reading": "Il cerchio della lettura che provi",
+  "ch09.step.curve.same": "La stessa curva dai due lati",
+  "ch09.step.bet.yes": "Sì, uguale",
+  "ch09.step.bet.no": "No, cambia",
+  "ch09.step.bet.unknown": "Non lo so",
+  "ch09.step.bet.right": "Te lo aspettavi.",
+  "ch09.step.bet.wrong": "Ti aspettavi il contrario.",
+  "ch09.step.bet.watched": "Hai scelto di guardare e basta.",
+  "ch09.step.dirac.place": "Cambridge, 1930",
+  "ch09.step.dirac.task": {
+    "explorer": "Dirac ha un'equazione per l'*elettrone*. Ammette anche elettroni con energia negativa, che nessuno ha mai visto. Che cosa possono voler dire?",
+    "enthusiast": "L'equazione di Dirac per l'*elettrone* ha anche stati a energia negativa. Un elettrone potrebbe caderci dentro, e nessuno lo vede succedere. Dirac cerca una via d'uscita.",
+    "researcher": "L'equazione relativistica di Dirac per l'*elettrone* ha soluzioni a energia negativa, e un elettrone dovrebbe caderci emettendo radiazione. Non si osserva nulla del genere. Dirac cerca una lettura di quegli stati."
+  },
+  "ch09.step.dirac.argument": {
+    "explorer": "Dirac immagina ogni posto a energia negativa già pieno, un mare. Un posto vuoto, un buco, sembrerebbe una particella positiva. Si conoscono due particelle: dice che i buchi sono protoni.",
+    "enthusiast": "Dirac riempie tutti gli stati a energia negativa: un mare che nessuno può vedere. Un elettrone mancante, un buco, si comporta come una particella di carica positiva. Nel 1930 l'unica particella positiva nota è il *protone*: i buchi sono protoni, scrive.",
+    "researcher": "Ogni stato a energia negativa è occupato, e il principio di Pauli ferma la caduta. Uno stato vuoto, un buco, si muove come una particella di carica positiva. Con elettrone e *protone* uniche particelle note, Dirac identifica i buchi con i protoni, lasciando aperta la differenza di massa."
+  },
+  "ch09.step.downward.place": "Pasadena, 1931",
+  "ch09.step.downward.task": {
+    "explorer": "Millikan e Anderson fotografano i *raggi cosmici* in una *camera a nebbia* dentro un magnete. Il magnete piega le particelle negative da una parte e le positive dall'altra. Ecco una traccia. Tutti dicono: le particelle vengono dal cielo.",
+    "enthusiast": "In una *camera a nebbia* dentro un campo di {gauss} gauss, una particella carica lascia una traccia curva: le negative piegano da una parte, le positive dall'altra, a parità di verso del moto. Millikan sostiene che le particelle scendono. Metti alla prova le letture su questa traccia.",
+    "researcher": "Camera verticale, {gauss} gauss. Il verso di curvatura fissa il prodotto tra segno della carica e verso del moto, non ciascuno da solo. Millikan legge ogni traccia come discendente. Metti alla prova le letture di questa traccia sul suo cerchio."
+  },
+  "ch09.step.downward.ask": "Quale lettura metti alla prova?",
+  "ch09.step.downward.option.1": "Negativa, che scende",
+  "ch09.step.downward.option.2": "Positiva, che sale",
+  "ch09.step.downward.holds": {
+    "explorer": "Questa lettura combacia con la traccia. La curva da sola non dice da che parte è andata la particella.",
+    "enthusiast": "Questa lettura disegna lo stesso cerchio della traccia. Con la sola curva, il segno dipende dal verso, e la foto non lo mostra.",
+    "researcher": "Il cerchio di questa lettura passa sulle goccioline. La curvatura dà carica per verso: senza il verso del moto il segno resta aperto."
+  },
+  "ch09.step.downward.fails": "Questa lettura non combacia con la traccia.",
+  "ch09.step.plate.place": "Pasadena, 1932",
+  "ch09.step.plate.task": {
+    "explorer": "Anderson ricorda: Millikan dice che le tracce positive sono protoni che scendono. Per sapere da che parte vanno le particelle, una lastra di piombo attraversa la camera. Un elettrone scende e la attraversa.",
+    "enthusiast": "Anderson ricorda l'idea di Millikan: protoni che scendono. Per trovare il verso, Anderson mette una lastra di piombo di {millimetres} mm in mezzo alla camera. Guarda un elettrone che la attraversa scendendo: la curva sarà uguale dai due lati?",
+    "researcher": "Anderson ricorda che Millikan leggeva le positive come protoni che scendono. Una lastra di piombo di {millimetres} mm attraverso la camera dà un riferimento. Un elettrone da {megavolts} milioni di volt entra dall'alto: confronta il raggio prima e dopo il piombo."
+  },
+  "ch09.step.plate.ask": "La traccia ha la stessa curva dopo il piombo?",
+  "ch09.step.plate.holds": "La curva resta uguale dai due lati.",
+  "ch09.step.plate.fails": {
+    "explorer": "Dopo il piombo la traccia curva di più: l'elettrone ha perso energia nel piombo. Il piombo toglie soltanto energia, quindi il lato più stretto è quello da cui una particella esce.",
+    "enthusiast": "Sotto la lastra il cerchio è molto più piccolo: l'elettrone ha lasciato parte dell'energia nel piombo. Nel piombo una particella non guadagna mai energia, quindi il lato con la curva più stretta è l'uscita: ora una foto mostra il verso.",
+    "researcher": "Il raggio scende da circa {before} a meno di {after} centimetri: il piombo ha preso gran parte dell'energia. Dato che la perdita ha un solo segno, il lato con il raggio minore è l'uscita, e la lastra fissa il verso del moto."
+  },
+  "ch09.step.plate.today": {
+    "explorer": "Oggi sappiamo che un elettrone veloce nel piombo perde energia soprattutto emettendo luce, circa tre quarti in {millimetres} mm. La perdita varia molto da un elettrone all'altro.",
+    "enthusiast": "Oggi: un elettrone così veloce perde energia nel piombo soprattutto irraggiando *fotoni*, più un poco per ionizzazione. Il motore usa la perdita media; un singolo elettrone può perderne molta di più o di meno.",
+    "researcher": "Oggi: la perdita media ha due parti. L'irraggiamento toglie una frazione fissa dell'energia per ogni lunghezza di radiazione, {lengthCm} cm di piombo (Bethe e Heitler); la ionizzazione toglie circa {perCm} MeV per cm. Da {megavolts} MeV, {millimetres} mm lasciano in media circa {leaves} MeV; le fluttuazioni sono grandi."
+  },
+  "ch09.step.photo.place": "Pasadena, {day} agosto 1932",
+  "ch09.step.photo.task": {
+    "explorer": "Il {day} agosto 1932 una traccia attraversa la lastra di piombo. Misura la curva sotto, la curva sopra, e quanto va lontano la traccia. Poi scegli la lettura che regge.",
+    "enthusiast": "Foto del {day} agosto 1932: una traccia attraversa la lastra di {millimetres} mm. Misura i due raggi e la lunghezza sopra la lastra, e metti alla prova le tre letture: elettrone che scende, positiva leggera che sale, protone.",
+    "researcher": "{day} agosto 1932: una sola traccia attraversa il piombo. Raggio sotto, raggio sopra, lunghezza visibile sopra la lastra: tre misure per verso, carica e massa. Metti alla prova le letture."
+  },
+  "ch09.step.photo.go": "Al banco"
 }

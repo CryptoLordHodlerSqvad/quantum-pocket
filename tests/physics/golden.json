@@ -1865,5 +1865,45 @@
       },
       "source": "MODEL, not an exact result: the circuit of tests/helpers/random-circuit.js (2n single-qubit gates and the CZ pairs per layer: 30 layers on 8 qubits are 480 + 105 = 585 gates), each gate followed with probability e by a uniform non-identity Pauli on its qubits; the normalised linear XEB (mean of N·p_ideal(x) − 1 on noisy samples, divided by its ideal value N Σ p² − 1) is modelled as the product of gate fidelities (1 − e)^G (Boixo et al. 2018; Arute et al. 2019, eq. 3). The tolerance is the model's error, measured at about 5% to 18% for F between 0.3 and 0.6, not a statistical one"
     }
+  },
+  "lead_loss": {
+    "constants": {
+      "cases": [
+        {
+          "density": 11.35,
+          "radiation_length": 6.37,
+          "min_ionization": 1.122
+        }
+      ],
+      "unit": "g/cm^3, g/cm^2, MeV cm^2/g",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "PDG Atomic and nuclear properties, lead (2024): density 11.35, X0 6.37 g/cm^2 (0.5612 cm), minimum ionization 1.122 MeV cm^2/g"
+    },
+    "electron_exit": {
+      "cases": [
+        {
+          "energy": 62.958489960901794,
+          "thickness": 0.6,
+          "value": 16.921971085818313
+        },
+        {
+          "energy": 100,
+          "thickness": 0.6,
+          "value": 29.639298073889506
+        },
+        {
+          "energy": 10,
+          "thickness": 0.6,
+          "value": 0.51099895069
+        }
+      ],
+      "unit": "MeV (total energy)",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "mean continuous loss dE/dx = -a - E/X0, a = 1.122 x 11.35 MeV/cm, X0 = 6.37/11.35 cm: E(t) = (E0 + a X0) exp(-t/X0) - a X0, floored at the electron rest energy 0.51099895069 MeV (CODATA 2022) when the electron stops; E0 for Anderson's Hrho 2.1e5 G cm: hypot(62.95641618, 0.511)"
+    }
   }
 }
