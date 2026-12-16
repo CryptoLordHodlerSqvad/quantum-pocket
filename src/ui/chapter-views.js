@@ -50,12 +50,15 @@ export function restoredPrediction(chapter, saved) {
   return axis ? clampToAxis(axis, saved) : null;
 }
 
-export function ghostOf(chapter, prediction) {
+export function ghostOf(chapter, prediction, earlier = false) {
   if (typeof prediction === 'number' && chapter.prediction.axis) {
-    return { mark: { temperature: chapter.prediction.axis.temperature, value: prediction } };
+    const ghost = { mark: { temperature: chapter.prediction.axis.temperature, value: prediction } };
+    return earlier ? { ...ghost, earlier: true } : ghost;
   }
   const choice = chapter.prediction.choices.find((c) => c.id === prediction);
-  return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
+  const hypothesis = chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
+  if (!earlier || !hypothesis) return hypothesis;
+  return { ...hypothesis, earlier: true };
 }
 
 function choiceButton(context, choice) {
