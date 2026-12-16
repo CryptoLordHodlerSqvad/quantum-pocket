@@ -82,12 +82,18 @@ export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, 
   const timeline = createTimeline({ doc, t, chapters, onOpen: openChapter });
   const journey = button(doc, t('action.journey'), () => openEnd());
   journey.id = 'journey-entry';
+  const what = element(doc, 'p', 'home-what');
+  what.textContent = t('home.what');
   const order = element(doc, 'p', 'home-order', 'home-order');
   order.textContent = t('home.order');
+  const story = element(doc, 'p', 'home-story');
+  story.textContent = t('home.story');
   menu.append(
     createHeader({ doc, t, lang, chooseLang }),
     journey,
+    what,
     order,
+    story,
     timeline.element,
     createLabs({ doc, t, hasLab, openQubit, openLab }),
   );
@@ -99,6 +105,7 @@ export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, 
     journey.hidden = !isJourneyEarned(progress, playable.map((entry) => entry.id));
     const guided = depth() === 'explorer';
     order.hidden = !guided || playable.length < 2;
+    story.hidden = guided || playable.length < 2;
     timeline.update(progress.snapshot, id, others, guided);
     const action = mainActionOf({ t, playable, snapshot: progress.snapshot, id, others });
     if (action) shell.setMainAction(action.label, () => openChapter(action.id));
