@@ -19,7 +19,7 @@
   "ch06.hint.sodium": {
     "explorer": "The shift is always tiny. On the yellow light of sodium it would never show. You need X-rays, with a minute wavelength.",
     "enthusiast": "Compton's shift always has the same size, whatever the light. On visible light it is one part in hundreds of thousands: invisible. On *X-rays*, with *wavelengths* thousands of times shorter, it becomes a few per cent.",
-    "researcher": "The shift depends only on the angle, not on the starting *wavelength*. Compton notes that it goes from a few per cent for ordinary *X-rays* to more than double for *gamma rays*. On the yellow sodium line it would be a few millionths, comparable to the width of the line itself; and a calcite *crystal* does not Bragg-reflect visible light."
+    "researcher": "The shift depends only on the angle, not on the starting *wavelength*. Compton notes that it goes from a few per cent for ordinary *X-rays* to more than double for *gamma rays*. On the yellow sodium line it would be a few millionths, comparable to the width of the line in a hot sodium lamp; and a calcite *crystal* does not Bragg-reflect visible light."
   },
   "ch06.hint.prism": {
     "explorer": "Glass does not bend X-rays: they go almost straight through. To separate them by wavelength you need a crystal.",

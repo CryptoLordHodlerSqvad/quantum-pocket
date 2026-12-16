@@ -395,7 +395,7 @@
       "text": "u(λ, T) = 8πkT/λ⁴",
       "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Nature 72, 101-102 (1905); Jeans, Phil. Mag. 10, 91-98 (1905)",
       "grade": "documented",
-      "note": "Rayleigh's coefficient corrected by Jeans in Nature 72, 101-102 (to verify on the original); today's notation, per unit wavelength"
+      "note": "Rayleigh's redundant factor 8 removed by Jeans, Phil. Mag. (July 1905), as Rayleigh acknowledges in Nature 72, 243 (1905), read on #62; today's notation, per unit wavelength"
     }
   ],
   "schematic": {

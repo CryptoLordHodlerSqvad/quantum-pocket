@@ -19,7 +19,7 @@
   "ch06.hint.sodium": {
     "explorer": "Lo spostamento è sempre piccolissimo. Sulla luce gialla del sodio non si vedrebbe mai. Servono raggi X, con una lunghezza d'onda minuscola.",
     "enthusiast": "Lo spostamento di Compton ha sempre la stessa grandezza, qualunque sia la luce. Sulla luce visibile è una parte su centinaia di migliaia: invisibile. Sui *raggi X*, che hanno *lunghezze d'onda* migliaia di volte più corte, diventa qualche per cento.",
-    "researcher": "Lo spostamento dipende solo dall'angolo, non dalla *lunghezza d'onda* di partenza. Compton nota che va da qualche per cento per i *raggi X* comuni a oltre il doppio per i *raggi gamma*. Sulla riga gialla del sodio sarebbe di pochi milionesimi, paragonabili alla larghezza della riga stessa; e un *cristallo* di calcite non riflette alla Bragg la luce visibile."
+    "researcher": "Lo spostamento dipende solo dall'angolo, non dalla *lunghezza d'onda* di partenza. Compton nota che va da qualche per cento per i *raggi X* comuni a oltre il doppio per i *raggi gamma*. Sulla riga gialla del sodio sarebbe di pochi milionesimi, paragonabili alla larghezza della riga in una lampada al sodio calda; e un *cristallo* di calcite non riflette alla Bragg la luce visibile."
   },
   "ch06.hint.prism": {
     "explorer": "Il vetro non piega i raggi X: passano quasi dritti. Per separarli per lunghezza d'onda serve un cristallo.",
