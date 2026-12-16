@@ -1,9 +1,9 @@
 {
   "ch08.title": "Zurigo e Gottinga, 1926: dove sta l'elettrone?",
   "ch08.intro": {
-    "explorer": "Nel 1926 Schrödinger trova un'equazione per l'elettrone dell'atomo: le energie di Bohr escono da sole, senza regole aggiunte. Ma che cosa descrive la sua funzione? Lui pensa a una carica spalmata, Born a una *probabilità*.",
-    "enthusiast": "A gennaio del 1926 Schrödinger, a Zurigo, manda agli Annalen un'equazione d'onda per l'atomo di idrogeno. Le energie di Bohr escono come escono i *nodi* di una corda che vibra, senza regole sui numeri interi. Resta la domanda: che cos'è la *funzione d'onda*? A giugno Schrödinger la legge come una carica elettrica spalmata; quattro giorni dopo Born, a Gottinga, la lega a una *probabilità*.",
-    "researcher": "A fine gennaio 1926 gli Annalen der Physik ricevono da Zurigo il primo articolo di Schrödinger, Quantisierung als Eigenwertproblem. Un'equazione d'onda stazionaria per l'atomo di idrogeno, ricavata da un problema variazionale, dà gli *autovalori* di Bohr: gli interi nascono come il numero dei *nodi* di una corda. In questa parte la funzione è reale e non ha ancora un significato fisico preciso. A giugno, nella quarta parte, Schrödinger la legge come densità di carica elettrica. Quattro giorni dopo Born, a Gottinga, in una nota sugli urti, le dà un significato di *probabilità*. Sono due letture diverse della stessa funzione."
+    "explorer": "Nel 1926 Schrödinger trova un'equazione per l'elettrone dell'atomo: le energie di Bohr escono da sole, senza regole aggiunte. Ma che cosa descrive la sua onda? Fai da assistente a lui, e poi a chi dubita di lui.",
+    "enthusiast": "A gennaio del 1926 Schrödinger, a Zurigo, manda agli Annalen un'equazione d'onda per l'atomo di idrogeno. Le energie di Bohr escono come escono i *nodi* di una corda che vibra, senza regole sui numeri interi. Resta la domanda: che cos'è l'onda? A giugno Schrödinger la legge come una carica elettrica spalmata. Non tutti sono convinti.",
+    "researcher": "A fine gennaio 1926 gli Annalen der Physik ricevono da Zurigo il primo articolo di Schrödinger, Quantisierung als Eigenwertproblem. Un'equazione d'onda stazionaria per l'atomo di idrogeno, ricavata da un problema variazionale, dà gli *autovalori* di Bohr: gli interi nascono come il numero dei *nodi* di una corda. In questa parte la funzione è reale e non ha ancora un significato fisico preciso. A giugno, nella quarta parte, Schrödinger la legge come densità di carica elettrica. Nel giro di pochi giorni altri la leggono in modo diverso."
   },
   "ch08.problem": "Se misuri dove sta l'elettrone, che cosa trovi?",
   "ch08.known.ch04": {
@@ -21,9 +21,9 @@
   "ch08.instrument.positionDetector": "Rivelatore di posizione, un punto per atomo",
   "ch08.instrument.trackingCamera": "Cinepresa che segue l'elettrone",
   "ch08.hint.oneAtom": {
-    "explorer": "Dopo la prima misura l'atomo non è più come prima. Per vedere come è fatto lo stato serve un atomo nuovo per ogni punto, preparato sempre allo stesso modo.",
-    "enthusiast": "Una misura di posizione cambia lo stato dell'atomo: misurarlo di nuovo non dice più com'era lo stato di partenza. Ogni punto deve venire da un atomo diverso, preparato nello stesso stato degli altri.",
-    "researcher": "Dopo una misura di posizione l'atomo non è più nello stato di partenza. Per campionare la distribuzione di quello stato servono tante copie preparate allo stesso modo: un punto per copia, mai due misure sullo stesso atomo."
+    "explorer": "Ogni misura va fatta sullo stato che vuoi conoscere, appena preparato. Prepara tanti atomi allo stesso modo e misura ciascuno una volta sola.",
+    "enthusiast": "Vuoi sapere com'è fatto uno stato preparato, quindi ogni misura deve partire da quello stato. Prepara tanti atomi nello stesso stato e misura ciascuno una volta sola.",
+    "researcher": "Per campionare la distribuzione di uno stato, ogni misura deve agire su una copia preparata in quello stato: tante copie preparate allo stesso modo, una misura di posizione per copia."
   },
   "ch08.hint.trackingCamera": {
     "explorer": "Non c'è un percorso da filmare. Ogni misura dà un punto solo, e il punto dopo viene da un altro atomo.",
@@ -31,19 +31,19 @@
     "researcher": "Uno *stato stazionario* non ha una traiettoria: la sua densità non cambia nel tempo. Una misura di posizione restituisce un punto. La figura nasce dall'accumulo di esiti su atomi diversi, e unire i punti in un percorso sarebbe inventare un moto che la teoria non contiene."
   },
   "ch08.hypothesis.ring": {
-    "explorer": "Bohr, 1913: l'elettrone gira su un cerchio di raggio fisso. Ogni misura lo trova alla stessa distanza dal nucleo.",
-    "enthusiast": "Nel modello di Bohr del 1913 l'*elettrone* dello stato più basso sta su un'*orbita* circolare di raggio fissato. Se misuri la sua distanza dal *nucleo*, la trovi sempre uguale: nessuna misura cade più lontano o più vicino.",
+    "explorer": "Bohr, 1913: l'elettrone gira su un cerchio di raggio fisso. Se è così, ogni misura lo troverebbe alla stessa distanza dal nucleo.",
+    "enthusiast": "Nel modello di Bohr del 1913 l'*elettrone* dello stato più basso sta su un'*orbita* circolare di raggio fissato. Se è così, misurare la sua distanza dal *nucleo* darebbe sempre lo stesso valore: nessuna più lontano, nessuna più vicino.",
     "researcher": "Nel 1913 Bohr fissa per lo stato più basso un'*orbita* circolare il cui raggio viene dalla carica e dalla massa dell'*elettrone* e dalla *costante di Planck*. Sommerfeld aggiunge le ellissi, ma per lo stato più basso resta il cerchio. Ogni misura di distanza darebbe lo stesso valore."
   },
   "ch08.hypothesis.charge": {
-    "explorer": "Schrödinger, 1926: l'elettrone è una carica spalmata intorno al nucleo, come una nebbia ferma. Non ci sono punti: c'è più carica in certi posti e meno in altri.",
+    "explorer": "Schrödinger, 1926: l'elettrone è una carica spalmata intorno al nucleo, come una nebbia ferma. Se è così, non ci sarebbero punti: più carica in certi posti e meno in altri.",
     "enthusiast": "Per Schrödinger, nel giugno 1926, la sua funzione descrive una carica elettrica spalmata nello spazio. In uno *stato stazionario* la carica sta ferma, e così si capisce perché l'atomo non irraggia. Una misura troverebbe un pezzo di carica in ogni regione, non un *elettrone* intero in un punto.",
-    "researcher": "Nella quarta parte, ricevuta nel giugno 1926, Schrödinger calcola la densità di elettricità dal prodotto della funzione per la sua coniugata e la considera reale, elettrodinamicamente attiva. Con un solo autostato la distribuzione è statica: lo stato fondamentale non irraggia, una soluzione che lui chiama sorprendentemente semplice. Non ci sono punti: la frazione oltre un raggio è una frazione di carica."
+    "researcher": "Nella quarta parte, ricevuta nel giugno 1926, Schrödinger calcola la densità di elettricità dal prodotto della funzione per la sua coniugata e la considera reale, elettrodinamicamente attiva. Con un solo autostato la distribuzione è statica: lo stato fondamentale non irraggia. Per un elettrone la densità vive nello spazio ordinario; per più elettroni, nello spazio delle configurazioni. Non ci sarebbero punti: la frazione oltre un raggio sarebbe una frazione di carica."
   },
   "ch08.hypothesis.dots": {
-    "explorer": "Born per gli urti, Pauli per le posizioni, 1926: la funzione dice quanto è probabile trovare l'elettrone in un posto. Ogni misura lo trova intero, in un punto solo, e i punti si accumulano.",
-    "enthusiast": "Born, nel 1926, lega la *funzione d'onda* a una *probabilità*: lo fa per gli urti, e il quadrato compare in una nota. Pauli, in ottobre, lo dice per le posizioni. Ogni misura trova l'*elettrone* intero in un punto; dove la funzione è grande i punti sono fitti, dove è piccola sono radi.",
-    "researcher": "Born, nella nota del giugno 1926 sugli urti, scrive che la funzione dell'onda diffusa determina la *probabilità* di una direzione; in una nota aggiunta in bozza precisa che conta il suo quadrato. Pauli, in ottobre, estende la regola alle coordinate: il modulo quadro della funzione, per l'elemento di volume, è la probabilità di trovare il sistema lì. Ogni misura dà un *elettrone* intero in un punto; la media su tante misure coincide con la frazione di carica di Schrödinger."
+    "explorer": "Born per gli urti, Pauli per le posizioni, 1926: l'onda dice quanto è probabile trovare l'elettrone in un posto. Se è così, ogni misura lo troverebbe intero, in un punto solo.",
+    "enthusiast": "Born, nel 1926, lega l'onda a una *probabilità*: lo fa per gli urti, e il quadrato compare in una nota. Pauli, in ottobre, lo dice per le posizioni. Se è così, ogni misura troverebbe l'*elettrone* intero in un punto, più spesso dove la funzione è grande.",
+    "researcher": "Born, nella nota del giugno 1926 sugli urti, scrive che la funzione dell'onda diffusa determina la *probabilità* di una direzione; in una nota aggiunta in bozza precisa che conta il suo quadrato. Pauli, in ottobre, estende la regola alle coordinate: il modulo quadro della funzione, per l'elemento di volume, è la probabilità di trovare il sistema lì. Ogni misura darebbe un *elettrone* intero in un punto."
   },
   "ch08.choice.ring": "Tutte sul cerchio",
   "ch08.choice.smear": "Una nebbia senza punti",
@@ -130,14 +130,14 @@
     "researcher": "Nel saggio del 1935 sulla situazione della *meccanica quantistica* Schrödinger ammette che la nuvola di elettricità intorno al *nucleo* è un'immagine comoda, ma solleva seri dubbi quando l'indeterminazione arriva a cose visibili. Poi costruisce, parole sue, un caso del tutto burlesco: il gatto in una camera d'acciaio, vivo e morto spalmati in parti uguali nella funzione. È una critica a prendere quel modello come realtà. Poche pagine dopo chiama Verschränkung il legame fra le previsioni su due corpi: lo ritroveremo come entanglement."
   },
   "ch08.ladder.point": {
-    "explorer": "Guarda come cadono i punti: tutti alla stessa distanza, oppure sparsi? Cerca il disegno con la stessa forma.",
-    "enthusiast": "Un'*orbita* mette ogni punto alla stessa distanza; una carica spalmata non darebbe punti; una *probabilità* dà punti sparsi. Confronta i punti con ogni disegno.",
-    "researcher": "Una previsione dà un raggio solo, una dà una densità continua senza esiti puntuali, una dà esiti puntuali distribuiti secondo una densità. Confronta l'istogramma delle distanze con ciascuna."
+    "explorer": "Guarda dove cadono i punti, poi leggi che cosa dice ogni carta che darebbe una misura.",
+    "enthusiast": "Confronta le distanze misurate con quello che prevede ogni carta: un'*orbita*, una carica spalmata o la lettura di Born.",
+    "researcher": "Confronta l'istogramma delle distanze con ogni previsione: un raggio solo, una densità continua senza esiti puntuali, o esiti puntuali distribuiti secondo una densità."
   },
   "ch08.ladder.idle": {
-    "explorer": "Guarda i disegni sotto le carte: tutte alla stessa distanza, una nebbia liscia o tanti punti?",
-    "enthusiast": "Una distanza sola, una nebbia senza punti o punti sparsi: quale ti aspetti?",
-    "researcher": "Raggio fisso, carica continua o esiti puntuali: quale ti aspetti?"
+    "explorer": "Ogni carta prevede dove cadono le misure. Quale ti aspetti?",
+    "enthusiast": "Ogni carta fa la sua previsione per le distanze. Quale ti aspetti?",
+    "researcher": "Ogni carta prevede una diversa distribuzione degli esiti. Quale ti aspetti?"
   },
   "ch08.ladder.askName": "Pauli",
   "ch08.ladder.ask": {
@@ -147,9 +147,9 @@
   },
   "ch08.ladder.askBy": "Pauli, 1926",
   "ch08.depthSample": {
-    "explorer": "L'elettrone non gira su un'orbita: ogni misura lo trova in un punto diverso.",
-    "enthusiast": "I punti delle misure si accumulano in una nuvola, fitta vicino al nucleo.",
-    "researcher": "La densità di probabilità della posizione è il quadrato della funzione d'onda."
+    "explorer": "Schrödinger ha un'equazione per l'elettrone. Che cosa descrive la sua onda?",
+    "enthusiast": "I livelli di Schrödinger sono quelli di Bohr; che cosa sia la sua onda resta aperto, e Lorentz ha dei dubbi.",
+    "researcher": "ψψ̄ è una densità di carica, e in quale spazio? Le lettere del giugno 1926 ne discutono."
   },
   "ch08.then.ring": "Nel 1913 Bohr metteva l'elettrone su un cerchio fisso.",
   "ch08.then.charge": "Nel 1926 Schrödinger vedeva una carica elettrica spalmata e ferma.",
@@ -224,5 +224,108 @@
   "ch08.card.symbol.energy": "energia dello stato",
   "ch08.card.symbol.charge": "carica dell'elettrone",
   "ch08.card.symbol.distance": "distanza dal nucleo",
-  "ch08.formula.schrodinger": "delta psi, più due m su K al quadrato, per E più e al quadrato su r, per psi, uguale zero"
+  "ch08.formula.schrodinger": "delta psi, più due m su K al quadrato, per E più e al quadrato su r, per psi, uguale zero",
+  "ch08.step.count": "Passo {n} di {total}",
+  "ch08.step.today": "Come lo vediamo oggi",
+  "ch08.step.bet.yes": "Sì",
+  "ch08.step.bet.no": "No",
+  "ch08.step.bet.unknown": "Non lo so",
+  "ch08.step.bet.right": "Te lo aspettavi.",
+  "ch08.step.bet.wrong": "Ti aspettavi il contrario.",
+  "ch08.step.bet.watched": "Hai scelto di guardare e basta.",
+  "ch08.step.curve.schrodinger": "Riga dei livelli di Schrödinger",
+  "ch08.step.curve.compact": "Il grumo com'era all'inizio",
+  "ch08.step.axis.plateX": "Lunghezza d'onda in nm",
+  "ch08.step.axis.plateY": "Luce sulla lastra",
+  "ch08.step.axis.packetX": "Angolo lungo il cerchio in gradi",
+  "ch08.step.axis.packetY": "Quanta onda c'è",
+  "ch08.step.bohr.place": "Copenaghen, 1913",
+  "ch08.step.bohr.task": {
+    "explorer": "L'idrogeno caldo dà luce di pochi colori netti, le sue *righe*. Bohr mette l'elettrone su cerchi di misura fissa, uno per ogni energia, e la luce esce solo in un salto fra due. L'hai giocato nel capitolo {chapter}.",
+    "enthusiast": "L'idrogeno scaldato brilla in poche *righe* nette. Il modello di Bohr del 1913 mette l'*elettrone* su orbite circolari, ognuna con la sua energia; la luce esce solo in un salto dall'una all'altra, con il colore fissato dalla differenza.",
+    "researcher": "Bohr, Philosophical Magazine 1913: orbite circolari stazionarie, momento angolare multiplo intero della costante di Planck divisa per due pi greco, emissione solo nelle transizioni. Il capitolo {chapter} lo ha messo alla prova sulle *righe* di Balmer."
+  },
+  "ch08.step.bohr.argument": {
+    "explorer": "I cerchi funzionano: dalla carica e dalla massa dell'elettrone i colori dell'idrogeno tornano giusti. Quindi l'elettrone sta su un cerchio di misura fissa, per quanto si può dire.",
+    "enthusiast": "Dalla carica e dalla massa dell'elettrone e dalla costante di Planck, Bohr ottiene le righe di Balmer e la costante di Rydberg senza numeri liberi. Nello stato più basso l'elettrone sta su un cerchio a circa {radius} picometri dal nucleo.",
+    "researcher": "La costante di Rydberg segue da e, m e h, senza parametri da aggiustare. Sommerfeld aggiunge le ellissi, ma per lo stato più basso l'orbita resta un cerchio di raggio di circa {radius} pm. Perché l'elettrone non irraggi lì sopra, il modello non lo dice."
+  },
+  "ch08.step.levels.place": "Zurigo, gennaio 1926",
+  "ch08.step.levels.task": {
+    "explorer": "Schrödinger scrive un'equazione per un'onda intorno al nucleo. Solo alcune energie danno un'onda che torna, come le note di una corda: nessuna regola sui numeri interi è aggiunta. La lastra mostrerà la luce rossa dell'idrogeno.",
+    "enthusiast": "Schrödinger, seguendo le onde dell'elettrone di de Broglie, scrive un'equazione d'onda per l'idrogeno. Solo certe energie danno un'onda accettabile: i suoi *autovalori*. Nessuna regola sui numeri interi è messa a mano. La lastra mostrerà la *riga* rossa dell'idrogeno, vicino a {wavelength} *nanometri*.",
+    "researcher": "Quantisierung als Eigenwertproblem, ricevuto il {day} gennaio 1926: un'equazione d'onda stazionaria da un problema variazionale; soluzioni finite e a un solo valore esistono solo per certe energie negative. La lastra mostrerà i fotoni della *riga* rossa di Balmer dell'idrogeno (lunghezza d'onda nel vuoto)."
+  },
+  "ch08.step.levels.ask": "La luce cadrà sulla riga dei livelli di Schrödinger?",
+  "ch08.step.levels.holds": {
+    "explorer": "La luce cade sulla riga. Le energie di Schrödinger sono quelle di Bohr, e nessuno ha dovuto imporle. Ma che cos'è la sua onda? Lui ancora non lo dice.",
+    "enthusiast": "La luce cade sulla riga: le energie permesse dell'equazione sono quelle di Bohr, e i numeri interi escono come i *nodi* di una corda che vibra. Che cosa sia l'onda, l'articolo di gennaio lo lascia aperto.",
+    "researcher": "La luce cade sulla riga: gli autovalori riproducono i termini di Bohr, con gli interi che nascono come numeri di *nodi*. In questa prima parte ψ è reale e non ha un significato fisico dichiarato."
+  },
+  "ch08.step.levels.fails": "La luce cade accanto alla riga dei livelli di Schrödinger.",
+  "ch08.step.oscillator.place": "Zurigo, giugno 1926",
+  "ch08.step.oscillator.task": {
+    "explorer": "Schrödinger spera che l'elettrone sia un piccolo grumo della sua onda che gira. Lo prova sul caso più semplice, una carica tenuta da molle. La linea mostra il grumo all'inizio; i punti mostreranno l'onda dopo {turns} giri, calcolata.",
+    "enthusiast": "Schrödinger legge la sua onda come carica sparsa nello spazio, e spera che un elettrone in moto sia un grumo compatto di onde, un pacchetto d'onde. Prova una carica tenuta da molle, qui in giro su un cerchio. La linea è il grumo all'inizio; i punti, l'onda dopo {turns} giri, calcolata con la sua equazione.",
+    "researcher": "Schrödinger (Naturwissenschaften, 1926) costruisce un gruppo d'onde con stati dell'oscillatore di numero quantico alto. Qui: stati circolari dell'oscillatore in due dimensioni, livelli da {low} a {high} intorno a {centre}, e la densità lungo il cerchio dopo {turns} periodi. Per una particella la sua densità vive nello spazio ordinario; per più particelle, nello spazio delle configurazioni."
+  },
+  "ch08.step.oscillator.ask": "Dopo {turns} giri, il grumo è ancora un grumo?",
+  "ch08.step.oscillator.holds": {
+    "explorer": "Ancora un grumo, alto come prima, tornato dov'era partito. Schrödinger si aspetta lo stesso per l'elettrone dell'idrogeno.",
+    "enthusiast": "Il grumo è ancora un grumo, alto come prima: i livelli di una molla sono equidistanti, così ogni parte dell'onda gira al passo con le altre. Schrödinger si aspetta lo stesso per l'idrogeno.",
+    "researcher": "Il gruppo «resta sempre compatto» (parole di Schrödinger, in traduzione): con livelli equidistanti ogni componente torna in fase a ogni periodo. Lui si aspetta lo stesso per l'elettrone su un'orbita dell'idrogeno."
+  },
+  "ch08.step.oscillator.fails": "Il grumo si è sparso lungo il cerchio.",
+  "ch08.step.lorentz.place": "Haarlem, {day} giugno 1926",
+  "ch08.step.lorentz.task": {
+    "explorer": "Lorentz, un vecchio maestro, scrive a Schrödinger. Ha provato l'idea sull'idrogeno, su un'orbita molto grande. Stessa prova: la linea è il grumo all'inizio, i punti l'onda dopo {turns} giri.",
+    "enthusiast": "Lorentz prova l'idea di Schrödinger prima sulla molla, poi sull'idrogeno, su un'orbita molto alta, in un calcolo di dodici pagine. Qui il grumo è fatto di stati circolari dell'idrogeno intorno al livello {centre}, seguiti per {turns} giri.",
+    "researcher": "Lorentz a Schrödinger, {day} giugno 1926: prova sull'oscillatore lineare, poi su orbite di Bohr alte dell'idrogeno. Qui: stati circolari dell'idrogeno, livelli da {low} a {high}, densità lungo l'orbita dopo {turns} periodi classici del livello {centre}."
+  },
+  "ch08.step.lorentz.ask": "Dopo {turns} giri, il grumo è ancora un grumo?",
+  "ch08.step.lorentz.holds": "Ancora un grumo dopo {turns} giri.",
+  "ch08.step.lorentz.fails": {
+    "explorer": "Il grumo si è sparso lungo il cerchio. I livelli dell'idrogeno non sono equidistanti, così le parti dell'onda girano a velocità diverse. Lorentz scrive che la sua gioia si è subito spenta: un grumo così non può essere l'elettrone.",
+    "enthusiast": "Il grumo si è sparso lungo il cerchio. I livelli dell'idrogeno si stringono salendo, così le parti dell'onda girano a velocità diverse e si allontanano. Per Lorentz un grumo d'onde non può essere l'elettrone di un atomo.",
+    "researcher": "Il pacchetto si disperde: la spaziatura dei livelli dell'idrogeno cambia con n, e le componenti si sfasano in pochi periodi. Lorentz conclude che i pacchetti d'onde non possono rappresentare l'elettrone; l'immagine di Schrödinger di una carica compatta perde il suo appoggio migliore."
+  },
+  "ch08.step.lorentz.today": {
+    "explorer": "Oggi i laser fanno grumi così in atomi con un elettrone molto lontano. Si sparpagliano in pochi giri, come aveva trovato Lorentz, e più tardi in parte si raccolgono di nuovo.",
+    "enthusiast": "Da qualche decennio impulsi laser brevi fanno grumi così in atomi molto eccitati. Si sparpagliano in pochi giri, come aveva calcolato Lorentz, e dopo molti giri in parte si raccolgono: i livelli non sono equidistanti, ma nemmeno messi a caso.",
+    "researcher": "I pacchetti d'onde di Rydberg, prodotti da qualche decennio con impulsi laser di picosecondi, mostrano la dispersione trovata da Lorentz, seguita da rinascite parziali e complete fissate da come cambia la spaziatura dei livelli. In essi nessun elettrone localizzato segue un'orbita."
+  },
+  "ch08.step.born.place": "Gottinga, {day} giugno 1926",
+  "ch08.step.born.task": {
+    "explorer": "Born studia elettroni lanciati contro atomi, che rimbalzano in tutte le direzioni. Usa l'equazione di Schrödinger, ma si fa un'altra domanda: dove andrà ogni elettrone?",
+    "enthusiast": "Born studia gli urti: un *elettrone* colpisce un atomo e riparte in una direzione. Li risolve con l'equazione di Schrödinger, ma legge l'onda uscente a modo suo.",
+    "researcher": "Born, Zur Quantenmechanik der Stoßvorgänge, ricevuto il {day} giugno 1926: un urto trattato con l'equazione di Schrödinger, l'onda diffusa sviluppata sugli stati finali."
+  },
+  "ch08.step.born.argument": {
+    "explorer": "Per Born l'onda non dice dove è sparsa una carica: dice quanto è probabile ogni risultato, e ogni elettrone si trova intero. In una nota aggiunge: conta il quadrato dell'onda.",
+    "enthusiast": "Per Born l'onda diffusa non porta pezzi di elettrone: dà la *probabilità* che l'elettrone intero esca in una direzione. Nel testo scrive che la funzione determina la probabilità; una nota aggiunta in *bozze* dice che è proporzionale al suo quadrato.",
+    "researcher": "Nel testo la funzione «determina la probabilità» della transizione (traduzione); una nota aggiunta in *bozze* corregge in «proporzionale al quadrato». Born scrive di essere incline a rinunciare al *determinismo* nel mondo degli atomi. La *funzione d'onda* diventa una regola per i risultati, non una carica."
+  },
+  "ch08.step.bench.place": "Oggi, un esperimento ideale",
+  "ch08.step.bench.task": {
+    "explorer": "Nessun esperimento del 1926 poteva vedere dove sta l'elettrone di un atomo. Oggi possiamo immaginarne uno: tanti atomi preparati uguali, una misura di posizione su ognuno. Al banco Bohr, Schrödinger e Born prevedono ciascuno una cosa diversa.",
+    "enthusiast": "Nel 1926 nessuno poteva misurare dove sta l'elettrone di un atomo di idrogeno: la disputa si fa con gli argomenti, non con le misure. Il banco è un esperimento ideale di oggi: tanti atomi nello stesso stato, una misura di posizione su ciascuno. Il cerchio di Bohr, la carica di Schrödinger e la lettura di Born prevedono risultati diversi.",
+    "researcher": "Nessun esperimento degli anni Venti misurò la posizione dell'elettrone nell'idrogeno. Il banco è una misura ideale di oggi su un insieme di atomi nello stato più basso, una posizione per atomo; la lettura di Pauli dell'ottobre 1926, il modulo quadro come probabilità di posizione, è ciò che metterebbe alla prova contro il raggio di Bohr e la carica di Schrödinger."
+  },
+  "ch08.step.bench.go": "Al banco",
+  "ch08.step.momentum.place": "Adelaide, 1981",
+  "ch08.step.momentum.task": {
+    "explorer": "Gli esperimenti veri arrivano molto dopo e misurano altre cose. Alla Flinders University, Lohmann e Weigold strappano l'elettrone ad atomi di idrogeno, un atomo alla volta.",
+    "enthusiast": "Gli esperimenti veri sull'*elettrone* dell'idrogeno arrivano decenni dopo. Nel 1981 Lohmann e Weigold, alla Flinders University, lo strappano a singoli atomi con elettroni veloci e misurano dove vanno tutti e due.",
+    "researcher": "Lohmann e Weigold, Phys. Lett. A 1981: ionizzazione per urto di elettroni su idrogeno atomico alla Flinders, rivelazione in coincidenza degli *elettroni* diffuso ed espulso."
+  },
+  "ch08.step.momentum.argument": {
+    "explorer": "Da ogni strappo sanno quanto veloce si muoveva l'elettrone dentro l'atomo. Atomo dopo atomo, i risultati si distribuiscono come dice l'equazione di Schrödinger, letta alla maniera di Born.",
+    "enthusiast": "Ogni evento dà l'*impulso* che l'elettrone aveva nell'atomo. Tanti eventi formano una distribuzione, e coincide con il quadrato dell'onda, scritta per l'impulso invece che per la posizione.",
+    "researcher": "La distribuzione misurata dell'impulso dello stato fondamentale coincide con |φ(p)|², il quadrato della funzione d'onda nello spazio degli impulsi. Una misura di impulso, non di posizione: il banco che hai giocato resta ideale."
+  },
+  "ch08.step.momentum.today": {
+    "explorer": "Oggi ogni misura sugli atomi va d'accordo con questa lettura: l'onda dà le probabilità, e ogni risultato è un elettrone intero.",
+    "enthusiast": "Oggi il quadrato della funzione d'onda è la regola di lavoro di ogni misura sugli atomi: dà le probabilità dei risultati, e ogni risultato è un elettrone intero.",
+    "researcher": "La regola di Born, estesa da Pauli alle posizioni, è oggi il legame standard fra ψ e la statistica degli esiti; che cosa sia ψ oltre quella regola si discute ancora."
+  }
 }

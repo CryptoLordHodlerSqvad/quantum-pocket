@@ -40,6 +40,7 @@ const STEP_CHAPTERS = {
     'same-source': { at: 'bench' },
     'five-times': { at: 'history' },
   },
+  ch08: { footnote: { at: 'verdict', hypothesis: 'dots' }, 'four-days': { at: 'history' } },
 };
 
 const readChapter = (id) =>
