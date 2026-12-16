@@ -1,9 +1,9 @@
 {
   "ch09.title": "Pasadena, 1932: the track that goes up",
   "ch09.intro": {
-    "explorer": "*Cosmic rays* rain from the sky. Anderson photographs them in a *cloud chamber* inside a magnet: each particle leaves a trail of droplets, and the magnet bends it. One trail bends the wrong way.",
-    "enthusiast": "In Pasadena Carl Anderson photographs *cosmic rays* in a vertical *cloud chamber*, inside a field of {gauss} gauss. The field bends charged particles: negative ones one way, positive ones the other. The positive ones should be protons. But some positive tracks are too thin and too long for a *proton*.",
-    "researcher": "Pasadena, 1932. Anderson has a vertical *Wilson chamber* in a field of {gauss} gauss, designed with Millikan in 1930. From the radius of a track he gets the *momentum*, from the sense of curvature the sign of the charge. But only if he knows which way the particle goes: *cosmic rays* come down, and he reads the tracks that way. The positive ones are then protons. Yet some ionize as little as an *electron* and cross the chamber without stopping."
+    "explorer": "*Cosmic rays* rain from the sky. Anderson photographs them in a *cloud chamber* inside a magnet: each particle leaves a trail of droplets, and the magnet bends it.",
+    "enthusiast": "In Pasadena Carl Anderson photographs *cosmic rays* in a vertical *cloud chamber*, inside a field of {gauss} gauss. The field bends charged particles: negative ones one way, positive ones the other. The positive ones should be protons.",
+    "researcher": "Pasadena, 1932. Anderson has a vertical *Wilson chamber* in a field of {gauss} gauss, designed with Millikan in 1930. From the radius of a track he gets the *momentum*, from the sense of curvature the sign of the charge, but only if he knows which way the particle goes. *Cosmic rays* come down, and he reads the tracks that way."
   },
   "ch09.problem": "This track curves like an electron coming down. Is it one?",
   "ch09.instrument.cosmic": "Cosmic rays",
@@ -25,12 +25,12 @@
   "ch09.hypothesis.electron": {
     "explorer": "The obvious reading: cosmic rays come from above, so the particle goes down. Then it is an ordinary negative electron.",
     "enthusiast": "Anderson himself starts here: cosmic-ray particles come down. With that sense of curvature a particle going down is negative: an *electron*. In the photo it would mean entering above at {up} million volts and leaving below at {down}.",
-    "researcher": "In his June 1932 article Anderson assumes the particles travel downward. With the observed curvature, a particle going down is negative: an *electron*. The radius in the field gives the *momentum*. For the photo of {day} August it would mean entering above the plate at {up} million volts and leaving below at {down}: more energy after the lead than before."
+    "researcher": "In his June 1932 article Anderson assumes the particles travel downward. With the observed curvature, a particle going down is negative: an *electron*. The radius in the field gives the *momentum*. For the photograph of {day} August it would mean entering above the plate at {up} million volts and leaving below at {down}."
   },
   "ch09.hypothesis.positive": {
-    "explorer": "Another reading: the particle goes up, so it is positive. But it is far lighter than a *proton*, with a mass comparable to an electron's.",
-    "enthusiast": "If the particle goes up, the same curvature means a positive charge. Yet the track is thin and long like an *electron*'s. A light positive particle: in 1932 nobody knows of one.",
-    "researcher": "If the motion is upward, the same curvature gives a positive charge. The ionization is an *electron*'s, and the path does not end inside the chamber. With the *momentum* from the radius and the loss in the lead, a mass comparable to the electron's: a light positive particle, never seen before."
+    "explorer": "Another reading: the particle goes up, so with this bend it is positive, and it is not a *proton*.",
+    "enthusiast": "If the particle goes up, the same curvature means a positive charge. A positive particle that is not a *proton*: in 1932 nobody knows of one.",
+    "researcher": "If the motion is upward, the same curvature gives a positive charge. If the length of the path rules out a *proton*, the particle is positive and light: in 1932 no such particle is known."
   },
   "ch09.hypothesis.proton": {
     "explorer": "The only known particle with one unit of positive charge is the proton. If the track is positive, it must be a proton.",
@@ -47,14 +47,14 @@
     "researcher": "In the upper half the radius of curvature is about {radius} centimetres. Estimate the visible length of the track above the plate, in centimetres: a *proton* would stop, a light particle crosses the chamber."
   },
   "ch09.anecdote.diracProtons": {
-    "explorer": "In 1930 Dirac has a theory with holes in a sea of electrons. He thinks the holes are protons. He is wrong.",
-    "enthusiast": "In 1930 Dirac proposes that the vacuum is a sea of *electrons* with negative energy. A hole in the sea behaves like a positive charge, and Dirac writes that the holes are the protons. The next year he changes his mind.",
-    "researcher": "Dirac, article received in December 1929: the negative-energy states are all occupied, and an empty place behaves like a positive particle. Dirac writes that the holes are the protons. Then Weyl shows the hole should weigh as much as the *electron*. In 1931 Dirac will change his mind."
+    "explorer": "In 1930 Dirac has a theory with holes in a sea of electrons. A hole would behave like a positive charge. The only positive particle known is the proton, so he thinks the holes are protons.",
+    "enthusiast": "In 1930 Dirac proposes that the vacuum is a sea of *electrons* with negative energy. A hole in the sea behaves like a positive charge, and Dirac writes that the holes are the protons, the only positive particles known.",
+    "researcher": "Dirac, article received in December 1929: the negative-energy states are all occupied, and an empty place behaves like a particle with positive charge. Only two particles are known, the *electron* and the *proton*: Dirac writes that the holes are the protons."
   },
   "ch09.anecdote.mass1850": {
     "explorer": "Anderson's article begins: the positive electron, the unit of positive charge, has always been found with a mass {times} times the electron's. That is, the proton.",
     "enthusiast": "The first sentence of the Science article says where things stand: the positive electron, the unit of positive charge, has always been found tied to a mass {times} times the electron's. In 1932 that means the *proton*.",
-    "researcher": "Science, September 1932, first sentence: so far the positive electron, the unit of positive charge, has always been found associated with a mass {times} times that of the electron. That is the *proton*. Anderson opens with the rule his photograph breaks."
+    "researcher": "Science, September 1932, first sentence: so far the positive electron, the unit of positive charge, has always been found associated with a mass {times} times that of the electron. That is the *proton*. Anderson opens with the rule as it stood."
   },
   "ch09.anecdote.millikanPlate": {
     "explorer": "Anderson recalls: Millikan said they were protons coming down. To learn which way they went, they put a lead plate across the chamber.",
@@ -127,7 +127,7 @@
     "researcher": "First the direction of motion from the loss in the lead, then the sign of the charge from the curvature, then the mass from the length of the path."
   },
   "ch09.ladder.idle": {
-    "explorer": "Down or up? Look where the track curves more.",
+    "explorer": "Down or up? Which reading do you test?",
     "enthusiast": "An electron coming down, a positive going up, or a proton: which do you expect?",
     "researcher": "Direction, charge, mass: which hypothesis holds on all three?"
   },
@@ -139,9 +139,9 @@
   },
   "ch09.ladder.askBy": "Anderson, 1932",
   "ch09.depthSample": {
-    "explorer": "A track goes up and curves like a positive charge.",
-    "enthusiast": "After the lead the track curves more: the particle goes up and is positive.",
-    "researcher": "The direction of motion comes from the plate, the sign of the charge from the curvature in the field."
+    "explorer": "A track curves in the magnet. Which way did the particle go?",
+    "enthusiast": "The field bends the track; the lead plate takes energy from the particle.",
+    "researcher": "The direction of motion, the sign of the charge, the mass: three questions for one photograph."
   },
   "ch09.then.electron": "In June 1932 Anderson read the tracks as particles coming down.",
   "ch09.then.positive": "In September 1932 Anderson saw a light positive particle going up.",
@@ -225,5 +225,82 @@
   "ch09.card.symbol.radius": "radius of the curved track",
   "ch09.card.symbol.momentum": "momentum of the particle",
   "ch09.card.symbol.charge": "charge of the particle",
-  "ch09.card.symbol.field": "magnetic field across the chamber"
+  "ch09.card.symbol.field": "magnetic field across the chamber",
+  "ch09.step.count": "Step {n} of {total}",
+  "ch09.step.today": "How we see it today",
+  "ch09.step.curve.reading": "The circle of the reading you test",
+  "ch09.step.curve.same": "The same curve on both sides",
+  "ch09.step.bet.yes": "Yes, the same",
+  "ch09.step.bet.no": "No, it changes",
+  "ch09.step.bet.unknown": "I don't know",
+  "ch09.step.bet.right": "You expected it.",
+  "ch09.step.bet.wrong": "You expected the opposite.",
+  "ch09.step.bet.watched": "You chose to just watch.",
+  "ch09.step.dirac.place": "Cambridge, 1930",
+  "ch09.step.dirac.task": {
+    "explorer": "Dirac has an equation for the *electron*. It also allows electrons with negative energy, which nobody has seen. What can such states mean?",
+    "enthusiast": "Dirac's equation for the *electron* also has states of negative energy. An electron could fall into them, and nobody sees that happen. Dirac looks for a way out.",
+    "researcher": "Dirac's relativistic equation for the *electron* has solutions of negative energy, and an electron should fall into them with emission of radiation. Nothing of the kind is observed. Dirac looks for a reading of those states."
+  },
+  "ch09.step.dirac.argument": {
+    "explorer": "Dirac imagines every negative-energy place already full, a sea. An empty place, a hole, would look like a positive particle. Only two particles are known: he says the holes are protons.",
+    "enthusiast": "Dirac fills every negative-energy state: a sea nobody can see. A missing electron, a hole, behaves like a particle with positive charge. In 1930 the only positive particle known is the *proton*: the holes are protons, he writes.",
+    "researcher": "Every negative-energy state is occupied, so the Pauli principle stops the fall. An unoccupied state, a hole, moves like a particle of positive charge. With electron and *proton* the only known particles, Dirac identifies the holes with protons, the mass difference left open."
+  },
+  "ch09.step.downward.place": "Pasadena, 1931",
+  "ch09.step.downward.task": {
+    "explorer": "Millikan and Anderson photograph *cosmic rays* in a *cloud chamber* inside a magnet. The magnet bends negative particles one way and positive ones the other. Here is a track. Everyone says: particles come from the sky.",
+    "enthusiast": "In a *cloud chamber* inside a field of {gauss} gauss, a charged particle leaves a curved track: negative ones bend one way, positive ones the other, for the same direction of motion. Millikan holds that the particles come down. Test the readings on this track.",
+    "researcher": "Vertical chamber, {gauss} gauss. The sense of curvature fixes the product of charge sign and direction of motion, not each alone. Millikan reads every track as going down. Test the readings of this track against its circle."
+  },
+  "ch09.step.downward.ask": "Which reading do you test?",
+  "ch09.step.downward.option.1": "Negative, going down",
+  "ch09.step.downward.option.2": "Positive, going up",
+  "ch09.step.downward.holds": {
+    "explorer": "This reading fits the track. The bend alone does not say which way the particle went.",
+    "enthusiast": "This reading draws the same circle as the track. With the bend alone, the sign depends on the direction, and the photograph does not show it.",
+    "researcher": "The circle of this reading lies on the droplets. Curvature gives charge times direction: without the direction of motion the sign stays open."
+  },
+  "ch09.step.downward.fails": "This reading does not fit the track.",
+  "ch09.step.plate.place": "Pasadena, 1932",
+  "ch09.step.plate.task": {
+    "explorer": "Anderson recalls: Millikan says the positive tracks are protons coming down. To learn which way particles go, a lead plate goes across the chamber. An electron comes down and crosses it.",
+    "enthusiast": "Anderson recalls Millikan's view: protons coming down. To find the direction, Anderson puts a {millimetres} mm lead plate across the middle of the chamber. Watch an electron come down through it: will its curve be the same on both sides?",
+    "researcher": "Anderson recalls that Millikan read the positives as protons going down. A {millimetres} mm lead plate across the chamber gives a reference. An electron of {megavolts} million volts enters from above: compare the radius before and after the lead."
+  },
+  "ch09.step.plate.ask": "Does the track keep the same curve after the lead?",
+  "ch09.step.plate.holds": "The curve stays the same on both sides.",
+  "ch09.step.plate.fails": {
+    "explorer": "After the lead the track bends more: the electron lost energy in the lead. Lead only takes energy, so the tighter side is where a particle comes out.",
+    "enthusiast": "Below the plate the circle is much smaller: the electron left part of its energy in the lead. A particle never gains energy in lead, so the side with the tighter curve is the exit: now a photograph shows the direction.",
+    "researcher": "The radius drops from about {before} to under {after} centimetres: the lead took most of the energy. Since the loss has one sign, the side with the smaller radius is the exit side, and the plate fixes the direction of motion."
+  },
+  "ch09.step.plate.today": {
+    "explorer": "Today we know a fast electron in lead loses energy mostly by sending out light, about three quarters of it in {millimetres} mm. The single loss varies a lot from one electron to the next.",
+    "enthusiast": "Today: an electron this fast loses energy in lead mainly by radiating *photons*, plus a little by ionisation. The engine uses the average loss; a single electron can lose much more or much less.",
+    "researcher": "Today: the mean loss has two parts. Radiation removes a fixed fraction of the energy per radiation length, {lengthCm} cm of lead (Bethe and Heitler); ionisation removes about {perCm} MeV per cm. From {megavolts} MeV, {millimetres} mm leave about {leaves} MeV on average; the fluctuations are large."
+  },
+  "ch09.step.photo.place": "Pasadena, {day} August 1932",
+  "ch09.step.photo.task": {
+    "explorer": "On {day} August 1932 a track crosses the lead plate. Measure the curve below, the curve above, and how far the track goes. Then choose the reading that holds.",
+    "enthusiast": "Photograph of {day} August 1932: one track crosses the {millimetres} mm plate. Measure the two radii and the length above the plate, and test the three readings: electron going down, light positive going up, proton.",
+    "researcher": "{day} August 1932: a single track crosses the lead. Radius below, radius above, visible length above the plate: three measurements for direction, charge and mass. Test the readings."
+  },
+  "ch09.step.photo.go": "To the bench",
+  "ch09.step.positron.place": "Pasadena, 1933",
+  "ch09.step.positron.task": {
+    "explorer": "Anderson keeps photographing. Is the track of August alone?",
+    "enthusiast": "Anderson goes on taking photographs through the winter. One track is not enough: are there others like it?",
+    "researcher": "Through the winter Anderson collects more photographs, to count the light positive tracks and bound their mass and charge."
+  },
+  "ch09.step.positron.argument": {
+    "explorer": "In {photos} photographs he finds {tracks} positive tracks. The particle weighs less than {times} electrons. He calls it the *positron*.",
+    "enthusiast": "In {photos} photographs Anderson counts {tracks} positive tracks. The mass is less than {times} times the *electron*'s, the charge less than twice. The new particle is called *positron*; Anderson thinks it is knocked out of nuclei.",
+    "researcher": "{tracks} positive tracks in {photos} photographs: mass below {times} electron masses, charge below twice the electron's. Named *positron* in March 1933. Anderson reads it as a fragment ejected from nuclei by *cosmic rays*, and does not cite Dirac."
+  },
+  "ch09.step.positron.today": {
+    "explorer": "Today: the positron has the same mass as the electron and the opposite charge. It is the *antiparticle* of the electron, the hole Dirac had imagined.",
+    "enthusiast": "Today: positron and *electron* have equal mass and opposite charge. In 1933 Blackett and Occhialini see them born in pairs and link them to Dirac's holes: the positron is the first *antiparticle*.",
+    "researcher": "Today: equal mass, opposite charge, within the precision of every measurement. Blackett and Occhialini (1933) read the pairs with Dirac's theory: the positron is Dirac's hole, the first *antiparticle* known."
+  }
 }

@@ -219,8 +219,7 @@
       "source": "Balmer, Ann. Phys. 25, 82 and 85-86 (1885)",
       "grade": "documented",
       "note": "fifth line 3969.65 (1e-7 mm, in air) computed for m = 7, «war mir nichts bekannt», p. 82; Hagenbach tells him of Vogel's and Huggins's lines; postscript with lines up to m = 16",
-      "at": "verdict",
-      "hypothesis": "bohr"
+      "step": "balmer"
     },
     {
       "id": "girls-school",
@@ -685,5 +684,113 @@
         "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 4101.2 (1e-7 mm, in air) for the line 6 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle hanging inside the plate from its top edge (inside: the axis title sits above the edge); shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
       }
     ]
-  }
+  },
+  "steps": [
+    {
+      "id": "balmer",
+      "person": "Johann Jakob Balmer",
+      "year": 1885,
+      "act": "bet",
+      "law": "balmer",
+      "experiment": {
+        "series": 2,
+        "plate": {
+          "min": 392,
+          "max": 405
+        },
+        "photons": 12
+      },
+      "source": "Balmer, Ann. Phys. 25, 80-87 (1885), as quoted in this chapter (experiment.angstrom, anecdote fifth-line)",
+      "grade": "told",
+      "note": "Not read on the original this session. Balmer computes the fifth line for m = 7 (3969.65e-7 mm in air), p. 82, unaware that Vogel and Huggins had measured it. The player as his helper is a reconstruction. Plate 392-405 nm holds only the m = 7 line (engine, vacuum, 397.12 nm)"
+    },
+    {
+      "id": "spiral",
+      "person": "Niels Bohr",
+      "year": 1913,
+      "act": "scene",
+      "source": "Bohr, Phil. Mag. 26, 1-25 (1913), p. 4",
+      "grade": "documented",
+      "note": "read on the Gutenberg copy: «orbits of smaller and smaller dimensions, and with greater and greater frequency». The fall time is today's computation and is not shown"
+    },
+    {
+      "id": "bohr",
+      "person": "Niels Bohr",
+      "year": 1913,
+      "act": "bench",
+      "law": "bohr",
+      "source": "Bohr, Phil. Mag. 26, 1-25 (1913), pp. 5-9",
+      "grade": "documented"
+    },
+    {
+      "id": "helium",
+      "person": "Niels Bohr, Evan Jenkins Evans",
+      "year": 1913,
+      "act": "bet",
+      "law": "bohr",
+      "experiment": {
+        "series": 3,
+        "Z": 2,
+        "nucleusMass": 7294.29954171,
+        "plate": {
+          "min": 440,
+          "max": 500
+        },
+        "photons": 12
+      },
+      "source": "Bohr, Phil. Mag. 26, 10 (1913); AIP, \"The helium spectrum as proving ground\" (aip.org/he-spectrum-as-proving-ground)",
+      "grade": "told",
+      "note": "Bohr p. 10 (read): Pickering's lines in zeta Puppis and Fowler's tube lines from a mixture of hydrogen and helium, attributed to helium with one electron lost. AIP (read): Fowler 1912 found them with helium and hydrogen, not with hydrogen alone; Evans in Rutherford's laboratory confirmed them. That Evans used helium with no hydrogen is not read: the tube of helium only is a reconstruction. The law drawn uses the reduced mass; at this window the fixed-nucleus line is 0.064 nm away, under one pixel. Nucleus mass: CODATA 2022 alpha-particle to electron mass ratio"
+    },
+    {
+      "id": "fowler",
+      "person": "Alfred Fowler",
+      "year": 1913,
+      "act": "bet",
+      "law": "rigid",
+      "experiment": {
+        "series": 3,
+        "Z": 2,
+        "nucleusMass": 7294.29954171,
+        "plate": {
+          "min": 468.5,
+          "max": 468.9
+        },
+        "photons": 12
+      },
+      "source": "AIP, \"The helium spectrum as proving ground\" (aip.org/he-spectrum-as-proving-ground); Fowler, Nature 92, 95-96 (1913), metadata only",
+      "grade": "documented",
+      "note": "AIP (read): Bohr's formula gives exactly 4 for the ratio of the helium and hydrogen constants, the measurements about 4.0016; Fowler pointed out the discrepancy. Engine: 468.652 nm with the nucleus at rest, 468.716 nm measured (reduced mass), vacuum",
+      "params": {
+        "exact": 4,
+        "measured": 4.0016
+      }
+    },
+    {
+      "id": "reducedMass",
+      "person": "Niels Bohr",
+      "year": 1913,
+      "act": "bet",
+      "law": "bohr",
+      "today": true,
+      "experiment": {
+        "series": 3,
+        "Z": 2,
+        "nucleusMass": 7294.29954171,
+        "plate": {
+          "min": 468.5,
+          "max": 468.9
+        },
+        "photons": 12
+      },
+      "source": "AIP, \"The helium spectrum as proving ground\" (aip.org/he-spectrum-as-proving-ground); Bohr, Nature 92, 231-232 (1913), metadata only",
+      "grade": "documented",
+      "note": "AIP (read): with the reduced mass the ratio becomes 4.00163, five-digit agreement, later acknowledged by Fowler. Engine: 4 * mu(He) / mu(H) = 4.001630",
+      "params": {
+        "exact": 4,
+        "measured": 4.0016,
+        "corrected": 4.00163
+      }
+    }
+  ]
 }

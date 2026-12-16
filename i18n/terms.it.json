@@ -5,6 +5,8 @@
   "term.farInfrared.text": "Luce con onde molto più lunghe di quelle del rosso, invisibile all'occhio. Ogni oggetto caldo ne emette un po'.",
   "term.infrared.word": "infrarosso",
   "term.infrared.text": "Luce con onde più lunghe di quelle del rosso, invisibile all'occhio. La pelle la sente come calore.",
+  "term.micrometre.word": "micrometro|micrometri",
+  "term.micrometre.text": "Un millesimo di millimetro. Qui misura quanto è lunga un'onda di luce: il rosso sta sotto un micrometro, l'infrarosso va oltre.",
   "term.classicalPhysics.word": "fisica classica",
   "term.classicalPhysics.text": "La fisica nota prima dei quanti: la meccanica di Newton e la teoria di Maxwell su elettricità, magnetismo e luce.",
   "term.frequency.word": "frequenza|frequenze",

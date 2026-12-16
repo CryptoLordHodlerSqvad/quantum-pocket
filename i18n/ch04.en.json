@@ -1,9 +1,9 @@
 {
   "ch04.title": "Copenhagen, 1913: the lines of hydrogen",
   "ch04.intro": {
-    "explorer": "Hydrogen light, sent through a *grating*, is not a rainbow: in the *visible* it is four thin *lines*. In 1885 Balmer, a teacher in Basel, finds a formula that puts them all in place. Nobody knows why it works.",
-    "enthusiast": "In 1885 Balmer, a teacher in Basel, takes the four visible lines of hydrogen measured by Ångström and finds a simple formula that reproduces them all. In 1890 Rydberg rewrites it with *wave numbers*. It works very well, but nobody knows where it comes from. In 1913 Bohr starts from Rutherford's *nucleus* and tries to derive it from the atom.",
-    "researcher": "In 1885 Balmer, working on the four hydrogen lines measured by Ångström, finds that the *wavelengths* are a fixed number, which he calls the fundamental number of hydrogen, multiplied by a fraction of whole squares: the agreement is better than one part in forty thousand. In 1890 Rydberg writes it with *wave numbers*, with a constant that now bears his name. It is an empirical rule: no model of the atom derives it. In 1913 Bohr starts from Rutherford's nuclear atom, an *electron* around a positive charge, and looks for where exactly those lines come from."
+    "explorer": "Light from glowing hydrogen, sent through a *grating*, splits into thin *lines*. In 1885 Balmer, a teacher in Basel, finds a formula for the four measured in the *visible*. Nobody knows why it works.",
+    "enthusiast": "In 1885 Balmer, a teacher in Basel, takes the four lines of hydrogen measured by Ångström and finds a simple formula for them. In 1890 Rydberg rewrites it with *wave numbers*. Nobody knows where it comes from. In 1913 Bohr starts from Rutherford's *nucleus* and tries to understand it from the atom.",
+    "researcher": "In 1885 Balmer finds an empirical rule for the four hydrogen *wavelengths* measured by Ångström: a fixed number, which he calls the fundamental number of hydrogen, times a fraction of whole squares. No model of the atom derives it. In 1913 Bohr starts from Rutherford's nuclear atom, an *electron* around a positive charge."
   },
   "ch04.problem": "Why does hydrogen give light of only certain precise colours?",
   "ch04.known.ch03": {
@@ -46,8 +46,8 @@
   "ch04.choice.unknown": "I don't know",
   "ch04.predict.axis": {
     "explorer": "The first three lines of hydrogen are at {first}, {second} and {third} nanometres. Where does the next one fall?",
-    "enthusiast": "The first three visible lines of hydrogen are at {first}, {second} and {third} *nanometres*, in *vacuum*. They crowd towards violet. Where does the fourth fall?",
-    "researcher": "The first three Balmer lines, in *vacuum*, are at {first}, {second} and {third} *nanometres*. Where does the fourth fall? The gaps between the lines are not equal: they shrink."
+    "enthusiast": "The first three visible lines of hydrogen are at {first}, {second} and {third} *nanometres*, in *vacuum*. Where does the fourth fall?",
+    "researcher": "The first three Balmer lines, in *vacuum*, are at {first}, {second} and {third} *nanometres*. Where does the fourth fall?"
   },
   "ch04.anecdote.fifthLine": {
     "explorer": "Balmer already knew the fourth line. With his formula he computes a fifth, at {fifth} *nanometres*, and writes that he knew nothing of it. Then he finds out it had already been measured.",
@@ -96,7 +96,7 @@
   },
   "ch04.hint.classical": {
     "explorer": "Look at the plate: there is no rainbow, there are thin lines with darkness between them. An electron spiralling down would give all the colours.",
-    "enthusiast": "On the plate there are sharp lines separated by darkness. An *electron* losing energy continuously would give all *frequencies*, with no gaps. Lines call for states with precise energies.",
+    "enthusiast": "On the plate there are sharp lines separated by darkness. An *electron* losing energy continuously would give all *frequencies*, with no gaps.",
     "researcher": "The spectrum is made of sharp lines crowding towards a limit, as Balmer's formula requires. An *electron* radiating and spiralling in emits continuously over all *frequencies*: no lines, and no stable atom."
   },
   "ch04.wonder": {
@@ -125,9 +125,9 @@
     "researcher": "One prediction gives continuous emission over all *frequencies*, the other isolated lines crowding towards a limit. Compare the plate with each drawing."
   },
   "ch04.ladder.idle": {
-    "explorer": "Look at the drawings under the cards: all the colours or only some?",
-    "enthusiast": "One drawing is a whole rainbow, the other a few lines: which do you expect?",
-    "researcher": "Continuous spectrum or discrete lines: which do you expect?"
+    "explorer": "Look at the drawings under the cards: which one do you expect?",
+    "enthusiast": "Two drawings, two predictions: which do you expect?",
+    "researcher": "Two predictions: which do you expect?"
   },
   "ch04.ladder.askName": "Bohr",
   "ch04.ladder.ask": {
@@ -137,9 +137,9 @@
   },
   "ch04.ladder.askBy": "Bohr, 1913",
   "ch04.depthSample": {
-    "explorer": "The hydrogen atom gives off light of only certain precise colours.",
-    "enthusiast": "Hydrogen gives four lines in the visible, crowding towards violet.",
-    "researcher": "The Balmer lines are jumps to the second level, with energies inversely proportional to the square of the state's number."
+    "explorer": "Glowing hydrogen gives off light with a pattern nobody can explain.",
+    "enthusiast": "In 1885 a formula describes the light of hydrogen, but nobody knows why.",
+    "researcher": "An empirical rule for the hydrogen wavelengths waits for a model of the atom."
   },
   "ch04.then.classical": "In 1913 classical physics gave an unstable nuclear atom.",
   "ch04.then.bohr": "In 1913 Bohr derived Balmer's formula from *stationary states*.",
@@ -224,5 +224,91 @@
     "enthusiast": "Ångström in vacuum, quoted by {authors} ({journal} {volume}, {pages}, {year}): {lines}",
     "researcher": "Ångström via {authors}, {journal} {volume}, {pages} ({year}); air converted to vacuum: {lines}"
   },
-  "ch04.historicalLine": "{value} nm (level {upper})"
+  "ch04.historicalLine": "{value} nm (level {upper})",
+  "ch04.step.count": "Step {n} of {total}",
+  "ch04.step.bet.yes": "Yes, on the lines",
+  "ch04.step.bet.no": "No, beside them",
+  "ch04.step.bet.unknown": "I don't know",
+  "ch04.step.bet.right": "You expected it.",
+  "ch04.step.bet.wrong": "You expected the opposite.",
+  "ch04.step.bet.watched": "You chose to just watch.",
+  "ch04.step.curve.balmer": "Balmer's formula",
+  "ch04.step.curve.bohr": "Bohr's formula",
+  "ch04.step.curve.rigid": "Bohr's formula, nucleus at rest",
+  "ch04.step.today": "How we see it today",
+  "ch04.step.balmer.place": "Basel, 1885",
+  "ch04.step.balmer.task": {
+    "explorer": "Balmer, a teacher, has four colours of hydrogen measured by Ångström and a formula that gives all four. «If it is right, it must give a fifth line, past violet. Let us look there.»",
+    "enthusiast": "Balmer has found a formula that gives the four lines of hydrogen measured by Ångström, to one part in forty thousand. Nobody knows why it works. «It also gives a fifth line, beyond violet: if the formula is true, the light will be there.»",
+    "researcher": "Balmer: the four wavelengths of Ångström are a fixed number times a fraction of whole squares, one square for each line. «The next square gives a fifth line, beyond the violet. An empirical rule is tested where it has not been fitted.» The scene with Balmer is a reconstruction."
+  },
+  "ch04.step.balmer.ask": "Will the light fall on the line of the formula?",
+  "ch04.step.balmer.holds": {
+    "explorer": "The light falls on the line. Balmer then learns that Vogel and Huggins had already seen it: his formula is right, but nobody knows why.",
+    "enthusiast": "The light falls on the line. Hagenbach tells Balmer that Vogel and Huggins had already measured lines in the ultraviolet, and they agree with the formula. Why it works, nobody knows.",
+    "researcher": "The fifth line is where the formula puts it. Vogel and Huggins had already measured it, unknown to Balmer; the formula holds, with no model of the atom behind it."
+  },
+  "ch04.step.balmer.fails": "The light falls beside the line of the formula.",
+  "ch04.step.spiral.place": "Copenhagen, 1913",
+  "ch04.step.spiral.task": {
+    "explorer": "Bohr starts from Rutherford's atom: a tiny heavy *nucleus*, with an *electron* going around it. He asks what Maxwell's laws of light say about that electron.",
+    "enthusiast": "Bohr starts from Rutherford's atom of 1911: a small positive *nucleus* with an *electron* in *orbit*. Before guessing anything new, he follows the laws of the time, Maxwell's electromagnetism, to the end.",
+    "researcher": "Bohr takes Rutherford's nuclear atom and applies classical electrodynamics to the orbiting *electron*, as anyone in 1913 would."
+  },
+  "ch04.step.spiral.argument": {
+    "explorer": "A charge that goes round gives off light and loses energy. The electron would spiral in, faster and faster, and the light would change colour all the time. No sharp lines, and no atom that lasts.",
+    "enthusiast": "An accelerated charge radiates. The *electron* would lose energy and fall towards the nucleus on ever smaller orbits, turning ever faster. Its light would slide through all *frequencies*: no sharp lines, and an atom that does not last. Something in the laws must give.",
+    "researcher": "The radiating *electron* would describe, in Bohr's words, orbits of smaller and smaller dimensions and with greater and greater *frequency*: a continuous emission and no stable atom. Classical electrodynamics has no length that fixes the size of the atom. Something must give."
+  },
+  "ch04.step.bohr.place": "Copenhagen, 1913",
+  "ch04.step.bohr.task": {
+    "explorer": "Bohr tries something new: the electron has only some allowed *states*, and sends out light only when it passes from one to another. Mount the tube and test it.",
+    "enthusiast": "Bohr breaks with the old laws: the atom has only certain allowed states, where it does not radiate; light comes out only in the passing from one to another. Mount the hydrogen tube and test his idea.",
+    "researcher": "Bohr postulates *stationary states*, outside classical electrodynamics, and one homogeneous radiation for each passing between two of them. Mount the discharge tube and test it against the plate."
+  },
+  "ch04.step.bohr.go": "To the bench",
+  "ch04.step.helium.place": "Manchester, 1913",
+  "ch04.step.helium.task": {
+    "explorer": "Pickering saw strange lines in a star; Fowler got them from a tube of hydrogen and helium. Everyone says hydrogen. Bohr says: helium that has lost one *electron*. Evans fills a tube with helium alone.",
+    "enthusiast": "Lines found by Fleming and Pickering in the star zeta Puppis, and by Fowler in a tube with hydrogen and helium, are read as a new series of hydrogen. Bohr says: helium with one *electron* missing, a charge of two. Evans lights a tube of helium alone.",
+    "researcher": "Pickering's series in zeta Puppis and Fowler's laboratory lines, from a tube with hydrogen and helium, are taken for hydrogen. Bohr: his formula with a doubled nuclear charge gives them, so they are ionised helium. Evans lights a tube of helium; that it held no hydrogen at all is a reconstruction."
+  },
+  "ch04.step.helium.ask": "Will the helium light fall on Bohr's line?",
+  "ch04.step.helium.holds": {
+    "explorer": "The line is there, with helium alone. It is helium that lost an electron, as Bohr said.",
+    "enthusiast": "Helium alone gives the line: it is not hydrogen. Bohr's formula, with a charge of two, put it in the right place.",
+    "researcher": "The line appears with helium alone, where the formula with a doubled nuclear charge puts it: ionised helium, not hydrogen."
+  },
+  "ch04.step.helium.fails": "The helium light falls beside Bohr's line.",
+  "ch04.step.fowler.place": "London, 1913",
+  "ch04.step.fowler.task": {
+    "explorer": "Fowler measures very precisely. He zooms in on the helium line, less than half a nanometre wide, and draws where Bohr's formula puts it.",
+    "enthusiast": "Fowler, a careful spectroscopist, zooms in on the same helium line: the window is less than half a *nanometre* wide. He draws Bohr's line exactly as Bohr wrote it in July.",
+    "researcher": "Fowler: Bohr's formula makes the helium constant exactly four times the hydrogen one. He compares at high resolution, on a window less than half a *nanometre* wide, Bohr's July formula with the measured line."
+  },
+  "ch04.step.fowler.ask": "Will the light fall exactly on Bohr's line?",
+  "ch04.step.fowler.holds": "The light falls exactly on Bohr's line.",
+  "ch04.step.fowler.fails": {
+    "explorer": "Very close, but not on it. Fowler writes to Bohr: the numbers do not quite match.",
+    "enthusiast": "The line is a hair off. Measured, the ratio of the two constants is not {exact} but about {measured}. Fowler points it out in Nature.",
+    "researcher": "The ratio of the helium and hydrogen constants comes out about {measured}, not {exact}: a discrepancy in the fourth decimal, far above the errors of measurement. Fowler raises it in Nature."
+  },
+  "ch04.step.reducedMass.place": "Copenhagen, autumn 1913",
+  "ch04.step.reducedMass.task": {
+    "explorer": "Bohr answers: the nucleus is heavy, but not infinitely. It moves a little too, and the hydrogen nucleus moves more than helium's. He redraws the line.",
+    "enthusiast": "Bohr answers Fowler: the *nucleus* is not still. Electron and nucleus turn around their common centre, and the light nucleus of hydrogen moves more than that of helium. He redraws the line with this correction.",
+    "researcher": "Bohr replies in Nature: electron and *nucleus* revolve about their centre of mass, so the electron mass is replaced by the reduced mass. The helium nucleus is about four times heavier than hydrogen's, so the two constants no longer differ by exactly a factor four."
+  },
+  "ch04.step.reducedMass.ask": "Will the light now fall on Bohr's line?",
+  "ch04.step.reducedMass.holds": {
+    "explorer": "Now it falls right on it. Fowler agrees: Bohr was right.",
+    "enthusiast": "Now the line falls exactly where the formula puts it. The ratio becomes {corrected}, as measured, and Fowler accepts it.",
+    "researcher": "The corrected ratio is {corrected}, agreeing with the measurements to five figures. Fowler acknowledges it."
+  },
+  "ch04.step.reducedMass.fails": "The light still falls beside Bohr's line.",
+  "ch04.step.reducedMass.today": {
+    "explorer": "Bohr's orbits were later replaced, but his energy levels, with the moving nucleus, are still almost exactly right.",
+    "enthusiast": "The orbits of 1913 were replaced by quantum mechanics in 1926, but its energy levels are Bohr's, reduced mass included, apart from tiny corrections.",
+    "researcher": "Quantum mechanics (1926) keeps Bohr's levels, with the reduced mass, up to the fine structure and smaller corrections; the circular orbits do not survive."
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "ch05.title": "Francoforte, 1922: le due tracce d'argento",
+  "ch05.title": "Francoforte, 1921-1922: argento in un magnete",
   "ch05.intro": {
     "explorer": "Dal 1916 la teoria dei quanti dice che un atomo in un *campo magnetico* può puntare solo in poche direzioni. Molti pensano che sia una regola di calcolo. Stern vuole vederlo con gli atomi d'argento.",
     "enthusiast": "Nel 1916 Sommerfeld e Debye scrivono che un atomo in un *campo magnetico* può orientarsi solo in poche direzioni: la chiamano *quantizzazione spaziale*. Molti fisici la prendono per un artificio di calcolo. Nel 1921 Stern propone di metterla alla prova: un *fascio* di atomi d'argento attraverso un campo magnetico che cambia da un punto all'altro.",
@@ -120,14 +120,14 @@
     "researcher": "Ogni atomo finisce in una delle due tracce: nessuno al centro, nessuno fra le due. La banda continua prevista classicamente non si forma. La proiezione del *momento magnetico* sul campo ha due soli valori, come voleva la *quantizzazione spaziale*; perché siano due, lo si capirà solo dopo il 1925."
   },
   "ch05.ladder.point": {
-    "explorer": "Ripensa alla lastra: c'era una striscia piena o due tracce con il vuoto in mezzo? Cerca la carta con la stessa forma.",
-    "enthusiast": "Una banda continua e due tracce separate si distinguono a occhio: fra le tracce non c'è argento. Cerca la carta che lascia il centro vuoto.",
-    "researcher": "Una previsione con orientamenti continui riempie il centro; una con due sole proiezioni lo lascia vuoto. Confronta la forma del deposito."
+    "explorer": "Ripensa alla lastra: una striscia piena o tracce separate? Quante, e c'era argento al centro? Cerca la carta con la stessa forma.",
+    "enthusiast": "Conta le tracce sulla lastra e guarda il centro: c'è arrivato argento? Cerca la carta che disegna lo stesso.",
+    "researcher": "Orientamenti continui riempiono il centro; tre proiezioni lasciano una traccia al centro; due lo lasciano vuoto. Confronta con il deposito."
   },
   "ch05.ladder.idle": {
-    "explorer": "Guarda i disegni sotto le carte: una striscia o due tracce?",
-    "enthusiast": "Un disegno è una striscia piena, l'altro due tracce: quale ti aspetti?",
-    "researcher": "Banda continua o due tracce separate: quale ti aspetti?"
+    "explorer": "Guarda i disegni sotto le carte: quale ti aspetti?",
+    "enthusiast": "Tre disegni, tre previsioni: quale ti aspetti?",
+    "researcher": "Tre previsioni: quale ti aspetti?"
   },
   "ch05.ladder.askName": "Gerlach",
   "ch05.ladder.ask": {
@@ -135,11 +135,11 @@
     "enthusiast": "Dopo ore di *fascio*, l'argento sul vetro mostra due tracce separate e nessun atomo andato dritto. Ci vediamo una prova sperimentale diretta della *quantizzazione spaziale*.",
     "researcher": "Il *fascio* si divide in due fasci distinti, e non troviamo atomi non deviati. Lo consideriamo una prova sperimentale diretta della *quantizzazione spaziale* nel *campo magnetico*."
   },
-  "ch05.ladder.askBy": "Gerlach, 1922",
+  "ch05.ladder.askBy": "Gerlach e Stern, 1922",
   "ch05.depthSample": {
-    "explorer": "Un atomo d'argento in un campo magnetico va solo su o giù.",
-    "enthusiast": "Il fascio d'argento si divide in due tracce: niente atomi in mezzo.",
-    "researcher": "La proiezione del momento magnetico sul campo ha due soli valori, e il fascio si separa."
+    "explorer": "Atomi d'argento attraversano un magnete. Dove arrivano?",
+    "enthusiast": "Nel 1921 Stern vuole provare se un atomo in un campo magnetico può puntare in ogni direzione.",
+    "researcher": "Un fascio d'argento in un campo disomogeneo mette alla prova la quantizzazione spaziale."
   },
   "ch05.then.classical": "Nel 1921 l'attesa classica era una striscia continua.",
   "ch05.then.bohr": "Nel 1922 Gerlach e Stern vedevano due tracce, come voleva Bohr.",
@@ -212,5 +212,59 @@
   "ch05.card.experiment": "Gerlach e Stern, fascio d'argento in un campo magnetico disuniforme, Francoforte",
   "ch05.card.symbol.force": "forza sull'atomo lungo il campo",
   "ch05.card.symbol.moment": "momento magnetico dell'atomo, un magnetone di Bohr",
-  "ch05.card.symbol.gradient": "quanto cambia il campo attraverso il fascio"
+  "ch05.card.symbol.gradient": "quanto cambia il campo attraverso il fascio",
+  "ch05.hypothesis.triplet": {
+    "explorer": "Alcuni, probabilmente Sommerfeld, ammettono anche una terza direzione: di traverso al campo. Quegli atomi non ricevono spinta. Sulla lastra tre tracce: una su, una giù, una in mezzo.",
+    "enthusiast": "Non tutti escludono l'orientamento di traverso. Se è permesso, alcuni atomi non sentono spinta e tirano dritto: tre tracce, quella centrale non deviata. Sommerfeld probabilmente si aspettava questo tripletto.",
+    "researcher": "Se l'orientamento perpendicolare al campo è permesso, la proiezione del *momento magnetico* prende tre valori: lungo, di traverso e contro il campo. Tre fasci, quello centrale non deviato. Se il *fascio* si dividesse in due o in tre era discusso; Sommerfeld probabilmente si aspettava un tripletto."
+  },
+  "ch05.choice.three": "Tre tracce",
+  "ch05.then.triplet": "Nel 1922 alcuni si aspettavano una terza traccia, non deviata, al centro.",
+  "ch05.hint.triplet": {
+    "explorer": "Guarda il centro della lastra: è vuoto. Atomi orientati di traverso tirerebbero dritto e lascerebbero una traccia proprio lì.",
+    "enthusiast": "Sulla lastra nessun atomo è andato dritto. Un orientamento di traverso non riceve spinta: se esistesse, al centro ci sarebbe una terza traccia.",
+    "researcher": "Il deposito non ha atomi indeflessi. Un orientamento perpendicolare dà forza nulla e un fascio centrale; non c'è. Compaiono solo due proiezioni."
+  },
+  "ch05.formula.triplet": "F uguale più o meno mu per la derivata parziale di B rispetto a z, oppure zero",
+  "ch05.step.count": "Passo {n} di {total}",
+  "ch05.step.proposal.place": "Francoforte, 1921",
+  "ch05.step.proposal.task": {
+    "explorer": "Stern ha un'idea. Un atomo d'argento è una calamita minuscola, e una calamita in un *campo magnetico* irregolare viene spinta, non solo girata. Manda un *fascio* di atomi d'argento lì dentro e guarda dove arrivano.",
+    "enthusiast": "All'istituto di Born a Francoforte, Stern vuole mettere alla prova la *quantizzazione spaziale*: la regola per cui un atomo in un *campo magnetico* può puntare solo in poche direzioni. Un atomo d'argento è una piccola calamita; in un campo che cambia da punto a punto viene spinto, più o meno secondo come punta.",
+    "researcher": "Stern propone una prova diretta della *quantizzazione spaziale*. Un atomo d'argento porta un *momento magnetico*; in un campo disomogeneo la forza dipende dalla proiezione del momento sul campo. Un *fascio* in un campo così scrive le proiezioni su una lastra."
+  },
+  "ch05.step.proposal.argument": {
+    "explorer": "Se ogni direzione è possibile, ogni atomo riceve una spinta diversa: la macchia si allarga soltanto in una striscia. Se le direzioni sono poche, il fascio si rompe in pochi pezzi separati. Molti dubitano che la regola sia reale.",
+    "enthusiast": "Classicamente il campo fa solo girare ogni atomo attorno a sé, con lo stesso angolo: ogni angolo dà una spinta diversa, e la macchia si allarga in una striscia. Con la *quantizzazione spaziale* il fascio si rompe in pochi pezzi. Per Stern la prova deciderebbe. Debye aveva chiamato gli orientamenti un orario per gli elettroni; Born ci vedeva un'espressione simbolica.",
+    "researcher": "Classicamente, per il teorema di Larmor, ogni momento gira attorno al campo con angolo fisso; le proiezioni prendono ogni valore e il *fascio* si allarga soltanto. Con la *quantizzazione spaziale* esistono poche proiezioni e il fascio si divide. Stern: l'esperimento deciderebbe senza ambiguità fra la visione quantistica e quella classica. Per Born la quantizzazione era una specie di espressione simbolica."
+  },
+  "ch05.step.november.place": "Francoforte, novembre 1921",
+  "ch05.step.november.task": {
+    "explorer": "Stern è andato a insegnare a Rostock. Gerlach continua da solo. A campo spento gli atomi d'argento lasciano sul vetro una piccola macchia rotonda. Ora accende il campo.",
+    "enthusiast": "Stern è partito per Rostock in ottobre. Gerlach fa la prima prova da solo: il fascio passa da un piccolo foro rotondo, poi nel magnete, e arriva sul vetro. A campo spento lascia una piccola macchia rotonda. Accende il campo.",
+    "researcher": "Con Stern a Rostock da ottobre, Gerlach fa la prima prova a campo acceso. Un diaframma rotondo dà forma al *fascio*; senza campo lascia sul vetro una sola piccola macchia."
+  },
+  "ch05.step.november.argument": {
+    "explorer": "La macchia si allarga, e basta. Una striscia, o pochi pezzi troppo vicini per distinguerli? L'immagine è troppo sfocata per dirlo. Una cosa è certa: l'atomo d'argento è una calamita.",
+    "enthusiast": "La macchia si allarga. Quindi il campo spinge davvero gli atomi: l'atomo d'argento è una calamita. Ma una striscia e pochi pezzi vicini si confondono, a questa nitidezza. Gerlach e Stern non affermano di più.",
+    "researcher": "La macchia si allarga. Gerlach e Stern concludono solo che l'atomo d'argento ha un *momento magnetico*. Una banda continua e una separazione sfumata dall'immagine del diaframma rotondo non si distinguono a questa risoluzione: la prova non decide fra le due visioni."
+  },
+  "ch05.step.february.place": "Francoforte, febbraio 1922",
+  "ch05.step.february.task": {
+    "explorer": "Gerlach cambia il foro rotondo con una fessura sottile e fa andare il fascio tutta la notte. Senza quanti: una striscia. Bohr: solo due direzioni. Altri ne aggiungono una terza, di traverso, dove gli atomi tirano dritto. Monta l'apparato.",
+    "enthusiast": "Dopo un incontro a Gottinga il foro rotondo diventa una fessura sottile, e Gerlach fa andare il *fascio* per otto ore. Tre attese: una striscia continua, quella classica; due tracce, perché la teoria di Bohr esclude l'orientamento di traverso; tre tracce, con una non deviata al centro, come si aspettano altri. Monta l'apparato.",
+    "researcher": "Dopo l'incontro di Gottinga il diaframma rotondo è sostituito da una fessura; l'esposizione dura otto ore lungo un magnete a lama. La precessione classica dà una banda continua; la teoria di Bohr, che esclude l'orientamento perpendicolare, due fasci; con quell'orientamento permesso, tre, quello centrale non deviato. Monta l'apparato."
+  },
+  "ch05.step.february.go": "Al banco",
+  "ch05.step.reply.place": "Copenaghen, 1922",
+  "ch05.step.reply.task": {
+    "explorer": "Gerlach spedisce a Bohr una cartolina con due fotografie del vetro: senza campo e con il campo.",
+    "enthusiast": "Gerlach spedisce a Bohr una cartolina con due fotografie del vetro, senza campo e con il campo, e si congratula per la conferma della sua teoria.",
+    "researcher": "A febbraio Gerlach manda a Bohr una cartolina con le due fotografie, senza e con campo: la prova sperimentale della *quantizzazione spaziale*, con le congratulazioni per la conferma della sua teoria."
+  },
+  "ch05.step.reply.argument": {
+    "explorer": "Bohr risponde con una domanda: gli atomi stanno davvero solo lungo il campo o contro, mai di traverso? Sul vetro nessun atomo è andato dritto. Perché solo due, nessuno sa ancora dirlo.",
+    "enthusiast": "Bohr risponde con una domanda: gli atomi sono solo paralleli o opposti al campo, mai di traverso? Il centro della lastra è vuoto. Perché le direzioni siano solo due, e come gli atomi si allineino così in fretta, nel 1922 nessuno sa spiegarlo.",
+    "researcher": "Bohr risponde chiedendo se gli atomi siano solo paralleli o opposti al campo, mai perpendicolari. Sulla lastra non c'è alcun atomo indeflesso. Perché due proiezioni, e come gli atomi si allineino senza urti, resta aperto nel 1922."
+  }
 }

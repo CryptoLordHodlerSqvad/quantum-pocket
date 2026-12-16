@@ -1,9 +1,9 @@
 {
-  "ch06.title": "Saint Louis, 1923: il quanto che rimbalza",
+  "ch06.title": "Saint Louis, 1923: raggi X gettati di lato",
   "ch06.intro": {
     "explorer": "*Raggi X* contro un blocco di *grafite*. Quelli che escono di lato sono un po' più «*morbidi*» di quelli che entrano. Per la teoria delle onde dovrebbero essere identici. Compton vuole capire perché.",
     "enthusiast": "Da anni si sa che i *raggi X* diffusi da un materiale leggero escono meno penetranti, più «morbidi», di quelli che arrivano. Per la teoria di Thomson un *elettrone* colpito da un'onda vibra e rimanda un'onda della stessa lunghezza. Compton, a Saint Louis, prima pensa alla *fluorescenza*. Poi misura la *lunghezza d'onda* dei raggi diffusi con uno spettrometro a *cristallo*.",
-    "researcher": "I *raggi X* diffusi da elementi leggeri risultano più assorbibili del fascio primario, e la differenza cresce con l'angolo. Nella teoria di Thomson l'*elettrone* libero, forzato dall'onda, irraggia alla stessa *frequenza*: nessuno spostamento. Compton nel 1921 aveva letto i raggi più morbidi come *fluorescenza*. Alla fine del 1922 cambia strada: tratta ogni *quanto* di raggi X come qualcosa che cede energia e *impulso* a un solo elettrone, e mette alla prova la previsione misurando la *lunghezza d'onda* con uno spettrometro di Bragg a *cristallo* di calcite."
+    "researcher": "I *raggi X* diffusi da elementi leggeri risultano più assorbibili del fascio primario, e la differenza cresce con l'angolo. Nella teoria di Thomson l'*elettrone* libero, forzato dall'onda, irraggia alla stessa *frequenza*: nessuno spostamento. Compton nel 1921 aveva letto i raggi più morbidi come *fluorescenza*, e nell'ottobre 1921 aveva preso una prima lettura spostata dello spettrometro per raggi di emettitori in moto. Alla fine del 1922 propone una spiegazione nuova e la mette alla prova misurando la *lunghezza d'onda* con uno spettrometro di Bragg a *cristallo* di calcite."
   },
   "ch06.problem": "Un raggio X diffuso da un elettrone cambia *lunghezza d'onda*?",
   "ch06.known.ch02": {
@@ -17,9 +17,9 @@
   "ch06.instrument.sodium": "Lampada al sodio",
   "ch06.instrument.prism": "Prisma di vetro",
   "ch06.hint.sodium": {
-    "explorer": "Lo spostamento è sempre piccolissimo. Sulla luce gialla del sodio non si vedrebbe mai. Servono raggi X, con una lunghezza d'onda minuscola.",
-    "enthusiast": "Lo spostamento di Compton ha sempre la stessa grandezza, qualunque sia la luce. Sulla luce visibile è una parte su centinaia di migliaia: invisibile. Sui *raggi X*, che hanno *lunghezze d'onda* migliaia di volte più corte, diventa qualche per cento.",
-    "researcher": "Lo spostamento dipende solo dall'angolo, non dalla *lunghezza d'onda* di partenza. Compton nota che va da qualche per cento per i *raggi X* comuni a oltre il doppio per i *raggi gamma*. Sulla riga gialla del sodio sarebbe di pochi milionesimi, paragonabili alla larghezza della riga in una lampada al sodio calda; e un *cristallo* di calcite non riflette alla Bragg la luce visibile."
+    "explorer": "La domanda riguarda i raggi X gettati di lato. Una lampada al sodio dà luce gialla, non raggi X, e un cristallo non separa la luce visibile.",
+    "enthusiast": "I raggi studiati sono i *raggi X* diffusi dalla *grafite*. Una lampada al sodio dà luce visibile, con una *lunghezza d'onda* migliaia di volte più lunga, e il *cristallo* di calcite non la separa.",
+    "researcher": "La domanda riguarda i *raggi X*: una lampada al sodio emette luce visibile, migliaia di volte più lunga in *lunghezza d'onda*, che un *cristallo* di calcite non riflette alla Bragg. Un cambio di lunghezza d'onda nella diffusione va cercato nei raggi studiati."
   },
   "ch06.hint.prism": {
     "explorer": "Il vetro non piega i raggi X: passano quasi dritti. Per separarli per lunghezza d'onda serve un cristallo.",
@@ -33,7 +33,7 @@
   },
   "ch06.hypothesis.compton": {
     "explorer": "Compton: il raggio X è fatto di quanti, e ognuno urta un solo elettrone come una palla da biliardo. L'elettrone rincula e il quanto riparte con meno energia: lunghezza d'onda più lunga.",
-    "enthusiast": "Compton, nel 1923: ogni *quanto* di *raggi X* porta energia e *impulso*, e li spende tutti su un solo *elettrone*. L'elettrone rincula, il quanto diffuso ha meno energia, quindi una *lunghezza d'onda* più lunga. Lo spostamento cresce con l'angolo e non dipende dal materiale.",
+    "enthusiast": "Compton, alla fine del 1922: ogni *quanto* di *raggi X* porta energia e *impulso*, e li spende tutti su un solo *elettrone*. L'elettrone rincula, il quanto diffuso ha meno energia, quindi una *lunghezza d'onda* più lunga.",
     "researcher": "Compton tratta il quanto come portatore di energia hν e *impulso* hν/c, che urta un *elettrone* libero e fermo. Conservando energia e impulso nel singolo urto, con la massa relativistica dell'elettrone, ricava che la *lunghezza d'onda* diffusa aumenta di una quantità che dipende solo dall'angolo e dalle costanti h, m, c: nessuna costante da aggiustare. Debye arriva alla stessa formula da solo, a Zurigo, nello stesso inverno."
   },
   "ch06.choice.same": "La stessa lunghezza d'onda",
@@ -55,9 +55,9 @@
     "researcher": "Compton stima l'intensità diffusa circa {fraction} volte più debole di quella primaria: con la *camera di ionizzazione* il segnale è minimo, e i punti delle sue curve sono, scrive, «a little erratic». Le forme dei picchi restano chiare."
   },
   "ch06.anecdote.fluorescence": {
-    "explorer": "Due anni prima Compton pensava che i raggi più morbidi fossero *fluorescenza* della grafite. Alla fine del 1922 cambia idea.",
-    "enthusiast": "Nel 1921 Compton aveva spiegato i raggi diffusi più morbidi come *fluorescenza*: il materiale che emette raggi suoi. Nel 1923, in una nota, scrive che le nuove considerazioni portano dall'altra parte.",
-    "researcher": "Nel 1921, sul Philosophical Magazine, Compton aveva attribuito la radiazione secondaria più morbida a una *fluorescenza* del diffusore. Nell'articolo del 1923, in nota, scrive che le considerazioni nuove indicano un'altra spiegazione: lo spostamento è nella diffusione stessa, non in un'emissione propria del materiale."
+    "explorer": "Nel 1921 Compton spiega i raggi più morbidi come *fluorescenza*: il materiale che emette raggi suoi, un po' più lunghi di quelli che riceve.",
+    "enthusiast": "Nel 1921, sul Philosophical Magazine, Compton spiega i raggi diffusi più morbidi come *fluorescenza*: il diffusore che emette raggi suoi, più lunghi di quelli che riceve.",
+    "researcher": "Nel 1921, sul Philosophical Magazine, Compton attribuisce la radiazione secondaria più morbida a una *fluorescenza* del diffusore eccitata dai raggi primari: un processo classico che dà una componente di *lunghezza d'onda* maggiore."
   },
   "ch06.anecdote.debye": {
     "explorer": "Debye, a Zurigo, trova la stessa formula da solo, nello stesso inverno. Il suo articolo esce prima di quello di Compton, che però l'aveva spedito prima.",
@@ -65,9 +65,9 @@
     "researcher": "Debye firma a Zurigo il suo articolo a marzo 1923, ed esce in aprile sulla Physikalische Zeitschrift. Cita le misure di Compton, non la sua teoria, e scrive che l'idea gli era venuta già da tempo. Compton aveva spedito il suo il tredici dicembre 1922 e lo vede stampato a maggio. Nell'articolo di novembre Compton rimanda anche a Debye."
   },
   "ch06.anecdote.duane": {
-    "explorer": "A Harvard Duane rifà l'esperimento e lo spostamento non lo trova. Più di un anno dopo, con uno strumento migliore, lo trova anche lui.",
-    "enthusiast": "A Harvard Clark e Duane non vedono nessuna riga spostata e propongono un'altra spiegazione, una radiazione emessa dagli *elettroni* strappati agli atomi. Alla fine del 1924 Allison e Duane, con un apparato migliore, la trovano: la formula di Compton descrive gran parte della radiazione diffusa.",
-    "researcher": "Nel 1923 Clark e Duane, a Harvard, diffondono *raggi X* su *grafite* e non trovano lo spostamento; propongono una «radiazione terziaria» prodotta dai fotoelettroni. Nel dicembre 1924 Allison e Duane, con un apparato rivisto, comunicano che l'equazione di Compton rappresenta le *lunghezze d'onda* di gran parte della radiazione secondaria. Il dubbio più autorevole cade dopo un anno di misure."
+    "explorer": "A Harvard Clark e Duane all'inizio non vedono nessuna riga spostata. Poi Duane spiega i raggi spostati come raggi di elettroni strappati al bersaglio. Misurando di nuovo con più cura, il suo laboratorio trova lo spostamento di Compton.",
+    "enthusiast": "Nel 1923 Clark e Duane, a Harvard, diffondono *raggi X* del tungsteno su *grafite* e non vedono righe spostate; Duane poi spiega i raggi spostati come una «radiazione terziaria» di *elettroni* strappati al bersaglio. Alla fine del 1924 Allison e Duane, con un apparato migliore, trovano che la formula di Compton descrive gran parte della radiazione diffusa.",
+    "researcher": "Nel 1923 Clark e Duane, a Harvard, diffondono *raggi X* del tungsteno su *grafite* e non trovano lo spostamento; Duane poi legge lo spettro spostato come una «radiazione terziaria» prodotta dai fotoelettroni. Nel dicembre 1924 Allison e Duane, con un apparato rivisto, comunicano che l'equazione di Compton rappresenta le *lunghezze d'onda* di gran parte della radiazione secondaria."
   },
   "ch06.anecdote.debate": {
     "explorer": "Allison ricorda che Compton e Duane discussero in pubblico, a una riunione di fisici, il Natale del 1923.",
@@ -86,28 +86,23 @@
   },
   "ch06.history.article": {
     "explorer": "Nel maggio 1923 esce l'articolo di Compton: a novanta gradi il raggio diffuso è più lungo, proprio come prevede la sua formula.",
-    "enthusiast": "Maggio 1923, Physical Review: a novanta gradi Compton misura {measured} picometri contro i {theory} previsti, partendo dalla riga del molibdeno. A novembre aggiunge le misure a tre angoli: il picco spostato cade dove dice la formula.",
-    "researcher": "Compton spedisce l'articolo il tredici dicembre 1922; esce nel maggio 1923. Una sola misura spettroscopica, a novanta gradi su *grafite*: {measured} picometri contro i {theory} della teoria, senza costanti da aggiustare. Nel secondo articolo, novembre 1923, misura a tre angoli: il picco spostato cade sulla previsione entro un decimo di picometro, quello non spostato resta sulla riga primaria."
+    "enthusiast": "Maggio 1923, Physical Review: a novanta gradi Compton misura {measured} picometri contro i {theory} previsti, partendo dalla riga del molibdeno.",
+    "researcher": "Compton spedisce l'articolo il tredici dicembre 1922; esce nel maggio 1923. Una sola misura spettroscopica, a novanta gradi su *grafite*: {measured} picometri contro i {theory} della teoria, senza costanti da aggiustare."
   },
   "ch06.history.doubt": {
-    "explorer": "Non tutti ci credono. Duane non vede lo spostamento. Bohr, Kramers e Slater propongono che l'energia si conservi solo in media, non in ogni urto.",
-    "enthusiast": "Fra il 1923 e il 1924 il *quanto* di Compton ha due oppositori. Duane non trova la riga spostata. Bohr, Kramers e Slater propongono una teoria in cui energia e *impulso* si conservano solo in media, non nel singolo urto: così si salva l'onda.",
-    "researcher": "Fra il 1923 e il 1924 due vie evitano il quanto con *impulso*. Clark e Duane spiegano i raggi morbidi con una radiazione terziaria dei fotoelettroni. Bohr, Kramers e Slater, nel 1924, propongono una visione statistica: energia e impulso conservati solo in media, non evento per evento. Compton e Simon, nel 1925, la dichiarano inconciliabile con i loro dati. Qui la proposta è riportata come la riassumono Compton e Simon."
-  },
-  "ch06.history.coincidences": {
-    "explorer": "Nel 1925 due esperimenti guardano gli urti uno per uno: l'elettrone e il raggio diffuso partono insieme e nella direzione giusta. Energia e *impulso* si conservano in ogni urto.",
-    "enthusiast": "Nel 1925 Bothe e Geiger, con due contatori, vedono l'*elettrone* di rinculo e il *quanto* diffuso arrivare nello stesso istante. Compton e Simon, con la *camera a nebbia*, vedono che il quanto parte nella direzione dettata dal rinculo. La teoria di Bohr, Kramers e Slater viene abbandonata.",
-    "researcher": "Nel 1925 arrivano le *coincidenze*. Bothe e Geiger contano con due contatori l'*elettrone* di rinculo e il *quanto* diffuso: arrivano nello stesso istante. Compton e Simon, nella *camera a nebbia*, trovano che la direzione del quanto diffuso segue quella del rinculo, urto per urto. Il primo è la simultaneità, il secondo la direzione: insieme dicono che energia e *impulso* si conservano nel singolo urto. La visione statistica di Bohr, Kramers e Slater viene abbandonata."
+    "explorer": "Non tutti ci credono. A Harvard Duane cerca un'altra causa dei raggi spostati. Bohr, Kramers e Slater propongono che l'energia si conservi solo in media, non in ogni urto.",
+    "enthusiast": "Fra il 1923 e il 1924 il *quanto* di Compton ha due oppositori. Duane spiega i raggi spostati in un altro modo, con *elettroni* strappati al bersaglio. Bohr, Kramers e Slater propongono una teoria in cui energia e *impulso* si conservano solo in media, non nel singolo urto: così si salva l'onda.",
+    "researcher": "Fra il 1923 e il 1924 due vie evitano il quanto con *impulso*. Clark e Duane spiegano i raggi spostati con una radiazione terziaria dei fotoelettroni. Bohr, Kramers e Slater, nel 1924, propongono una visione statistica: energia e impulso conservati solo in media, non evento per evento. Qui la proposta è riportata come la riassumono Compton e Simon."
   },
   "ch06.hint.thomson": {
     "explorer": "Guarda il grafico: il picco non è dove era quello che arrivava, si è spostato verso le lunghezze d'onda lunghe. Un'onda che fa solo vibrare l'elettrone non si sposterebbe.",
-    "enthusiast": "Il picco diffuso cade a una *lunghezza d'onda* più lunga di quella incidente, e lo spostamento cresce con l'angolo. Nella teoria di Thomson la *frequenza* diffusa è quella dell'onda: nessuno spostamento.",
-    "researcher": "Il picco modificato è spostato verso *lunghezze d'onda* maggiori, con uno spostamento che cresce con l'angolo e non dipende dal bersaglio. La diffusione di Thomson su un *elettrone* fermo conserva la *frequenza*; lo spostamento chiede un urto in cui l'elettrone porta via energia e *impulso*."
+    "enthusiast": "Il picco diffuso cade a una *lunghezza d'onda* più lunga di quella incidente. Nella teoria di Thomson la *frequenza* diffusa è quella dell'onda: nessuno spostamento.",
+    "researcher": "Il picco modificato è spostato verso *lunghezze d'onda* maggiori. La diffusione di Thomson su un *elettrone* fermo conserva la *frequenza*: lo spostamento chiede un altro meccanismo."
   },
   "ch06.wonder": {
-    "explorer": "Il picco diffuso si è spostato. Ruota il rilevatore: più l'angolo è grande, più si sposta. Ogni quanto di luce cede energia e impulso a un solo elettrone, come in un urto.",
-    "enthusiast": "Il picco diffuso non è dove era quello in arrivo. Ruotando il rilevatore lo spostamento cresce con l'angolo, e cambiando bersaglio resta uguale. Un *quanto* di luce porta *impulso* e lo cede in un urto con un solo *elettrone*.",
-    "researcher": "Lo spostamento dipende solo dall'angolo e da h, m, c: a novanta gradi vale la *lunghezza d'onda di Compton* dell'*elettrone*, poco più di due picometri, qualunque sia il bersaglio leggero. È il primo esperimento in cui il *quanto* di luce si comporta come portatore di *impulso* in un urto singolo: dopo il 1923 il quanto di Einstein, proposto nel 1905 per l'energia e dotato di impulso più tardi, diventa difficile da respingere."
+    "explorer": "Il picco diffuso si è spostato, quanto prevede l'urto di Compton. Ogni quanto di luce cede energia e impulso a un solo elettrone.",
+    "enthusiast": "Il picco diffuso cade dove lo ha calcolato Compton, senza costanti da aggiustare. Un *quanto* di luce porta *impulso* e lo cede in un urto con un solo *elettrone*.",
+    "researcher": "A novanta gradi lo spostamento vale la *lunghezza d'onda di Compton* dell'*elettrone*, poco più di due picometri, senza costanti da aggiustare. È il primo esperimento in cui il *quanto* di luce si comporta come portatore di *impulso* in un urto singolo: il quanto di Einstein, proposto nel 1905 per l'energia e dotato di impulso più tardi, diventa difficile da respingere."
   },
   "ch06.unshifted": {
     "explorer": "Una parte dei raggi resta dov'era. Visto da oggi: se l'elettrone è legato stretto al suo atomo, a rinculare è l'atomo intero, molto più pesante, e lo spostamento diventa troppo piccolo da vedere.",
@@ -115,26 +110,26 @@
     "researcher": "Visto da oggi: se il quanto incontra un *elettrone* legato stretto, a prendere l'*impulso* è l'atomo intero, decine di migliaia di volte più pesante, e lo spostamento diventa troppo piccolo da vedere. Negli atomi pesanti questi elettroni sono di più: la riga non spostata cresce. Compton nel 1923 ipotizzava che il quanto si distribuisse su molti elettroni, rendendo possibile l'interferenza, e attribuiva una parte della riga alla riflessione sui cristalli della *grafite*; a novembre ammette che la distribuzione resta «sconcertante»."
   },
   "ch06.ladder.point": {
-    "explorer": "Guarda il grafico: il picco diffuso è sotto quello in arrivo o più a destra? Cerca il disegno con la stessa forma.",
-    "enthusiast": "Confronta il picco diffuso con la riga in arrivo: coincidono o il diffuso è spostato verso *lunghezze d'onda* maggiori? Cerca il disegno che lo prevede.",
-    "researcher": "Una previsione mette il picco diffuso sulla riga incidente a ogni angolo, l'altra lo sposta di una quantità che cresce con l'angolo. Confronta il grafico con ciascuna."
+    "explorer": "Guarda il grafico: dov'è il picco diffuso rispetto alla riga in arrivo? Poi leggi che cosa si aspetta ogni carta.",
+    "enthusiast": "Confronta il picco diffuso con la riga in arrivo: coincidono o il diffuso è spostato verso *lunghezze d'onda* maggiori? Poi leggi che cosa si aspetta ogni carta.",
+    "researcher": "Una previsione mette il picco diffuso sulla riga incidente, l'altra lo sposta verso lunghezze d'onda maggiori. Confronta il grafico con ciascuna."
   },
   "ch06.ladder.idle": {
-    "explorer": "Guarda i disegni sotto le carte: il picco resta fermo o si sposta?",
-    "enthusiast": "Un disegno tiene il picco fermo, l'altro lo sposta: quale ti aspetti?",
-    "researcher": "Stessa lunghezza d'onda o spostamento con l'angolo: quale ti aspetti?"
+    "explorer": "Leggi le due carte: che cosa si aspetta ciascuna per il picco diffuso?",
+    "enthusiast": "Una carta tiene fermo il picco, l'altra lo sposta: quale ti aspetti?",
+    "researcher": "Stessa lunghezza d'onda o una più lunga: quale ti aspetti?"
   },
   "ch06.ladder.askName": "Compton",
   "ch06.ladder.ask": {
     "explorer": "La mia ipotesi: un quanto di raggi X spende tutta la sua energia e il suo impulso su un solo elettrone. L'elettrone rincula, e il quanto che esce ha meno energia: una lunghezza d'onda più lunga.",
-    "enthusiast": "Suppongo che un *quanto* di *raggi X*, quando viene diffuso, spenda tutta la sua energia e il suo *impulso* su un *elettrone* particolare, che rincula. Al quanto diffuso resta meno energia, quindi la sua *lunghezza d'onda* è più lunga, tanto più quanto più grande è l'angolo.",
-    "researcher": "La mia ipotesi: quando un *quanto* di *raggi X* viene diffuso, spende tutta la sua energia e il suo *impulso* su un *elettrone* particolare, che lo diffonde in una direzione definita e rincula. Il quanto diffuso perde l'energia cinetica del rinculo, quindi la sua *lunghezza d'onda* cresce con l'angolo, e la formula non contiene alcuna costante aggiustabile."
+    "enthusiast": "Suppongo che un *quanto* di *raggi X*, quando viene diffuso, spenda tutta la sua energia e il suo *impulso* su un *elettrone* particolare, che rincula. Al quanto diffuso resta meno energia, quindi la sua *lunghezza d'onda* è più lunga.",
+    "researcher": "La mia ipotesi: quando un *quanto* di *raggi X* viene diffuso, spende tutta la sua energia e il suo *impulso* su un *elettrone* particolare, che lo diffonde in una direzione definita e rincula. Il quanto diffuso perde l'energia cinetica del rinculo, quindi la sua *lunghezza d'onda* è più lunga, e la formula non contiene alcuna costante aggiustabile."
   },
-  "ch06.ladder.askBy": "Compton, 1923",
+  "ch06.ladder.askBy": "Compton, dicembre 1922",
   "ch06.depthSample": {
-    "explorer": "Un raggio X che rimbalza su un elettrone riparte un po' più lungo.",
-    "enthusiast": "Il raggio X diffuso ha una lunghezza d'onda più lunga, tanto più quanto è grande l'angolo.",
-    "researcher": "Lo spostamento di Compton dipende solo dall'angolo e dalla lunghezza d'onda di Compton dell'elettrone."
+    "explorer": "Raggi X gettati di lato da un blocco di grafite: che cosa succede loro?",
+    "enthusiast": "Raggi X diffusi dalla grafite ad angolo retto: tengono la lunghezza d'onda con cui sono arrivati?",
+    "researcher": "La lunghezza d'onda dei raggi X diffusi dalla grafite, misurata con uno spettrometro a cristallo."
   },
   "ch06.then.thomson": "Nel 1923 la teoria di Thomson non spiegava i raggi più morbidi.",
   "ch06.then.compton": "Nel 1923 Compton spiegava lo spostamento con un quanto che urta.",
@@ -145,7 +140,7 @@
     "researcher": "Compton chiude il primo articolo sulla «difficile questione» del rapporto fra interferenza e teoria dei quanti: il quanto con *impulso* si misura per diffrazione su un *cristallo*, un effetto d'onda. Resta da capire la riga non spostata, che a novembre chiama «sconcertante». E fino al 1925 resta in piedi la proposta di Bohr, Kramers e Slater: la conservazione vale nel singolo urto o solo in media?"
   },
   "ch06.explore.explain": {
-    "explorer": "Ruota il rilevatore e cambia bersaglio. Il picco spostato si allontana con l'angolo e non cambia con il materiale. Cambia invece quanto pesa il picco fermo.",
+    "explorer": "Cambia l'angolo e il bersaglio. Il picco spostato si allontana con l'angolo e non cambia con il materiale. Cambia invece quanto pesa il picco fermo.",
     "enthusiast": "Lo spostamento cresce con l'angolo: nullo davanti, massimo all'indietro. Cambiando bersaglio il picco spostato resta dov'è; cambia l'altezza della riga non spostata, più alta nei materiali pesanti.",
     "researcher": "Lo spostamento vale la *lunghezza d'onda di Compton* per uno meno il coseno dell'angolo: zero in avanti, uguale a quella lunghezza a novanta gradi, doppio all'indietro. Non dipende dal bersaglio. Il peso della riga non spostata cresce con il *numero atomico*: è la parte diffusa da *elettroni* legati stretti. Il motore usa le costanti di oggi; Compton misurò fino a centotrentacinque gradi."
   },
@@ -175,7 +170,7 @@
     "enthusiast": "Lo spettrometro trova la lettura più alta a {peak} pm: {shift} pm più lunga dei {lambda0} pm della riga del molibdeno. Nella teoria di Thomson l'elettrone irraggia alla frequenza dell'onda che lo muove, quindi il picco diffuso sarebbe dovuto restare a {lambda0} pm.",
     "researcher": "Lettura più alta a {peak} pm, {shift} pm sopra i {lambda0} pm incidenti, ben oltre la dispersione delle letture. La diffusione di Thomson su un elettrone libero e fermo conserva la frequenza: l'intero picco diffuso dovrebbe stare sulla riga incidente a ogni angolo. Una piccola riga non spostata c'è, ma il picco principale si è mosso."
   },
-  "ch06.angles.prompt": "Ruota il rilevatore a un altro angolo.",
+  "ch06.angles.prompt": "Guarda un altro angolo.",
   "ch06.angleButton": "{angle}°",
   "ch06.detectorAngle": "Angolo del rilevatore",
   "ch06.shiftValue": "{angle}°: spostamento {shift} pm, riga diffusa a {line} pm",
@@ -214,5 +209,72 @@
     "explorer": "Misurato nel {year} da {authors}: {value} pm a {angle}° ({journal} {volume}, {pages})",
     "enthusiast": "Misurato nel {year} da {authors}: {value} pm a {angle}° ({journal} {volume}, {pages})",
     "researcher": "{authors}, {journal} {volume}, {pages} ({year}): riga spostata a {angle}°, {value} pm, incertezza non pubblicata"
+  },
+  "ch06.anecdote.coincidences": {
+    "explorer": "Nel 1925 due esperimenti guardano gli urti uno per uno: l'elettrone e il raggio diffuso partono insieme e nella direzione giusta. Energia e *impulso* si conservano in ogni urto.",
+    "enthusiast": "Nel 1925 Bothe e Geiger, con due contatori, vedono l'*elettrone* di rinculo e il *quanto* diffuso arrivare nello stesso istante. Compton e Simon, con la *camera a nebbia*, vedono che il quanto parte nella direzione dettata dal rinculo. La teoria di Bohr, Kramers e Slater viene abbandonata.",
+    "researcher": "Nel 1925 arrivano le *coincidenze*. Bothe e Geiger contano con due contatori l'*elettrone* di rinculo e il *quanto* diffuso: arrivano nello stesso istante. Compton e Simon, nella *camera a nebbia*, trovano che la direzione del quanto diffuso segue quella del rinculo, urto per urto. Il primo è la simultaneità, il secondo la direzione: insieme dicono che energia e *impulso* si conservano nel singolo urto. La visione statistica di Bohr, Kramers e Slater viene abbandonata."
+  },
+  "ch06.step.count": "Passo {n} di {total}",
+  "ch06.step.today": "Come lo vediamo oggi",
+  "ch06.step.curve.compton": "Formula di Compton",
+  "ch06.step.curve.tertiary": "Radiazione terziaria di Duane",
+  "ch06.step.barkla.place": "Liverpool, 1906",
+  "ch06.step.barkla.task": {
+    "explorer": "I *raggi X* sono una luce invisibile che attraversa la materia, e un blocco di materia ne getta un po' di lato. Barkla si chiede: i raggi gettati di lato si comportano come farebbe la luce?",
+    "enthusiast": "I *raggi X* attraversano la materia, e un blocco di materiale leggero ne getta una parte di lato. Per la teoria di Thomson l'onda scuote gli *elettroni*, che mandano onde loro. Barkla mette alla prova una conseguenza: raggi gettati di lato due volte dovrebbero essere più forti in alcune direzioni che in altre.",
+    "researcher": "Barkla diffonde *raggi X* ad angolo retto da un radiatore leggero, poi diffonde di nuovo quel fascio ad angolo retto, in due piani perpendicolari. La teoria di Thomson dell'*elettrone* forzato prevede che il fascio diffuso una volta vibri in una sola direzione, quindi la seconda diffusione cambia fra i due piani."
+  },
+  "ch06.step.barkla.argument": {
+    "explorer": "Gettati di lato due volte, i raggi sono molto più forti in una direzione che nell'altra, anche se non del tutto, come farebbe la luce. I raggi X sembrano un tipo di luce.",
+    "enthusiast": "I raggi diffusi due volte sono molto più forti in un piano che nell'altro, anche se non del tutto. È ciò che si aspettano le onde di Thomson. Compton la chiamerà poi la prima prova forte che raggi X e luce si somigliano.",
+    "researcher": "Forte polarizzazione dei raggi X diffusi ad angolo retto, lontana dall'essere completa. Concorda con la diffusione classica di Thomson da elettroni forzati; Compton la conterà poi come la prima prova forte che i raggi X hanno la stessa natura della luce."
+  },
+  "ch06.step.gamma.place": "Cambridge e Saint Louis, 1919–1921",
+  "ch06.step.gamma.task": {
+    "explorer": "I raggi gamma sono come i raggi X, solo più penetranti. Quelli gettati di lato dalla materia sono più *morbidi*: un foglio di piombo li ferma più facilmente. Compton misura quanto, angolo per angolo.",
+    "enthusiast": "Da Gray nel 1913 e Florance nel 1914 si sa che i *raggi gamma* gettati di lato dalla materia sono più *morbidi*, fermati più facilmente da un foglio di piombo. Compton misura quanto facilmente il piombo li ferma a quattro angoli, dal dritto avanti fino a ben indietro.",
+    "researcher": "Compton misura l'assorbimento nel piombo dei raggi gamma del radio C diffusi dalla materia a quattro angoli, dopo Gray (1913) e Florance (1914): quanta massa di piombo per unità di superficie dimezza il fascio dice quanto è *morbido*."
+  },
+  "ch06.step.gamma.argument": {
+    "explorer": "Più i raggi sono gettati indietro, più sono morbidi. Compton pensa che la materia emetta raggi suoi, un po' più lunghi: *fluorescenza*. Nell'ottobre 1921 una prima riga spostata non gli fa cambiare idea.",
+    "enthusiast": "Il piombo ferma i raggi tanto più facilmente quanto più sono gettati indietro. Compton lo legge come *fluorescenza*: il diffusore che emette raggi suoi, di *lunghezza d'onda* maggiore. Nell'ottobre 1921 una prima lettura dello spettrometro mostra una riga spostata, e lui la prende per raggi di emettitori in moto. L'assorbimento da solo non dice quanto è grande il cambiamento.",
+    "researcher": "Coefficienti di assorbimento di massa nel piombo: {a0} dritto avanti, {a45} a quarantacinque gradi, {a90} a novanta, {a135} a centotrentacinque. Compton li legge come una radiazione fluorescente mescolata al fascio diffuso, un processo classico. Nell'ottobre 1921 uno spettrometro mostra una riga spostata, che lui prende per uno spostamento Doppler di emettitori in moto. L'assorbimento fissa una *lunghezza d'onda* solo all'incirca."
+  },
+  "ch06.step.spectrum.place": "Saint Louis, dicembre 1922",
+  "ch06.step.spectrum.task": {
+    "explorer": "Compton punta un *cristallo* sui raggi X che la *grafite* getta di lato, a {angle} gradi. Il cristallo separa i raggi per *lunghezza d'onda*: dove cade il picco è la lunghezza d'onda. Monta il banco.",
+    "enthusiast": "Compton punta uno spettrometro a *cristallo* di calcite sui *raggi X* diffusi dalla *grafite* a {angle} gradi. Il cristallo riflette ogni *lunghezza d'onda* a un angolo suo, quindi la posizione di un picco è una lunghezza d'onda. Monta il banco e confronta il picco diffuso con la riga in arrivo.",
+    "researcher": "Riga K-alfa del molibdeno su *grafite*, diffusa a {angle} gradi, analizzata da uno spettrometro di Bragg con *cristallo* di calcite e camera a ionizzazione. Monta il banco."
+  },
+  "ch06.step.spectrum.go": "Al banco",
+  "ch06.step.angles.place": "Saint Louis, 1923",
+  "ch06.step.angles.task": {
+    "explorer": "Compton controlla la sua formula ad altri angoli. Scegli tu dove guarda lo spettrometro: un po' in avanti, ad angolo retto o più indietro.",
+    "enthusiast": "La formula di Compton dice dove deve cadere il picco diffuso a ogni angolo. Lui misura a tre angoli; tu scegli quale, uno alla volta.",
+    "researcher": "Secondo articolo, firmato nel maggio 1923: la riga modificata a tre angoli di diffusione, contro una formula senza costanti aggiustabili. Scegli l'angolo."
+  },
+  "ch06.step.angles.ask": "A quale angolo misuri?",
+  "ch06.step.angles.option": "{angle} gradi",
+  "ch06.step.angles.holds": "Anche a questo angolo il picco cade sulla formula di Compton.",
+  "ch06.step.angles.fails": "A questo angolo il picco si stacca dalla formula di Compton.",
+  "ch06.step.duane.place": "Harvard, 1923–1924",
+  "ch06.step.duane.task": {
+    "explorer": "Duane, a Harvard, vede un'altra causa: *elettroni* strappati al carbonio rallentano ed emettono raggi loro. A novanta gradi la sua stima cade sul picco. Scegli un angolo e metti alla prova la sua riga.",
+    "enthusiast": "Duane a Harvard legge i raggi spostati come una «radiazione terziaria»: *elettroni* strappati al carbonio rallentano ed emettono raggi loro, con un'energia fissata dal carbonio, non dall'angolo. A novanta gradi spiega lo spostamento misurato. Il suo laboratorio misura di nuovo: scegli l'angolo.",
+    "researcher": "Duane: lo spettro spostato è radiazione terziaria, la radiazione di frenamento dei fotoelettroni espulsi dal diffusore; a novanta gradi l'energia spesa per liberare un *elettrone* K del carbonio spiega lo spostamento. Solo la dipendenza da angolo e bersaglio può decidere. Allison e Duane ripetono la misura: scegli l'angolo."
+  },
+  "ch06.step.duane.ask": "A quale angolo misuri?",
+  "ch06.step.duane.option": "{angle} gradi",
+  "ch06.step.duane.holds": "A questo angolo il picco cade sulla riga di Duane.",
+  "ch06.step.duane.fails": {
+    "explorer": "Qui il picco è fuori dalla riga di Duane: i suoi raggi non dovrebbero muoversi con l'angolo, il picco invece si muove. Nel 1924 Duane ritira la sua obiezione.",
+    "enthusiast": "Il picco si stacca dalla riga di Duane: una radiazione fissata dal carbonio resterebbe ferma, il picco invece si muove con l'angolo. Misurando con più cura, il laboratorio di Duane trova lo spostamento di Compton, e nel 1924 Duane ritira la sua obiezione.",
+    "researcher": "La riga modificata si muove con l'angolo, cosa che la radiazione terziaria non può fare. Ripetute con maggiore precisione nel laboratorio di Duane, le misure danno ragione a Compton; nel 1924 Duane ritira le obiezioni e riporta buone misure dello spostamento calcolato per un quanto che urta un elettrone libero."
+  },
+  "ch06.step.duane.today": {
+    "explorer": "Oggi: a ogni angolo la riga spostata è dove la mette l'urto di Compton, qualunque bersaglio leggero diffonda i raggi X.",
+    "enthusiast": "Vista da oggi, la riga spostata segue la formula di Compton a ogni angolo e per ogni bersaglio leggero: un *quanto* che urta un *elettrone*. Nel 1925 esperimenti a coincidenza mostrano energia e *impulso* conservati in ogni singolo urto.",
+    "researcher": "Vista da oggi, la riga modificata è diffusione Compton da *elettroni* quasi liberi a ogni angolo e per ogni bersaglio leggero. Nel 1925 Bothe e Geiger, e Compton e Simon, mostrano energia e *impulso* conservati urto per urto."
   }
 }

@@ -100,14 +100,14 @@
   "prediction": {
     "choices": [
       {
-        "id": "none",
-        "key": "ch02.choice.none",
-        "hypothesis": "einstein"
-      },
-      {
         "id": "later",
         "key": "ch02.choice.later",
         "hypothesis": "wave"
+      },
+      {
+        "id": "none",
+        "key": "ch02.choice.none",
+        "hypothesis": "einstein"
       },
       {
         "id": "unknown",
@@ -163,6 +163,245 @@
     "note": "lithium of fig. 9: nu0 = 59.7e13 Hz (p. 383), W = h nu0 = 2.47 eV, threshold 502 nm. Red 623.5 nm (1.99 eV) is a line of his lamp (p. 380); green 546.1 nm gave nothing on lithium (p. 376); violet 404.7 nm gives K_max 0.59 eV. Energies shown without the contact potential, as Millikan shifts the line (p. 380). The rate of electrons is a game choice. Rate 3 electrons per second for the faint violet and the seconds of each light are game choices (Loki and Ymir, 12/12/2026)",
     "rate": 3
   },
+  "steps": [
+    {
+      "id": "hertz",
+      "person": "Heinrich Hertz",
+      "year": 1887,
+      "act": "scene",
+      "source": "Hertz, Ann. Phys. 31, 983-1000 (1887), pp. 983-984, 997-1000",
+      "grade": "documented",
+      "note": "read on zenodo.org/records/1423827 (#510): only the wall facing spark A shortens spark B; glass, mica and paraffin block, quartz and water do not, coarse metal mesh does nothing; brightness \"is no measure at all\"; facts given \"without attempting a theory\" (p. 1000)"
+    },
+    {
+      "id": "hallwachs",
+      "person": "Wilhelm Hallwachs",
+      "year": 1887,
+      "act": "scene",
+      "params": {
+        "lost": 70,
+        "fast": 5,
+        "slow": 60,
+        "leak": 10,
+        "metres": 3,
+        "all": 10
+      },
+      "source": "Hallwachs, Ann. Phys. 33, 301-312 (1888), pp. 301-304, 309-311",
+      "grade": "documented",
+      "note": "read on zenodo.org/records/1423835 (#510), dated Leipzig, 20 Dec 1887: negative zinc plate loses 70% of the divergence in 5 s, all in 10 s; positive 10% in 60 s, which he gives another cause (p. 309); glass and mica stop the effect, quartz passes it; seen up to 3 m"
+    },
+    {
+      "id": "lenard",
+      "person": "Philipp Lenard",
+      "year": 1902,
+      "act": "bet",
+      "law": "classical",
+      "params": {
+        "factor": 70,
+        "change": 1
+      },
+      "experiment": {
+        "x": "intensity",
+        "workFunction": 4.3,
+        "sigma": 0.01,
+        "domain": [
+          0,
+          75
+        ],
+        "rate": 3,
+        "lights": [
+          {
+            "id": "dim",
+            "wavelength": 2.5e-7,
+            "seconds": 1,
+            "intensity": 1
+          },
+          {
+            "id": "middle",
+            "wavelength": 2.5e-7,
+            "seconds": 1,
+            "intensity": 10
+          },
+          {
+            "id": "bright",
+            "wavelength": 2.5e-7,
+            "seconds": 1,
+            "intensity": 70
+          }
+        ]
+      },
+      "source": "Lenard, Ann. Phys. 8, 149-198 (1902), pp. 154-155, 166-170",
+      "grade": "told",
+      "note": "read on zenodo.org/records/1424009 (#510): arc intensity changed about 70:1, stopping voltage changed \"nicht um 1 Proc.\" (p. 167); he expected the energy taken from light to grow with intensity (p. 166); trigger hypothesis p. 170. Reconstruction: the metal and the line are not read; a zinc-like work function of 4.3 eV (modern value) and 250 nm are game choices, as is the error of 0.01 V. The law drawn, energy proportional to intensity through the faintest point, is the classical expectation written as a curve, not Lenard's formula"
+    },
+    {
+      "id": "einstein",
+      "person": "Albert Einstein",
+      "year": 1905,
+      "act": "scene",
+      "params": {
+        "estimate": 4.3
+      },
+      "source": "Einstein, Ann. Phys. 17, 132-148 (1905), sec. 8; Millikan, Phys. Rev. 7, 355-388 (1916), p. 355",
+      "grade": "documented",
+      "note": "read in the English translation (Pitt PDF of the Wikisource text, #510): one quantum gives all its energy to one electron; his estimate of about 4.3 V \"agrees within an order of magnitude\" with Lenard. Millikan p. 355: \"pretty generally abandoned\""
+    },
+    {
+      "id": "ladenburg",
+      "person": "Erich Ladenburg",
+      "year": 1907,
+      "act": "bet",
+      "law": "ladenburg",
+      "params": {
+        "from": 200,
+        "to": 260
+      },
+      "experiment": {
+        "workFunction": 3.5,
+        "sigma": 0.05,
+        "domain": [
+          1100,
+          1550
+        ],
+        "rate": 3,
+        "lights": [
+          {
+            "id": "uv1",
+            "wavelength": 2e-7,
+            "seconds": 1,
+            "intensity": "max"
+          },
+          {
+            "id": "uv2",
+            "wavelength": 2.15e-7,
+            "seconds": 1,
+            "intensity": "max"
+          },
+          {
+            "id": "uv3",
+            "wavelength": 2.3e-7,
+            "seconds": 1,
+            "intensity": "max"
+          },
+          {
+            "id": "uv4",
+            "wavelength": 2.45e-7,
+            "seconds": 1,
+            "intensity": "max"
+          },
+          {
+            "id": "uv5",
+            "wavelength": 2.6e-7,
+            "seconds": 1,
+            "intensity": "max"
+          }
+        ]
+      },
+      "source": "Millikan, Phys. Rev. 7, 355-388 (1916), pp. 357-361",
+      "grade": "told",
+      "note": "known only through Millikan (originals not read): Ladenburg 1907 found the velocity, not the energy, proportional to the frequency over 2000-2600 A; Ioffe refitted his data with Einstein's relation equally well; \"practically any kind of a theoretical curve might be fitted\". Reconstruction: work function 3.5 eV, five lines and an error of 0.05 V are game choices. The law is the best curve of the form sqrt(V) = a nu + b through the measured points; its largest miss here is 0.037 V"
+    },
+    {
+      "id": "ioffe",
+      "person": "Abram Ioffe",
+      "year": 1907,
+      "act": "overlay",
+      "law": "einstein",
+      "on": [
+        "ladenburg"
+      ],
+      "source": "Millikan, Phys. Rev. 7, 355-388 (1916), pp. 357-361",
+      "grade": "told",
+      "note": "known only through Millikan (originals not read): Ioffe showed Ladenburg's data fit Einstein's relation as well"
+    },
+    {
+      "id": "bench",
+      "person": "Robert Andrews Millikan",
+      "year": 1916,
+      "act": "bench",
+      "law": "einstein",
+      "source": "Millikan, Phys. Rev. 7, 355-388 (1916)",
+      "grade": "documented"
+    },
+    {
+      "id": "millikan",
+      "person": "Robert Andrews Millikan",
+      "year": 1916,
+      "act": "bet",
+      "law": "ladenburg",
+      "params": {
+        "from": 436,
+        "to": 240
+      },
+      "experiment": {
+        "metal": "lithium",
+        "sigma": 0.02,
+        "domain": [
+          650,
+          1300
+        ],
+        "rate": 3,
+        "lights": [
+          {
+            "id": "l4358",
+            "wavelength": 4.358e-7,
+            "seconds": 1,
+            "intensity": "max"
+          },
+          {
+            "id": "l4047",
+            "wavelength": 4.047e-7,
+            "seconds": 1,
+            "intensity": "max"
+          },
+          {
+            "id": "l3650",
+            "wavelength": 3.65e-7,
+            "seconds": 1,
+            "intensity": "max"
+          },
+          {
+            "id": "l3126",
+            "wavelength": 3.126e-7,
+            "seconds": 1,
+            "intensity": "max"
+          },
+          {
+            "id": "l2535",
+            "wavelength": 2.535e-7,
+            "seconds": 1,
+            "intensity": "max"
+          },
+          {
+            "id": "l2399",
+            "wavelength": 2.399e-7,
+            "seconds": 1,
+            "intensity": "max"
+          }
+        ]
+      },
+      "source": "Millikan, Phys. Rev. 7, 355-388 (1916), pp. 364, 375-383",
+      "grade": "documented",
+      "note": "mercury lines 4358 to 2399 A on lithium, nu0 = 59.7e13 Hz (p. 383); contact voltage left out as in the bench. The error of 0.02 V is a game choice. The best curve of Ladenburg's form misses the points by up to 0.12 V"
+    },
+    {
+      "id": "line",
+      "person": "Robert Andrews Millikan",
+      "year": 1916,
+      "act": "overlay",
+      "law": "einstein",
+      "on": [
+        "millikan"
+      ],
+      "today": true,
+      "params": {
+        "precision": 0.5
+      },
+      "source": "Millikan, Phys. Rev. 7, 355-388 (1916), pp. 355, 383-388; Millikan, Nobel lecture (1924)",
+      "grade": "documented",
+      "note": "h = 6.57e-27 erg s to about 0.5% (pp. 383-388); the theory \"wholly untenable\" (p. 384); Nobel lecture: \"contrary to my own expectation\", first direct proof 1914"
+    }
+  ],
   "anecdotes": [
     {
       "id": "habicht",
@@ -171,7 +410,7 @@
       "source": "Einstein → Habicht (1905), Collected Papers 5, doc. 27",
       "grade": "documented",
       "translation": true,
-      "at": "read",
+      "step": "einstein",
       "note": "letter of May 1905"
     },
     {
@@ -183,7 +422,7 @@
       },
       "source": "Millikan, Phys. Rev. 7, 364-367, 374 (1916)",
       "grade": "documented",
-      "at": "read",
+      "step": "bench",
       "note": "best sodium series at 0.01 mm of gas: contact potential constant for hours"
     },
     {
@@ -274,12 +513,12 @@
       "key": "ch02.history.lenard",
       "params": {
         "factor": 70,
-        "change": 5
+        "change": 1
       },
       "source": "Lenard, Ann. Phys. 8, 149-198 (1902); Millikan, Phys. Rev. 7, 356 (1916)",
       "grade": "documented",
       "view": "then",
-      "note": "pp. 166-170; Millikan p. 356 note 1: no law with frequency"
+      "note": "pp. 166-170; Millikan p. 356 note 1: no law with frequency; p. 167: the stopping voltage changed \"nicht um 1 Proc.\" (corrected from 5, which is the rise in the number of electrons faster than 1.06 V)"
     },
     {
       "id": "untenable",

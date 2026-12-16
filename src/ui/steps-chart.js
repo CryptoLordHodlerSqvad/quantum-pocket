@@ -2,6 +2,15 @@ import { createChart, niceTicks } from './chart.js';
 import { celsius } from '../chapters/ch01.js';
 import { formatNumber } from '../i18n/format.js';
 import { drawCurves } from './details/curve-draw.js';
+import { plateStepChart } from './ch04-step-chart.js';
+import { photoStepChart } from './ch02-step-chart.js';
+import { scatteringStepChart } from './ch03-step-chart.js';
+import { spectrumStepChart } from './ch06-step-chart.js';
+import { chamberStepChart } from './ch09-step-chart.js';
+import { wavesStepChart } from './ch07-step-chart.js';
+import { bellStepChart } from './ch10-step-chart.js';
+import { interferometerStepChart } from './ch11-step-chart.js';
+import { orbitalStepChart } from './ch08-step-chart.js';
 
 export const POINT_DELAY_MS = 350;
 const STEP_CHART_HEIGHT = 220;
@@ -13,8 +22,7 @@ function yTickStep(yMax) {
   return yMax <= 2 ? 0.5 : 1;
 }
 
-/** Chart for one step of chapter 1, with the vertical range of that step. */
-export function stepChart({ doc, t, chapter, run }) {
+function radiationStepChart({ doc, t, chapter, run }) {
   const { experiment } = run;
   const temperatures = experiment.temperatures;
   const lang = doc.documentElement.lang;
@@ -37,6 +45,28 @@ export function stepChart({ doc, t, chapter, run }) {
     reference: REFERENCE_Y,
     height: STEP_CHART_HEIGHT,
   });
+}
+
+const STEP_CHARTS = {
+  radiation: radiationStepChart,
+  photoelectric: photoStepChart,
+  hydrogen: plateStepChart,
+  scattering: scatteringStepChart,
+  compton: spectrumStepChart,
+  classical: chamberStepChart,
+  waves: wavesStepChart,
+  bell: bellStepChart,
+  interferometer: interferometerStepChart,
+  orbital: orbitalStepChart,
+};
+
+/** Chart for one step, chosen by the chapter's engine. */
+export function stepChart(args) {
+  const { engine } = args.chapter;
+  if (!Object.hasOwn(STEP_CHARTS, engine)) {
+    throw new RangeError(`no step chart for engine: ${engine}`);
+  }
+  return STEP_CHARTS[engine](args);
 }
 
 /** Adds every measured point of the step; returns how many were added. */

@@ -43,3 +43,13 @@ test('reset goes back to the first step', () => {
   steps.reset();
   assert.equal(steps.state().index, 0);
 });
+
+test('restore clamps a saved step to the sequence', () => {
+  const steps = create();
+  steps.restore({ step: 99 });
+  assert.equal(steps.state().index, 4);
+  steps.restore({ step: -2 });
+  assert.equal(steps.state().index, 0);
+  steps.restore({ step: 'x' });
+  assert.equal(steps.state().index, 0);
+});

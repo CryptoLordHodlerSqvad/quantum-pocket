@@ -76,9 +76,11 @@ function pickValue(act, value) {
 function valueButtons(act) {
   const { doc, t, chapter, step, s } = act;
   return step.vary.values.map((value) => {
-    const label = t(`${chapter.id}.step.${step.id}.option`, {
-      params: { [step.vary.param]: displayValue(step, value) },
-    });
+    const label = step.vary.labelled === true
+      ? t(`${chapter.id}.step.${step.id}.option.${value}`)
+      : t(`${chapter.id}.step.${step.id}.option`, {
+        params: { [step.vary.param]: displayValue(step, value) },
+      });
     const node = button(doc, label, () => pickValue(act, value));
     node.setAttribute('data-value', String(value));
     node.disabled = s.used.includes(value);
@@ -124,6 +126,9 @@ function seriesNodes(act, run) {
   if (s.phase === 'result') {
     drawLaw(chart, run);
     nodes.push(legendNode(act), stamp(doc, t, run.holds));
+    nodes.push(textElement(doc, 'p', null, t(`${chapter.id}.step.${run.holds ? 'seriesHolds' : 'seriesFails'}`, {
+      params: { person: run.person },
+    }), 'step-series-verdict'));
   }
   return nodes;
 }
@@ -145,7 +150,39 @@ function overlayNodes(act) {
   return nodes;
 }
 
-const ACTS = { bet: betNodes, choose: chooseNodes, bench: benchNodes, overlay: overlayNodes };
+function argumentNode(act) {
+  const { doc, t, chapter, step, depth } = act;
+  return textElement(doc, 'p', 'step-argument', t(`${chapter.id}.step.${step.id}.argument`, {
+    depth,
+    params: step.params ?? {},
+  }));
+}
+
+function sceneNodes(act) {
+  return [argumentNode(act), resultNode(act, { holds: null, bet: null, stamped: false, delay: 0 })];
+}
+
+function paperNodes(act) {
+  const { doc, t, chapter, step, depth, s } = act;
+  if (s.phase === 'ask') return [askNode(act), ...betButtons(act, pickBet(act))];
+  return [
+    textElement(doc, 'p', 'step-paper', t('steps.paper'), 'step-paper'),
+    textElement(doc, 'p', 'step-reported', t(`${chapter.id}.step.${step.id}.reported`, {
+      depth,
+      params: step.params ?? {},
+    })),
+    resultNode(act, { holds: step.paper.holds, bet: s.bet, stamped: true, delay: 0 }),
+  ];
+}
+
+const ACTS = {
+  bet: betNodes,
+  choose: chooseNodes,
+  bench: benchNodes,
+  overlay: overlayNodes,
+  scene: sceneNodes,
+  paper: paperNodes,
+};
 
 /** Returns the nodes of the act part of one step screen, dispatching on `step.act`. */
 export function actNodes(act) {

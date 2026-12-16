@@ -21,7 +21,16 @@
     "view": "then",
     "note": "what the wave function means: Schrödinger reads psi psi-bar as electric charge density (81, 134-135); Born reads Phi as determining a probability (37, 865-866)"
   },
-  "prerequisites": [{ "chapter": "ch04", "key": "ch08.known.ch04" }, { "chapter": "ch07", "key": "ch08.known.ch07" }],
+  "prerequisites": [
+    {
+      "chapter": "ch04",
+      "key": "ch08.known.ch04"
+    },
+    {
+      "chapter": "ch07",
+      "key": "ch08.known.ch07"
+    }
+  ],
   "instruments": [
     {
       "id": "many-atoms",
@@ -40,7 +49,7 @@
       "hint": "ch08.hint.oneAtom",
       "source": "Schrödinger, Ann. Phys. 79, 371 (1926)",
       "grade": "documented",
-      "note": "after a position measurement the atom is no longer in the 1s state: measuring the same atom again does not sample the same state. Reviewer's statement of standard physics, not attributed to a 1926 text"
+      "note": "each position measurement must sample the same prepared state: many atoms prepared alike, one measurement each. Reviewer's statement of standard physics, not attributed to a 1926 text; the hint does not say that a measurement disturbs (data/forbidden-phrases.json)"
     },
     {
       "id": "position-detector",
@@ -310,8 +319,7 @@
       "grade": "documented",
       "translation": true,
       "note": "in the text Phi_nm determines the probability (translator's rendering); a note added in proof says it is proportional to the square. Read in Delphenich's English translation; the German original is not read, so the card paraphrases and never quotes it word for word",
-      "at": "verdict",
-      "hypothesis": "dots"
+      "step": "born"
     },
     {
       "id": "four-days",
@@ -324,7 +332,7 @@
       "source": "Schrödinger, Ann. Phys. 81, 139 (1926); Born, Z. Phys. 37, 863 (1926)",
       "grade": "documented",
       "note": "Schrödinger IV received 21 June 1926 (charge density), Born 25 June 1926 (probability)",
-      "at": "history"
+      "step": "born"
     },
     {
       "id": "boat",
@@ -540,5 +548,128 @@
       "pages": "361-376",
       "year": 1926
     }
-  }
+  },
+  "steps": [
+    {
+      "id": "bohr",
+      "person": "Niels Bohr",
+      "year": 1913,
+      "act": "scene",
+      "source": "Bohr, Phil. Mag. 26, 1-25 (1913), pp. 5-9",
+      "grade": "documented",
+      "note": "as chapter 4's bench step (read there on the Gutenberg copy): circular stationary orbits, emission only in transitions, Balmer lines and Rydberg constant from e, m, h. A scene: chapter 4 plays it",
+      "params": {
+        "chapter": 4,
+        "radius": 52.9
+      }
+    },
+    {
+      "id": "levels",
+      "person": "Erwin Schrödinger",
+      "year": 1926,
+      "act": "bet",
+      "law": "schrodinger",
+      "experiment": {
+        "series": 2,
+        "plate": {
+          "min": 650,
+          "max": 662
+        },
+        "photons": 12
+      },
+      "source": "Schrödinger, Ann. Phys. 79, 361-376 (1926), pp. 361, 371",
+      "grade": "documented",
+      "note": "received 27 January 1926; Bohr's levels as eigenvalues with no whole-number rule, p. 371 (chapter data, history.equation). Schrödinger's E_n equal Bohr's, so the law drawn is the engine's hydrogen line, hydrogen.js vacuumWavelengthNm(3, 2) = 656.47 nm (reduced mass)",
+      "params": {
+        "wavelength": 656,
+        "day": 27
+      }
+    },
+    {
+      "id": "oscillator",
+      "person": "Erwin Schrödinger",
+      "year": 1926,
+      "act": "bet",
+      "law": "compact",
+      "experiment": {
+        "packet": {
+          "system": "oscillator",
+          "n0": 100,
+          "sigma": 1.5,
+          "halfWidth": 8,
+          "turns": 5,
+          "angles": 24
+        }
+      },
+      "params": {
+        "turns": 5,
+        "low": 92,
+        "high": 108,
+        "centre": 100
+      },
+      "source": "Schrödinger, Naturwiss. 14, 664-666 (1926), as translated in Collected Papers on Wave Mechanics (1928), pp. 41-44; Ann. Phys. 81, 109-139 (1926), pp. 120-121 (Collected Papers)",
+      "grade": "told",
+      "note": "from #508 (read there): for the linear oscillator a wave group 'always remains compact', and he expects the same for hydrogen. Schrödinger used the linear oscillator; the step shows the circular motion of the two-dimensional isotropic oscillator, two linear oscillators at right angles, so that it can be drawn on the same circle as hydrogen: a reconstruction. Computed by src/engine/wave-packet.js (golden.json wave_packet): levels 92-108 around 100, Gaussian width 1.5, five periods, 24 angles"
+    },
+    {
+      "id": "lorentz",
+      "person": "Hendrik Antoon Lorentz",
+      "year": 1926,
+      "act": "bet",
+      "law": "compact",
+      "today": true,
+      "experiment": {
+        "packet": {
+          "system": "hydrogen",
+          "n0": 100,
+          "sigma": 1.5,
+          "halfWidth": 8,
+          "turns": 5,
+          "angles": 24
+        }
+      },
+      "params": {
+        "turns": 5,
+        "low": 92,
+        "high": 108,
+        "centre": 100,
+        "day": 19
+      },
+      "source": "Lorentz to Schrödinger, Haarlem, 19 June 1926, in Przibram (ed.), Letters on Wave Mechanics (1967), letter 22",
+      "grade": "told",
+      "note": "read on the English translation (erenow.org copy): tested first on the linear oscillator, then on very high Bohr orbits of hydrogen; a twelve-page calculation omitted from the edition; a packet does not stay together, his 'joy immediately dimmed again'. Whether he used circular orbits is not stated: the circular states n = 92-108 are a reconstruction. Engine: the peak after five Kepler periods of level 100 is 0.255 of the start (golden.json wave_packet.hydrogen_angular_density). Today layer: Rydberg wave packets made with laser pulses since the late 1980s, from memory, not read"
+    },
+    {
+      "id": "born",
+      "person": "Max Born",
+      "year": 1926,
+      "act": "scene",
+      "source": "Born, Z. Phys. 37, 863-867 (1926), Delphenich translation, p. 3 and note",
+      "grade": "documented",
+      "note": "received 25 June 1926; collisions: Phi 'determines the probability' in the text (translator's rendering), 'proportional to the square' in a note added in proof (chapter data, hypothesis dots and anecdote footnote). A scene: no measurement",
+      "params": {
+        "day": 25
+      }
+    },
+    {
+      "id": "bench",
+      "person": "Wolfgang Pauli",
+      "year": 1926,
+      "act": "bench",
+      "law": "dots",
+      "source": "Pauli, Z. Phys. 41, 83 (1927), note 1, as quoted in Neumaier, arXiv:2502.08545",
+      "grade": "told",
+      "note": "Pauli's reading for positions (letter to Heisenberg, 19 October 1926). The bench is a modern ideal experiment (experiment.note): no 1920s experiment measured where the electron of hydrogen is; the place text labels it as today's"
+    },
+    {
+      "id": "momentum",
+      "person": "Erich Weigold",
+      "year": 1981,
+      "act": "scene",
+      "today": true,
+      "source": "Lohmann & Weigold, Phys. Lett. A 86, 139-141 (1981)",
+      "grade": "told",
+      "note": "chapter data card.experiment and modern; not reread for this issue: (e,2e) on atomic hydrogen at Flinders measures the momentum distribution of the ground state, which agrees with the square of the momentum-space wave function. A momentum, not a position, measurement"
+    }
+  ]
 }

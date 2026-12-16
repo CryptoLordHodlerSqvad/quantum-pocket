@@ -6,7 +6,7 @@
 :root[data-motion='reduce'] .step-point, :root[data-motion='reduce'] .step-result { animation: none; }
 #steps { display: flex; flex-direction: column; gap: 16px; }
 #steps .chapter-stamp { align-self: flex-start; }
-#steps button {
+#steps button:not(.term) {
   width: 100%;
   min-height: 44px;
   border-color: var(--line);

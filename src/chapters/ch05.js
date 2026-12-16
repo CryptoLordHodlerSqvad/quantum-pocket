@@ -85,6 +85,7 @@ function hatching(chapter) {
 export function curve(chapter, formula) {
   if (formula === 'bohr') return lips(chapter);
   if (formula === 'classical') return hatching(chapter);
+  if (formula === 'triplet') return [...lips(chapter), { x: halfLength(chapter), y: 0 }];
   return [];
 }
 
@@ -94,10 +95,27 @@ function between(chapter, measured) {
   ).length;
 }
 
+function centre(measured) {
+  return measured.filter((atom) => Math.abs(atom.y) < TRACE_TOLERANCE_MM).length;
+}
+
+function holdsFor(formula, inBetween, middle) {
+  switch (formula) {
+    case 'bohr':
+      return inBetween === 0;
+    case 'classical':
+      return inBetween > 0;
+    case 'triplet':
+      return middle > 0 && middle === inBetween;
+    default:
+      throw new RangeError(`unknown chapter 5 law: ${formula}`);
+  }
+}
+
 export function judge(chapter, measured, formula) {
   const inBetween = between(chapter, measured);
   const upper = measured.filter((atom) => atom.up === true).length;
-  const holds = formula === 'bohr' ? inBetween === 0 : inBetween > 0;
+  const holds = holdsFor(formula, inBetween, centre(measured));
   return {
     holds,
     worst: { count: measured.length, upper, lower: measured.length - upper, between: inBetween },

@@ -8,7 +8,7 @@
     "scope_photoelectric_compton": "photoelectric and Compton (#129): values approved by the physics reviewer on 2026-12-12 (recomputed by hand; constants checked on NIST CODATA 2022; sources read on Einstein 1905 scan, Compton 1923 scan, Lawrence & Beams abstract; wording of the Einstein, Compton and threshold sources corrected)",
     "scope_scattering_bohr": "scattering and Bohr (#14, chapters 3 and 4): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; sources read on Rutherford 1911 pp. 671-683 and Bohr 1913 pp. 2-5 scans)",
     "scope_waves": "waves (#19, chapters 7 and 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand with CODATA 2022)",
-    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only); chsh_offset (chapter 10 explore, #57) recomputed by the lead acting as physics reviewer on 2026-12-13 in closed form and on the engine",
+    "scope_bell": "bell (#16, chapter 10): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; AGR 1982 p. 91 and Freedman-Clauser 1972 note 12 read; CHSH 1969 abstract only; Tsirelson 1980 metadata only); chsh_offset (chapter 10 explore, #57) recomputed by the lead acting as physics reviewer on 2026-12-13 in closed form and on the engine; single_channel_pass_both, freedman_delta and chsh_real_polarizers (#507, chapter 10 steps) added by the lead on 2026-12-16 from Freedman & Clauser 1972 read in full and Aspect, Grangier & Roger 1982 pp. 92-93 read, pending recomputation by the physics reviewer",
     "scope_interferometer": "interferometer (#325, chapter 11): plan and values approved by the physics reviewer on 2026-12-12 (recomputed by hand; Grangier-Roger-Aspect 1986 scan and Schwindt-Kwiat-Englert arXiv quant-ph/9908072 preprint read in full on 2026-12-12, journal pages of SKE not seen; Englert 1996 abstract only; this review checked them through the reviewer's source cards, not a new reading; Poisson alpha = 1 derived, not cited; GRA pages and wording of the duality and alpha sources corrected; code review of PR #328 on 2026-12-12: interferometer.js, anticorrelation.js and their tests read against these values, no new source read)",
     "scope_chapter11_run": "chapter 11 (#58): likelihood L = (1 + D)/2 and the visibility read from the counts of 1920 heralded photons recomputed on 2026-12-13 by the lead acting as physics reviewer (L in closed form and on the engine at 0, 30, 45, 60, 90 deg; the least-squares visibility and its standard error over seeds 1-20000 on the engine: mean 0.7069, spread 0.0254 against 0.0255 predicted); Tonomura et al. 1989 fig. 5 caption and p. 120 read on the scan, Englert 1996 abstract only",
     "scope_classical_rest": "Stern-Gerlach band, cloud chamber and range in air (#298, chapters 5 and 9): values and code approved on 2026-12-12 by the lead acting as physics reviewer (every value recomputed at 60 digits from CODATA 2022 by another route; Millikan 1916 p. 385 read on the Caltech scan; Anderson 1933 pp. 491-493 and Friedrich & Herschbach 2003 pp. 54 and 56 read; PSTAR dry air fetched from NIST on 2026-12-12, the 13 table rows and 6 off-grid points match; one speed for the band by decision)",
@@ -882,6 +882,43 @@
         "relative": 1e-12
       },
       "source": "Kennard, Z. Phys. 44, 326 (1927): sigma_x sigma_p = hbar / 2 for the minimum-uncertainty Gaussian; hbar from CODATA 2022"
+    },
+    "grating_voltage": {
+      "cases": [
+        {
+          "colatitude": 40,
+          "value": 78.7536624606435
+        }
+      ],
+      "unit": "V",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "inverse of the plane grating condition d sin(theta) = lambda with lambda = h / sqrt(2 m e V): V = h^2 / (2 m e d^2 sin^2 theta), d = 2.15 A (Davisson & Germer, Phys. Rev. 30, 724 (1927)), colatitude in degrees; Gehrenbeck, Physics Today 31(1), 38 (1978): collector at 40 deg, calculated 78 V on 6 January 1927"
+    },
+    "layer_resonance": {
+      "cases": [
+        {
+          "thirds": 7,
+          "inner_potential": 15,
+          "value": 52.28186392189189
+        },
+        {
+          "thirds": 8,
+          "inner_potential": 15,
+          "value": 67.17792812272619
+        },
+        {
+          "thirds": 8,
+          "inner_potential": 0,
+          "value": 82.17792812272619
+        }
+      ],
+      "unit": "V",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "layers parallel to the face scatter in phase, normal incidence, back-scattered beam on the rod of the row spacing d: inside the metal k_in^2 = k^2 + K0^2 with K0^2 = 2 m e V0 / hbar^2; condition k_in + sqrt(k_in^2 - (2 pi / d)^2) = 2 pi (thirds / 3) / c, solved k_in / 2 pi = (q^2 + g^2) / (2 q) with q = thirds / (3 c), g = 1 / d; V = h^2 / (2 m e) (k_in / 2 pi)^2 - V0. d = 2.15 A, c = 2.03 A (fcc (111) layer spacing a / sqrt(3), a = 3.52 A), thirds from the ABC stacking. Inner potential: today's order of magnitude for nickel (Bethe 1928, not read)"
     }
   },
   "bell": {
@@ -978,9 +1015,144 @@
         "absolute": 1e-12
       },
       "source": "CHSH S = E(a,b) - E(a,b') + E(a',b) + E(a',b') with E = cos 2(a - b) for the cascade pair, each side's second setting 45 deg after its first (a' = a + 45, b' = b + 45) and offsetDeg = b - a: S = 2 sqrt 2 sin(2 offset + 45 deg), the same for every a (chapter 10 explore; Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969); Aspect, Grangier, Roger, PRL 49, 91 (1982), p. 91). Recomputed in closed form and on the engine by the lead acting as physics reviewer, 13/12/2026"
+    },
+    "single_channel_pass_both": {
+      "cases": [
+        {
+          "angleDeg": 22.5,
+          "value": 0.4017929804826458
+        },
+        {
+          "angleDeg": 67.5,
+          "value": 0.10069501951735432
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "R(phi)/R0 for single-channel polarizers with transmittances eM, em (parallel, perpendicular) and depolarization factor F: 1/4 (eM1 + em1)(eM2 + em2) + 1/4 (eM1 - em1)(eM2 - em2) F cos 2 phi, Freedman & Clauser, PRL 28, 938 (1972), eq. 1a p. 939; eM1 = 0.97, em1 = 0.038, eM2 = 0.96, em2 = 0.037 (p. 940), F = 0.99 (p. 939). Measured 0.400 +- 0.007 and 0.100 +- 0.003 (note 12)"
+    },
+    "freedman_delta": {
+      "value": 0.051097960965291456,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "delta = |R(22.5)/R0 - R(67.5)/R0| - 1/4, every local theory gives delta <= 0 (Freedman & Clauser, PRL 28, 938 (1972), eq. 3 p. 939), with the quantum rates of single_channel_pass_both. Measured 0.050 +- 0.008 (p. 940)"
+    },
+    "chsh_real_polarizers": {
+      "value": 2.7014812463952307,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "two-channel polarizers: E = F (T1par - T1perp)/(T1par + T1perp) (T2par - T2perp)/(T2par + T2perp) cos 2(a - b), Aspect, Grangier & Roger, PRL 49, 91 (1982), eq. 5 p. 93, with T1par = 0.950, T1perp = 0.007, T2par = 0.930, T2perp = 0.007 (p. 93), F = 0.984; S = 2 sqrt 2 times the factor at the angles of chsh_ideal. AGR give S_QM = 2.70 +- 0.05 (eq. 6), measured 2.697 +- 0.015"
     }
   },
   "interferometer": {
+    "thermal_alpha": {
+      "cases": [
+        {
+          "mean": 0.2,
+          "efficiency": 0.5,
+          "value": 1.909090909090909
+        },
+        {
+          "mean": 0.01,
+          "efficiency": 0.1,
+          "value": 1.9990009990009991
+        },
+        {
+          "mean": 1,
+          "efficiency": 1,
+          "value": 1.5
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "thermal (Bose-Einstein) photon number p_n = mu^n/(1+mu)^(n+1) behind a 50/50 splitter, each photon clicking T with eta/2, R with eta/2: E[x^n] = 1/(1 + mu(1 - x)); P_t = 1 - E[(1-eta/2)^n], P_c = 1 - 2E[(1-eta/2)^n] + E[(1-eta)^n]; with a = mu eta/2, alpha = P_c/P_t^2 = 2(1 + a)/(1 + 2a), which tends to 2 (bunching, Hanbury Brown & Twiss 1956) as mu eta tends to 0. Derived for the game; ch11 step hbt"
+    },
+    "heralded_alpha": {
+      "cases": [
+        {
+          "herald": 1,
+          "mean": 0.1214,
+          "efficiency": 0.1,
+          "value": 0.20531872438183343
+        },
+        {
+          "herald": 1,
+          "mean": 0.1214,
+          "efficiency": 0.001,
+          "value": 0.20480060174580356
+        },
+        {
+          "herald": 1,
+          "mean": 1,
+          "efficiency": 0.1,
+          "value": 0.7562363269828876
+        },
+        {
+          "herald": 0.9,
+          "mean": 0.5,
+          "efficiency": 0.5,
+          "value": 0.6053256731822765
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "herald photon present with probability f plus a Poisson number of mean Nw of photons from other atoms (Grangier, Roger & Aspect, Europhys. Lett. 1, 173 (1986), eq. 7a-7c): E[x^n] = (1 - f + f x) exp(-Nw (1 - x)); P_t = 1 - E[(1-eta/2)^n], P_c = 1 - 2E[(1-eta/2)^n] + E[(1-eta)^n], alpha = P_c/P_t^2. ch11 step orsay: f = 1, Nw = (8800 - 300)/70000 = 0.1214 read on GRA fig. 2 and p. 177, eta = 0.1"
+    },
+    "heralded_alpha_limit": {
+      "value": 0.20479537651491653,
+      "unit": "1",
+      "tolerance": {
+        "relative": 0.001
+      },
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 176 (1986), eq. 8: alpha = (2 f Nw + (Nw)^2)/(f + Nw)^2 at f = 1, Nw = 0.1214; the exact gate value at eta = 0.001 must agree within the tolerance (the eq. holds for small efficiencies)"
+    },
+    "plate_probability": {
+      "cases": [
+        {
+          "visibility": 1,
+          "position": 0,
+          "value": 0.041666666666666664
+        },
+        {
+          "visibility": 1,
+          "position": 12,
+          "value": 0.0
+        },
+        {
+          "visibility": 1,
+          "position": 6,
+          "value": 0.020833333333333332
+        },
+        {
+          "visibility": 0.5,
+          "position": 0,
+          "value": 0.03125
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "classical intensity 1 + V cos(2 pi k / 24) over 48 positions (two whole stripes): one grain lands at position k with probability (1 + V cos(2 pi k / 24)) / 48, the cosine summing to zero over whole stripes (semiclassical photodetection: grains at random at a rate proportional to the intensity). ch11 step taylor"
+    },
+    "plate_visibility_error": {
+      "value": 0.02282177322938192,
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "least-squares visibility from G grains over whole stripes, V = 2 sum g_k cos(2 pi k/24) / G; Var(cos) under p_k is 1/2 - V^2/4, so the error is sqrt((2 - V^2)/G); at V = 1, G = 1920: sqrt(1/1920). ch11 step taylor"
+    },
     "fringe": {
       "cases": [
         {
@@ -1864,6 +2036,120 @@
         "relative": 0.2
       },
       "source": "MODEL, not an exact result: the circuit of tests/helpers/random-circuit.js (2n single-qubit gates and the CZ pairs per layer: 30 layers on 8 qubits are 480 + 105 = 585 gates), each gate followed with probability e by a uniform non-identity Pauli on its qubits; the normalised linear XEB (mean of N·p_ideal(x) − 1 on noisy samples, divided by its ideal value N Σ p² − 1) is modelled as the product of gate fidelities (1 − e)^G (Boixo et al. 2018; Arute et al. 2019, eq. 3). The tolerance is the model's error, measured at about 5% to 18% for F between 0.3 and 0.6, not a statistical one"
+    }
+  },
+  "lead_loss": {
+    "constants": {
+      "cases": [
+        {
+          "density": 11.35,
+          "radiation_length": 6.37,
+          "min_ionization": 1.122
+        }
+      ],
+      "unit": "g/cm^3, g/cm^2, MeV cm^2/g",
+      "tolerance": {
+        "relative": 1e-12
+      },
+      "source": "PDG Atomic and nuclear properties, lead (2024): density 11.35, X0 6.37 g/cm^2 (0.5612 cm), minimum ionization 1.122 MeV cm^2/g"
+    },
+    "electron_exit": {
+      "cases": [
+        {
+          "energy": 62.958489960901794,
+          "thickness": 0.6,
+          "value": 16.921971085818313
+        },
+        {
+          "energy": 100,
+          "thickness": 0.6,
+          "value": 29.639298073889506
+        },
+        {
+          "energy": 10,
+          "thickness": 0.6,
+          "value": 0.51099895069
+        }
+      ],
+      "unit": "MeV (total energy)",
+      "tolerance": {
+        "relative": 1e-09
+      },
+      "source": "mean continuous loss dE/dx = -a - E/X0, a = 1.122 x 11.35 MeV/cm, X0 = 6.37/11.35 cm: E(t) = (E0 + a X0) exp(-t/X0) - a X0, floored at the electron rest energy 0.51099895069 MeV (CODATA 2022) when the electron stops; E0 for Anderson's Hrho 2.1e5 G cm: hypot(62.95641618, 0.511)"
+    }
+  },
+  "wave_packet": {
+    "hydrogen_circular_overlap": {
+      "cases": [
+        {
+          "n": 1,
+          "m": 2,
+          "value": 0.4654211338651549
+        },
+        {
+          "n": 2,
+          "m": 3,
+          "value": 0.6514406526483808
+        },
+        {
+          "n": 100,
+          "m": 101,
+          "value": 0.9900867157866688
+        },
+        {
+          "n": 100,
+          "m": 102,
+          "value": 0.9611215130971779
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "overlap of |psi| of the circular states n, l = m_l = n - 1 and m, l = m_l = m - 1, phase e^{i m_l phi} left out: radial integral of r^{n+m} e^{-r(1/n+1/m)} r^0 dr (a.u., N_n^2 = (2/n)^{2n+1}/(2n)!) times polar integral of sin^{l+k+1}, normalised; checked by direct quadrature for (2, 3)"
+    },
+    "oscillator_circular_overlap": {
+      "cases": [
+        {
+          "n": 1,
+          "m": 2,
+          "value": 0.9399856029866258
+        },
+        {
+          "n": 100,
+          "m": 101,
+          "value": 0.9987631468268793
+        },
+        {
+          "n": 100,
+          "m": 102,
+          "value": 0.9950859653474085
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 1e-9
+      },
+      "source": "2D isotropic oscillator, circular states r^n e^{-r^2/2} e^{i n phi} (units hbar = m = omega = 1): Gamma((n+m)/2 + 1) / sqrt(n! m!); checked by direct quadrature for (3, 4)"
+    },
+    "hydrogen_angular_density": {
+      "cases": [
+        { "turns": 0, "value": 1.1015740988640355 },
+        { "turns": 1, "value": 0.8678288248354982 },
+        { "turns": 5, "value": 0.28059737869216445 }
+      ],
+      "unit": "1/rad",
+      "tolerance": { "relative": 1e-9 },
+      "source": "probability per radian at phi = 0 of the packet sum over n = n0 - 8 .. n0 + 8, n0 = 100, amplitudes exp(-(n - n0)^2 / (4 * 1.5^2)) normalised: (1/2pi) sum c_n c_m S_nm cos((l_n - l_m) phi - (E_n - E_m) t), t = turns * T; hydrogen circular states, E_n = -1/(2 n^2), l = n - 1, T = 2 pi n0^3 (a.u.). At phi = 0 these are also the maxima over 72 angles 5 degrees apart"
+    },
+    "oscillator_angular_density": {
+      "cases": [
+        { "turns": 0, "value": 1.1835332008220496 },
+        { "turns": 5, "value": 1.1835332008220496 }
+      ],
+      "unit": "1/rad",
+      "tolerance": { "relative": 1e-9 },
+      "source": "probability per radian at phi = 0 of the packet sum over n = n0 - 8 .. n0 + 8, n0 = 100, amplitudes exp(-(n - n0)^2 / (4 * 1.5^2)) normalised: (1/2pi) sum c_n c_m S_nm cos((l_n - l_m) phi - (E_n - E_m) t), t = turns * T; oscillator circular states, E_n = n, l = n, T = 2 pi. At phi = 0 these are also the maxima over 72 angles 5 degrees apart"
     }
   }
 }
