@@ -237,13 +237,13 @@ player: his hypothesis is a paper the player reads on the hypotheses screen.
   page); Millikan professor at Chicago from 1910, to Caltech in 1921 (Wikipedia, Robert Andrews Millikan).
 - Chapter data: Einstein 1905; Millikan's "bold, not to say reckless" (1916).
 
-### 3. Rutherford, 1909-1912
+### 3. Rutherford, 1909-1913
 The player is a student in Rutherford's laboratory at the Victoria University of Manchester, a fellow of the
 undergraduate Marsden, helping Geiger count scintillations in the dark. Geiger talks on the bench (the existing
 "Ask Geiger" help) and on the hypotheses screen (prototype #370); Rutherford appears through his 1936
 recollection in a solid box. The large-angle question is Rutherford's answer to Geiger, the counts are Geiger and
-Marsden's, the 1911 theory is Rutherford's: the player only counts beside them. The 1913 confirmation is Geiger
-and Marsden's paper.
+Marsden's, the 1911 theory is Rutherford's: the player only counts beside them, up to 1912. The 1913
+confirmation is Geiger and Marsden's paper, reported in "How it went", not played as a scene.
 - Checked: Rutherford Langworthy Professor at Manchester 1907-1919 (Wikipedia, Ernest Rutherford); Marsden a
   20-year-old student in 1909, to Wellington in 1915 (Wikipedia, Ernest Marsden); Geiger in Manchester from
   1907, to the PTR in Charlottenburg in 1912 (Wikipedia, Hans Geiger).
@@ -293,8 +293,8 @@ Thomson (Aberdeen) and Kennard appear only as papers.
 - Chapter data: Gehrenbeck, Physics Today 31(1), 34 (1978).
 
 ### 8. Schrödinger and Born, an ideal modern experiment
-No laboratory of 1926 measured positions in the hydrogen atom, so there is no historical scene. The player is a
-student today who runs the ideal measurement the game computes, one atom per point. Schrödinger (Zurich) and
+No laboratory of 1926 measured positions in the hydrogen atom, so this chapter stays outside the collaborator
+scheme: there is no historical scene and no historical role. The player is a student today who runs the ideal measurement the game computes, one atom per point. Schrödinger (Zurich) and
 Born (Göttingen) do not talk to the player; they appear only through their 1926 papers on the hypotheses screen
 and in "How it went", paraphrased as the anecdotes say, with Pauli's density of position credited to Pauli.
 - Chapter data: Schrödinger, Ann. Phys. 79-81 (1926); Born, Z. Phys. 37, 863 (1926); Pauli, Z. Phys. 41, 83.
@@ -308,20 +308,21 @@ paper, and Anderson's 1933 article is cited as written.
   David Anderson).
 - Chapter data: Anderson, Science 76, 238 (1932) and Phys. Rev. 43, 491 (1933); Dirac 1931.
 
-### 10. Entanglement, 1982
-The player is a student intern in Aspect's group at the Institut d'Optique in Orsay in 1982, beside the
-research engineer Roger and the student Dalibard. Aspect talks on the bench and in "Nature answers"; the
-switching and the value of S are theirs. EPR (1935) and Bell (1964) are papers on the hypotheses screen;
-Clauser and Freedman (1972) appear in "How it went".
+### 10. Entanglement, 1981-1982
+The player is a student intern in Aspect's group at the Institut d'Optique in Orsay, in the static-polarizer
+run that gives S (Aspect, Grangier and Roger, PRL 49, 91, July 1982), beside the research engineer Roger and the
+student Grangier. Aspect talks on the bench and in "Nature answers"; the value of S is theirs. EPR (1935), Bell
+(1964) and CHSH (1969) are papers on the hypotheses screen; Freedman and Clauser (1972) and the switching run
+with Dalibard and Roger (December 1982, a different inequality) appear only in "How it went".
 - Checked: experiments at the Institut d'Optique, Orsay, 1980-1982, Roger on every round, Grangier on the
   first two, Dalibard on the 1982 one (Wikipedia, Aspect's experiment).
-- Chapter data: Aspect-Dalibard-Roger, PRL 49, 1804 (1982).
+- Chapter data: Aspect-Grangier-Roger, PRL 49, 91 (1982); Aspect-Dalibard-Roger, PRL 49, 1804 (1982).
 
 ### 11. One quantum at a time, 1986
 For light the player is a student at the Institut d'Optique in Orsay in 1986, beside Grangier and Roger. Grangier
 talks on the bench and in "Nature answers"; the photon source and the anticorrelation are theirs with Aspect.
 Taylor (Cambridge, 1909) and Merli, Missiroli and Pozzi (Bologna, 1974) appear only through their papers and the
-CNR film in "How it went"; the player does not visit them.
+CNR film in "How it went": those two scenes are seen from outside, with no role for the player.
 - Checked: affiliations of Europhys. Lett. 1, 173 (IOP abstract page): Grangier and Roger at the Institut
   d'Optique, Orsay; Aspect at the Collège de France and the ENS, Paris.
 - Chapter data: Taylor 1909; Merli-Missiroli-Pozzi, Am. J. Phys. 44, 306, and the CNR Bologna page.
