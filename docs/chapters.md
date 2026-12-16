@@ -248,8 +248,9 @@ confirmation is Geiger and Marsden's paper, reported in "How it went", not playe
 - Checked: Rutherford Langworthy Professor at Manchester 1907-1919 (Wikipedia, Ernest Rutherford); Marsden a
   20-year-old student in 1909, to Wellington in 1915 (Wikipedia, Ernest Marsden); Geiger in Manchester from
   1907, to the PTR in Charlottenburg in 1912 (Wikipedia, Hans Geiger).
-- Checked (#62): Geiger at Manchester 1906-1912, then head of the radioactivity laboratory of the PTR in
-  Charlottenburg in 1912 (Fünfer, Neue Deutsche Biographie 6, 141, 1964), so the scene stays before his departure.
+- Checked (#62): Geiger at Manchester 1906-1912 by the NDB (1907 by Wikipedia), then head of the radioactivity
+  laboratory of the PTR in Charlottenburg in 1912 (Fünfer, Neue Deutsche Biographie 6, 141, 1964), so the scene
+  stays before his departure.
 - To verify: when the 1913 counts were taken; Phil. Mag. 25, 604 (1913) gives no affiliation or received date,
   only Rutherford's radium emanation (p. 623).
 
@@ -329,10 +330,10 @@ talks on the bench and in "Nature answers"; the photon source and the anticorrel
 Taylor (Cambridge, 1909) and Merli, Missiroli and Pozzi (Bologna, 1974) appear only through their papers and the
 CNR film in "How it went": those two scenes are seen from outside, with no role for the player.
 - Checked: affiliations of Europhys. Lett. 1, 173 (IOP abstract page): Grangier and Roger at the Institut
-  d'Optique, Orsay; Aspect at the Collège de France and the ENS, Paris.
+  d'Optique, Orsay; Aspect at the Institut d'Optique too, and also at the Collège de France and the ENS, Paris.
 - Chapter data: Taylor 1909; Merli-Missiroli-Pozzi, Am. J. Phys. 44, 306, and the CNR Bologna page.
 - Checked (#62): Europhys. Lett. 1, 173 was received on 11 November 1985, so the measurements are from 1985
-  or earlier; Aspect is affiliated with Orsay and also with the Collège de France and the ENS.
+  or earlier.
 - To verify: whether Aspect was in the Orsay laboratory during those measurements; until then he does not talk
   on the bench.
 
