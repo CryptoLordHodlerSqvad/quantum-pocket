@@ -8,7 +8,7 @@ import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
 import { outcomeLine } from './outcome-line.js';
-import { stamp as stampOf } from './stamp.js';
+import { stamp as stampOf, verdictLabel } from './stamp.js';
 
 const MARK_HALF_SPAN = 20;
 const CROSS = 0.1;
@@ -141,7 +141,7 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
     const wonder = element(doc, 'p');
     wonder.textContent = t(`${chapter.id}.wonder`);
     const more = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder`, depth: depth() });
-    view.append(stamp, ...outcomeParts, wonder, more);
+    view.append(verdictLabel(doc, t, chosen), stamp, ...outcomeParts, wonder, more);
     return view;
   }
   const stamp = stampOf(doc, t, false);
@@ -151,6 +151,6 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
   });
   const hint = element(doc, 'p');
   hint.textContent = t(`${chapter.id}.hint.${chosen.id}`);
-  view.append(stamp, ...outcomeParts, gap, hint);
+  view.append(verdictLabel(doc, t, chosen), stamp, ...outcomeParts, gap, hint);
   return view;
 }
