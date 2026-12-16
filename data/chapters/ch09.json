@@ -427,7 +427,7 @@
     "scale": "ch09.schematic.scale",
     "source": "Anderson, Phys. Rev. 43, 491-494 (1933)",
     "grade": "documented",
-    "note": "read on the APS scan, p. 491, Fig. 1 caption p. 492, p. 493. Vertical Wilson chamber in a field of 15,000 gauss (p. 491); effective depth 1 cm along the line of sight, which is the direction of the lines of force, effective diameter 14 cm at right angles (p. 493); 6 mm lead plate (Fig. 1 caption). Side section and front view side by side, 1 cm = 10 units: the 14 cm and 1 cm are printed, the plate is drawn 6 units thick but not dimensioned. The magnet shape and place are our choice (the article gives only the field); camera, piston and lamp left out. No track, no curvature, no field sign: they are the prediction. Plan approved on #383 (lead acting as physics reviewer, 15/12/2026)",
+    "note": "read on the APS scan, p. 491, Fig. 1 caption p. 492, p. 493. Vertical Wilson chamber in a field of 15,000 gauss (p. 491); effective depth 1 cm along the line of sight, which is the direction of the lines of force, effective diameter 14 cm at right angles (p. 493); 6 mm lead plate (Fig. 1 caption). Side section and front view side by side, 1 cm = 10 units: the 14 cm and 1 cm are printed, the plate is drawn 6 units thick but not dimensioned. The magnet shape and place are our choice (the article gives only the field); camera, piston and lamp left out. The front-view circle belongs to the chamber and shows with it (#463). No track, no curvature, no field sign: they are the prediction. Plan approved on #383 (lead acting as physics reviewer, 15/12/2026)",
     "slots": {
       "source": {
         "x": 4,
@@ -497,7 +497,8 @@
             ],
             "paths": [
               "M101 60 H111 V200 H101 Z",
-              "M98 60 H114 M98 200 H114"
+              "M98 60 H114 M98 200 H114",
+              "M179 130 A70 70 0 1 0 319 130 A70 70 0 1 0 179 130"
             ]
           }
         ],
@@ -558,7 +559,6 @@
               70
             ],
             "paths": [
-              "M179 130 A70 70 0 1 0 319 130 A70 70 0 1 0 179 130",
               "M180 127 H318 V133 H180 Z"
             ]
           }
