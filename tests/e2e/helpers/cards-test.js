@@ -2,15 +2,29 @@ import { test as base } from '@playwright/test';
 
 export { expect } from '@playwright/test';
 
+const ORIGINAL_MOMENTS = {
+  beckmann: { at: 'read' },
+  'wien-necessary': { at: 'verdict', hypothesis: 'wien' },
+  'same-session': { at: 'verdict', hypothesis: 'planck' },
+};
+
+export async function stripSteps(target) {
+  await target.route('**/data/chapters/ch01.json', async (route) => {
+    const response = await route.fetch();
+    const chapter = await response.json();
+    delete chapter.steps;
+    for (const anecdote of chapter.anecdotes) {
+      if (!('step' in anecdote)) continue;
+      delete anecdote.step;
+      Object.assign(anecdote, ORIGINAL_MOMENTS[anecdote.id]);
+    }
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(chapter) });
+  });
+}
+
 export const test = base.extend({
   page: async ({ page }, use) => {
-    await page.route('**/data/chapters/ch01.json', async (route) => {
-      const response = await route.fetch();
-      const chapter = await response.json();
-      delete chapter.steps;
-      for (const anecdote of chapter.anecdotes) delete anecdote.step;
-      await route.fulfill({ contentType: 'application/json', body: JSON.stringify(chapter) });
-    });
+    await stripSteps(page);
     await use(page);
   },
 });

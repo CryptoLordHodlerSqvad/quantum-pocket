@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { test, expect } from './helpers/cards-test.js';
+import { test, expect, stripSteps } from './helpers/cards-test.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { expectStage, screen } from './helpers/game.js';
@@ -37,6 +37,7 @@ test('at explorer the source waits behind a summary below the test button', asyn
   await expect(page.locator(`${CARD} .chapter-card-source`)).toHaveCount(0);
 
   const context = await browser.newContext(testInfo.project.use);
+  await stripSteps(context);
   const explorer = await context.newPage();
   const explorerErrors = trackConsoleErrors(explorer);
   await openHypotheses(explorer, 'explorer');

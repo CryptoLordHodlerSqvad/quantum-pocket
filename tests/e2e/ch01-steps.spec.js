@@ -65,7 +65,6 @@ async function playRayleigh(page) {
 }
 
 async function playTo(page, id) {
-  await startSteps(page);
   const plays = [playPaschen, playLummerPringsheim, playRubensKurlbaum, playRayleigh];
   for (let i = 0; i < ORDER.indexOf(id); i += 1) {
     await expect.poll(() => stepId(page)).toBe(ORDER[i]);
@@ -163,6 +162,7 @@ test('notebook pages unlock only at the step that earns them', async ({ page }) 
 });
 
 test('a reload keeps the step', async ({ page }) => {
+  await startSteps(page);
   await playTo(page, 'rayleigh');
   await page.reload();
   await waitForGame(page);

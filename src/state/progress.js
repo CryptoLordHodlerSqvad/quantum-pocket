@@ -69,6 +69,8 @@ function cleanSnapshot(source) {
   if ('prediction' in source) snapshot.prediction = source.prediction;
   if ('bench' in source) snapshot.bench = { ...source.bench };
   if ('finished' in source) snapshot.finished = source.finished;
+  if ('step' in source) snapshot.step = source.step;
+  if ('chosen' in source) snapshot.chosen = { ...source.chosen };
   return snapshot;
 }
 

@@ -19,6 +19,13 @@ test('cards-test helper serves chapter 1 without steps', () => {
   assert.ok(helper.includes('route.fulfill'));
 });
 
+test('cards-test helper maps the anecdotes back to their original moments', () => {
+  const helper = readRepo('tests/e2e/helpers/cards-test.js');
+  assert.ok(helper.includes("'wien-necessary'"));
+  assert.ok(helper.includes("'same-session'"));
+  assert.ok(helper.includes('export async function stripSteps'));
+});
+
 test('card-flow specs import test and expect from the helper', () => {
   for (const name of SPECS) {
     const source = readRepo(`tests/e2e/${name}.spec.js`);
