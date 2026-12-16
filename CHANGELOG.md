@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Changed
 
+- Chapter 3 replays its history in five steps: Thomson's atom, Geiger and Marsden's alphas thrown back from gold, Geiger's small angles, the bench with Rutherford's central charge, and the thickness law of 1913 (#521).
 - Chapter 4 replays its history in six steps: Balmer's fifth line, Bohr's argument against the spiralling electron, the bench, the helium lines, Fowler's objection and the moving nucleus (#515).
 - The verdict names the hypothesis it judges ("Hypothesis by Max Planck, 1900") above its stamp, and your prediction sits apart under it, so a wrong prediction beside a stamp that holds no longer reads as a contradiction (#502).
 - The browser bar above the page takes the colour of the screen: paper, dark blue bench or dark plate, in light and dark theme (#503).

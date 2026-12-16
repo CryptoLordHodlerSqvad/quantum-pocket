@@ -28,22 +28,22 @@
     "researcher": "Diffusione composta, come la riporta Rutherford: la deviazione in un singolo atomo è piccola, e dopo m incontri la deviazione media cresce come radice di m. La *probabilità* di superare un angolo cala come un esponenziale del quadrato dell'angolo: oltre novanta gradi è «vanishingly small», piccolissima ma non nulla."
   },
   "ch03.hypothesis.rutherford": {
-    "explorer": "Rutherford: al centro dell'atomo c'è una carica concentrata in un punto minuscolo. Un'alfa che le passa vicino viene deviata molto, a volte all'indietro, con un urto solo.",
-    "enthusiast": "Rutherford, nel 1911: al centro dell'atomo c'è una carica grande, chiusa in una regione minuscola. Un'alfa che ci passa vicino subisce un solo urto grande. I conteggi calano con l'angolo, ma non vanno mai a zero, neanche all'indietro.",
+    "explorer": "Rutherford: al centro dell'atomo c'è una carica concentrata in un punto minuscolo. Un'alfa che le passa vicino viene deviata molto con un urto solo.",
+    "enthusiast": "Rutherford, nel 1911: al centro dell'atomo c'è una carica grande, chiusa in una regione minuscola. Un'alfa che ci passa vicino subisce un solo urto grande.",
     "researcher": "Una carica centrale ±Ne, circondata da una carica opposta distribuita in una sfera: il segno non conta per la diffusione e Rutherford lo assume positivo «per comodità». L'alfa descrive un'iperbole e la deviazione dipende dalla distanza a cui passa dal centro. Le *scintillazioni* per unità di superficie dello schermo vanno come la cosecante alla quarta della metà dell'angolo."
   },
-  "ch03.choice.small": "Tutte deviate di pochissimo",
-  "ch03.choice.back": "Qualcuna torna indietro",
+  "ch03.choice.small": "Come il disegno di Thomson",
+  "ch03.choice.back": "Come il disegno di Rutherford",
   "ch03.choice.unknown": "Non lo so",
   "ch03.predict.axis": {
-    "explorer": "Spari un milione di alfa contro una lamina d'oro spessa {thickness} nanometri. Quante tornano indietro, oltre novanta gradi?",
+    "explorer": "Spari un milione di alfa contro una lamina d'oro spessa {thickness} nanometri. Quante vengono deviate oltre novanta gradi?",
     "enthusiast": "Spari un milione di alfa contro una lamina d'oro spessa {thickness} *nanometri*. Quante vengono deviate oltre novanta gradi?",
     "researcher": "Su un milione di alfa del radio C contro una lamina d'oro di {thickness} *nanometri*, come quella di Geiger e Marsden nel 1913, quante vengono deviate oltre novanta gradi?"
   },
   "ch03.anecdote.platinum": {
-    "explorer": "Nel 1909 Geiger e Marsden puntano le alfa su una lastra spessa di platino: circa una su {ratio} torna dalla parte da cui è venuta. Non era la lamina d'oro.",
-    "enthusiast": "Nel 1909 Geiger e Marsden puntano le alfa del radio C su una lastra spessa di platino: in tre misure circa una su {ratio} torna dalla parte della sorgente. La famosa una su {ratio} è del platino, non della lamina d'oro.",
-    "researcher": "Nel 1909 Geiger e Marsden puntano le alfa del radio C su un riflettore spesso di platino: in tre determinazioni circa una su {ratio} torna indietro. Notano che è un effetto di volume, non di superficie. La famosa una su {ratio} è del platino spesso, non della lamina d'oro."
+    "explorer": "Nel 1909 Geiger e Marsden puntano le alfa su una lastra spessa di platino: circa una su {ratio} torna dalla parte da cui è venuta. Anche l'oro ne rimanda qualcuna.",
+    "enthusiast": "Nel 1909 Geiger e Marsden puntano le alfa del radio C su una lastra spessa di platino: in tre misure circa una su {ratio} torna dalla parte della sorgente. La famosa una su {ratio} è del platino; anche le loro lamine d'oro ne rimandano qualcuna.",
+    "researcher": "Nel 1909 Geiger e Marsden puntano le alfa del radio C su un riflettore spesso di platino: in tre determinazioni circa una su {ratio} torna indietro. Notano che è un effetto di volume, non di superficie. La famosa una su {ratio} è del platino spesso; lo stesso articolo trova alfa rimandate indietro anche dall'oro."
   },
   "ch03.anecdote.youngMarsden": {
     "explorer": "Rutherford lo racconta nel 1936: Geiger gli chiede una piccola ricerca per il giovane Marsden, che nel 1909 compie {age} anni. «Perché non vede se qualche alfa viene deviata di un angolo grande?» Rutherford non ci credeva.",
@@ -56,9 +56,9 @@
     "researcher": "Le alfa si contano a occhio: *scintillazioni* sullo schermo al solfuro di zinco, al microscopio. Geiger e Marsden scrivono che non si possono contare con sicurezza più di {high} scintillazioni al minuto, né meno di circa {low}: la sorgente e gli angoli vanno scelti per stare in quell'intervallo. In tutto ne contano più di {total}."
   },
   "ch03.anecdote.surprising": {
-    "explorer": "Già nel 1909 Geiger e Marsden scrivono che sembra sorprendente: in uno strato d'oro sottilissimo alcune alfa vengono girate di novanta gradi, e anche di più.",
-    "enthusiast": "Già nel 1909 Geiger e Marsden scrivono che sembra sorprendente: in uno strato d'oro sottilissimo alcune alfa vengono girate di novanta gradi, e anche di più. Con tante piccole deviazioni a caso non dovrebbe succedere quasi mai.",
-    "researcher": "Già nel 1909 Geiger e Marsden scrivono: «sembra sorprendente che alcune delle *particelle alfa*, come mostra l'esperimento, possano essere girate di un angolo di novanta gradi, e anche di più», dentro uno strato d'oro sottilissimo. La sorpresa è scritta allora; la spiegazione arriva solo nel 1911."
+    "explorer": "Già nel 1909 Geiger e Marsden scrivono che sembra sorprendente: dentro uno strato sottile dell'oro alcune alfa vengono girate di novanta gradi, e anche di più.",
+    "enthusiast": "Già nel 1909 Geiger e Marsden scrivono che sembra sorprendente: dentro uno strato sottile dell'oro alcune alfa vengono girate di novanta gradi, e anche di più. Con tante piccole deviazioni a caso non dovrebbe succedere quasi mai.",
+    "researcher": "Già nel 1909 Geiger e Marsden scrivono: «sembra sorprendente che alcune delle *particelle alfa*, come mostra l'esperimento, possano essere girate di un angolo di novanta gradi, e anche di più», dentro uno strato sottile dell'oro. La sorpresa è scritta allora; la spiegazione arriva solo nel 1911."
   },
   "ch03.anecdote.shell": {
     "explorer": "Rutherford racconta, nel 1936: era come sparare una granata da {inches} pollici contro un foglio di carta velina e vedersela tornare addosso. Ma l'alfa non tocca niente: la devia la carica.",
@@ -96,13 +96,13 @@
     "researcher": "Le deviazioni grandi vengono da un urto singolo: la carica centrale sta in una sfera di raggio inferiore a circa tre per dieci alla meno dodici centimetri, contro circa dieci alla meno otto per l'atomo. Oggi sappiamo che il *nucleo* dell'oro è circa ventimila volte più piccolo dell'atomo."
   },
   "ch03.ladder.point": {
-    "explorer": "Ripensa a cosa hai visto agli angoli grandi: i lampi c'erano o no? Cerca il disegno con la stessa forma.",
-    "enthusiast": "A piccoli angoli le due idee si somigliano: a distinguerle sono gli angoli grandi. Lì i tuoi conteggi c'erano? Cerca il disegno che li lascia arrivare.",
+    "explorer": "Ripensa ai tuoi conteggi a ogni angolo. Cerca il disegno con la stessa forma.",
+    "enthusiast": "A piccoli angoli le due idee si somigliano: a distinguerle sono gli angoli grandi. Confronta lì i tuoi conteggi con ogni disegno.",
     "researcher": "Le due previsioni si separano agli angoli grandi: una cade come un esponenziale del quadrato dell'angolo, l'altra come la cosecante alla quarta. Confronta i conteggi oltre novanta gradi con ogni disegno."
   },
   "ch03.ladder.idle": {
-    "explorer": "Guarda i disegni sotto le carte: dove ti aspetti i lampi?",
-    "enthusiast": "Un disegno resta tutto in avanti, l'altro arriva fino all'indietro: quale ti aspetti?",
+    "explorer": "Sotto ogni carta, un disegno di ciò che prevede a ogni angolo. Quale ti aspetti?",
+    "enthusiast": "Ogni disegno mostra come dovrebbero calare i conteggi con l'angolo. Quale ti aspetti?",
     "researcher": "Coda esponenziale o coda in cosecante alla quarta: quale ti aspetti?"
   },
   "ch03.ladder.askName": "Geiger",
@@ -113,9 +113,9 @@
   },
   "ch03.ladder.askBy": "Geiger e Marsden, 1913",
   "ch03.depthSample": {
-    "explorer": "Quasi tutte le alfa attraversano l'oro dritte; poche tornano indietro.",
-    "enthusiast": "I conteggi calano in fretta con l'angolo, ma non arrivano mai a zero, neppure all'indietro.",
-    "researcher": "Il numero di scintillazioni per unità di superficie va come la cosecante alla quarta della metà dell'angolo di deviazione."
+    "explorer": "Ogni lampo sullo schermo è un'alfa: le conti una per una, a ogni angolo.",
+    "enthusiast": "Ogni lampo sullo schermo è un'alfa; quante ne arrivano a ogni angolo dice come l'atomo le devia.",
+    "researcher": "Il conteggio per unità di superficie dello schermo, a ogni angolo, si confronta con ciò che prevede ciascun modello dell'atomo."
   },
   "ch03.then.thomson": "Nel 1909 chi seguiva Thomson aspettava deviazioni di un grado circa.",
   "ch03.then.rutherford": "Nel 1911 la formula di Rutherford dava conteggi mai a zero.",
@@ -193,9 +193,9 @@
   "ch03.characters.geiger.name": "Hans Geiger",
   "ch03.characters.geiger.portrait": "Schizzo a china di Hans Geiger",
   "ch03.characters.line": {
-    "explorer": "Nel 1909 chiesi a Rutherford una piccola ricerca per il giovane Marsden: la sua risposta è qui sotto. Ora mettiamo alla prova due idee dell'atomo. In ogni caso, pochi lampi arriveranno ad angoli grandi. Come li contiamo?",
-    "enthusiast": "Nel 1909 chiesi a Rutherford se il giovane Marsden potesse cominciare una piccola ricerca: la sua risposta è qui sotto. Ora abbiamo due idee dell'atomo da mettere alla prova. Qualunque sia giusta, pochi lampi arriveranno agli angoli grandi. Come li contiamo bene?",
-    "researcher": "Nel 1909 chiesi a Rutherford se Marsden, che stavo addestrando ai metodi radioattivi, dovesse cominciare una piccola ricerca: la sua risposta è qui sotto. Ora mettiamo alla prova due modelli dell'atomo su lamine metalliche sottili. Con entrambi i modelli le scintillazioni ad angoli grandi sono poche. Come le contiamo in modo affidabile?"
+    "explorer": "Nel 1909 chiesi a Rutherford una piccola ricerca per il giovane Marsden: la sua risposta è qui sotto. Ora mettiamo alla prova due idee dell'atomo. Come contiamo i lampi?",
+    "enthusiast": "Nel 1909 chiesi a Rutherford se il giovane Marsden potesse cominciare una piccola ricerca: la sua risposta è qui sotto. Ora abbiamo due idee dell'atomo da mettere alla prova. Come contiamo bene i lampi?",
+    "researcher": "Nel 1909 chiesi a Rutherford se Marsden, che stavo addestrando ai metodi radioattivi, dovesse cominciare una piccola ricerca: la sua risposta è qui sotto. Ora mettiamo alla prova due modelli dell'atomo su lamine metalliche sottili. Come contiamo le scintillazioni in modo affidabile?"
   },
   "ch03.characters.quote": {
     "explorer": "«Perché non fargli vedere se qualche particella α può essere deviata di un angolo grande?»",
@@ -240,5 +240,72 @@
   "ch03.card.symbol.approach": "distanza minima di un'alfa lanciata dritta contro il centro",
   "ch03.card.symbol.alphas": "numero di particelle alfa che colpiscono la lamina",
   "ch03.card.symbol.angle": "angolo di deviazione",
-  "ch03.card.symbol.distance": "distanza dalla lamina allo schermo"
+  "ch03.card.symbol.distance": "distanza dalla lamina allo schermo",
+  "ch03.step.count": "Passo {n} di {total}",
+  "ch03.step.bet.yes": "Sì, resta buio",
+  "ch03.step.bet.no": "No, compaiono lampi",
+  "ch03.step.bet.unknown": "Non lo so",
+  "ch03.step.bet.right": "Te lo aspettavi.",
+  "ch03.step.bet.wrong": "Ti aspettavi il contrario.",
+  "ch03.step.bet.watched": "Hai scelto di guardare e basta.",
+  "ch03.step.curve.thomson": "Tante piccole deviazioni",
+  "ch03.step.curve.rutherford": "La formula di Rutherford",
+  "ch03.step.today": "Come lo vediamo oggi",
+  "ch03.step.thomson.place": "Cambridge, 1904",
+  "ch03.step.thomson.task": {
+    "explorer": "J. J. Thomson, che ha scoperto l'*elettrone*, immagina l'atomo: una palla di carica positiva distribuita in modo uniforme, con dentro gli elettroni che girano su anelli.",
+    "enthusiast": "Thomson immagina l'atomo come una sfera di elettricità positiva distribuita in modo uniforme, con gli *elettroni* che girano su anelli al suo interno. Si chiede quali anelli possano restare stabili.",
+    "researcher": "Thomson studia anelli di corpuscoli negativi, i suoi *elettroni*, che ruotano dentro una sfera di elettricità positiva uniforme, e si chiede quali disposizioni siano stabili."
+  },
+  "ch03.step.thomson.argument": {
+    "explorer": "Alcuni anelli sono stabili, e la loro forma si ripete aggiungendo elettroni, un po' come la tavola degli *elementi*. Nessuna misura va contro.",
+    "enthusiast": "Aggiungendo elettroni, gli anelli stabili seguono uno schema che si ripete e ricorda la tavola periodica degli *elementi*. È un atomo plausibile, e per ora nessuna misura va contro.",
+    "researcher": "Le configurazioni stabili si ripetono periodicamente al crescere del numero di corpuscoli, imitando la legge periodica degli *elementi*. Nessun esperimento sonda ancora l'interno dell'atomo, quindi nulla contraddice il modello."
+  },
+  "ch03.step.reflection.place": "Manchester, 1909",
+  "ch03.step.reflection.task": {
+    "explorer": "Geiger e il giovane Marsden sparano *particelle alfa* contro l'oro: passano, deviate appena. Marsden nasconde uno schermo dalla parte della sorgente: un lampo lì vuol dire un'alfa tornata indietro.",
+    "enthusiast": "Rutherford chiede a Geiger e a Marsden, {age} anni, di cercare *particelle alfa* deviate di angoli grandi. Le sparano contro l'oro e mettono uno schermo dalla parte della sorgente, riparato dal fascio con il piombo: ogni lampo lì è un'alfa tornata indietro.",
+    "researcher": "Geiger e Marsden cercano la diffusione ad angoli grandi delle *particelle alfa*. Una lamina d'oro spessa {thickness} *nanometri*, uno schermo a *scintillazione* dalla parte della sorgente, riparato dal fascio diretto da una lastra di piombo. La disposizione con una sola lamina è una ricostruzione."
+  },
+  "ch03.step.reflection.ask": "Lo schermo oltre novanta gradi resterà buio?",
+  "ch03.step.reflection.holds": "Lo schermo resta buio, come prevedono tante piccole deviazioni.",
+  "ch03.step.reflection.fails": {
+    "explorer": "Lo schermo lampeggia: qualche alfa torna indietro dall'oro. Con tante piccole deviazioni non dovrebbe succedere quasi mai. Nessuno sa ancora spiegarlo.",
+    "enthusiast": "Qualche alfa torna indietro, oltre novanta gradi. Con una lastra spessa di platino ne torna circa una su {ratio}. Geiger e Marsden lo trovano sorprendente, e nessuno ha una spiegazione.",
+    "researcher": "L'oro rimanda indietro delle alfa, molte più di quante ne permettano tante piccole deviazioni; con un riflettore spesso di platino ne torna circa una su {ratio}, di più per i metalli più pesanti. Geiger e Marsden lo dicono sorprendente e non propongono spiegazioni."
+  },
+  "ch03.step.geiger.place": "Manchester, 1910",
+  "ch03.step.geiger.task": {
+    "explorer": "Geiger misura con cura le piccole deviazioni: conta i lampi ad angoli piccoli dietro fogli d'oro, aggiungendo sempre più fogli.",
+    "enthusiast": "Geiger studia con cura le piccole deviazioni, contando i lampi ad angoli piccoli dietro lamine d'oro sempre più spesse.",
+    "researcher": "Geiger misura la distribuzione della diffusione ad angoli piccoli dietro lamine d'oro sempre più spesse, e il suo angolo più probabile."
+  },
+  "ch03.step.geiger.argument": {
+    "explorer": "La deviazione più comune è minuscola, circa {angle} gradi, e cresce con lo spessore come farebbero tante piccole spinte a caso. Le alfa tornate indietro restano un mistero: Geiger le mette da parte.",
+    "enthusiast": "In un oro spesso {thickness} *nanometri* l'angolo più frequente è circa {angle} gradi, e cresce con lo spessore come prevedono tante piccole deviazioni a caso. Le alfa tornate indietro restano da parte: Geiger scrive che per ora non conviene discuterne.",
+    "researcher": "L'angolo più probabile è {angle}° per un oro spesso {thickness} *nanometri*, e cresce dapprima come la radice quadrata dello spessore, come richiede una somma di tante deviazioni a caso. Le poche alfa deviate di angoli grandi restano senza spiegazione: per ora, scrive Geiger, non è utile discuterne."
+  },
+  "ch03.step.rutherford.place": "Manchester, 1911",
+  "ch03.step.rutherford.task": {
+    "explorer": "Rutherford ha un'idea per spiegare le alfa che tornano indietro. Geiger conterà i lampi da {low} a {high} gradi. Monta il banco e mettila alla prova.",
+    "enthusiast": "Rutherford propone che una carica di circa {charge} *cariche elementari* stia in un centro minuscolo dell'atomo d'oro. Calcola come il conteggio dovrebbe calare con l'angolo; Geiger lo verifica da {low} a {high} gradi. Monta il banco.",
+    "researcher": "Rutherford: una carica centrale di circa {charge} *cariche elementari* per l'oro, segno lasciato aperto, in una regione minuscola; un solo incontro devia l'alfa. Geiger conta su oro sottile da {low}° a {high}°. Monta il banco."
+  },
+  "ch03.step.rutherford.go": "Al banco",
+  "ch03.step.laws.place": "Manchester, 1913",
+  "ch03.step.laws.task": {
+    "explorer": "Geiger e Marsden mettono alla prova la formula di Rutherford su tutto ciò che possono. Scegli tu quanto è spesso l'oro, come multiplo del loro foglio più sottile.",
+    "enthusiast": "Geiger e Marsden verificano la formula di Rutherford punto per punto: angolo, metallo, velocità e spessore. Scegli tu lo spessore dell'oro, come multiplo della loro lamina più sottile; la formula dice che i conteggi crescono in proporzione.",
+    "researcher": "Geiger e Marsden, 1913: cinque prove della diffusione singola. Qui lo spessore: per lamine sottili il numero di alfa deviate di un dato angolo dovrebbe essere proporzionale allo spessore. Scegli un multiplo della lamina d'oro più sottile."
+  },
+  "ch03.step.laws.ask": "Quanto spesso fai l'oro?",
+  "ch03.step.laws.option": "Spessore × {thickness}",
+  "ch03.step.laws.holds": "Anche a questo spessore i conteggi seguono la formula di Rutherford.",
+  "ch03.step.laws.fails": "A questo spessore i conteggi lasciano la formula di Rutherford.",
+  "ch03.step.laws.today": {
+    "explorer": "Oggi il centro si chiama *nucleo*. È positivo, contiene quasi tutta la massa dell'atomo, e nell'oro la sua carica è quella di {gold} elettroni.",
+    "enthusiast": "La carica centrale oggi si chiama *nucleo*: positiva, con quasi tutta la massa, e una carica pari al *numero atomico* dell'elemento, {gold} per l'oro, come mostrarono poco dopo van den Broek e Moseley.",
+    "researcher": "Oggi: il *nucleo* è positivo, con carica Ze, dove Z è il *numero atomico* ({gold} per l'oro; van den Broek, Moseley). La legge in cosecante alla quarta cade solo quando l'alfa raggiunge il nucleo stesso."
+  }
 }
