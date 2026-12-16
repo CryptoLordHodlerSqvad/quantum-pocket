@@ -59,11 +59,11 @@ test.setTimeout(120000);
 
 test('each overlay stamp gets a verdict sentence naming its series', async ({ page }) => {
   const chapter = readJson('data/chapters/ch01.json');
+  await startSteps(page);
   const lang = (await page.evaluate(() => document.documentElement.lang)).slice(0, 2);
   const texts = readTexts(lang);
   const verdict = (key, id) => texts[`ch01.step.${key}`].replace('{person}', personOf(chapter, id));
 
-  await startSteps(page);
   await expect.poll(() => stepId(page)).toBe('paschen');
   await playPaschen(page);
   await expect.poll(() => stepId(page)).toBe('lummerPringsheim');
