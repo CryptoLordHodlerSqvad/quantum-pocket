@@ -6,6 +6,7 @@ import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
 import { gapParts, holdsParts } from './verdict-parts.js';
+import { verdictLabel } from './stamp.js';
 import { drawHistorical, historicalLegends, historicalPoints } from './historical.js';
 
 function hasMark(ghost) {
@@ -176,6 +177,7 @@ export function verdictView({
     ...legends({ doc, t, chapter, chosen, ghost }),
     ...historicalLegends({ doc, t, chapter, points, depth: depth() }),
     peaksLine(doc, t, verdict.peaks),
+    verdictLabel(doc, t, chosen),
     ...verdictParts({ doc, t, chapter, chosen, verdict, depth, picker }),
   );
   return view;

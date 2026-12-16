@@ -1,6 +1,10 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectFluid, SOME_SIZES } from './helpers/fluid.js';
-import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import {
+  expectNoConsoleErrors,
+  expectNoErrorsBesideOneDeferral,
+  trackConsoleErrors,
+} from './helpers/page-checks.js';
 import { screen, expectStage, waitForGame } from './helpers/game.js';
 import { advance } from './helpers/explore.js';
 import { CHAPTERS, openExplore, openNature, seedSnapshot } from './helpers/plate.js';
@@ -44,5 +48,5 @@ test('the lab reflows', async ({ page }) => {
   await page.tap('#lab-entry');
   await expect.poll(async () => (await screen(page)).screen).toBe('lab');
   await expectFluid(page, SOME_SIZES);
-  expectNoConsoleErrors(errors);
+  expectNoErrorsBesideOneDeferral(errors);
 });

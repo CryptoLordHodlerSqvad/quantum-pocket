@@ -4,6 +4,7 @@ import { stamp as stampOf } from './stamp.js';
 import { moreButton } from './more.js';
 import { formulaNode } from './formula.js';
 import { formulaShown } from '../chapters/formula-depth.js';
+import { sourceFolded, sourceNode } from './card-source.js';
 
 export function hypothesisCard(context, hypothesis) {
   const { doc, t, chapter, tried, onTest } = context;
@@ -20,11 +21,11 @@ export function hypothesisCard(context, hypothesis) {
   const formula = formulaNode(doc, t, chapter, hypothesis.formula);
   const shownNow = formulaShown(depth, false);
   const shownOnRequest = !shownNow && formulaShown(depth, true);
-  const source = element(doc, 'p', null, 'chapter-source');
-  source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
+  const folded = sourceFolded(depth);
+  const source = sourceNode(doc, t, hypothesis.source, folded);
   const thumb = curveThumb(doc, t, chapter, hypothesis, context.aid.points(hypothesis.id));
   context.details.thumb(thumb, hypothesis.id);
-  card.append(title, body, ...(formula && shownNow ? [formula] : []), thumb, source);
+  card.append(title, body, ...(formula && shownNow ? [formula] : []), thumb, ...(folded ? [] : [source]));
   if (discarded) {
     const stamp = stampOf(doc, t, false);
     const tested = element(doc, 'p', null, 'chapter-tested');
@@ -35,5 +36,6 @@ export function hypothesisCard(context, hypothesis) {
   if (shownOnRequest) {
     card.append(moreButton({ doc, t, paragraph: body, key: hypothesis.key, params: hypothesis.params ?? {}, depth, formula }));
   }
+  if (folded) card.append(source);
   return card;
 }

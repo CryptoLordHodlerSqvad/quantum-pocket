@@ -17,6 +17,9 @@ const EMPTY = Object.freeze({ version: PROGRESS_VERSION, chapter: null, snapshot
 
 const isStrings = (value) => Array.isArray(value) && value.every((item) => typeof item === 'string');
 
+const isNumbers = (value) =>
+  value !== null && typeof value === 'object' && !Array.isArray(value) && Object.values(value).every(Number.isFinite);
+
 const isBench = (value) =>
   value !== null &&
   typeof value === 'object' &&
@@ -37,7 +40,9 @@ export function isSnapshot(value) {
     (value.temperature === null || typeof value.temperature === 'number') &&
     isStrings(value.challenges) &&
     (value.bench === undefined || isBench(value.bench)) &&
-    (value.finished === undefined || typeof value.finished === 'boolean')
+    (value.finished === undefined || typeof value.finished === 'boolean') &&
+    (value.step === undefined || (Number.isInteger(value.step) && value.step >= 0)) &&
+    (value.chosen === undefined || isNumbers(value.chosen))
   );
 }
 
@@ -64,6 +69,8 @@ function cleanSnapshot(source) {
   if ('prediction' in source) snapshot.prediction = source.prediction;
   if ('bench' in source) snapshot.bench = { ...source.bench };
   if ('finished' in source) snapshot.finished = source.finished;
+  if ('step' in source) snapshot.step = source.step;
+  if ('chosen' in source) snapshot.chosen = { ...source.chosen };
   return snapshot;
 }
 

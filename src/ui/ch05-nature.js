@@ -7,6 +7,7 @@ import { formatTimes, GUESS_DECIMALS } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
 import { gapParts, holdsParts } from './verdict-parts.js';
+import { verdictLabel } from './stamp.js';
 
 const X_TICK = 0.3;
 const Y_TICK = 0.1;
@@ -133,6 +134,6 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
         }),
         outcome: verdict.outcome,
       });
-  view.append(...parts);
+  view.append(verdictLabel(doc, t, chosen), ...parts);
   return view;
 }

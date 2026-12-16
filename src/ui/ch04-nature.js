@@ -7,7 +7,7 @@ import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
 import { outcomeLine } from './outcome-line.js';
-import { stamp as stampOf } from './stamp.js';
+import { stamp as stampOf, verdictLabel } from './stamp.js';
 import { drawHistorical, historicalLegends, historicalPoints } from './historical.js';
 
 const X_TICK = 50;
@@ -124,6 +124,6 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
   const [stamp, ...rest] = verdict.holds
     ? holdsParts({ doc, t, chapter, depth })
     : gapParts({ doc, t, chapter, chosen, verdict });
-  view.append(stamp, ...(line ? [line] : []), ...rest);
+  view.append(verdictLabel(doc, t, chosen), stamp, ...(line ? [line] : []), ...rest);
   return view;
 }

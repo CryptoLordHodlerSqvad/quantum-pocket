@@ -75,6 +75,42 @@ Busch-Lahti-Werner, PRL 111, 160405 (2013) (verified); Ehrenfest, Ann. Phys. 36,
 | No quantum computers in chapter 11 | **Yes** | Not a discovery to relive with an experiment of the time. At most a non-playable "where we are today" epilogue page, outside the chapters. |
 | Anderson's chapter, Dirac cited | **Yes** | The experiment is Anderson's, who did not cite Dirac in 1932. Dirac enters as an anecdote and as a hypothesis in play from 1931 (anti-electron), with his 1930 mistake (protons). Blackett and Occhialini in the conclusion: pairs and the link with Dirac. |
 
+### Chapter 1 historical steps (#507)
+
+The player retraces the sequence below in order. Values are computed by `src/engine/radiation.js`; each step is
+in `data/chapters/ch01.json` (`steps`). "Reconstruction" means the account is ours and the settings are chosen to
+match the published conclusion, not copied from a table.
+
+| # | When, who | Experiment or argument | Observation | Conclusion of the time | Source | Grade |
+|---|---|---|---|---|---|---|
+| 1 | 1897, Paschen, Hannover | black body at 2 µm, 200-1400 °C | follows Wien's law | Wien's law holds | Rubens & Kurlbaum, ApJ 14, 335-348 (1901), p. 335 | reconstruction |
+| 2 | 1899-1900, Lummer and Pringsheim, Reichsanstalt | the player picks 1.2, 12.3 or 17.9 µm | holds at 1.2 µm, deviates at 12.3 and 17.9 µm | Wien fails at long waves; no replacement yet | same, p. 336 | reconstruction |
+| 3 | 1900, Rubens and Kurlbaum, Reichsanstalt | residual rays of rock salt, 51.2 µm, -188 to 1474 °C | signal grows almost linearly with T | Wien's law fails | same, pp. 339-348, Table II | documented |
+| 4 | 1900, Rayleigh's note read by Rubens | signal proportional to T at long waves (line only; not the 1905 form) | the line follows 51.2 µm, misses 2 µm | holds only at long waves | same, p. 336 (Rayleigh, Phil. Mag. 49, 539, 1900) and p. 348 | reconstruction |
+| 5 | 19 October 1900, Planck | interpolation between Wien and Rayleigh | holds on all three series | a formula that works, reason unknown | same, pp. 346-348; Planck, Verh. DPG 2, 202-204 (1900) | documented |
+
+### Chapter 2 historical steps (#519)
+
+Values come from `src/engine/photoelectric.js`; the steps are in `data/chapters/ch02.json` (`steps`). The full
+sequence with its sources is in draft pull request #510 (`docs/history-steps/ch02.md`). Ladenburg, Ioffe, Hughes,
+Richardson and Compton are known only through Millikan 1916, pp. 357-361.
+
+| # | When, who | Act | Experiment or argument | Outcome | Source | Grade |
+|---|---|---|---|---|---|---|
+| 1 | 1887, Hertz, Karlsruhe | scene | spark B in a box; walls and plates | ultraviolet of spark A; glass blocks, quartz passes | Ann. Phys. 31, 983-1000 | documented |
+| 2 | Dec 1887, Hallwachs, Leipzig | scene | zinc plate on an electroscope, both signs | only the negative plate discharges | Ann. Phys. 33, 301-312 | documented |
+| 3 | 1902, Lenard | bet, energy proportional to intensity | intensity 1, 10, 70 | stopping voltage flat (under 1%); fails | Ann. Phys. 8, 166-170 | reconstruction |
+| 4 | 1905, Einstein, Bern | scene | one quantum to one electron; straight line in frequency | no test yet | Ann. Phys. 17, sec. 8 | documented |
+| 5 | 1907, Ladenburg | bet, best curve with velocity proportional to frequency | five lines 200-260 nm, error 0.05 V | holds within two standard deviations | Millikan 1916, pp. 357-361 | reconstruction |
+| 6 | 1907, Ioffe | overlay, Einstein's line | same points | holds too: undecided | same | reconstruction |
+| 7 | 1916, Millikan, Chicago | bench | red at full intensity, faint violet, on lithium | no electrons with red; violet at once | Phys. Rev. 7, 355-388 | documented |
+| 8 | 1916, Millikan | bet, best curve of Ladenburg's form | six lines 436-240 nm on lithium, error 0.02 V | misses by up to 0.12 V; fails | same, pp. 364, 375-383 | documented |
+| 9 | 1916, Millikan | overlay, Einstein's line | same points | holds; h to about 0.5% (today layer) | same, pp. 383-388 | documented |
+
+Corrections to earlier text: Lenard's stopping voltage changed by under 1 per cent over a factor 70 (p. 167), not
+5; the charging time is the classical expectation Millikan computes and rejects (p. 385), not a published rival;
+Millikan wrote that he expected otherwise, not that he set out to disprove Einstein.
+
 ## Anecdotes per chapter
 
 Grade: **documented** (article, letter, notebook, minutes), **recalled** (by the protagonist or a witness, years

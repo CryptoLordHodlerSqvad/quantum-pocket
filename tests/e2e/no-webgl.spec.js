@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, expectStage, waitForGame } from './helpers/game.js';
 

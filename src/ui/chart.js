@@ -189,6 +189,7 @@ export function createChart({
     );
     element.append(group);
     points += 1;
+    return group;
   }
 
   return { element, setCurve, addPoint, pointCount: () => points, toX, toY, plot };

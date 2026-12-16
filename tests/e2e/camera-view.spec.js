@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { CAMERA_DISTANCE, CAMERA_FOV } from '../../src/render/camera-view.js';
 import { trackConsoleErrors, expectNoConsoleErrors } from './helpers/page-checks.js';
 import { screen } from './helpers/game.js';

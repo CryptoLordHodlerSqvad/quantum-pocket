@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { expectStage, screen } from './helpers/game.js';
 import { expectedTextInPage, openChapter11, playToVerdict } from './helpers/ch11.js';

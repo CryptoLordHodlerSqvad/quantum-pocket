@@ -3,6 +3,7 @@ import { radial, groundProbabilityBeyond, HYDROGEN, lengthUnitPm } from '../engi
 import { createOrbitalSampler } from '../engine/orbital-sampler.js';
 import { createStream } from '../engine/rng.js';
 import { evenGrid } from './spectrum.js';
+import { stepKinds, stepShape } from './ch08-steps.js';
 
 export const RANGE_TOP = 25;
 export const RING_TOLERANCE_PM = 0.5;
@@ -145,13 +146,25 @@ export function total(chapter) {
   return chapter.prediction.axis.params.count;
 }
 
+function stepKindFor(chapter) {
+  const shape = stepShape(chapter.experiment);
+  return shape === null ? null : stepKinds[shape];
+}
+
+function dispatch(name, bench) {
+  return (chapter, ...args) => {
+    const step = stepKindFor(chapter);
+    return step ? step[name](chapter, ...args) : bench(chapter, ...args);
+  };
+}
+
 export const kind = Object.freeze({
   total,
-  points,
-  curve,
-  judge,
+  points: dispatch('points', points),
+  curve: dispatch('curve', curve),
+  judge: dispatch('judge', judge),
   thumbPoints,
-  domain: (chapter) => [0, chapter.experiment.distance.max],
-  range: () => [0, RANGE_TOP],
+  domain: dispatch('domain', (chapter) => [0, chapter.experiment.distance.max]),
+  range: dispatch('range', () => [0, RANGE_TOP]),
   thumbKeys: Object.freeze({ x: 'ch08.thumbX', y: 'ch08.thumbY' }),
 });

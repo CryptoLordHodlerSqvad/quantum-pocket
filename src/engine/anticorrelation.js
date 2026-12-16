@@ -15,12 +15,48 @@ function assertCount(count) {
   if (!Number.isInteger(count) || count < 0) throw new RangeError(`count must be a non-negative integer, got ${count}`);
 }
 
+function assertMean(mean) {
+  if (!(Number.isFinite(mean) && mean > 0)) throw new RangeError(`mean must be finite and > 0, got ${mean}`);
+}
+
+function assertNMax(nMax) {
+  if (!Number.isInteger(nMax) || nMax < 1) throw new RangeError(`nMax must be a positive integer, got ${nMax}`);
+}
+
 /** Poisson photon-number distribution with the given mean, p[n] for n = 0..nMax (frozen array). */
 export function poissonPhotonNumber(mean, nMax) {
-  if (!(Number.isFinite(mean) && mean > 0)) throw new RangeError(`mean must be finite and > 0, got ${mean}`);
-  if (!Number.isInteger(nMax) || nMax < 1) throw new RangeError(`nMax must be a positive integer, got ${nMax}`);
+  assertMean(mean);
+  assertNMax(nMax);
   const p = [Math.exp(-mean)];
   for (let n = 1; n <= nMax; n += 1) p.push((p[n - 1] * mean) / n);
+  return Object.freeze(p);
+}
+
+/** Thermal (Bose-Einstein) photon-number distribution with the given mean, p[n] for n = 0..nMax (frozen array). */
+export function thermalPhotonNumber(mean, nMax) {
+  assertMean(mean);
+  assertNMax(nMax);
+  const ratio = mean / (1 + mean);
+  const p = [1 / (1 + mean)];
+  for (let n = 1; n <= nMax; n += 1) p.push(p[n - 1] * ratio);
+  return Object.freeze(p);
+}
+
+function assertHerald(herald) {
+  if (!(Number.isFinite(herald) && herald >= 0 && herald <= 1)) {
+    throw new RangeError(`herald must be in [0, 1], got ${herald}`);
+  }
+}
+
+/**
+ * Heralded light: a herald photon present with probability herald, plus an independent Poisson number of
+ * mean photons from other atoms, p[n] for n = 0..nMax (frozen array).
+ */
+export function heraldedPhotonNumber(herald, mean, nMax) {
+  assertHerald(herald);
+  const q = poissonPhotonNumber(mean, nMax);
+  const p = [(1 - herald) * q[0]];
+  for (let n = 1; n <= nMax; n += 1) p.push((1 - herald) * q[n] + herald * q[n - 1]);
   return Object.freeze(p);
 }
 

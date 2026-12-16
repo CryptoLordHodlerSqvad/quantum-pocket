@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { DOUBLE_TAP_MAX_MS } from '../../src/ui/bench-stage-view.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { HOME_YAW, doubleTap, emptyPoint, pinch, swipe, turnBench, view } from './helpers/view.js';

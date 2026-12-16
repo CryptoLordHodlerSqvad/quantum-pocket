@@ -8,8 +8,27 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+### Changed
+
+- Chapter 11 replays its history in seven steps: Taylor's feeble light, the two detectors of 1956 on lamp light, the cascades of the 1970s, Orsay's window where the two sides almost never click together, single photons in the interferometer, the 1999 wave-plate bench, and the duality of visibility and path (#540).
+- Chapter 10 replays the Bell tests in eight steps: Einstein, Podolsky and Rosen, Wu and Shaknov's annihilation photons, Bell's limit, Freedman and Clauser's 1972 run played with their real polarizers, Holt and Pipkin's contrary result and the 1976 repeats shown as data from the papers, the Orsay bench and the switches of December 1982. The verdict no longer says Bell's hypothesis fails (#541, #512).
+- Chapter 9 replays its history in five steps: Dirac's holes read as protons, a 1931 track where a negative particle going down and a positive going up fit the same curve, the lead plate that slows an electron, the photograph of 2 August 1932, and the fifteen tracks of 1933 (#537).
+- Chapter 2 replays its history in nine steps: Hertz's spark, Hallwachs's zinc plate, Lenard's brighter arc, Einstein's argument, the narrow ultraviolet band where Ladenburg's curve and Einstein's line both fit, the bench, and Millikan's wide range, where only the straight line holds (#519).
+- Chapter 3 replays its history in five steps: Thomson's atom, Geiger and Marsden's alphas thrown back from gold, Geiger's small angles, the bench with Rutherford's central charge, and the thickness law of 1913 (#521).
+- Chapter 4 replays its history in six steps: Balmer's fifth line, Bohr's argument against the spiralling electron, the bench, the helium lines, Fowler's objection and the moving nucleus (#515).
+- Chapter 5 replays its history in four steps: Stern's proposal, the November 1921 run that only broadened the spot, the February 1922 run with a band, two traces or three traces to predict, and Bohr's question back. Its title no longer names the outcome (#520).
+- Chapter 6 replays its history in five steps: Barkla's polarised X-rays, the softer gamma rays read as fluorescence, the bench at ninety degrees, Compton's three angles, and Duane's tertiary radiation tested angle by angle. Its title no longer names the outcome (#528).
+- Chapter 7 replays its history in seven steps: Davisson and Kunsman's atom-shell bumps and their dead end, the 1925 accident, the empty curves of April 1926, the Oxford meeting, the January 1927 voltage scan played on the engine, where the current peaks below the voltage the grating formula gives, the bench, and the December 1927 paper (#527).
+- Chapter 8 replays its history in seven steps: Bohr's orbits, Schrödinger's levels on hydrogen's red line, his lump of wave on the oscillator, Lorentz's lump on a hydrogen orbit that spreads (computed by a new wave-packet engine), Born's footnote, the bench labelled as today's ideal experiment, and the 1981 momentum measurement. The intro, depth samples, aids and cards no longer name the outcome (#536).
+- The verdict names the hypothesis it judges ("Hypothesis by Max Planck, 1900") above its stamp, and your prediction sits apart under it, so a wrong prediction beside a stamp that holds no longer reads as a contradiction (#502).
+- The browser bar above the page takes the colour of the screen: paper, dark blue bench or dark plate, in light and dark theme (#503).
+- At explorer depth the hypothesis cards keep their source one tap away, behind "Show source" (#504).
+
+## [0.10.0] - 2026-12-16
+
 ### Added
 
+- Chapter 1 retraces the history in five steps: Paschen sees Wien's law hold in the near infrared, Lummer and Pringsheim push it to longer waves where it fails, Rubens and Kurlbaum measure at 51 micrometres, Rayleigh's argument fits there and not at short waves, and Planck's formula of 19 October 1900 fits everything; each step is set by its person in the terms of the time, nothing shows an outcome before the player commits, and notebook pages that name a later idea unlock only after the step that earns them (#507, #482, #505, #506).
 - Historical values beside the engine at enthusiast and researcher depth in chapters 1 and 4: Rubens and Kurlbaum's 1.246 at 1250 °C (1901, Table II, on the scale set at 1000 °C) as a triangle on the chart, and Ångström's four hydrogen lines as Balmer quotes them (1885), converted from air to vacuum, as triangles on the plate's edge (#467).
 - The home says in one line what the player does in each chapter, and why the chapters follow the story of the ideas rather than the calendar; the depth choice names the depth its button confirms and shows that it can be changed later; the hypotheses screen asks for the choice first (#402).
 - Historical values beside the engine at enthusiast and researcher depth, in chapters 6, 7 and 10: Compton's 73.0 pm at 90° (1923), Davisson and Germer's beam at 50° with 54 V (1927) and Aspect, Grangier and Roger's S = 2.697 ± 0.015 (1982) appear on the result chart as a solid triangle on the edge of the plot, with a legend line giving the source (#392).

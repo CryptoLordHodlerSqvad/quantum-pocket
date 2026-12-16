@@ -2,6 +2,7 @@ import { createChamber } from './ch09-chamber.js';
 import { element } from './chapter-views.js';
 import { formatTimes } from './predict-axis.js';
 import { gapParts, holdsParts } from './verdict-parts.js';
+import { verdictLabel } from './stamp.js';
 import { measurements } from '../chapters/ch09.js';
 import { hypothesisPath, markPath } from '../chapters/ch09-track.js';
 
@@ -137,6 +138,7 @@ export function verdictView({ doc, t, chapter, chamber, chosen, ghost, verdict, 
     readingsList(doc, t, measurements(chapter)),
     ...legends({ doc, t, chosen, ghost }),
     momentaLine(doc, t, verdict),
+    verdictLabel(doc, t, chosen),
     ...parts,
   );
   return view;

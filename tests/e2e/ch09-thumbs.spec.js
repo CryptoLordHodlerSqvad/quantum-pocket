@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { expectStage } from './helpers/game.js';
 import { expectNoHorizontalScroll, expectTargetsAtLeast, setTextScale } from './helpers/page-checks.js';

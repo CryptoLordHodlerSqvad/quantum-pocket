@@ -5,7 +5,7 @@ export function actionBand(doc, action) {
   return band;
 }
 
-export function mainActionFor(stage, run, handlers, benchReady = false, highlighted = null) {
+export function mainActionFor(stage, run, handlers, benchReady = false, highlighted = null, steps = false) {
   if (stage === 'read' && highlighted !== null) return { key: 'action.playAs', depth: highlighted, handler: handlers.toHypotheses };
   if (stage === 'read') return { key: 'action.known', handler: handlers.toHypotheses };
   if (stage === 'bench') {
@@ -14,6 +14,7 @@ export function mainActionFor(stage, run, handlers, benchReady = false, highligh
   if (stage === 'nature') {
     return { key: run.paused ? 'action.resume' : 'action.pause', handler: handlers.togglePause };
   }
+  if (stage === 'verdict' && steps) return { key: 'action.next', handler: handlers.toHypotheses };
   if (stage === 'verdict' && run.verdict.holds) return { key: 'action.explore', handler: handlers.toExplore };
   if (stage === 'explore') return { key: 'action.history', handler: handlers.toHistory };
   if (stage === 'verdict') return { key: 'action.retry', handler: handlers.retry };

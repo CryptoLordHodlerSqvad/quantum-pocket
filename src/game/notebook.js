@@ -1,25 +1,38 @@
 import { STAGES, resumeStage, stepOf } from '../state/progress.js';
 
 export function momentOf(anecdote) {
+  if (anecdote.step !== undefined) return 'step';
   return anecdote.at ?? 'history';
+}
+
+function stepNumber(anecdote) {
+  const moment = momentOf(anecdote);
+  return stepOf(moment === 'step' ? 'verdict' : moment);
 }
 
 export function pageId(chapterId, anecdote) {
   return `${chapterId}/${anecdote.id}`;
 }
 
-function isUnlockedAt(anecdote, stage, hypothesis) {
+function isUnlockedAt(anecdote, stage, target) {
   if (momentOf(anecdote) !== stage) return false;
-  return stage !== 'verdict' || anecdote.hypothesis === hypothesis;
+  if (stage === 'step') return anecdote.step === target;
+  return stage !== 'verdict' || anecdote.hypothesis === target;
 }
 
-export function unlockedBy(chapter, stage, hypothesis) {
+export function unlockedBy(chapter, stage, target) {
   return chapter.anecdotes
-    .filter((anecdote) => isUnlockedAt(anecdote, stage, hypothesis))
+    .filter((anecdote) => isUnlockedAt(anecdote, stage, target))
     .map((anecdote) => pageId(chapter.id, anecdote));
 }
 
-function isPassed(anecdote, snapshot) {
+function isStepPassed(anecdote, snapshot, steps) {
+  const done = snapshot.step ?? 0;
+  return done > steps.findIndex((step) => step.id === anecdote.step) || snapshot.stage === 'history';
+}
+
+function isPassed(anecdote, snapshot, steps) {
+  if (anecdote.step !== undefined) return isStepPassed(anecdote, snapshot, steps);
   const current = STAGES.indexOf(resumeStage(snapshot.stage));
   const verdict = STAGES.indexOf('verdict');
   const tried = snapshot.tried ?? [];
@@ -34,7 +47,7 @@ function isPassed(anecdote, snapshot) {
 
 export function passedBy(chapter, snapshot) {
   return chapter.anecdotes
-    .filter((anecdote) => isPassed(anecdote, snapshot))
+    .filter((anecdote) => isPassed(anecdote, snapshot, chapter.steps ?? []))
     .map((anecdote) => pageId(chapter.id, anecdote));
 }
 
@@ -94,7 +107,7 @@ export function pages(chapter, notebook) {
       id,
       found: notebook.has(id),
       anecdote,
-      step: stepOf(momentOf(anecdote)),
+      step: stepNumber(anecdote),
     };
   });
 }

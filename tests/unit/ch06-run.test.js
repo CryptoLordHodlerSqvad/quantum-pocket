@@ -8,6 +8,7 @@ import { useManualTime } from '../../src/ui/chapter-clock.js';
 globalThis.requestAnimationFrame ??= () => 0;
 
 const chapter = JSON.parse(readFileSync(new URL('../../data/chapters/ch06.json', import.meta.url), 'utf8'));
+const { steps: _steps, ...plain } = chapter;
 const hypothesis = (id) => chapter.hypotheses.find((h) => h.id === id);
 const t = (key, options) => `${key}${JSON.stringify(options?.params ?? {})}`;
 
@@ -66,14 +67,14 @@ function harness() {
   return { doc, log };
 }
 
-function runWith(id) {
+function runWith(id, source = chapter) {
   useManualTime();
   const { doc, log } = harness();
   const calls = [];
   const run = createScanRun({
     doc,
     t,
-    chapter,
+    chapter: source,
     seed: 1,
     isVisible: () => true,
     onDone: (verdict) => calls.push(verdict),
@@ -136,7 +137,7 @@ test('the live region speaks at the first and the last reading only', () => {
 });
 
 test('a tap on 135 degrees replaces the chart and tells the peak of that angle', () => {
-  const { run } = runWith('compton');
+  const { run } = runWith('compton', plain);
   assert.equal(run.state().angle, 90);
   assert.equal(run.state().peak, null);
   run.advance(10000);
@@ -150,7 +151,7 @@ test('a tap on 135 degrees replaces the chart and tells the peak of that angle',
 });
 
 test('after a Compton verdict the picker follows the stamp in the view', () => {
-  const { run } = runWith('compton');
+  const { run } = runWith('compton', plain);
   run.advance(10000);
   const children = run.view().children;
   const stamp = children.findIndex((node) => node.className.includes('chapter-stamp'));
@@ -165,7 +166,7 @@ test('after a Thomson verdict the view has no picker', () => {
 });
 
 test('pausing stops the clock; reset brings the angle back to 90 and the peak to null', () => {
-  const { run } = runWith('compton');
+  const { run } = runWith('compton', plain);
   run.advance(3000);
   run.togglePause();
   run.advance(1000);

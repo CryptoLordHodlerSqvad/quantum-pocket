@@ -207,7 +207,8 @@ hold a merge: they become issues. A playable chapter now beats a polished one la
   `gh run rerun <run> --failed`; the others keep their result.
 - A job `cancelled` by `timeout-minutes` with no failed test is the runner, not the change: `gh run rerun <run>
   --failed`, and on `dev` the deploy follows. Every e2e job of a green run stays under 70 % of its 25 minutes; the
-  install steps stop at 5 minutes each (#472). Shard 1 of each project holds the slowest tests: when its test step
+  browser download stops at 5 minutes (#472). `install-deps` gets three attempts of 210 s, retried only on a
+  timeout: a slow Ubuntu mirror stalled 2 % of them, and the packages already fetched stay for the next attempt (#538). Shard 1 of each project holds the slowest tests: when its test step
   passes 16 minutes, rebalance the specs before raising the limit again.
 - GitHub allows 5000 API requests an hour per account, shared by every shell and agent, plus a burst limit. Poll CI
   at most once a minute (`gh run watch <run> --interval 60`), never with the default interval in several shells.
@@ -290,7 +291,7 @@ live check, the reviewers and the merge rules above. `node tools/squad/runner.mj
 ## What reaches main, and when
 
 `dev` is where everything lands, and every push to `dev` deploys the preview on Pages
-(`https://cryptolordhodlersqvad.github.io/quantum-pocket/`). `main` receives only release pull requests: the first is v0.9.0, all eleven chapters playable, approved by the
-owner; v1.0 follows when its milestone's exit criteria hold and no bug issue is open. The release steps are in [release.md](release.md), the real-phone checks in
+(`https://cryptolordhodlersqvad.github.io/quantum-pocket/`). `main` receives only release pull requests: the first was v0.9.0, all eleven chapters playable, approved by the
+owner, the latest v0.10.0; v1.0 follows when its milestone's exit criteria hold and no bug issue is open. The release steps are in [release.md](release.md), the real-phone checks in
 [phone-checklist.md](phone-checklist.md). The release, the first `main` tag and the public link are the owner's
 decision.

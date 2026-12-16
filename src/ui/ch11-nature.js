@@ -7,6 +7,7 @@ import { formatTimes, GUESS_DECIMALS } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
 import { gapParts, holdsParts } from './verdict-parts.js';
+import { verdictLabel } from './stamp.js';
 import { clickRow, countRow, estimateRow, liveRegion, traceLegend } from './ch11-rows.js';
 
 function hasMark(ghost) {
@@ -144,6 +145,7 @@ export function verdictView({
     chart.element,
     ...legends({ doc, t, chapter, chosen, ghost }),
     estimateRow(doc, t, verdict),
+    verdictLabel(doc, t, chosen),
     ...verdictParts({ doc, t, chapter, chosen, verdict, depth, electrons }),
   );
   return view;

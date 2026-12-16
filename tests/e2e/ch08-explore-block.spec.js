@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { reachExplore, waitForSampled } from './helpers/ch08.js';
 import { BLOCK_LIMIT_MS, smallestWindowGap } from './helpers/main-thread.js';
 
