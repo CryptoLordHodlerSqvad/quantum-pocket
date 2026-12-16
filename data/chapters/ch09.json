@@ -624,7 +624,8 @@
         "values": [
           1,
           2
-        ]
+        ],
+        "labelled": true
       },
       "experiment": {
         "fieldGauss": 15000,
