@@ -12,7 +12,7 @@
     "source": "Taylor, Proc. Camb. Phil. Soc. 15, 114-115 (1909); Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986)",
     "grade": "documented",
     "view": "then",
-    "note": "Taylor p. 114: Thomson's theory (Proc. Camb. Phil. Soc. 14, 417, 1907) of energy in indivisible units, and his suggestion that with very feeble light diffraction would be modified; p. 115: no diminution in sharpness. GRA pp. 173-174 and note 1: earlier single-photon interference experiments all used chaotic light, indistinguishable from classical light even strongly attenuated (Loudon 1983). The explorer text's last sentence (the wave plate in one arm) is the game's set-up, not GRA: it is the marker of Schwindt, Kwiat & Englert 1999 (#486)"
+    "note": "Taylor p. 114: Thomson's theory (Proc. Camb. Phil. Soc. 14, 417, 1907) of energy in indivisible units, and his suggestion that with very feeble light diffraction would be modified; p. 115: no diminution in sharpness (re-read on the archive.org scan of vol. 15, 16/12/2026). GRA p. 173: received 11 November 1985, published 15 February 1986. The intro names no outcome: the steps play them (#540)"
   },
   "problem": {
     "key": "ch11.problem",
@@ -213,7 +213,7 @@
       "source": "Taylor, Proc. Camb. Phil. Soc. 15, 114 (1909)",
       "grade": "documented",
       "note": "«Sir J. J. Thomson however suggested that if the intensity ... were so greatly reduced that only a few of these indivisible units ... should occur on a Huygens zone at once the ordinary phenomena of diffraction would be modified»; «Communicated by Professor Sir J. J. Thomson», read 25 January 1909. That Thomson gave Taylor the topic is in later reconstructions only: not said",
-      "at": "read"
+      "step": "taylor"
     },
     {
       "id": "three-months",
@@ -225,8 +225,8 @@
       },
       "source": "Taylor, Proc. Camb. Phil. Soc. 15, 115 (1909)",
       "grade": "documented",
-      "note": "«The longest time was 2000 hours or about 3 months»; shadow of a needle, slit in front of a gas flame, smoked-glass screens; the longest exposure equals a candle at slightly more than a mile. The 400 hours of the Cambridge University Library caption are not in the article: not used",
-      "at": "bench"
+      "note": "p. 115, re-read on the archive.org scan of Proc. Camb. Phil. Soc. 15 (OCR text), 16/12/2026: «The longest time was 2000 hours or about 3 months»; shadow of a needle, slit in front of a gas flame, smoked-glass screens; five photographs, the first with direct light; the longest exposure equals a standard candle at slightly more than a mile. The 400 hours of the Cambridge University Library caption are not in the article: not used",
+      "step": "taylor"
     },
     {
       "id": "same-source",
@@ -235,7 +235,7 @@
       "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 176 (1986); Aspect, Grangier & Roger, Phys. Rev. Lett. 47, 460-463 (1981)",
       "grade": "documented",
       "note": "the cascade is «described elsewhere [10]»: their 1981 Bell-test paper",
-      "at": "bench"
+      "step": "orsay"
     },
     {
       "id": "five-times",
@@ -248,7 +248,7 @@
       "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 173 and 177 (1986)",
       "grade": "documented",
       "note": "classical theory: at least 50 coincidences in about 5 hours; found 9; abstract «five times smaller than the classical lower limit»",
-      "at": "history"
+      "step": "orsay"
     },
     {
       "id": "far-apart",
@@ -667,5 +667,130 @@
       "pages": "2154-2157",
       "year": 1996
     }
-  }
+  },
+  "steps": [
+    {
+      "id": "taylor",
+      "person": "Geoffrey Ingram Taylor",
+      "year": 1909,
+      "act": "bet",
+      "law": "sharp",
+      "today": true,
+      "experiment": {
+        "plate": {
+          "positions": 48,
+          "positionsPerFringe": 24,
+          "grains": 1920,
+          "visibility": 1,
+          "sigmas": 5
+        }
+      },
+      "params": {
+        "hours": 2000
+      },
+      "source": "Taylor, Proc. Camb. Phil. Soc. 15, 114-115 (1909)",
+      "grade": "documented",
+      "note": "read on the archive.org scan of vol. 15 (OCR), 16/12/2026: Thomson's indivisible units and his suggestion (p. 114); needle, slit, gas flame, smoked-glass screens, five photographs, exposures in inverse ratio of the intensities, the longest 2000 hours, «In no case was there any diminution in the sharpness of the pattern» (p. 115). Nature in the run: a classical intensity 1 + V cos(2 pi x) over two whole stripes, grains drawn one by one with probability proportional to it (semiclassical photodetection, GRA note 1: a classical field with a quantized detector), the same dose as in bright light. The needle's Fresnel pattern is replaced by cosine stripes of full visibility: a game simplification. Judge: V from the grains by least squares, V = 2 sum g cos / G, error sqrt((2 - V^2)/G), holds when |V - visibility| <= sigmas x error. Taylor's plates did not all reach the standard blackness: not played"
+    },
+    {
+      "id": "hbt",
+      "person": "Robert Hanbury Brown, Richard Twiss",
+      "year": 1956,
+      "act": "bet",
+      "law": "chance",
+      "today": true,
+      "experiment": {
+        "gates": {
+          "light": "thermal",
+          "mean": 0.2,
+          "efficiency": 0.5,
+          "count": 40000,
+          "checkpoints": 10,
+          "sigmas": 3
+        }
+      },
+      "source": "Hanbury Brown & Twiss, Nature 177, 27-29 (1956); Purcell, Nature 178, 1449-1450 (1956)",
+      "grade": "told",
+      "note": "not read this session: mercury lamp, half-silvered mirror, two photomultipliers, correlated fluctuations (bunching); Purcell's classical explanation. Replayed as counting windows on the anticorrelation engine with a thermal (Bose-Einstein) photon number of mean 0.2 per window and efficiency 0.5: alpha = 2(1 + mu eta/2)/(1 + mu eta) = 1.909 exactly. HBT measured a correlation of photocurrents, not gated coincidences: a reconstruction, hence told. Judge: alpha = N_c G / (N_t N_r), error alpha / sqrt(N_c), law chance holds when |alpha - 1| <= sigmas x error"
+    },
+    {
+      "id": "cascade",
+      "person": "John Clauser; Jeff Kimble, Mario Dagenais, Leonard Mandel",
+      "year": 1974,
+      "act": "scene",
+      "source": "Clauser, Phys. Rev. D 9, 853 (1974); Kimble, Dagenais & Mandel, Phys. Rev. Lett. 39, 691 (1977); cited as refs 3-4 in Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986)",
+      "grade": "told",
+      "note": "GRA p. 173 read: nonclassical effects already demonstrated [2-7], still no test of single-photon states on a beam splitter. The two papers themselves not read: their content as the chapter's history note (Clauser, abstract) and from memory (Kimble, Dagenais, Mandel), hence told"
+    },
+    {
+      "id": "orsay",
+      "person": "Philippe Grangier, Gérard Roger, Alain Aspect",
+      "year": 1985,
+      "act": "bet",
+      "law": "wave",
+      "today": true,
+      "experiment": {
+        "gates": {
+          "light": "heralded",
+          "herald": 1,
+          "mean": 0.1214,
+          "efficiency": 0.1,
+          "count": 40000,
+          "checkpoints": 10,
+          "sigmas": 3
+        }
+      },
+      "params": {
+        "window": 9,
+        "alpha": 0.18,
+        "error": 0.06,
+        "sigmas": 13
+      },
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), pp. 174-177, eq. 7-8, fig. 2",
+      "grade": "documented",
+      "note": "read in full: gate w = 9 ns opened by nu1 (p. 176); alpha = p_c/(p_t p_r) >= 1 for any classical wave (eq. 7); quantum alpha = (2 f Nw + (Nw)^2)/(f + Nw)^2 with f very close to 1 (eq. 8); measured 0.18 +- 0.06 at N1 about 8800/s including 300/s dark (p. 177). Nw from fig. 2, whose two axes put Nw = 1.0 at N1 = 70000/s: (8800 - 300)/70000 = 0.1214. Nature in the run: a herald photon (f = 1) plus a Poisson number of mean Nw of photons from other atoms, efficiency 0.1 per side pair (GRA's efficiencies are far smaller: a game choice so 40000 windows give about 26 coincidences, an error close to GRA's); engine alpha 0.2054, eq. 8 gives 0.2048. Judge: law wave holds when alpha + sigmas x error >= 1"
+    },
+    {
+      "id": "fringes",
+      "person": "Philippe Grangier, Gérard Roger, Alain Aspect",
+      "year": 1985,
+      "act": "bet",
+      "law": "visibility",
+      "experiment": {
+        "fringes": {
+          "phiDeg": 0,
+          "steps": 48,
+          "stepsPerWavelength": 24,
+          "photonsPerStep": 40,
+          "sigmas": 5
+        }
+      },
+      "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), pp. 177-178, fig. 4-5",
+      "grade": "documented",
+      "note": "read: Mach-Zehnder around BS1, path difference by piezo, outputs MZ1 and MZ2 oscillate in opposition, V > 98 % for any alpha (fig. 5). Nature in the run: the interferometer engine with no marker (phi = 0), 48 steps of 1/24 wavelength, 40 heralded photons a step, as the bench; the intrinsic 0.987 of the apparatus is not applied (ideal splitters). Judge: least-squares V as the bench, law visibility = |cos 0| = 1, holds when |V - 1| <= sigmas x error",
+      "params": {
+        "visibility": 98
+      }
+    },
+    {
+      "id": "bench",
+      "person": "Paul Schwindt, Paul Kwiat, Berthold-Georg Englert",
+      "year": 1999,
+      "act": "bench",
+      "law": "woottersZurek",
+      "source": "Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999)",
+      "grade": "documented",
+      "note": "the chapter bench: the half-wave plate marking the path is SKE's 1999 experiment, not GRA's (#486)"
+    },
+    {
+      "id": "duality",
+      "person": "Paul Schwindt, Paul Kwiat, Berthold-Georg Englert",
+      "year": 1999,
+      "act": "scene",
+      "today": true,
+      "source": "Schwindt, Kwiat & Englert, Phys. Rev. A 60, 4285-4290 (1999); Englert, Phys. Rev. Lett. 77, 2154-2157 (1996)",
+      "grade": "documented",
+      "note": "as the chapter card and history notes cite them: SKE measure V and D for a series of marker settings and find them on the curve V^2 + D^2 = 1 of a pure marker; Englert's proof uses no form of Heisenberg's relation (abstract). The value V^2 + K^2 = 0.976 +- 0.017 of SKE is not used: not read this session"
+    }
+  ]
 }
