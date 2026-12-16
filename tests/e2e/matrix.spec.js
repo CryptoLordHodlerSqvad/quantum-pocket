@@ -5,6 +5,7 @@ import {
   expectActionInReach,
   expectNoConsoleErrors,
   expectNoHorizontalScroll,
+  expectTargetsAtLeast,
   trackConsoleErrors,
 } from './helpers/page-checks.js';
 import {
@@ -29,6 +30,7 @@ function hypothesisCard(page, id) {
 async function expectPhoneStage(page) {
   await expectNoHorizontalScroll(page);
   await expectActionInReach(page);
+  await expectTargetsAtLeast(page);
 }
 
 async function resumeAfterReload(page, chapter, id) {
