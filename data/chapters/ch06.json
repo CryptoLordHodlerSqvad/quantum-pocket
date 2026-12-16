@@ -21,7 +21,12 @@
     "note": "p. 485: «only a small part, if any» of the secondary X-rays keeps the primary wavelength; the classical theory fails",
     "grade": "documented"
   },
-  "prerequisites": [{ "chapter": "ch02", "key": "ch06.known.ch02" }],
+  "prerequisites": [
+    {
+      "chapter": "ch02",
+      "key": "ch06.known.ch02"
+    }
+  ],
   "instruments": [
     {
       "id": "molybdenum-tube",
@@ -303,7 +308,7 @@
     "noise": 0.015,
     "may1923": {
       "angle": 90,
-      "measuredPm": 73.0,
+      "measuredPm": 73,
       "theoryPm": 73.2,
       "source": "Compton, Phys. Rev. 21, 495 (1923)",
       "grade": "documented",
@@ -356,9 +361,9 @@
       "person": "Compton",
       "key": "ch06.anecdote.fluorescence",
       "source": "Compton, Phys. Rev. 21, 485 (1923)",
-      "at": "read",
-      "note": "note 1: in Phil. Mag. 41, 749 (1921) Compton had read the softer secondary rays as fluorescence; in 1923 the new considerations point the other way",
-      "grade": "documented"
+      "note": "note 1: in Phil. Mag. 41, 749 (1921) Compton had read the softer secondary rays as fluorescence. Unlocks at step gamma; the 1923 change of mind is no longer on the page (it would tell the bench answer)",
+      "grade": "documented",
+      "step": "gamma"
     },
     {
       "id": "debye",
@@ -375,10 +380,9 @@
       "person": "Duane",
       "key": "ch06.anecdote.duane",
       "source": "Clark & Duane, Proc. Natl. Acad. Sci. 9, 413-424 (1923); Allison & Duane, Proc. Natl. Acad. Sci. 11, 25-27 (1925)",
-      "at": "verdict",
-      "hypothesis": "compton",
-      "note": "read on OCR: Clark and Duane at Harvard, tungsten on graphite, «no evidence» of the shifted line, «tertiary radiation» from photoelectrons; Allison and Duane, communicated 5 December 1924, find it: Compton's equation «represents the wave-lengths of a large part of the secondary radiation»",
-      "grade": "documented"
+      "note": "read on OCR: Clark and Duane at Harvard, tungsten on graphite, «no evidence» of the shifted line, «tertiary radiation» from photoelectrons; Allison and Duane, communicated 5 December 1924, find it: Compton's equation «represents the wave-lengths of a large part of the secondary radiation». Text: Clark and Duane first see no shifted line with tungsten rays, then Duane explains the shifted rays as tertiary radiation (Allison p. 85, read on the scan this session). Unlocks at step duane",
+      "grade": "documented",
+      "step": "duane"
     },
     {
       "id": "debate",
@@ -386,8 +390,8 @@
       "key": "ch06.anecdote.debate",
       "source": "Allison, Biogr. Mem. Natl. Acad. Sci., 85-86 (1965)",
       "grade": "told",
-      "at": "history",
-      "note": "Allison, Duane's coauthor, forty years later, pp. 85-86: the «debate» at the APS Christmas meeting of 1923, continued in summer 1924 at the British Association in Toronto, W. H. Bragg presiding; Duane withdraws at an APS meeting in 1924"
+      "note": "Allison, Duane's coauthor, forty years later, pp. 85-86: the «debate» at the APS Christmas meeting of 1923, continued in summer 1924 at the British Association in Toronto, W. H. Bragg presiding; Duane withdraws at an APS meeting in 1924",
+      "step": "duane"
     },
     {
       "id": "cloud-chamber",
@@ -414,6 +418,15 @@
       "at": "explore",
       "note": "the issue with Debye's paper announces that the subscription for the second quarter of 1923 rises to 6000 marks because of inflation (the post office had collected 3000)",
       "grade": "documented"
+    },
+    {
+      "id": "coincidences",
+      "person": "Bothe, Geiger, Compton, Simon",
+      "key": "ch06.anecdote.coincidences",
+      "source": "Bothe & Geiger, Z. Phys. 32, 639-663 (1925); Compton & Simon, Phys. Rev. 26, 289-299 (1925)",
+      "step": "duane",
+      "note": "Bothe and Geiger: counters, recoil electron and scattered quantum at the same instant; text not read, metadata only, content via Compton & Simon note 10 (OCR). Compton and Simon: direction of the scattered quantum follows the recoil event by event (read). Bothe-Geiger = simultaneity, Compton-Simon = direction. BKS abandoned in 1925, said as a consequence; Bohr's letter not read. Moved from history to a page that unlocks at step duane: in history it showed the 1925 outcome before the 1924 step",
+      "grade": "documented"
     }
   ],
   "history": [
@@ -421,12 +434,12 @@
       "id": "article",
       "key": "ch06.history.article",
       "params": {
-        "measured": 73.0,
+        "measured": 73,
         "theory": 73.2
       },
       "source": "Compton, Phys. Rev. 21, 483-502 (1923); Compton, Phys. Rev. 22, 409-413 (1923)",
       "view": "then",
-      "note": "sent 13 December 1922 (p. 502), printed May 1923, one measurement at 90 deg (p. 495); second paper signed 9 May 1923, printed November 1923: 45, 90, 135 deg within 0.001 A",
+      "note": "sent 13 December 1922 (p. 502), printed May 1923, one measurement at 90 deg (p. 495). The three angles of the November paper are step angles, so this card no longer names them",
       "grade": "documented"
     },
     {
@@ -434,15 +447,7 @@
       "key": "ch06.history.doubt",
       "source": "Clark & Duane, Proc. Natl. Acad. Sci. 9, 413-424 (1923); Bohr & Kramers & Slater, Phil. Mag. 47, 785-802 (1924); Compton & Simon, Phys. Rev. 26, 289-299 (1925)",
       "view": "then",
-      "note": "Duane's tertiary radiation (OCR). BKS text not read: metadata only, content via Compton & Simon 1925, which call the statistical view (energy and momentum conserved only on average) irreconcilable with their data (OCR). The card says no more than this about BKS",
-      "grade": "documented"
-    },
-    {
-      "id": "coincidences",
-      "key": "ch06.history.coincidences",
-      "source": "Bothe & Geiger, Z. Phys. 32, 639-663 (1925); Compton & Simon, Phys. Rev. 26, 289-299 (1925)",
-      "view": "then",
-      "note": "Bothe and Geiger: counters, recoil electron and scattered quantum at the same instant; text not read, metadata only, content via Compton & Simon note 10 (OCR). Compton and Simon: direction of the scattered quantum follows the recoil event by event (read). Bothe-Geiger = simultaneity, Compton-Simon = direction. BKS abandoned in 1925, said as a consequence; Bohr's letter not read",
+      "note": "Duane's tertiary radiation (OCR); BKS text not read, metadata only. The card names the two proposals and no outcome: the outcome is in pages that unlock at step duane",
       "grade": "documented"
     }
   ],
@@ -619,14 +624,128 @@
       {
         "id": "compton1923",
         "axis": "x",
-        "value": 73.0,
+        "value": 73,
         "unit": "pm",
         "decimals": 1,
-        "at": { "angle": 90 },
-        "source": { "authors": "Compton", "journal": "Phys. Rev.", "volume": 21, "pages": "483-502", "year": 1923, "locator": "fig. 4, p. 495" },
+        "at": {
+          "angle": 90
+        },
+        "source": {
+          "authors": "Compton",
+          "journal": "Phys. Rev.",
+          "volume": 21,
+          "pages": "483-502",
+          "year": 1923,
+          "locator": "fig. 4, p. 495"
+        },
         "grade": "documented",
         "note": "carried from experiment.may1923 (not re-read for #392): the modified line at 0.730 A on fig. 4 at 90 deg, primary 0.708 A; converted with 1 A = 100 pm to the game's axis in pm. No uncertainty published: Compton compares the shift 0.022 A with 0.024 A computed. Drawn only on the scan at at.angle, as a solid triangle on the top edge; shown at enthusiast and researcher (lead acting as physics reviewer, 15/12/2026)"
       }
     ]
-  }
+  },
+  "steps": [
+    {
+      "id": "barkla",
+      "person": "Charles Glover Barkla",
+      "year": 1906,
+      "act": "scene",
+      "source": "Compton, Nobel lecture (1927), pp. 184-185, ref. 26: Barkla, Proc. R. Soc. A 77, 247 (1906)",
+      "grade": "told",
+      "note": "Barkla's paper not read; Compton's Nobel lecture (read for #510): strong polarisation of X-rays scattered at right angles, far from complete, Thomson's theory supported, 'our first strong evidence of the similar character of X-rays and light'. The chapter's helper in Liverpool is a reconstruction. A scene: the engine has no polarised intensity, and an ideal one would show complete polarisation, which Barkla did not see"
+    },
+    {
+      "id": "gamma",
+      "person": "Arthur Holly Compton",
+      "year": 1921,
+      "act": "scene",
+      "params": {
+        "a0": 0.076,
+        "a45": 0.1,
+        "a90": 0.21,
+        "a135": 0.59
+      },
+      "source": "Gray, Phil. Mag. 26, 611 (1913); Florance, Phil. Mag. 27, 225 (1914); Compton, Phil. Mag. 41, 749 and 760 (1921); as cited in Compton, Phys. Rev. 21, 485 n. 1 and Table I p. 496 (1923); Physics Today feature on Compton (October 1921)",
+      "grade": "told",
+      "note": "read for #510 on the scan of Phys. Rev. 21: mass absorption coefficients in lead of RaC gamma rays scattered at 0, 45, 90, 135 deg: .076, .10, .21, .59 (Table I p. 496); the 1921 fluorescence reading (p. 485 n. 1). The October 1921 spectroscopic reading taken for an emission from moving emitters is from the Physics Today feature, not the original: told. A scene: the engine has no absorption in lead"
+    },
+    {
+      "id": "spectrum",
+      "person": "Arthur Holly Compton",
+      "year": 1922,
+      "act": "bench",
+      "law": "compton",
+      "params": {
+        "angle": 90
+      },
+      "source": "Compton, Phys. Rev. 21, 483-502 (1923), pp. 494-495, 502",
+      "grade": "documented",
+      "note": "sent 13 December 1922: Mo K-alpha scattered by graphite at 90 deg, calcite spectrometer. The bench is the chapter experiment"
+    },
+    {
+      "id": "angles",
+      "person": "Arthur Holly Compton",
+      "year": 1923,
+      "act": "choose",
+      "law": "compton",
+      "vary": {
+        "param": "angle",
+        "scale": 1,
+        "values": [
+          45,
+          90,
+          135
+        ]
+      },
+      "experiment": {
+        "lambda0Pm": 70.8,
+        "target": "graphite",
+        "scan": {
+          "min": 69,
+          "max": 77,
+          "step": 0.2
+        },
+        "lineWidthPm": 0.3,
+        "background": 0.08,
+        "noise": 0.015,
+        "angle": 45
+      },
+      "source": "Compton, Phys. Rev. 22, 409-413 (1923)",
+      "grade": "told",
+      "note": "signed 9 May 1923, printed November 1923: the shifted peak on the formula at 45, 90 and 135 deg (chapter data, experiment.november1923; not reread for #528). Engine: 71.511, 73.226, 74.942 pm"
+    },
+    {
+      "id": "duane",
+      "person": "William Duane, Samuel K. Allison",
+      "year": 1924,
+      "act": "choose",
+      "law": "tertiary",
+      "today": true,
+      "vary": {
+        "param": "angle",
+        "scale": 1,
+        "values": [
+          45,
+          90,
+          135
+        ]
+      },
+      "experiment": {
+        "lambda0Pm": 70.8,
+        "target": "graphite",
+        "scan": {
+          "min": 69,
+          "max": 77,
+          "step": 0.2
+        },
+        "lineWidthPm": 0.3,
+        "background": 0.08,
+        "noise": 0.015,
+        "angle": 45,
+        "tertiaryAngle": 90
+      },
+      "source": "Allison, Biogr. Mem. Natl. Acad. Sci., pp. 85-86 (1965); Allison & Duane, Proc. Natl. Acad. Sci. 11, 25-27 (1925)",
+      "grade": "told",
+      "note": "Allison pp. 85-86 (read on the scan for #528): Duane read the shifted spectrum as tertiary radiation, bremsstrahlung from photoelectrons of the scatterer; the 90 deg shift of Mo K from carbon 'could be quantitatively accounted for' by the energy of the carbon K electrons; settled by the angle and the atomic number; Duane's laboratory, repeating with greater accuracy, sided with Compton, and Duane withdrew in 1924. Duane's line is drawn at the 90 deg peak at every angle (tertiaryAngle): it does not move with the angle. Its position is not computed from a binding energy: with today's carbon K energy it would sit near half the 90 deg shift, and Duane's 1923 value is not read, so the step uses only what Allison states, that it matched at 90 deg. A memoir forty years later: told"
+    }
+  ]
 }
