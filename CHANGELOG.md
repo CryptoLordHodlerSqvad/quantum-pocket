@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- The home says in one line what the player does in each chapter, and why the chapters follow the story of the ideas rather than the calendar; the depth choice names the depth its button confirms and shows that it can be changed later; the hypotheses screen asks for the choice first (#402).
 - A formula card in the notebook of every finished chapter: the formula as its author wrote it, its symbols, the experiment that tested it and both sources; the explorer reads the idea in words, the enthusiast opens the formula with "Tell me more", the researcher sees it all. An old save of a finished chapter shows its card (#390).
 - Formulas follow the depth: the explorer never meets one, the enthusiast finds it on a hypothesis card behind "Tell me more", the researcher always sees it, on its own line under the text, as its author wrote it, with a spoken form for screen readers (#389).
 - Laboratory schematics for chapters 9 to 11: Anderson's cloud chamber (Pasadena 1932) with its 14 cm diameter and 1 cm depth, the Aspect, Grangier and Roger polarimeters (Orsay 1982) and the Grangier, Roger and Aspect interferometer (Orsay 1986) get a 2D drawing with the Schematic / 3D switch, numbered parts and a legend (#383).
