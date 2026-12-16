@@ -131,7 +131,7 @@ for (const depth of DEPTHS) {
     expect(planck.verdict.holds).toBe(true);
     expect(planck.verdict.outcome).toBeTruthy();
     if (depth === 'explorer') {
-      expect(planck.verdict.outcome).toEqual({ kind: 'choice', hypothesis: 'wien', agrees: false });
+      expect(planck.verdict.outcome).toEqual({ kind: 'choice', hypothesis: 'wien', agrees: false, earlier: true });
     }
 
     await page.tap('#chapter-action');
