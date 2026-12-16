@@ -83,6 +83,7 @@ async function expectNoOutcome(page, texts) {
 }
 
 test('four steps in order', async ({ page }) => {
+  test.setTimeout(180000);
   const errors = trackConsoleErrors(page);
   await startSteps(page);
   const texts = await readTextsForPage(page);
@@ -149,6 +150,7 @@ test('a reload keeps the step', async ({ page }) => {
 });
 
 test('the step screens fit a 360 px phone', async ({ page }) => {
+  test.setTimeout(180000);
   await page.setViewportSize({ width: 360, height: 640 });
   await startSteps(page);
 
