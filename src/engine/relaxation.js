@@ -34,6 +34,19 @@ export function dephasingKraus(lambda) {
   return [gate([keep, 0, 0, keep]), gate([flip, 0, 0, -flip])];
 }
 
+export function rabiGate(omega, detuning, t) {
+  if (![omega, detuning, t].every(Number.isFinite)) {
+    throw new RangeError(`omega, detuning and t must be finite, got ${[omega, detuning, t]}`);
+  }
+  const rabi = Math.hypot(omega, detuning);
+  if (rabi === 0) throw new RangeError('omega and detuning cannot both be 0');
+  const c = Math.cos((rabi * t) / 2);
+  const s = Math.sin((rabi * t) / 2);
+  const zPart = (s * detuning) / rabi;
+  const xPart = (s * omega) / rabi;
+  return gate([c, 0, 0, c], [-zPart, -xPart, -xPart, zPart]);
+}
+
 export function relax(rho, qubit, t, { t1, t2 }) {
   const tPhi = tPhiFromT2(t1, t2);
   applyKraus(rho, amplitudeDampingKraus(1 - Math.exp(-t / t1)), qubit);
