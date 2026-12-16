@@ -215,7 +215,7 @@
   "ch10.explore.walls": "Le teorie locali restano fra i due muri, da {low} a {high}.",
   "ch10.outcome": "Avevi previsto S = {predicted}; misurato S = {measured} ± {error}.",
   "ch10.schematic.title": "Schema dell'esperimento di Aspect, Grangier e Roger, Orsay 1982",
-  "ch10.schematic.scale": "Non in scala e ripiegato: in laboratorio i due lati sono opposti.",
+  "ch10.schematic.scale": "Non in scala: in laboratorio i due fasci sono sulla stessa retta.",
   "ch10.schematic.atoms": "Atomi di calcio eccitati da due laser",
   "ch10.schematic.pairs": "Luce delle coppie: una banda verso ciascun lato",
   "ch10.schematic.lamp": "Lampadina a incandescenza",

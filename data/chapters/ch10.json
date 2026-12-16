@@ -456,25 +456,25 @@
     "scale": "ch10.schematic.scale",
     "source": "Aspect, Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
     "grade": "documented",
-    "note": "read on the APS scan, pp. 91-93, Fig. 2 and its caption p. 92: calcium-40 cascade excited by two single-mode lasers (p. 92); two polarimeters I and II, each a two-channel polarizing cube with two photomultipliers, rotatable around the beam axis, and a fourfold coincidence counter (Fig. 2, p. 92). No length in the pages read: nothing is printed and the layout is our choice. In the lab the two sides face each other across the source; the drawing folds both to the right to fit a phone. No angle on the cubes, no light after them, no line between the two sides: wires go only from the tubes to the counter. Plan approved on #383 (lead acting as physics reviewer, 15/12/2026)",
+    "note": "read on the APS scan, pp. 91-93, Fig. 2 and its caption p. 92: calcium-40 cascade excited by two single-mode lasers (p. 92); two polarimeters I and II, each a two-channel polarizing cube with two photomultipliers, rotatable around the beam axis, and a fourfold coincidence counter (Fig. 2, p. 92). No length in the pages read: nothing is printed and the layout is our choice. As in the lab, the two sides are on opposite sides of the source; the two beams are drawn as a V, not on one line, so that each instrument keeps one tap row (source below, cubes in the middle, tubes and counter above). No angle on the cubes, no light after them, no line between the two sides: wires go only from the tubes to the counter. Plan approved on #383 (lead acting as physics reviewer, 15/12/2026); V layout #463 (lead acting as physics reviewer, 16/12/2026)",
     "slots": {
       "source": {
         "x": 4,
-        "y": 4,
-        "width": 74,
-        "height": 214
+        "y": 148,
+        "width": 352,
+        "height": 70
       },
       "sample": {
-        "x": 80,
-        "y": 4,
-        "width": 46,
-        "height": 214
+        "x": 4,
+        "y": 76,
+        "width": 352,
+        "height": 70
       },
       "detector": {
-        "x": 128,
+        "x": 4,
         "y": 4,
-        "width": 228,
-        "height": 214
+        "width": 352,
+        "height": 70
       }
     },
     "instruments": {
@@ -483,25 +483,25 @@
           {
             "key": "ch10.schematic.atoms",
             "callout": [
-              20,
-              88
+              180,
+              164
             ],
             "paths": [
-              "M33 111 A7 7 0 1 0 47 111 A7 7 0 1 0 33 111",
-              "M10 160 H30 V168 H10 Z M10 178 H30 V186 H10 Z",
-              "M30 164 L37 118 M30 182 L42 117"
+              "M173 190 A7 7 0 1 0 187 190 A7 7 0 1 0 173 190",
+              "M120 202 H144 V210 H120 Z M216 202 H240 V210 H216 Z",
+              "M144 206 L174 194 M216 206 L186 194"
             ]
           },
           {
             "key": "ch10.schematic.pairs",
             "callout": [
-              62,
-              172
+              140,
+              176
             ],
             "paths": [],
             "band": [
-              "M43.2 102.2 L71.2 74.2 L76.8 79.8 L48.8 107.8 Z",
-              "M48.8 114.2 L76.8 142.2 L71.2 147.8 L43.2 119.8 Z"
+              "M177.9 182.2 L99.3 103.7 L93.7 109.3 L172.2 187.9 Z",
+              "M182.1 182.2 L260.7 103.7 L266.3 109.3 L187.8 187.9 Z"
             ]
           }
         ],
@@ -512,25 +512,25 @@
           {
             "key": "ch10.schematic.lamp",
             "callout": [
-              20,
-              88
+              180,
+              164
             ],
             "paths": [
-              "M26 111 A14 14 0 1 0 54 111 A14 14 0 1 0 26 111",
-              "M34 125 H46 V133 H34 Z",
-              "M35 111 L38 106 L42 116 L45 111"
+              "M166 190 A14 14 0 1 0 194 190 A14 14 0 1 0 166 190",
+              "M174 204 H186 V212 H174 Z",
+              "M175 190 L178 185 L182 195 L185 190"
             ]
           },
           {
             "key": "ch10.schematic.lampLight",
             "callout": [
-              62,
-              172
+              140,
+              176
             ],
             "paths": [],
             "band": [
-              "M43.2 102.2 L71.2 74.2 L76.8 79.8 L48.8 107.8 Z",
-              "M48.8 114.2 L76.8 142.2 L71.2 147.8 L43.2 119.8 Z"
+              "M172.9 177.3 L99.3 103.7 L93.7 109.3 L167.3 182.9 Z",
+              "M187.1 177.3 L260.7 103.7 L266.3 109.3 L192.7 182.9 Z"
             ]
           }
         ],
@@ -541,14 +541,14 @@
           {
             "key": "ch10.schematic.polarizers",
             "callout": [
-              103,
+              180,
               111
             ],
             "paths": [
-              "M99 39 L112 52 L99 65 L86 52 Z",
-              "M86 52 H112",
-              "M99 157 L112 170 L99 183 L86 170 Z",
-              "M86 170 H112"
+              "M90 87 L103 100 L90 113 L77 100 Z",
+              "M90 87 V113",
+              "M270 87 L283 100 L270 113 L257 100 Z",
+              "M270 87 V113"
             ]
           }
         ],
@@ -559,12 +559,12 @@
           {
             "key": "ch10.schematic.mirror",
             "callout": [
-              103,
+              180,
               111
             ],
             "paths": [
-              "M86 51 H112 V53 H86 Z",
-              "M86 169 H112 V171 H86 Z"
+              "M89 88 H91 V112 H89 Z",
+              "M269 88 H271 V112 H269 Z"
             ]
           }
         ],
@@ -575,25 +575,25 @@
           {
             "key": "ch10.schematic.tubes",
             "callout": [
-              190,
-              55
+              90,
+              30
             ],
             "paths": [
-              "M140 12 H156 V28 H140 Z M143 12 V28",
-              "M140 82 H156 V98 H140 Z M143 82 V98",
-              "M140 124 H156 V140 H140 Z M143 124 V140",
-              "M140 194 H156 V210 H140 Z M143 194 V210"
+              "M36 46 H52 V62 H36 Z M36 59 H52",
+              "M128 46 H144 V62 H128 Z M128 59 H144",
+              "M216 46 H232 V62 H216 Z M216 59 H232",
+              "M308 46 H324 V62 H308 Z M308 59 H324"
             ]
           },
           {
             "key": "ch10.schematic.coincidences",
             "callout": [
-              290,
-              150
+              180,
+              58
             ],
             "paths": [
-              "M260 96 H320 V126 H260 Z",
-              "M156 20 H240 V100 H260 M156 90 H232 V106 H260 M156 132 H232 V116 H260 M156 202 H240 V122 H260"
+              "M160 14 H200 V40 H160 Z",
+              "M44 46 V8 H172 V14 M136 46 V27 H160 M316 46 V8 H188 V14 M224 46 V27 H200"
             ]
           }
         ],
@@ -604,12 +604,12 @@
           {
             "key": "ch10.schematic.plates",
             "callout": [
-              190,
-              55
+              90,
+              30
             ],
             "paths": [
-              "M140 8 H146 V100 H140 Z",
-              "M140 122 H146 V214 H140 Z"
+              "M28 50 H152 V56 H28 Z",
+              "M208 50 H332 V56 H208 Z"
             ]
           }
         ],

@@ -440,8 +440,8 @@
           {
             "key": "ch02.schematic.light",
             "callout": [
-              100,
-              100
+              70,
+              110
             ],
             "paths": [],
             "band": [
@@ -498,7 +498,7 @@
             "key": "ch02.schematic.wheel",
             "callout": [
               262,
-              28
+              29
             ],
             "paths": [
               "M262 62 A18 18 0 1 0 262 98 A18 18 0 1 0 262 62 Z",

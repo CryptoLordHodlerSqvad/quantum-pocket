@@ -210,6 +210,8 @@
   "bench.view3d": "{dims}D",
   "bench.viewSwitch": "Disegno del banco",
   "bench.schematicCm": "{value} cm",
+  "bench.schematicSource": "Fonte: {source}",
+  "bench.schematicLengths": "Quote sul disegno: {lengths}.",
   "action.journey": "Il tuo viaggio",
   "end.title": "Dal {from} al {to}",
   "end.stamp": "Ogni capitolo giocato",
