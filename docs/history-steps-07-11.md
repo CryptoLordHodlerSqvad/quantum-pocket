@@ -29,8 +29,6 @@ Each step also gives one **Newcomer** line, the owner's rule: what a first-time 
 have been told, and what they will likely misread. A step whose task does not fit in one plain sentence is
 marked **not playable yet**.
 
----
-
 ## Chapter 7, electron waves: 4 playable steps (+1 argument, +1 "today")
 
 | # | Date, person, place (player assists) | Experiment or argument | Observed | Conclusion then, and why reasonable | Source, label |
@@ -92,8 +90,6 @@ diffraction": 1927, and D and G avoid it even then. Refraction or inner potentia
 - `ch07.hint.transparent`: "Change the voltage: the peak moves" (after a failure: fine today, a spoiler in 7.4).
 - Notebook `elsasser` unlocks at the de Broglie verdict (fine); `accident` at `read` (fine as a step 7.3 page).
 
----
-
 ## Chapter 8, where the electron is: 3 playable steps, 1 of them reconstruction; "today" for the measurement
 
 No 1920s experiment measured where the electron is in hydrogen (M; none found this session). The dispute of 1926
@@ -142,8 +138,6 @@ as steps that the engine can show.
 - `ch08.hint.oneAtom` (bench): "After the first measurement the atom is no longer as before": says points vary.
 - `ch08.hypothesis.dots` explorer: "Each measurement finds it whole, at a single point" is the outcome.
 
----
-
 ## Chapter 9, the positron: 3 playable steps (+2 arguments)
 
 | # | Date, person, place | Experiment or argument | Observed | Conclusion then, and why reasonable | Source, label |
@@ -191,8 +185,6 @@ August 1932.
 - `ch09.hypothesis.positive` explorer: "it is far lighter than a proton": the hypothesis states the measured result.
 - `ch09.ladder.idle`: "Look where the track curves more."; `ladder.point`: "That is where the particle leaves."
 
----
-
 ## Chapter 10, Bell: 5 playable steps (+2 arguments, +1 "today")
 
 | # | Date, person, place | Experiment or argument | Observed | Conclusion then, and why reasonable | Source, label |
@@ -239,8 +231,6 @@ polarimetry for 10.1. Only 10.6, ideal, can be computed today.
 - `ch10.ladder.idle`: "One card keeps S below the wall, the other takes it above."
 - `ch10.hint.lamp` (bench): fine.
 
----
-
 ## Chapter 11, one photon at a time: 4 playable steps (+1 "today")
 
 | # | Date, person, place | Experiment or argument | Observed | Conclusion then, and why reasonable | Source, label |
@@ -284,8 +274,6 @@ antibunching (mid-1970s), α (1986), heralded (later), which-path knowledge K an
 - `ch11.hypothesis.woottersZurek`: "even knowing quite a lot, the fringes stay almost full": the outcome.
 - `ch11.ladder.idle`: "Look at the drawings under the cards: do the oscillations stay full or get lower?"
 - `ch11.hint.lamp` (bench): "it does not prove a single quantum arrives": tells 11.1's conclusion.
-
----
 
 ## For the physics reviewer: errors or discrepancies in today's texts
 
