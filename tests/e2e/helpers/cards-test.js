@@ -9,6 +9,7 @@ const STEP_CHAPTERS = {
     'wien-necessary': { at: 'verdict', hypothesis: 'wien' },
     'same-session': { at: 'verdict', hypothesis: 'planck' },
   },
+  ch02: { habicht: { at: 'read' }, gas: { at: 'read' } },
   ch04: {
     'fifth-line': { at: 'verdict', hypothesis: 'bohr' },
   },
