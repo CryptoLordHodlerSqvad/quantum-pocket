@@ -78,6 +78,21 @@ for (const depth of ['explorer', null]) {
   });
 }
 
+test('a depth function is read on every draw, so the source line follows a depth change', () => {
+  let depth = 'explorer';
+  const { element, draw } = build(() => depth);
+  const sourcesIn = () => element.children.filter((node) => node.className === 'schematic-source');
+  draw({ bench: FULL, picked: null, lit: [] });
+  assert.equal(sourcesIn().length, 0);
+  depth = 'researcher';
+  draw({ bench: FULL, picked: null, lit: [] });
+  assert.equal(sourcesIn().length, 1);
+  assert.equal(element.children.indexOf(sourcesIn()[0]), 3);
+  depth = 'explorer';
+  draw({ bench: FULL, picked: null, lit: [] });
+  assert.equal(sourcesIn().length, 0);
+});
+
 test('the svg is described by the lengths paragraph, which is visually hidden', () => {
   const { element, draw } = build();
   const [svg] = element.children;

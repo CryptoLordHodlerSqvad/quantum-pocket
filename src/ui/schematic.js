@@ -87,17 +87,16 @@ export function createSchematic({ doc, t, schematic, places, onSlot, depth = nul
   const scale = doc.createElement('p');
   scale.className = 'schematic-scale';
   scale.textContent = t(schematic.scale);
-  element.append(svg, legend, scale);
-  if (depth === 'enthusiast' || depth === 'researcher') {
-    const source = doc.createElement('p');
-    source.className = 'schematic-source';
-    source.textContent = t('bench.schematicSource', { params: { source: schematic.source } });
-    element.append(source);
-  }
+  const source = doc.createElement('p');
+  source.className = 'schematic-source';
+  source.textContent = t('bench.schematicSource', { params: { source: schematic.source } });
   const lengths = doc.createElement('p');
   lengths.id = 'schematic-lengths';
   lengths.className = 'visually-hidden';
-  element.append(lengths);
+
+  const currentDepth = () => (typeof depth === 'function' ? depth() : depth);
+  const sourceNodes = () => (currentDepth() === 'enthusiast' || currentDepth() === 'researcher' ? [source] : []);
+  element.append(svg, legend, scale, ...sourceNodes(), lengths);
 
   let last = { bench: {}, picked: null, lit: [] };
   let rects = {};
@@ -123,6 +122,7 @@ export function createSchematic({ doc, t, schematic, places, onSlot, depth = nul
       ...slotNodes(bench, lit),
     );
     legend.replaceChildren(...legendItems(doc, t, numbered));
+    element.replaceChildren(svg, legend, scale, ...sourceNodes(), lengths);
     lengths.textContent = lengthsText(doc, t, printedLabels(t, schematic, bench, places));
   }
 
