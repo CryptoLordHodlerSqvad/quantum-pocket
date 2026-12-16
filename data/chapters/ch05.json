@@ -21,7 +21,12 @@
     "view": "then",
     "note": "p. 250: classically the field only makes the atoms precess around its direction (Larmor), the angle is unchanged; quantum theory allows only a few directions"
   },
-  "prerequisites": [{ "chapter": "ch04", "key": "ch05.known.ch04" }],
+  "prerequisites": [
+    {
+      "chapter": "ch04",
+      "key": "ch05.known.ch04"
+    }
+  ],
   "instruments": [
     {
       "id": "silver-oven",
@@ -93,6 +98,17 @@
       "grade": "documented",
       "view": "then",
       "note": "space quantization of Sommerfeld and Debye 1916; the prediction of two beams only is Stern's 1921, from Bohr's model: projection of the orbital angular momentum limited to plus or minus h/2pi (Friedrich & Herschbach 2003 p. 55). The orientation perpendicular to the field was excluded by Bohr's theory; the reason is not read, Sommerfeld's position unclear (SB16 p. 14). Never «m = 0» or «spin» in then texts. Right for the wrong reason: silver has zero orbital moment, the two traces are spin (1927)"
+    },
+    {
+      "id": "triplet",
+      "key": "ch05.hypothesis.triplet",
+      "person": "Arnold Sommerfeld",
+      "year": 1921,
+      "formula": "triplet",
+      "source": "Schmidt-Boecking et al., Eur. Phys. J. H 41, 327-364 (2016), arXiv:1609.09311v1, pp. 13-14",
+      "grade": "told",
+      "view": "then",
+      "note": "SB16 p. 14 (read in #510): there was some disagreement whether the beam should split into two or three beams; Sommerfeld probably had predicted a triplet. Sommerfeld's own text is not read, hence told. The drawing puts the outer traces at the same separation as Bohr's and a third, undeflected trace in the middle: a hypothesis of the time, not nature. Never m, l or spin in then texts"
     }
   ],
   "prediction": {
@@ -106,6 +122,11 @@
         "id": "two",
         "key": "ch05.choice.two",
         "hypothesis": "bohr"
+      },
+      {
+        "id": "three",
+        "key": "ch05.choice.three",
+        "hypothesis": "triplet"
       },
       {
         "id": "unknown",
@@ -299,7 +320,10 @@
         "id": "z-then-z",
         "key": "ch05.challenge.zThenZ",
         "type": "sequence",
-        "magnets": ["z", "z"],
+        "magnets": [
+          "z",
+          "z"
+        ],
         "probability": 1,
         "source": "Sakurai, Modern Quantum Mechanics, sec. 1.1 (1985)",
         "grade": "documented"
@@ -308,7 +332,10 @@
         "id": "z-then-x",
         "key": "ch05.challenge.zThenX",
         "type": "sequence",
-        "magnets": ["z", "x"],
+        "magnets": [
+          "z",
+          "x"
+        ],
         "probability": 0.5,
         "source": "Sakurai, Modern Quantum Mechanics, sec. 1.1 (1985)",
         "grade": "documented"
@@ -317,7 +344,11 @@
         "id": "z-x-z",
         "key": "ch05.challenge.zxz",
         "type": "sequence",
-        "magnets": ["z", "x", "z"],
+        "magnets": [
+          "z",
+          "x",
+          "z"
+        ],
         "probability": 0.5,
         "source": "Feynman, Leighton & Sands, The Feynman Lectures on Physics III, ch. 5 (1965)",
         "grade": "documented"
@@ -373,15 +404,27 @@
       "source": "Stern, Z. Phys. 7, 249-253 (1921)",
       "grade": "documented",
       "note": "mu one magneton, only parallel or opposed to the field"
+    },
+    {
+      "id": "triplet",
+      "text": "F = ±μ·∂B/∂z or 0",
+      "source": "Schmidt-Boecking et al., Eur. Phys. J. H 41, 327-364 (2016), arXiv:1609.09311v1, p. 14",
+      "grade": "told",
+      "note": "reconstruction: the force for a moment parallel, opposed or perpendicular to the field; no text of 1921-22 with this form is read"
     }
   ],
   "ladder": {
     "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
     "grade": "documented",
-    "note": "ch05.ladder.ask paraphrases the article's result (Bauer's translation, arXiv:2301.11343, tr. p. 4-5): two separate beams, no undeflected atoms, direct experimental proof of space quantization; in Gerlach's voice because note 5 says he did the final experiments alone. The earlier text was about the bench, while the aid ladder runs on the hypotheses screen (lead acting as physics reviewer, 13/12/2026)"
+    "note": "ch05.ladder.ask paraphrases the article's result (Bauer's translation, arXiv:2301.11343, tr. p. 4-5): two separate beams, no undeflected atoms, direct experimental proof of space quantization; signed by both authors, whose joint article it paraphrases (#520). The earlier text was about the bench, while the aid ladder runs on the hypotheses screen (lead acting as physics reviewer, 13/12/2026)"
   },
   "schematic": {
-    "viewBox": [0, 0, 360, 222],
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
     "label": "ch05.schematic.title",
     "scale": "ch05.schematic.scale",
     "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922)",
@@ -412,24 +455,45 @@
         "parts": [
           {
             "key": "ch05.schematic.oven",
-            "callout": [22, 30],
-            "paths": ["M40 78 V58 H8 V102 H40 V82", "M14 66 H34 V94 H14 Z"]
+            "callout": [
+              22,
+              30
+            ],
+            "paths": [
+              "M40 78 V58 H8 V102 H40 V82",
+              "M14 66 H34 V94 H14 Z"
+            ]
           },
           {
             "key": "ch05.schematic.aperture",
-            "callout": [105, 30],
-            "paths": ["M105 56 V78 M105 82 V104"]
+            "callout": [
+              105,
+              30
+            ],
+            "paths": [
+              "M105 56 V78 M105 82 V104"
+            ]
           },
           {
             "key": "ch05.schematic.slit",
-            "callout": [172, 30],
-            "paths": ["M190 56 V78.5 M190 81.5 V104"]
+            "callout": [
+              172,
+              30
+            ],
+            "paths": [
+              "M190 56 V78.5 M190 81.5 V104"
+            ]
           },
           {
             "key": "ch05.schematic.beam",
-            "callout": [148, 98],
+            "callout": [
+              148,
+              98
+            ],
             "paths": [],
-            "band": ["M40 78 H283 V82 H40 Z"]
+            "band": [
+              "M40 78 H283 V82 H40 Z"
+            ]
           }
         ],
         "dimensions": [
@@ -451,14 +515,28 @@
         "parts": [
           {
             "key": "ch05.schematic.knifeEdge",
-            "callout": [237, 30],
-            "paths": ["M192 44 H282 V75 H192 Z", "M192 85 H282 V118 H192 Z"]
+            "callout": [
+              237,
+              30
+            ],
+            "paths": [
+              "M192 44 H282 V75 H192 Z",
+              "M192 85 H282 V118 H192 Z"
+            ]
           },
           {
             "key": "ch05.schematic.section",
-            "callout": [271, 184],
-            "paths": ["M216 152 H256 L236 180 Z", "M208 216 L216 188 H230 V198 H242 V188 H256 L264 216 Z"],
-            "band": ["M232 182 H240 V186 H232 Z"]
+            "callout": [
+              271,
+              184
+            ],
+            "paths": [
+              "M216 152 H256 L236 180 Z",
+              "M208 216 L216 188 H230 V198 H242 V188 H256 L264 216 Z"
+            ],
+            "band": [
+              "M232 182 H240 V186 H232 Z"
+            ]
           }
         ],
         "dimensions": [
@@ -474,14 +552,28 @@
         "parts": [
           {
             "key": "ch05.schematic.flatPoles",
-            "callout": [237, 30],
-            "paths": ["M192 44 H282 V72 H192 Z", "M192 88 H282 V116 H192 Z"]
+            "callout": [
+              237,
+              30
+            ],
+            "paths": [
+              "M192 44 H282 V72 H192 Z",
+              "M192 88 H282 V116 H192 Z"
+            ]
           },
           {
             "key": "ch05.schematic.section",
-            "callout": [271, 184],
-            "paths": ["M212 152 H260 V174 H212 Z", "M212 192 H260 V216 H212 Z"],
-            "band": ["M232 181 H240 V185 H232 Z"]
+            "callout": [
+              271,
+              184
+            ],
+            "paths": [
+              "M212 152 H260 V174 H212 Z",
+              "M212 192 H260 V216 H212 Z"
+            ],
+            "band": [
+              "M232 181 H240 V185 H232 Z"
+            ]
           }
         ],
         "dimensions": []
@@ -490,8 +582,13 @@
         "parts": [
           {
             "key": "ch05.schematic.plate",
-            "callout": [310, 30],
-            "paths": ["M283 48 H287 V112 H283 Z"]
+            "callout": [
+              310,
+              30
+            ],
+            "paths": [
+              "M283 48 H287 V112 H283 Z"
+            ]
           }
         ],
         "dimensions": []
@@ -500,8 +597,14 @@
         "parts": [
           {
             "key": "ch05.schematic.zincScreen",
-            "callout": [310, 30],
-            "paths": ["M283 48 H293 V112 H283 Z", "M283 60 L293 52 M283 76 L293 68 M283 92 L293 84 M283 108 L293 100"]
+            "callout": [
+              310,
+              30
+            ],
+            "paths": [
+              "M283 48 H293 V112 H283 Z",
+              "M283 60 L293 52 M283 76 L293 68 M283 92 L293 84 M283 108 L293 100"
+            ]
           }
         ],
         "dimensions": []
@@ -538,5 +641,44 @@
       "pages": "249-253",
       "year": 1921
     }
-  }
+  },
+  "steps": [
+    {
+      "id": "proposal",
+      "person": "Otto Stern",
+      "year": 1921,
+      "act": "scene",
+      "source": "Stern, Z. Phys. 7, 249-253 (1921), as quoted in Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003)",
+      "grade": "documented",
+      "note": "FH03 read in #510: the test «would decide unequivocally» between the quantum and the classical views; Debye's «timetable for the electrons» and Born's «a kind of symbolic expression», both in translation, so paraphrased. Stern 1921 not read (p. 250 per the chapter data). No outcome, no magneton, no spin, no m"
+    },
+    {
+      "id": "november",
+      "person": "Walther Gerlach",
+      "year": 1921,
+      "act": "scene",
+      "source": "Schmidt-Boecking et al., Eur. Phys. J. H 41, 327-364 (2016), arXiv:1609.09311v1, pp. 12-13; Gerlach & Stern, Z. Phys. 8, 110 (1921), second communication, not read",
+      "grade": "told",
+      "note": "SB16 pp. 12-13 (read in #510): first broadening with the field on, 4 November 1921, Gerlach alone, Stern in Rostock since October 1921; resolution too low to see a split. The conclusion that the silver atom has a magnetic moment is cited from the second communication (Bauer tr. p. 1), not read: told. A playable broadened spot needs a beam width and a speed spread the engine does not have (#520, out of scope)"
+    },
+    {
+      "id": "february",
+      "person": "Walther Gerlach",
+      "year": 1922,
+      "act": "bench",
+      "law": "bohr",
+      "source": "Gerlach & Stern, Z. Phys. 9, 349-352 (1922), tr. M. Bauer, arXiv:2301.11343, pp. 2-5; Schmidt-Boecking et al., Eur. Phys. J. H 41, 327-364 (2016), arXiv:1609.09311v1, pp. 13-14",
+      "grade": "documented",
+      "note": "night of 7-8 February 1922, Gerlach alone; round aperture replaced by a slit after the Goettingen meeting (SB16 p. 13); 8 hours of exposure; two beams, no undeflected atoms (Bauer tr. pp. 4-5). The player predicts band, two or three traces: two against three was the stake (SB16 p. 14)"
+    },
+    {
+      "id": "reply",
+      "person": "Niels Bohr",
+      "year": 1922,
+      "act": "scene",
+      "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003), fig. 4 and p. 56",
+      "grade": "documented",
+      "note": "postcard of 8 February 1922 with the two photographs; Bohr asks back whether the atoms are only parallel or opposed to the field, never perpendicular (FH03, as in anecdote postcard). The date of Bohr's reply is not read: the place is Copenhagen, the year 1922. Spin stays in the history epilogue (today)"
+    }
+  ]
 }
