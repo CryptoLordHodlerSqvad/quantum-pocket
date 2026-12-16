@@ -36,7 +36,7 @@ test('nine steps in order', async ({ page }) => {
   }
 
   await enter(page, 'lenard');
-  await playBet('no')(page);
+  await page.tap('[data-bet="no"]');
   await expectCopy(page.locator('#step-bet-line'), texts['ch02.step.bet.right']);
   await expect(page.locator('#step-conclusion')).toBeVisible();
   await page.tap('#step-next');
