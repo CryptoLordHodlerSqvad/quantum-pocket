@@ -28,6 +28,10 @@ const STEP_CHAPTERS = {
     debate: { at: 'history' },
     coincidences: { at: 'history' },
   },
+  ch09: {
+    'dirac-protons': { at: 'read' },
+    'millikan-plate': { at: 'bench' },
+  },
 };
 
 const readChapter = (id) =>
