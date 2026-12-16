@@ -4,6 +4,7 @@ import { formatNumber } from '../i18n/format.js';
 import { drawCurves } from './details/curve-draw.js';
 import { plateStepChart } from './ch04-step-chart.js';
 import { photoStepChart } from './ch02-step-chart.js';
+import { scatteringStepChart } from './ch03-step-chart.js';
 
 export const POINT_DELAY_MS = 350;
 const STEP_CHART_HEIGHT = 220;
@@ -44,6 +45,7 @@ const STEP_CHARTS = {
   radiation: radiationStepChart,
   photoelectric: photoStepChart,
   hydrogen: plateStepChart,
+  scattering: scatteringStepChart,
 };
 
 /** Chart for one step, chosen by the chapter's engine. */

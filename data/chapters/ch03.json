@@ -12,7 +12,7 @@
     "source": "Thomson, Phil. Mag. 7, 237-265 (1904); Rutherford, Phil. Mag. 21, 669-688 (1911)",
     "grade": "documented",
     "view": "then",
-    "note": "Thomson p. 237 first sentence: corpuscles on rotating rings inside a uniform positive sphere; Rutherford p. 670 on why alpha scattering; Geiger's most probable angle 0.87 deg for 0.00004 cm of gold, p. 669"
+    "note": "Thomson p. 237 first sentence: corpuscles on rotating rings inside a uniform positive sphere; Rutherford p. 670 on why alpha scattering; Geiger's most probable angle 0.87 deg for 0.00004 cm of gold is Geiger, Proc. R. Soc. A 83, 492 (1910), quoted by Rutherford p. 669"
   },
   "problem": {
     "key": "ch03.problem",
@@ -222,7 +222,7 @@
       "source": "Geiger & Marsden, Proc. R. Soc. A 82, 495-500 (1909); Rutherford, Phil. Mag. 21, 680 (1911)",
       "grade": "documented",
       "note": "about 1 in 8000 reflected by a thick platinum plate of about 1 cm2, radium C source; 1909 read on an OCR transcription, confirmed by Rutherford p. 680",
-      "at": "history"
+      "step": "reflection"
     },
     {
       "id": "young-marsden",
@@ -234,7 +234,7 @@
       "source": "Rutherford, in Needham & Pagel (eds.), Background to Modern Science, 68-69 (1938)",
       "grade": "told",
       "note": "dialogue p. 68, lecture of 1936; Marsden born 19 Feb. 1889 (Who Was Who; Fleming, Biogr. Mem. Fellows R. Soc. 17, 462-496, 1971)",
-      "at": "bench"
+      "step": "reflection"
     },
     {
       "id": "counting",
@@ -248,7 +248,7 @@
       "source": "Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
       "grade": "documented",
       "note": "5 to 90 scintillations per minute, p. 608; over 100 000 counted, p. 606. Dark adaptation of the eyes not found in the sources read: left out",
-      "at": "bench"
+      "step": "laws"
     },
     {
       "id": "surprising",
@@ -258,8 +258,7 @@
       "grade": "documented",
       "translation": true,
       "note": "«it seems surprising that some of the α-particles ... can be turned within a layer of 6 × 10⁻⁵ cm. of gold through an angle of 90°, and even more»; OCR transcription",
-      "at": "verdict",
-      "hypothesis": "thomson"
+      "step": "reflection"
     },
     {
       "id": "shell",
@@ -272,8 +271,7 @@
       "grade": "told",
       "translation": true,
       "note": "pp. 68-69; Cambridge lecture of 1936, written up by J. A. Ratcliffe from shorthand notes, published after Rutherford's death (1937)",
-      "at": "verdict",
-      "hypothesis": "rutherford"
+      "step": "rutherford"
     },
     {
       "id": "helium",
@@ -286,7 +284,7 @@
       "source": "Rutherford, Phil. Mag. 21, 688 (1911)",
       "grade": "documented",
       "translation": true,
-      "at": "history"
+      "step": "rutherford"
     }
   ],
   "history": [
@@ -753,5 +751,121 @@
       "pages": "669-688",
       "year": 1911
     }
-  }
+  },
+  "steps": [
+    {
+      "id": "thomson",
+      "person": "J. J. Thomson",
+      "year": 1904,
+      "act": "scene",
+      "source": "Thomson, Phil. Mag. 7, 237-265 (1904), pp. 237, 255-256",
+      "grade": "documented",
+      "note": "read on the chemteam transcription: negative corpuscles on rotating rings inside a sphere of uniform positive electricity; stable configurations recur as the number grows, recalling the periodic law (pp. 255-256). Nothing measured"
+    },
+    {
+      "id": "reflection",
+      "person": "Hans Geiger, Ernest Marsden",
+      "year": 1909,
+      "act": "bet",
+      "law": "thomson",
+      "experiment": {
+        "alphas": 1000000,
+        "alphaCharge": 2,
+        "nuclearCharge": 79,
+        "energyMeV": 7.687,
+        "atomsPerCm3": 5.907e+22,
+        "thickness": 4e-05,
+        "beyond": {
+          "angle": 90
+        },
+        "multipleWidth": 1.23,
+        "angles": [
+          90
+        ]
+      },
+      "params": {
+        "ratio": 8000,
+        "age": 20,
+        "thickness": 400
+      },
+      "source": "Geiger & Marsden, Proc. R. Soc. A 82, 495-500 (1909); Rutherford, Phil. Mag. 21, 669 (1911)",
+      "grade": "told",
+      "note": "1909 read on the chemteam OCR: screen on the source side shielded by a lead plate, reflectors of eight metals and stacked gold foils, about 1 in 8000 from thick platinum (p. 498). The single gold foil of 0.00004 cm is the thickness Rutherford quotes from their work (p. 669); the player's arrangement is a reconstruction. Curve: compound scattering with width 1.23 deg = 0.87 deg x sqrt(2), Geiger 1910's most probable angle for that foil (Rutherford p. 669), so it uses a 1910 number for the 1909 expectation of deflections of about a degree. Engine (single scattering, Z = 79, 7.687 MeV): 16.3 per million beyond 90 deg; Thomson log10 fraction beyond 90 deg = -2325"
+    },
+    {
+      "id": "geiger",
+      "person": "Hans Geiger",
+      "year": 1910,
+      "act": "scene",
+      "params": {
+        "angle": 0.87,
+        "thickness": 400
+      },
+      "source": "Geiger, Proc. R. Soc. A 83, 492-504 (1910); Rutherford, Phil. Mag. 21, 669 (1911)",
+      "grade": "documented",
+      "note": "Geiger 1910 read on chemteam: most probable angle grows as the square root of thickness, then linearly; per atom proportional to atomic weight; the large deflections 'not profitable at present' to discuss. 0.87 deg for 0.00004 cm of gold as quoted by Rutherford p. 669. Geiger 1908 (Proc. R. Soc. A 81, 174) not read"
+    },
+    {
+      "id": "rutherford",
+      "person": "Ernest Rutherford, Hans Geiger",
+      "year": 1911,
+      "act": "bench",
+      "law": "rutherford",
+      "params": {
+        "charge": 100,
+        "low": 30,
+        "high": 150
+      },
+      "source": "Rutherford, Phil. Mag. 21, 669-688 (1911), pp. 671, 676, 688",
+      "grade": "documented",
+      "note": "central charge of about 100e for gold, sign left open (p. 688); Geiger's check from 30 to 150 deg 'in substantial agreement with the theory' (p. 676). The bench foil and table are those of 1913 (experiment)"
+    },
+    {
+      "id": "laws",
+      "person": "Hans Geiger, Ernest Marsden",
+      "year": 1913,
+      "act": "choose",
+      "law": "rutherford",
+      "today": true,
+      "vary": {
+        "param": "thickness",
+        "scale": 47619.04761904762,
+        "values": [
+          2.1e-05,
+          4.2e-05,
+          8.4e-05
+        ]
+      },
+      "experiment": {
+        "alphas": 1000000,
+        "alphaCharge": 2,
+        "nuclearCharge": 79,
+        "energyMeV": 7.687,
+        "atomsPerCm3": 5.907e+22,
+        "thickness": 2.1e-05,
+        "beyond": {
+          "angle": 90
+        },
+        "multipleWidth": 0.83,
+        "angles": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150
+        ]
+      },
+      "source": "Geiger & Marsden, Phil. Mag. 25, 604-623 (1913), pp. 604-606, 610-611, 622-623",
+      "grade": "told",
+      "note": "thickness law: scattering through a given angle proportional to thickness for thin foils (p. 611 and summary p. 623); 2.1e-5 cm is the 1 mm air equivalent foil (p. 622). Multiples 1, 2, 4 of it are a reconstruction of how the foils are offered. Engine beyond 90 deg: 8.53, 17.07, 34.14 per million",
+      "params": {
+        "gold": 79
+      }
+    }
+  ]
 }

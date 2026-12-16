@@ -10,6 +10,14 @@ const STEP_CHAPTERS = {
     'same-session': { at: 'verdict', hypothesis: 'planck' },
   },
   ch02: { habicht: { at: 'read' }, gas: { at: 'read' } },
+  ch03: {
+    platinum: { at: 'history' },
+    'young-marsden': { at: 'bench' },
+    counting: { at: 'bench' },
+    surprising: { at: 'verdict', hypothesis: 'thomson' },
+    shell: { at: 'verdict', hypothesis: 'rutherford' },
+    helium: { at: 'history' },
+  },
   ch04: {
     'fifth-line': { at: 'verdict', hypothesis: 'bohr' },
   },
