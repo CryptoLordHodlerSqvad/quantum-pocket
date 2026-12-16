@@ -1,9 +1,9 @@
 {
   "ch02.title": "Chicago, 1916: light that knocks out electrons",
   "ch02.intro": {
-    "explorer": "In 1887 Hertz notices that *ultraviolet* light helps sparks jump. Then light turns out to knock *electrons* out of metals. In 1905 Einstein makes a precise prediction. In Chicago, Millikan puts it to the test.",
-    "enthusiast": "In 1887 Hertz sees that *ultraviolet* light lengthens sparks: glass stops the effect, *quartz* does not. In 1902 Lenard finds that the speed of the *electrons* knocked out does not depend on how much light arrives. In 1905 Einstein predicts more: the electrons' energy grows in a straight line with the light's *frequency*, with the same slope for every metal. In Chicago, Millikan puts it to the test.",
-    "researcher": "Hertz (1887) describes the effect of *ultraviolet* on the spark without a theory; Lenard (1902) measures a maximum *electron* velocity independent of intensity, but does not find its law with *frequency*. Einstein (1905) predicts that the *stopping potential* is linear in frequency, with a slope that does not depend on the substance, and that intensity changes only the number of electrons. Millikan, in Chicago, prepares sodium and lithium surfaces shaved in *vacuum*, measures the *contact potential* and publishes in 1916."
+    "explorer": "In 1887 Hertz sees that *ultraviolet* light helps a spark jump. Soon light is found to knock *electrons* out of metals. What decides how fast they leave? Help the people of the time, one experiment after another.",
+    "enthusiast": "In 1887 Hertz sees that *ultraviolet* light lengthens sparks. Within a few years light is known to knock *electrons* out of metals. What sets their speed: how much light arrives, its colour, the metal? For years the experiments cannot say. Assist the people who did them, in order, knowing only what they knew.",
+    "researcher": "From Hertz's spark (1887) to Millikan's vacuum tube (1916): what fixes the energy of the *electrons* that light releases from a metal? Intensity, *frequency*, the metal, or something stored in the atom? Follow the experiments in order, the years when the data could not decide included."
   },
   "ch02.problem": "Very strong red light on lithium: do electrons come out?",
   "ch02.known.ch01": {
@@ -15,9 +15,9 @@
   "ch02.instrument.lithium": "Lithium cylinder shaved in vacuum",
   "ch02.instrument.collector": "Collector and electrometer",
   "ch02.hypothesis.wave": {
-    "explorer": "Wave: light carries energy spread everywhere. More light, more energy for the electrons; with faint light you must wait for the energy to build up.",
-    "enthusiast": "In Maxwell's theory the energy of light is spread over the wavefront. A more intense light should give faster *electrons*, and a faint light should free them only after a charging time, whatever the colour.",
-    "researcher": "With energy spread continuously over the wavefront, an atom collects only the light falling on its small cross section. In 1916 Millikan estimates the charging time for a standard candle a few metres away: hours, before an *electron*'s worth of energy builds up. The energy would follow intensity, not *frequency*."
+    "explorer": "Wave: the energy of light is spread everywhere. An atom must gather enough of it before an electron can leave, so with faint light you should wait.",
+    "enthusiast": "In Maxwell's theory the energy of light is spread over the wavefront, and an atom collects only what falls on it. If the *electron* had to gather its energy from the light, faint light would free it only after a charging time, whatever the colour.",
+    "researcher": "With energy spread continuously over the wavefront, an atom collects only the light on its small cross section; if the *electron*'s energy came from the light, a faint source would need a charging time. Nobody published this delay as a hypothesis of its own: it follows from the wave theory taken literally."
   },
   "ch02.hypothesis.einstein": {
     "explorer": "Einstein: light comes in *quanta*, each with an energy set by the colour. If one quantum is not enough to free the electron, nothing comes out, however much light arrives.",
@@ -99,7 +99,7 @@
   },
   "ch02.challenge.threshold": "Find the colour below which lithium gives no electrons.",
   "ch02.challenge.slope": "Change metal and compare the slope of the line.",
-  "ch02.then.wave": "In 1916 the wave theory predicted a charging time.",
+  "ch02.then.wave": "In 1916 the wave theory, taken literally, implied a charging time.",
   "ch02.then.einstein": "In 1916 Einstein's equation gave a straight line for every metal.",
   "ch02.wonder": {
     "explorer": "Red light, however strong, does not free a single electron. A very faint violet light frees them at once, few and at random. The colour counts, not the amount of light.",
@@ -112,9 +112,9 @@
     "researcher": "No charging time: below *threshold* the current stays zero, above it the first *electron* can arrive at the first instant. Intensity sets the rate, *frequency* the energy."
   },
   "ch02.depthSample": {
-    "explorer": "Red light, even very strong, does not free electrons from lithium; violet light does.",
-    "enthusiast": "The maximum energy of the electrons freed by light grows in a straight line with frequency, not with intensity.",
-    "researcher": "The stopping potential is linear in frequency, with slope h/e independent of the metal."
+    "explorer": "Light falls on a metal and knocks out electrons. What decides how fast they fly?",
+    "enthusiast": "Does the energy of the electrons freed by light follow its intensity or its colour?",
+    "researcher": "What sets the stopping potential of photoelectrons: intensity, frequency or the metal?"
   },
   "ch02.explore.explain": {
     "explorer": "Change the colour of the light: below the *threshold* nothing comes out, above it the electrons come out with an energy that grows towards violet and beyond. Try another metal too.",
@@ -201,5 +201,128 @@
   "ch02.card.symbol.gas": "gas constant over the number of molecules per mole",
   "ch02.card.symbol.beta": "constant of Wien's law; (R/N)β is today h",
   "ch02.card.symbol.frequency": "frequency of the light",
-  "ch02.card.symbol.work": "work an electron spends to leave the metal"
+  "ch02.card.symbol.work": "work an electron spends to leave the metal",
+  "ch02.step.count": "Step {n} of {total}",
+  "ch02.step.bet.yes": "Yes, on the curve",
+  "ch02.step.bet.no": "No, off it",
+  "ch02.step.bet.unknown": "I don't know",
+  "ch02.step.bet.right": "You expected it.",
+  "ch02.step.bet.wrong": "You expected the opposite.",
+  "ch02.step.bet.watched": "You chose to just watch.",
+  "ch02.step.curve.classical": "Energy growing with the light (reconstruction)",
+  "ch02.step.curve.ladenburg": "Speed proportional to frequency, best curve",
+  "ch02.step.curve.einstein": "Einstein's straight line",
+  "ch02.step.today": "How we see it today",
+  "ch02.step.series": "Points of {person}",
+  "ch02.step.axisIntensity": "Light intensity, times the faintest",
+  "ch02.step.hertz.place": "Karlsruhe, 1887",
+  "ch02.step.hertz.task": {
+    "explorer": "Hertz makes sparks to study electric waves. A small second spark, B, gets shorter when he shuts it in a box. Follow how he finds which wall is to blame, and what blocks the effect.",
+    "enthusiast": "Hertz, chasing electric waves, sees that a small second spark, B, gets shorter inside a dark box. He removes the walls one at a time, then puts plates of glass, mica, *quartz* and water between the main spark, A, and spark B.",
+    "researcher": "Hertz, studying electric oscillations, finds the secondary spark B shortened when it is enclosed. He removes the walls of the case one by one, then puts plates between the primary spark A and spark B, to locate the cause."
+  },
+  "ch02.step.hertz.argument": {
+    "explorer": "Only the wall facing spark A matters. Glass stops the effect, *quartz* and water do not, a metal net changes nothing. It is light from A that the eye cannot see: *ultraviolet*.",
+    "enthusiast": "Only the wall facing A shortens B. Glass, mica and paraffin block the effect; *quartz* and water do not; a coarse metal mesh does nothing, so it is not an electric screen. How bright the light looks is no measure at all. The *ultraviolet* of spark A helps B jump. Hertz gives the facts without a theory.",
+    "researcher": "Only the side facing A acts. Glass, mica and paraffin absorb; *quartz* and water transmit; a coarse wire mesh is ineffective, which excludes an electrostatic screen. Visible brightness is no measure at all. The action is refracted and reflected like light and absorbed like *ultraviolet*: Hertz reports it without attempting a theory."
+  },
+  "ch02.step.hallwachs.place": "Leipzig, December 1887",
+  "ch02.step.hallwachs.task": {
+    "explorer": "Hallwachs fixes a clean zinc plate to two gold leaves, which spread apart while the plate is charged. He charges it negative, then positive, and shines an arc lamp on it.",
+    "enthusiast": "Hallwachs mounts a clean zinc plate on an electroscope: two gold leaves that spread apart as long as the plate holds a charge. He charges it negative, then positive, and lights it with an arc lamp. Then he puts plates in the beam.",
+    "researcher": "Hallwachs connects a freshly cleaned zinc plate to a gold-leaf electroscope and lights it with an arc lamp. He compares a negative with a positive charge, and puts plates in the beam."
+  },
+  "ch02.step.hallwachs.argument": {
+    "explorer": "Negative: the leaves fall in seconds. Positive: they hardly move. Glass in the beam stops it, *quartz* does not. Something negative leaves the lit zinc.",
+    "enthusiast": "Negative: {lost} per cent of the spread is gone in {fast} seconds. Positive: about {leak} per cent in {slow} seconds. Glass and mica stop the effect, *quartz* lets it pass, and it works up to {metres} metres away. The two charges behave differently, so it is not a leak in the insulation: negative electricity leaves the lit surface.",
+    "researcher": "Charged negative: {lost} per cent of the divergence gone in {fast} s, all of it in about {all} s. Charged positive: about {leak} per cent in {slow} s, which Hallwachs gives another cause. Glass and mica absorb, *quartz* transmits; the action reaches {metres} m. The asymmetry rules out a leak: negatively electrified particles leave the lit surface."
+  },
+  "ch02.step.lenard.place": "Kiel, 1902",
+  "ch02.step.lenard.task": {
+    "explorer": "Lenard knows that light knocks *electrons* out of metal. More light brings more energy, so he expects faster electrons. Make the lamp {factor} times brighter and see how many *volts* it takes to stop the fastest.",
+    "enthusiast": "Lenard lights a metal in a *vacuum* and measures the fastest *electrons* by the *volts* it takes to stop them: one volt stops an electron of one *electronvolt*. More light brings more energy, so he expects faster electrons. He makes the arc up to {factor} times brighter.",
+    "researcher": "Lenard measures the retarding potential that stops the fastest photoelectrons, in a *vacuum*, while the arc intensity changes by a factor of about {factor}. He expects the energy taken from the light to grow with intensity. The metal, the line and the curve drawn are a reconstruction."
+  },
+  "ch02.step.lenard.ask": "Will the energy follow the curve?",
+  "ch02.step.lenard.holds": "The energy grows with the light, as expected.",
+  "ch02.step.lenard.fails": {
+    "explorer": "{factor} times more light, and the electrons are no faster: there are only more of them. Lenard thinks the light just pulls a trigger, and the energy was already in the atom.",
+    "enthusiast": "With {factor} times more light the stopping voltage changes by less than {change} per cent; only the number of *electrons* grows. Lenard decides that light only triggers them: the energy comes from motions already inside the atoms.",
+    "researcher": "Over a factor {factor} in intensity the stopping potential changes by less than {change} per cent, while the current grows with the light. Lenard concludes that light only triggers the release, the energy coming from motions already present in the atom. Different lights give different speeds, but he finds no law."
+  },
+  "ch02.step.einstein.place": "Bern, 1905",
+  "ch02.step.einstein.task": {
+    "explorer": "Einstein, a clerk at the patent office, reads Lenard's results. He tries a bold idea about light. Follow his argument.",
+    "enthusiast": "Einstein, an examiner at the patent office in Bern, reads Lenard's results next to Planck's law of radiation, and proposes an idea about light that few will accept.",
+    "researcher": "Einstein argues, from the statistics of radiation, that light behaves in some respects as if made of independent energy *quanta*, and applies the idea to Lenard's photoelectric data."
+  },
+  "ch02.step.einstein.argument": {
+    "explorer": "Light comes in *quanta*, and each gives all its energy to one *electron*. The energy grows with *frequency*. So the fastest electrons should lie on one straight line, with the same slope for every metal.",
+    "enthusiast": "Each light *quantum* has an energy proportional to *frequency* and gives all of it to one *electron*, which spends a fixed work to leave the metal. Prediction: the stopping voltage grows in a straight line with frequency, with the same slope for every metal. His estimate, about {estimate} volts for ultraviolet, agrees with Lenard within a factor of ten. Almost nobody believes him.",
+    "researcher": "A light quantum is absorbed whole by one *electron*, which spends a *work function* characteristic of the solid. Hence the stopping potential is linear in *frequency*, with a slope independent of the substance; intensity changes only the number of electrons. His estimate, about {estimate} V, agrees with Lenard within an order of magnitude. There is no experiment yet to test the line."
+  },
+  "ch02.step.ladenburg.place": "Germany, 1907",
+  "ch02.step.ladenburg.task": {
+    "explorer": "Ladenburg lights a metal with five *ultraviolet* colours, close together. His rule: the electrons' speed grows in step with *frequency*. The curve is the best his rule allows; each bar shows how far off a reading can be.",
+    "enthusiast": "Ladenburg tests the light's *frequency* with five *ultraviolet* lines between {from} and {to} *nanometres*. His rule: the speed of the fastest *electrons*, not their energy, is proportional to frequency. The curve is the best of that form; each bar shows the uncertainty of a reading.",
+    "researcher": "Ladenburg measures stopping potentials between {from} and {to} *nanometres* and finds the velocity proportional to *frequency*: the square root of the voltage linear in frequency. The curve is the least-squares fit of that form. Each bar spans two *standard deviations* either side; a point agrees if the curve crosses its bar. Wavelengths, metal and errors are a reconstruction."
+  },
+  "ch02.step.ladenburg.ask": "Will the points stay on the curve, within their bars?",
+  "ch02.step.ladenburg.holds": {
+    "explorer": "Every point sits on Ladenburg's curve. His rule seems to work.",
+    "enthusiast": "The points lie on the curve, within their uncertainty. Ladenburg publishes: the speed of the electrons is proportional to frequency.",
+    "researcher": "All points fall within two *standard deviations* of the fit: over this narrow band the data agree with a velocity proportional to frequency."
+  },
+  "ch02.step.ladenburg.fails": "The points leave Ladenburg's curve.",
+  "ch02.step.ioffe.place": "The same points, 1907",
+  "ch02.step.ioffe.task": {
+    "explorer": "Ioffe takes Ladenburg's points and draws Einstein's straight line over them instead.",
+    "enthusiast": "Ioffe takes the same points and lays Einstein's straight line over them, with the slope that Planck's constant gives.",
+    "researcher": "Ioffe refits Ladenburg's data with Einstein's relation: a straight line whose slope is fixed by Planck's constant."
+  },
+  "ch02.step.ioffe.ask": "Will the same points stay on Einstein's line too?",
+  "ch02.step.ioffe.holds": {
+    "explorer": "They fit the straight line too. Two different rules, one set of points: these data cannot choose.",
+    "enthusiast": "The points fit Einstein's line as well as Ladenburg's curve. Over so narrow a band a curve and a straight line look alike: the data cannot decide.",
+    "researcher": "Both forms pass within the errors. Over so short a range of *frequency*, with the *contact potential* not measured, almost any smooth curve can be fitted. Other groups find slopes that differ from metal to metal. The question stays open."
+  },
+  "ch02.step.ioffe.fails": "The points leave Einstein's line.",
+  "ch02.step.bench.place": "Chicago, 1916",
+  "ch02.step.bench.task": {
+    "explorer": "Millikan builds a tube where a knife shaves the metal clean in a *vacuum*. First question: does very strong red light free *electrons* from lithium?",
+    "enthusiast": "Millikan has looked for a decisive test for years. In his tube a knife moved from outside shaves lithium clean in a *vacuum*, and he measures the *contact potential* on the same surface. First red light at full intensity, then a faint violet.",
+    "researcher": "Millikan's \"machine shop in vacuo\": sodium, potassium and lithium on a wheel, shaved in a *vacuum* by a knife moved from outside, with the *contact potential* measured on the same surface. On lithium: a red line at full intensity, a green one, a faint violet."
+  },
+  "ch02.step.bench.go": "To the bench",
+  "ch02.step.millikan.place": "Chicago, 1916",
+  "ch02.step.millikan.task": {
+    "explorer": "Now Millikan uses six lines of his mercury lamp, from blue far into the *ultraviolet*: a wide range. The curve is the best one Ladenburg's rule allows.",
+    "enthusiast": "Millikan widens the test: six mercury lines on lithium, from {from} to {to} *nanometres*, far wider than the earlier band. The curve is the best of Ladenburg's form through these points; the bars are smaller now.",
+    "researcher": "Lines from {from} to {to} *nanometres* on freshly shaved lithium, contact potential measured, with errors well below those of the earlier years. The curve is the best fit of Ladenburg's form; each bar spans two *standard deviations* either side."
+  },
+  "ch02.step.millikan.ask": "Will the points stay on the curve, within their bars?",
+  "ch02.step.millikan.holds": "The points stay on Ladenburg's curve.",
+  "ch02.step.millikan.fails": {
+    "explorer": "Over the wide range the points leave the curve: Ladenburg's rule does not hold.",
+    "enthusiast": "Over a wide range the curve bends where the points do not, and several miss it by more than their bars. A speed proportional to frequency is ruled out.",
+    "researcher": "The best fit of Ladenburg's form misses several points by more than two *standard deviations*: over a wide band the velocity law fails."
+  },
+  "ch02.step.line.place": "Chicago, 1916",
+  "ch02.step.line.task": {
+    "explorer": "Millikan lays Einstein's straight line over the same points. Its slope comes only from *Planck's constant*.",
+    "enthusiast": "Millikan lays Einstein's straight line over the same points: its slope is fixed by *Planck's constant*, the same for every metal.",
+    "researcher": "Einstein's relation over the same points: the slope fixed at h/e, the intercept set by the *work function* of lithium."
+  },
+  "ch02.step.line.ask": "Will the points stay on Einstein's line?",
+  "ch02.step.line.holds": {
+    "explorer": "Every point is on the straight line. Millikan confirms the equation, yet calls the idea of light *quanta* untenable.",
+    "enthusiast": "Every point is on the line. From its slope Millikan gets Planck's constant to about {precision} per cent. He writes that the equation is exact, but that the theory of light *quanta* behind it seems \"wholly untenable\".",
+    "researcher": "The line passes through every point; its slope gives Planck's constant to about {precision} per cent. Millikan: the equation predicts exactly every result, while the semi-corpuscular theory is \"wholly untenable\", since it cannot explain interference."
+  },
+  "ch02.step.line.fails": "The points leave Einstein's line.",
+  "ch02.step.line.today": {
+    "explorer": "Today light is described by *photons*: each gives its whole energy to one electron, as Einstein said. Einstein's Nobel Prize of 1921 cites this law.",
+    "enthusiast": "In 1923 Compton sees light quanta bounce off electrons, and the *photon* is accepted. In his 1924 Nobel lecture Millikan says the result came contrary to his own expectation. Einstein's Nobel Prize cites this law.",
+    "researcher": "Compton scattering (1923) made the quantum credible; the name *photon* dates from 1926. In 1924 Millikan said his result had come \"contrary to my own expectation\", the first direct proof dating from 1914. The 1921 Nobel Prize to Einstein cites the law of the photoelectric effect."
+  }
 }

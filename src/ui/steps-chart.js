@@ -3,6 +3,7 @@ import { celsius } from '../chapters/ch01.js';
 import { formatNumber } from '../i18n/format.js';
 import { drawCurves } from './details/curve-draw.js';
 import { plateStepChart } from './ch04-step-chart.js';
+import { photoStepChart } from './ch02-step-chart.js';
 import { scatteringStepChart } from './ch03-step-chart.js';
 import { spectrumStepChart } from './ch06-step-chart.js';
 
@@ -43,6 +44,7 @@ function radiationStepChart({ doc, t, chapter, run }) {
 
 const STEP_CHARTS = {
   radiation: radiationStepChart,
+  photoelectric: photoStepChart,
   hydrogen: plateStepChart,
   scattering: scatteringStepChart,
   compton: spectrumStepChart,
