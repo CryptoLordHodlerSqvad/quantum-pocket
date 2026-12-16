@@ -5,7 +5,8 @@ export function actionBand(doc, action) {
   return band;
 }
 
-export function mainActionFor(stage, run, handlers, benchReady = false) {
+export function mainActionFor(stage, run, handlers, benchReady = false, highlighted = null) {
+  if (stage === 'read' && highlighted !== null) return { key: 'action.playAs', depth: highlighted, handler: handlers.toHypotheses };
   if (stage === 'read') return { key: 'action.known', handler: handlers.toHypotheses };
   if (stage === 'bench') {
     return { key: benchReady ? 'action.ready' : 'bench.notReady', handler: handlers.toPredict, disabled: !benchReady };

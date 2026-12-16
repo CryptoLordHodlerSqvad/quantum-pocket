@@ -133,10 +133,10 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   }
 
   function updateMain() {
-    const action = mainActionFor(stage, run.state(), handlers, bench.ready());
+    const action = mainActionFor(stage, run.state(), handlers, bench.ready(), depth() === null ? 'explorer' : null);
     mainAction.hidden = !action;
     if (action) {
-      mainAction.textContent = t(action.key);
+      mainAction.textContent = t(action.key, { params: action.depth ? { depth: t(`depth.${action.depth}`) } : {} });
       mainAction.disabled = Boolean(action.disabled);
       onMain = action.handler;
     }

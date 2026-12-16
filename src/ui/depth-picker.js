@@ -60,7 +60,7 @@ export function createDepthPicker({
     heading.textContent = t('depth.choose');
     const note = element(doc, 'p', null, 'depth-note');
     note.textContent = t('depth.change');
-    group.append(heading, ...DEPTHS.map((depth) => card(depth)), note);
+    group.append(heading, note, ...DEPTHS.map((depth) => card(depth)));
     return group;
   }
 

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, expectTargetsAtLeast, setTextScale, trackConsoleErrors } from './helpers/page-checks.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
+import { screen, expectStage } from './helpers/game.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -103,5 +104,47 @@ test('the first screen is clean in light and dark, with targets and no overflow 
   const box = await page.locator('#home-what').boundingBox();
   expect(box.x + box.width).toBeLessThanOrEqual(320);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expectNoConsoleErrors(errors);
+});
+
+async function openFirstChapter(page) {
+  await page.goto('./?seed=7');
+  await page.waitForFunction(() => Boolean(window.__game));
+  await page.tap('#chapter-entry');
+  await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
+  await expectStage(page, 'read');
+}
+
+test('the read stage names the depth its main button confirms, with the note above the band', async ({ page }, testInfo) => {
+  const lang = langOf(testInfo);
+  const errors = trackConsoleErrors(page);
+  await openFirstChapter(page);
+
+  await expect(page.locator('#chapter-action')).toHaveText(ui(lang)['action.playAs'].replace('{depth}', ui(lang)['depth.explorer']));
+  await expect(page.locator('.depth-note')).toHaveText(ui(lang)['depth.change']);
+  const noteBox = await page.locator('.depth-note').boundingBox();
+  const actionBox = await page.locator('#chapter-action').boundingBox();
+  expect(noteBox.y + noteBox.height).toBeLessThanOrEqual(actionBox.y);
+  const noteBeforeCards = await page.evaluate(() => {
+    const note = document.querySelector('.depth-note');
+    const card = document.querySelector('.depth-card');
+    return Boolean(note.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  expect(noteBeforeCards).toBe(true);
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme });
+    await expectNoAxeViolations(page);
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+  expectNoConsoleErrors(errors);
+});
+
+test('tapping a depth card turns the main button into "What was known"', async ({ page }, testInfo) => {
+  const lang = langOf(testInfo);
+  const errors = trackConsoleErrors(page);
+  await openFirstChapter(page);
+
+  await page.tap('[data-depth="enthusiast"]');
+  await expect(page.locator('#chapter-action')).toHaveText(ui(lang)['action.known']);
   expectNoConsoleErrors(errors);
 });
