@@ -207,7 +207,8 @@ hold a merge: they become issues. A playable chapter now beats a polished one la
   `gh run rerun <run> --failed`; the others keep their result.
 - A job `cancelled` by `timeout-minutes` with no failed test is the runner, not the change: `gh run rerun <run>
   --failed`, and on `dev` the deploy follows. Every e2e job of a green run stays under 70 % of its 25 minutes; the
-  install steps stop at 5 minutes each (#472). Shard 1 of each project holds the slowest tests: when its test step
+  browser download stops at 5 minutes (#472). `install-deps` gets three attempts of 210 s, retried only on a
+  timeout: a slow Ubuntu mirror stalled 2 % of them, and the packages already fetched stay for the next attempt (#538). Shard 1 of each project holds the slowest tests: when its test step
   passes 16 minutes, rebalance the specs before raising the limit again.
 - GitHub allows 5000 API requests an hour per account, shared by every shell and agent, plus a burst limit. Poll CI
   at most once a minute (`gh run watch <run> --interval 60`), never with the default interval in several shells.
