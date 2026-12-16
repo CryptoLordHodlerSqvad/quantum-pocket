@@ -2,7 +2,7 @@
   "ch11.title": "Orsay, 1986: one quantum at a time",
   "ch11.intro": {
     "explorer": "In 1909 Taylor photographs the shadow of a needle in very feeble light: the *fringes* stay. But feeble light does not prove that one *photon* arrives at a time. In 1986, in Orsay, someone really manages it.",
-    "enthusiast": "In 1909 J. J. Thomson thinks that in very feeble light the *fringes* would change. The young Taylor tries: light from a dimmed flame, exposures of months, fringes as sharp as ever. But the light of a flame, however dim, behaves like a classical wave in its counts. In 1986 Grangier, Roger and Aspect build a source that really gives a single *photon*.",
+    "enthusiast": "In 1909 J. J. Thomson thinks that in very feeble light the *fringes* would change. The young Taylor tries: light from a dimmed flame, exposures of up to three months, fringes as sharp as ever. But the light of a flame, however dim, behaves like a classical wave in its counts. In 1986 Grangier, Roger and Aspect build a source that really gives a single *photon*.",
     "researcher": "In 1909 Taylor, communicated by J. J. Thomson, photographs the diffraction of a needle with light dimmed by smoked glass: Thomson thought energy travelled in indivisible units and that at very low intensity diffraction would change. It does not. For decades this and other experiments are read as single-photon interference, but dimmed thermal light has the same statistics as a classical wave. In 1986 Grangier, Roger and Aspect, at the Institut d'Optique in Orsay, use an *atomic cascade*: the first *photon* announces the second, and counts are taken only in that window. Then they send those photons into an *interferometer*."
   },
   "ch11.problem": "A single *quantum*, sent alone, does it still interfere?",
@@ -72,7 +72,7 @@
   "ch11.anecdote.fiveTimes": {
     "explorer": "A classical wave would have fired both detectors together at least {expected} times. They fired together {found} times.",
     "enthusiast": "Behind the *beam splitter*, a classical wave split in two would have given at least {expected} coincident clicks in a few hours of measurement. Grangier, Roger and Aspect count {found}: five times fewer than the classical minimum.",
-    "researcher": "With their counts, classical theory required at least {expected} *coincidences* between the two sides of the splitter over the whole run. They find {found}. The ratio α comes out well below one, violating the classical limit by more than thirteen *standard deviations*. The *photon* does not split at the *beam splitter*."
+    "researcher": "With their counts, classical theory required at least {expected} *coincidences* between the two sides of the splitter over the whole run. They find {found}. The ratio α comes out well below one, violating the classical limit by more than thirteen *standard deviations*. A single *photon* is never detected on both sides of the *beam splitter* at once."
   },
   "ch11.anecdote.farApart": {
     "explorer": "In Tonomura's experiment, one electron and the next are on average {km} kilometres apart. Each electron arrives alone.",
@@ -126,8 +126,8 @@
   },
   "ch11.history.eraser": {
     "explorer": "You can put a filter after the *interferometer* and find the oscillations again in part of the photons. The total, though, stays as it was.",
-    "enthusiast": "The quantum eraser: a *polarizer* after the *interferometer* splits the *photons* into two groups, and in each group the oscillations come back full, shifted against each other. Added up, the two groups give back the same total as before. The past is not erased: subsets are selected.",
-    "researcher": "Schwindt, Kwiat and Englert, 1999: an analyser at forty-five degrees after the *interferometer* separates *fringes* and anti-fringes, shifted by half a period, into two subsets. The total counts do not change. They write that the essential feature of quantum erasure is not destroying the path information, but sorting the *photons* into sub-ensembles: the oscillations come back even when there was no information to erase."
+    "enthusiast": "The quantum eraser: a *polarizer* after the *interferometer* splits the *photons* into two groups and, when the path is fully marked, in each group the oscillations come back full, shifted against each other. Added up, the two groups give back the same total as before. The past is not erased: subsets are selected.",
+    "researcher": "Schwindt, Kwiat and Englert, 1999: with the two arms marked at ninety degrees, an analyser at forty-five degrees after the *interferometer* separates *fringes* and anti-fringes, shifted by half a period, into two subsets. The total counts do not change. They write that the essential feature of quantum erasure is not destroying the path information, but sorting the *photons* into sub-ensembles."
   },
   "ch11.history.snapshot": {
     "explorer": "In 2011, at a conference, {people} specialists answer a questionnaire on the foundations of the theory, measurement included. The answers do not agree.",
@@ -172,7 +172,7 @@
   "ch11.explore.explain": {
     "explorer": "Turn the plate with the slider. The more you turn it, the more the path is written in the photon and the lower the oscillations. Nobody looks at the photon.",
     "enthusiast": "The slider turns the polarization in one arm only. The path does not change: only how distinguishable the two paths are. The visibility falls continuously, the distinguishability grows, and the sum of their squares stays one. The which-path information is written in the *photon* itself.",
-    "researcher": "The slider is the angle φ between the polarizations of the two arms: visibility |cos φ|, distinguishability |sin φ|, Englert's equality for a pure marker. In the lab a half-wave plate turns the polarization by twice its own angle. With a *polarizer* at forty-five degrees after the *interferometer* the total does not change; full oscillations return only in the subsets selected afterwards."
+    "researcher": "The slider is the angle φ between the polarizations of the two arms: visibility |cos φ|, distinguishability |sin φ|, Englert's equality for a pure marker. In the lab a half-wave plate turns the polarization by twice its own angle. With the arms marked at ninety degrees and a *polarizer* at forty-five degrees after the *interferometer*, the total does not change; full oscillations return only in the two subsets selected afterwards."
   },
   "ch11.challenge.half": "Find the angle that halves the visibility.",
   "ch11.challenge.threeInFour": "Guess the path three times in four and watch the fringes.",
@@ -200,7 +200,7 @@
   },
   "ch11.gap.woottersZurek": {
     "explorer": "The visibility came out at {v} ± {error}, far from {ideal}.",
-    "enthusiast": "From the counts the visibility is {v} ± {error}: {sigmas} error bars from Wootters and Zurek's value {ideal}.",
+    "enthusiast": "From the counts the visibility is {v} ± {error}: {sigmas} error bars from the predicted value {ideal}.",
     "researcher": "Least-squares visibility {v} ± {error}, {sigmas} standard errors from |cos φ| = {ideal}."
   },
   "ch11.hint.woottersZurek": {

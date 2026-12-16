@@ -17,7 +17,7 @@
   "ch07.instrument.polycrystal": "Block of ordinary nickel",
   "ch07.instrument.screen": "Fluorescent screen",
   "ch07.hint.polycrystal": {
-    "explorer": "Ordinary nickel is made of countless tiny crystals, each turned its own way. Electrons come out in every direction, with no peaks. You need one big crystal.",
+    "explorer": "Ordinary nickel is made of countless tiny crystals, each turned its own way. Electrons come out in every direction, with one smooth hump and no sharp peaks. You need one big crystal.",
     "enthusiast": "With ordinary nickel, made of very many small crystals in random orientations, Davisson and Germer saw a smooth curve with a single maximum. The peaks appeared only when the target became a few large crystals: you need an ordered lattice of atoms.",
     "researcher": "Before the accident the target was polycrystalline nickel: the scattered current against angle was a smooth curve with a single maximum, as the first figure of their paper shows. After annealing the block had become about ten large crystals, and sharp beams appeared. A beam needs a regular lattice of some extent: many small crystals in random orientations add up their patterns and blur them into a smooth curve."
   },
@@ -67,7 +67,7 @@
   "ch07.anecdote.firstBump": {
     "explorer": "The first peak appears at {found} *volts*. The calculation said {calculated}: it did not match. In the notebook Germer writes anyway: first appearance of electron beam.",
     "enthusiast": "January 1927: the notebook records an attempt to show the «quantum bump» at an intermediate angle. It appears at {found} *volts*, against {calculated} calculated. Below, Germer notes: first appearance of *electron* beam. The famous peak comes later.",
-    "researcher": "The notebook, January 1927, in Calbick's hand: an attempt to show the «quantum bump» at an intermediate angle; the bump develops at {found} *volts*, against a calculated value of {calculated}. Below, Germer: first appearance of *electron* beam. The first test missed the voltage by almost a fifth, and yet it was the beam they were looking for."
+    "researcher": "The notebook, January 1927, in Calbick's hand: an attempt to show the «quantum bump» at an intermediate angle; the bump develops at {found} *volts*, against a calculated value of {calculated}. Below, Germer: first appearance of *electron* beam. The first test missed the calculated voltage by about a sixth, and yet it was the beam they were looking for."
   },
   "ch07.anecdote.fearful": {
     "explorer": "Davisson is afraid of being beaten: he knows of {others} other groups trying the same experiment.",
