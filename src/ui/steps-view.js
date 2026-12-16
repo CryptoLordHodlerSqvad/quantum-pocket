@@ -9,16 +9,17 @@ function textNode(doc, tag, id, value, className = null) {
 }
 
 /** Returns the step sequence of one chapter: its state, its screen and its snapshot. */
-export function createSteps({ doc, t, chapter, seed, depth, tried, onTest, onStep, onDone, refresh }) {
+export function createSteps({ doc, t, chapter, seed, depth, onTest, onStep, onDone, refresh }) {
   const steps = chapter.steps;
   let index = 0;
-  const s = { phase: 'ask', bet: null, chosen: {}, used: [], result: null };
+  const s = { phase: 'ask', bet: null, chosen: {}, used: [], result: null, assembled: false };
 
   function fresh() {
     s.phase = 'ask';
     s.bet = null;
     s.used = [];
     s.result = null;
+    s.assembled = false;
   }
 
   function advance() {
@@ -33,7 +34,6 @@ export function createSteps({ doc, t, chapter, seed, depth, tried, onTest, onSte
   }
 
   function view() {
-    if (steps[index].act === 'bench' && tried.includes(steps[index].law)) advance();
     const step = steps[index];
     const params = step.params ?? {};
     const d = depth() ?? DEPTHS[0];
@@ -72,7 +72,11 @@ export function createSteps({ doc, t, chapter, seed, depth, tried, onTest, onSte
 
   function state() {
     const step = steps[index];
-    return { index, id: step.id, act: step.act, phase: s.phase };
+    return { index, id: step.id, act: step.act, phase: s.phase, assembled: s.assembled };
+  }
+
+  function benchReady() {
+    s.assembled = true;
   }
 
   function snapshot() {
@@ -80,7 +84,7 @@ export function createSteps({ doc, t, chapter, seed, depth, tried, onTest, onSte
   }
 
   function restore(saved) {
-    index = saved.step ?? 0;
+    index = Math.min(Math.max(Number.isInteger(saved.step) ? saved.step : 0, 0), steps.length - 1);
     s.chosen = { ...(saved.chosen ?? {}) };
     fresh();
   }
@@ -89,5 +93,5 @@ export function createSteps({ doc, t, chapter, seed, depth, tried, onTest, onSte
     restore({});
   }
 
-  return { view, state, snapshot, restore, reset };
+  return { view, state, snapshot, restore, reset, benchReady };
 }
