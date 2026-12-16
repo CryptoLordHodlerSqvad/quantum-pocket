@@ -28,6 +28,7 @@ const STEP_CHAPTERS = {
     debate: { at: 'history' },
     coincidences: { at: 'history' },
   },
+  ch08: { footnote: { at: 'verdict', hypothesis: 'dots' }, 'four-days': { at: 'history' } },
 };
 
 const readChapter = (id) =>
