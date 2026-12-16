@@ -127,7 +127,7 @@ function headCell(doc, t, group, index, onBundle) {
 
 function headRow(doc, t, groups, onBundle) {
   const tr = el(doc, 'tr');
-  tr.append(el(doc, 'td'), ...groups.map((group, i) => headCell(doc, t, group, i, onBundle)));
+  tr.append(el(doc, 'td', 'circuit-step'), ...groups.map((group, i) => headCell(doc, t, group, i, onBundle)));
   const thead = el(doc, 'thead');
   thead.append(tr);
   return thead;
@@ -144,7 +144,7 @@ function bodyCell(doc, t, state, row, group, index, handlers) {
 
 function bodyRow(doc, t, state, groups, row, handlers) {
   const tr = el(doc, 'tr');
-  const step = el(doc, 'th');
+  const step = el(doc, 'th', 'circuit-step');
   step.setAttribute('scope', 'row');
   step.setAttribute('aria-label', t('circuit.step', { params: { step: row + 1 } }));
   step.textContent = String(row + 1);

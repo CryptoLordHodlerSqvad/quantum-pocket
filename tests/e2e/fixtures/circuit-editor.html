@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>circuit editor fixture</title>
+<link rel="stylesheet" href="../../../css/base.css">
+<link rel="stylesheet" href="../../../css/theme.css">
+<link rel="stylesheet" href="../../../css/bench.css">
+<link rel="stylesheet" href="../../../css/circuit-editor.css">
+<script type="importmap">
+{"imports":{"three":"../../../vendor/three-0.187.0/three.module.js"}}
+</script>
+</head>
+<body>
+<main id="circuit-root"></main>
+<script type="module">
+import { loadDictionaries } from '../../../src/i18n/load.js';
+import { createTranslator } from '../../../src/i18n/t.js';
+import { createMotion } from '../../../src/ui/motion.js';
+import { startSound } from '../../../src/audio/sound.js';
+import { createCircuitEditor } from '../../../src/ui/circuit-editor.js';
+import { serializeCircuit } from '../../../src/game/circuit-serial.js';
+
+const query = new URLSearchParams(location.search);
+const qubits = Number(query.get('qubits') ?? 3);
+const pieces = (query.get('pieces') ?? 'H,X,CNOT,grover').split(',');
+const depth = query.get('depth') ?? 'explorer';
+const lang = query.get('lang') ?? 'en';
+const param = Number(query.get('grover') ?? 1);
+
+document.documentElement.lang = lang;
+const dictionaries = await loadDictionaries();
+const translate = createTranslator({ dictionaries, lang });
+const t = (key, options) => translate(key, { depth, ...options });
+createMotion({ doc: document, win: window, forced: null });
+const sound = startSound(window, document, true);
+
+window.__circuit = createCircuitEditor({
+  doc: document,
+  root: document.getElementById('circuit-root'),
+  t,
+  lang,
+  depth,
+  qubits,
+  pieces,
+  params: { grover: param },
+  storage: window.localStorage,
+  storageKey: 'qp.circuit.dev',
+  sound,
+  onRun: (circuit) => {
+    window.__circuitRun = serializeCircuit(circuit);
+  },
+});
+</script>
+</body>
+</html>
