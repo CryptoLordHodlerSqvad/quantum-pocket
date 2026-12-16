@@ -21,6 +21,7 @@ const STEP_CHAPTERS = {
     'fifth-line': { at: 'verdict', hypothesis: 'bohr' },
   },
   ch05: {},
+  ch07: { accident: { at: 'read' }, oxford: { at: 'history' }, 'first-bump': { at: 'history' } },
 };
 
 const readChapter = (id) =>
