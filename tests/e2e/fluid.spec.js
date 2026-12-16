@@ -1,19 +1,11 @@
 import { test, expect } from './helpers/cards-test.js';
 import { expectFluid } from './helpers/fluid.js';
-import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
+import { expectNoErrorsBesideOneDeferral, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen, expectStage, waitForGame } from './helpers/game.js';
 import { advance } from './helpers/explore.js';
 import { advanceToVerdict, openExplore, openNature, seedSnapshot } from './helpers/plate.js';
 
 test.use({ viewport: { width: 390, height: 700 }, hasTouch: true });
-
-// WebKit reports this when the test resizes faster than a frame: #453
-const RESIZE_OBSERVER_DEFERRAL = 'ResizeObserver loop completed with undelivered notifications.';
-
-const expectNoErrorsBesideOneDeferral = (errors) => {
-  expect(errors.filter((text) => text === RESIZE_OBSERVER_DEFERRAL).length).toBeLessThanOrEqual(1);
-  expectNoConsoleErrors(errors.filter((text) => text !== RESIZE_OBSERVER_DEFERRAL));
-};
 
 const box = (page, selector) =>
   page.locator(selector).evaluate((element) => element.getBoundingClientRect().toJSON());
