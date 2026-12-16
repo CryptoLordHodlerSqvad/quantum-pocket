@@ -59,11 +59,10 @@ and merge rules, and the traps already met. Read it before the first issue.
 
 - The plan is in the milestones (one per version, v0.1 to v1.0, then v1.1) and their issues:
   `gh issue list --milestone <version>`, oldest open milestone first.
-- Chapter 1 is playable end to end. The data and texts of chapters 2 to 11 are on `dev`, with most of their
-  engines; the classical engines still missing are in #298. The registry `data/chapters/index.json` lists only
-  the playable chapters and the next one as `coming`.
-- Next: the playable bench and explore of chapter 2 (#42), then the benches of chapters 3 to 11 (#43, #44, #48,
-  #49, #50, #53, #54, #57, #58), each built on the per-chapter modules #42 introduces.
+- All eleven chapters are playable and released as v0.10.0 on `main`.
+- v1.0 waits for the phone run on all chapters (#61) and the owner's decision to release (#63).
+- v1.1 (chapters 12 to 17, quantum computers) has its first engines on `dev` (#84, #85, #88); next are its golden
+  values (#83), #86, #87, #89, #90 and the chapter issues.
 - Polish issues (`fix`, `ux`, low findings) wait behind playable chapters.
 
 ## Where things are decided
