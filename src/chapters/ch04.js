@@ -1,4 +1,4 @@
-import { HYDROGEN, linesInRange, vacuumWavelengthNm } from '../engine/hydrogen.js';
+import { HYDROGEN, linesInRange, reducedMassRatio, vacuumWavelengthNm } from '../engine/hydrogen.js';
 import { uniform } from '../engine/rng.js';
 
 export const PLATE_TOP = 1.2;
@@ -8,9 +8,28 @@ export const SLOW_MS = 300;
 export const FAST_MS = 100;
 export const VERDICT_MS = 700;
 
-export function plateLines(chapter) {
+export function atomOf(experiment) {
+  return {
+    Z: experiment.Z ?? 1,
+    mu:
+      experiment.nucleusMass === undefined ? HYDROGEN.mu : reducedMassRatio(experiment.nucleusMass),
+  };
+}
+
+function linesOn(chapter, atom) {
   const { series, plate } = chapter.experiment;
-  return Object.freeze(linesInRange(series, plate.min, plate.max, HYDROGEN));
+  return Object.freeze(linesInRange(series, plate.min, plate.max, atom));
+}
+
+export function plateLines(chapter) {
+  return linesOn(chapter, atomOf(chapter.experiment));
+}
+
+export function lawLines(chapter, formula) {
+  if (formula === 'bohr') return plateLines(chapter);
+  if (formula === 'balmer') return linesOn(chapter, HYDROGEN);
+  if (formula === 'rigid') return linesOn(chapter, { Z: atomOf(chapter.experiment).Z, mu: 1 });
+  return null;
 }
 
 export function axisLines(chapter) {
@@ -47,7 +66,8 @@ export function answer(chapter, measured) {
 
 export function curve(chapter, formula) {
   const { min, max } = chapter.experiment.plate;
-  if (formula === 'bohr') return [{ x: min, y: 0 }, ...spikes(plateLines(chapter)), { x: max, y: 0 }];
+  const lines = lawLines(chapter, formula);
+  if (lines !== null) return [{ x: min, y: 0 }, ...spikes(lines), { x: max, y: 0 }];
   if (formula === 'larmor') return [{ x: min, y: 1 }, { x: max, y: 1 }];
   return [];
 }
@@ -57,9 +77,10 @@ function onLine(x, lines) {
 }
 
 export function judge(chapter, measured, formula) {
-  const lines = plateLines(chapter);
+  const law = lawLines(chapter, formula);
+  const lines = law ?? plateLines(chapter);
   const between = measured.filter((point) => !onLine(point.x, lines)).length;
-  const holds = formula === 'bohr' ? between === 0 : between > 0;
+  const holds = law === null ? between > 0 : between === 0;
   return {
     holds,
     worst: {
