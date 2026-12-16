@@ -1,7 +1,9 @@
-const VIEWS = [
-  { view: 'schematic', id: 'bench-switch-schematic', text: (t) => t('bench.viewSchematic') },
-  { view: '3d', id: 'bench-switch-3d', text: (t) => t('bench.view3d', { params: { dims: 3 } }) },
-];
+import { BENCH_VIEWS } from '../state/settings.js';
+
+const VIEW_TEXT = {
+  schematic: (t) => t('bench.viewSchematic'),
+  '3d': (t) => t('bench.view3d', { params: { dims: 3 } }),
+};
 
 /** The view a bench opens on: the only one that exists, else the last choice, else the schematic. */
 export function initialView({ hasSchematic, has3d, chosen }) {
@@ -17,13 +19,13 @@ export function createViewSwitch({ doc, t, current, onChoose }) {
   element.className = 'bench-switch';
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', t('bench.viewSwitch'));
-  const buttons = VIEWS.map(({ view, id, text }) => {
+  const buttons = BENCH_VIEWS.map((view) => {
     const button = doc.createElement('button');
-    button.id = id;
+    button.id = `bench-switch-${view}`;
     button.type = 'button';
     button.className = 'bench-switch-btn';
     button.dataset.view = view;
-    button.textContent = text(t);
+    button.textContent = VIEW_TEXT[view](t);
     button.addEventListener('click', () => onChoose(button.dataset.view));
     return button;
   });
@@ -31,7 +33,7 @@ export function createViewSwitch({ doc, t, current, onChoose }) {
 
   function update(view) {
     buttons.forEach((button, index) => {
-      button.setAttribute('aria-pressed', String(VIEWS[index].view === view));
+      button.setAttribute('aria-pressed', String(BENCH_VIEWS[index] === view));
     });
   }
 

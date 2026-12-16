@@ -2,7 +2,7 @@
 .bench-schematic { display: flex; flex-direction: column; gap: 4px; }
 .schematic-svg { display: block; width: 100%; height: auto; max-height: 320px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); touch-action: manipulation; }
 .schematic-part { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; }
-.schematic-band { fill: color-mix(in srgb, var(--text) 30%, transparent); stroke: var(--text); stroke-width: 0.75; stroke-dasharray: 3 2; }
+.schematic-band { fill: var(--band); stroke: var(--text); stroke-width: 0.75; stroke-dasharray: 3 2; }
 .schematic-ghost { fill: none; stroke: var(--mark); stroke-width: 2; stroke-linejoin: round; }
 .schematic-slot { fill: transparent; pointer-events: all; cursor: pointer; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .schematic-slot.lit { stroke: var(--mark); stroke-width: 3; stroke-dasharray: none; }
