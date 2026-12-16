@@ -42,14 +42,16 @@ export function resultBlock({ doc, t, chapter, step, depth, holds, bet, stamped,
   if (bet !== null) {
     parts.push(textNode(doc, 'p', 'step-bet-line', t(`${prefix}.bet.${betOutcome(bet, holds)}`)));
   }
-  parts.push(
-    textNode(
-      doc,
-      'p',
-      'step-conclusion',
-      t(`${prefix}.${step.id}.${holds ? 'holds' : 'fails'}`, { depth, params: step.params ?? {} }),
-    ),
-  );
+  if (holds !== null) {
+    parts.push(
+      textNode(
+        doc,
+        'p',
+        'step-conclusion',
+        t(`${prefix}.${step.id}.${holds ? 'holds' : 'fails'}`, { depth, params: step.params ?? {} }),
+      ),
+    );
+  }
   if (step.today) parts.push(...todayParts(doc, t, chapter, step, depth));
   if (last) parts.push(...reasonParts(doc, t, chapter, depth));
   const next = last

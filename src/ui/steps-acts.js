@@ -145,7 +145,25 @@ function overlayNodes(act) {
   return nodes;
 }
 
-const ACTS = { bet: betNodes, choose: chooseNodes, bench: benchNodes, overlay: overlayNodes };
+function argumentNode(act) {
+  const { doc, t, chapter, step, depth } = act;
+  return textElement(doc, 'p', 'step-argument', t(`${chapter.id}.step.${step.id}.argument`, {
+    depth,
+    params: step.params ?? {},
+  }));
+}
+
+function sceneNodes(act) {
+  return [argumentNode(act), resultNode(act, { holds: null, bet: null, stamped: false, delay: 0 })];
+}
+
+const ACTS = {
+  bet: betNodes,
+  choose: chooseNodes,
+  bench: benchNodes,
+  overlay: overlayNodes,
+  scene: sceneNodes,
+};
 
 /** Returns the nodes of the act part of one step screen, dispatching on `step.act`. */
 export function actNodes(act) {

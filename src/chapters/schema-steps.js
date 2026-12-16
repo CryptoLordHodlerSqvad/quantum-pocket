@@ -8,7 +8,7 @@ import {
   isText,
 } from './schema-base.js';
 
-export const STEP_ACTS = Object.freeze(['bet', 'choose', 'bench', 'overlay']);
+export const STEP_ACTS = Object.freeze(['bet', 'choose', 'bench', 'overlay', 'scene']);
 
 const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isPositive = (value) => Number.isFinite(value) && value > 0;
@@ -25,6 +25,9 @@ const isVary = (value) =>
 const idsOf = (steps) => (Array.isArray(steps) ? steps.map((step) => at(step).id) : []);
 
 function checkLaw(path, node, hypothesisIds) {
+  if (node.act === 'scene') {
+    return node.law === undefined ? [] : [`${path}.law: a scene has no law`];
+  }
   const isValid = node.act === 'bench' ? (value) => hypothesisIds.includes(value) : isText;
   return check(`${path}.law`, node.law, isValid);
 }
