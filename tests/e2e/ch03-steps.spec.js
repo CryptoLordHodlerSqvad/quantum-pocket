@@ -26,7 +26,8 @@ async function readTextsForPage(page) {
 
 function explorerText(texts, key) {
   const value = texts[key];
-  return typeof value === 'string' ? value : value.explorer;
+  const text = typeof value === 'string' ? value : value.explorer;
+  return text.replaceAll('*', '');
 }
 
 async function stepId(page) {
