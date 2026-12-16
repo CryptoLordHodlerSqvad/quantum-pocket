@@ -29,14 +29,18 @@ function testButtonTop(page) {
   });
 }
 
-test('at explorer the source waits behind a summary below the test button', async ({ page }) => {
+test('at explorer the source waits behind a summary below the test button', async ({ page, browser }, testInfo) => {
   const errors = trackConsoleErrors(page);
   await openHypotheses(page, 'researcher');
   const sourceTop = await testButtonTop(page);
   await expect(page.locator(`${CARD} .chapter-source`)).toBeVisible();
   await expect(page.locator(`${CARD} .chapter-card-source`)).toHaveCount(0);
 
-  await openHypotheses(page, 'explorer');
+  const context = await browser.newContext(testInfo.project.use);
+  const explorer = await context.newPage();
+  const explorerErrors = trackConsoleErrors(explorer);
+  await openHypotheses(explorer, 'explorer');
+  page = explorer;
   const lang = await page.evaluate(() => document.documentElement.lang);
   const ui = readJson(`../../i18n/ui.${lang}.json`);
   await expect(page.locator('.chapter-card .chapter-source').first()).toBeHidden();
@@ -51,7 +55,9 @@ test('at explorer the source waits behind a summary below the test button', asyn
     ui['chapter.source'].replace('{source}', ch01.hypotheses[0].source),
   );
   await expectNoAxeViolations(page);
+  expectNoConsoleErrors(explorerErrors);
   expectNoConsoleErrors(errors);
+  await context.close();
 });
 
 test('at enthusiast the source stays visible on the card', async ({ page }) => {

@@ -25,8 +25,8 @@ async function themeColor(page) {
 
 async function expectMatchesBackground(page) {
   const expected = await page.evaluate(() => {
-    const chapter = document.querySelector('#chapter');
-    const owner = chapter && !chapter.hidden ? chapter : document.documentElement;
+    const top = document.elementFromPoint(innerWidth / 2, 1);
+    const owner = top?.closest('[data-style]') ?? document.documentElement;
     return getComputedStyle(owner).getPropertyValue('--bg').trim();
   });
   await expect.poll(() => themeColor(page)).toBe(expected);
