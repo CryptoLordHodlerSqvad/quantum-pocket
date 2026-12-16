@@ -19,7 +19,7 @@ test('Back walks through the chapter stages before leaving it', async ({ page })
 
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
 
@@ -40,7 +40,7 @@ test('Forward into the chapter reopens it at the entry stage', async ({ page }) 
   await page.goto('./?seed=7');
   await openChapter(page);
   await page.tap('#chapter-action');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
 
@@ -80,7 +80,7 @@ test('Back during the measurement stops the run; a resumed chapter keeps its sta
   await page.goto('./?seed=7');
   await openChapter(page);
   await page.tap('#chapter-action');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
   await page.tap('.chapter-choice[data-choice="flat"]');

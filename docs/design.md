@@ -27,17 +27,39 @@ button offers the next stage.
   you heat it more?": not the "ultraviolet catastrophe", a name from 1911).
 - Fixed at the bottom: **Resume** with the precise point ("Rutherford, the bench"). All chapters can be opened; the
   recommended next one is highlighted.
+- The card to play and the **Resume** button always name the same chapter, read from every chapter's save (#426):
+  the last one played while it is not finished (in progress or played again); otherwise the first chapter in
+  order that is not finished; when every chapter is finished, the last one played. A finished chapter is never the
+  one to play while another is unfinished.
 - Order per depth (owner, 13/12/2026, #364): the explorer is led through the chronological order step by step,
-  with the next chapter recommended; enthusiast and researcher find all chapters open, in any order. Still open:
-  whether the explorer's later chapters are only advised or locked, and what the bottom button becomes when there
-  is no single next chapter. A player who jumps ahead reads one line on the intro: "here we take X as known, from
-  chapter N".
+  with the next chapter recommended; enthusiast and researcher find all chapters open, in any order. A player who
+  jumps ahead reads one line on the intro: "here we take X as known, from chapter N".
+- Advised, not locked (#387; the lead's decision of 15/12/2026 under the owner's instruction to proceed
+  autonomously, reversible by the owner): for the explorer the card to play is highlighted and one line under the
+  title explains the order; every card still opens, because a lock only frustrates a curious player and the
+  intro line above covers what a jump leaves out. Enthusiast and researcher see no highlighted card and no order
+  line; every card opens. The bottom button follows the rule above at every depth: **Resume** on the chapter in
+  progress, otherwise **Start** on the first unfinished chapter in order, otherwise **Explore** on the last one
+  played, with **Your journey** at the top of the home (#393). A change of depth repaints the home the next time
+  it shows; the save is never touched.
+- First screens (#402; the lead's decisions of 16/12/2026 under the owner's instruction to proceed autonomously,
+  reversible by the owner): the home keeps the order of the story (the data order, on which the prerequisites of
+  #388 rely), not the calendar, and says so in one line at every depth (for the explorer merged into the order
+  line); one line above the chapters, at every depth, says what the player does: choose a hypothesis of the time,
+  set up the experiment, and nature answers. The bottom button of the home sits on a band of page background so
+  it never covers half a card. On the depth choice the note that the depth can be changed comes right under the
+  question, and the main button names the highlighted depth it confirms (**Play as Explorer**). The hypotheses
+  open with the choice before the aid, in the same line ("Pick one to test: start with the most convincing.").
 - Finished chapters: tap to go back to "explore"; they stay finished after visiting explore again. "Play again" at the bottom of "How it went" replays from stage 1 and keeps the chapter finished, the explore challenges and the notebook; while replaying the card reads "Again, stage N of 3" with all three segments full (#251).
 
 **Screen 1. Introduction and problem** (30-45 s, reading and one tap)
 - At the top the image: the lab, the year, the place. Below, at most three sentences (explorer: 40 words in all;
   enthusiast: 70; researcher: 120). At the bottom, large, the problem as a question.
 - Button: **What was known**.
+- Researcher only (#391): a quiet **Skip the story** link above the story goes straight to the hypotheses. The
+  bench is not one tap away because it tests a hypothesis the player chooses. a **The story** link at the top of the hypotheses
+  (researcher only) returns to it; the story's notebook pages are found when the introduction opens, so skipping loses none and marks none
+  as seen. Explorer and enthusiast see no skip.
 - Where it bores: the wall of text. Avoided by the word cap per depth and a single image that works: a detail of
   the scene is tappable and becomes the first anecdote about the person (section 3).
 
@@ -105,7 +127,9 @@ Prediction form chapter by chapter. All **[physics]**.
   hypothesis after a refuted one goes from the bench straight to the measurement with the same ghost, a retest
   of a refuted card never reaches the bench (#397), and a reload keeps the prediction (the snapshot's
   `prediction`; a reload during the measurement resumes on the bench, not on the question). "How it went" shows
-  that first prediction. Changing it after seeing the data would turn the prediction into a reading.
+  that first prediction. On a later test the verdict names it as the prediction made for the first test
+  (`chapter.outcome.earlierAgrees`, `earlierDiffers`, or `earlier` before a number line), never "it went differently"
+  beside a stamp that holds (#481). Changing it after seeing the data would turn the prediction into a reading.
 - **Prediction against measurement** (#398). Beside the stamp, every verdict (holds or not) carries one line,
   `verdict.outcome`, computed at the verdict from the same measured data the judge used, never written in a
   chapter file. No points and no badge: it compares the player with nature, never with the card being tested.
@@ -577,6 +601,49 @@ the Plate style, dark in both themes (#361, #364).
 - Every schematic is checked by the physics reviewer: it is a drawing of a real apparatus. Final goal: every
   chapter in 2D and 3D.
 
+How a bench wears its schematic (#380, chapter 5; the pattern for #381-#383):
+
+- The bench stage is Laboratory (`bench: 'lab'` in `src/ui/screen-style.js`) in every chapter, with or without a
+  schematic. A chapter with no `schematic` in its data keeps 3D only and shows no switch; with no WebGL it shows
+  the schematic only, also without the switch.
+- **Data.** `schematic` in `data/chapters/chNN.json`: `viewBox` `[x, y, w, h]`, `label` and `scale` (i18n keys:
+  the drawing's name for screen readers, the "to scale / not to scale" line), `source`, `grade`, `note` (what was
+  read, page and figure, what is to scale), `slots` (one tap box `{ x, y, width, height }` per slot of the rail),
+  and `instruments`, one entry per instrument id of the drawer, right or wrong: `parts` (each `{ key, callout:
+  [x, y], paths: [d…], band?: [d…] }`, drawn in beam order) and `dimensions` (`{ from, to, y, cm }`, printed with
+  `bench.schematicCm`). `paths` are lines; `band` is a hatched region (a beam: where the particles travel, never
+  a path). Coordinates are drawing units; lengths along the beam to scale when the article gives them.
+- **Texts.** Part names in `i18n/chNN.*.json` under `chNN.schematic.*`, one string for the three depths unless the
+  wording must differ; no number outside a placeholder (the guard), so lengths go in `dimensions`.
+- **Drawing.** White line (`--text`) on the Lab blue; an empty slot is a dashed `--line` box; a slot that takes
+  the instrument in hand has a solid `--mark` box with that instrument drawn in `--mark` inside it. Callout
+  numbers on the drawing, the names in an HTML list under it, so text reflows at 320 px / 200 %. The SVG is one
+  image with a label; keyboard and screen readers assemble through the rail and the drawer, which stay in both
+  views. The drawing never shows the result the chapter asks the player to predict.
+- **Legend and screen readers** (#442, #463; the lead's decisions, reversible by the owner). Under the scale note,
+  at enthusiast and researcher depth only, one short line cites the drawing's `source` from the chapter's data
+  (`bench.schematicSource`); the explorer does not see it. The lengths printed on the drawing are also in the
+  image's accessible description (`bench.schematicLengths`), so a screen reader hears them. A callout number keeps
+  at least 11 drawing units (its radius 9 plus 2) from every slot edge, as from every circle
+  (`tests/unit/schematic-geometry.test.js`).
+- **Chapter 10** (#463, the lead acting as physics reviewer). The source is in the middle and the two sides are on
+  opposite sides of it, each a polarizing cube with its two photomultipliers; the coincidence counter is above,
+  joined to the four tubes by wires. One tap row per instrument (source below, cubes in the middle, tubes above)
+  makes the two beams a V; the scale note says that in the lab they run on one line. No line joins the two sides,
+  no light leaves a cube.
+- **Same bench.** A tap on a slot box calls the same `tapSlot` as the rail and the 3D; the bench state and the saved
+  bench do not depend on the view. While the schematic is shown the canvas is back in `#app` and draws no frame.
+- **Switch.** Two buttons, Schematic and 3D (`aria-pressed`, 44 px), under the view; the choice is
+  `settings.benchView` (`null` until the first choice, read as schematic).
+- **3D colours** (#384). The 3D bench wears the same Laboratory tokens as the schematic, read from `.bench-stage`
+  and applied again when the colour scheme changes, without a reload. Every bench part has a role, never a colour:
+  `body` (`--text`, the light drawing of an instrument), `metal` (`--text-2`, frames, stands, magnets, cases),
+  `detail` (`--shade`, holes, slits, film), `table` (`--grid`, the rail plate); an empty place shows its instrument
+  in `--line`, a place that takes the instrument in hand in `--mark`. The roles and tokens are in
+  `src/render/bench-palette.js`; `tests/unit/bench-roles.test.js` fails on a colour literal in a bench file. The two
+  existing lights stay, white, in `benchLights()`: no new light, no shadow, no glow. An instrument is told apart by
+  its shape and its name on the rail and in the drawer, never by colour. Explore scenes keep their own colours.
+
 ### Choose, place, rotate
 
 - **The bench is a rail with fixed slots**: source, sample or slit, detector, plus a slot for the accessory
@@ -749,6 +816,18 @@ thing for itself. The drive comes from autonomy, competence and relatedness. Ins
   predicted, what happened. Unexpected, informative acknowledgements in one sentence: "You predicted the bounce
   before seeing it: Geiger and Marsden had not". Never announced in advance.
 - **Hypotheses discarded by your own hands**: the stamped card stays in the chapter.
+- **The end of the game** (#393): when the chapter being finished is the last unfinished one, the main button of
+  "How it went" reads **Your journey** instead of going forward, and opens the end screen; once earned, "How it went"
+  keeps its usual action and the home is the way back. It is a Story page: the
+  years from the first chapter to the last, one ink stamp ("Every chapter played", the shared stamp of
+  `src/ui/stamp.js` in the accent ink, without the fall under reduced motion), one recognition sentence, two totals
+  and, chapter by chapter, the year, the title, the prediction and the hypotheses that did not hold, then one
+  closing line on what is still open (the measurement problem, gravity). It shows only what the save holds
+  (`src/state/journey.js`, pure): a prediction among choices counts as matched when its hypothesis is the one that
+  held, a number is shown as it was marked, without a verdict (the measurement is not saved), "I don't know" is
+  said as such; a chapter being played again shows its current play. No score, no ranking, no time. Every chapter
+  finished is the only condition, and "Play again" keeps a chapter finished, so the screen is never lost; the home
+  shows a **Your journey** button under its header from then on. Opening it writes nothing.
 
 ### Reasons to come back
 
@@ -778,8 +857,8 @@ thing for itself. The drive comes from autonomy, competence and relatedness. Ins
   more"; always visible for the researcher. Each chapter adds one formula card to the notebook: the formula as its
   author wrote it, its symbols, the experiment that tested it, the source; the explorer's card says the
   idea in words, without the formula.
-- **For the expert**: quantitative predictions, a way to skip the story, historical data beside the engine's
-  (#364, to be specified in its issue).
+- **For the expert**: quantitative predictions, a way to skip the story (Screen 1, #391), historical data beside
+  the engine's (#364, #392).
 - **What changes besides text**: the form of the prediction (three drawings for the explorer, a mark on an axis
   with units for enthusiast and researcher) and the units of the sliders. The loop stays the same.
 
@@ -822,8 +901,9 @@ listed variants apply.
     type.
 21. **Notebook**: collected pages turn with the thumb, with a fold shadow.
 22. **Resume halfway**: on reopening, one line, "You were at Rutherford's bench", and the bench as it was.
-23. **Everywhere**: a tap on a term marked `*term*` (photon, spin, node) opens a one-line definition at the chosen
-    depth. Was deferred; brought forward for the explorer (#364).
+23. **Everywhere**: a tap on a term marked `*term*` (photon, spin, node) opens its definition, one or two short
+    sentences, in a card right under the paragraph (#66). Brought forward for the explorer (#364); see "Definitions on
+    tap" in section 7.
 24. **First opening**: no tutorial. The first chapter is the tutorial: the drawer has only two instruments, both
     right.
 
@@ -835,6 +915,9 @@ listed variants apply.
 - **Screens**: comfortable from 360 to 430 px wide (Android such as Samsung and Nothing Phone, iPhone), still
   usable at 320 px with text at 200%. No fixed widths, no fixed heights on text, safe areas respected, targets at
   least 44 px (the main button keeps 56 px).
+- **Chapter header** (#463, the lead's decision, reversible by the owner). The bar with the step and the depth
+  button stays on one row at normal text; at 320 px with text at 200 % it may wrap, with the depth button on the
+  next row, so the step is never squeezed into three lines.
 - **Touch response**: something visible within 100 ms; input handling within 50 ms.
 - **Frames**: 60 per second while dragging or while the experiment happens, about 10 ms of code per frame.
   Acceptable to drop to 30 in "explore" with 100 thousand points, never below.
@@ -842,6 +925,36 @@ listed variants apply.
   shadows under instruments, as a blurred disc), textures at most 1024 px, simple materials. Events are **one
   object with instances or points** (one draw call for thousands of events).
 - **Weight**: first interactive screen within 1 s on 4G; each chapter loads its models when opened, at most 1.5 MB.
+
+### Budgets asserted (#60)
+
+Counts from `renderer.info` through `render_game_to_text()`, read after the frame settles, measured at v0.9.0 and
+identical on WebKit (iPhone 13) and Chromium (Pixel 7). The table is a record; the suite asserts the caps below
+in both browsers. Only the bench and three "explore" views draw in 3D; the other stages and the
+"explore" of chapters 3 to 7 and 9 to 11 are DOM and draw nothing.
+
+| Chapter | Bench calls / triangles | Explore calls / triangles | Programs (bench, explore) |
+|---|---|---|---|
+| 1 | 23 / 460 | 5 / 528 | 2, 2 |
+| 2 | 12 / 256 | 3 / 316 | 2, 3 |
+| 3 | 13 / 360 | DOM | 1 |
+| 4 | 12 / 436 | DOM | 2 |
+| 5 | 15 / 300 | DOM | 2 |
+| 6 | 16 / 540 | DOM | 2 |
+| 7 | 17 / 328 | DOM | 1 |
+| 8 | 17 / 1460 | 1 / 0 (points) | 2, 1 |
+| 9 | 19 / 2848 | DOM | 2 |
+| 10 | 20 / 440 | DOM | 2 |
+| 11 | 22 / 604 | DOM | 2 |
+
+- **Triangles**: at most 50 000 per scene, the bench figure above applied to every 3D scene.
+- **Draw calls**: at most 24 per scene, the bench cap in the tests since #29, applied to every 3D scene. Events
+  and clouds are one object each, so their count does not grow with the number of events.
+- **Weight**: the whole gzipped build is at most 1.5 MB (`scripts/weight.mjs`, 1038 kB at v0.9.0); a chapter
+  loads a part of it, so each chapter is under the cap too.
+- **Memory**: leaving a chapter for the home frees every geometry, texture and program (all three at 0 on the
+  home), and reopening it three times gives the same counts each time.
+- **Static scene**: once settled, the frame number does not move.
 
 ### Battery
 
@@ -941,7 +1054,8 @@ Every environment defines, light and dark:
 | `--shade` | colour of the hard offset shadow | decorative |
 
 Only some environments add: `--mark` (Laboratory: the instrument in hand, 3:1 on `--bg`), `--cover`, `--tab`,
-`--margin`, `--tape` (Notebook: cover, inactive tab with `--text` on it, red margin, tape).
+`--margin`, `--tape` (Notebook: cover, inactive tab with `--text` on it, red margin, tape), `--glass`, `--glass-2`
+(Measurement: the chart panel; `--text`, `--text-2`, `--accent` 4.5:1 and `--line` 3:1 on both).
 
 Shared by the four environments (not by today's palette): `--radius: 4px`, `--accent-press: #0a1a3f`,
 `--shadow: 2px 3px 0 var(--shade)` for cards, `--shadow-button: 3px 4px 0 var(--shade)` for the main action.
@@ -952,7 +1066,55 @@ inside `<template id="font-faces">`, appended when the boot indicator leaves (We
 faces are pending at parse time), with `font-display: swap` so their `./vendor/` paths resolve from the page in both the source tree and the build.
 Each face falls back first to a local face sized to its metrics (`size-adjust`, ascent and descent overrides on
 Times New Roman / Liberation Serif and Courier New / Liberation Mono), so text does not jump when the file arrives.
-No face is preloaded until a screen uses it (#373).
+The home and the introduction use them from #373 without a preload: the faces are declared when the boot indicator
+leaves, the metric-matched fallbacks keep the layout still while the files arrive, and the service worker serves
+them from then on.
+
+How a screen wears its environment (#373, the pattern for #374-#377):
+
+- `src/ui/screen-style.js` sets or removes `data-style` on a screen root: the home sets `story` on `#shell-menu`
+  and on the fixed `#main-action` while it is shown; the chapter sets it on `#chapter` per stage (`read`, `hypotheses` and `history` are Story).
+  A stage gets its environment by an entry in that module, not by a class in its view.
+- The root covers the whole viewport, safe areas and the band behind the main button included, so the paper has
+  no seam.
+- Components read only the tokens: cards use `--surface`, `--radius`, `--shadow` and a `--line` border; the main
+  action uses `--shadow-button`. Years and labels use `--font-mono`; a year is an ink stamp (`--accent`, a
+  2 px border in `currentColor`, turned a few degrees), the same rule on the timeline and on the introduction.
+- State is carried by the border style and a label, never by colour alone: on the timeline the card to play (in
+  progress, or the recommended next one, which also breathes once) has a solid `--accent` border and the main shadow, a finished one a solid `--line` border, one not yet played a
+  dashed `--line` border, a coming chapter a dotted note. On the hypotheses screen an untested card has a solid
+  `--line` border, a tested one a dashed border, the "Does not hold" stamp and its label, at full opacity.
+- "Holds" and "Does not hold" are one stamp (`src/ui/stamp.js`); under Story it has the year stamp's shape (2 px
+  `currentColor` border, `--radius`), and with reduced motion it appears without the fall. Sources, on cards and in
+  "How it went", use `--font-mono`.
+- "Nature answers" and the verdict are one measurement (#375, #437): both stages are Plate, so the chart keeps its
+  black ground when the stamp arrives. On the plate the stamp reads `--yes` or `--no` on black and its label says
+  the state; the comparison line, the gap, the hint and the main action read the same tokens. The way back to a
+  refuted card (#397) leaves the verdict for the hypotheses, which are Story. The data marks are identical with the
+  plate on and off, at both stages.
+- Explore is Plate too (#376): the 3D or 2D box sits on `--glass` with a `--line` border, the label over the box
+  and the challenge strip are in the typewriter face, sliders and buttons keep the shared shape and the accent.
+  The 3D scene takes its clear colour from the box, so a static scene still draws no new frame. In chapter 8 the
+  n / l / m controls sit above the cloud, so the cloud stays in view while the level changes (#361).
+
+Definitions on tap (#66):
+
+- A term is marked `*word*` in an i18n text; `i18n/terms.<lang>.json` holds `term.<id>.word` (the marked forms,
+  separated by `|`, as `frequency|frequencies`) and `term.<id>.text` (the definition, at most 40 words, no formula).
+  One definition serves every depth until a depth needs its own text. The guard (`scripts/guards/terms.mjs`) fails on
+  a mark with no definition, a definition never marked, or a mark in an `action.*` or `term.*` key.
+- `src/ui/terms.js` turns the marks into buttons in one place, after the text is in the DOM (a `MutationObserver` on
+  the body), so no screen calls anything; inside a button, a link or an SVG the asterisks are only removed.
+- The term is a `<button class="term">` inside the sentence: the accent colour and a dotted underline, the line height
+  untouched. WCAG 2.5.8 exempts a target inside a sentence. A transparent `::after` widens the touch area to at
+  least 44 px and keeps it inside the line box: 44 px tall would spill onto the lines above and below, and a term
+  on the next line would steal the tap.
+- A tap, Enter or Space opens `src/ui/term-card.js`: one card in the whole page, in the flow right under the
+  paragraph (inside it for a list item), so it never covers the fixed action and reflows at 320 px with text at 200 %.
+  It reads only tokens (`--surface`, `--text`, `--line`, `--radius`, `--shadow`, the mono face for the word), so it
+  wears Story, Laboratory, Plate or Notes. Escape, Close or a press outside closes it and focus returns to the term;
+  Escape inside the notebook closes only the card. Nothing is trapped and the card is not in the history: Back
+  leaves the stage as always and the card goes with it.
 
 | Token | Story light | Story dark | Lab light | Lab dark | Plate (both) | Notes light | Notes dark |
 |---|---|---|---|---|---|---|---|
@@ -979,8 +1141,10 @@ Changed from the owner's mockups, to reach AA (contrast in brackets):
   themes of Story and Notes use #8fb4ea (8.0 and 7.5).
 - The mockups' yes/no greens and reds sit on light paper: on the dark grounds they are lightened (table).
 - Plate border #3a3d44 (1.7:1) is not a token: borders that carry meaning use `--line` #8f8a7e (5.7:1). The
-  Plate digit #f3ead2 folds into `--text`, the counter cell #1a1c20 is `--surface`, the plate glass
-  #050506 / #0d0e11 waits for the Measurement screens (#376).
+  Plate digit #f3ead2 folds into `--text`, the counter cell #1a1c20 is `--surface`. The plate glass passes
+  every pair as a ground (text 16.5 and 15.7, `--text-2` 9.8 and 9.3, `--line` 5.9 and 5.6, accent 6.5 and 6.2):
+  it becomes `--glass` #050506 and `--glass-2` #0d0e11, the panel behind a chart on the plate, a top-to-bottom
+  fill from `--glass-2` to `--glass` (#437).
 - Story muted #5a626d folds into `--text-2` #414a57; the Story margin line waits for #373.
 
 Dark variants: Story is the same squared notebook at night (warm charcoal paper, faint grid, cream ink);

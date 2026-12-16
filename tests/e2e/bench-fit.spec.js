@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { reachBench } from './helpers/game.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 const ui = (lang) => JSON.parse(readFileSync(new URL(`../../i18n/ui.${lang}.json`, import.meta.url), 'utf8'));
 
@@ -33,6 +34,7 @@ for (const height of [640, 740]) {
       const errors = trackConsoleErrors(page);
       await page.goto('./?seed=7');
       await reachBench(page);
+      await chooseBenchView(page, '3d');
 
       const before = await readFit(page);
       expect(before.scrollTop).toBe(0);
@@ -57,6 +59,7 @@ test.describe('short 3D box', () => {
     const errors = trackConsoleErrors(page);
     await page.goto('./?seed=7');
     await reachBench(page);
+    await chooseBenchView(page, '3d');
     await page.tap('.bench-turn-right');
 
     const reset = page.locator('.bench-reset');

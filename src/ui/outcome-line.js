@@ -1,10 +1,17 @@
 import { element } from './view-parts.js';
 import { formatNumber } from '../i18n/format.js';
 
+function choiceKey(outcome) {
+  if (outcome.earlier) {
+    return outcome.agrees ? 'chapter.outcome.earlierAgrees' : 'chapter.outcome.earlierDiffers';
+  }
+  return outcome.agrees ? 'chapter.outcome.agrees' : 'chapter.outcome.differs';
+}
+
 function choiceText(t, chapter, outcome) {
   const choice = chapter.prediction.choices.find((c) => c.hypothesis === outcome.hypothesis);
   if (!choice) return null;
-  const key = outcome.agrees ? 'chapter.outcome.agrees' : 'chapter.outcome.differs';
+  const key = choiceKey(outcome);
   return t(key, { params: { choice: t(choice.key) } });
 }
 
@@ -13,12 +20,13 @@ function numberText(t, chapter, outcome, lang) {
   const fixed = (value) =>
     formatNumber(lang, value, { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const figures = { predicted: fixed(outcome.predicted), measured: fixed(outcome.measured) };
+  const prefix = outcome.earlier ? `${t('chapter.outcome.earlier')} ` : '';
   if (outcome.error === null) {
-    return t(`${chapter.id}.outcome`, { params: { ...outcome.params, ...figures } });
+    return prefix + t(`${chapter.id}.outcome`, { params: { ...outcome.params, ...figures } });
   }
   const params = { ...outcome.params, ...figures, error: fixed(outcome.error) };
   const sentence = outcome.within ? 'chapter.outcome.within' : 'chapter.outcome.outside';
-  return `${t(`${chapter.id}.outcome`, { params })} ${t(sentence)}`;
+  return `${prefix}${t(`${chapter.id}.outcome`, { params })} ${t(sentence)}`;
 }
 
 export function outcomeText(t, chapter, outcome, lang) {

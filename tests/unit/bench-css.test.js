@@ -17,11 +17,12 @@ test('#chapter-stage is a flex column so the bench can sit at the bottom', () =>
   assert.ok(ruleBody(chapterCss, '#chapter-stage').includes('flex-direction: column'));
 });
 
-test('.bench-slot and .bench-tool have a fixed 4.5rem height', () => {
-  assert.ok(ruleBody(benchCss, '.bench-slot').includes('height: 4.5rem'));
-  assert.ok(ruleBody(benchCss, '.bench-tool').includes('height: 4.5rem'));
-  assert.ok(!ruleBody(benchCss, '.bench-slot').includes('min-height'));
-  assert.ok(!ruleBody(benchCss, '.bench-tool').includes('min-height'));
+test('.bench-slot and .bench-tool keep a 4.5rem minimum height', () => {
+  for (const selector of ['.bench-slot', '.bench-tool']) {
+    const body = ruleBody(benchCss, selector);
+    assert.ok(body.includes('min-height: 4.5rem'));
+    assert.ok(!/(^|[^-])height:\s*4\.5rem/.test(body));
+  }
 });
 
 test('reduced motion shows the drawer hint as a dashed outline that leaves the border alone', () => {
@@ -54,8 +55,8 @@ test('the drawer title is visually hidden with the status', () => {
   assert.ok(ruleBody(benchCss, '#bench-status').includes('clip-path'));
 });
 
-test('mounted names are clamped and the hint reserves two lines', () => {
-  assert.ok(ruleBody(benchCss, '.bench-tool.mounted .bench-tool-name').includes('-webkit-line-clamp: 2'));
+test('names are never clamped and the hint reserves two lines', () => {
+  assert.ok(!benchCss.includes('line-clamp'));
   assert.ok(ruleBody(benchCss, '#chapter .bench-hint').includes('min-height: 39px'));
 });
 

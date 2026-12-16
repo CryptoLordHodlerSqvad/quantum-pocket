@@ -21,6 +21,7 @@
     "note": "Bell section II: the «vital assumption» that the result on one side does not depend on the setting on the other; section VI: settings changed during the flight «are crucial»",
     "grade": "documented"
   },
+  "prerequisites": [{ "chapter": "ch05", "key": "ch10.known.ch05" }, { "chapter": "ch08", "key": "ch10.known.ch08" }],
   "instruments": [
     {
       "id": "calcium-cascade",
@@ -217,6 +218,7 @@
   "anecdotes": [
     {
       "id": "newspaper",
+      "person": "Einstein",
       "key": "ch10.anecdote.newspaper",
       "params": {
         "day": 4,
@@ -229,6 +231,7 @@
     },
     {
       "id": "letter",
+      "person": "Einstein",
       "key": "ch10.anecdote.letter",
       "params": {
         "day": 19
@@ -241,6 +244,7 @@
     },
     {
       "id": "hours",
+      "person": "Freedman, Clauser",
       "key": "ch10.anecdote.hours",
       "params": {
         "hours": 200,
@@ -253,6 +257,7 @@
     },
     {
       "id": "nuts",
+      "person": "Freedman, Clauser",
       "key": "ch10.anecdote.nuts",
       "source": "Clauser, Nobel Prize interview, 6 December 2022",
       "at": "verdict",
@@ -262,6 +267,7 @@
     },
     {
       "id": "journal",
+      "person": "Bell",
       "key": "ch10.anecdote.journal",
       "params": {
         "cents": 10,
@@ -275,6 +281,7 @@
     },
     {
       "id": "brandeis",
+      "person": "Bell",
       "key": "ch10.anecdote.brandeis",
       "source": "Bell, Physics 1, 195-200 (1964)",
       "at": "history",
@@ -283,6 +290,7 @@
     },
     {
       "id": "archive",
+      "person": "Freedman, Clauser",
       "key": "ch10.anecdote.archive",
       "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
       "at": "explore",
@@ -291,6 +299,7 @@
     },
     {
       "id": "nobel",
+      "person": "Bell",
       "key": "ch10.anecdote.nobel",
       "params": {
         "years": 58
@@ -435,5 +444,220 @@
       "note": "with E = cos 2(a − b) at a = 0°, a′ = 45°, b = 22.5°, b′ = 67.5°",
       "grade": "documented"
     }
-  ]
+  ],
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch10.schematic.title",
+    "scale": "ch10.schematic.scale",
+    "source": "Aspect, Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
+    "grade": "documented",
+    "note": "read on the APS scan, pp. 91-93, Fig. 2 and its caption p. 92: calcium-40 cascade excited by two single-mode lasers (p. 92); two polarimeters I and II, each a two-channel polarizing cube with two photomultipliers, rotatable around the beam axis, and a fourfold coincidence counter (Fig. 2, p. 92). No length in the pages read: nothing is printed and the layout is our choice. As in the lab, the two sides are on opposite sides of the source; the two beams are drawn as a V, not on one line, so that each instrument keeps one tap row (source below, cubes in the middle, tubes and counter above). No angle on the cubes, no light after them, no line between the two sides: wires go only from the tubes to the counter. Plan approved on #383 (lead acting as physics reviewer, 15/12/2026); V layout #463 (lead acting as physics reviewer, 16/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 148,
+        "width": 352,
+        "height": 70
+      },
+      "sample": {
+        "x": 4,
+        "y": 76,
+        "width": 352,
+        "height": 70
+      },
+      "detector": {
+        "x": 4,
+        "y": 4,
+        "width": 352,
+        "height": 70
+      }
+    },
+    "instruments": {
+      "calcium-cascade": {
+        "parts": [
+          {
+            "key": "ch10.schematic.atoms",
+            "callout": [
+              180,
+              164
+            ],
+            "paths": [
+              "M173 190 A7 7 0 1 0 187 190 A7 7 0 1 0 173 190",
+              "M120 202 H144 V210 H120 Z M216 202 H240 V210 H216 Z",
+              "M144 206 L174 194 M216 206 L186 194"
+            ]
+          },
+          {
+            "key": "ch10.schematic.pairs",
+            "callout": [
+              140,
+              176
+            ],
+            "paths": [],
+            "band": [
+              "M177.9 182.2 L99.3 103.7 L93.7 109.3 L172.2 187.9 Z",
+              "M182.1 182.2 L260.7 103.7 L266.3 109.3 L187.8 187.9 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "incandescent-lamp": {
+        "parts": [
+          {
+            "key": "ch10.schematic.lamp",
+            "callout": [
+              180,
+              164
+            ],
+            "paths": [
+              "M166 190 A14 14 0 1 0 194 190 A14 14 0 1 0 166 190",
+              "M174 204 H186 V212 H174 Z",
+              "M175 190 L178 185 L182 195 L185 190"
+            ]
+          },
+          {
+            "key": "ch10.schematic.lampLight",
+            "callout": [
+              140,
+              176
+            ],
+            "paths": [],
+            "band": [
+              "M172.9 177.3 L99.3 103.7 L93.7 109.3 L167.3 182.9 Z",
+              "M187.1 177.3 L260.7 103.7 L266.3 109.3 L192.7 182.9 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "two-channel-polarizers": {
+        "parts": [
+          {
+            "key": "ch10.schematic.polarizers",
+            "callout": [
+              180,
+              111
+            ],
+            "paths": [
+              "M90 87 L103 100 L90 113 L77 100 Z",
+              "M90 87 V113",
+              "M270 87 L283 100 L270 113 L257 100 Z",
+              "M270 87 V113"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "half-silvered-mirror": {
+        "parts": [
+          {
+            "key": "ch10.schematic.mirror",
+            "callout": [
+              180,
+              111
+            ],
+            "paths": [
+              "M89 88 H91 V112 H89 Z",
+              "M269 88 H271 V112 H269 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "photomultipliers": {
+        "parts": [
+          {
+            "key": "ch10.schematic.tubes",
+            "callout": [
+              90,
+              30
+            ],
+            "paths": [
+              "M36 46 H52 V62 H36 Z M36 59 H52",
+              "M128 46 H144 V62 H128 Z M128 59 H144",
+              "M216 46 H232 V62 H216 Z M216 59 H232",
+              "M308 46 H324 V62 H308 Z M308 59 H324"
+            ]
+          },
+          {
+            "key": "ch10.schematic.coincidences",
+            "callout": [
+              180,
+              58
+            ],
+            "paths": [
+              "M160 14 H200 V40 H160 Z",
+              "M44 46 V8 H172 V14 M136 46 V27 H160 M316 46 V8 H188 V14 M224 46 V27 H200"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "photographic-plate": {
+        "parts": [
+          {
+            "key": "ch10.schematic.plates",
+            "callout": [
+              90,
+              30
+            ],
+            "paths": [
+              "M28 50 H152 V56 H28 Z",
+              "M208 50 H332 V56 H208 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
+  },
+  "card": {
+    "formula": "local",
+    "symbols": [
+      {
+        "symbol": "S",
+        "id": "sum"
+      },
+      {
+        "symbol": "E(a, b)",
+        "id": "correlation"
+      }
+    ],
+    "experiment": {
+      "authors": "Aspect, Grangier & Roger",
+      "journal": "Phys. Rev. Lett.",
+      "volume": "49",
+      "pages": "91-94",
+      "year": 1982
+    },
+    "source": {
+      "authors": "Clauser, Horne, Shimony & Holt",
+      "journal": "Phys. Rev. Lett.",
+      "volume": "23",
+      "pages": "880-884",
+      "year": 1969
+    }
+  },
+  "historical": {
+    "points": [
+      {
+        "id": "aspect1982",
+        "axis": "y",
+        "value": 2.697,
+        "uncertainty": 0.015,
+        "unit": "",
+        "decimals": 3,
+        "at": {},
+        "source": { "authors": "Aspect, Grangier & Roger", "journal": "Phys. Rev. Lett.", "volume": 49, "pages": "91-94", "year": 1982, "locator": "eq. 4, p. 93" },
+        "grade": "documented",
+        "note": "carried from experiment.aspect1982 (not re-read for #392): CHSH S with static two-channel polarizers at the game's four angles, one Poisson standard deviation. Dimensionless, the game's y axis is the same S: no conversion. AGR's number of pairs is not the game's x: the mark sits on the y axis (its tip at the value, inside the plot at 8 pairs, where the estimate is still far below), with its error bar, never among the checkpoints; the last checkpoint is drawn on the right edge, so the right edge is not free; shown at enthusiast and researcher (lead acting as physics reviewer, 15/12/2026)"
+      }
+    ]
+  }
 }

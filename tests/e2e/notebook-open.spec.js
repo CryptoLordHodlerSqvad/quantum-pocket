@@ -41,7 +41,7 @@ test('a new page opens in view under the head', async ({ page }) => {
   await expect(page.locator('#notebook-panel')).toBeHidden();
 
   await page.tap('#chapter-action');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
   await page.tap('[data-choice]');
@@ -74,7 +74,7 @@ test('Close is in view on opening', async ({ page }) => {
   await expect(page.locator('#notebook-panel')).toBeHidden();
 
   await page.tap('#chapter-action');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   const dot = await page.locator('.notebook-dot').boundingBox();
   expect(dot.width).toBeGreaterThanOrEqual(12);

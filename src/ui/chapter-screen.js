@@ -12,10 +12,10 @@ import { createAid } from './aid-view.js';
 import { screenState } from './chapter-state.js';
 import { createChapterIdle } from './chapter-idle.js';
 import { createDetails } from './details/details.js';
+import { setStyle, stageStyle } from './screen-style.js';
 
 const SILENT = { tick() {}, twoNote() {}, chime() {}, thud() {}, stamp() {} };
-
-export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d, names, forward = { kind: 'coming' }, onForward }) {
+export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, depth, chooseDepth, sound = SILENT, settings, visible, colours, onChange, push, replace, stage3d, names, forward = { kind: 'coming' }, onForward, onJourney = null, known }) {
   const { createRun, createExplore, createPredict, markText } = uiFor(chapter);
   const section = element(doc, 'section', 'chapter');
   section.hidden = true;
@@ -31,12 +31,12 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   let restarting = false;
   const explore = createExplore({ doc, t, chapter, colours, onChange, depth, sound, stage3d, visible, names, seed });
   const run = createRun({ doc, t, chapter, visible, seed, isVisible: () => !section.hidden, onDone: enterVerdict, depth, sound });
-  const bench = createBenchView({ doc, t, chapter, sound, stage3d, onChange: () => { updateMain(); onChange(); } });
+  const bench = createBenchView({ doc, t, chapter, sound, stage3d, settings, depth, onChange: () => { updateMain(); onChange(); } });
 
   const exit = () => history.go(-(pushed + 1));
   const chapterHeader = createChapterHeader({ doc, t, chapter, picker, onBack: exit });
   const notebook = createNotebook(saved);
-  const notes = createNotebookView({ doc, t, chapter, notebook, onOpen: () => { pushEntry({ screen: 'chapter', stage, panel: 'notebook' }); onChange(); }, onDismiss: () => history.back() });
+  const notes = createNotebookView({ doc, t, chapter, depth, notebook, onOpen: () => { pushEntry({ screen: 'chapter', stage, panel: 'notebook' }); onChange(); }, onDismiss: () => history.back() });
   chapterHeader.nav.append(notes.button);
   const stageBox = element(doc, 'div', 'chapter-stage');
   let onMain = () => goTo('hypotheses');
@@ -48,8 +48,8 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const aid = createAid({ doc, t, chapter, tried, seed, refresh: render });
   const idle = createChapterIdle({ doc, section, bench, aid, paused: () => !picker.panel.hidden || notes.state().open });
   const details = createDetails({ doc, sound, win: doc.defaultView });
-  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict };
-  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => bench.answerUnsuitable() || (prediction === null ? goTo('predict') : enterNature()), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay, toForward: forward.kind === 'open' ? () => onForward(forward.id) : null, toTimeline: forward.kind === 'open' ? null : exit };
+  const context = { doc, t, chapter, tried, onTest, onPick, depth, picker, aid, details, createPredict, onSkip: () => goTo('hypotheses'), onStory: () => goTo('read'), known };
+  const handlers = { toHypotheses: () => goTo('hypotheses'), toPredict: () => bench.answerUnsuitable() || (prediction === null ? goTo('predict') : enterNature()), togglePause, toExplore: () => goTo('explore'), toHistory: () => goTo('history'), retry, replay, toForward: forward.kind === 'open' ? () => onForward(forward.id) : null, toJourney: onJourney, toTimeline: forward.kind === 'open' ? null : exit };
 
   function pushEntry(state) {
     push(state);
@@ -79,7 +79,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   }
 
   function enterNature() {
-    run.start(hypothesisOf(chapter, hypothesis), ghostOf(chapter, prediction));
+    run.start(hypothesisOf(chapter, hypothesis), ghostOf(chapter, prediction, tried.length > 0));
     goTo('nature');
   }
 
@@ -111,6 +111,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   function restart() { restarting = false; pushed = 0; replace({ screen: 'chapter', stage: 'read' }); show('read'); }
 
   function render() {
+    setStyle(section, stageStyle(stage));
     if (stage !== 'bench') bench.leave();
     if (stage !== 'explore') explore.leave();
     idle.enter(stage);
@@ -132,10 +133,10 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   }
 
   function updateMain() {
-    const action = mainActionFor(stage, run.state(), handlers, bench.ready());
+    const action = mainActionFor(stage, run.state(), handlers, bench.ready(), depth() === null ? 'explorer' : null);
     mainAction.hidden = !action;
     if (action) {
-      mainAction.textContent = t(action.key);
+      mainAction.textContent = t(action.key, { params: action.depth ? { depth: t(`depth.${action.depth}`) } : {} });
       mainAction.disabled = Boolean(action.disabled);
       onMain = action.handler;
     }

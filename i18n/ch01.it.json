@@ -1,27 +1,27 @@
 {
   "ch01.title": "Berlino, 1900: il corpo nero",
   "ch01.intro": {
-    "explorer": "Scaldi un forno chiuso con un piccolo buco: la luce che esce dal buco dipende solo dalla temperatura, non dal materiale. È il corpo nero. A Berlino lo misurano con una precisione mai vista.",
-    "enthusiast": "Kirchhoff lo aveva mostrato nel 1860: la radiazione di una cavità chiusa e calda dipende solo dalla temperatura e dalla lunghezza d'onda. Lummer e Kurlbaum avevano costruito nel 1898 una cavità scaldata a corrente; nel 1900 Rubens e Kurlbaum ne costruiscono altre due e misurano la loro luce nel lontano infrarosso, a lunghezza d'onda fissa, mentre la temperatura sale.",
-    "researcher": "Per Kirchhoff (1860) l'emissione di un corpo perfettamente nero è una funzione universale della lunghezza d'onda e della temperatura. Nel 1900 a Berlino la si misura in sei corpi neri, dall'aria liquida ai forni elettrici; il più caldo è un tubo di ceramica avvolto in un nastro di platino. Rubens e Kurlbaum isolano una banda stretta nel lontano infrarosso con i raggi residui del salgemma, la leggono con una termopila e un galvanometro, e seguono come cresce il segnale fra la temperatura dell'aria liquida e quasi millecinquecento gradi."
+    "explorer": "Scaldi un forno chiuso con un piccolo buco: la luce che esce dal buco dipende solo dalla temperatura, non dal materiale. È il *corpo nero*. A Berlino lo misurano con una precisione mai vista.",
+    "enthusiast": "Kirchhoff lo aveva mostrato nel 1860: la radiazione di una cavità chiusa e calda dipende solo dalla temperatura e dalla *lunghezza d'onda*. Nel 1900 a Berlino Rubens e Kurlbaum scaldano cavità come questa e misurano la loro luce nel *lontano infrarosso*, a lunghezza d'onda fissa, mentre la temperatura sale.",
+    "researcher": "Per Kirchhoff (1860) l'emissione di un corpo perfettamente nero è una funzione universale della *lunghezza d'onda* e della temperatura. Nel 1900 a Berlino la si misura in sei corpi neri, dall'*aria liquida* ai forni elettrici; il più caldo è un tubo di ceramica avvolto in un nastro di platino. Rubens e Kurlbaum isolano una banda stretta nel *lontano infrarosso* con i *raggi residui* del salgemma, la leggono con una *termopila* e un *galvanometro*, e seguono come cresce il segnale fra la temperatura dell'aria liquida e quasi millecinquecento gradi."
   },
   "ch01.problem": "Quanta luce dà un forno se lo scaldi di più?",
-  "ch01.instrument.cavity": "Cavità scaldata a corrente",
-  "ch01.instrument.thermopile": "Raggi residui e termopila",
+  "ch01.instrument.cavity": "Forno elettrico con un foro",
+  "ch01.instrument.thermopile": "Specchi di sale e sensore di calore",
   "ch01.hypothesis.wien": {
-    "explorer": "Wien: nel lontano infrarosso, scaldando il forno, la luce cresce sempre più piano, fino quasi a fermarsi.",
-    "enthusiast": "La legge di Wien funziona benissimo dove la si era misurata, alle lunghezze d'onda corte. Prevede che a grandi lunghezze d'onda il segnale cresca sempre più piano con la temperatura, fino quasi a fermarsi.",
-    "researcher": "Wien (1896): a ogni lunghezza d'onda l'intensità è una costante divisa per la quinta potenza della lunghezza d'onda, per un esponenziale di meno una seconda costante su lunghezza d'onda per temperatura. Confermata da Paschen e da Lummer e Pringsheim alle lunghezze d'onda corte; a grandi lunghezze d'onda e alte temperature l'esponenziale tende a uno e il segnale satura. In formula: {formula}."
+    "explorer": "Wien: nel *lontano infrarosso*, scaldando il forno, la luce cresce sempre più piano, fino quasi a fermarsi.",
+    "enthusiast": "La legge di Wien funziona benissimo dove la si era misurata, alle *lunghezze d'onda* corte; fra il 1899 e il 1900 Lummer e Pringsheim, a lunghezze d'onda più grandi, ne vedono i primi scarti. Prevede che a grandi lunghezze d'onda il segnale cresca sempre più piano con la temperatura, fino quasi a fermarsi.",
+    "researcher": "Wien (1896): a ogni *lunghezza d'onda* l'intensità è una costante divisa per la quinta potenza della lunghezza d'onda, per un esponenziale di meno una seconda costante su lunghezza d'onda per temperatura. Confermata da Paschen e da Lummer e Pringsheim alle lunghezze d'onda corte, ma nel 1899 e nel 1900 proprio Lummer e Pringsheim, spingendosi più avanti nell'*infrarosso*, vi trovano scarti sistematici. A grandi lunghezze d'onda e alte temperature l'esponenziale tende a uno e il segnale satura."
   },
   "ch01.hypothesis.planck": {
-    "explorer": "Planck: nel lontano infrarosso, scaldando il forno, la luce cresce quasi in linea retta, senza fermarsi.",
-    "enthusiast": "Il {day} ottobre Planck propone una formula nuova, che a lunghezze d'onda corte dà la legge di Wien. A grandi lunghezze d'onda prevede invece che il segnale cresca quasi in linea retta con la temperatura.",
-    "researcher": "Planck sostituisce l'esponenziale di Wien con uno su esponenziale meno uno, sempre con due costanti: a corte lunghezze d'onda ritrova Wien, a grandi lunghezze d'onda l'intensità diventa proporzionale alla temperatura assoluta. Il {day} ottobre è una formula di interpolazione; a dicembre la ricava con gli elementi di energia hν e le due costanti diventano h e k, con un significato fisico: k lega entropia e probabilità, h fissa la grandezza degli elementi. In formula: {formula}."
+    "explorer": "Planck: nel *lontano infrarosso*, scaldando il forno, la luce cresce quasi in linea retta, senza fermarsi.",
+    "enthusiast": "Il {day} ottobre Planck propone una formula nuova, che a *lunghezze d'onda* corte dà la legge di Wien. A grandi lunghezze d'onda prevede invece che il segnale cresca quasi in linea retta con la temperatura.",
+    "researcher": "Planck sostituisce l'esponenziale di Wien con uno su esponenziale meno uno, sempre con due costanti: a corte *lunghezze d'onda* ritrova Wien, a grandi lunghezze d'onda l'intensità diventa proporzionale alla temperatura assoluta. Il {day} ottobre è una *formula di interpolazione*; a dicembre la ricava con gli *elementi* di energia hν e le due costanti diventano h e k, con un significato fisico: k lega *entropia* e *probabilità*, h fissa la grandezza degli elementi."
   },
   "ch01.hypothesis.rayleighJeans": {
-    "explorer": "Come la vedremmo oggi: la fisica classica fa crescere la luce senza limiti alle frequenze alte.",
-    "enthusiast": "Come la vedremmo oggi: contando i modi di vibrare della cavità con la fisica classica, la densità cresce col quadrato della frequenza senza fermarsi. Questa forma arriva nel 1905, con Rayleigh e Jeans.",
-    "researcher": "Come la vedremmo oggi: l'equipartizione assegna energia kT a ogni modo della cavità, e per unità di lunghezza d'onda la densità va come l'inverso della quarta potenza della lunghezza d'onda. Rayleigh nel 1900 aveva aggiunto un fattore esponenziale; la forma divergente arriva nel 1905 (Rayleigh, Jeans e, per altra via, Einstein), il nome di catastrofe ultravioletta è di Ehrenfest (1911). In formula: {formula}."
+    "explorer": "Come la vedremmo oggi: la *fisica classica* fa crescere la luce senza limiti alle *frequenze* alte.",
+    "enthusiast": "Come la vedremmo oggi: contando i modi di vibrare della cavità con la *fisica classica*, la densità cresce col quadrato della *frequenza* senza fermarsi. Rayleigh nel 1900 la frenava con un fattore esponenziale; la forma senza freno arriva nel 1905, con Rayleigh e Jeans.",
+    "researcher": "Come la vedremmo oggi: l'*equipartizione* assegna energia kT a ogni modo della cavità, e per unità di *lunghezza d'onda* la densità va come l'inverso della quarta potenza della lunghezza d'onda. Rayleigh nel 1900 aveva aggiunto un fattore esponenziale; la forma divergente arriva nel 1905 (Rayleigh, Jeans e, per altra via, Einstein), il nome di *catastrofe ultravioletta* è di Ehrenfest (1911)."
   },
   "ch01.choice.line": "I punti salgono in linea retta",
   "ch01.choice.flat": "I punti salgono e poi si appiattiscono",
@@ -42,34 +42,34 @@
     "researcher": "Il {day} ottobre 1900 Planck presenta la formula. Pochi giorni dopo, nella memoria per l'Accademia delle scienze, Rubens e Kurlbaum scrivono che descrive le loro misure a tutte le temperature: Wien, Thiesen e Rayleigh no. Va bene anche una formula di Lummer e Jahnke, ma preferiscono quella di Planck perché è più semplice."
   },
   "ch01.history.elements": {
-    "explorer": "Il {day} dicembre 1900 Planck ricava la formula supponendo che l'energia degli oscillatori sia divisa in elementi. Che sia la luce a venire in quanti lo propone Einstein, nel 1905.",
-    "enthusiast": "Il {day} dicembre 1900 Planck ricava la formula supponendo che l'energia degli oscillatori sia divisa in elementi. Che sia la luce a venire in quanti lo propone Einstein, nel 1905.",
-    "researcher": "Il {day} dicembre 1900 Planck ricava la formula supponendo che l'energia degli oscillatori sia divisa in elementi. Che sia la luce a venire in quanti lo propone Einstein, nel 1905."
+    "explorer": "Il {day} dicembre 1900 Planck ricava la formula supponendo che l'energia degli *oscillatori* sia divisa in *elementi*. Che sia la luce a venire in *quanti* lo propone Einstein, nel 1905.",
+    "enthusiast": "Il {day} dicembre 1900 Planck ricava la formula supponendo che l'energia degli *oscillatori* sia divisa in *elementi*. Che sia la luce a venire in quanti lo propone Einstein, nel 1905.",
+    "researcher": "Il {day} dicembre 1900 Planck ricava la formula supponendo che l'energia degli *oscillatori* sia divisa in *elementi*. Che sia la luce a venire in quanti lo propone Einstein, nel 1905."
   },
   "ch01.history.catastrophe": {
-    "explorer": "La curva classica che sale senza limite arriva nel 1905, con Rayleigh e Jeans (e, per un'altra strada, Einstein). Il nome catastrofe ultravioletta lo inventa Ehrenfest nel 1911.",
-    "enthusiast": "La curva classica che sale senza limite arriva nel 1905, con Rayleigh e Jeans (e, per un'altra strada, Einstein). Il nome catastrofe ultravioletta lo inventa Ehrenfest nel 1911.",
-    "researcher": "La curva classica che sale senza limite arriva nel 1905, con Rayleigh e Jeans (e, per un'altra strada, Einstein). Il nome catastrofe ultravioletta lo inventa Ehrenfest nel 1911."
+    "explorer": "Rayleigh nel 1900 frena la sua legge con un fattore in più. La curva classica senza freno, che sale senza limite, arriva nel 1905, con Rayleigh e Jeans. Il nome *catastrofe ultravioletta* è di Ehrenfest, nel 1911.",
+    "enthusiast": "Nel giugno 1900 Rayleigh propone una legge che alle onde lunghe cresce in linea retta con la temperatura, ma la frena con un fattore esponenziale. La curva classica senza freno, che sale senza limite, arriva nel 1905, con Rayleigh e Jeans (e, per un'altra strada, Einstein). Il nome *catastrofe ultravioletta* lo inventa Ehrenfest nel 1911.",
+    "researcher": "Nel giugno 1900 Rayleigh propone una legge che alle onde lunghe cresce in linea retta con la temperatura, ma la frena con un fattore esponenziale. La curva classica senza freno, che sale senza limite, arriva nel 1905, con Rayleigh e Jeans (e, per un'altra strada, Einstein). Il nome *catastrofe ultravioletta* lo inventa Ehrenfest nel 1911."
   },
   "ch01.hint.wien": {
     "explorer": "Guarda i punti più caldi: continuano a salire, dove Wien quasi si ferma.",
-    "enthusiast": "Guarda i punti più caldi: continuano a salire quasi in linea retta, dove la legge di Wien si appiattisce.",
-    "researcher": "Ai punti più caldi lo scarto con Wien supera di molto la barra d'errore: a grandi lunghezze d'onda il segnale cresce quasi come la temperatura."
+    "enthusiast": "Guarda i punti più caldi: continuano a salire quasi in linea retta, dove la legge di Wien si appiattisce. La barra d'errore di ogni punto, una *deviazione standard* del rumore di misura, è più piccola del punto stesso.",
+    "researcher": "La barra d'errore, una *deviazione standard* del rumore di misura, è più piccola del punto. Lo scarto più grande vale {sigmas} barre d'errore, e anche i punti freddi stanno lontani da Wien: nessun rumore di misura lo spiega. A grandi *lunghezze d'onda* il segnale cresce quasi in linea retta con la temperatura, mentre la legge di Wien satura."
   },
   "ch01.wonder": {
     "explorer": "I punti seguono la formula di Planck. Per capire perché funziona, Planck dovrà dividere in pezzetti l'energia della materia che emette: è l'inizio della fisica dei quanti.",
-    "enthusiast": "I punti seguono la formula di Planck, anche dove Wien si ferma. Per ricavarla da principi fisici, a dicembre Planck dovrà dividere l'energia degli oscillatori in elementi: è l'inizio della fisica dei quanti.",
-    "researcher": "Entro la barra d'errore i punti seguono la formula di Planck a tutte le temperature. Per ricavarla, il quattordici dicembre Planck conta i modi di distribuire fra gli oscillatori elementi di energia ε = hν, proporzionali alla frequenza."
+    "enthusiast": "I punti seguono la formula di Planck, anche dove Wien si ferma. Per ricavarla da principi fisici, a dicembre Planck dovrà dividere l'energia degli *oscillatori* in *elementi*: è l'inizio della fisica dei quanti. La barra d'errore di ogni punto, una *deviazione standard* del rumore di misura, è più piccola del punto stesso.",
+    "researcher": "A ogni temperatura i punti stanno a poche barre d'errore dalla formula di Planck, quanto ci si aspetta dal rumore di misura; ogni barra è una *deviazione standard*, più piccola del punto nel grafico. Per ricavare la formula, il quattordici dicembre Planck conta i modi di distribuire fra gli *oscillatori* *elementi* di energia hν, proporzionali alla *frequenza*."
   },
   "ch01.anecdote.infinity": {
-    "explorer": "A {temperature} °C il galvanometro devia di circa {deflection} millimetri: è il valore che la legge di Wien prevede solo a temperatura infinita.",
-    "enthusiast": "A {temperature} °C il galvanometro devia di circa {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita.",
-    "researcher": "A {temperature} °C il galvanometro devia di circa {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita."
+    "explorer": "A {temperature} °C il *galvanometro* devia di circa {deflection} millimetri: è il valore che la legge di Wien prevede solo a temperatura infinita.",
+    "enthusiast": "A {temperature} °C il *galvanometro* devia di circa {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita.",
+    "researcher": "A {temperature} °C il *galvanometro* devia di circa {deflection} millimetri: è il valore che la legge di Wien, tarata sulle misure a {reference} °C, raggiungerebbe solo a temperatura infinita."
   },
   "ch01.explore.explain": {
-    "explorer": "Scalda il corpo nero: il picco scivola verso lunghezze d'onda più corte e il colore passa dal rosso al bianco. Il picco ha sempre la stessa altezza solo nel grafico: più è caldo, più luce emette a ogni lunghezza d'onda.",
-    "enthusiast": "Il segno sul picco segue la legge dello spostamento di Wien: lunghezza d'onda del picco per temperatura fa sempre {wienB}. La tratteggiata è la legge di Wien: qui quasi coincide con Planck, perché sbaglia solo a grandi lunghezze d'onda. La curva che esce dal grafico è quella classica di Rayleigh e Jeans. Le tre curve sono divise per il picco di Planck, che cresce come la quinta potenza della temperatura.",
-    "researcher": "Il grafico mostra la densità spettrale per unità di lunghezza d'onda, divisa per il picco di Planck, che cresce come la quinta potenza della temperatura; l'energia totale come la quarta (Stefan-Boltzmann). Il massimo cade dove hc/λkT vale {xPeak}, da cui λT vale {wienB}. Per unità di frequenza lo spettro ha il massimo a una lunghezza d'onda {freqRatio} volte maggiore: «il picco nel visibile» dipende dalla variabile scelta. La tratteggiata è la legge di Wien (1896), oggi letta come limite di Planck per hc/λkT grande; la divergente è Rayleigh-Jeans, del 1905. Il colore è la cromaticità calcolata con le funzioni CIE 1964 a dieci gradi, in sRGB con bianco {whitePoint}, luminosità esclusa; quel bianco non sta esattamente sul luogo planckiano."
+    "explorer": "Scalda il corpo nero: il picco scivola verso *lunghezze d'onda* più corte e il colore passa dal rosso al bianco. Il picco ha sempre la stessa altezza solo nel grafico: più è caldo, più luce emette a ogni lunghezza d'onda.",
+    "enthusiast": "Il segno sul picco segue la legge dello spostamento di Wien: *lunghezza d'onda* del picco per temperatura fa sempre {wienB}. La tratteggiata è la legge di Wien: qui quasi coincide con Planck, perché sbaglia solo a grandi lunghezze d'onda. La curva che esce dal grafico è quella classica di Rayleigh e Jeans. Le tre curve sono divise per il picco di Planck, che cresce come la quinta potenza della temperatura.",
+    "researcher": "Il grafico mostra la densità spettrale per unità di *lunghezza d'onda*, divisa per il picco di Planck, che cresce come la quinta potenza della temperatura; l'energia totale come la quarta (Stefan-Boltzmann). Il massimo cade dove hc/λkT vale {xPeak}, da cui λT vale {wienB}. Per unità di *frequenza* lo spettro ha il massimo a una lunghezza d'onda {freqRatio} volte maggiore: «il picco nel visibile» dipende dalla variabile scelta. La tratteggiata è la legge di Wien (1896), oggi letta come limite di Planck per hc/λkT grande; la divergente è Rayleigh-Jeans, del 1905. Il colore è la cromaticità calcolata con le funzioni CIE 1964 a dieci gradi, in sRGB con bianco {whitePoint}, luminosità esclusa; quel bianco non sta esattamente sul luogo planckiano."
   },
   "ch01.challenge.micron": "Porta il picco sotto un micrometro.",
   "ch01.challenge.visible": "Porta il picco della curva nella luce visibile.",
@@ -88,8 +88,8 @@
   "ch01.nextQuestion": "Cosa decide l'energia degli elettroni strappati dalla luce: intensità o frequenza?",
   "ch01.openProblem": {
     "explorer": "Planck ha diviso in pezzetti l'energia della materia che emette, non quella della luce: per lui la luce resta un'onda continua. Nel 1905 Einstein propone che anche la luce venga in quanti, porzioni che si assorbono solo intere.",
-    "enthusiast": "A dicembre Planck ricava la formula dividendo in elementi l'energia degli oscillatori, la materia che emette. La luce resta l'onda continua delle equazioni di Maxwell. Nel 1905 Einstein propone che anche la luce sia fatta di quanti, con energia proporzionale alla frequenza, assorbiti ed emessi solo interi. In una lettera chiama il lavoro «molto rivoluzionario». Fra le applicazioni: gli elettroni che la luce ultravioletta strappa ai corpi solidi.",
-    "researcher": "Il {day} dicembre 1900 Planck divide in elementi ε = hν l'energia dei risonatori, non quella della radiazione: il legame fra densità della radiazione ed energia del risonatore lo prende dalla teoria elettromagnetica. Se intendesse un vincolo fisico o un artificio di conteggio è ancora discusso (Klein contro Kuhn). Nel 1905 Einstein, dall'entropia della radiazione nel regime di Wien, conclude che la luce si comporta come un insieme di quanti indipendenti di energia proporzionale alla frequenza, assorbiti ed emessi solo interi. Lo applica alla regola di Stokes, agli elettroni emessi dai solidi illuminati e alla ionizzazione dei gas con luce ultravioletta. A Habicht scrive che il lavoro è «molto rivoluzionario»."
+    "enthusiast": "A dicembre Planck ricava la formula dividendo in *elementi* l'energia degli *oscillatori*, la materia che emette. La luce resta l'onda continua delle equazioni di Maxwell. Nel 1905 Einstein propone che anche la luce sia fatta di quanti, con energia proporzionale alla *frequenza*, assorbiti ed emessi solo interi. In una lettera chiama il lavoro «molto rivoluzionario». Fra le applicazioni: gli *elettroni* che la luce *ultravioletta* strappa ai corpi solidi.",
+    "researcher": "Il {day} dicembre 1900 Planck divide in *elementi* hν l'energia dei *risonatori*, non quella della radiazione: il legame fra densità della radiazione ed energia del risonatore lo prende dalla teoria elettromagnetica. Se intendesse un vincolo fisico o un artificio di conteggio è ancora discusso (Klein contro Kuhn). Nel 1905 Einstein, dall'*entropia* della radiazione nel regime di Wien, conclude che la luce si comporta come un insieme di quanti indipendenti di energia proporzionale alla *frequenza*, assorbiti ed emessi solo interi. Lo applica alla regola di Stokes, agli *elettroni* emessi dai solidi illuminati e alla ionizzazione dei gas con luce *ultravioletta*. A Habicht scrive che il lavoro è «molto rivoluzionario»."
   },
   "ch01.anecdote.beckmann": {
     "explorer": "Già nel 1898 Beckmann, dottorando a Tubinga, aveva visto la legge di Wien sbagliare con i raggi della fluorite. Ma si fermava a circa {tmax} °C: troppo poco per decidere.",
@@ -97,14 +97,14 @@
     "researcher": "Già nel 1898 Beckmann, dottorando a Tubinga, aveva visto che con i raggi della fluorite la legge di Wien tornava solo quasi raddoppiandone una costante. Ma si fermava a circa {tmax} °C: troppo poco per decidere."
   },
   "ch01.anecdote.rockSaltPlate": {
-    "explorer": "Il salgemma manda al rivelatore solo una banda di infrarosso, ma passa altro calore: a {temperature} °C quasi {impurity} parti su cento del segnale. Per sottrarlo usano una lastra di salgemma: ferma la banda e lascia passare solo il resto.",
-    "enthusiast": "I raggi residui del salgemma, a {wavelength} micrometri, non sono puri: resta calore di altre lunghezze d'onda, che cresce con la temperatura molto più in fretta del segnale. A {temperature} °C è quasi {impurity} parti su cento. Lo misurano con una lastra di salgemma davanti al rivelatore: assorbe tutti i raggi residui e lascia passare il {transmitted} per cento dell'impurità.",
-    "researcher": "Il calore di altre lunghezze d'onda che sopravvive alle riflessioni cresce come la quarta potenza della temperatura, il segnale a {wavelength} micrometri come la temperatura: il peso relativo va come il cubo e a {temperature} °C arriva quasi a {impurity} parti su cento. Rubens e Kurlbaum lo misurano con una lastra di salgemma davanti alla termopila, che assorbe del tutto i raggi residui e trasmette il {transmitted} per cento dell'impurità. Lo stesso cristallo che li riflette non li lascia passare."
+    "explorer": "I *raggi residui* del salgemma portano alla *termopila* una sola banda di infrarosso, ma passa altro calore: a {temperature} °C quasi {impurity} parti su cento del segnale. Una lastra di salgemma ferma la banda e lascia passare solo quel calore.",
+    "enthusiast": "I *raggi residui* del salgemma, a {wavelength} micrometri, non sono puri: resta calore di altre *lunghezze d'onda*, che cresce con la temperatura molto più in fretta del segnale. A {temperature} °C è quasi {impurity} parti su cento. Lo misurano con una lastra di salgemma davanti al rivelatore: assorbe tutti i raggi residui e lascia passare il {transmitted} per cento dell'impurità.",
+    "researcher": "Il calore di altre *lunghezze d'onda* che sopravvive alle riflessioni cresce come la quarta potenza della temperatura, l'emissione a {wavelength} micrometri quasi in proporzione alla temperatura assoluta: il peso relativo va come il cubo e a {temperature} °C arriva quasi a {impurity} parti su cento. Rubens e Kurlbaum lo misurano con una lastra di salgemma davanti alla *termopila*, che assorbe del tutto i *raggi residui* e trasmette il {transmitted} per cento dell'impurità. Lo stesso *cristallo* che li riflette non li lascia passare."
   },
   "ch01.anecdote.wienNecessary": {
     "explorer": "Il {day} ottobre 1900, presentando la sua nuova formula, Planck fa subito un'ammissione: proprio davanti a quella Società aveva sostenuto che la legge di Wien dovesse essere «necessariamente vera».",
     "enthusiast": "Il {day} ottobre 1900, presentando la sua nuova formula, Planck fa subito un'ammissione: proprio davanti a quella Società aveva sostenuto che la legge di Wien dovesse essere «necessariamente vera».",
-    "researcher": "Il {day} ottobre 1900, presentando la sua nuova formula, Planck fa subito un'ammissione: proprio davanti a quella Società aveva sostenuto che la legge di Wien dovesse essere «necessariamente vera». Nel 1899 l'aveva ricavata lui stesso, dalla teoria elettromagnetica dei risonatori e da una sua definizione dell'entropia."
+    "researcher": "Il {day} ottobre 1900, presentando la sua nuova formula, Planck fa subito un'ammissione: proprio davanti a quella Società aveva sostenuto che la legge di Wien dovesse essere «necessariamente vera». Nel 1899 l'aveva ricavata lui stesso, dalla teoria elettromagnetica dei *risonatori* e da una sua definizione dell'*entropia*."
   },
   "ch01.anecdote.rubensVisit": {
     "explorer": "Lo racconta Hettner nel 1922: il {day} ottobre 1900 Rubens dice a Planck che per le onde più lunghe che ha misurato vale la legge proposta da poco da Lord Rayleigh. La sera stessa Planck trova la sua formula.",
@@ -113,8 +113,8 @@
   },
   "ch01.anecdote.electronCharge": {
     "explorer": "Dalle costanti della sua formula Planck ricava anche la carica dell'elettrone: circa {planck} per cento sotto il valore di oggi. Due anni prima la misura di J. J. Thomson era {thomson} per cento sopra.",
-    "enthusiast": "Dalle costanti della sua formula Planck ricava anche la carica dell'elettrone: circa {planck} per cento sotto il valore di oggi. Due anni prima la misura di J. J. Thomson era {thomson} per cento sopra. Ne ricava anche il numero di Avogadro, cioè quante particelle ci sono in una mole. Secondo lo storico Martin Klein quasi nessuno ci fa caso: i manuali continuano a stampare stime più rozze.",
-    "researcher": "Dalla costante di Boltzmann, con la costante dei gas e quella di Faraday, Planck ricava il numero di Avogadro e la carica elementare, circa {planck} per cento sotto il valore di oggi. Le misure dirette che cita vanno da {richarz} per cento sotto (Richarz) a {thomson} per cento sopra (J. J. Thomson, 1898). Secondo Klein i contemporanei non ci fanno caso: il primo sperimentale a citare il valore di Planck sembra Rutherford, nel 1908, che con Geiger ottiene quasi lo stesso numero dalla carica delle particelle alfa."
+    "enthusiast": "Dalle costanti della sua formula Planck ricava anche la carica dell'*elettrone*: circa {planck} per cento sotto il valore di oggi. Due anni prima la misura di J. J. Thomson era {thomson} per cento sopra. Ne ricava anche il numero di Avogadro, cioè quante particelle ci sono in una mole. Secondo lo storico Martin Klein quasi nessuno ci fa caso: i manuali continuano a stampare stime più rozze.",
+    "researcher": "Dalla costante di Boltzmann, con la costante dei gas e quella di Faraday, Planck ricava il numero di Avogadro e la *carica elementare*, circa {planck} per cento sotto il valore di oggi. Le misure dirette che cita vanno da {richarz} per cento sotto (Richarz) a {thomson} per cento sopra (J. J. Thomson, 1898). Secondo Klein i contemporanei non ci fanno caso: il primo sperimentale a citare il valore di Planck sembra Rutherford, nel 1908, che con Geiger ottiene quasi lo stesso numero dalla carica delle *particelle alfa*."
   },
   "ch01.ladder.point": {
     "explorer": "Ripensa ai punti che hai misurato: salivano dritti o si piegavano? Guarda il disegno sotto ogni carta e cerca quello con la stessa forma.",
@@ -130,14 +130,41 @@
   "ch01.ladder.ask": {
     "explorer": "Alle onde più lunghe che misuro, se alzo la temperatura sempre dello stesso salto, il segnale sale sempre della stessa quantità. Non accenna a fermarsi.",
     "enthusiast": "Alle onde più lunghe che misuro vale la legge proposta a giugno da Lord Rayleigh: il segnale cresce in linea retta con la temperatura, senza appiattirsi.",
-    "researcher": "Con i raggi residui del salgemma, le onde più lunghe che misuro, vale la legge proposta a giugno da Lord Rayleigh: la deflessione cresce in linea retta con la temperatura del corpo nero, fino alle temperature più alte che raggiungo. Una legge che tende a un valore limite, come quella di Wien, lì non può valere."
+    "researcher": "Con i *raggi residui* del salgemma, le onde più lunghe che misuro, vale la legge proposta a giugno da Lord Rayleigh: la deflessione cresce in linea retta con la temperatura del *corpo nero*, fino alle temperature più alte che raggiungo. Una legge che tende a un valore limite, come quella di Wien, lì non può valere."
   },
   "ch01.ladder.askBy": "Rubens a Planck, ottobre 1900 (racconto di Hettner, 1922)",
   "ch01.predict.axis": {
-    "explorer": "Scaldi il corpo nero da {reference} a {temperature} °C. Il segnale della termopila a {reference} °C vale uno: quanto varrà a {temperature} °C?",
-    "enthusiast": "Scaldi il corpo nero da {reference} a {temperature} °C. Il segnale della termopila a {reference} °C vale uno: quanto varrà a {temperature} °C?",
-    "researcher": "Come in Rubens e Kurlbaum, la deflessione vale uno a {reference} °C: radiazione del corpo nero meno quella del diaframma a {room} °C. Quanto varrà a {temperature} °C?"
+    "explorer": "Scaldi il corpo nero da {reference} a {temperature} °C. La *termopila* misura la sua luce meno quella di uno schermo a {room} °C; a {reference} °C questo segnale vale uno: quanto varrà a {temperature} °C?",
+    "enthusiast": "Scaldi il *corpo nero* da {reference} a {temperature} °C. La *termopila* misura la sua luce meno quella di uno schermo a {room} °C; a {reference} °C questo segnale vale uno: quanto varrà a {temperature} °C?",
+    "researcher": "Come in Rubens e Kurlbaum, la deflessione vale uno a {reference} °C: radiazione del *corpo nero* meno quella del diaframma a {room} °C. Quanto varrà a {temperature} °C?"
   },
-  "ch01.explore.measured": "Rubens e Kurlbaum misuravano fino a {tmax} K.",
-  "ch01.outcome": "A {temperature} °C avevi previsto {predicted} volte; misurato {measured} ± {error}."
+  "ch01.explore.measured": "Rubens e Kurlbaum misuravano fino a {tmax} *K*.",
+  "ch01.outcome": "A {temperature} °C avevi previsto {predicted} volte; misurato {measured} ± {error}.",
+  "ch01.schematic.title": "Schema dell'apparato di Rubens e Kurlbaum, Berlino 1900",
+  "ch01.schematic.scale": "Misurata solo l'apertura; il resto non in scala.",
+  "ch01.schematic.blackBody": "Corpo nero: tubo scaldato a corrente",
+  "ch01.schematic.diaphragm": "Diaframma raffreddato ad acqua, foro tondo",
+  "ch01.schematic.rays": "Raggi: la regione dove viaggia la radiazione",
+  "ch01.schematic.secondDiaphragm": "Secondo diaframma: passa solo la parte interna",
+  "ch01.schematic.plates": "Lastre di sale in una cassa chiusa: più riflessioni",
+  "ch01.schematic.mirror": "Specchio concavo, argentato davanti",
+  "ch01.schematic.thermopile": "Termopila, collegata al galvanometro",
+  "ch01.formula.wien": "E uguale C per lambda alla meno cinque, per e alla meno c su lambda T",
+  "ch01.formula.planck": "E uguale C per lambda alla meno cinque, diviso e alla c su lambda T, meno uno",
+  "ch01.formula.rayleighJeans": "u di lambda e T uguale otto pi greco k T su lambda alla quarta",
+  "ch01.card.idea": {
+    "explorer": "La luce di un forno caldo segue una sola regola a ogni colore: nel lontano infrarosso cresce quasi al passo con la temperatura, senza fermarsi.",
+    "enthusiast": "Nell'ottobre 1900 Planck propone una formula che dà la legge di Wien a corte lunghezze d'onda e, a grandi lunghezze d'onda, un segnale che cresce quasi in linea retta con la temperatura. Le misure di Rubens e Kurlbaum nel lontano infrarosso la seguono.",
+    "researcher": "La formula di interpolazione di Planck dell'ottobre 1900, con due costanti adattate ai dati. A corte lunghezze d'onda è la legge di Wien; a grandi lunghezze d'onda la radiazione cresce quasi linearmente con la temperatura assoluta, come misurano Rubens e Kurlbaum con i raggi residui. A dicembre Planck la ricava con gli elementi di energia, e le due costanti diventano h e k."
+  },
+  "ch01.card.experiment": "Rubens e Kurlbaum, raggi residui nel lontano infrarosso, Berlino",
+  "ch01.card.symbol.energy": "radiazione alla lunghezza d'onda λ, la E di Planck",
+  "ch01.card.symbol.wavelength": "lunghezza d'onda della radiazione",
+  "ch01.card.symbol.temperature": "temperatura assoluta del forno",
+  "ch01.card.symbol.constants": "due costanti adattate alle misure",
+  "ch01.historical": {
+    "explorer": "Misurato nel {year} da {authors}: {value} volte il segnale a 1000 °C, a {celsius} °C ({journal} {volume}, {pages})",
+    "enthusiast": "Misurato nel {year} da {authors}: {value} volte il segnale a 1000 °C, a {celsius} °C ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}), tabella II: {value} a {celsius} °C, sulla scala fissata a 1000 °C, incertezza non pubblicata"
+  }
 }

@@ -21,6 +21,7 @@
     "note": "p. 485: «only a small part, if any» of the secondary X-rays keeps the primary wavelength; the classical theory fails",
     "grade": "documented"
   },
+  "prerequisites": [{ "chapter": "ch02", "key": "ch06.known.ch02" }],
   "instruments": [
     {
       "id": "molybdenum-tube",
@@ -46,7 +47,7 @@
       "key": "ch06.instrument.spectrometer",
       "right": true,
       "source": "Compton, Phys. Rev. 22, 410-411 (1923)",
-      "note": "«Bragg spectrometer in the usual manner», fig. 1 labels CRYSTAL and IONIZATION CHAMBER, calcite p. 411; slits 18 cm apart, 0.01 cm wide. In fig. 1 slits and spectrometer stay fixed and the tube moves around the block (inference from the figure): the game's rotating detector is equivalent geometry, no text says Compton rotated it",
+      "note": "Phys. Rev. 22, 409-411 and its fig. 1 not reread on #62 (as the schematic note says): «Bragg spectrometer in the usual manner», fig. 1 labels CRYSTAL and IONIZATION CHAMBER, calcite p. 411; slits 18 cm apart, 0.01 cm wide. In fig. 1 slits and spectrometer stay fixed and the tube moves around the block (inference from the figure): the game's rotating detector is equivalent geometry, no text says Compton rotated it",
       "grade": "documented"
     },
     {
@@ -70,6 +71,162 @@
       "grade": "documented"
     }
   ],
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch06.schematic.title",
+    "scale": "ch06.schematic.scale",
+    "source": "Compton, Phys. Rev. 21, 494-495 (1923)",
+    "grade": "documented",
+    "note": "read this session: Phys. Rev. 21, 494-495 and Fig. 4 (scan): Mo target, graphite scattering at right angles, the same slits and crystal, calcite; footnote 2 p. 494 defers the apparatus to Phys. Rev. 22, 409, whose Fig. 1 was not read this session. Plan view, layout a game choice; the arm at 90 deg as on the bench (design 2). Nothing to scale, no length printed (the 2 cm and 18 cm of 22, 410 not reread). Nothing after the crystal: no reflected band, no wavelength. Plan approved on #382 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 18,
+        "width": 146,
+        "height": 92
+      },
+      "sample": {
+        "x": 151,
+        "y": 18,
+        "width": 64,
+        "height": 92
+      },
+      "detector": {
+        "x": 151,
+        "y": 111,
+        "width": 205,
+        "height": 107
+      }
+    },
+    "instruments": {
+      "molybdenum-tube": {
+        "parts": [
+          {
+            "key": "ch06.schematic.tube",
+            "callout": [
+              124,
+              96
+            ],
+            "paths": [
+              "M20 64 C20 40 96 40 96 64 C96 88 20 88 20 64 Z",
+              "M96 56 H112 V72 H96 Z"
+            ]
+          },
+          {
+            "key": "ch06.schematic.primary",
+            "callout": [
+              130,
+              40
+            ],
+            "paths": [],
+            "band": [
+              "M112 61 H178 V67 H112 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "sodium-lamp": {
+        "parts": [
+          {
+            "key": "ch06.schematic.sodium",
+            "callout": [
+              124,
+              96
+            ],
+            "paths": [
+              "M36 64 A22 22 0 1 0 80 64 A22 22 0 1 0 36 64 Z",
+              "M50 86 H66 V100 H50 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "graphite-block": {
+        "parts": [
+          {
+            "key": "ch06.schematic.graphite",
+            "callout": [
+              183,
+              32
+            ],
+            "paths": [
+              "M176 54 H190 V74 H176 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "calcite-spectrometer": {
+        "parts": [
+          {
+            "key": "ch06.schematic.slits",
+            "callout": [
+              216,
+              137
+            ],
+            "paths": [
+              "M170 124 H180 M186 124 H196",
+              "M170 150 H180 M186 150 H196"
+            ]
+          },
+          {
+            "key": "ch06.schematic.scattered",
+            "callout": [
+              216,
+              166
+            ],
+            "paths": [],
+            "band": [
+              "M180 74 H186 V176 H180 Z"
+            ]
+          },
+          {
+            "key": "ch06.schematic.crystal",
+            "callout": [
+              183,
+              204
+            ],
+            "paths": [
+              "M170 176 H196 V184 H170 Z"
+            ]
+          },
+          {
+            "key": "ch06.schematic.chamber",
+            "callout": [
+              270,
+              198
+            ],
+            "paths": [
+              "M244 146 H304 V174 H244 Z",
+              "M252 154 H262 V166 H252 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "glass-prism": {
+        "parts": [
+          {
+            "key": "ch06.schematic.prism",
+            "callout": [
+              183,
+              204
+            ],
+            "paths": [
+              "M170 192 L196 192 L183 168 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
+  },
   "hypotheses": [
     {
       "id": "thomson",
@@ -172,6 +329,7 @@
   "anecdotes": [
     {
       "id": "tube",
+      "person": "Compton",
       "key": "ch06.anecdote.tube",
       "params": {
         "times": 125
@@ -183,6 +341,7 @@
     },
     {
       "id": "faint",
+      "person": "Compton",
       "key": "ch06.anecdote.faint",
       "params": {
         "fraction": 25000
@@ -194,6 +353,7 @@
     },
     {
       "id": "fluorescence",
+      "person": "Compton",
       "key": "ch06.anecdote.fluorescence",
       "source": "Compton, Phys. Rev. 21, 485 (1923)",
       "at": "read",
@@ -202,6 +362,7 @@
     },
     {
       "id": "debye",
+      "person": "Debye",
       "key": "ch06.anecdote.debye",
       "source": "Debye, Phys. Z. 24, 161-166 (1923); Compton, Phys. Rev. 21, 502 (1923)",
       "at": "history",
@@ -211,6 +372,7 @@
     },
     {
       "id": "duane",
+      "person": "Duane",
       "key": "ch06.anecdote.duane",
       "source": "Clark & Duane, Proc. Natl. Acad. Sci. 9, 413-424 (1923); Allison & Duane, Proc. Natl. Acad. Sci. 11, 25-27 (1925)",
       "at": "verdict",
@@ -220,6 +382,7 @@
     },
     {
       "id": "debate",
+      "person": "Duane",
       "key": "ch06.anecdote.debate",
       "source": "Allison, Biogr. Mem. Natl. Acad. Sci., 85-86 (1965)",
       "grade": "told",
@@ -228,6 +391,7 @@
     },
     {
       "id": "cloud-chamber",
+      "person": "Compton",
       "key": "ch06.anecdote.cloudChamber",
       "params": {
         "photos": 1300,
@@ -241,6 +405,7 @@
     },
     {
       "id": "marks",
+      "person": "Debye",
       "key": "ch06.anecdote.marks",
       "params": {
         "marks": 6000
@@ -405,5 +570,63 @@
     "source": "Compton, Phys. Rev. 21, 485-486 (1923)",
     "grade": "documented",
     "note": "ch06.ladder.ask paraphrases in Compton's voice the hypothesis noted for ch06.hypothesis.compton: each quantum spends its energy on one particular electron (p. 485), with momentum h nu0/c (p. 486), the electron recoils and the scattered quantum has less energy; «not a single adjustable constant» (p. 501). The aid ladder runs on the hypotheses screen, so the earlier text about the bench was replaced (lead, 13/12/2026)"
+  },
+  "card": {
+    "formula": "compton",
+    "symbols": [
+      {
+        "symbol": "λ₀",
+        "id": "incident"
+      },
+      {
+        "symbol": "λ′",
+        "id": "scattered"
+      },
+      {
+        "symbol": "h",
+        "id": "planck"
+      },
+      {
+        "symbol": "m",
+        "id": "mass"
+      },
+      {
+        "symbol": "c",
+        "id": "light"
+      },
+      {
+        "symbol": "θ",
+        "id": "angle"
+      }
+    ],
+    "experiment": {
+      "authors": "Compton",
+      "journal": "Phys. Rev.",
+      "volume": "22",
+      "pages": "409-413",
+      "year": 1923
+    },
+    "source": {
+      "authors": "Compton",
+      "journal": "Phys. Rev.",
+      "volume": "21",
+      "pages": "483-502",
+      "year": 1923
+    }
+  },
+  "historical": {
+    "points": [
+      {
+        "id": "compton1923",
+        "axis": "x",
+        "value": 73.0,
+        "unit": "pm",
+        "decimals": 1,
+        "at": { "angle": 90 },
+        "source": { "authors": "Compton", "journal": "Phys. Rev.", "volume": 21, "pages": "483-502", "year": 1923, "locator": "fig. 4, p. 495" },
+        "grade": "documented",
+        "note": "carried from experiment.may1923 (not re-read for #392): the modified line at 0.730 A on fig. 4 at 90 deg, primary 0.708 A; converted with 1 A = 100 pm to the game's axis in pm. No uncertainty published: Compton compares the shift 0.022 A with 0.024 A computed. Drawn only on the scan at at.angle, as a solid triangle on the top edge; shown at enthusiast and researcher (lead acting as physics reviewer, 15/12/2026)"
+      }
+    ]
   }
 }

@@ -19,11 +19,15 @@ function numberOutcome(chapter, ghost, answer) {
   };
 }
 
+function withEarlier(outcome, ghost) {
+  return ghost.earlier === true ? { ...outcome, earlier: true } : outcome;
+}
+
 export function outcomeOf({ chapter, ghost, answer, holdsFor }) {
   if (ghost == null) return { kind: 'unknown' };
   if (!ghost.mark) {
-    return { kind: 'choice', hypothesis: ghost.id, agrees: holdsFor(ghost) === true };
+    return withEarlier({ kind: 'choice', hypothesis: ghost.id, agrees: holdsFor(ghost) === true }, ghost);
   }
   if (!answer) return null;
-  return numberOutcome(chapter, ghost, answer);
+  return withEarlier(numberOutcome(chapter, ghost, answer), ghost);
 }

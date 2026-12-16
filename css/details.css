@@ -15,17 +15,16 @@
   }
 }
 
+#chapter #chapter-history-more {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  text-align: left;
+}
+
 #chapter #chapter-year {
   display: inline-block;
   margin: 4px 0 12px 4px;
-  padding: 2px 10px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-m);
-  font-weight: 700;
-  color: var(--text-2);
-  border: 2px solid currentColor;
-  border-radius: 4px;
-  transform: rotate(-4deg);
 }
 
 #chapter #chapter-year.stamping {
@@ -64,4 +63,27 @@
 :root[data-motion='reduce'] #chapter #chapter-year,
 :root[data-motion='reduce'] #chapter-count .count-digit {
   animation: none;
+}
+
+[data-style] .chapter-card,
+[data-style] .chapter-history {
+  background: var(--surface);
+  border-width: 2px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+[data-style] .chapter-card > :last-child,
+[data-style] .chapter-history > :last-child {
+  margin-bottom: 0;
+}
+
+[data-style] .chapter-source {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+#chapter[data-style] .chapter-stamp {
+  border-width: 2px;
+  border-radius: var(--radius);
 }

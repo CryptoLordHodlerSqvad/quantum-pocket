@@ -35,7 +35,7 @@ const validChapter = () => ({
     ],
   },
   experiment: { source: 'Lab notes', grade: 'documented', value: 1 },
-  anecdotes: [{ ...item('ch99.anecdote'), id: 'a1' }],
+  anecdotes: [{ ...item('ch99.anecdote'), id: 'a1', person: 'A' }],
   history: [{ ...item('ch99.history'), id: 'x1' }],
 });
 

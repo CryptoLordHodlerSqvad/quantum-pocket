@@ -21,6 +21,7 @@
     "view": "then",
     "note": "p. 670"
   },
+  "prerequisites": [],
   "instruments": [
     {
       "id": "radium-c",
@@ -213,6 +214,7 @@
   "anecdotes": [
     {
       "id": "platinum",
+      "person": "Geiger, Marsden",
       "key": "ch03.anecdote.platinum",
       "params": {
         "ratio": 8000
@@ -220,10 +222,11 @@
       "source": "Geiger & Marsden, Proc. R. Soc. A 82, 495-500 (1909); Rutherford, Phil. Mag. 21, 680 (1911)",
       "grade": "documented",
       "note": "about 1 in 8000 reflected by a thick platinum plate of about 1 cm2, radium C source; 1909 read on an OCR transcription, confirmed by Rutherford p. 680",
-      "at": "read"
+      "at": "history"
     },
     {
       "id": "young-marsden",
+      "person": "Rutherford",
       "key": "ch03.anecdote.youngMarsden",
       "params": {
         "age": 20
@@ -235,6 +238,7 @@
     },
     {
       "id": "counting",
+      "person": "Geiger, Marsden",
       "key": "ch03.anecdote.counting",
       "params": {
         "low": 5,
@@ -248,6 +252,7 @@
     },
     {
       "id": "surprising",
+      "person": "Geiger, Marsden",
       "key": "ch03.anecdote.surprising",
       "source": "Geiger & Marsden, Proc. R. Soc. A 82, 495-500 (1909)",
       "grade": "documented",
@@ -258,6 +263,7 @@
     },
     {
       "id": "shell",
+      "person": "Rutherford",
       "key": "ch03.anecdote.shell",
       "params": {
         "inches": 15
@@ -271,6 +277,7 @@
     },
     {
       "id": "helium",
+      "person": "Rutherford",
       "key": "ch03.anecdote.helium",
       "params": {
         "charge": 100,
@@ -526,6 +533,225 @@
         "M41.5 67L46 81L39.5 96M60.5 67L56 81L62.5 96",
         "M25 86L28 90M30 82L33 86M72 82L69 86M77 86L74 90"
       ]
+    }
+  },
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch03.schematic.title",
+    "scale": "ch03.schematic.scale",
+    "source": "Geiger & Marsden, Phil. Mag. 25, 604-623 (1913)",
+    "grade": "documented",
+    "note": "read in the chemteam.info transcription, pp. 606-608 (its page headings); Fig. 1 itself was not read. Plan view, a game choice: box B on a graduated platform A turning on a conical joint C, closed by a ground-glass plate P, exhausted through the tube T (pp. 606-607); source R and foil F fixed to T; diaphragm D directs a pencil normally on F; screen S rigidly attached to the microscope M (p. 607); lead around the source (p. 608). To scale, 1 cm = 32 units: source to foil 2.5 cm (in some experiments) and the screen's circle of 1.6 cm radius (p. 608). Not printed: 5 to 150 deg (p. 608), the 45 deg of the arm (design 2), the 1 mm source tube. Charcoal and liquid air are on p. 613 for the Fig. 3 apparatus, not this box: the legend says pumped out. Nothing is drawn after the foil. Plan approved on #381 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 18,
+        "width": 146,
+        "height": 172
+      },
+      "sample": {
+        "x": 151,
+        "y": 18,
+        "width": 50,
+        "height": 172
+      },
+      "detector": {
+        "x": 202,
+        "y": 18,
+        "width": 154,
+        "height": 172
+      },
+      "accessory": {
+        "x": 4,
+        "y": 191,
+        "width": 352,
+        "height": 27
+      }
+    },
+    "instruments": {
+      "radium-c": {
+        "parts": [
+          {
+            "key": "ch03.schematic.source",
+            "callout": [
+              112,
+              140
+            ],
+            "paths": [
+              "M88 92 H112 V118 H88 Z",
+              "M96 100 H104 V110 H96 Z"
+            ]
+          },
+          {
+            "key": "ch03.schematic.diaphragm",
+            "callout": [
+              138,
+              40
+            ],
+            "paths": [
+              "M140 86 V101 M140 109 V124"
+            ]
+          },
+          {
+            "key": "ch03.schematic.pencil",
+            "callout": [
+              112,
+              82
+            ],
+            "paths": [],
+            "band": [
+              "M104 101 H180 V109 H104 Z"
+            ]
+          }
+        ],
+        "dimensions": [
+          {
+            "from": 100,
+            "to": 180,
+            "y": 160,
+            "cm": 2.5
+          }
+        ]
+      },
+      "gold-foil": {
+        "parts": [
+          {
+            "key": "ch03.schematic.foil",
+            "callout": [
+              180,
+              36
+            ],
+            "paths": [
+              "M179 84 H181 V126 H179 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "platinum-plate": {
+        "parts": [
+          {
+            "key": "ch03.schematic.platinum",
+            "callout": [
+              180,
+              36
+            ],
+            "paths": [
+              "M174 80 H186 V130 H174 Z",
+              "M174 92 L186 84 M174 106 L186 98 M174 120 L186 112"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "zinc-sulphide-screen": {
+        "parts": [
+          {
+            "key": "ch03.schematic.screen",
+            "callout": [
+              276,
+              40
+            ],
+            "paths": [
+              "M231 105 A51 51 0 1 0 129 105 A51 51 0 1 0 231 105 Z",
+              "M210 65 L222 77",
+              "M219 64 L247 36 L255 44 L227 72 Z"
+            ]
+          }
+        ],
+        "dimensions": [
+          {
+            "from": 180,
+            "to": 231,
+            "y": 124,
+            "cm": 1.6
+          }
+        ]
+      },
+      "electroscope": {
+        "parts": [
+          {
+            "key": "ch03.schematic.electroscope",
+            "callout": [
+              276,
+              40
+            ],
+            "paths": [
+              "M214 62 L230 46 L248 64 L232 80 Z",
+              "M231 63 V52 M231 63 L238 56"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "vacuum-box": {
+        "parts": [
+          {
+            "key": "ch03.schematic.box",
+            "callout": [
+              300,
+              172
+            ],
+            "paths": [
+              "M275 105 A95 95 0 1 0 85 105 A95 95 0 1 0 275 105 Z",
+              "M176 200 V218 M184 200 V218"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
+  },
+  "card": {
+    "formula": "rutherford",
+    "symbols": [
+      {
+        "symbol": "y",
+        "id": "count"
+      },
+      {
+        "symbol": "n",
+        "id": "atoms"
+      },
+      {
+        "symbol": "t",
+        "id": "thickness"
+      },
+      {
+        "symbol": "b",
+        "id": "approach"
+      },
+      {
+        "symbol": "Q",
+        "id": "alphas"
+      },
+      {
+        "symbol": "φ",
+        "id": "angle"
+      },
+      {
+        "symbol": "r",
+        "id": "distance"
+      }
+    ],
+    "experiment": {
+      "authors": "Geiger & Marsden",
+      "journal": "Phil. Mag.",
+      "volume": "25",
+      "pages": "604-623",
+      "year": 1913
+    },
+    "source": {
+      "authors": "Rutherford",
+      "journal": "Phil. Mag.",
+      "volume": "21",
+      "pages": "669-688",
+      "year": 1911
     }
   }
 }

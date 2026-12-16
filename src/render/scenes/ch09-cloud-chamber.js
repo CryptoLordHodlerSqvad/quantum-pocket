@@ -2,23 +2,21 @@ import {
   BoxGeometry,
   CircleGeometry,
   CylinderGeometry,
-  DirectionalLight,
   Group,
-  HemisphereLight,
   TorusGeometry,
 } from 'three';
-import { COLOURS, buildTable, part } from '../bench-models.js';
+import { COLOURS, benchLights, buildTable, part } from '../bench-models.js';
 
 const HALF_PI = Math.PI / 2;
 const CHAMBER_X = 0.2;
 const CHAMBER_Y = 0.5;
 const DRUM = 0.33;
-const VELVET = 0x1b1d22;
-const LEAD = 0x6b6f76;
-const COPPER = 0xb87333;
-const SKY = 0x1d2b53;
-const RAY = 0xcfe3ff;
-const ZINC = 0xdff3d0;
+const VELVET = 'detail';
+const LEAD = 'metal';
+const COPPER = 'body';
+const SKY = 'detail';
+const RAY = 'body';
+const ZINC = 'body';
 
 function lying(geometry) {
   geometry.rotateZ(HALF_PI);
@@ -113,9 +111,7 @@ export function cloudChamberBench(track) {
   const counter = buildCounter(track);
   screen.visible = false;
   counter.visible = false;
-  const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
-  const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(2, 3, 4);
+  const [hemisphere, sun] = benchLights();
   return {
     parts: [table, rays, plate, chamber, magnet, screen, counter, hemisphere, sun],
     targets: { source: rays, sample: plate, detector: chamber, accessory: magnet },

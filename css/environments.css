@@ -4,12 +4,13 @@
   --font-mono: 'QP Mono', 'QP Mono Fallback', ui-monospace, Menlo, Consolas, monospace;
   --accent-press: #0a1a3f;
   --grid-v: var(--grid);
+  --paper: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid-v) 1px, transparent 1px);
   --shadow: 2px 3px 0 var(--shade);
   --shadow-button: 3px 4px 0 var(--shade);
   color: var(--text);
   font-family: var(--font);
   background-color: var(--bg);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid-v) 1px, transparent 1px);
+  background-image: var(--paper);
   background-size: var(--grid-size) var(--grid-size);
   background-attachment: local;
 }
@@ -41,6 +42,7 @@
   --grid-size: 20px;
   --shade: #0c2b57;
   --mark: #ffd65a;
+  --band: rgb(238 244 255 / 30%);
 }
 [data-style='plate'] {
   --bg: #0b0c0e;
@@ -56,6 +58,8 @@
   --grid-v: transparent;
   --grid-size: 20px;
   --shade: #000000;
+  --glass: #050506;
+  --glass-2: #0d0e11;
 }
 [data-style='notes'] {
   --bg: #fbf5e1;
@@ -103,6 +107,7 @@
     --grid: #13305a;
     --shade: #04101f;
     --mark: #f2c94c;
+    --band: rgb(230 238 252 / 30%);
   }
   [data-style='notes'] {
     --bg: #1f2228;

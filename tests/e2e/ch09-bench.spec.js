@@ -2,14 +2,16 @@ import { test, expect } from '@playwright/test';
 import { assembleChamberBench, expectedTextInPage, openChapter9 } from './helpers/ch09.js';
 import { expectStage, screen } from './helpers/game.js';
 import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function reachChamberBench(page) {
   await openChapter9(page);
   await page.tap('[data-depth="explorer"]');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="positive"] button');
+  await page.tap('.chapter-card[data-hypothesis="positive"] button:not(.term)');
   await expectStage(page, 'bench');
+  await chooseBenchView(page, '3d');
 }
 
 async function swapInto(page, placed, instrument, slot) {

@@ -1,5 +1,6 @@
 import { SLOTS } from '../game/bench.js';
 import { checkCharacters } from './characters.js';
+import { checkCard } from './schema-card.js';
 
 export const GRADES = Object.freeze(['documented', 'told']);
 export const VIEWS = Object.freeze(['then', 'today']);
@@ -7,8 +8,8 @@ export const ANECDOTE_MOMENTS = Object.freeze(['read', 'bench', 'verdict', 'expl
 
 const CHAPTER_ID = /^ch\d{2}$/;
 
-const at = (value) => (value !== null && typeof value === 'object' ? value : {});
-const isText = (value) => typeof value === 'string' && value.trim() !== '';
+export const at = (value) => (value !== null && typeof value === 'object' ? value : {});
+export const isText = (value) => typeof value === 'string' && value.trim() !== '';
 const isBoolean = (value) => typeof value === 'boolean';
 const isGrade = (value) => GRADES.includes(value);
 const isView = (value) => VIEWS.includes(value);
@@ -16,7 +17,7 @@ const isChapterId = (value) => isText(value) && CHAPTER_ID.test(value);
 const isSlot = (value) => SLOTS.includes(value);
 const isMoment = (value) => ANECDOTE_MOMENTS.includes(value);
 
-function check(path, value, isValid) {
+export function check(path, value, isValid) {
   if (isValid(value)) return [];
   const reason = value === undefined ? 'missing' : `invalid ${JSON.stringify(value)}`;
   return [`${path}: ${reason}`];
@@ -46,6 +47,7 @@ function checkAnecdote(hypothesisIds) {
       : node.hypothesis === undefined ? [] : [`${path}.hypothesis: only with at "verdict"`];
     return [
       ...checkItem(path, item),
+      ...check(`${path}.person`, node.person, isText),
       ...checkOptional(`${path}.at`, node.at, isMoment),
       ...hypothesisProblems,
     ];
@@ -62,7 +64,7 @@ function checkDuplicateIds(name, list) {
   return [...new Set(duplicates)].map((id) => `${name}: duplicate id ${JSON.stringify(id)}`);
 }
 
-function checkList(name, value, checkEntry, min) {
+export function checkList(name, value, checkEntry, min) {
   if (!Array.isArray(value)) return [`${name}: missing`];
   const tooFew = value.length < min ? [`${name}: needs at least ${min}`] : [];
   const entries = value.flatMap((entry, index) => checkEntry(`${name}[${index}]`, entry));
@@ -187,6 +189,7 @@ export function validateChapter(chapter, dictionaries) {
     ...checkList('anecdotes', node.anecdotes, checkAnecdote(hypothesisIds), 0),
     ...checkList('history', node.history, checkItem, 0),
     ...(node.characters === undefined ? [] : checkCharacters(node.characters, node.id, dictionaries)),
+    ...(node.card === undefined ? [] : checkCard(node.card, node.id, formulaIds ?? [], dictionaries)),
     ...checkKeys(keyedNodes(node), node.id, dictionaries),
   ];
 }

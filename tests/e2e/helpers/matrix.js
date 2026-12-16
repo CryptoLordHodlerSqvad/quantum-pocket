@@ -69,7 +69,7 @@ export async function runNature(page) {
 }
 
 export async function playHypothesisRight(page, chapter, depth, id) {
-  await page.tap(`.chapter-card[data-hypothesis="${id}"] button`);
+  await page.tap(`.chapter-card[data-hypothesis="${id}"] button:not(.term)`);
   await expectStage(page, 'bench');
   await assembleRightBench(page, chapter);
   await page.tap('#chapter-action');

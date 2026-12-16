@@ -21,6 +21,7 @@
     "view": "then",
     "note": "pp. 1-4: stability of the nuclear atom and the lack of a characteristic length in classical electrodynamics"
   },
+  "prerequisites": [{ "chapter": "ch03", "key": "ch04.known.ch03" }, { "chapter": "ch01", "key": "ch04.known.ch01" }],
   "instruments": [
     {
       "id": "hydrogen-tube",
@@ -210,6 +211,7 @@
   "anecdotes": [
     {
       "id": "fifth-line",
+      "person": "Balmer",
       "key": "ch04.anecdote.fifthLine",
       "params": {
         "fifth": 396.97
@@ -222,6 +224,7 @@
     },
     {
       "id": "girls-school",
+      "person": "Balmer",
       "key": "ch04.anecdote.girlsSchool",
       "source": "Dictionary of Scientific Biography, Balmer, Johann Jakob (C. L. Maier); Balmer, Ann. Phys. 25, 80 (1885)",
       "grade": "documented",
@@ -230,6 +233,7 @@
     },
     {
       "id": "twelve-lines",
+      "person": "Bohr",
       "key": "ch04.anecdote.twelveLines",
       "params": {
         "tube": 12,
@@ -242,6 +246,7 @@
     },
     {
       "id": "other-orders",
+      "person": "Balmer",
       "key": "ch04.anecdote.otherOrders",
       "source": "Balmer, Ann. Phys. 25, 84-85 (1885)",
       "grade": "documented",
@@ -250,6 +255,7 @@
     },
     {
       "id": "ionisation",
+      "person": "Franck, Hertz",
       "key": "ch04.anecdote.ionisation",
       "params": {
         "voltage": 4.9
@@ -262,6 +268,7 @@
     },
     {
       "id": "not-observed",
+      "person": "Bohr",
       "key": "ch04.anecdote.notObserved",
       "source": "Bohr, Phil. Mag. 26, 9 (1913)",
       "grade": "documented",
@@ -412,5 +419,271 @@
     "source": "Bohr, Phil. Mag. 26, 7 (1913)",
     "grade": "documented",
     "note": "ch04.ladder.ask paraphrases Bohr's two principal assumptions, p. 7: the passing between stationary states cannot be treated by ordinary mechanics, and it is followed by one homogeneous radiation with energy h nu (lead and physics review, 13/12/2026; the earlier text was about the bench, while the aid ladder runs on the hypotheses screen)"
+  },
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch04.schematic.title",
+    "scale": "ch04.schematic.scale",
+    "source": "Bohr, Phil. Mag. 26 (1913); Balmer, Ann. Phys. 25 (1885)",
+    "grade": "documented",
+    "note": "the instruments are documented (see instruments); the layout is a game choice: neither source describes a spectrograph with lengths, and no spectrograph paper was read for #381, so nothing is printed and nothing is to scale. Franck-Hertz is text only (#44) and is not drawn. Nothing leaves the sample and the plate is blank: lines or a rainbow is the prediction. Plan approved on #381 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 18,
+        "width": 146,
+        "height": 200
+      },
+      "sample": {
+        "x": 151,
+        "y": 18,
+        "width": 80,
+        "height": 200
+      },
+      "detector": {
+        "x": 232,
+        "y": 18,
+        "width": 124,
+        "height": 200
+      }
+    },
+    "instruments": {
+      "hydrogen-tube": {
+        "parts": [
+          {
+            "key": "ch04.schematic.tube",
+            "callout": [
+              70,
+              44
+            ],
+            "paths": [
+              "M30 72 H120 V88 H30 Z",
+              "M30 80 H14 M120 80 H136",
+              "M36 76 V84 M114 76 V84"
+            ]
+          },
+          {
+            "key": "ch04.schematic.light",
+            "callout": [
+              130,
+              104
+            ],
+            "paths": [],
+            "band": [
+              "M120 76 H194 V84 H120 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "incandescent-lamp": {
+        "parts": [
+          {
+            "key": "ch04.schematic.lamp",
+            "callout": [
+              70,
+              44
+            ],
+            "paths": [
+              "M100 80 A20 20 0 1 0 60 80 A20 20 0 1 0 100 80 Z",
+              "M72 100 V112 H88 V100",
+              "M72 84 L76 74 L80 84 L84 74 L88 84"
+            ]
+          },
+          {
+            "key": "ch04.schematic.light",
+            "callout": [
+              130,
+              104
+            ],
+            "paths": [],
+            "band": [
+              "M100 76 H194 V84 H100 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "grating": {
+        "parts": [
+          {
+            "key": "ch04.schematic.grating",
+            "callout": [
+              196,
+              30
+            ],
+            "paths": [
+              "M194 50 H200 V110 H194 Z",
+              "M200 56 H204 M200 64 H204 M200 72 H204 M200 80 H204 M200 88 H204 M200 96 H204 M200 104 H204"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "simple-lens": {
+        "parts": [
+          {
+            "key": "ch04.schematic.lens",
+            "callout": [
+              196,
+              30
+            ],
+            "paths": [
+              "M197 50 Q211 80 197 110 Q183 80 197 50 Z"
+            ]
+          }
+        ],
+        "dimensions": []
+      },
+      "photographic-plate": {
+        "parts": [
+          {
+            "key": "ch04.schematic.camera",
+            "callout": [
+              300,
+              60
+            ],
+            "paths": [
+              "M252 120 L300 98 L326 154 L278 176 Z",
+              "M300 98 L326 154",
+              "M296 104 L318 152"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
+  },
+  "card": {
+    "formula": "bohr",
+    "symbols": [
+      {
+        "symbol": "ν",
+        "id": "frequency"
+      },
+      {
+        "symbol": "m",
+        "id": "mass"
+      },
+      {
+        "symbol": "e",
+        "id": "charge"
+      },
+      {
+        "symbol": "h",
+        "id": "planck"
+      },
+      {
+        "symbol": "τ₁, τ₂",
+        "id": "states"
+      }
+    ],
+    "experiment": {
+      "authors": "Paschen",
+      "journal": "Ann. Phys.",
+      "volume": "27",
+      "pages": "537-570",
+      "year": 1908
+    },
+    "source": {
+      "authors": "Bohr",
+      "journal": "Phil. Mag.",
+      "volume": "26",
+      "pages": "1-25",
+      "year": 1913
+    }
+  },
+  "historical": {
+    "points": [
+      {
+        "id": "angstromHAlpha",
+        "axis": "x",
+        "inside": true,
+        "value": 656.39,
+        "unit": "nm",
+        "decimals": 2,
+        "at": {
+          "upper": 3
+        },
+        "source": {
+          "authors": "Balmer",
+          "journal": "Ann. Phys.",
+          "volume": 25,
+          "pages": "80-87",
+          "year": 1885,
+          "locator": "table of Angstrom's four lines, p. 81"
+        },
+        "grade": "documented",
+        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 6562.10 (1e-7 mm, in air) for the line 3 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle hanging inside the plate from its top edge (inside: the axis title sits above the edge); shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
+      },
+      {
+        "id": "angstromHBeta",
+        "axis": "x",
+        "inside": true,
+        "value": 486.21,
+        "unit": "nm",
+        "decimals": 2,
+        "at": {
+          "upper": 4
+        },
+        "source": {
+          "authors": "Balmer",
+          "journal": "Ann. Phys.",
+          "volume": 25,
+          "pages": "80-87",
+          "year": 1885,
+          "locator": "table of Angstrom's four lines, p. 81"
+        },
+        "grade": "documented",
+        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 4860.74 (1e-7 mm, in air) for the line 4 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle hanging inside the plate from its top edge (inside: the axis title sits above the edge); shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
+      },
+      {
+        "id": "angstromHGamma",
+        "axis": "x",
+        "inside": true,
+        "value": 434.13,
+        "unit": "nm",
+        "decimals": 2,
+        "at": {
+          "upper": 5
+        },
+        "source": {
+          "authors": "Balmer",
+          "journal": "Ann. Phys.",
+          "volume": 25,
+          "pages": "80-87",
+          "year": 1885,
+          "locator": "table of Angstrom's four lines, p. 81"
+        },
+        "grade": "documented",
+        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 4340.1 (1e-7 mm, in air) for the line 5 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle hanging inside the plate from its top edge (inside: the axis title sits above the edge); shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
+      },
+      {
+        "id": "angstromHDelta",
+        "axis": "x",
+        "inside": true,
+        "value": 410.24,
+        "unit": "nm",
+        "decimals": 2,
+        "at": {
+          "upper": 6
+        },
+        "source": {
+          "authors": "Balmer",
+          "journal": "Ann. Phys.",
+          "volume": 25,
+          "pages": "80-87",
+          "year": 1885,
+          "locator": "table of Angstrom's four lines, p. 81"
+        },
+        "grade": "documented",
+        "note": "read for #467 on the archive.org OCR of Ann. Phys. 25 issue 5 (sim_annalen-der-physik_1885_25_5): Angstrom 4101.2 (1e-7 mm, in air) for the line 6 -> 2 as Balmer quotes it. Converted to vacuum with Edlen 1966 standard air (15 C, 101325 Pa): lambda_vac = n lambda_air, n - 1 = 1e-8 [8342.13 + 2406030/(130 - s^2) + 15997/(38.9 - s^2)], s = 1/lambda in 1/um; 1 nm = 10 A. The engine (reduced mass, CODATA) is 0.04-0.08 nm longer: Angstrom's scale, not the engine. Angstrom measured in 1868; the source is Balmer's paper. No uncertainty published. Solid triangle hanging inside the plate from its top edge (inside: the axis title sits above the edge); shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
+      }
+    ]
   }
 }

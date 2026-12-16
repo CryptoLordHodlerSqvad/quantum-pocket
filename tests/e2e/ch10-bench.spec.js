@@ -7,13 +7,14 @@ import {
   playFromPrediction,
 } from './helpers/ch10.js';
 import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function reachLocalBench(page) {
   await openChapter10(page);
   await page.tap('[data-depth="explorer"]');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="local"] button');
+  await page.tap('.chapter-card[data-hypothesis="local"] button:not(.term)');
   await expectStage(page, 'bench');
 }
 
@@ -35,6 +36,7 @@ test('the chapter 10 bench shows three ghost places and stays within its budget'
   const errors = trackConsoleErrors(page);
 
   await reachLocalBench(page);
+  await chooseBenchView(page, '3d');
   const state = await screen(page);
   expect(state.bench.scene.places).toEqual({ source: 'ghost', sample: 'ghost', detector: 'ghost' });
 
@@ -91,7 +93,7 @@ test('without WebGL the chapter 10 bench still runs to the verdict', async ({ pa
   await page.tap('[data-depth="explorer"]');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="local"] button');
+  await page.tap('.chapter-card[data-hypothesis="local"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBellBench(page);
   await page.tap('#chapter-action');

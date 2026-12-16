@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { centre, press } from './helpers/drag.js';
 import { screen, expectStage, reachBench } from './helpers/game.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 test('bench re-entry: three leaves and returns, then one long drag shows one ghost and mounts once', async ({
   page,
@@ -10,11 +11,12 @@ test('bench re-entry: three leaves and returns, then one long drag shows one gho
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   for (let i = 0; i < 3; i += 1) {
     await page.goBack();
     await expectStage(page, 'hypotheses');
-    await page.tap('.chapter-card[data-hypothesis="wien"] button');
+    await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
     await expectStage(page, 'bench');
   }
 
@@ -33,6 +35,7 @@ test('leaving the bench during a drag removes the ghost', async ({ page, browser
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
   await reachBench(page);
+  await chooseBenchView(page, '3d');
 
   const from = await centre(page, '[data-instrument="cavity"]');
   const to = await centre(page, '[data-slot="source"]');
@@ -75,7 +78,7 @@ test('leaving the bench removes the drawer drag listeners', async ({ page }) => 
     await page.goBack();
     await expectStage(page, 'hypotheses');
     await expect.poll(listeners).toBe(0);
-    await page.tap('.chapter-card[data-hypothesis="wien"] button');
+    await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
     await expectStage(page, 'bench');
     await expect.poll(listeners).toBe(1);
   }

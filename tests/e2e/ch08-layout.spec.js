@@ -19,7 +19,7 @@ async function openHypotheses(page, depth) {
 
 async function reachPredict(page, depth) {
   await openHypotheses(page, depth);
-  await page.tap('.chapter-card[data-hypothesis="dots"] button');
+  await page.tap('.chapter-card[data-hypothesis="dots"] button:not(.term)');
   await expectStage(page, 'bench');
   await expectLayout(page);
 
@@ -72,7 +72,7 @@ test('chapter 8 keeps the focus above the action band and explore stays still', 
   await openHypotheses(page, 'explorer');
   await expectFocusAboveBand(page);
 
-  await page.tap('.chapter-card[data-hypothesis="dots"] button');
+  await page.tap('.chapter-card[data-hypothesis="dots"] button:not(.term)');
   await expectStage(page, 'bench');
   await expectFocusAboveBand(page);
 

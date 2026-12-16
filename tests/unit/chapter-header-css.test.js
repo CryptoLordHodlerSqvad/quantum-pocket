@@ -19,9 +19,14 @@ test('the chapter nav spreads Back and Notebook to the two ends', () => {
   assert.ok(body.includes('justify-content: space-between'));
 });
 
-test('the chapter bar never wraps onto a second row', () => {
+test('the chapter bar may wrap onto a second row', () => {
   const body = ruleBody(headerCss, '.chapter-bar');
-  assert.ok(!body.includes('flex-wrap'));
+  assert.ok(body.includes('flex-wrap: wrap'));
+});
+
+test('the step grows from a 10rem basis, so at normal text it shares the row with the depth button', () => {
+  const body = ruleBody(headerCss, '.chapter-bar #chapter-step');
+  assert.ok(body.includes('flex: 1 1 10rem'));
 });
 
 test('chapter.css no longer holds the header bar rules', () => {

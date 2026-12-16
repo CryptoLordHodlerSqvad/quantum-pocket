@@ -97,7 +97,7 @@ button:disabled {
 
 .lab-row {
   display: grid;
-  grid-template-columns: 44px 1fr 44px;
+  grid-template-columns: minmax(44px, auto) 1fr minmax(44px, auto);
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
@@ -108,13 +108,14 @@ button:disabled {
 }
 
 .lab-row button {
-  height: 44px;
+  min-height: 44px;
   font: inherit;
   font-size: 1.25rem;
 }
 
 .lab-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;

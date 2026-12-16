@@ -1,0 +1,42 @@
+[data-style='plate'] {
+  color-scheme: dark;
+}
+
+[data-style='plate'] #chapter-count {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+[data-style='plate'] #chapter-stage .chart:not(.chart-thumb) {
+  box-sizing: border-box;
+  padding: 4px 8px;
+  background: linear-gradient(var(--glass-2), var(--glass));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+[data-style='plate'] #explore-box,
+[data-style='plate'] .explore-stage {
+  background: var(--glass);
+}
+
+[data-style='plate'] #chapter-stage #explore-box .chart {
+  background: none;
+  border: 0;
+}
+
+[data-style='plate'] .explore-label,
+[data-style='plate'] #explore-strip {
+  font-family: var(--font-mono);
+}
+
+[data-style='plate'] #explore-strip {
+  background: var(--surface);
+}

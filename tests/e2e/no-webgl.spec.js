@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { trackConsoleErrors } from './helpers/page-checks.js';
-import { screen, expectStage } from './helpers/game.js';
+import { screen, expectStage, waitForGame } from './helpers/game.js';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -15,6 +15,7 @@ test.beforeEach(async ({ page }) => {
 test('no WebGL: the game starts and the chapter works without the lab', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('./?seed=7');
+  await waitForGame(page);
   await expect(page.locator('#chapter-entry')).toBeVisible();
   await expect(page.locator('#lab-entry')).toHaveCount(0);
   await expect(page.locator('#main-action')).toBeVisible();
@@ -25,7 +26,7 @@ test('no WebGL: the game starts and the chapter works without the lab', async ({
   await expectStage(page, 'read');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
 
   await page.tap('[data-instrument="cavity"]');

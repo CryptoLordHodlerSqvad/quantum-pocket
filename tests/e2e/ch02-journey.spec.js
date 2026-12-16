@@ -71,7 +71,7 @@ for (const depth of DEPTHS) {
     await page.tap('#chapter-action');
     await expectStage(page, 'hypotheses');
 
-    await page.tap('.chapter-card[data-hypothesis="wave"] button');
+    await page.tap('.chapter-card[data-hypothesis="wave"] button:not(.term)');
     await expectStage(page, 'bench');
     expect((await screen(page)).bench.ready).toBe(false);
     await assembleLithiumBench(page);
@@ -91,7 +91,7 @@ for (const depth of DEPTHS) {
     await expectStage(page, 'hypotheses');
     await expect(page.locator('.chapter-card[data-hypothesis="wave"]')).toHaveClass(/discarded/);
 
-    await page.tap('.chapter-card[data-hypothesis="einstein"] button');
+    await page.tap('.chapter-card[data-hypothesis="einstein"] button:not(.term)');
     await expectStage(page, 'bench');
     expect((await screen(page)).bench.ready).toBe(true);
     await page.tap('#chapter-action');
@@ -137,7 +137,7 @@ test('chapter 2 at the researcher depth resumes halfway after a reload', async (
   await page.tap('[data-depth="researcher"]');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="wave"] button');
+  await page.tap('.chapter-card[data-hypothesis="wave"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleLithiumBench(page);
   await page.tap('#chapter-action');

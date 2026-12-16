@@ -2,8 +2,10 @@ import { createShellMenu } from './shell-menu.js';
 import { createTimeline, pickChapter } from './timeline.js';
 import { element, button } from './chapter-views.js';
 import { SUPPORTED } from '../i18n/lang.js';
-import { chapterStatus } from '../state/progress.js';
+import { chapterStatus, snapshotOf } from '../state/progress.js';
 import { dismissBoot } from './boot.js';
+import { isJourneyEarned } from '../state/journey.js';
+import { setStyle } from './screen-style.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -63,9 +65,10 @@ function labButton(doc, label, onTap, id) {
   return node;
 }
 
-export function mainActionOf({ t, playable, snapshot, id }) {
-  const target = pickChapter(playable, snapshot, id);
-  const key = mainActionKey(target.id === id ? snapshot : null);
+export function mainActionOf({ t, playable, snapshot, id, others = {} }) {
+  const target = pickChapter(playable, snapshot, id, others);
+  if (!target) return null;
+  const key = mainActionKey(snapshotOf({ chapter: id, snapshot, others }, target.id));
   const label =
     playable.length < 2
       ? t(key)
@@ -73,12 +76,24 @@ export function mainActionOf({ t, playable, snapshot, id }) {
   return { id: target.id, label };
 }
 
-export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, openChapter, openQubit, openLab }) {
+export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, openChapter, openEnd, openQubit, openLab, depth }) {
   const menu = createShellMenu(doc, []);
   const playable = chapters.filter((entry) => !entry.coming);
   const timeline = createTimeline({ doc, t, chapters, onOpen: openChapter });
+  const journey = button(doc, t('action.journey'), () => openEnd());
+  journey.id = 'journey-entry';
+  const what = element(doc, 'p', 'home-what');
+  what.textContent = t('home.what');
+  const order = element(doc, 'p', 'home-order', 'home-order');
+  order.textContent = t('home.order');
+  const story = element(doc, 'p', 'home-story');
+  story.textContent = t('home.story');
   menu.append(
     createHeader({ doc, t, lang, chooseLang }),
+    journey,
+    what,
+    order,
+    story,
     timeline.element,
     createLabs({ doc, t, hasLab, openQubit, openLab }),
   );
@@ -86,14 +101,23 @@ export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, 
   function show(progress) {
     const id = progress.chapter ?? playable[0]?.id;
     menu.hidden = false;
-    timeline.update(progress.snapshot, id, progress.others ?? {});
-    const action = mainActionOf({ t, playable, snapshot: progress.snapshot, id });
-    shell.setMainAction(action.label, () => openChapter(action.id));
+    const others = progress.others ?? {};
+    journey.hidden = !isJourneyEarned(progress, playable.map((entry) => entry.id));
+    const guided = depth() === 'explorer';
+    order.hidden = !guided || playable.length < 2;
+    story.hidden = guided || playable.length < 2;
+    timeline.update(progress.snapshot, id, others, guided);
+    const action = mainActionOf({ t, playable, snapshot: progress.snapshot, id, others });
+    if (action) shell.setMainAction(action.label, () => openChapter(action.id));
+    setStyle(menu, 'story');
+    setStyle(doc.getElementById('main-action'), 'story');
     dismissBoot(doc);
   }
 
   function hide() {
     menu.hidden = true;
+    setStyle(menu, null);
+    setStyle(doc.getElementById('main-action'), null);
   }
 
   return Object.freeze({ show, hide });

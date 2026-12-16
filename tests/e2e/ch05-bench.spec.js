@@ -2,14 +2,16 @@ import { test, expect } from '@playwright/test';
 import { expectedTextInPage, assembleSilverBench, openChapter5 } from './helpers/ch05.js';
 import { expectStage, screen } from './helpers/game.js';
 import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';
+import { chooseBenchView } from './helpers/schematic.js';
 
 async function reachClassicalBench(page) {
   await openChapter5(page);
   await page.tap('[data-depth="explorer"]');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="classical"] button');
+  await page.tap('.chapter-card[data-hypothesis="classical"] button:not(.term)');
   await expectStage(page, 'bench');
+  await chooseBenchView(page, '3d');
 }
 
 test('the chapter 5 bench shows three ghost places and stays within its budget', async ({ page }) => {

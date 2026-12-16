@@ -4,7 +4,6 @@ import { reachExplore } from './helpers/explore.js';
 import { screen } from './helpers/game.js';
 
 const MIN_DARK_RATIO = 1.9;
-const MIN_LIGHT_RATIO = 12;
 
 function medianEdgeRatio(b64) {
   return (async () => {
@@ -46,7 +45,7 @@ async function sideEdgeRatio(page) {
   return page.evaluate(medianEdgeRatio, png.toString('base64'));
 }
 
-test('explore: the cavity takes the dark shade on a dark page and its shaded side stays apart from the background', async ({ page }) => {
+test('explore: the cavity keeps the dark shade on the plate in both themes and its shaded side stays apart from the background', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.setViewportSize({ width: 360, height: 640 });
@@ -56,7 +55,7 @@ test('explore: the cavity takes the dark shade on a dark page and its shaded sid
   await expect.poll(() => sideEdgeRatio(page)).toBeGreaterThanOrEqual(MIN_DARK_RATIO);
 
   await page.emulateMedia({ colorScheme: 'light' });
-  await expect.poll(async () => (await screen(page)).explore.scene.shade).toBe('light');
-  await expect.poll(() => sideEdgeRatio(page)).toBeGreaterThanOrEqual(MIN_LIGHT_RATIO);
+  await expect.poll(async () => (await screen(page)).explore.scene.shade).toBe('dark');
+  await expect.poll(() => sideEdgeRatio(page)).toBeGreaterThanOrEqual(MIN_DARK_RATIO);
   expectNoConsoleErrors(errors);
 });

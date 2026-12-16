@@ -209,6 +209,134 @@ recalls...").
 - Neither used two slits: they used a biprism, a charged wire that splits the electron's wave in two. Source: Am.
   J. Phys. 57, 117. **Documented.**
 
+## The player's role per chapter
+
+The player is a junior collaborator of the people of each chapter except chapter 8 (#364 D, #385): a student, an assistant, a
+technician, a visitor. The role helps, measures and watches. It never makes the discovery, never suggests the
+idea, and does not change the physics or the hypotheses offered: the cards, the engines and the predictions are
+the same whoever the player is. Every line a person says to the player is reconstructed (dashed border) unless it
+carries a source (solid border). Under each paragraph, **checked** means read in this session (#385),
+**chapter data** means a source already cited in this file or in `data/chapters/chNN.json`.
+
+### 1. Planck, 1900
+The player is a young assistant in the optical laboratory of the Physikalisch-Technische Reichsanstalt in Berlin
+(Charlottenburg) in October 1900, helping Rubens and Kurlbaum read the far-infrared intensities (the PTR as their place in 1900 is checked for
+Rubens; for Kurlbaum his post there from 1891). Rubens and
+Kurlbaum talk on the bench and in "Nature answers"; Planck, at the University of Berlin, appears on the
+hypotheses screen only through his formula of 19 October, as presented to the German Physical Society. The
+player hears of it; the formula is Planck's.
+- Checked: Rubens did his 1900 black-body measurements at the PTR (Wikipedia, Heinrich Rubens); Kurlbaum worked
+  in the PTR optical laboratory from 1891 (Wikipedia, Ferdinand Kurlbaum).
+- Chapter data: Rubens-Kurlbaum 1900 and Planck, Verh. DPG 2 (19 October). The visit of 7 October is recalled.
+
+### 2. Einstein and Millikan, 1914-1916
+The player is a graduate student in Millikan's laboratory at the Ryerson Physical Laboratory, University of
+Chicago, while the photoelectric measurements of the 1916 paper are taken. Millikan talks on the bench and in
+"Nature answers", sceptical of the light quantum as he wrote in 1916. Einstein (Bern, 1905) never meets the
+player: his hypothesis is a paper the player reads on the hypotheses screen.
+- Checked: affiliation "Ryerson Physical Laboratory, University of Chicago" of Phys. Rev. 7, 355 (APS abstract
+  page); Millikan professor at Chicago from 1910, to Caltech in 1921 (Wikipedia, Robert Andrews Millikan).
+- Chapter data: Einstein 1905; Millikan's "bold, not to say reckless" (1916).
+
+### 3. Rutherford, 1909-1913
+The player is a student in Rutherford's laboratory at the Victoria University of Manchester, a fellow of the
+undergraduate Marsden, helping Geiger count scintillations in the dark. Geiger talks on the bench (the existing
+"Ask Geiger" help) and on the hypotheses screen (prototype #370); Rutherford appears through his 1936
+recollection in a solid box. The large-angle question is Rutherford's answer to Geiger, the counts are Geiger and
+Marsden's, the 1911 theory is Rutherford's: the player only counts beside them, up to 1912. The 1913
+confirmation is Geiger and Marsden's paper, reported in "How it went", not played as a scene.
+- Checked: Rutherford Langworthy Professor at Manchester 1907-1919 (Wikipedia, Ernest Rutherford); Marsden a
+  20-year-old student in 1909, to Wellington in 1915 (Wikipedia, Ernest Marsden); Geiger in Manchester from
+  1907, to the PTR in Charlottenburg in 1912 (Wikipedia, Hans Geiger).
+- Checked (#62): Geiger at Manchester 1906-1912 by the NDB (1907 by Wikipedia), then head of the radioactivity
+  laboratory of the PTR in Charlottenburg in 1912 (Fünfer, Neue Deutsche Biographie 6, 141, 1964), so the scene
+  stays before his departure.
+- To verify: when the 1913 counts were taken; Phil. Mag. 25, 604 (1913) gives no affiliation or received date,
+  only Rutherford's radium emanation (p. 623).
+
+### 4. Bohr, 1913-1914
+The spectra were measured elsewhere (Ångström's lines, as Balmer quotes them) and the Franck-Hertz curve in
+Berlin, so no laboratory scene is invented. The player is a student at the University of Copenhagen in 1913,
+where Bohr is a docent, working through the published wavelengths. Bohr talks on the
+hypotheses screen and in "How it went", always as the author of the model, never as an experimenter. On the
+bench the player reads the published lines; Franck and Hertz are cited from their 1914 papers, with their own
+reading (ionization) stated, and do not talk.
+- Checked: Bohr Privatdocent at Copenhagen from 1912, docent approved in July 1913, reader in Manchester from
+  October 1914 (Wikipedia, Niels Bohr).
+- Chapter data: Balmer 1885 with Ångström's values; Franck-Hertz, Verh. DPG 16 (1914).
+- Checked (#62): Bohr lectured as privatdocent on the mechanical foundations of thermodynamics (16 October to
+  18 December 1912), and from the docentship of 16 July 1913 taught physics to medical students (Pais, Niels
+  Bohr's Times, 1991, pp. 135 and 163); no source has him teaching atomic spectra. The role stays a student
+  reading the published data, not a pupil of a named course.
+
+### 5. Stern and Gerlach, 1922
+The player is a student assistant in Frankfurt in February 1922, beside Gerlach, who runs the apparatus at the
+Physikalischer Verein. Stern is already professor in Rostock: he talks only through letters and Gerlach's
+telegram ("Bohr is right after all"), never in the room. The railway strike, the realignment and the two traces
+are Gerlach's; the idea of the experiment is Stern's (1921). The player watches and hands tools.
+- Checked: experiment in February 1922 at the Physikalischer Verein, Frankfurt (Wikipedia, Otto Stern);
+  Gerlach professor at Frankfurt from 1921, the experiment carried out by Gerlach alone, Stern having left for
+  Rostock in 1921 (Wikipedia, Walther Gerlach, citing Gentner).
+- Chapter data: Friedrich and Herschbach, Physics Today 56(12), 53 (2003); Stern, Z. Phys. 7, 249 (1921).
+
+### 6. Compton, 1922
+The player is a graduate student in Compton's department at Washington University in St Louis in 1922,
+reading the spectrometer at the angles Compton chose; slits and spectrometer stay fixed, as in his figure.
+Compton talks on the bench and the hypotheses screen. Debye (Zurich) and Duane (Harvard) never meet the
+player: they appear as papers in "How it went".
+- Checked: Compton Wayman Crow Professor and head of physics at Washington University in St Louis from 1920,
+  the 1922 finding made there (Wikipedia, Arthur Compton).
+- Chapter data: Compton, Phys. Rev. 21, 483 (1923); Debye, Phys. Z. 24, 161; Clark-Duane 1923.
+
+### 7. Matter waves, 1926-1927
+The player is a junior assistant at Bell Telephone Laboratories in New York in 1927, beside Germer, himself a
+laboratory assistant then, and Davisson. Davisson and Germer talk on the bench and in "Nature answers"; the
+peak is theirs. De Broglie's idea reaches the player as the 1924 thesis on the hypotheses screen; G. P.
+Thomson (Aberdeen) and Kennard appear only as papers.
+- Checked: affiliation "Bell Telephone Laboratories, Inc., New York, N.Y." of Phys. Rev. 30, 705 (APS abstract
+  page); experiment 1923-1927 at Western Electric, later Bell Labs (Wikipedia, Davisson-Germer experiment);
+  Germer at Bell Labs from 1919, a lab assistant during the experiment (Wikipedia, Lester Germer).
+- Chapter data: Gehrenbeck, Physics Today 31(1), 34 (1978).
+
+### 8. Schrödinger and Born, an ideal modern experiment
+No laboratory of 1926 measured positions in the hydrogen atom, so this chapter stays outside the collaborator
+scheme: there is no historical scene and no historical role. The player is a student today who runs the ideal measurement the game computes, one atom per point. Schrödinger (Zurich) and
+Born (Göttingen) do not talk to the player; they appear only through their 1926 papers on the hypotheses screen
+and in "How it went", paraphrased as the anecdotes say, with Pauli's density of position credited to Pauli.
+- Chapter data: Schrödinger, Ann. Phys. 79-81 (1926); Born, Z. Phys. 37, 863 (1926); Pauli, Z. Phys. 41, 83.
+
+### 9. Anderson, 1932
+The player is a graduate student helping with the cloud-chamber photographs at the California Institute of
+Technology in Pasadena in 1932, in the group Millikan directs. Anderson talks on the bench and in "Nature
+answers": the reading of the 2 August photograph is his. Dirac never meets the player: his 1931 prediction is a
+paper, and Anderson's 1933 article is cited as written.
+- Checked: Anderson research fellow at Caltech from 1930 under Millikan, professor from 1933 (Wikipedia, Carl
+  David Anderson).
+- Chapter data: Anderson, Science 76, 238 (1932) and Phys. Rev. 43, 491 (1933); Dirac 1931.
+
+### 10. Entanglement, 1981-1982
+The player is a student intern in Aspect's group at the Institut d'Optique in Orsay, in the static-polarizer
+run that gives S (Aspect, Grangier and Roger, PRL 49, 91, July 1982), beside the research engineer Roger and the
+student Grangier. Aspect talks on the bench and in "Nature answers"; the value of S is theirs. EPR (1935), Bell
+(1964) and CHSH (1969) are papers on the hypotheses screen; Freedman and Clauser (1972) and the switching run
+with Dalibard and Roger (December 1982, a different inequality) appear only in "How it went".
+- Checked: experiments at the Institut d'Optique, Orsay, 1980-1982, Roger on every round, Grangier on the
+  first two, Dalibard on the 1982 one (Wikipedia, Aspect's experiment).
+- Chapter data: Aspect-Grangier-Roger, PRL 49, 91 (1982); Aspect-Dalibard-Roger, PRL 49, 1804 (1982).
+
+### 11. One quantum at a time, 1986
+For light the player is a student at the Institut d'Optique in Orsay in 1986, beside Grangier and Roger. Grangier
+talks on the bench and in "Nature answers"; the photon source and the anticorrelation are theirs with Aspect.
+Taylor (Cambridge, 1909) and Merli, Missiroli and Pozzi (Bologna, 1974) appear only through their papers and the
+CNR film in "How it went": those two scenes are seen from outside, with no role for the player.
+- Checked: affiliations of Europhys. Lett. 1, 173 (IOP abstract page): Grangier and Roger at the Institut
+  d'Optique, Orsay; Aspect at the Institut d'Optique too, and also at the Collège de France and the ENS, Paris.
+- Chapter data: Taylor 1909; Merli-Missiroli-Pozzi, Am. J. Phys. 44, 306, and the CNR Bologna page.
+- Checked (#62): Europhys. Lett. 1, 173 was received on 11 November 1985, so the measurements are from 1985
+  or earlier.
+- To verify: whether Aspect was in the Orsay laboratory during those measurements; until then he does not talk
+  on the bench.
+
 ## Legends not to use
 
 - Davisson and Germer "to verify de Broglie": false. It was a 1925 accident. In Oxford in 1926 Davisson did not

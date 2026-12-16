@@ -8,6 +8,8 @@ import { outcomeLine } from './outcome-line.js';
 import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
+import { stamp as stampOf } from './stamp.js';
+import { drawHistorical, historicalLegends, historicalPoints } from './historical.js';
 
 const X_TICK = 1;
 const GAP_DECIMALS = 1;
@@ -53,9 +55,10 @@ export function spectrumChart({ doc, t, chapter, chosen, ghost, angle = chapter.
   return chart;
 }
 
-export function scanChart({ doc, t, chapter, chosen, ghost, angle, readings }) {
+export function scanChart({ doc, t, chapter, chosen, ghost, angle, readings, depth = 'explorer' }) {
   const chart = spectrumChart({ doc, t, chapter, chosen, ghost, angle });
   for (const { x, y } of readings) chart.addPoint({ x, y, sigma: 0 });
+  drawHistorical(chart, historicalPoints(chapter, depth).filter((p) => p.at.angle === angle));
   return chart;
 }
 
@@ -99,8 +102,7 @@ export function natureView({ doc, t, chart, chosen, ghost, count, decimals }) {
 }
 
 function holdsParts({ doc, t, chapter, depth }) {
-  const stamp = element(doc, 'p', null, 'chapter-stamp holds');
-  stamp.textContent = t('chapter.holds');
+  const stamp = stampOf(doc, t, true);
   const wonder = element(doc, 'p');
   wonder.textContent = t(`${chapter.id}.wonder`);
   const more = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder`, depth: depth() });
@@ -118,8 +120,7 @@ function holdsParts({ doc, t, chapter, depth }) {
 
 function gapParts({ doc, t, chapter, chosen, verdict }) {
   const lang = doc.documentElement.lang;
-  const stamp = element(doc, 'p', null, 'chapter-stamp');
-  stamp.textContent = t('chapter.notHolds');
+  const stamp = stampOf(doc, t, false);
   const gap = element(doc, 'p', 'chapter-gap');
   const format = (value) => formatTimes(lang, value, GAP_DECIMALS);
   gap.textContent = t('ch06.gap', {
@@ -134,10 +135,16 @@ function gapParts({ doc, t, chapter, chosen, verdict }) {
   return [stamp, gap, hint];
 }
 
-export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth, decimals, picker = null }) {
+export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth, decimals, angle, picker = null }) {
   const view = element(doc, 'div');
   const line = outcomeLine({ doc, t, chapter, outcome: verdict.outcome });
-  view.append(chart.element, ...legends({ doc, t, chosen, ghost, decimals }));
+  const points = historicalPoints(chapter, depth());
+  drawHistorical(chart, points.filter((p) => p.at.angle === angle));
+  view.append(
+    chart.element,
+    ...legends({ doc, t, chosen, ghost, decimals }),
+    ...historicalLegends({ doc, t, chapter, points, depth: depth() }),
+  );
   if (verdict.holds) {
     const [stamp, ...rest] = holdsParts({ doc, t, chapter, depth });
     view.append(stamp, ...(line ? [line] : []), ...(picker ? [picker] : []), ...rest);

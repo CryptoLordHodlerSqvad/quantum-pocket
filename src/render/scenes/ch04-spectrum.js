@@ -1,17 +1,15 @@
 import {
   BoxGeometry,
   CylinderGeometry,
-  DirectionalLight,
   Group,
-  HemisphereLight,
   SphereGeometry,
 } from 'three';
-import { COLOURS, buildTable, part } from '../bench-models.js';
+import { COLOURS, benchLights, buildTable, part } from '../bench-models.js';
 
 const HALF_PI = Math.PI / 2;
 const AXIS_Y = 0.3;
-const GLOW = 0xd36cff;
-const FILAMENT = 0xffb347;
+const GLOW = 'body';
+const FILAMENT = 'body';
 
 function lying(geometry) {
   geometry.rotateZ(HALF_PI);
@@ -109,9 +107,7 @@ export function spectrumBench(track) {
   const lens = buildLens(track);
   lamp.visible = false;
   lens.visible = false;
-  const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
-  const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(2, 3, 4);
+  const [hemisphere, sun] = benchLights();
   return {
     parts: [table, tube, grating, camera, lamp, lens, hemisphere, sun],
     targets: { source: tube, sample: grating, detector: camera },

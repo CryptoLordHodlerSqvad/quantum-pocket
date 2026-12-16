@@ -1,9 +1,9 @@
-import { BoxGeometry, CylinderGeometry, DirectionalLight, Group, HemisphereLight } from 'three';
-import { COLOURS, buildTable, discGeometry, part } from '../bench-models.js';
+import { BoxGeometry, CylinderGeometry, Group } from 'three';
+import { COLOURS, benchLights, buildTable, discGeometry, part } from '../bench-models.js';
 
 const HALF_PI = Math.PI / 2;
 const BEAM_Y = 0.22;
-const GOLD = 0xc9a227;
+const GOLD = 'body';
 const ARM_TURN = Math.PI / 4;
 
 function buildSource(track) {
@@ -67,9 +67,7 @@ export function scatteringBench(track) {
   const foil = buildFoil(track);
   const screen = buildScreen(track);
   const flask = buildFlask(track);
-  const hemisphere = new HemisphereLight(0xffffff, 0x666666, 2);
-  const sun = new DirectionalLight(0xffffff, 1.5);
-  sun.position.set(2, 3, 4);
+  const [hemisphere, sun] = benchLights();
   return {
     parts: [table, source, foil, screen, flask, hemisphere, sun],
     targets: { source, sample: foil, detector: screen, accessory: flask },

@@ -47,9 +47,10 @@ layers:
         label: Introduzione
         runtime: telefono
         status: planned
-        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json. #194: testata in tre righe fisse, ogni tappa riparte dall'alto, azione in una fascia fissa in basso. #269: fuoco sempre sopra la fascia. #37: anno a timbro sopra l'intro, una volta per apertura."
+        description: "Breve introduzione: anno, luogo, chi c'era, cosa si sapeva. Poche frasi, un'immagine; sta sulla stessa schermata del problema. #130: tappa read, testi da data/chapters/ch01.json. #194: testata in tre righe fisse, ogni tappa riparte dall'alto, azione in una fascia fissa in basso. #269: fuoco sempre sopra la fascia. #37: anno a timbro sopra l'intro, una volta per apertura. #391: solo al ricercatore, «Salta la storia» sopra la storia porta alle ipotesi; Indietro la riporta."
         files:
           - { path: src/ui/chapter-screen.js, optional: true }
+          - { path: src/ui/story-skip.js, optional: true }
           - { path: src/ui/details/details.js, optional: true }
           - { path: src/ui/chapter-header.js, optional: true }
           - { path: css/chapter-header.css, optional: true }
@@ -73,7 +74,7 @@ layers:
         label: Scegli e assembla
         runtime: telefono
         status: planned
-        description: "Il giocatore monta l'esperimento sulla rotaia DOM (tocco o trascinamento, #171) e guarda la scena 3D (#29, #211); guida a fasi (#179). «Pronto» con ogni posto pieno; modelli 3D per capitolo in scenes/, uno per strumento (#42-#44, #48). Un montaggio inadatto dà l'indizio dell'epoca e resta sul banco (#44). Dettagli: docs/design.md §2."
+        description: "Il giocatore monta l'esperimento sulla rotaia DOM (tocco o trascinamento, #171) e guarda la scena 3D (#29, #211); guida a fasi (#179). «Pronto» con ogni posto pieno; modelli 3D per capitolo in scenes/, uno per strumento (#42-#44, #48). Due viste, Schema 2D e 3D, con un interruttore (#380). Un montaggio inadatto dà l'indizio dell'epoca e resta sul banco (#44). Dettagli: docs/design.md §2."
         files:
           - { path: src/game/bench.js, optional: true }
           - { path: src/game/bench-hint.js, optional: true }
@@ -90,6 +91,11 @@ layers:
           - { path: src/ui/bench-drag.js, optional: true }
           - { path: src/ui/bench-drag-view.js, optional: true }
           - { path: src/ui/bench-ghost.js, optional: true }
+          - { path: src/ui/bench-views.js, optional: true }
+          - { path: src/ui/bench-view-switch.js, optional: true }
+          - { path: src/ui/schematic.js, optional: true }
+          - { path: src/ui/schematic-draw.js, optional: true }
+          - { path: css/schematic.css, optional: true }
           - { path: src/render/scenes/ch03-scattering.js, optional: true }
           - { path: src/render/scenes/index.js, optional: true }
           - { path: src/render/scenes/ch04-spectrum.js, optional: true }
@@ -144,6 +150,7 @@ layers:
           - { path: src/ui/ch05-run.js, optional: true }
           - { path: src/ui/ch05-nature.js, optional: true }
           - { path: src/ui/verdict-parts.js, optional: true }
+          - { path: src/ui/stamp.js, optional: true }
           - { path: src/chapters/outcome.js, optional: true }
           - { path: src/ui/outcome-line.js, optional: true }
           - { path: css/stern-gerlach.css, optional: true }
@@ -166,6 +173,7 @@ layers:
           - { path: css/bell.css, optional: true }
           - { path: src/ui/ch11-run.js, optional: true }
           - { path: src/ui/ch11-nature.js, optional: true }
+          - { path: src/ui/historical.js, optional: true }
           - { path: src/ui/ch11-rows.js, optional: true }
           - { path: src/ui/ch11-electrons.js, optional: true }
           - { path: css/interferometer.css, optional: true }
@@ -277,11 +285,13 @@ layers:
         label: Taccuino
         runtime: telefono
         status: planned
-        description: "Aneddoti del capitolo sbloccati giocando (campo at di data/chapters/ch01.json: tappa o verdetto di un'ipotesi), letti in un foglio a metà altezza con fonte e silhouette dei mancanti (#34). Al ripristino (#183) arrivano come nuove le pagine dei momenti già superati (passedBy), anche dai salvataggi senza notebook. Trovati e visti nel campo notebook del salvataggio."
+        description: "Aneddoti del capitolo sbloccati giocando (campo at), letti in un foglio a metà altezza in ambiente Notes (#377): una linguetta per persona (campo person), cartoncini con fonte, silhouette dei mancanti, posto per la scheda formula. Al ripristino (#183) le pagine dei momenti superati arrivano come nuove (passedBy). Trovati e visti nel campo notebook del salvataggio."
         files:
           - { path: src/game/notebook.js, optional: true }
           - { path: src/ui/notebook.js, optional: true }
           - { path: css/notebook.css, optional: true }
+          - { path: src/ui/notebook-tabs.js, optional: true }
+          - { path: css/notebook-notes.css, optional: true }
       - id: progressi
         type: memory
         label: Progressi
@@ -603,9 +613,14 @@ layers:
         label: Testi i18n
         runtime: telefono
         status: planned
-        description: "#7. t(key, {depth, params}) su italiano e inglese e tre profondità; numeri con Intl; lingua scelta nelle impostazioni (#25) o da navigator.languages, e <html lang>; chiave mancante = console.error e lingua di riserva. Test statico: lingue, profondità, segnaposto, tetto di parole, frasi vietate, numeri fuori dai segnaposto."
+        description: "#7. t(key, {depth, params}) su italiano e inglese e tre profondità; numeri con Intl; lingua scelta nelle impostazioni (#25) o da navigator.languages, e <html lang>; chiave mancante = console.error e lingua di riserva. Test statico: lingue, profondità, segnaposto, tetto di parole, frasi vietate, numeri fuori dai segnaposto. #66: *termine* = pulsante che apre la definizione (i18n/terms.*.json)."
         files:
           - { path: src/i18n/t.js, optional: true }
+          - { path: src/i18n/terms.js, optional: true }
+          - { path: src/ui/terms.js, optional: true }
+          - { path: src/ui/term-card.js, optional: true }
+          - { path: css/terms.css, optional: true }
+          - { path: scripts/guards/terms.mjs, optional: true }
           - { path: src/i18n/format.js, optional: true }
           - { path: data/forbidden-phrases.json, optional: true }
       - id: check-veloce

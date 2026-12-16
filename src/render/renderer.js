@@ -44,6 +44,7 @@ export function createRenderer(canvas, { doc = document, win = window } = {}) {
       triangles: render.triangles,
       geometries: memory.geometries,
       textures: memory.textures,
+      programs: renderer.info.programs?.length ?? 0,
     };
   }
 

@@ -6,8 +6,8 @@ const root = new URL('../../', import.meta.url);
 const benchModels = await readFile(new URL('src/render/bench-models.js', root), 'utf8');
 const chapterCss = await readFile(new URL('css/chapter.css', root), 'utf8');
 
-test('the detector case is lighter so it stands out from the dark background', () => {
-  assert.ok(benchModels.includes('case: 0x7a8696,'));
+test('the detector case is a metal part', () => {
+  assert.ok(benchModels.includes("case: 'metal',"));
 });
 
 test('hypothesis cards draw their curve at full width', () => {

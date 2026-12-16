@@ -20,6 +20,7 @@
     "grade": "documented",
     "view": "then"
   },
+  "prerequisites": [],
   "instruments": [
     {
       "id": "cavity",
@@ -46,7 +47,7 @@
       "person": "Wilhelm Wien",
       "year": 1896,
       "formula": "wien",
-      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896)",
+      "source": "Wien, Ann. Phys. Chem. 58, 662-669 (1896); Lummer & Pringsheim, Verh. DPG 1, 215-235 (1899); Lummer & Pringsheim, Verh. DPG 2, 163-180 (1900)",
       "grade": "documented",
       "view": "then"
     },
@@ -128,6 +129,7 @@
   "anecdotes": [
     {
       "id": "beckmann",
+      "person": "Beckmann",
       "key": "ch01.anecdote.beckmann",
       "params": {
         "tmax": 600
@@ -138,6 +140,7 @@
     },
     {
       "id": "rock-salt-plate",
+      "person": "Rubens, Kurlbaum",
       "key": "ch01.anecdote.rockSaltPlate",
       "params": {
         "temperature": 1474,
@@ -151,6 +154,7 @@
     },
     {
       "id": "infinity",
+      "person": "Rubens, Kurlbaum",
       "key": "ch01.anecdote.infinity",
       "params": {
         "temperature": 1474,
@@ -165,6 +169,7 @@
     },
     {
       "id": "wien-necessary",
+      "person": "Planck",
       "key": "ch01.anecdote.wienNecessary",
       "params": {
         "day": 19
@@ -178,6 +183,7 @@
     },
     {
       "id": "same-session",
+      "person": "Rubens, Kurlbaum",
       "key": "ch01.anecdote.sameSession",
       "params": {
         "day": 19
@@ -190,6 +196,7 @@
     },
     {
       "id": "rubens-visit",
+      "person": "Rubens, Kurlbaum",
       "key": "ch01.anecdote.rubensVisit",
       "params": {
         "day": 7
@@ -200,6 +207,7 @@
     },
     {
       "id": "electron-charge",
+      "person": "Planck",
       "key": "ch01.anecdote.electronCharge",
       "params": {
         "planck": 2,
@@ -213,6 +221,7 @@
     },
     {
       "id": "despair",
+      "person": "Planck",
       "key": "ch01.anecdote.despair",
       "source": "Planck → R. W. Wood (1931), in M. Klein, Physics Today 19(11), 27 (1966)",
       "grade": "documented",
@@ -246,7 +255,7 @@
     {
       "id": "catastrophe",
       "key": "ch01.history.catastrophe",
-      "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132-148 (1905); Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
+      "source": "Rayleigh, Phil. Mag. 49, 539-540 (1900); Rayleigh, Nature 72, 54-55 (1905); Jeans, Phil. Mag. 10, 91-98 (1905); Einstein, Ann. Phys. 17, 132-148 (1905); Ehrenfest, Ann. Phys. 36, 91-118 (1911)",
       "grade": "documented",
       "view": "today",
       "note": "Einstein sec. 1"
@@ -386,7 +395,200 @@
       "text": "u(λ, T) = 8πkT/λ⁴",
       "source": "Rayleigh, Nature 72, 54-55 (1905); Jeans, Nature 72, 101-102 (1905); Jeans, Phil. Mag. 10, 91-98 (1905)",
       "grade": "documented",
-      "note": "Rayleigh's coefficient corrected by Jeans in Nature 72, 101-102 (to verify on the original); today's notation, per unit wavelength"
+      "note": "Rayleigh's redundant factor 8 removed by Jeans, Phil. Mag. (July 1905), as Rayleigh acknowledges in Nature 72, 243 (1905), read on #62; today's notation, per unit wavelength"
     }
-  ]
+  ],
+  "schematic": {
+    "viewBox": [
+      0,
+      0,
+      360,
+      222
+    ],
+    "label": "ch01.schematic.title",
+    "scale": "ch01.schematic.scale",
+    "source": "Rubens & Kurlbaum, ApJ 14, 335-348 (1901)",
+    "grade": "documented",
+    "note": "read on the NASA ADS scan, pp. 338-342 and Fig. 1 p. 340. Fig. 1: black body K (electric, leads E), diaphragm D1 (double-walled, water at 20 C, circular aperture 1 cm, p. 340), diaphragm D2 (only rays from the innermost part of the body, p. 340), then in a case the plates P1-P4, the front-silvered condensing mirror M and the thermopile T (p. 340); path P1, P2, P3, M, P4, T read on Fig. 1. Fig. 1 shows four plates (fluorspar); rock salt needed five, then six (p. 341). Only the 1 cm aperture is printed; the article gives no distance along the path, so nothing else is to scale. Left out: the water screen S and the galvanometer. Body IV of Fig. 1 had a 12 mm aperture, bodies V and VI 30 mm and stood at D2 without D1 (p. 342): not drawn. The radiation is a band, never a photon; no reading or curve is drawn. Plan approved on #381 (lead acting as physics reviewer, 15/12/2026)",
+    "slots": {
+      "source": {
+        "x": 4,
+        "y": 18,
+        "width": 136,
+        "height": 200
+      },
+      "detector": {
+        "x": 141,
+        "y": 18,
+        "width": 215,
+        "height": 200
+      }
+    },
+    "instruments": {
+      "cavity": {
+        "parts": [
+          {
+            "key": "ch01.schematic.blackBody",
+            "callout": [
+              52,
+              44
+            ],
+            "paths": [
+              "M96 72 H14 V88 H96",
+              "M20 72 V88 M34 72 V88 M48 72 V88 M62 72 V88",
+              "M4 78 H14 M4 82 H14"
+            ]
+          },
+          {
+            "key": "ch01.schematic.diaphragm",
+            "callout": [
+              100,
+              30
+            ],
+            "paths": [
+              "M98 46 V72 M102 46 V72 M98 88 V114 M102 88 V114",
+              "M98 46 H102 M98 114 H102"
+            ]
+          },
+          {
+            "key": "ch01.schematic.rays",
+            "callout": [
+              164,
+              108
+            ],
+            "paths": [],
+            "band": [
+              "M102 72 L200 77 V83 L102 88 Z"
+            ]
+          }
+        ],
+        "dimensions": [
+          {
+            "from": 72,
+            "to": 88,
+            "x": 122,
+            "cm": 1
+          }
+        ]
+      },
+      "thermopile": {
+        "parts": [
+          {
+            "key": "ch01.schematic.secondDiaphragm",
+            "callout": [
+              152,
+              30
+            ],
+            "paths": [
+              "M148 40 V76 M152 40 V76 M148 84 V120 M152 84 V120"
+            ]
+          },
+          {
+            "key": "ch01.schematic.plates",
+            "callout": [
+              262,
+              30
+            ],
+            "paths": [
+              "M176 44 H352 V206 H176 Z",
+              "M196 70 L210 88 L215 84 L201 66 Z",
+              "M196 150 L212 138 L216 143 L200 155 Z",
+              "M244 62 L258 78 L263 74 L249 58 Z",
+              "M312 66 L324 82 L329 78 L317 62 Z"
+            ],
+            "band": [
+              "M205 78 L209 80 L207 146 L203 146 Z",
+              "M205 146 L252 70 L256 72 L209 148 Z",
+              "M252 70 L284 180 L288 179 L256 69 Z",
+              "M284 180 L318 74 L322 75 L288 181 Z",
+              "M318 74 L330 150 L334 149 L322 73 Z"
+            ]
+          },
+          {
+            "key": "ch01.schematic.mirror",
+            "callout": [
+              250,
+              192
+            ],
+            "paths": [
+              "M268 184 Q286 174 304 184",
+              "M270 190 H302"
+            ]
+          },
+          {
+            "key": "ch01.schematic.thermopile",
+            "callout": [
+              340,
+              128
+            ],
+            "paths": [
+              "M326 148 H338 V158 H326 Z",
+              "M338 156 L352 176"
+            ]
+          }
+        ],
+        "dimensions": []
+      }
+    }
+  },
+  "card": {
+    "formula": "planck",
+    "symbols": [
+      {
+        "symbol": "E",
+        "id": "energy"
+      },
+      {
+        "symbol": "λ",
+        "id": "wavelength"
+      },
+      {
+        "symbol": "T",
+        "id": "temperature"
+      },
+      {
+        "symbol": "C, c",
+        "id": "constants"
+      }
+    ],
+    "experiment": {
+      "authors": "Rubens & Kurlbaum",
+      "journal": "ApJ",
+      "volume": "14",
+      "pages": "335-348",
+      "year": 1901
+    },
+    "source": {
+      "authors": "Planck",
+      "journal": "Verh. DPG",
+      "volume": "2",
+      "pages": "202-204",
+      "year": 1900
+    }
+  },
+  "historical": {
+    "points": [
+      {
+        "id": "rubensKurlbaum1901",
+        "axis": "point",
+        "x": 1523.15,
+        "value": 1.246,
+        "unit": "",
+        "decimals": 3,
+        "at": {
+          "celsius": 1250
+        },
+        "source": {
+          "authors": "Rubens & Kurlbaum",
+          "journal": "ApJ",
+          "volume": 14,
+          "pages": "335-348",
+          "year": 1901,
+          "locator": "Table II, p. 348"
+        },
+        "grade": "documented",
+        "note": "read for #467 on the ADS scan (1901ApJ....14..335R, p. 348): rock salt residual rays at 51.2 um, E obs. +164.5 at +1250 C on a scale that is 0 at +20 C and 132 at +1000 C (Wien 141, Planck 166 in the same table). The game plots the same signal with the same zero divided by its value at 1000 C, so value = 164.5 / 132 = 1.246, a divisor printed in the table, not a fit. x is 1250 C in kelvin, the game's axis. No uncertainty published. One row only: the highest inside the game's range (1500 C is beyond 1474 C), where Wien and Planck are furthest apart. Drawn as a solid triangle with its tip at the point; shown at enthusiast and researcher (lead acting as physics reviewer, 16/12/2026)"
+      }
+    ]
+  }
 }

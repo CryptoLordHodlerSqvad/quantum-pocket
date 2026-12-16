@@ -1282,5 +1282,569 @@
       },
       "source": "Anderson 1933 p. 491 note 1: about 5 mm in air S.T.P. from R ~ v^3; PSTAR CSDA at 0.2694 MeV 4.618e-4 g/cm^2 / 1.20479e-3 g/cm^3 (NIST dry air, about 20 C) = 0.383 cm; 0.357 cm at 0 C"
     }
+  },
+  "quantum_computer": {
+    "deutsch_success": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "exact": true
+      },
+      "source": "Deutsch's algorithm: one call to U_f on (|0⟩ + |1⟩)|−⟩/√2 puts (−1)^f(0) and (−1)^f(1) on the two branches; H on the first qubit gives |f(0) ⊕ f(1)⟩ with probability 1 for each of the 4 one-bit functions (Deutsch 1985; Cleve, Ekert, Macchiavello, Mosca 1998; Nielsen and Chuang, sec. 1.4.3)"
+    },
+    "deutsch_classical_success": {
+      "value": 0.5,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "a classical bit and one call learn f(0) or f(1) only; guessing f(0) ⊕ f(1) from one value is right half the time over the 4 functions"
+    },
+    "deutsch_jozsa_success": {
+      "cases": [
+        {
+          "n": 6,
+          "value": 1
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "exact": true
+      },
+      "source": "Deutsch-Jozsa: one call on H^⊗n|0…0⟩|−⟩ then H^⊗n; amplitude of |0…0⟩ is (1/2^n) Σ_x (−1)^f(x) = ±1 if f is constant and 0 if balanced, so 'constant' iff all zeros, probability 1 (Deutsch and Jozsa 1992; Nielsen and Chuang, sec. 1.4.4)"
+    },
+    "deutsch_jozsa_deterministic_calls": {
+      "cases": [
+        {
+          "n": 6,
+          "value": 33
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "exact": true
+      },
+      "source": "a deterministic classical algorithm needs 2^(n−1) + 1 calls in the worst case: 2^(n−1) equal answers are possible with a balanced f; n = 6 gives 33"
+    },
+    "deutsch_jozsa_random_error_bound": {
+      "cases": [
+        {
+          "k": 11,
+          "value": 0.0009765625
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "randomized classical test with k uniform calls (with replacement), answering 'constant' if all equal: never wrong on constant f; on balanced f all k equal with probability 2·(1/2)^k = 2^(1−k), for every n; k = 11 gives 2^−10 < 0.1%"
+    },
+    "grover_success": {
+      "cases": [
+        {
+          "N": 8,
+          "k": 0,
+          "value": 0.125
+        },
+        {
+          "N": 8,
+          "k": 1,
+          "value": 0.78125
+        },
+        {
+          "N": 8,
+          "k": 2,
+          "value": 0.9453125
+        },
+        {
+          "N": 8,
+          "k": 3,
+          "value": 0.330078125
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "Grover, one marked item in N: after k iterations P = sin²((2k+1)θ) with sin θ = 1/√N; N = 8: sin²θ = 1/8, sin 3θ = sin θ (3 − 4 sin²θ) = (5/2) sin θ → 25/32, sin 5θ = (11/4) sin θ → 121/128, sin 7θ = (13/8) sin θ → 169/512 (Grover 1996; Boyer, Brassard, Høyer, Tapp 1998; Nielsen and Chuang, sec. 6.1)"
+    },
+    "grover_classical_two_calls": {
+      "value": 0.375,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "classical search in N = 8 with 2 calls: 2/8 found by the calls, then a guess among the 6 left: 2/8 + (6/8)(1/6) = 3/8"
+    },
+    "shor_15_register": {
+      "cases": [
+        {
+          "a": 7,
+          "t": 3,
+          "y": 0,
+          "value": 0.25
+        },
+        {
+          "a": 7,
+          "t": 3,
+          "y": 1,
+          "value": 0.0
+        },
+        {
+          "a": 7,
+          "t": 3,
+          "y": 2,
+          "value": 0.25
+        },
+        {
+          "a": 7,
+          "t": 3,
+          "y": 3,
+          "value": 0.0
+        },
+        {
+          "a": 7,
+          "t": 3,
+          "y": 4,
+          "value": 0.25
+        },
+        {
+          "a": 7,
+          "t": 3,
+          "y": 5,
+          "value": 0.0
+        },
+        {
+          "a": 7,
+          "t": 3,
+          "y": 6,
+          "value": 0.25
+        },
+        {
+          "a": 7,
+          "t": 3,
+          "y": 7,
+          "value": 0.0
+        },
+        {
+          "a": 11,
+          "t": 3,
+          "y": 0,
+          "value": 0.5
+        },
+        {
+          "a": 11,
+          "t": 3,
+          "y": 1,
+          "value": 0.0
+        },
+        {
+          "a": 11,
+          "t": 3,
+          "y": 2,
+          "value": 0.0
+        },
+        {
+          "a": 11,
+          "t": 3,
+          "y": 3,
+          "value": 0.0
+        },
+        {
+          "a": 11,
+          "t": 3,
+          "y": 4,
+          "value": 0.5
+        },
+        {
+          "a": 11,
+          "t": 3,
+          "y": 5,
+          "value": 0.0
+        },
+        {
+          "a": 11,
+          "t": 3,
+          "y": 6,
+          "value": 0.0
+        },
+        {
+          "a": 11,
+          "t": 3,
+          "y": 7,
+          "value": 0.0
+        },
+        {
+          "a": 14,
+          "t": 3,
+          "y": 0,
+          "value": 0.5
+        },
+        {
+          "a": 14,
+          "t": 3,
+          "y": 1,
+          "value": 0.0
+        },
+        {
+          "a": 14,
+          "t": 3,
+          "y": 2,
+          "value": 0.0
+        },
+        {
+          "a": 14,
+          "t": 3,
+          "y": 3,
+          "value": 0.0
+        },
+        {
+          "a": 14,
+          "t": 3,
+          "y": 4,
+          "value": 0.5
+        },
+        {
+          "a": 14,
+          "t": 3,
+          "y": 5,
+          "value": 0.0
+        },
+        {
+          "a": 14,
+          "t": 3,
+          "y": 6,
+          "value": 0.0
+        },
+        {
+          "a": 14,
+          "t": 3,
+          "y": 7,
+          "value": 0.0
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "Shor for N = 15 with t = 3 counting qubits: Σ_x |x⟩|a^x mod 15⟩, inverse QFT on the counting register; a = 7 has order r = 4, so P(y) = 1/4 on y ∈ {0, 2, 4, 6} and 0 on odd y; a = 11 and a = 14 have r = 2, P(y) = 1/2 on {0, 4} (Shor 1994; Vandersypen et al. 2001; Nielsen and Chuang, sec. 5.3)"
+    },
+    "shor_15_success": {
+      "cases": [
+        {
+          "a": 7,
+          "value": 0.5
+        },
+        {
+          "a": 11,
+          "value": 0.5
+        },
+        {
+          "a": 14,
+          "value": 0
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "classical post-processing: r = denominator of the continued fraction of y/8, accept only if a^r ≡ 1 mod 15 and r even, factor = gcd(a^(r/2) ± 1, 15) strictly between 1 and 15; a = 7: y = 2, 6 give r = 4 and gcd(48, 15) = 3, gcd(50, 15) = 5; y = 4 gives r = 2, 7² = 49 ≡ 4, rejected; y = 0 fails → 1/2; a = 11: y = 4 gives r = 2, gcd(10, 15) = 5 → 1/2; a = 14 ≡ −1: r = 2, gcd(13, 15) = 1, gcd(15, 15) = 15 → 0"
+    },
+    "shor_15_success_without_check": {
+      "cases": [
+        {
+          "a": 7,
+          "value": 0.75
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "the same calculator without the a^r ≡ 1 mod 15 check: for a = 7, y = 4 gives r = 2 and gcd(7 − 1, 15) = 3 by luck, so 1/4 + 1/4 + 1/4 = 3/4; a success that does not come from the order"
+    },
+    "qft_zero_uniform": {
+      "cases": [
+        {
+          "n": 3,
+          "value": 0.125
+        },
+        {
+          "n": 6,
+          "value": 0.015625
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "QFT|0…0⟩ = (1/√2^n) Σ_y |y⟩: every basis string has probability 1/2^n (Coppersmith 1994; Nielsen and Chuang, sec. 5.1)"
+    },
+    "cnot_copy_fidelity": {
+      "cases": [
+        {
+          "theta": 0,
+          "value": 1
+        },
+        {
+          "theta": 1.0471975511965976,
+          "value": 0.59987976320958
+        },
+        {
+          "theta": 1.5707963267948966,
+          "value": 0.5
+        },
+        {
+          "theta": 3.141592653589793,
+          "value": 1
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "CNOT 'copy' of cos(θ/2)|0⟩ + sin(θ/2)|1⟩ onto |0⟩ gives cos(θ/2)|00⟩ + sin(θ/2)|11⟩; fidelity with |ψ⟩|ψ⟩ is (cos³(θ/2) + sin³(θ/2))²: 1 on the basis states, 1/2 at θ = π/2, (28 + 6√3)/64 at θ = π/3 (Wootters and Zurek 1982; Dieks 1982)"
+    },
+    "optimal_cloner_fidelity": {
+      "value": 0.8333333333333334,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "best universal symmetric 1 → 2 cloner of a qubit: single-copy fidelity 5/6 for every input state, below 1 (Bužek and Hillery 1996; Gisin and Massar 1997)"
+    },
+    "three_qubit_code_logical_error": {
+      "cases": [
+        {
+          "p": 0.01,
+          "value": 0.000298
+        },
+        {
+          "p": 0.1,
+          "value": 0.028
+        },
+        {
+          "p": 0.5,
+          "value": 0.5
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "3-qubit repetition code, independent flips with probability p, majority correction: fails with 2 or 3 flips, p_L = 3p²(1 − p) + p³ = 3p² − 2p³ (Peres 1985; Shor 1995; Nielsen and Chuang, sec. 10.1)"
+    },
+    "three_qubit_code_recovered_fidelity": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "3-qubit bit-flip code, α|000⟩ + β|111⟩ with one X error: the syndromes Z0Z1 and Z1Z2 are deterministic and do not depend on α, β; correction restores the state with fidelity 1 for every α, β (Nielsen and Chuang, sec. 10.1.1)"
+    },
+    "bit_code_phase_error": {
+      "cases": [
+        {
+          "p": 0.1,
+          "value": 0.244
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "the bit-flip code under independent Z errors: Z on any qubit is a logical Z, the syndromes see nothing, so an odd number of errors flips the logical phase: 3p(1 − p)² + p³ = 3p − 6p² + 4p³; p = 0.1 gives 0.244, worse than the bare qubit"
+    },
+    "rabi_excited": {
+      "cases": [
+        {
+          "omega": 1,
+          "detuning": 0,
+          "t": 3.141592653589793,
+          "value": 1
+        },
+        {
+          "omega": 1,
+          "detuning": 0,
+          "t": 1.5707963267948966,
+          "value": 0.5
+        },
+        {
+          "omega": 1,
+          "detuning": 1,
+          "t": 2.221441469079183,
+          "value": 0.5
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "Rabi: P_1(t) = (Ω²/Ω'²) sin²(Ω't/2), Ω' = √(Ω² + Δ²); a π pulse on resonance gives 1; Δ = Ω and Ω't = π give 1/2 (Rabi 1937; Allen and Eberly, Optical Resonance and Two-Level Atoms, ch. 3)"
+    },
+    "ramsey_excited": {
+      "cases": [
+        {
+          "detuning_tau": 0,
+          "value": 1
+        },
+        {
+          "detuning_tau": 2.0943951023931953,
+          "value": 0.25
+        },
+        {
+          "detuning_tau": 3.141592653589793,
+          "value": 0
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "Ramsey: two ideal π/2 pulses of the same phase separated by free evolution τ at detuning Δ give P_1 = cos²(Δτ/2) (Ramsey 1950; Nielsen and Chuang, sec. 7.7)"
+    },
+    "repetition_code_logical_error": {
+      "cases": [
+        {
+          "p": 0.1,
+          "d": 3,
+          "value": 0.028
+        },
+        {
+          "p": 0.1,
+          "d": 5,
+          "value": 0.00856
+        },
+        {
+          "p": 0.6,
+          "d": 3,
+          "value": 0.648
+        },
+        {
+          "p": 0.6,
+          "d": 5,
+          "value": 0.68256
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "distance-d repetition code, one round, perfect syndrome measurement, independent flips p, majority vote: p_L = Σ_{j > d/2} C(d, j) p^j (1 − p)^(d−j); p = 10%: 2.8% (d = 3), 0.856% (d = 5); p = 60%: 64.8%, 68.256%: above threshold a longer code is worse. Not the chapter 17 bench model (rounds, noisy measurement)"
+    },
+    "porter_thomas_sampled": {
+      "cases": [
+        {
+          "n": 10,
+          "value": 1.9980487804878049
+        },
+        {
+          "n": 12,
+          "value": 1.9995118379301928
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 0.05
+      },
+      "source": "random circuit, Porter-Thomas p(x) ~ exponential with mean 1/N, N = 2^n: on strings x sampled from p, the mean of N·p(x) is N Σ p² = 2N/(N + 1); a uniform sampler gives 1 (linear XEB 0); the plain mean over all strings is 1 by definition (Porter and Thomas 1956; Boixo et al. 2018; Arute et al. 2019). Statistical: tests compare in standard deviations"
+    },
+    "shor_code_recovered_fidelity": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "Shor 9-qubit code, |0_L⟩ = (|000⟩ + |111⟩)^⊗3/2√2, |1_L⟩ = (|000⟩ − |111⟩)^⊗3/2√2: the stabilizers Z1Z2, Z2Z3, Z4Z5, Z5Z6, Z7Z8, Z8Z9, X1…X6, X4…X9 give a distinct syndrome for X on each qubit and for Z on each block, and Y = iXZ is both; correction restores α|0_L⟩ + β|1_L⟩ with fidelity 1 for each of the 27 single-qubit Pauli errors (Shor 1995; Nielsen and Chuang, sec. 10.2)"
+    },
+    "t2_from_t1_tphi": {
+      "cases": [
+        {
+          "t1": 2,
+          "t_phi": 4,
+          "value": 2
+        },
+        {
+          "t1": 1,
+          "t_phi": 2,
+          "value": 1
+        },
+        {
+          "t1": 3,
+          "t_phi": 1,
+          "value": 0.8571428571428571
+        }
+      ],
+      "unit": "same unit as t1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "amplitude damping (T₁) and pure dephasing (T_φ) together: the coherence ρ01 decays as e^(−t/2T₁) e^(−t/T_φ), so 1/T₂ = 1/(2T₁) + 1/T_φ and T₂ ≤ 2T₁ (Bloch 1946; Nielsen and Chuang, sec. 8.3.5 and 8.4)"
+    },
+    "t1_excited_population": {
+      "cases": [
+        {
+          "t1": 2,
+          "t": 1,
+          "value": 0.6065306597126334
+        },
+        {
+          "t1": 1,
+          "t": 3,
+          "value": 0.049787068367863944
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "amplitude damping with γ(t) = 1 − e^(−t/T₁) from |1⟩: Kraus E0 = diag(1, √(1 − γ)), E1 = √γ |0⟩⟨1|, so P1(t) = e^(−t/T₁) (Nielsen and Chuang, sec. 8.3.5)"
+    },
+    "ramsey_decay": {
+      "cases": [
+        {
+          "t1": 2,
+          "t_phi": 4,
+          "detuning": 0,
+          "t": 2,
+          "value": 0.6839397205857212
+        },
+        {
+          "t1": 1,
+          "t_phi": 2,
+          "detuning": 1,
+          "t": 1.5707963267948966,
+          "value": 0.5
+        },
+        {
+          "t1": 3,
+          "t_phi": 1,
+          "detuning": 1,
+          "t": 2.0943951023931953,
+          "value": 0.4782850716792857
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "Ramsey with two ideal π/2 pulses of the same phase (R_y(π/2)) on |0⟩ and free evolution t at detuning Δ under T₁ and T_φ: after the first pulse the Bloch vector is x = 1; free evolution gives x = e^(−t/T₂) cos Δt, z = 1 − e^(−t/T₁); the second pulse maps x to −z and z to x, so P1 = ½(1 + e^(−t/T₂) cos Δt), with no T₁ term beyond T₂ (Ramsey 1950; Nielsen and Chuang, sec. 7.7 and 8.3)"
+    },
+    "xeb_gate_fidelity_model": {
+      "cases": [
+        {
+          "n": 8,
+          "layers": 30,
+          "gates": 585,
+          "e": 0.0005,
+          "value": 0.7463406486802724
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 0.2
+      },
+      "source": "MODEL, not an exact result: the circuit of tests/helpers/random-circuit.js (2n single-qubit gates and the CZ pairs per layer: 30 layers on 8 qubits are 480 + 105 = 585 gates), each gate followed with probability e by a uniform non-identity Pauli on its qubits; the normalised linear XEB (mean of N·p_ideal(x) − 1 on noisy samples, divided by its ideal value N Σ p² − 1) is modelled as the product of gate fidelities (1 − e)^G (Boixo et al. 2018; Arute et al. 2019, eq. 3). The tolerance is the model's error, measured at about 5% to 18% for F between 0.3 and 0.6, not a statistical one"
+    }
   }
 }

@@ -99,6 +99,19 @@
   font-size: 0.75rem;
 }
 
+.formula {
+  font-family: var(--font-mono);
+  color: var(--text);
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.formula sup,
+.formula sub {
+  line-height: 0;
+}
+
 .chapter-note {
   font-size: 0.75rem;
   font-style: italic;
@@ -120,7 +133,8 @@
   opacity: 0.5;
 }
 
-.more {
+.more,
+.story-skip {
   min-height: 44px;
   padding: 0 4px;
   border: 0;
@@ -131,6 +145,8 @@
   text-decoration: underline;
   touch-action: manipulation;
 }
+
+.story-skip { display: block; margin: 0 0 8px auto; }
 
 .chapter-choice {
   display: flex;
@@ -163,3 +179,21 @@
 }
 .chapter-aid-quote { border-left: 3px solid currentColor; padding-left: 12px; }
 .chapter-aid-quote p { margin: 0 0 4px; }
+#chapter .chapter-known { font-size: var(--fs-s); line-height: 1.45; margin: 0 0 4px; color: var(--text-2); overflow-wrap: anywhere; }
+#chapter .chapter-known:has(+ :not(.chapter-known)) { margin-bottom: 12px; }
+.chapter-known-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 2px;
+  margin-block: -12px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  touch-action: manipulation;
+}
+.chapter-known-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

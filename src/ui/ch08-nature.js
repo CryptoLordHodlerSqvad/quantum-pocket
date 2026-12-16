@@ -8,6 +8,7 @@ import { outcomeLine } from './outcome-line.js';
 import { formatTimes } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { natureHeight } from './nature-rules.js';
+import { stamp as stampOf } from './stamp.js';
 
 export const DOT_RADIUS = 2.5;
 const X_TICK = 100;
@@ -81,14 +82,26 @@ export function countRow(doc, t, { count, beyond, radius }) {
   return row;
 }
 
+function hypothesisText(t, chosen) {
+  if (chosen.formula === 'charge-density') {
+    return t('ch08.curveShape', { params: { name: chosen.person } });
+  }
+  return t('chapter.curve', { params: { name: chosen.person } });
+}
+
 function legends({ doc, t, chapter, chosen, ghost }) {
   const lang = doc.documentElement.lang;
   const { count, radius } = chapter.prediction.axis.params;
   const mine = element(doc, 'p', null, 'legend-hypothesis');
-  mine.textContent = t('chapter.curve', { params: { name: chosen.person } });
+  mine.textContent = hypothesisText(t, chosen);
   const radiusLine = element(doc, 'p', null, 'legend-radius');
   radiusLine.textContent = t('ch08.radiusLine', { params: { radius } });
   const items = [mine, radiusLine];
+  if (chosen.formula === 'charge-density') {
+    const points = element(doc, 'p', null, 'legend-points');
+    points.textContent = t('ch08.pointsLegend');
+    items.push(points);
+  }
   if (hasMark(ghost)) {
     const mark = element(doc, 'p', null, 'legend-ghost');
     mark.textContent = t('ch08.ghostMark', {
@@ -119,8 +132,7 @@ export function natureView({ doc, t, chapter, chart, chosen, ghost, count, beyon
 }
 
 function holdsParts({ doc, t, chapter, verdict, depth }) {
-  const stamp = element(doc, 'p', null, 'chapter-stamp holds');
-  stamp.textContent = t('chapter.holds');
+  const stamp = stampOf(doc, t, true);
   const wonder = element(doc, 'p');
   wonder.textContent = t(`${chapter.id}.wonder`);
   const wonderMore = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder`, depth: depth() });
@@ -136,8 +148,7 @@ function holdsParts({ doc, t, chapter, verdict, depth }) {
 
 function gapParts({ doc, t, chapter, chosen, verdict }) {
   const lang = doc.documentElement.lang;
-  const stamp = element(doc, 'p', null, 'chapter-stamp');
-  stamp.textContent = t('chapter.notHolds');
+  const stamp = stampOf(doc, t, false);
   const gap = element(doc, 'p', 'chapter-gap');
   gap.textContent = t(`${chapter.id}.gap.${chosen.id}`, {
     params: {

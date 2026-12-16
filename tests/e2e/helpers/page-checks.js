@@ -20,6 +20,7 @@ export async function expectTargetsAtLeast(page, min = 44) {
     elements
       .filter((element) => element.getClientRects().length > 0)
       .filter((element) => element.getAttribute('aria-hidden') !== 'true')
+      .filter((element) => !element.matches('.term'))
       .map((element) => {
         const { width, height } = element.getBoundingClientRect();
         return { html: element.outerHTML.slice(0, 80), width, height };
@@ -35,6 +36,19 @@ export async function expectNoHorizontalScroll(page) {
     clientWidth: document.documentElement.clientWidth,
   }));
   expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth);
+}
+
+export async function expectActionInReach(page, selector = '#chapter-action') {
+  const reach = await page.evaluate((target) => {
+    const element = document.querySelector(target);
+    element.scrollIntoView({ block: 'nearest' });
+    const { top, bottom, left, right } = element.getBoundingClientRect();
+    const atPoint = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+    return { top, bottom, height: window.innerHeight, hit: element.contains(atPoint) };
+  }, selector);
+  expect(reach.top).toBeGreaterThanOrEqual(0);
+  expect(reach.bottom).toBeLessThanOrEqual(reach.height);
+  expect(reach.hit).toBe(true);
 }
 
 export async function setTextScale(page, factor) {

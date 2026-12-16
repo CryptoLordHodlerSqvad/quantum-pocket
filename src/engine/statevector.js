@@ -1,7 +1,8 @@
 import { abs2, add, complex, conj, mul } from './complex.js';
 
 const MIN_QUBITS = 1;
-const MAX_QUBITS = 16;
+export const MAX_QUBITS = 16;
+export const GAME_MAX_QUBITS = 12;
 
 function assertQubit(state, qubit) {
   if (!Number.isInteger(qubit) || qubit < 0 || qubit >= state.n) {
@@ -16,6 +17,13 @@ export function createState(n) {
   const amps = new Float64Array(2 * 2 ** n);
   amps[0] = 1;
   return { n, amps };
+}
+
+export function stateMemory(n) {
+  if (!Number.isInteger(n) || n < 1) {
+    throw new RangeError(`n must be a positive integer, got ${n}`);
+  }
+  return Object.freeze({ bytes: 16 * 2 ** n, formula: n > MAX_QUBITS });
 }
 
 function readAmp(amps, i) {

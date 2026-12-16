@@ -9,7 +9,7 @@ import {
   MeshBasicMaterial,
   MeshLambertMaterial,
 } from 'three';
-import { COLOURS, discGeometry, part } from '../bench-models.js';
+import { discGeometry, solid } from '../bench-models.js';
 import { createTracker } from '../tracker.js';
 import { EXPLORE_PITCH, EXPLORE_YAW, exploreOffsetY, exploreScale } from '../explore-view.js';
 
@@ -17,13 +17,15 @@ const TUBE = Object.freeze({ radius: 0.5, length: 1.6, segments: 64 });
 const DISC = Object.freeze({ radius: 0.35, x: 0.5 });
 const BEAM = Object.freeze({ from: -1.5, to: DISC.x, height: 0.16, depth: 0.01 });
 const TUBE_OPACITY = 0.3;
+const CRYSTAL = 0xe9eef2;
+const METAL = 0x8c8f94;
 
 function buildTube(track) {
   const geometry = new CylinderGeometry(TUBE.radius, TUBE.radius, TUBE.length, TUBE.segments);
   geometry.rotateZ(Math.PI / 2);
   const material = track(
     new MeshLambertMaterial({
-      color: COLOURS.crystal,
+      color: CRYSTAL,
       transparent: true,
       opacity: TUBE_OPACITY,
       depthWrite: false,
@@ -33,7 +35,7 @@ function buildTube(track) {
 }
 
 function buildDisc(track) {
-  const disc = part(track, discGeometry(DISC.radius, 48), COLOURS.metal);
+  const disc = solid(track, discGeometry(DISC.radius, 48), METAL);
   disc.position.x = DISC.x;
   disc.rotation.y = Math.PI;
   return disc;

@@ -3,14 +3,11 @@ import { moreButton } from './more.js';
 import { stepFor, clampToAxis } from './predict-axis.js';
 import { curveThumb, unknownThumb } from './thumbs.js';
 import { characterView } from './character-view.js';
-import { element, button, text } from './view-parts.js';
+import { element, text } from './view-parts.js';
+import { hypothesisCard } from './hypothesis-card.js';
+import { skipsStory, storyLink, storySkip } from './story-skip.js';
 
 export { element, button, text } from './view-parts.js';
-
-function formulaText(chapter, id) {
-  const formula = (chapter.formulas ?? []).find((entry) => entry.id === id);
-  return formula?.text ?? '';
-}
 
 export function roundTo(value, digits) {
   return Number(value.toFixed(digits));
@@ -53,40 +50,15 @@ export function restoredPrediction(chapter, saved) {
   return axis ? clampToAxis(axis, saved) : null;
 }
 
-export function ghostOf(chapter, prediction) {
+export function ghostOf(chapter, prediction, earlier = false) {
   if (typeof prediction === 'number' && chapter.prediction.axis) {
-    return { mark: { temperature: chapter.prediction.axis.temperature, value: prediction } };
+    const ghost = { mark: { temperature: chapter.prediction.axis.temperature, value: prediction } };
+    return earlier ? { ...ghost, earlier: true } : ghost;
   }
   const choice = chapter.prediction.choices.find((c) => c.id === prediction);
-  return chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
-}
-
-function hypothesisCard(context, hypothesis) {
-  const { doc, t, chapter, tried, onTest } = context;
-  const discarded = tried.includes(hypothesis.id);
-  const card = element(doc, 'article', null, discarded ? 'chapter-card discarded' : 'chapter-card');
-  card.dataset.hypothesis = hypothesis.id;
-  const title = element(doc, 'h3');
-  title.textContent = t('chapter.person', {
-    params: { person: hypothesis.person, year: String(hypothesis.year) },
-  });
-  const body = element(doc, 'p');
-  const params = { ...(hypothesis.params ?? {}), formula: formulaText(chapter, hypothesis.formula) };
-  body.textContent = t(hypothesis.key, { params });
-  const source = element(doc, 'p', null, 'chapter-source');
-  source.textContent = t('chapter.source', { params: { source: hypothesis.source } });
-  const thumb = curveThumb(doc, t, chapter, hypothesis, context.aid.points(hypothesis.id));
-  context.details.thumb(thumb, hypothesis.id);
-  card.append(title, body, thumb, source);
-  if (discarded) {
-    const stamp = element(doc, 'p', null, 'chapter-stamp');
-    stamp.textContent = t('chapter.notHolds');
-    const tested = element(doc, 'p', null, 'chapter-tested');
-    tested.textContent = t('chapter.tested');
-    card.append(stamp, tested);
-  }
-  card.append(button(doc, t(discarded ? 'action.testAgain' : 'action.test'), () => (discarded ? context.aid.retest(hypothesis.id) : onTest(hypothesis.id))));
-  return card;
+  const hypothesis = chapter.hypotheses.find((h) => h.id === choice?.hypothesis);
+  if (!earlier || !hypothesis) return hypothesis;
+  return { ...hypothesis, earlier: true };
 }
 
 function choiceButton(context, choice) {
@@ -128,7 +100,7 @@ function choiceNodes(context, choices) {
   );
 }
 
-export function readView({ doc, t, chapter, depth, picker, details }) {
+export function readView({ doc, t, chapter, depth, picker, details, onSkip, known = () => [] }) {
   const view = element(doc, 'div');
   const intro = element(doc, 'p', 'chapter-intro');
   intro.textContent = text(t, chapter.intro);
@@ -147,14 +119,15 @@ export function readView({ doc, t, chapter, depth, picker, details }) {
   if (picked === null) {
     view.append(picker.cards(), intro, more, problem);
   } else {
-    view.append(details.year(chapter), intro, more, problem);
+    view.append(...(skipsStory(picked) ? [storySkip(doc, t, onSkip)] : []), details.year(chapter), ...known(), intro, more, problem);
   }
   return view;
 }
 
 export function hypothesesView(context) {
-  const { doc, chapter } = context;
+  const { doc, chapter, depth, onStory } = context;
   const view = element(doc, 'div');
+  const back = typeof depth === 'function' && skipsStory(depth()) ? [storyLink(doc, context.t, onStory)] : [];
   const cards = element(doc, 'div', 'chapter-cards');
   cards.append(
     ...chapter.hypotheses
@@ -162,7 +135,7 @@ export function hypothesesView(context) {
       .map((hypothesis) => hypothesisCard(context, hypothesis)),
   );
   const character = characterView(context);
-  view.append(context.aid.view(), cards, ...(character ? [character] : []));
+  view.append(...back, context.aid.view(), cards, ...(character ? [character] : []));
   return view;
 }
 

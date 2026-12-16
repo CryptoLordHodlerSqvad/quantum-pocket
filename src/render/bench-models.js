@@ -2,29 +2,48 @@ import {
   BoxGeometry,
   CircleGeometry,
   CylinderGeometry,
+  DirectionalLight,
   Group,
+  HemisphereLight,
   Mesh,
   MeshLambertMaterial,
 } from 'three';
 
 export const COLOURS = Object.freeze({
-  ceramic: 0xd8cfbf,
-  black: 0x111111,
-  metal: 0x8c8f94,
-  table: 0xa27b5c,
-  case: 0x7a8696,
-  crystal: 0xe9eef2,
-  mirror: 0xc9ccd1,
+  ceramic: 'body',
+  black: 'detail',
+  metal: 'metal',
+  table: 'table',
+  case: 'metal',
+  crystal: 'body',
+  mirror: 'body',
 });
 
 const HALF_PI = Math.PI / 2;
 const CAVITY_Y = 0.22;
+const HEMISPHERE_INTENSITY = 2;
+const SUN_INTENSITY = 1.5;
 
-export function part(track, geometry, color) {
+export function solid(track, geometry, color) {
   const material = track(new MeshLambertMaterial({ color }));
   const mesh = new Mesh(track(geometry), material);
   mesh.userData.solid = material;
   return mesh;
+}
+
+export function part(track, geometry, role) {
+  const mesh = solid(track, geometry);
+  mesh.userData.role = role;
+  return mesh;
+}
+
+export function benchLights() {
+  const hemisphere = new HemisphereLight();
+  hemisphere.intensity = HEMISPHERE_INTENSITY;
+  const sun = new DirectionalLight();
+  sun.intensity = SUN_INTENSITY;
+  sun.position.set(2, 3, 4);
+  return [hemisphere, sun];
 }
 
 export function discGeometry(radius, segments) {

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { waitForGame } from './helpers/game.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 
 const BUILT_URL = 'http://127.0.0.1:4174/quantum-pocket/';
@@ -23,6 +24,7 @@ test('built site keeps playing offline from the service worker cache', async ({ 
 
   await context.setOffline(true);
   await page.reload();
+  await waitForGame(page);
   const screen = await page.evaluate(
     () => JSON.parse(window.__game.render_game_to_text()).screen,
   );

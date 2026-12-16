@@ -20,7 +20,7 @@ async function openChapter(page) {
 }
 
 async function testHypothesis(page, id) {
-  await page.tap(`.chapter-card[data-hypothesis="${id}"] button`);
+  await page.tap(`.chapter-card[data-hypothesis="${id}"] button:not(.term)`);
   await expectStage(page, 'bench');
   await assembleBench(page);
 }

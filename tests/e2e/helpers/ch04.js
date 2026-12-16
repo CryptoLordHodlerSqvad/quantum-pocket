@@ -3,6 +3,7 @@ import { expect } from '@playwright/test';
 import { advance } from './explore.js';
 import { expectAsked, expectStage, screen } from './game.js';
 import { waitForGame } from './journey.js';
+import { shown } from './terms.js';
 
 export async function settleStamp(page) {
   await page.locator('.chapter-stamp').evaluateAll((nodes) =>
@@ -40,7 +41,7 @@ export async function predictWith(page, depth, choice) {
 }
 
 export async function reachPrediction(page, hypothesis) {
-  await page.tap(`.chapter-card[data-hypothesis="${hypothesis}"] button`);
+  await page.tap(`.chapter-card[data-hypothesis="${hypothesis}"] button:not(.term)`);
   await expectStage(page, 'bench');
   if (!(await screen(page)).bench.ready) await assembleHydrogenBench(page);
   await page.tap('#chapter-action');
@@ -66,12 +67,14 @@ export async function expectedTextInPage(page, key, depth, params) {
   const dictionary = JSON.parse(
     readFileSync(new URL(`../../../i18n/ch04.${lang}.json`, import.meta.url), 'utf8'),
   );
-  return page.evaluate(
-    async ({ lang, dictionary, key, depth, params }) => {
-      const { createTranslator } = await import(new URL('src/i18n/t.js', document.baseURI).href);
-      const t = createTranslator({ dictionaries: { [lang]: dictionary }, lang, fallback: lang });
-      return t(key, { depth, params });
-    },
-    { lang, dictionary, key, depth, params },
+  return shown(
+    await page.evaluate(
+      async ({ lang, dictionary, key, depth, params }) => {
+        const { createTranslator } = await import(new URL('src/i18n/t.js', document.baseURI).href);
+        const t = createTranslator({ dictionaries: { [lang]: dictionary }, lang, fallback: lang });
+        return t(key, { depth, params });
+      },
+      { lang, dictionary, key, depth, params },
+    ),
   );
 }

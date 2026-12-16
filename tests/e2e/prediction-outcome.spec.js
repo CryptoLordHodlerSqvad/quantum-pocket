@@ -107,7 +107,7 @@ for (const depth of DEPTHS) {
     await page.tap(`[data-depth="${depth}"]`);
     await page.tap('#chapter-action');
     await expectStage(page, 'hypotheses');
-    await page.tap('.chapter-card[data-hypothesis="wien"] button');
+    await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
     await expectStage(page, 'bench');
     await assembleBench(page);
     await expect(page.locator('#chapter-predict-note')).toBeVisible();
@@ -118,7 +118,7 @@ for (const depth of DEPTHS) {
 
     await page.tap('#chapter-action');
     await expectStage(page, 'hypotheses');
-    await page.tap('.chapter-card[data-hypothesis="planck"] button');
+    await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
     await expectStage(page, 'bench');
     expect((await screen(page)).bench.ready).toBe(true);
     const { prediction } = await screen(page);
@@ -131,7 +131,7 @@ for (const depth of DEPTHS) {
     expect(planck.verdict.holds).toBe(true);
     expect(planck.verdict.outcome).toBeTruthy();
     if (depth === 'explorer') {
-      expect(planck.verdict.outcome).toEqual({ kind: 'choice', hypothesis: 'wien', agrees: false });
+      expect(planck.verdict.outcome).toEqual({ kind: 'choice', hypothesis: 'wien', agrees: false, earlier: true });
     }
 
     await page.tap('#chapter-action');

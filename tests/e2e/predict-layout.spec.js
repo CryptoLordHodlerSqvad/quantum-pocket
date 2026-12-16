@@ -6,7 +6,7 @@ async function reachPredict(page) {
   await page.goto('./?seed=7');
   await page.tap('#chapter-entry');
   await page.tap('#chapter-action');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await assembleBench(page);
 }
 

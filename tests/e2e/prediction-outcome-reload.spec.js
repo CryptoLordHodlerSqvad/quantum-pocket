@@ -18,7 +18,7 @@ test('prediction after a reload: the saved prediction is kept, the bench goes st
   await page.tap('[data-depth="explorer"]');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="wien"] button');
+  await page.tap('.chapter-card[data-hypothesis="wien"] button:not(.term)');
   await expectStage(page, 'bench');
   await assembleBench(page);
   await page.tap('[data-choice="flat"]');
@@ -36,7 +36,7 @@ test('prediction after a reload: the saved prediction is kept, the bench goes st
   await expectStage(page, 'hypotheses');
   expect((await screen(page)).prediction).toBe('flat');
 
-  await page.tap('.chapter-card[data-hypothesis="planck"] button');
+  await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
   await expectStage(page, 'bench');
   const { prediction } = await screen(page);
   await page.tap('#chapter-action');

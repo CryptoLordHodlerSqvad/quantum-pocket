@@ -22,7 +22,7 @@ test('the game saves in the background, draws nothing hidden and redraws on retu
   await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('.chapter-card[data-hypothesis="planck"] button');
+  await page.tap('.chapter-card[data-hypothesis="planck"] button:not(.term)');
   await expectStage(page, 'bench');
 
   const before = await settledFrame(page);

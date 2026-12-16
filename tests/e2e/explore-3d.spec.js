@@ -32,7 +32,11 @@ test('explore: the 3D cavity sits in the top two thirds at 360×640', async ({ p
   expect(box.y + box.height).toBeLessThanOrEqual((640 * 2) / 3 + 1);
   expect(row.y + row.height).toBeLessThanOrEqual(band.y);
 
-  const { hole } = explore.scene;
+  await expect.poll(async () => {
+    const { hole: h } = (await screen(page)).explore.scene;
+    return Math.min(h.right - h.left, h.bottom - h.top);
+  }).toBeGreaterThanOrEqual(MIN_HOLE_PX);
+  const { hole } = (await screen(page)).explore.scene;
   expect(hole.right - hole.left).toBeGreaterThanOrEqual(MIN_HOLE_PX);
   expect(hole.bottom - hole.top).toBeGreaterThanOrEqual(MIN_HOLE_PX);
   expect(hole.left).toBeGreaterThanOrEqual(box.x);

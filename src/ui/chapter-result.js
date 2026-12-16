@@ -7,6 +7,8 @@ import { formatTimes, GUESS_DECIMALS } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { sameCurve, natureHeight } from './nature-rules.js';
 import { outcomeLine } from './outcome-line.js';
+import { stamp as stampOf } from './stamp.js';
+import { drawHistorical, historicalLegends, historicalPoints } from './historical.js';
 
 const MARK_HALF_SPAN = 90;
 
@@ -94,19 +96,23 @@ export function natureView({ doc, t, chapter, chart, chosen, ghost, shown }) {
 
 export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth }) {
   const view = element(doc, 'div');
-  view.append(chart.element, ...legendsView({ doc, t, chosen, ghost }));
+  const points = historicalPoints(chapter, depth());
+  drawHistorical(chart, points);
+  view.append(
+    chart.element,
+    ...legendsView({ doc, t, chosen, ghost }),
+    ...historicalLegends({ doc, t, chapter, points, depth: depth() }),
+  );
   const line = outcomeLine({ doc, t, chapter, outcome: verdict.outcome });
   if (verdict.holds) {
-    const stamp = element(doc, 'p', null, 'chapter-stamp holds');
-    stamp.textContent = t('chapter.holds');
+    const stamp = stampOf(doc, t, true);
     const wonder = element(doc, 'p');
     wonder.textContent = t(`${chapter.id}.wonder`);
     const more = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder`, depth: depth() });
     view.append(stamp, ...(line ? [line] : []), wonder, more);
     return view;
   }
-  const stamp = element(doc, 'p', null, 'chapter-stamp');
-  stamp.textContent = t('chapter.notHolds');
+  const stamp = stampOf(doc, t, false);
   const gap = element(doc, 'p', 'chapter-gap');
   gap.textContent = t('chapter.gap', {
     params: {
@@ -117,7 +123,9 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
     },
   });
   const hint = element(doc, 'p');
-  hint.textContent = t(`${chapter.id}.hint.${chosen.id}`);
+  hint.textContent = t(`${chapter.id}.hint.${chosen.id}`, {
+    params: { sigmas: formatTimes(doc.documentElement.lang, verdict.sigmas, 0) },
+  });
   view.append(stamp, ...(line ? [line] : []), gap, hint);
   return view;
 }
