@@ -10,6 +10,7 @@ major when an old save no longer loads.
 
 ### Added
 
+- Historical values beside the engine at enthusiast and researcher depth in chapters 1 and 4: Rubens and Kurlbaum's 1.246 at 1250 °C (1901, Table II, on the scale set at 1000 °C) as a triangle on the chart, and Ångström's four hydrogen lines as Balmer quotes them (1885), converted from air to vacuum, as triangles on the plate's edge (#467).
 - The home says in one line what the player does in each chapter, and why the chapters follow the story of the ideas rather than the calendar; the depth choice names the depth its button confirms and shows that it can be changed later; the hypotheses screen asks for the choice first (#402).
 - Historical values beside the engine at enthusiast and researcher depth, in chapters 6, 7 and 10: Compton's 73.0 pm at 90° (1923), Davisson and Germer's beam at 50° with 54 V (1927) and Aspect, Grangier and Roger's S = 2.697 ± 0.015 (1982) appear on the result chart as a solid triangle on the edge of the plot, with a legend line giving the source (#392).
 - A formula card in the notebook of every finished chapter: the formula as its author wrote it, its symbols, the experiment that tested it and both sources; the explorer reads the idea in words, the enthusiast opens the formula with "Tell me more", the researcher sees it all. An old save of a finished chapter shows its card (#390).
