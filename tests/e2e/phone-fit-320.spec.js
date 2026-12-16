@@ -38,8 +38,7 @@ async function openSeededNotebook(page) {
   await seedFinishedCh05(page);
   await page.goto('./?seed=7');
   await waitForGame(page);
-  await Promise.all([page.waitForEvent('load'), page.tap('#chapter-entry-ch05')]);
-  await waitForGame(page);
+  await page.tap('#chapter-entry-ch05');
   await expect.poll(async () => (await screen(page)).screen).toBe('chapter');
   await page.tap('#notebook-open');
   await expect(page.locator('#notebook-panel')).toBeVisible();
