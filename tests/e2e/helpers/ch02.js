@@ -17,11 +17,12 @@ export function explorerText(texts, key) {
   return typeof value === 'string' ? value : value.explorer;
 }
 
-// Texts with a {placeholder} depend on the run, so only their visibility is checked.
-// The game strips the *term* markers before drawing, so they are removed from the expected text too.
+const TERM_MARKERS = /\*([^*]+)\*/g;
+
 export async function expectCopy(locator, value, { contains = false } = {}) {
-  const plain = value.replace(/\*([^*]+)\*/g, '$1');
-  if (value.includes('{')) await expect(locator).toBeVisible();
+  const plain = value.replace(TERM_MARKERS, '$1');
+  const hasPlaceholder = value.includes('{');
+  if (hasPlaceholder) await expect(locator).toBeVisible();
   else if (contains) await expect(locator).toContainText(plain);
   else await expect(locator).toHaveText(plain);
 }
