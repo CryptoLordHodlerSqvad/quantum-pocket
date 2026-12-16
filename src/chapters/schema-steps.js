@@ -21,7 +21,8 @@ const isVary = (value) =>
   isPositive(value.scale) &&
   Array.isArray(value.values) &&
   value.values.length > 0 &&
-  value.values.every(isPositive);
+  value.values.every(isPositive) &&
+  (value.labelled === undefined || isBoolean(value.labelled));
 
 const idsOf = (steps) => (Array.isArray(steps) ? steps.map((step) => at(step).id) : []);
 

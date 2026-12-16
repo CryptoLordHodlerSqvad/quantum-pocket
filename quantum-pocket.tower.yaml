@@ -386,6 +386,7 @@ layers:
           - { path: src/engine/stern-gerlach.js, optional: true }
           - { path: src/engine/cloud-chamber.js, optional: true }
           - { path: src/engine/range-air.js, optional: true }
+          - { path: src/engine/lead-loss.js, optional: true }
       - id: motore-quantistico
         type: tool
         label: Motore qubit

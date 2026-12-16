@@ -9,6 +9,7 @@ import {
   radiusAboveCm,
   radiusBelowCm,
 } from './ch09-track.js';
+import { STEP_LAWS, stepCurve, stepJudge } from './ch09-steps.js';
 
 export const VIEW_HALF_CM = 7.5;
 export const THUMB_ASPECT = 2.23;
@@ -62,6 +63,7 @@ function holdsFor(id, exitAbove, length, range) {
 }
 
 export function judge(chapter, measured, hypothesis) {
+  if (STEP_LAWS.includes(hypothesis)) return stepJudge(chapter, hypothesis);
   const below = valueOf(measured, 'below');
   const above = valueOf(measured, 'above');
   const length = valueOf(measured, 'length');
@@ -82,6 +84,7 @@ export function points(chapter, seed) {
 }
 
 export function curve(chapter, formula, xs, hypothesis) {
+  if (STEP_LAWS.includes(formula)) return stepCurve(chapter, formula);
   return hypothesisPath(chapter, hypothesis);
 }
 

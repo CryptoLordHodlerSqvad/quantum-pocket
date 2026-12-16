@@ -6,6 +6,7 @@ import { plateStepChart } from './ch04-step-chart.js';
 import { photoStepChart } from './ch02-step-chart.js';
 import { scatteringStepChart } from './ch03-step-chart.js';
 import { spectrumStepChart } from './ch06-step-chart.js';
+import { chamberStepChart } from './ch09-step-chart.js';
 import { wavesStepChart } from './ch07-step-chart.js';
 import { bellStepChart } from './ch10-step-chart.js';
 
@@ -50,6 +51,7 @@ const STEP_CHARTS = {
   hydrogen: plateStepChart,
   scattering: scatteringStepChart,
   compton: spectrumStepChart,
+  classical: chamberStepChart,
   waves: wavesStepChart,
   bell: bellStepChart,
 };
