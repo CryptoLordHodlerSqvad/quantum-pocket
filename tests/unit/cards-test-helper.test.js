@@ -58,3 +58,8 @@ test('only the chapter 1 steps spec and helper-backed specs use the helper', () 
     }
   }
 });
+
+test('cards-test helper serves chapter 5 without steps', () => {
+  const helper = readRepo('tests/e2e/helpers/cards-test.js');
+  assert.ok(helper.includes('ch05: {}'));
+});
