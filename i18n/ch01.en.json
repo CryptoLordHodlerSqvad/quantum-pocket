@@ -81,7 +81,7 @@
   "ch01.depthSample": {
     "explorer": "The hotter a body, the more light it gives, and its colour goes from red to white.",
     "enthusiast": "Heating a black body shifts the peak of its spectrum to shorter wavelengths: peak wavelength times temperature stays constant.",
-    "researcher": "By Planck's law the spectral density is proportional to the cube of the frequency divided by one less than the exponential of hν/kT."
+    "researcher": "In the far infrared Rubens and Kurlbaum follow the thermopile signal while the temperature of the black body rises."
   },
   "ch01.then.wien": "In 1900, followers of Wien expected the signal to level off.",
   "ch01.then.planck": "In 1900, Planck's formula gave an almost straight-line rise.",
@@ -166,5 +166,78 @@
     "explorer": "Measured in {year} by {authors}: {value} times the signal at 1000 °C, at {celsius} °C ({journal} {volume}, {pages})",
     "enthusiast": "Measured in {year} by {authors}: {value} times the signal at 1000 °C, at {celsius} °C ({journal} {volume}, {pages})",
     "researcher": "{authors}, {journal} {volume}, {pages} ({year}), Table II: {value} at {celsius} °C, on the scale set at 1000 °C, no uncertainty published"
-  }
+  },
+  "ch01.step.count": "Step {n} of {total}",
+  "ch01.step.bet.yes": "Yes, they will",
+  "ch01.step.bet.no": "No, they will leave it",
+  "ch01.step.bet.unknown": "I don't know",
+  "ch01.step.bet.right": "You expected it.",
+  "ch01.step.bet.wrong": "You expected the opposite.",
+  "ch01.step.bet.watched": "You chose to just watch.",
+  "ch01.step.series": "{person}, {wavelength} μm",
+  "ch01.step.curve.wien": "Wien's law",
+  "ch01.step.curve.rayleighJeans": "Rayleigh: proportional to temperature",
+  "ch01.step.curve.planck": "Planck's formula",
+  "ch01.step.today": "How we see it today",
+  "ch01.step.paschen.place": "Hanover, 1897",
+  "ch01.step.paschen.task": {
+    "explorer": "Paschen puts you to work: «Wien has just written a law for the light of a hot body. Let us heat the oven and measure its light at one colour, in the near infrared.»",
+    "enthusiast": "Paschen puts you to work: «In 1896 Wien derived a law for the light of a black body. Let us measure the light at {wavelength} micrometres, in the near infrared, heating the black body from {low} to {high} °C. If the law is right, the points will lie on its curve.»",
+    "researcher": "Paschen: «In Wien's formula the light depends on the product of wavelength and temperature through a constant c. Let us measure the isochromatic at {wavelength} μm from {low} to {high} °C, normalised at {reference} °C: if c really is a constant, the points lie on the curve.» Wavelength and temperatures are reconstructed: Paschen's tables have not been read."
+  },
+  "ch01.step.paschen.ask": "Will the points follow Wien's curve?",
+  "ch01.step.paschen.holds": {
+    "explorer": "Paschen is satisfied: Wien's law describes his measurements. Nobody has a reason to doubt it.",
+    "enthusiast": "Paschen is satisfied: at every temperature Wien's law describes his measurements. In 1897 many take it to be the right law.",
+    "researcher": "Paschen always finds exact agreement with Wien's formula (Rubens and Kurlbaum, 1901). With short wavelengths and moderate temperatures λT stays small."
+  },
+  "ch01.step.paschen.fails": "The points leave Wien's curve.",
+  "ch01.step.lummerPringsheim.place": "Berlin, Reichsanstalt, 1899-1900",
+  "ch01.step.lummerPringsheim.task": {
+    "explorer": "Lummer and Pringsheim want to push the test: «Paschen measured where the law works. You choose the colour, even farther into the infrared, and let us see if it still holds.»",
+    "enthusiast": "Lummer and Pringsheim want to push the test: «Paschen's measurements are at short wavelengths. Choose where to measure, even far into the infrared: there the product of wavelength and temperature grows, and a wrong law would show.»",
+    "researcher": "Lummer and Pringsheim: «To keep the data on Wien's formula, c would have to be a constant. Let us measure isochromatics at long wavelengths too, where λT grows.» The wavelengths are theirs; the temperatures are reconstructed."
+  },
+  "ch01.step.lummerPringsheim.ask": "At which wavelength do you measure?",
+  "ch01.step.lummerPringsheim.option": "{wavelength} μm",
+  "ch01.step.lummerPringsheim.holds": "Here Wien's law still holds. Lummer: «Let us try farther.»",
+  "ch01.step.lummerPringsheim.fails": {
+    "explorer": "Farther into the infrared the points leave Wien's curve. Lummer and Pringsheim have no law yet to put in its place.",
+    "enthusiast": "At long waves the points rise above Wien's curve. Lummer and Pringsheim announce it in Berlin, but they have no law yet that describes all the measurements.",
+    "researcher": "To fit, c has to grow with temperature: at {first} μm from {c1} to {c2}, at {second} μm from {c3} to {c4} (Rubens and Kurlbaum, 1901). A constant that changes is no longer a constant."
+  },
+  "ch01.step.rubensKurlbaum.place": "Berlin, Reichsanstalt, 1900",
+  "ch01.step.rubensKurlbaum.task": {
+    "explorer": "Rubens and Kurlbaum want to go farther still: «With the rays of rock salt we reach {wavelength} micrometres, and we heat up to {high} °C. Mount the oven and the detector.»",
+    "enthusiast": "Rubens and Kurlbaum: «Rock salt reflects well only a band near {wavelength} micrometres: after several bounces that band is what remains. We reach values of λT three times larger than before. Mount the oven and the detector, then say what you expect.»",
+    "researcher": "Rubens and Kurlbaum: «With the residual rays of rock salt, {wavelength} μm, and the black body from {low} to {high} °C we reach values of λT three times those of dispersion. Mount the oven and the detector.»"
+  },
+  "ch01.step.rubensKurlbaum.go": "To the bench",
+  "ch01.step.rayleigh.place": "Berlin, 1900",
+  "ch01.step.rayleigh.task": {
+    "explorer": "Rubens has read a note by Lord Rayleigh: «With Wien's law the light would stop growing even at enormous temperatures. Rayleigh finds that improbable: for long waves he proposes that it grows in proportion to temperature.»",
+    "enthusiast": "Rubens has read Lord Rayleigh's note of 1900: «Rayleigh finds it improbable that at each wavelength the intensity stays finite even at infinite temperature, as Wien says. For long waves he proposes an intensity proportional to temperature.»",
+    "researcher": "Rubens reads Rayleigh's note of 1900: Wien's formula gives finite intensities for infinite temperatures, which is improbable; his proposal, for long waves, gives E proportional to T. The line below is only that: E proportional to T, normalised at {reference} °C."
+  },
+  "ch01.step.rayleigh.holds": "The line follows both series of points.",
+  "ch01.step.rayleigh.ask": "Will the line follow both these points and Paschen's?",
+  "ch01.step.rayleigh.fails": {
+    "explorer": "The line follows Rubens and Kurlbaum's points, at {far} micrometres. At {near} micrometres Paschen's points leave it: Rayleigh spoke of long waves.",
+    "enthusiast": "The line follows the points at {far} micrometres: there the light grows with temperature. At {near} micrometres Paschen's points leave it: Rayleigh spoke of long waves, and Lummer and Pringsheim had seen that at short waves his proposal is not enough.",
+    "researcher": "At {far} μm the line follows the points; at {near} μm they leave it. Lummer and Pringsheim showed that Rayleigh's expression does not describe short waves, and Rubens and Kurlbaum find it systematically off even in the far infrared (Rubens and Kurlbaum, 1901): his 1900 formula also has an exponential factor, and only its part proportional to T is drawn here."
+  },
+  "ch01.step.rayleigh.today": {
+    "explorer": "In 1905 Jeans completes Rayleigh's formula. In that form the light would grow without limit at short waves, which is impossible.",
+    "enthusiast": "In 1905 Rayleigh and Jeans write the formula without the exponential factor. In that form the intensity grows without limit at short waves; in 1911 Ehrenfest calls it the ultraviolet catastrophe.",
+    "researcher": "In 1905 Rayleigh and Jeans drop the exponential factor: the density grows as the square of the frequency, and the total light over all frequencies would be infinite. The name ultraviolet catastrophe is Ehrenfest's, 1911."
+  },
+  "ch01.step.planck.place": "Berlin, {day} October 1900",
+  "ch01.step.planck.task": {
+    "explorer": "Planck has seen Rubens's numbers. He looks for a formula that behaves like Wien's at short waves and like Rayleigh's at long waves, and presents it to the Physical Society. Test it on all your measurements.",
+    "enthusiast": "Planck knows Rubens's numbers: he looks for a formula that becomes Wien's at short waves and grows like the temperature at long waves. On {day} October he presents it to the German Physical Society. Test it on all your measurements.",
+    "researcher": "Planck looks for a formula that becomes Wien's for small λT and grows like T for large λT. He presents it on {day} October as an interpolation, with no reason yet. Test it on the three series of measurements."
+  },
+  "ch01.step.planck.ask": "Will the formula follow all three series of points?",
+  "ch01.step.planck.holds": "It holds on all three series. Planck does not yet know why.",
+  "ch01.step.planck.fails": "The formula does not follow every series."
 }
