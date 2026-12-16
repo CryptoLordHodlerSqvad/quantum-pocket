@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { advance } from './helpers/explore.js';
 import { expectStage } from './helpers/game.js';
 import {

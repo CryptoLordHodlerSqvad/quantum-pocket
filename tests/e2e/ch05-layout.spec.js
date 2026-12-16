@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from './helpers/cards-test.js';
 import {
   assembleSilverBench,
   openChapter5,

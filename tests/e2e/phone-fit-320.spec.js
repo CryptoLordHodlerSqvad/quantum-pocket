@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectNoConsoleErrors, setTextScale, trackConsoleErrors } from './helpers/page-checks.js';
 import { openChapterBench } from './helpers/chapter-bench.js';
 import { chooseBenchView } from './helpers/schematic.js';

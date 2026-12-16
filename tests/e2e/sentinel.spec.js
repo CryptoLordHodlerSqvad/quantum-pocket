@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 
 test('webgl2 context is available', async ({ page }) => {
   await page.goto('tests/e2e/fixtures/blank.html');

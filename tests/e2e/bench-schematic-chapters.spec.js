@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { assembleReady, CHAPTER_IDS, openChapterBench, RIGHT_BENCH } from './helpers/chapter-bench.js';
 import { screen } from './helpers/game.js';

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectNoAxeViolations } from './helpers/a11y.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { CHAPTER_IDS, chapterFile, openEnd, openHome, progressFor, seedProgress, textsOf } from './helpers/end-screen.js';

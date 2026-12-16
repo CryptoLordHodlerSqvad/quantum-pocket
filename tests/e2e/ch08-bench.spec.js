@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { assembleOrbitalBench, expectedTextInPage, openChapter8 } from './helpers/ch08.js';
 import { expectStage, screen } from './helpers/game.js';
 import { expectNoConsoleErrors, settledFrame, trackConsoleErrors } from './helpers/page-checks.js';

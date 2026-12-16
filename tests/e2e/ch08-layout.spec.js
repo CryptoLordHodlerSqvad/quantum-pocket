@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/cards-test.js';
 import { expectFocusAboveBand, expectLayout } from './helpers/layout.js';
 import { assembleOrbitalBench, openChapter8, playFromPrediction } from './helpers/ch08.js';
 import { expectStage, screen } from './helpers/game.js';
