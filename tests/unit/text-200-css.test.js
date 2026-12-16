@@ -19,9 +19,9 @@ test('the chapter nav wraps at 200% text and keeps Back and Notebook at the ends
   assert.ok(body.includes('justify-content: space-between'));
 });
 
-test('the chapter bar still never wraps', () => {
+test('the chapter bar may wrap at large text', () => {
   const body = ruleBody(headerCss, '.chapter-bar');
-  assert.ok(!body.includes('flex-wrap'));
+  assert.ok(body.includes('flex-wrap: wrap'));
 });
 
 test('the predict bar grows with its label instead of a fixed width', () => {
