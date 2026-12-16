@@ -1,7 +1,7 @@
 {
   "ch11.title": "Orsay, 1986: one quantum at a time",
   "ch11.intro": {
-    "explorer": "In 1909 Taylor photographs the shadow of a needle in very feeble light: the *fringes* stay. But feeble light does not prove that one *photon* arrives at a time. In 1986, in Orsay, someone really manages it.",
+    "explorer": "In 1909 Taylor sees the *fringes* stay in very feeble light, but that does not prove one *photon* at a time. In 1986 Orsay manages it. Here a wave plate in one *interferometer* arm writes the path into the photon.",
     "enthusiast": "In 1909 J. J. Thomson thinks that in very feeble light the *fringes* would change. The young Taylor tries: light from a dimmed flame, exposures of up to three months, fringes as sharp as ever. But the light of a flame, however dim, behaves like a classical wave in its counts. In 1986 Grangier, Roger and Aspect build a source that really gives a single *photon*.",
     "researcher": "In 1909 Taylor, communicated by J. J. Thomson, photographs the diffraction of a needle with light dimmed by smoked glass: Thomson thought energy travelled in indivisible units and that at very low intensity diffraction would change. It does not. For decades this and other experiments are read as single-photon interference, but dimmed thermal light has the same statistics as a classical wave. In 1986 Grangier, Roger and Aspect, at the Institut d'Optique in Orsay, use an *atomic cascade*: the first *photon* announces the second, and counts are taken only in that window. Then they send those photons into an *interferometer*."
   },
@@ -17,7 +17,7 @@
     "researcher": "Born's rule: |ψ|² gives the probability of each result"
   },
   "ch11.instrument.cascade": "Atomic cascade with a herald photon",
-  "ch11.instrument.interferometer": "Mach-Zehnder with a plate in one arm",
+  "ch11.instrument.interferometer": "Mach-Zehnder with a wave plate in one arm",
   "ch11.instrument.counters": "Two photomultipliers at the two outputs",
   "ch11.instrument.lamp": "Flame dimmed with smoked glass",
   "ch11.instrument.plate": "Photographic plate",
@@ -37,7 +37,7 @@
     "researcher": "The marker does not touch the path, it only changes the polarization in one arm. That is enough: the more distinguishable the polarization states of the two arms, the lower the visibility, as |cos φ|. Reading the path while keeping full *fringes*, as Einstein proposed, is ruled out by Englert's relation."
   },
   "ch11.hypothesis.einstein": {
-    "explorer": "Einstein, Bohr recalls, proposes a trick: find out which way the particle went and still see the fringes. If that works, the marker changes nothing.",
+    "explorer": "Einstein, Bohr recalls, proposes a trick: find out which way the particle went and still see the fringes. If that works, the wave plate changes nothing.",
     "enthusiast": "Bohr recalls that in 1927 Einstein proposed to read which slit the particle went through from the small kick it gives the diaphragm it crosses first, and to see the *fringes* at the same time. Applied here: the plate writes the path into the *photon*, and the oscillations stay full.",
     "researcher": "In his 1949 account Bohr writes that Einstein, in 1927, suggested controlling the *momentum* transferred to the first diaphragm to decide which slit the *electron* had passed before reaching the plate, without losing the interference. The scene is not in the printed Solvay proceedings: it is Bohr's recollection. Applied to the marker: the path can be read and the visibility stays full."
   },
@@ -46,12 +46,12 @@
     "enthusiast": "In 1979 Wootters and Zurek do the calculation for a path known only in part. Result: the *fringes* fall continuously, not all at once, and stay surprisingly sharp even when the path is known fairly well. They present it as a quantitative form of Bohr's complementarity.",
     "researcher": "Wootters and Zurek, in 1979, treat incomplete which-path information and find that the pattern stays surprisingly sharp even when the trajectories are determined with fair accuracy. The passage between Bohr's two extremes is continuous. With a pure marker turning the polarization by an angle φ in one arm, the visibility is |cos φ|; the path distinguishability is |sin φ|."
   },
-  "ch11.choice.full": "Full oscillations, as without the plate",
+  "ch11.choice.full": "Full oscillations, as without the wave plate",
   "ch11.choice.shrinks": "Lower oscillations, but not gone",
   "ch11.choice.unknown": "I don't know",
   "ch11.predict.axis": {
-    "explorer": "The plate turns the polarization in one arm by {angle} degrees. How high do the oscillations stay, from zero to one?",
-    "enthusiast": "In one arm the plate turns the polarization by {angle} degrees. The path does not change. What is the visibility of the oscillations, from zero (flat) to one (full)?",
+    "explorer": "The wave plate turns the polarization in one arm by {angle} degrees. How high do the oscillations stay, from zero to one?",
+    "enthusiast": "In one arm the wave plate turns the polarization by {angle} degrees. The path does not change. What is the visibility of the oscillations, from zero (flat) to one (full)?",
     "researcher": "Pure marker: polarization turned by {angle} degrees in one arm only. Visibility defined as maximum minus minimum over maximum plus minimum of one output's counts as the phase changes. What value do you predict?"
   },
   "ch11.anecdote.thomson": {
@@ -177,7 +177,7 @@
   "ch11.challenge.half": "Find the angle that halves the visibility.",
   "ch11.challenge.threeInFour": "Guess the path three times in four and watch the fringes.",
   "ch11.challenge.dark": "Switch the oscillations off completely.",
-  "ch11.predict.prompt": "With the plate turned, how high do the oscillations stay?",
+  "ch11.predict.prompt": "With the wave plate writing the path, how much interference remains?",
   "ch11.predict.value": "V = {value}",
   "ch11.predict.valueText": "Visibility {value}",
   "ch11.ghostMark": "Your prediction: V = {value}",
@@ -190,7 +190,7 @@
   "ch11.photons.other": "{count} photons",
   "ch11.detector": "Detector {n}",
   "ch11.clicks": "Detector {n}: {count}",
-  "ch11.phase.start": "Photons one at a time; plate at {angle} degrees in one arm",
+  "ch11.phase.start": "Single photons; wave plate at {angle} degrees in one arm",
   "ch11.phase.end": "{count} photons: visibility {v} ± {error}",
   "ch11.estimate": "Visibility from the counts: {v} ± {error}",
   "ch11.gap.einstein": {

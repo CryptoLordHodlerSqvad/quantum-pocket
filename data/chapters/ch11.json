@@ -12,7 +12,7 @@
     "source": "Taylor, Proc. Camb. Phil. Soc. 15, 114-115 (1909); Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986)",
     "grade": "documented",
     "view": "then",
-    "note": "Taylor p. 114: Thomson's theory (Proc. Camb. Phil. Soc. 14, 417, 1907) of energy in indivisible units, and his suggestion that with very feeble light diffraction would be modified; p. 115: no diminution in sharpness. GRA pp. 173-174 and note 1: earlier single-photon interference experiments all used chaotic light, indistinguishable from classical light even strongly attenuated (Loudon 1983)"
+    "note": "Taylor p. 114: Thomson's theory (Proc. Camb. Phil. Soc. 14, 417, 1907) of energy in indivisible units, and his suggestion that with very feeble light diffraction would be modified; p. 115: no diminution in sharpness. GRA pp. 173-174 and note 1: earlier single-photon interference experiments all used chaotic light, indistinguishable from classical light even strongly attenuated (Loudon 1983). The explorer text's last sentence (the wave plate in one arm) is the game's set-up, not GRA: it is the marker of Schwindt, Kwiat & Englert 1999 (#486)"
   },
   "problem": {
     "key": "ch11.problem",
