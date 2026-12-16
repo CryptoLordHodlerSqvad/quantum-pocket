@@ -86,8 +86,9 @@ export function answer(chapter, measured) {
 
 function einsteinCurve(chapter, workFunction) {
   const [min, max] = domainOf(chapter);
+  const start = Math.max(thresholdTHz(workFunction), min);
   return [
-    { x: Math.max(thresholdTHz(workFunction), min), y: 0 },
+    { x: start, y: energyAt(start, workFunction) ?? 0 },
     { x: max, y: energyAt(max, workFunction) },
   ];
 }

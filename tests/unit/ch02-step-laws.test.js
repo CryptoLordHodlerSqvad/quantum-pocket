@@ -69,6 +69,23 @@ describe('ch02 Ladenburg and Millikan steps', () => {
   });
 });
 
+describe('ch02 Einstein curve starts on the law when the domain begins above threshold', () => {
+  test('every Ladenburg point lies on the Einstein curve segment', () => {
+    const run = runStep(chapter, stepOf('ladenburg'), SEED, null, 'einstein');
+    const [a, b] = run.curve;
+    for (const p of run.points) {
+      const t = (p.x - a.x) / (b.x - a.x);
+      const onLine = a.y + t * (b.y - a.y);
+      assert.ok(Math.abs(p.y - onLine) <= 1e-9);
+    }
+  });
+
+  test('the curve starts at Einstein energy for the domain start', () => {
+    const run = runStep(chapter, stepOf('ladenburg'), SEED, null, 'einstein');
+    assert.ok(Math.abs(run.curve[0].y - energyAt(1100, 3.5)) <= 1e-12);
+  });
+});
+
 describe('ch02 own experiment unchanged', () => {
   test('domain is the chart range', () => {
     assert.deepEqual(kind.domain(chapter), [400, 800]);
