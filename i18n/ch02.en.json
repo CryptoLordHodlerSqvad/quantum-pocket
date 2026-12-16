@@ -17,7 +17,7 @@
   "ch02.hypothesis.wave": {
     "explorer": "Wave: the energy of light is spread everywhere. An atom must gather enough of it before an electron can leave, so with faint light you should wait.",
     "enthusiast": "In Maxwell's theory the energy of light is spread over the wavefront, and an atom collects only what falls on it. If the *electron* had to gather its energy from the light, faint light would free it only after a charging time, whatever the colour.",
-    "researcher": "With energy spread continuously over the wavefront, an atom collects only the light on its small cross section; if the *electron*'s energy came from the light, a faint source would need a charging time. Nobody published this delay as a hypothesis of its own: it follows from the wave theory, and in 1902 Lenard had already set it aside for a trigger. In 1916 Millikan computes how long the wait would be."
+    "researcher": "With energy spread continuously over the wavefront, an atom collects only the light on its small cross section; if the *electron*'s energy came from the light, a faint source would need a charging time. Nobody published this delay as a hypothesis of its own: it follows from the wave theory taken literally."
   },
   "ch02.hypothesis.einstein": {
     "explorer": "Einstein: light comes in *quanta*, each with an energy set by the colour. If one quantum is not enough to free the electron, nothing comes out, however much light arrives.",
@@ -265,7 +265,7 @@
   "ch02.step.ladenburg.task": {
     "explorer": "Ladenburg lights a metal with five *ultraviolet* colours, close together. His rule: the electrons' speed grows in step with *frequency*. The curve is the best his rule allows; each bar shows how far off a reading can be.",
     "enthusiast": "Ladenburg tests the light's *frequency* with five *ultraviolet* lines between {from} and {to} *nanometres*. His rule: the speed of the fastest *electrons*, not their energy, is proportional to frequency. The curve is the best of that form; each bar shows the uncertainty of a reading.",
-    "researcher": "Ladenburg measures stopping potentials between {from} and {to} *nanometres* and finds the velocity proportional to *frequency*: the square root of the voltage linear in frequency. The curve is the least-squares fit of that form. Bars are one *standard deviation*; a point agrees if it is within two. Wavelengths, metal and errors are a reconstruction."
+    "researcher": "Ladenburg measures stopping potentials between {from} and {to} *nanometres* and finds the velocity proportional to *frequency*: the square root of the voltage linear in frequency. The curve is the least-squares fit of that form. Each bar spans two *standard deviations* either side; a point agrees if the curve crosses its bar. Wavelengths, metal and errors are a reconstruction."
   },
   "ch02.step.ladenburg.ask": "Will the points stay on the curve, within their bars?",
   "ch02.step.ladenburg.holds": {
@@ -298,7 +298,7 @@
   "ch02.step.millikan.task": {
     "explorer": "Now Millikan uses six lines of his mercury lamp, from blue far into the *ultraviolet*: a wide range. The curve is the best one Ladenburg's rule allows.",
     "enthusiast": "Millikan widens the test: six mercury lines on lithium, from {from} to {to} *nanometres*, far wider than the earlier band. The curve is the best of Ladenburg's form through these points; the bars are smaller now.",
-    "researcher": "Lines from {from} to {to} *nanometres* on freshly shaved lithium, contact potential measured, with errors well below those of the earlier years. The curve is the best fit of Ladenburg's form; the bars are one *standard deviation*."
+    "researcher": "Lines from {from} to {to} *nanometres* on freshly shaved lithium, contact potential measured, with errors well below those of the earlier years. The curve is the best fit of Ladenburg's form; each bar spans two *standard deviations* either side."
   },
   "ch02.step.millikan.ask": "Will the points stay on the curve, within their bars?",
   "ch02.step.millikan.holds": "The points stay on Ladenburg's curve.",

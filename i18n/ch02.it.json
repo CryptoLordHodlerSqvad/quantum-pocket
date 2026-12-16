@@ -17,7 +17,7 @@
   "ch02.hypothesis.wave": {
     "explorer": "Onda: l'energia della luce è distribuita ovunque. Un atomo deve raccoglierne abbastanza prima che un elettrone possa uscire, quindi con luce debole bisogna aspettare.",
     "enthusiast": "Per la teoria di Maxwell l'energia della luce è distribuita sul fronte d'onda, e un atomo raccoglie solo quella che gli cade sopra. Se l'*elettrone* dovesse prendere la sua energia dalla luce, una luce debole lo libererebbe solo dopo un tempo di carica, qualunque sia il colore.",
-    "researcher": "Con l'energia distribuita in modo continuo sul fronte d'onda, un atomo raccoglie solo la luce che cade sulla sua piccola sezione; se l'energia dell'*elettrone* venisse dalla luce, una sorgente debole richiederebbe un tempo di carica. Nessuno pubblicò questo ritardo come ipotesi a sé: segue dalla teoria ondulatoria, e nel 1902 Lenard l'aveva già messa da parte per un innesco. Nel 1916 Millikan calcola quanto durerebbe l'attesa."
+    "researcher": "Con l'energia distribuita in modo continuo sul fronte d'onda, un atomo raccoglie solo la luce che cade sulla sua piccola sezione; se l'energia dell'*elettrone* venisse dalla luce, una sorgente debole richiederebbe un tempo di carica. Nessuno pubblicò questo ritardo come ipotesi a sé: segue dalla teoria ondulatoria presa alla lettera."
   },
   "ch02.hypothesis.einstein": {
     "explorer": "Einstein: la luce arriva in *quanti*, ognuno con energia che dipende dal colore. Se un quanto non basta a liberare l'elettrone, non esce niente, per quanta luce arrivi.",
@@ -265,7 +265,7 @@
   "ch02.step.ladenburg.task": {
     "explorer": "Ladenburg illumina un metallo con cinque colori ultravioletti vicini. La sua regola: la velocità degli elettroni cresce al passo con la *frequenza*. La curva è la migliore che la regola permette; ogni barra mostra quanto può sbagliare una lettura.",
     "enthusiast": "Ladenburg mette alla prova la *frequenza* della luce con cinque righe ultraviolette tra {from} e {to} *nanometri*. La sua regola: la velocità degli *elettroni* più veloci, non la loro energia, è proporzionale alla frequenza. La curva è la migliore di quella forma; ogni barra mostra l'incertezza di una lettura.",
-    "researcher": "Ladenburg misura potenziali d'arresto tra {from} e {to} *nanometri* e trova la velocità proporzionale alla *frequenza*: la radice quadrata della tensione lineare nella frequenza. La curva è l'adattamento ai minimi quadrati di quella forma. Le barre valgono una *deviazione standard*; un punto concorda se sta entro due. Lunghezze d'onda, metallo ed errori sono una ricostruzione."
+    "researcher": "Ladenburg misura potenziali d'arresto tra {from} e {to} *nanometri* e trova la velocità proporzionale alla *frequenza*: la radice quadrata della tensione lineare nella frequenza. La curva è l'adattamento ai minimi quadrati di quella forma. Ogni barra copre due *deviazioni standard* per lato; un punto concorda se la curva attraversa la sua barra. Lunghezze d'onda, metallo ed errori sono una ricostruzione."
   },
   "ch02.step.ladenburg.ask": "I punti resteranno sulla curva, entro le loro barre?",
   "ch02.step.ladenburg.holds": {
@@ -298,7 +298,7 @@
   "ch02.step.millikan.task": {
     "explorer": "Ora Millikan usa sei righe della sua lampada a mercurio, dal blu fino in fondo all'*ultravioletto*: un intervallo ampio. La curva è la migliore che la regola di Ladenburg permette.",
     "enthusiast": "Millikan allarga la prova: sei righe del mercurio sul litio, da {from} a {to} *nanometri*, molto più della banda degli anni prima. La curva è la migliore della forma di Ladenburg per questi punti; ora le barre sono più piccole.",
-    "researcher": "Righe da {from} a {to} *nanometri* su litio appena rasato, potenziale di contatto misurato, con errori ben sotto quelli degli anni precedenti. La curva è il miglior adattamento della forma di Ladenburg; le barre valgono una *deviazione standard*."
+    "researcher": "Righe da {from} a {to} *nanometri* su litio appena rasato, potenziale di contatto misurato, con errori ben sotto quelli degli anni precedenti. La curva è il miglior adattamento della forma di Ladenburg; ogni barra copre due *deviazioni standard* per lato."
   },
   "ch02.step.millikan.ask": "I punti resteranno sulla curva, entro le loro barre?",
   "ch02.step.millikan.holds": "I punti restano sulla curva di Ladenburg.",
