@@ -189,5 +189,17 @@
   "ch02.schematic.wheel": "Wheel with sodium, potassium and lithium",
   "ch02.schematic.knife": "Knife, moved from outside by magnets",
   "ch02.formula.wave": "t is at least one half m v squared, divided by I times sigma",
-  "ch02.formula.einstein": "capital pi times epsilon equals R over N, times beta nu, minus P"
+  "ch02.formula.einstein": "capital pi times epsilon equals R over N, times beta nu, minus P",
+  "ch02.card.idea": {
+    "explorer": "Light gives its energy in lumps, one to each electron: the bluer the light, the faster the electrons leave the metal, however faint it is.",
+    "enthusiast": "Einstein, 1905: each quantum of light gives its energy to one electron, which spends a fixed work to leave the metal. The stopping potential grows in a straight line with frequency, with the same slope for every metal. Millikan measures it in 1916.",
+    "researcher": "Einstein's 1905 relation in his own symbols: the stopping potential times the electron charge is (R/N)β times the frequency minus the work of extraction P; today (R/N)β is h. In 1916 Millikan, in vacuum, measures straight lines on sodium and lithium whose slope gives h in agreement with Planck's value, while still calling the quantum hypothesis bold."
+  },
+  "ch02.card.experiment": "Millikan, stopping potentials of sodium and lithium in vacuum, Chicago",
+  "ch02.card.symbol.potential": "stopping potential of the fastest electrons",
+  "ch02.card.symbol.charge": "charge of the electron",
+  "ch02.card.symbol.gas": "gas constant over the number of molecules per mole",
+  "ch02.card.symbol.beta": "constant of Wien's law; (R/N)β is today h",
+  "ch02.card.symbol.frequency": "frequency of the light",
+  "ch02.card.symbol.work": "work an electron spends to leave the metal"
 }

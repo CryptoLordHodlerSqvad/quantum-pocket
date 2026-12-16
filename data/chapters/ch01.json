@@ -530,5 +530,40 @@
         "dimensions": []
       }
     }
+  },
+  "card": {
+    "formula": "planck",
+    "symbols": [
+      {
+        "symbol": "E",
+        "id": "energy"
+      },
+      {
+        "symbol": "λ",
+        "id": "wavelength"
+      },
+      {
+        "symbol": "T",
+        "id": "temperature"
+      },
+      {
+        "symbol": "C, c",
+        "id": "constants"
+      }
+    ],
+    "experiment": {
+      "authors": "Rubens & Kurlbaum",
+      "journal": "ApJ",
+      "volume": "14",
+      "pages": "335-348",
+      "year": 1901
+    },
+    "source": {
+      "authors": "Planck",
+      "journal": "Verh. DPG",
+      "volume": "2",
+      "pages": "202-204",
+      "year": 1900
+    }
   }
 }

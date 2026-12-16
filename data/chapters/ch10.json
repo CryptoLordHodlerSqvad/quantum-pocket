@@ -617,6 +617,33 @@
       }
     }
   },
+  "card": {
+    "formula": "local",
+    "symbols": [
+      {
+        "symbol": "S",
+        "id": "sum"
+      },
+      {
+        "symbol": "E(a, b)",
+        "id": "correlation"
+      }
+    ],
+    "experiment": {
+      "authors": "Aspect, Grangier & Roger",
+      "journal": "Phys. Rev. Lett.",
+      "volume": "49",
+      "pages": "91-94",
+      "year": 1982
+    },
+    "source": {
+      "authors": "Clauser, Horne, Shimony & Holt",
+      "journal": "Phys. Rev. Lett.",
+      "volume": "23",
+      "pages": "880-884",
+      "year": 1969
+    }
+  },
   "historical": {
     "points": [
       {

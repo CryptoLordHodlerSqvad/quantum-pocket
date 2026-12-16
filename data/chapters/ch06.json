@@ -571,6 +571,49 @@
     "grade": "documented",
     "note": "ch06.ladder.ask paraphrases in Compton's voice the hypothesis noted for ch06.hypothesis.compton: each quantum spends its energy on one particular electron (p. 485), with momentum h nu0/c (p. 486), the electron recoils and the scattered quantum has less energy; «not a single adjustable constant» (p. 501). The aid ladder runs on the hypotheses screen, so the earlier text about the bench was replaced (lead, 13/12/2026)"
   },
+  "card": {
+    "formula": "compton",
+    "symbols": [
+      {
+        "symbol": "λ₀",
+        "id": "incident"
+      },
+      {
+        "symbol": "λ′",
+        "id": "scattered"
+      },
+      {
+        "symbol": "h",
+        "id": "planck"
+      },
+      {
+        "symbol": "m",
+        "id": "mass"
+      },
+      {
+        "symbol": "c",
+        "id": "light"
+      },
+      {
+        "symbol": "θ",
+        "id": "angle"
+      }
+    ],
+    "experiment": {
+      "authors": "Compton",
+      "journal": "Phys. Rev.",
+      "volume": "22",
+      "pages": "409-413",
+      "year": 1923
+    },
+    "source": {
+      "authors": "Compton",
+      "journal": "Phys. Rev.",
+      "volume": "22",
+      "pages": "409",
+      "year": 1923
+    }
+  },
   "historical": {
     "points": [
       {

@@ -203,5 +203,14 @@
   "ch05.schematic.plate": "Glass plate at the end of the knife edge",
   "ch05.schematic.zincScreen": "Zinc sulphide screen",
   "ch05.formula.classical": "F equals mu times cosine theta times the partial derivative of B with respect to z",
-  "ch05.formula.bohr": "F equals plus or minus mu times the partial derivative of B with respect to z"
+  "ch05.formula.bohr": "F equals plus or minus mu times the partial derivative of B with respect to z",
+  "ch05.card.idea": {
+    "explorer": "A beam of silver atoms crossing an uneven magnet splits in two: the atom's magnet takes only two directions along the field, never one in between.",
+    "enthusiast": "Stern's proposal, 1921: if the magnetic moment of the atom can only be parallel or opposed to the field, an uneven field pushes each atom one way or the other, and the beam splits in two. Gerlach and Stern see the two traces in 1922.",
+    "researcher": "Force on a moment of one magneton in a field that changes across the beam: with only two projections, two beams and nothing in the middle; with every angle, the classical band. Gerlach and Stern, Frankfurt 1922, find two separate traces of silver on the plate. Right for the wrong reason: silver has no orbital moment, and the two values come from the electron's spin, read this way only from 1927."
+  },
+  "ch05.card.experiment": "Gerlach and Stern, silver beam in an uneven magnetic field, Frankfurt",
+  "ch05.card.symbol.force": "force on the atom along the field",
+  "ch05.card.symbol.moment": "magnetic moment of the atom, one Bohr magneton",
+  "ch05.card.symbol.gradient": "how fast the field changes across the beam"
 }

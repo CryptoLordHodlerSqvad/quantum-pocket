@@ -198,6 +198,18 @@
   "ch06.schematic.prism": "Glass prism on the same arm",
   "ch06.formula.thomson": "lambda prime equals lambda zero",
   "ch06.formula.compton": "lambda prime minus lambda zero equals h over m c, times one minus cosine theta",
+  "ch06.card.idea": {
+    "explorer": "X-rays scattered by electrons come out with a longer wave, more so at larger angles, as in a collision between a quantum of light and an electron.",
+    "enthusiast": "Compton, 1923: an X-ray quantum hits a free electron and gives it part of its energy and momentum. The scattered wave is longer by an amount that depends only on the angle, with no constant to adjust. Debye finds the same formula on his own.",
+    "researcher": "Compton's shift depends only on the angle and on h, m and c; in the May paper of 1923 he writes it with the sine squared of half the angle. Compton measures the molybdenum line scattered by graphite at several angles and finds the shifted line where the formula puts it, next to an unshifted one. Debye reaches the same formula in Zurich, the same winter."
+  },
+  "ch06.card.experiment": "Compton, molybdenum X-rays scattered by graphite at several angles",
+  "ch06.card.symbol.incident": "wavelength of the incident X-rays",
+  "ch06.card.symbol.scattered": "wavelength of the scattered X-rays",
+  "ch06.card.symbol.planck": "Planck's constant",
+  "ch06.card.symbol.mass": "mass of the electron",
+  "ch06.card.symbol.light": "speed of light",
+  "ch06.card.symbol.angle": "scattering angle",
   "ch06.historical": {
     "explorer": "Measured in {year} by {authors}: {value} pm at {angle}° ({journal} {volume}, {pages})",
     "enthusiast": "Measured in {year} by {authors}: {value} pm at {angle}° ({journal} {volume}, {pages})",

@@ -36,7 +36,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   const exit = () => history.go(-(pushed + 1));
   const chapterHeader = createChapterHeader({ doc, t, chapter, picker, onBack: exit });
   const notebook = createNotebook(saved);
-  const notes = createNotebookView({ doc, t, chapter, notebook, onOpen: () => { pushEntry({ screen: 'chapter', stage, panel: 'notebook' }); onChange(); }, onDismiss: () => history.back() });
+  const notes = createNotebookView({ doc, t, chapter, depth, notebook, onOpen: () => { pushEntry({ screen: 'chapter', stage, panel: 'notebook' }); onChange(); }, onDismiss: () => history.back() });
   chapterHeader.nav.append(notes.button);
   const stageBox = element(doc, 'div', 'chapter-stage');
   let onMain = () => goTo('hypotheses');

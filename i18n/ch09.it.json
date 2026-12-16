@@ -212,5 +212,15 @@
   "ch09.schematic.zincScreen": "Schermo al solfuro di zinco al posto della camera",
   "ch09.schematic.counter": "Contatore Geiger da solo, al posto della camera",
   "ch09.schematic.plate": "Lastra di piombo attraverso il centro della camera, vista frontale",
-  "ch09.formula.radius": "r uguale p su e B"
+  "ch09.formula.radius": "r uguale p su e B",
+  "ch09.card.idea": {
+    "explorer": "In un magnete una particella carica si muove su una curva. Una traccia che piega come quella di un elettrone ma corre al contrario è una particella nuova: l'elettrone positivo.",
+    "enthusiast": "In un campo magnetico una particella carica si muove su un cerchio il cui raggio cresce con la sua quantità di moto. Anderson, 1932, vede una traccia che attraversa una lastra di piombo: dopo la lastra curva di più, quindi andava verso l'alto, ed è positiva con circa la massa dell'elettrone.",
+    "researcher": "Il raggio della traccia dà la quantità di moto per unità di carica nel campo del magnete. Nella fotografia di Anderson dell'agosto 1932 la traccia è più curva sopra la lastra di piombo che sotto: ha perso quantità di moto attraversandola, quindi saliva e la sua carica è positiva. Il suo percorso sopra la lastra è troppo lungo per un protone di quella curvatura: una particella positiva di circa la massa dell'elettrone."
+  },
+  "ch09.card.experiment": "Anderson, camera a nebbia in un campo magnetico, Pasadena",
+  "ch09.card.symbol.radius": "raggio della traccia curva",
+  "ch09.card.symbol.momentum": "quantità di moto della particella",
+  "ch09.card.symbol.charge": "carica della particella",
+  "ch09.card.symbol.field": "campo magnetico attraverso la camera"
 }

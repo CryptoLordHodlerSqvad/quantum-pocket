@@ -198,6 +198,18 @@
   "ch06.schematic.prism": "Prisma di vetro sullo stesso braccio",
   "ch06.formula.thomson": "lambda primo uguale lambda zero",
   "ch06.formula.compton": "lambda primo meno lambda zero uguale h su m c, per uno meno coseno di theta",
+  "ch06.card.idea": {
+    "explorer": "I raggi X diffusi dagli elettroni escono con un'onda più lunga, tanto più quanto più grande è l'angolo, come in un urto fra un quanto di luce e un elettrone.",
+    "enthusiast": "Compton, 1923: un quanto di raggi X colpisce un elettrone libero e gli cede parte della sua energia e della sua quantità di moto. L'onda diffusa è più lunga di una quantità che dipende solo dall'angolo, senza costanti da adattare. Debye trova la stessa formula da solo.",
+    "researcher": "Lo spostamento di Compton dipende solo dall'angolo e da h, m e c; nell'articolo di maggio del 1923 lo scrive con il seno al quadrato di metà angolo. Compton misura la riga del molibdeno diffusa dalla grafite a diversi angoli e trova la riga spostata dove la mette la formula, accanto a una non spostata. Debye arriva alla stessa formula a Zurigo, nello stesso inverno."
+  },
+  "ch06.card.experiment": "Compton, raggi X del molibdeno diffusi dalla grafite a diversi angoli",
+  "ch06.card.symbol.incident": "lunghezza d'onda dei raggi X incidenti",
+  "ch06.card.symbol.scattered": "lunghezza d'onda dei raggi X diffusi",
+  "ch06.card.symbol.planck": "costante di Planck",
+  "ch06.card.symbol.mass": "massa dell'elettrone",
+  "ch06.card.symbol.light": "velocità della luce",
+  "ch06.card.symbol.angle": "angolo di diffusione",
   "ch06.historical": {
     "explorer": "Misurato nel {year} da {authors}: {value} pm a {angle}° ({journal} {volume}, {pages})",
     "enthusiast": "Misurato nel {year} da {authors}: {value} pm a {angle}° ({journal} {volume}, {pages})",

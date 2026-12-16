@@ -151,5 +151,15 @@
   "ch01.schematic.thermopile": "Termopila, collegata al galvanometro",
   "ch01.formula.wien": "E uguale C per lambda alla meno cinque, per e alla meno c su lambda T",
   "ch01.formula.planck": "E uguale C per lambda alla meno cinque, diviso e alla c su lambda T, meno uno",
-  "ch01.formula.rayleighJeans": "u di lambda e T uguale otto pi greco k T su lambda alla quarta"
+  "ch01.formula.rayleighJeans": "u di lambda e T uguale otto pi greco k T su lambda alla quarta",
+  "ch01.card.idea": {
+    "explorer": "La luce di un forno caldo segue una sola regola a ogni colore: nel lontano infrarosso cresce quasi al passo con la temperatura, senza fermarsi.",
+    "enthusiast": "Nell'ottobre 1900 Planck propone una formula che dà la legge di Wien a corte lunghezze d'onda e, a grandi lunghezze d'onda, un segnale che cresce quasi in linea retta con la temperatura. Le misure di Rubens e Kurlbaum nel lontano infrarosso la seguono.",
+    "researcher": "La formula di interpolazione di Planck dell'ottobre 1900, con due costanti adattate ai dati. A corte lunghezze d'onda è la legge di Wien; a grandi lunghezze d'onda la radiazione cresce quasi linearmente con la temperatura assoluta, come misurano Rubens e Kurlbaum con i raggi residui. A dicembre Planck la ricava con gli elementi di energia, e le due costanti diventano h e k."
+  },
+  "ch01.card.experiment": "Rubens e Kurlbaum, raggi residui nel lontano infrarosso, Berlino",
+  "ch01.card.symbol.energy": "radiazione alla lunghezza d'onda λ, la E di Planck",
+  "ch01.card.symbol.wavelength": "lunghezza d'onda della radiazione",
+  "ch01.card.symbol.temperature": "temperatura assoluta del forno",
+  "ch01.card.symbol.constants": "due costanti adattate alle misure"
 }

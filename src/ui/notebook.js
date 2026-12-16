@@ -3,12 +3,15 @@ import { element } from './chapter-views.js';
 import { keepFocusIn } from './focus-trap.js';
 import { setStyle } from './screen-style.js';
 import { pageNode, formulaSlot } from './notebook-pages.js';
+import { formulaCard } from './notebook-card.js';
 import { createNotebookTabs } from './notebook-tabs.js';
+import { isFinished } from '../state/progress.js';
 
 const HIDDEN_STAGES = new Set(['hypotheses', 'predict', 'nature']);
 const RESTORED = Symbol('restored');
 
-export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismiss }) {
+export function createNotebookView({ doc, t, chapter, depth, notebook, onOpen, onDismiss }) {
+  let finished = false;
   const button = element(doc, 'button', 'notebook-open', 'notebook-open');
   button.type = 'button';
   button.setAttribute('aria-haspopup', 'dialog');
@@ -69,6 +72,10 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
     }
   }
 
+  function cardFor() {
+    return finished && chapter.card ? formulaCard({ doc, t, chapter, depth: depth() }) : null;
+  }
+
   function open() {
     const entries = pages(chapter, notebook);
     groups = byPerson(entries);
@@ -85,7 +92,7 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
         return node;
       }),
     );
-    list.replaceChildren(...panels, formulaSlot(doc));
+    list.replaceChildren(...panels, formulaSlot(doc, cardFor()));
     tabs.select(Math.max(groups.findIndex((group) => group.pages.includes(fresh)), 0));
     panel.hidden = false;
     notebook.markSeen();
@@ -104,6 +111,7 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   }
 
   function sync(stage, hypothesis) {
+    if (stage === 'history') finished = true;
     button.style.visibility = HIDDEN_STAGES.has(stage) ? 'hidden' : '';
     const key = `${stage}/${hypothesis}`;
     const added = notebook.unlock(unlockedBy(chapter, stage, hypothesis));
@@ -125,6 +133,7 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
   refresh();
 
   function restore(snapshot) {
+    finished = isFinished(snapshot);
     latest = [...latest, ...notebook.unlock(passedBy(chapter, snapshot))];
     moment = RESTORED;
     refresh();
@@ -144,6 +153,7 @@ export function createNotebookView({ doc, t, chapter, notebook, onOpen, onDismis
       dot: !dot.hidden,
       persons: groups.map((group) => group.person),
       tab: groups[tabs.selected()]?.person ?? null,
+      card: finished && chapter.card ? chapter.card.formula : null,
     }),
   };
 }

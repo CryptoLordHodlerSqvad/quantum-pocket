@@ -550,6 +550,49 @@
       "note": "a property of every state; equality for the Gaussian. Metadata only, inequality from SEP «The Uncertainty Principle»"
     }
   ],
+  "card": {
+    "formula": "debroglie",
+    "symbols": [
+      {
+        "symbol": "λ",
+        "id": "wavelength"
+      },
+      {
+        "symbol": "h",
+        "id": "planck"
+      },
+      {
+        "symbol": "p",
+        "id": "momentum"
+      },
+      {
+        "symbol": "m",
+        "id": "mass"
+      },
+      {
+        "symbol": "e",
+        "id": "charge"
+      },
+      {
+        "symbol": "V",
+        "id": "voltage"
+      }
+    ],
+    "experiment": {
+      "authors": "Davisson & Germer",
+      "journal": "Phys. Rev.",
+      "volume": "30",
+      "pages": "705-740",
+      "year": 1927
+    },
+    "source": {
+      "authors": "de Broglie",
+      "journal": "Ann. de Phys.",
+      "volume": "3",
+      "pages": "22-128",
+      "year": 1925
+    }
+  },
   "historical": {
     "points": [
       {

@@ -20,7 +20,12 @@ export function pageNode(doc, t, page) {
   return page.found ? foundPage(doc, t, page.anecdote) : silhouettePage(doc, t, page.step);
 }
 
-export function formulaSlot(doc) {
+export function formulaSlot(doc, card = null) {
+  if (card) {
+    const slot = element(doc, 'div', null, 'notebook-formula filled');
+    slot.append(card);
+    return slot;
+  }
   const slot = element(doc, 'div', null, 'notebook-formula');
   slot.setAttribute('aria-hidden', 'true');
   return slot;

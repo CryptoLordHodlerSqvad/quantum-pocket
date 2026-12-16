@@ -566,5 +566,40 @@
         "dimensions": []
       }
     }
+  },
+  "card": {
+    "formula": "radius",
+    "symbols": [
+      {
+        "symbol": "r",
+        "id": "radius"
+      },
+      {
+        "symbol": "p",
+        "id": "momentum"
+      },
+      {
+        "symbol": "e",
+        "id": "charge"
+      },
+      {
+        "symbol": "B",
+        "id": "field"
+      }
+    ],
+    "experiment": {
+      "authors": "Anderson",
+      "journal": "Phys. Rev.",
+      "volume": "43",
+      "pages": "491-494",
+      "year": 1933
+    },
+    "source": {
+      "authors": "Anderson",
+      "journal": "Phys. Rev.",
+      "volume": "43",
+      "pages": "491-494",
+      "year": 1933
+    }
   }
 }

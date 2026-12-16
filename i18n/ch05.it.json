@@ -203,5 +203,14 @@
   "ch05.schematic.plate": "Lastra di vetro alla fine della lama",
   "ch05.schematic.zincScreen": "Schermo al solfuro di zinco",
   "ch05.formula.classical": "F uguale mu per coseno di theta per la derivata parziale di B rispetto a z",
-  "ch05.formula.bohr": "F uguale più o meno mu per la derivata parziale di B rispetto a z"
+  "ch05.formula.bohr": "F uguale più o meno mu per la derivata parziale di B rispetto a z",
+  "ch05.card.idea": {
+    "explorer": "Un fascio di atomi d'argento che attraversa un magnete disuniforme si divide in due: il magnete dell'atomo prende solo due direzioni lungo il campo, mai una di mezzo.",
+    "enthusiast": "La proposta di Stern, 1921: se il momento magnetico dell'atomo può essere solo parallelo o opposto al campo, un campo disuniforme spinge ogni atomo da una parte o dall'altra, e il fascio si divide in due. Gerlach e Stern vedono le due tracce nel 1922.",
+    "researcher": "Forza su un momento di un magnetone in un campo che cambia attraverso il fascio: con due sole proiezioni, due fasci e niente nel mezzo; con ogni angolo, la banda classica. Gerlach e Stern, Francoforte 1922, trovano due tracce d'argento separate sulla lastra. Giusto per la ragione sbagliata: l'argento non ha momento orbitale, e i due valori vengono dallo spin dell'elettrone, letto così solo dal 1927."
+  },
+  "ch05.card.experiment": "Gerlach e Stern, fascio d'argento in un campo magnetico disuniforme, Francoforte",
+  "ch05.card.symbol.force": "forza sull'atomo lungo il campo",
+  "ch05.card.symbol.moment": "momento magnetico dell'atomo, un magnetone di Bohr",
+  "ch05.card.symbol.gradient": "quanto cambia il campo attraverso il fascio"
 }

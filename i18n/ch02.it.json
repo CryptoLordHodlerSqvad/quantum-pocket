@@ -189,5 +189,17 @@
   "ch02.schematic.wheel": "Ruota con sodio, potassio e litio",
   "ch02.schematic.knife": "Coltello, mosso da fuori con magneti",
   "ch02.formula.wave": "t maggiore o uguale a un mezzo m v al quadrato, diviso I per sigma",
-  "ch02.formula.einstein": "pi grande per epsilon uguale R su N, per beta nu, meno P"
+  "ch02.formula.einstein": "pi grande per epsilon uguale R su N, per beta nu, meno P",
+  "ch02.card.idea": {
+    "explorer": "La luce cede la sua energia a pacchetti, uno a ogni elettrone: più la luce è blu, più veloci escono gli elettroni dal metallo, per quanto sia debole.",
+    "enthusiast": "Einstein, 1905: ogni quanto di luce cede la sua energia a un elettrone, che spende un lavoro fisso per uscire dal metallo. Il potenziale d'arresto cresce in linea retta con la frequenza, con la stessa pendenza per ogni metallo. Millikan lo misura nel 1916.",
+    "researcher": "La relazione di Einstein del 1905 nei suoi simboli: il potenziale d'arresto per la carica dell'elettrone è (R/N)β per la frequenza meno il lavoro di estrazione P; oggi (R/N)β è h. Nel 1916 Millikan, nel vuoto, misura rette su sodio e litio la cui pendenza dà h in accordo con il valore di Planck, pur chiamando ancora audace l'ipotesi dei quanti."
+  },
+  "ch02.card.experiment": "Millikan, potenziali d'arresto di sodio e litio nel vuoto, Chicago",
+  "ch02.card.symbol.potential": "potenziale d'arresto degli elettroni più veloci",
+  "ch02.card.symbol.charge": "carica dell'elettrone",
+  "ch02.card.symbol.gas": "costante dei gas sul numero di molecole per mole",
+  "ch02.card.symbol.beta": "costante della legge di Wien; (R/N)β oggi è h",
+  "ch02.card.symbol.frequency": "frequenza della luce",
+  "ch02.card.symbol.work": "lavoro che un elettrone spende per uscire dal metallo"
 }
