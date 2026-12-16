@@ -6,10 +6,11 @@ import {
 import { SPEED_OF_LIGHT } from '../engine/constants.js';
 import { uniform } from '../engine/rng.js';
 import { visibleColour } from './visible-colour.js';
+import { AGREEMENT_SIGMAS, TERA, lawAt } from './ch02-laws.js';
 
 export { interpolateStops } from './visible-colour.js';
+export { TERA } from './ch02-laws.js';
 
-export const TERA = 1e12;
 const NANO = 1e-9;
 export const CHART_X_MIN = 400;
 export const CHART_X_MAX = 800;
@@ -35,12 +36,17 @@ export function workFunctionOf(chapter, metal) {
 }
 
 export function sampleWorkFunction(chapter) {
-  return workFunctionOf(chapter, chapter.experiment.metal);
+  return chapter.experiment.workFunction ?? workFunctionOf(chapter, chapter.experiment.metal);
+}
+
+function domainOf(chapter) {
+  return chapter?.experiment?.domain ?? [CHART_X_MIN, CHART_X_MAX];
 }
 
 function lightPoint(experiment, workFunction, light, seed, index) {
-  const x = frequencyTHz(light.wavelength);
-  const energy = energyAt(x, workFunction);
+  const frequency = frequencyTHz(light.wavelength);
+  const x = experiment.x === 'intensity' ? light.intensity : frequency;
+  const energy = energyAt(frequency, workFunction);
   const emitted = energy !== null;
   const times = emissionTimes(
     lightStream(seed, index),
@@ -56,7 +62,7 @@ function lightPoint(experiment, workFunction, light, seed, index) {
     energy,
     emitted,
     times,
-    sigma: 0,
+    sigma: AGREEMENT_SIGMAS * (experiment.sigma ?? 0),
   });
 }
 
@@ -78,29 +84,43 @@ export function answer(chapter, measured) {
   return { value: point.energy, error: null, params: {} };
 }
 
-export function curve(chapter, formula) {
-  if (formula !== 'einstein') return [];
-  const workFunction = sampleWorkFunction(chapter);
+function einsteinCurve(chapter, workFunction) {
+  const [min, max] = domainOf(chapter);
   return [
-    { x: thresholdTHz(workFunction), y: 0 },
-    { x: CHART_X_MAX, y: energyAt(CHART_X_MAX, workFunction) },
+    { x: Math.max(thresholdTHz(workFunction), min), y: 0 },
+    { x: max, y: energyAt(max, workFunction) },
   ];
+}
+
+export function curve(chapter, formula, xs) {
+  if (formula === 'einstein') return einsteinCurve(chapter, sampleWorkFunction(chapter));
+  if (formula !== 'classical' && formula !== 'ladenburg') return [];
+  const law = lawAt(formula, points(chapter, 0), sampleWorkFunction(chapter));
+  return xs.map((x) => ({ x, y: law(x) }));
 }
 
 function predictsEmission(formula, x, workFunction) {
   return formula === 'einstein' ? energyAt(x, workFunction) !== null : true;
 }
 
-function predictedEnergy(formula, x, workFunction) {
-  return formula === 'einstein' ? (energyAt(x, workFunction) ?? 0) : null;
+function sigmaMismatch(chapter, measured, formula) {
+  if (!(chapter.experiment.sigma > 0)) return undefined;
+  const law = lawAt(formula, measured, sampleWorkFunction(chapter));
+  if (!law) return undefined;
+  const misses = measured
+    .filter((point) => point.emitted)
+    .map((point) => ({ point, miss: Math.abs(point.y - law(point.x)) }))
+    .filter(({ point, miss }) => miss > point.sigma);
+  return misses.sort((a, b) => b.miss - a.miss)[0]?.point;
 }
 
 function judgeChapter(chapter, measured, formula) {
   const workFunction = sampleWorkFunction(chapter);
-  const mismatch = measured.find(
-    (point) => point.emitted !== predictsEmission(formula, point.x, workFunction),
-  );
+  const mismatch =
+    measured.find((point) => point.emitted !== predictsEmission(formula, point.x, workFunction)) ??
+    sigmaMismatch(chapter, measured, formula);
   const worst = mismatch ?? measured[measured.length - 1];
+  const law = lawAt(formula, measured, workFunction);
   return {
     holds: mismatch === undefined,
     worst: {
@@ -109,7 +129,7 @@ function judgeChapter(chapter, measured, formula) {
       count: worst.times.length,
       seconds: worst.seconds,
       measured: worst.y,
-      predicted: predictedEnergy(formula, worst.x, workFunction),
+      predicted: law?.(worst.x) ?? null,
     },
   };
 }
@@ -160,7 +180,7 @@ export const kind = Object.freeze({
   points,
   curve,
   judge: judgeChapter,
-  domain: () => [CHART_X_MIN, CHART_X_MAX],
+  domain: domainOf,
   range: (chapter) => [0, chapter.prediction.axis.max],
   thumbKeys: Object.freeze({ x: 'ch02.thumbX', y: 'ch02.thumbY' }),
 });
