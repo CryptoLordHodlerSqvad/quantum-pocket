@@ -71,7 +71,7 @@
     ],
     "label": "ch08.schematic.title",
     "scale": "ch08.schematic.scale",
-    "source": "Schrodinger, Ann. Phys. 79, 361-376 (1926)",
+    "source": "Schrödinger, Ann. Phys. 79, 361-376 (1926)",
     "grade": "documented",
     "note": "an ideal modern experiment (experiment.note), not an apparatus of 1926: no source read this session describes one, so the layout is a game choice and no length is printed. Side view: the cell of atoms prepared alike, a flat detector facing it. The detector is blank: no point, no cloud, no ring; no band and no path between cell and detector. Plan approved on #382 (lead acting as physics reviewer, 15/12/2026)",
     "slots": {
