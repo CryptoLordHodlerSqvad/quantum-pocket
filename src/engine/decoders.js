@@ -1,5 +1,3 @@
-// Decoders that read the final data readout only: majority vote, 1D matching and an exact d = 3 surface lookup.
-
 const MATCHING_MAX_D = 29;
 const LOOKUP_D = 3;
 

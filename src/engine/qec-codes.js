@@ -1,5 +1,3 @@
-// Stabilizer layouts for the repetition and rotated surface codes: data qubits 0..nData-1, one ancilla per check.
-
 function assertOddDistance(name, d) {
   if (!Number.isInteger(d) || d < 3 || d % 2 === 0) {
     throw new RangeError(`${name} distance must be an odd integer >= 3, got ${d}`);

@@ -105,7 +105,7 @@ describe('union-find against the golden repetition code and the lookup decoder',
       SHOTS,
       streamUniforms(),
     );
-    expectWithinSigma(result.rate, c.value, binomialSigma(SHOTS, c.value), SIGMA_LIMIT);
+    expectWithinSigma(result.rate, c.value, binomialSigma(SHOTS, c.value) / SHOTS, SIGMA_LIMIT);
   });
 
   test('code capacity at p = 0.03: lookup d 3 > union-find d 5 > union-find d 7', () => {

@@ -22,9 +22,6 @@ const MAX_D = 29;
 const SURFACE_DATA = 9;
 const SURFACE_TABLE_SIZE = 16;
 
-const findCase = (entry, fields) =>
-  entry.cases.find((c) => Object.entries(fields).every(([key, value]) => c[key] === value));
-
 function streamUniforms() {
   const stream = createStream(SEED, 'physics');
   let i = 0;
@@ -39,7 +36,7 @@ describe('repetition code with 1D matching against the binomial', () => {
   for (const c of G.repetition_code_logical_error.cases) {
     test(`p = ${c.p}, d = ${c.d}: measured rate matches the golden binomial`, () => {
       const result = measure(c.d, c.p, SHOTS, streamUniforms());
-      expectWithinSigma(result.rate, c.value, binomialSigma(SHOTS, c.value), SIGMA_LIMIT);
+      expectWithinSigma(result.rate, c.value, binomialSigma(SHOTS, c.value) / SHOTS, SIGMA_LIMIT);
     });
   }
 

@@ -1,5 +1,3 @@
-// State-vector twin of sampleShot in memory.js: the same noise and readout, simulated exactly on code.nQubits qubits.
-
 import { X } from '../../src/engine/complex.js';
 import { applyControlled, createState } from '../../src/engine/statevector.js';
 import { applyPauli, measureAll } from '../../src/engine/measurement.js';

@@ -1,5 +1,3 @@
-// A Pauli frame stores an error relative to the noiseless Clifford circuit as bit vectors x and z (Gottesman-Knill).
-
 const BITS = Object.freeze({ I: [0, 0], X: [1, 0], Y: [1, 1], Z: [0, 1] });
 
 function assertQubit(frame, qubit) {

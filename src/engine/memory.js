@@ -1,5 +1,3 @@
-// Memory experiment: repeated syndrome extraction under X data noise and flipped syndrome readout, on a Pauli frame.
-
 import {
   createFrame,
   injectPauli,
