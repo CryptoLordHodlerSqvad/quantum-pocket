@@ -180,6 +180,8 @@
   "ch08.measured.one": "{count} measurement, {beyond} beyond {radius} pm",
   "ch08.measured.other": "{count} measurements, {beyond} beyond {radius} pm",
   "ch08.radiusLine": "Dotted line: {radius} pm from the nucleus",
+  "ch08.curveShape": "{name}'s charge cloud: only the shape matches",
+  "ch08.pointsLegend": "Each dot: one whole electron, one measurement",
   "ch08.phase.start": "First measurement: {distance} pm from the nucleus",
   "ch08.phase.end": "{count} measurements: {beyond} beyond {radius} pm",
   "ch08.gap.ring": {
@@ -188,7 +190,7 @@
     "researcher": "{beyond} of {count} distances exceed {radius} pm, spread from near the nucleus to far out. Bohr's orbit, of radius {orbit} pm, would give the same distance every time and none beyond {radius} pm."
   },
   "ch08.gap.charge": {
-    "explorer": "Each measurement finds the whole electron at one point: {beyond} beyond {radius} picometres, {within} closer in. Never a bit of mist.",
+    "explorer": "The shape fits; the way it arrives does not: each measurement finds the whole electron at one point, {beyond} beyond {radius} picometres, {within} closer in.",
     "enthusiast": "Each of the {count} measurements finds one whole electron at a single point: {beyond} beyond {radius} pm, {within} closer in. A smeared charge would put {percent} of the electron beyond {radius} pm in every atom, every time.",
     "researcher": "Every outcome is one whole electron at one position: {beyond} of {count} beyond {radius} pm, {within} within. A static charge density would put the fraction {percent} beyond {radius} pm in each atom; no detector records a fraction of an electron."
   },

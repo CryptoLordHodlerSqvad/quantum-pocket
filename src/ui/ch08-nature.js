@@ -82,14 +82,26 @@ export function countRow(doc, t, { count, beyond, radius }) {
   return row;
 }
 
+function hypothesisText(t, chosen) {
+  if (chosen.formula === 'charge-density') {
+    return t('ch08.curveShape', { params: { name: chosen.person } });
+  }
+  return t('chapter.curve', { params: { name: chosen.person } });
+}
+
 function legends({ doc, t, chapter, chosen, ghost }) {
   const lang = doc.documentElement.lang;
   const { count, radius } = chapter.prediction.axis.params;
   const mine = element(doc, 'p', null, 'legend-hypothesis');
-  mine.textContent = t('chapter.curve', { params: { name: chosen.person } });
+  mine.textContent = hypothesisText(t, chosen);
   const radiusLine = element(doc, 'p', null, 'legend-radius');
   radiusLine.textContent = t('ch08.radiusLine', { params: { radius } });
   const items = [mine, radiusLine];
+  if (chosen.formula === 'charge-density') {
+    const points = element(doc, 'p', null, 'legend-points');
+    points.textContent = t('ch08.pointsLegend');
+    items.push(points);
+  }
   if (hasMark(ghost)) {
     const mark = element(doc, 'p', null, 'legend-ghost');
     mark.textContent = t('ch08.ghostMark', {

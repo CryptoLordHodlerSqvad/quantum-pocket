@@ -16,5 +16,7 @@
 .ch08-steps button[aria-disabled='true'], .ch08-steps button[aria-disabled='true']:active { color: var(--text-2); background: var(--bg); border: 2px dashed var(--line); box-shadow: none; }
 .legend-radius::before { content: ''; display: inline-block; width: 28px; margin-right: 8px; vertical-align: middle; border-top: 2px dotted var(--text-2); }
 #chapter .legend-radius { font-size: var(--fs-s); margin: 0 0 4px; }
+.legend-points::before { content: ''; display: inline-block; width: 0.3em; height: 0.3em; margin-right: 8px; vertical-align: middle; border-radius: 50%; background: var(--text); }
+#chapter .legend-points { font-size: var(--fs-s); margin: 0 0 4px; }
 #explore-box.ch08-box:has(#ch08-no-cloud) { height: auto; }
 #explore-box.ch08-box #ch08-no-cloud { margin: 0; padding: 16px; color: var(--text); font-size: var(--fs-m); }

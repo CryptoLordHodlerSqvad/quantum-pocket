@@ -180,6 +180,8 @@
   "ch08.measured.one": "{count} misura, {beyond} oltre {radius} pm",
   "ch08.measured.other": "{count} misure, {beyond} oltre {radius} pm",
   "ch08.radiusLine": "Linea punteggiata: {radius} pm dal nucleo",
+  "ch08.curveShape": "Nube di carica di {name}: torna solo la forma",
+  "ch08.pointsLegend": "Ogni punto: un elettrone intero, una misura",
   "ch08.phase.start": "Prima misura: {distance} pm dal nucleo",
   "ch08.phase.end": "{count} misure: {beyond} oltre {radius} pm",
   "ch08.gap.ring": {
@@ -188,7 +190,7 @@
     "researcher": "{beyond} distanze su {count} superano {radius} pm, sparse da vicino al nucleo fino a lontano. L'orbita di Bohr, di raggio {orbit} pm, darebbe ogni volta la stessa distanza e nessuna oltre {radius} pm."
   },
   "ch08.gap.charge": {
-    "explorer": "Ogni misura trova l'elettrone intero in un punto: {beyond} oltre {radius} picometri, {within} più vicino. Mai un pezzetto di nebbia.",
+    "explorer": "La forma torna, il modo di arrivare no: ogni misura trova l'elettrone intero in un punto, {beyond} oltre {radius} picometri, {within} più vicino.",
     "enthusiast": "Ognuna delle {count} misure trova un elettrone intero in un punto solo: {beyond} oltre {radius} pm, {within} più vicino. Una carica spalmata metterebbe il {percent} dell'elettrone oltre {radius} pm in ogni atomo, ogni volta.",
     "researcher": "Ogni esito è un elettrone intero in una posizione sola: {beyond} su {count} oltre {radius} pm, {within} entro. Una densità di carica statica metterebbe la frazione {percent} oltre {radius} pm in ogni atomo; nessun rivelatore registra una frazione di elettrone."
   },

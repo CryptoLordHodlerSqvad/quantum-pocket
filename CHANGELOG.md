@@ -39,6 +39,7 @@ major when an old save no longer loads.
 
 ### Fixed
 
+- The verdict no longer contradicts itself after a wrong first test: the prediction, asked once per play, is now named as the one made for the first test ("Your first-test prediction: … The data do not follow it.") instead of "It went differently" under a stamp that holds (#481). In chapter 8, Schrödinger's charge cloud is labelled as matching the shape only, the dots as whole electrons, and the explorer verdict says the shape fits but the way it arrives does not (#487).
 - On a 320 px phone with text at 200 %, the Schematic / 3D switch no longer cuts its label mid-word, and the notebook count of a ten-page chapter ("10 of 10") is no longer cut at the right edge; the chapter 4 verdict names Ångström's source once and lists the four wavelengths in one line (#476, #477, #478).
 - Chapter 8: the source line under the schematic spells Schrödinger with its umlaut (#61).
 - Physics audit of the eleven chapters: the quantum eraser of chapter 11 returns full oscillations only with the path fully marked, the single photon is described by what Grangier, Roger and Aspect detected, the |cos φ| value is no longer credited to Wootters and Zurek, the local theory is defined by locality rather than by pre-written results, and smaller corrections of dates, wording and pictures across chapters 2 to 10, the definitions and the end screen (#62).

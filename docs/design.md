@@ -127,7 +127,9 @@ Prediction form chapter by chapter. All **[physics]**.
   hypothesis after a refuted one goes from the bench straight to the measurement with the same ghost, a retest
   of a refuted card never reaches the bench (#397), and a reload keeps the prediction (the snapshot's
   `prediction`; a reload during the measurement resumes on the bench, not on the question). "How it went" shows
-  that first prediction. Changing it after seeing the data would turn the prediction into a reading.
+  that first prediction. On a later test the verdict names it as the prediction made for the first test
+  (`chapter.outcome.earlierAgrees`, `earlierDiffers`, or `earlier` before a number line), never "it went differently"
+  beside a stamp that holds (#481). Changing it after seeing the data would turn the prediction into a reading.
 - **Prediction against measurement** (#398). Beside the stamp, every verdict (holds or not) carries one line,
   `verdict.outcome`, computed at the verdict from the same measured data the judge used, never written in a
   chapter file. No points and no badge: it compares the player with nature, never with the card being tested.

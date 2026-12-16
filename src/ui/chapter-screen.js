@@ -79,7 +79,7 @@ export function createChapterScreen({ doc, t, chapter, notebook: saved, seed, de
   }
 
   function enterNature() {
-    run.start(hypothesisOf(chapter, hypothesis), ghostOf(chapter, prediction));
+    run.start(hypothesisOf(chapter, hypothesis), ghostOf(chapter, prediction, tried.length > 0));
     goTo('nature');
   }
 
