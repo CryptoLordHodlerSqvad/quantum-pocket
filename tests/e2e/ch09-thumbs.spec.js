@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { expectNoAxeViolations } from './helpers/a11y.js';
+import { expectStage } from './helpers/game.js';
 import { expectNoHorizontalScroll, expectTargetsAtLeast, setTextScale } from './helpers/page-checks.js';
 import { openChapter9, reachPrediction } from './helpers/ch09.js';
 
@@ -26,6 +27,8 @@ test.describe('chapter 9 hypothesis drawings', () => {
   test('each drawing is a labelled image with plate and arrow, and the proton is heavy', async ({ page }) => {
     await openChapter9(page);
     await page.tap('[data-depth="explorer"]');
+    await page.tap('#chapter-action');
+    await expectStage(page, 'hypotheses');
     await reachPrediction(page, 'electron');
     const lang = await page.evaluate(() => document.documentElement.lang);
     const dictionary = readDictionary(lang);
@@ -51,6 +54,8 @@ test.describe('chapter 9 hypothesis drawings', () => {
     await openChapter9(page);
     await setTextScale(page, 2);
     await page.tap('[data-depth="explorer"]');
+    await page.tap('#chapter-action');
+    await expectStage(page, 'hypotheses');
     await reachPrediction(page, 'electron');
     await expectNoHorizontalScroll(page);
     await expectTargetsAtLeast(page, 44);
