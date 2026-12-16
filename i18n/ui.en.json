@@ -79,6 +79,7 @@
   "chapter.person": "{person}, {year}",
   "depth.choose": "How deep do you want to go?",
   "action.more": "Tell me more",
+  "action.sources": "Story and sources",
   "action.explore": "Explore",
   "action.chapter": "{action}: {year}",
   "explore.colder": "Colder",
@@ -228,12 +229,12 @@
   "end.pages.one": "Notebook page found: {count} of {total}",
   "end.pages.other": "Notebook pages found: {count} of {total}",
   "end.summary": "Chapter by chapter",
-  "end.discarded.one": "{count} hypothesis did not hold",
-  "end.discarded.other": "{count} hypotheses did not hold",
+  "end.discarded.one": "{count} hypothesis ruled out",
+  "end.discarded.other": "{count} hypotheses ruled out",
   "end.closing": {
-    "explorer": "The story does not end here. Each single photon goes one way or the other at random, and physicists still debate what that means. And gravity has not yet found its place in quantum physics.",
-    "enthusiast": "The theory you met in these chapters has passed every test so far, and lasers, transistors and MRI scanners rely on it. Yet what a measurement is, and how gravity fits with the quantum, are still open questions. The notebook stays open too.",
-    "researcher": "Quantum mechanics has passed every experimental test so far, including the Bell tests of 2015 that closed the main loopholes together. Two things stay open: how to read it, with the measurement problem and interpretations that give the same predictions, and how to join it with gravity."
+    "explorer": "From the glowing oven of {from} to the single photon of {to}. The story stays open: each photon goes one way or the other at random, physicists debate what that means, and gravity is not yet part of quantum physics.",
+    "enthusiast": "From the glowing oven of {from} to the single photon of {to}, each chapter set an idea of its time against the data. The theory you met in these chapters has passed every test so far, and lasers, transistors and MRI scanners rely on it. Yet what a measurement is, and how gravity fits with the quantum, are still open questions. The notebook stays open too.",
+    "researcher": "From black-body radiation in {from} to single-photon interference in {to}, the quantum went from a formal assumption to the core of physics. Quantum mechanics has passed every experimental test so far, including the Bell tests of 2015 that closed the main loopholes together. Two things stay open: how to read it, with the measurement problem and interpretations that give the same predictions, and how to join it with gravity."
   },
   "notebook.card.title": "Formula card",
   "notebook.card.symbols": "Symbols",
