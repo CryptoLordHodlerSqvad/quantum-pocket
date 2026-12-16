@@ -1,7 +1,7 @@
 {
   "ch11.title": "Orsay, 1986: one quantum at a time",
   "ch11.intro": {
-    "explorer": "In 1909 Taylor sees the *fringes* stay in very feeble light, but that does not prove one *photon* at a time. In 1986 Orsay manages it. Here a wave plate in one *interferometer* arm writes the path into the photon.",
+    "explorer": "In 1909 Taylor sees the *fringes* stay in feeble light, which does not prove one *photon* at a time. In 1986 Orsay manages it. On our bench a wave plate in one *interferometer* arm writes the path into the photon.",
     "enthusiast": "In 1909 J. J. Thomson thinks that in very feeble light the *fringes* would change. The young Taylor tries: light from a dimmed flame, exposures of up to three months, fringes as sharp as ever. But the light of a flame, however dim, behaves like a classical wave in its counts. In 1986 Grangier, Roger and Aspect build a source that really gives a single *photon*.",
     "researcher": "In 1909 Taylor, communicated by J. J. Thomson, photographs the diffraction of a needle with light dimmed by smoked glass: Thomson thought energy travelled in indivisible units and that at very low intensity diffraction would change. It does not. For decades this and other experiments are read as single-photon interference, but dimmed thermal light has the same statistics as a classical wave. In 1986 Grangier, Roger and Aspect, at the Institut d'Optique in Orsay, use an *atomic cascade*: the first *photon* announces the second, and counts are taken only in that window. Then they send those photons into an *interferometer*."
   },
