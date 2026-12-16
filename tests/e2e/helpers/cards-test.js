@@ -29,6 +29,12 @@ const STEP_CHAPTERS = {
     coincidences: { at: 'history' },
   },
   ch07: { accident: { at: 'read' }, oxford: { at: 'history' }, 'first-bump': { at: 'history' } },
+  ch11: {
+    thomson: { at: 'read' },
+    'three-months': { at: 'bench' },
+    'same-source': { at: 'bench' },
+    'five-times': { at: 'history' },
+  },
 };
 
 const readChapter = (id) =>
