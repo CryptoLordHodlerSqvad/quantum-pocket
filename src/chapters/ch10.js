@@ -1,6 +1,14 @@
 import { FIRST_ROUND, checkpointsOf, idealS, runPairs } from './ch10-pairs.js';
+import {
+  isSingleChannel,
+  singleCurve,
+  singleDomain,
+  singleJudge,
+  singlePoints,
+} from './ch10-single.js';
 
 const TICK_RATIO = 4;
+const isSingle = (chapter) => isSingleChannel(chapter.experiment);
 
 export function xOf(pairs) {
   return Math.log2(pairs);
@@ -53,11 +61,18 @@ export function total(chapter) {
 }
 
 export const kind = Object.freeze({
-  total,
-  points,
-  curve,
-  judge,
-  domain: (chapter) => [xOf(FIRST_ROUND), xOf(chapter.experiment.run.pairs)],
-  range: (chapter) => [...chapter.experiment.run.rangeS],
+  total: (chapter) =>
+    isSingle(chapter) ? 2 * chapter.experiment.singleChannel.pairsPerAngle : total(chapter),
+  points: (chapter, seed) => (isSingle(chapter) ? singlePoints(chapter, seed) : points(chapter, seed)),
+  curve: (chapter, formula, xs) =>
+    isSingle(chapter) ? singleCurve(chapter, formula, xs) : curve(chapter, formula, xs),
+  judge: (chapter, estimate, formula) =>
+    isSingle(chapter) ? singleJudge(chapter, estimate, formula) : judge(chapter, estimate, formula),
+  domain: (chapter) =>
+    isSingle(chapter) ? singleDomain(chapter) : [xOf(FIRST_ROUND), xOf(chapter.experiment.run.pairs)],
+  range: (chapter) =>
+    isSingle(chapter)
+      ? [...chapter.experiment.singleChannel.rangeDelta]
+      : [...chapter.experiment.run.rangeS],
   thumbKeys: Object.freeze({ x: 'ch10.thumbX', y: 'ch10.thumbY' }),
 });
