@@ -127,7 +127,7 @@
   "ch11.history.eraser": {
     "explorer": "You can put a filter after the *interferometer* and find the oscillations again in part of the photons. The total, though, stays as it was.",
     "enthusiast": "The quantum eraser: a *polarizer* after the *interferometer* splits the *photons* into two groups and, when the path is fully marked, in each group the oscillations come back full, shifted against each other. Added up, the two groups give back the same total as before. The past is not erased: subsets are selected.",
-    "researcher": "Schwindt, Kwiat and Englert, 1999: an analyser at forty-five degrees after the *interferometer* separates *fringes* and anti-fringes, shifted by half a period, into two subsets. The total counts do not change. They write that the essential feature of quantum erasure is not destroying the path information, but sorting the *photons* into sub-ensembles: the oscillations come back even when there was no information to erase."
+    "researcher": "Schwindt, Kwiat and Englert, 1999: with the two arms marked at ninety degrees, an analyser at forty-five degrees after the *interferometer* separates *fringes* and anti-fringes, shifted by half a period, into two subsets. The total counts do not change. They write that the essential feature of quantum erasure is not destroying the path information, but sorting the *photons* into sub-ensembles."
   },
   "ch11.history.snapshot": {
     "explorer": "In 2011, at a conference, {people} specialists answer a questionnaire on the foundations of the theory, measurement included. The answers do not agree.",
