@@ -220,8 +220,8 @@
   "ch04.card.symbol.planck": "costante di Planck",
   "ch04.card.symbol.states": "numeri interi dei due stati stazionari",
   "ch04.historical": {
-    "explorer": "Misurato da Ångström, come lo cita {authors} nel {year}: riga dal livello {upper}, {value} nm ({journal} {volume}, {pages})",
-    "enthusiast": "Misurato da Ångström, come lo cita {authors} nel {year}: riga dal livello {upper}, {value} nm ({journal} {volume}, {pages})",
+    "explorer": "Misurato da Ångström, come lo cita {authors} nel {year}: riga dal livello {upper}, {value} nm nel vuoto, convertito dall'aria ({journal} {volume}, {pages})",
+    "enthusiast": "Misurato da Ångström, come lo cita {authors} nel {year}: riga dal livello {upper}, {value} nm nel vuoto, convertito dall'aria ({journal} {volume}, {pages})",
     "researcher": "Ångström citato da {authors}, {journal} {volume}, {pages} ({year}): riga dal livello {upper} al secondo, {value} nm nel vuoto (convertito dall'aria), incertezza non pubblicata"
   }
 }

@@ -163,8 +163,8 @@
   "ch01.card.symbol.temperature": "temperatura assoluta del forno",
   "ch01.card.symbol.constants": "due costanti adattate alle misure",
   "ch01.historical": {
-    "explorer": "Misurato nel {year} da {authors}: {value} a {celsius} °C ({journal} {volume}, {pages})",
-    "enthusiast": "Misurato nel {year} da {authors}: {value} a {celsius} °C ({journal} {volume}, {pages})",
+    "explorer": "Misurato nel {year} da {authors}: {value} volte il segnale a 1000 °C, a {celsius} °C ({journal} {volume}, {pages})",
+    "enthusiast": "Misurato nel {year} da {authors}: {value} volte il segnale a 1000 °C, a {celsius} °C ({journal} {volume}, {pages})",
     "researcher": "{authors}, {journal} {volume}, {pages} ({year}), tabella II: {value} a {celsius} °C, sulla scala fissata a 1000 °C, incertezza non pubblicata"
   }
 }

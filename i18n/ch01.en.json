@@ -163,8 +163,8 @@
   "ch01.card.symbol.temperature": "absolute temperature of the oven",
   "ch01.card.symbol.constants": "two constants fitted to the measurements",
   "ch01.historical": {
-    "explorer": "Measured in {year} by {authors}: {value} at {celsius} °C ({journal} {volume}, {pages})",
-    "enthusiast": "Measured in {year} by {authors}: {value} at {celsius} °C ({journal} {volume}, {pages})",
+    "explorer": "Measured in {year} by {authors}: {value} times the signal at 1000 °C, at {celsius} °C ({journal} {volume}, {pages})",
+    "enthusiast": "Measured in {year} by {authors}: {value} times the signal at 1000 °C, at {celsius} °C ({journal} {volume}, {pages})",
     "researcher": "{authors}, {journal} {volume}, {pages} ({year}), Table II: {value} at {celsius} °C, on the scale set at 1000 °C, no uncertainty published"
   }
 }

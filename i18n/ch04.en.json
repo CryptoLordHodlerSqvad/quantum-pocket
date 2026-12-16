@@ -220,8 +220,8 @@
   "ch04.card.symbol.planck": "Planck's constant",
   "ch04.card.symbol.states": "whole numbers of the two stationary states",
   "ch04.historical": {
-    "explorer": "Measured by Ångström, as {authors} quotes him in {year}: line from level {upper}, {value} nm ({journal} {volume}, {pages})",
-    "enthusiast": "Measured by Ångström, as {authors} quotes him in {year}: line from level {upper}, {value} nm ({journal} {volume}, {pages})",
+    "explorer": "Measured by Ångström, as {authors} quotes him in {year}: line from level {upper}, {value} nm in vacuum, converted from air ({journal} {volume}, {pages})",
+    "enthusiast": "Measured by Ångström, as {authors} quotes him in {year}: line from level {upper}, {value} nm in vacuum, converted from air ({journal} {volume}, {pages})",
     "researcher": "Ångström as quoted by {authors}, {journal} {volume}, {pages} ({year}): line from level {upper} down to the second, {value} nm in vacuum (converted from air), no uncertainty published"
   }
 }
