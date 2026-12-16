@@ -678,8 +678,8 @@
       "today": true,
       "experiment": {
         "plate": {
-          "positions": 48,
-          "positionsPerFringe": 24,
+          "positions": 24,
+          "positionsPerFringe": 12,
           "grains": 1920,
           "visibility": 1,
           "sigmas": 5
@@ -690,7 +690,7 @@
       },
       "source": "Taylor, Proc. Camb. Phil. Soc. 15, 114-115 (1909)",
       "grade": "documented",
-      "note": "read on the archive.org scan of vol. 15 (OCR), 16/12/2026: Thomson's indivisible units and his suggestion (p. 114); needle, slit, gas flame, smoked-glass screens, five photographs, exposures in inverse ratio of the intensities, the longest 2000 hours, «In no case was there any diminution in the sharpness of the pattern» (p. 115). Nature in the run: a classical intensity 1 + V cos(2 pi x) over two whole stripes, grains drawn one by one with probability proportional to it (semiclassical photodetection, GRA note 1: a classical field with a quantized detector), the same dose as in bright light. The needle's Fresnel pattern is replaced by cosine stripes of full visibility: a game simplification. Judge: V from the grains by least squares, V = 2 sum g cos / G, error sqrt((2 - V^2)/G), holds when |V - visibility| <= sigmas x error. Taylor's plates did not all reach the standard blackness: not played"
+      "note": "read on the archive.org scan of vol. 15 (OCR), 16/12/2026: Thomson's indivisible units and his suggestion (p. 114); needle, slit, gas flame, smoked-glass screens, five photographs, exposures in inverse ratio of the intensities, the longest 2000 hours, «In no case was there any diminution in the sharpness of the pattern» (p. 115). Nature in the run: a classical intensity 1 + V cos(2 pi x) over two whole stripes, 24 places, 1920 grains, grains drawn one by one with probability proportional to it (semiclassical photodetection, GRA note 1: a classical field with a quantized detector), the same dose as in bright light. The needle's Fresnel pattern is replaced by cosine stripes of full visibility: a game simplification. Judge: V from the grains by least squares, V = 2 sum g cos / G, error sqrt((2 - V^2)/G), holds when |V - visibility| <= sigmas x error. Taylor's plates did not all reach the standard blackness: not played"
     },
     {
       "id": "hbt",
@@ -759,15 +759,15 @@
       "experiment": {
         "fringes": {
           "phiDeg": 0,
-          "steps": 48,
-          "stepsPerWavelength": 24,
-          "photonsPerStep": 40,
+          "steps": 24,
+          "stepsPerWavelength": 12,
+          "photonsPerStep": 80,
           "sigmas": 5
         }
       },
       "source": "Grangier, Roger & Aspect, Europhys. Lett. 1, 173-179 (1986), pp. 177-178, fig. 4-5",
       "grade": "documented",
-      "note": "read: Mach-Zehnder around BS1, path difference by piezo, outputs MZ1 and MZ2 oscillate in opposition, V > 98 % for any alpha (fig. 5). Nature in the run: the interferometer engine with no marker (phi = 0), 48 steps of 1/24 wavelength, 40 heralded photons a step, as the bench; the intrinsic 0.987 of the apparatus is not applied (ideal splitters). Judge: least-squares V as the bench, law visibility = |cos 0| = 1, holds when |V - 1| <= sigmas x error",
+      "note": "read: Mach-Zehnder around BS1, path difference by piezo, outputs MZ1 and MZ2 oscillate in opposition, V > 98 % for any alpha (fig. 5). Nature in the run: the interferometer engine with no marker (phi = 0), 24 steps of 1/12 wavelength, 80 heralded photons a step (1920 photons as the bench, half the points so the chart fills in about 8 s); the intrinsic 0.987 of the apparatus is not applied (ideal splitters). Judge: least-squares V as the bench, law visibility = |cos 0| = 1, holds when |V - 1| <= sigmas x error",
       "params": {
         "visibility": 98
       }
