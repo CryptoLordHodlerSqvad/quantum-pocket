@@ -76,9 +76,11 @@ function pickValue(act, value) {
 function valueButtons(act) {
   const { doc, t, chapter, step, s } = act;
   return step.vary.values.map((value) => {
-    const label = t(`${chapter.id}.step.${step.id}.option`, {
-      params: { [step.vary.param]: displayValue(step, value) },
-    });
+    const label = step.vary.labelled === true
+      ? t(`${chapter.id}.step.${step.id}.option.${value}`)
+      : t(`${chapter.id}.step.${step.id}.option`, {
+        params: { [step.vary.param]: displayValue(step, value) },
+      });
     const node = button(doc, label, () => pickValue(act, value));
     node.setAttribute('data-value', String(value));
     node.disabled = s.used.includes(value);
