@@ -675,6 +675,7 @@
     },
     {
       "id": "rayleigh",
+      "today": true,
       "params": {
         "reference": 1000,
         "far": 51.2,
