@@ -8,6 +8,7 @@ import { drawCurves } from './details/curve-draw.js';
 import { sameCurve, natureHeight } from './nature-rules.js';
 import { outcomeLine } from './outcome-line.js';
 import { stamp as stampOf } from './stamp.js';
+import { drawHistorical, historicalLegends, historicalPoints } from './historical.js';
 
 const MARK_HALF_SPAN = 90;
 
@@ -95,7 +96,13 @@ export function natureView({ doc, t, chapter, chart, chosen, ghost, shown }) {
 
 export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth }) {
   const view = element(doc, 'div');
-  view.append(chart.element, ...legendsView({ doc, t, chosen, ghost }));
+  const points = historicalPoints(chapter, depth());
+  drawHistorical(chart, points);
+  view.append(
+    chart.element,
+    ...legendsView({ doc, t, chosen, ghost }),
+    ...historicalLegends({ doc, t, chapter, points, depth: depth() }),
+  );
   const line = outcomeLine({ doc, t, chapter, outcome: verdict.outcome });
   if (verdict.holds) {
     const stamp = stampOf(doc, t, true);

@@ -8,6 +8,7 @@ import { drawCurves } from './details/curve-draw.js';
 import { natureHeight, sameCurve } from './nature-rules.js';
 import { outcomeLine } from './outcome-line.js';
 import { stamp as stampOf } from './stamp.js';
+import { drawHistorical, historicalLegends, historicalPoints } from './historical.js';
 
 const X_TICK = 50;
 
@@ -112,7 +113,13 @@ function gapParts({ doc, t, chapter, chosen, verdict }) {
 
 export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, depth, decimals }) {
   const view = element(doc, 'div');
-  view.append(chart.element, ...legends({ doc, t, chosen, ghost, decimals }));
+  const points = historicalPoints(chapter, depth());
+  drawHistorical(chart, points);
+  view.append(
+    chart.element,
+    ...legends({ doc, t, chosen, ghost, decimals }),
+    ...historicalLegends({ doc, t, chapter, points, depth: depth() }),
+  );
   const line = outcomeLine({ doc, t, chapter, outcome: verdict.outcome });
   const [stamp, ...rest] = verdict.holds
     ? holdsParts({ doc, t, chapter, depth })

@@ -150,6 +150,7 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
 .chart-historical polygon { fill: var(--text); stroke: var(--bg); stroke-width: 1; }
 .chart-historical-error { stroke: var(--text); stroke-width: 1.5; }
 .legend-historical::before { content: ''; display: inline-block; width: 12px; height: 10px; margin-right: 8px; vertical-align: middle; background: var(--text); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.legend-historical[data-axis="y"]::before { clip-path: polygon(0 50%, 100% 0, 100% 100%); }
 
 #explore-challenges { list-style: none; margin: 0 0 16px; padding: 0; }
 #explore-challenges li { position: relative; margin-bottom: 8px; padding: 10px 12px 10px 44px; border: 1px solid var(--line); border-radius: var(--radius); }

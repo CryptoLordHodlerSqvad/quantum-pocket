@@ -42,7 +42,7 @@ test('the ch01 hint receives the gap in error bars rounded to whole numbers', ()
     chosen: wien,
     ghost: null,
     verdict,
-    depth: () => 'researcher',
+    depth: () => 'explorer',
   });
   const hint = calls.find((call) => call.key === 'ch01.hint.wien');
   assert.equal(hint.options.params.sigmas, '19');
