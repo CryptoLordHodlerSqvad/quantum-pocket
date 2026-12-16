@@ -4,6 +4,7 @@ import { formatNumber } from '../i18n/format.js';
 import { drawCurves } from './details/curve-draw.js';
 import { plateStepChart } from './ch04-step-chart.js';
 import { scatteringStepChart } from './ch03-step-chart.js';
+import { spectrumStepChart } from './ch06-step-chart.js';
 import { wavesStepChart } from './ch07-step-chart.js';
 
 export const POINT_DELAY_MS = 350;
@@ -45,6 +46,7 @@ const STEP_CHARTS = {
   radiation: radiationStepChart,
   hydrogen: plateStepChart,
   scattering: scatteringStepChart,
+  compton: spectrumStepChart,
   waves: wavesStepChart,
 };
 
