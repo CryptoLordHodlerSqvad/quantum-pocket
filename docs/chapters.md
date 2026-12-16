@@ -83,11 +83,11 @@ match the published conclusion, not copied from a table.
 
 | # | When, who | Experiment or argument | Observation | Conclusion of the time | Source | Grade |
 |---|---|---|---|---|---|---|
-| 1 | 1897, Paschen, Hannover | black body at 2 µm, 200-1400 °C | follows Wien's law | Wien's law holds | Rubens & Kurlbaum, ApJ 14, 335-348 (1901), review of earlier work | reconstruction |
-| 2 | 1899-1900, Lummer and Pringsheim, Reichsanstalt | the player picks 1.2, 12.3 or 17.9 µm | holds at 1.2 µm, deviates at 12.3 and 17.9 µm | Wien fails at long waves; no replacement yet | same, pp. 335-337 | reconstruction |
-| 3 | 1900, Rubens and Kurlbaum, Reichsanstalt | residual rays of rock salt, 51.2 µm, -188 to 1474 °C | signal grows almost linearly with T | Wien's law fails | same, pp. 338-348 | documented |
-| 4 | 1900, Rayleigh's note read by Rubens | signal proportional to T at long waves (line only; not the 1905 form) | the line follows 51.2 µm, misses 2 µm | holds only at long waves | same, p. 347 | reconstruction |
-| 5 | 19 October 1900, Planck | interpolation between Wien and Rayleigh | holds on all three series | a formula that works, reason unknown | same, p. 348; Planck, Verh. DPG 2, 202-204 (1900) | documented |
+| 1 | 1897, Paschen, Hannover | black body at 2 µm, 200-1400 °C | follows Wien's law | Wien's law holds | Rubens & Kurlbaum, ApJ 14, 335-348 (1901), p. 335 | reconstruction |
+| 2 | 1899-1900, Lummer and Pringsheim, Reichsanstalt | the player picks 1.2, 12.3 or 17.9 µm | holds at 1.2 µm, deviates at 12.3 and 17.9 µm | Wien fails at long waves; no replacement yet | same, p. 336 | reconstruction |
+| 3 | 1900, Rubens and Kurlbaum, Reichsanstalt | residual rays of rock salt, 51.2 µm, -188 to 1474 °C | signal grows almost linearly with T | Wien's law fails | same, pp. 339-348, Table II | documented |
+| 4 | 1900, Rayleigh's note read by Rubens | signal proportional to T at long waves (line only; not the 1905 form) | the line follows 51.2 µm, misses 2 µm | holds only at long waves | same, p. 336 (Rayleigh, Phil. Mag. 49, 539, 1900) and p. 348 | reconstruction |
+| 5 | 19 October 1900, Planck | interpolation between Wien and Rayleigh | holds on all three series | a formula that works, reason unknown | same, pp. 346-348; Planck, Verh. DPG 2, 202-204 (1900) | documented |
 
 ## Anecdotes per chapter
 
