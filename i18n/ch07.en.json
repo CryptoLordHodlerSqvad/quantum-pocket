@@ -209,5 +209,10 @@
   "ch07.card.symbol.momentum": "momentum of the electron",
   "ch07.card.symbol.mass": "mass of the electron",
   "ch07.card.symbol.charge": "charge of the electron",
-  "ch07.card.symbol.voltage": "voltage that accelerates the electron"
+  "ch07.card.symbol.voltage": "voltage that accelerates the electron",
+  "ch07.historical": {
+    "explorer": "Measured in {year} by {authors}: peak at {value}° with {voltage} V ({journal} {volume}, {pages})",
+    "enthusiast": "Measured in {year} by {authors}: peak at {value}° with {voltage} V ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}): beam at {value}° from the incident beam with {voltage} V, no uncertainty published"
+  }
 }

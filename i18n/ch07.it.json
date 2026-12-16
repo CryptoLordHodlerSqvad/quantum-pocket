@@ -209,5 +209,10 @@
   "ch07.card.symbol.momentum": "quantità di moto dell'elettrone",
   "ch07.card.symbol.mass": "massa dell'elettrone",
   "ch07.card.symbol.charge": "carica dell'elettrone",
-  "ch07.card.symbol.voltage": "tensione che accelera l'elettrone"
+  "ch07.card.symbol.voltage": "tensione che accelera l'elettrone",
+  "ch07.historical": {
+    "explorer": "Misurato nel {year} da {authors}: picco a {value}° con {voltage} V ({journal} {volume}, {pages})",
+    "enthusiast": "Misurato nel {year} da {authors}: picco a {value}° con {voltage} V ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}): fascio a {value}° dal fascio incidente con {voltage} V, incertezza non pubblicata"
+  }
 }

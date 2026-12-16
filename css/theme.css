@@ -145,8 +145,11 @@ button:disabled, #main-action:disabled, #chapter-action:disabled {
 .legend-wien::before { border-top: 3px dashed var(--text-2); }
 .legend-ghost::before { border-top: 0; width: 26px; height: 2px; background: repeating-linear-gradient(90deg, var(--text-2) 0 6px, transparent 6px 10px); }
 .legend-today::before { border-top: 3px dotted var(--text); }
-#chapter .legend-hypothesis, #chapter .legend-ghost { font-size: var(--fs-s); margin: 0 0 4px; }
+#chapter .legend-hypothesis, #chapter .legend-ghost, #chapter .legend-historical { font-size: var(--fs-s); margin: 0 0 4px; }
 #chapter .legend-hypothesis { margin-top: 8px; }
+.chart-historical polygon { fill: var(--text); stroke: var(--bg); stroke-width: 1; }
+.chart-historical-error { stroke: var(--text); stroke-width: 1.5; }
+.legend-historical::before { content: ''; display: inline-block; width: 12px; height: 10px; margin-right: 8px; vertical-align: middle; background: var(--text); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 
 #explore-challenges { list-style: none; margin: 0 0 16px; padding: 0; }
 #explore-challenges li { position: relative; margin-bottom: 8px; padding: 10px 12px 10px 44px; border: 1px solid var(--line); border-radius: var(--radius); }

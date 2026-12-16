@@ -173,6 +173,7 @@ layers:
           - { path: css/bell.css, optional: true }
           - { path: src/ui/ch11-run.js, optional: true }
           - { path: src/ui/ch11-nature.js, optional: true }
+          - { path: src/ui/historical.js, optional: true }
           - { path: src/ui/ch11-rows.js, optional: true }
           - { path: src/ui/ch11-electrons.js, optional: true }
           - { path: css/interferometer.css, optional: true }

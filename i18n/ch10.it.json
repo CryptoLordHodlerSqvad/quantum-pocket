@@ -234,5 +234,10 @@
   },
   "ch10.card.experiment": "Aspect, Grangier e Roger, coppie di fotoni dal calcio, Orsay",
   "ch10.card.symbol.sum": "somma di quattro correlazioni a quattro coppie di angoli",
-  "ch10.card.symbol.correlation": "correlazione dei due risultati agli angoli a e b"
+  "ch10.card.symbol.correlation": "correlazione dei due risultati agli angoli a e b",
+  "ch10.historical": {
+    "explorer": "Misurato nel {year} da {authors}: S = {value} ± {error} ({journal} {volume}, {pages})",
+    "enthusiast": "Misurato nel {year} da {authors}: S = {value} ± {error} ({journal} {volume}, {pages})",
+    "researcher": "{authors}, {journal} {volume}, {pages} ({year}): S = {value} ± {error}, una deviazione standard"
+  }
 }
