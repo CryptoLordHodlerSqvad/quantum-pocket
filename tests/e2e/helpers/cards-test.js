@@ -28,6 +28,7 @@ const STEP_CHAPTERS = {
     debate: { at: 'history' },
     coincidences: { at: 'history' },
   },
+  ch07: { accident: { at: 'read' }, oxford: { at: 'history' }, 'first-bump': { at: 'history' } },
 };
 
 const readChapter = (id) =>
