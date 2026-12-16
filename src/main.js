@@ -91,18 +91,7 @@ async function start() {
     }),
   };
   trackButtonHeight(document.getElementById('chapter-action'), document.getElementById('chapter'), ResizeObserver);
-  if (gl) {
-    screens.lab = createLabScreen({
-      doc: document,
-      t,
-      names,
-      scene: gl.scene,
-      camera: gl.camera,
-      requestRender: gl.requestRender,
-      canvas: shell.canvas,
-      seed,
-    });
-  }
+  if (gl) screens.lab = createLabScreen({ doc: document, t, names, scene: gl.scene, camera: gl.camera, requestRender: gl.requestRender, canvas: shell.canvas, seed });
   const savedChapter = () => snapshotOf(progress, CHAPTER);
   const home = createHome({
     doc: document,

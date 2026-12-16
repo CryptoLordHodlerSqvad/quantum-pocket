@@ -1,6 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const ONBOARDING_KEY = 'quantum-pocket.onboarding';
 const CHROME_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+const ONBOARDED_ORIGIN = (port) => ({
+  origin: `http://127.0.0.1:${port}`,
+  localStorage: [{ name: ONBOARDING_KEY, value: 'done' }],
+});
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -14,6 +19,7 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4173/quantum-pocket/',
     trace: 'retain-on-failure',
+    storageState: { cookies: [], origins: [ONBOARDED_ORIGIN(4173), ONBOARDED_ORIGIN(4174)] },
   },
   webServer: [
     {
