@@ -89,12 +89,31 @@
   min-height: 44px;
   color: var(--accent);
   font-size: var(--fs-s);
+  text-decoration: underline;
+  list-style: none;
   cursor: pointer;
+}
+
+#chapter .chapter-card-source > summary::-webkit-details-marker {
+  display: none;
+}
+
+#chapter .chapter-card-source > summary::before {
+  content: '▸';
+  margin-right: 6px;
+}
+
+#chapter .chapter-card-source[open] > summary::before {
+  content: '▾';
 }
 
 #chapter .chapter-card-source > summary:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+#chapter .chapter-card > .chart-thumb + button {
+  margin-top: 12px;
 }
 
 #chapter[data-style] .chapter-stamp {
