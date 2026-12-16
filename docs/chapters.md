@@ -211,7 +211,7 @@ recalls...").
 
 ## The player's role per chapter
 
-The player is a junior collaborator of the people of each chapter (#364 D, #385): a student, an assistant, a
+The player is a junior collaborator of the people of each chapter except chapter 8 (#364 D, #385): a student, an assistant, a
 technician, a visitor. The role helps, measures and watches. It never makes the discovery, never suggests the
 idea, and does not change the physics or the hypotheses offered: the cards, the engines and the predictions are
 the same whoever the player is. Every line a person says to the player is reconstructed (dashed border) unless it
@@ -220,7 +220,8 @@ carries a source (solid border). Under each paragraph, **checked** means read in
 
 ### 1. Planck, 1900
 The player is a young assistant in the optical laboratory of the Physikalisch-Technische Reichsanstalt in Berlin
-(Charlottenburg) in October 1900, helping Rubens and Kurlbaum read the far-infrared intensities. Rubens and
+(Charlottenburg) in October 1900, helping Rubens and Kurlbaum read the far-infrared intensities (the PTR as their place in 1900 is checked for
+Rubens; for Kurlbaum his post there from 1891). Rubens and
 Kurlbaum talk on the bench and in "Nature answers"; Planck, at the University of Berlin, appears on the
 hypotheses screen only through his formula of 19 October, as presented to the German Physical Society. The
 player hears of it; the formula is Planck's.
@@ -253,7 +254,7 @@ confirmation is Geiger and Marsden's paper, reported in "How it went", not playe
 ### 4. Bohr, 1913-1914
 The spectra were measured elsewhere (Ångström's lines, as Balmer quotes them) and the Franck-Hertz curve in
 Berlin, so no laboratory scene is invented. The player is a student at the University of Copenhagen in 1913,
-where Bohr is a docent, working through the published wavelengths in his teaching. Bohr talks on the
+where Bohr is a docent, working through the published wavelengths. Bohr talks on the
 hypotheses screen and in "How it went", always as the author of the model, never as an experimenter. On the
 bench the player reads the published lines; Franck and Hertz are cited from their 1914 papers, with their own
 reading (ionization) stated, and do not talk.
