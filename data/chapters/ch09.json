@@ -641,7 +641,7 @@
         "trackAboveCm": 6,
         "run": {
           "stepMs": 900,
-          "dropletSpacingCm": 0.15,
+          "dropletSpacingCm": 0.8,
           "dropletJitterCm": 0.02
         },
         "reading": 1
@@ -673,7 +673,7 @@
         "trackAboveCm": 6,
         "run": {
           "stepMs": 900,
-          "dropletSpacingCm": 0.15,
+          "dropletSpacingCm": 0.8,
           "dropletJitterCm": 0.02
         }
       },
