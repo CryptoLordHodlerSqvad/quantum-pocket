@@ -8,6 +8,7 @@ import { scatteringStepChart } from './ch03-step-chart.js';
 import { spectrumStepChart } from './ch06-step-chart.js';
 import { chamberStepChart } from './ch09-step-chart.js';
 import { wavesStepChart } from './ch07-step-chart.js';
+import { bellStepChart } from './ch10-step-chart.js';
 
 export const POINT_DELAY_MS = 350;
 const STEP_CHART_HEIGHT = 220;
@@ -52,6 +53,7 @@ const STEP_CHARTS = {
   compton: spectrumStepChart,
   classical: chamberStepChart,
   waves: wavesStepChart,
+  bell: bellStepChart,
 };
 
 /** Chart for one step, chosen by the chapter's engine. */

@@ -33,6 +33,7 @@ const STEP_CHAPTERS = {
     'millikan-plate': { at: 'bench' },
   },
   ch07: { accident: { at: 'read' }, oxford: { at: 'history' }, 'first-bump': { at: 'history' } },
+  ch10: { newspaper: { at: 'read' }, letter: { at: 'read' }, journal: { at: 'history' }, brandeis: { at: 'history' }, hours: { at: 'bench' } },
 };
 
 const readChapter = (id) =>

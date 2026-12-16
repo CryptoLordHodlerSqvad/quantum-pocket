@@ -85,12 +85,12 @@
     {
       "id": "local",
       "key": "ch10.hypothesis.local",
-      "person": "John Bell",
-      "year": 1964,
+      "person": "Einstein, Podolsky, Rosen",
+      "year": 1935,
       "formula": "local",
       "source": "Bell, Physics 1, 195-200 (1964); Clauser & Horne & Shimony & Holt, Phys. Rev. Lett. 23, 880-884 (1969)",
       "view": "then",
-      "note": "person is a name only, the same in every language (the card reads «John Bell, 1964» over a text that says Bell finds the limit, he does not defend it). Bell did not hold this view: he derived the bound that every local theory obeys and showed quantum mechanics violates it (section VI). His 1964 inequality is eq. 15, 1 + P(b,c) >= |P(a,b) - P(a,c)|, with perfect anticorrelation assumed; the form |S| <= 2 is CHSH 1969 (attested in AGR 1982 p. 91). EPR 1935 is the origin of the programme, not of the formula: never «Einstein: S <= 2». The gloves picture may be used for this card only, never as an explanation of entanglement",
+      "note": "person and year name who held the hope, not who wrote the formula (#512): EPR 1935 p. 780, «we believe, however, that such a theory is possible», a more complete description with locality (p. 779). Bell 1964 did not hold this view: he derived the bound every local theory obeys and showed quantum mechanics violates it (section VI); his inequality is eq. 15 with perfect anticorrelation; |S| <= 2 is CHSH 1969 (AGR 1982 p. 91). The card text says the limit is Bell's and CHSH's, never «Einstein: S <= 2». The gloves picture may be used for this card only, never as an explanation of entanglement",
       "grade": "documented"
     },
     {
@@ -225,9 +225,9 @@
         "published": 15
       },
       "source": "Einstein & Podolsky & Rosen, Phys. Rev. 47, 777-780 (1935)",
-      "at": "read",
       "note": "New York Times of 4 May 1935, «Einstein Attacks Quantum Theory», seen through the IAS page that reproduces the clipping; Einstein's printed statement: «given to you without my authority», «I deprecate advance publication ... in the secular press». Article published 15 May. The leak attributed to Podolsky (IAS); «Einstein never spoke to Podolsky again» is Peres via IAS, told at second hand: not used",
-      "grade": "documented"
+      "grade": "documented",
+      "step": "epr"
     },
     {
       "id": "letter",
@@ -237,10 +237,10 @@
         "day": 19
       },
       "source": "Einstein, letter to Schrödinger, 1935",
-      "at": "read",
       "translation": true,
       "note": "19 June 1935: «For reasons of language this was written by Podolsky after several discussions»; the essential point «smothered by formalism [Gelehrsamkeit]» (erudition). Read in translation in the Stanford Encyclopedia, entry qt-epr (Fine); original not read",
-      "grade": "documented"
+      "grade": "documented",
+      "step": "epr"
     },
     {
       "id": "hours",
@@ -251,9 +251,9 @@
         "plates": 10
       },
       "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
-      "at": "bench",
       "note": "p. 940: coincidences 0.3-0.1 per second with polarizers removed (the lamp faded during a run), automatic cycles of 100 s, about 200 hours of integration; pile-of-plates polarizers, ten glass sheets of 0.3 mm near Brewster's angle, on hinged frames folding out of the beam, turned in steps of 22.5 deg by a Geneva mechanism",
-      "grade": "documented"
+      "grade": "documented",
+      "step": "freedmanClauser"
     },
     {
       "id": "nuts",
@@ -275,18 +275,18 @@
         "years": 6
       },
       "source": "Zangwill, A Mind Over Matter, Oxford University Press (2021); Garisto, APS News (2022)",
-      "at": "history",
       "note": "Physics, founded by Matthias and Anderson, 1964-1968, three volumes; the editors paid authors 10 cents a word and Anderson recalls «a paper came in from a guy neither of us had heard of», told via Zangwill (Physics World, 22/07/2026). APS News 13/10/2022: «fewer than a dozen citations in its first six years». Why Bell chose the journal: no source, the legend is not told",
-      "grade": "told"
+      "grade": "told",
+      "step": "bell"
     },
     {
       "id": "brandeis",
       "person": "Bell",
       "key": "ch10.anecdote.brandeis",
       "source": "Bell, Physics 1, 195-200 (1964)",
-      "at": "history",
       "note": "read on the 1983 reprint: «On leave of absence from SLAC and CERN»; «The first draft of the paper was written during a stay at Brandeis University»",
-      "grade": "documented"
+      "grade": "documented",
+      "step": "bell"
     },
     {
       "id": "archive",
@@ -654,10 +654,161 @@
         "unit": "",
         "decimals": 3,
         "at": {},
-        "source": { "authors": "Aspect, Grangier & Roger", "journal": "Phys. Rev. Lett.", "volume": 49, "pages": "91-94", "year": 1982, "locator": "eq. 4, p. 93" },
+        "source": {
+          "authors": "Aspect, Grangier & Roger",
+          "journal": "Phys. Rev. Lett.",
+          "volume": 49,
+          "pages": "91-94",
+          "year": 1982,
+          "locator": "eq. 4, p. 93"
+        },
         "grade": "documented",
         "note": "carried from experiment.aspect1982 (not re-read for #392): CHSH S with static two-channel polarizers at the game's four angles, one Poisson standard deviation. Dimensionless, the game's y axis is the same S: no conversion. AGR's number of pairs is not the game's x: the mark sits on the y axis (its tip at the value, inside the plot at 8 pairs, where the estimate is still far below), with its error bar, never among the checkpoints; the last checkpoint is drawn on the right edge, so the right edge is not free; shown at enthusiast and researcher (lead acting as physics reviewer, 15/12/2026)"
       }
     ]
-  }
+  },
+  "steps": [
+    {
+      "id": "epr",
+      "person": "Albert Einstein, Boris Podolsky, Nathan Rosen",
+      "year": 1935,
+      "act": "scene",
+      "source": "Einstein & Podolsky & Rosen, Phys. Rev. 47, 777-780 (1935); Freire Junior, arXiv:2212.05535 (2022), pp. 3-4",
+      "grade": "documented",
+      "note": "EPR read (see intro note): criterion of reality, two particles, «we believe, however, that such a theory is possible». Freire Junior read: Bohr reacted by considering the wholeness of system and measuring devices; physicists thought Bohr's answer was right without analysing it; von Neumann's proof widely taken to exclude hidden variables; EPR a «sleeping beauty». No experiment proposed in 1935"
+    },
+    {
+      "id": "wuShaknov",
+      "person": "Chien-Shiung Wu, Irving Shaknov",
+      "year": 1950,
+      "act": "scene",
+      "today": true,
+      "source": "Stanford Encyclopedia of Philosophy, «Bell's Theorem» (rev. 2024), section 4; Freedman & Clauser, Phys. Rev. Lett. 28, 938 (1972); Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-92 (1982)",
+      "grade": "told",
+      "note": "Wu & Shaknov, Phys. Rev. 77, 136 (1950) NOT read: what they counted and their numbers are a reconstruction, hence told and not played. SEP read: Compton scattering of the photon pairs from positronium annihilation; Bohm and Aharonov (1957) showed these results already showed the entanglement of the pairs. FC 1972 read: CHSH pointed out that existing experimental results were insufficient. AGR p. 92 read: no efficient analyzers at such energies, results with ideal polarizers deduced indirectly from Compton scattering. Not played: the engine has no Compton polarimetry, and the geometry of the paper is not read (#541)"
+    },
+    {
+      "id": "bell",
+      "person": "John Bell",
+      "year": 1964,
+      "act": "scene",
+      "source": "Bell, Physics 1, 195-200 (1964); Clauser & Horne & Shimony & Holt, Phys. Rev. Lett. 23, 880-884 (1969); Freedman & Clauser, Phys. Rev. Lett. 28, 938 (1972)",
+      "grade": "documented",
+      "note": "Bell read on the 1983 reprint (see hypothesis note): locality as the vital assumption, an inequality quantum mechanics violates. FC p. 938 read: Bell argued von Neumann's assumptions unduly restrictive; CHSH extended the proof to realizable systems and pointed out that existing results were insufficient. SEP read: interest confined to a handful of physicists for years"
+    },
+    {
+      "id": "freedmanClauser",
+      "person": "Stuart Freedman, John Clauser",
+      "year": 1972,
+      "act": "bet",
+      "law": "local",
+      "today": true,
+      "experiment": {
+        "singleChannel": {
+          "polarizers": [
+            {
+              "parallel": 0.97,
+              "perpendicular": 0.038
+            },
+            {
+              "parallel": 0.96,
+              "perpendicular": 0.037
+            }
+          ],
+          "visibility": 0.99,
+          "nearDeg": 22.5,
+          "farDeg": 67.5,
+          "pairsPerAngle": 5000,
+          "checkpoints": [
+            312,
+            625,
+            1250,
+            2500,
+            5000
+          ],
+          "sigmas": 3,
+          "rangeDelta": [
+            -0.1,
+            0.2
+          ]
+        }
+      },
+      "params": {
+        "near": 22.5,
+        "far": 67.5,
+        "hours": 200
+      },
+      "source": "Freedman & Clauser, Phys. Rev. Lett. 28, 938-941 (1972)",
+      "grade": "documented",
+      "note": "read in full. Nature in the run: the engine's pass-both ratio R(phi)/R0 of eq. 1a (p. 939) with the measured transmittances (p. 940) and F1(30 deg) = 0.99 (p. 939): 0.4018 at 22.5 deg and 0.1007 at 67.5 deg, delta = 0.0511 (golden single_channel_pass_both, freedman_delta); measured 0.400 ± 0.007, 0.100 ± 0.003, delta 0.050 ± 0.008. Game choices: 5000 counted pairs per angle (R0 units) give a standard error of delta near 0.008, the paper's; local holds when delta - 3 sigma <= 0. Today layer: assumption (3) of p. 939, detection independent of the polarizer, and the low counter efficiencies 1.7e-3 and 1.5e-3"
+    },
+    {
+      "id": "holtPipkin",
+      "person": "Richard Holt, Francis Pipkin",
+      "year": 1973,
+      "act": "paper",
+      "law": "local",
+      "today": true,
+      "paper": {
+        "holds": true
+      },
+      "params": {
+        "sigmas": 4
+      },
+      "source": "Stanford Encyclopedia of Philosophy, «Bell's Theorem» (rev. 2024), section 4; Freire Junior, arXiv:2212.05535 (2022), p. 6; Clauser, Phys. Rev. Lett. 36, 1223 (1976), abstract",
+      "grade": "documented",
+      "note": "data from the paper, not computed: the outcome came from an apparatus fault the engine cannot model. SEP read: mercury-198, an experiment very much like Freedman and Clauser's, result in fairly good agreement with the CHSH inequality and in disagreement with the quantum prediction by nearly 4 standard deviations; Clauser suggested the Pyrex bulb was under stress and hence optically active. Freire Junior read: Holt got results against quantum mechanics (Holt 1973, Harvard PhD dissertation). Their delta value is NOT read: no number is shown"
+    },
+    {
+      "id": "repeats",
+      "person": "John Clauser; Edward Fry, Randall Thompson",
+      "year": 1976,
+      "act": "paper",
+      "law": "local",
+      "paper": {
+        "holds": false
+      },
+      "params": {
+        "minutes": 80,
+        "delta": 0.046,
+        "error": 0.014,
+        "predicted": 0.044,
+        "predictedError": 0.007
+      },
+      "source": "Clauser, Phys. Rev. Lett. 36, 1223 (1976), abstract; Fry & Thompson, Phys. Rev. Lett. 37, 465 (1976), abstract; Stanford Encyclopedia of Philosophy, «Bell's Theorem», section 4; Freire Junior, arXiv:2212.05535 (2022), pp. 6-7",
+      "grade": "documented",
+      "note": "data from the papers, not computed (their polarizer transmittances are not read). Clauser abstract: arrangement differing only slightly from Holt and Pipkin's, the anomalous results were not observed; SEP: a different spin-0 isotope of mercury, agreement with quantum mechanics. Fry and Thompson abstract: Hg-200 cascade, Freedman's inequality delta <= 0, delta_exp = +0.046 ± 0.014, delta_QM = +0.044 ± 0.007; SEP and Freire Junior: tunable dye laser, data in 80 minutes. Freire Junior: the 1976 results settled the tie"
+    },
+    {
+      "id": "bench",
+      "person": "Alain Aspect, Philippe Grangier, Gérard Roger",
+      "year": 1982,
+      "act": "bench",
+      "law": "local",
+      "params": {
+        "wall": 2
+      },
+      "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 91-94 (1982)",
+      "grade": "documented",
+      "note": "the chapter bench, ideal polarizers (S = 2 sqrt 2). AGR pp. 92-93 read: two-channel polarizers, S = 2.697 ± 0.015 measured, 2.70 ± 0.05 predicted for the real polarizers (golden chsh_real_polarizers 2.7015); the bench on the real polarizers is a follow-up (#541)"
+    },
+    {
+      "id": "switches",
+      "person": "Alain Aspect, Jean Dalibard, Gérard Roger",
+      "year": 1982,
+      "act": "scene",
+      "today": true,
+      "params": {
+        "flightNs": 40,
+        "switchNs": 10,
+        "km": 1.3,
+        "s": 2.42,
+        "error": 0.2,
+        "trials": 245
+      },
+      "source": "Aspect & Grangier & Roger, Phys. Rev. Lett. 49, 93 (1982); Aspect & Dalibard & Roger, Phys. Rev. Lett. 49, 1804-1807 (1982); Hensen et al., Nature 526, 682-686 (2015)",
+      "grade": "documented",
+      "note": "AGR p. 93 read: two loopholes remain, low detector efficiencies and the static character of all previous experiments, a timing experiment with variable analyzers in progress. ADR as the chapter data (switches1982): switches about every 10 ns, light 40 ns between them, quasiperiodic. SEP read: switches of ultrasonic standing waves in water, 6.7 and 13.3 ns against 43 ns. Today layer: Hensen 2015 abstract (delft2015)"
+    }
+  ]
 }
