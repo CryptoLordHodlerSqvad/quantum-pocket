@@ -42,6 +42,14 @@ button offers the next stage.
   progress, otherwise **Start** on the first unfinished chapter in order, otherwise **Explore** on the last one
   played, with **Your journey** at the top of the home (#393). A change of depth repaints the home the next time
   it shows; the save is never touched.
+- First screens (#402; the lead's decisions of 16/12/2026 under the owner's instruction to proceed autonomously,
+  reversible by the owner): the home keeps the order of the story (the data order, on which the prerequisites of
+  #388 rely), not the calendar, and says so in one line at every depth (for the explorer merged into the order
+  line); one line above the chapters, at every depth, says what the player does: choose a hypothesis of the time,
+  set up the experiment, and nature answers. The bottom button of the home sits on a band of page background so
+  it never covers half a card. On the depth choice the note that the depth can be changed comes right under the
+  question, and the main button names the highlighted depth it confirms (**Play as Explorer**). The hypotheses
+  open with the choice before the aid, in the same line ("Pick one to test: start with the most convincing.").
 - Finished chapters: tap to go back to "explore"; they stay finished after visiting explore again. "Play again" at the bottom of "How it went" replays from stage 1 and keeps the chapter finished, the explore challenges and the notebook; while replaying the card reads "Again, stage N of 3" with all three segments full (#251).
 
 **Screen 1. Introduction and problem** (30-45 s, reading and one tap)

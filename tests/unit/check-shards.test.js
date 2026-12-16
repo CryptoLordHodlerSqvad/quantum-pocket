@@ -13,8 +13,8 @@ test('check.yml is callable and runs the sharded e2e matrix with fail-fast off',
   assert.ok(check.includes('workflow_call:'));
   assert.ok(check.includes('fail-fast: false'));
   assert.ok(check.includes('project: [webkit-it, webkit-en, chromium-it, chromium-en]'));
-  assert.ok(check.includes('shard: [1, 2]'));
-  assert.ok(check.includes('bash scripts/check.sh --full --project="$PROJECT" --shard="$SHARD/2"'));
+  assert.ok(check.includes('shard: [1, 2, 3]'));
+  assert.ok(check.includes('bash scripts/check.sh --full --project="$PROJECT" --shard="$SHARD/3"'));
 });
 
 test('the CI matrix lists exactly the Playwright projects of the config', () => {
@@ -39,6 +39,11 @@ test('deploy calls the check workflow before the build and no longer installs Pl
 
 test('check.sh forwards the extra arguments to Playwright', () => {
   assert.ok(script.includes('npx --no-install playwright test "${@:2}"'));
+});
+
+test('the e2e job name shows the same shard total as the --shard flag', () => {
+  assert.ok(check.includes('name: e2e ${{ matrix.project }} ${{ matrix.shard }}/3'));
+  assert.ok(check.includes('--shard="$SHARD/3"'));
 });
 
 test('deploy calls only the local check workflow without a SHA', () => {

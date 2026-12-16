@@ -47,12 +47,34 @@
   padding-top: 16px;
 }
 
-#home-order {
+#home-what,
+#home-order,
+#home-story {
   margin: 0 0 8px;
   font-size: var(--fs-s);
   line-height: 1.43;
   color: var(--text-2);
   overflow-wrap: anywhere;
+}
+
+#home-what {
+  color: var(--text);
+}
+
+#shell-menu:not([hidden])::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bottom-chrome);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+#shell-menu[data-style]::after {
+  background-image: var(--paper);
+  background-size: var(--grid-size) var(--grid-size);
 }
 
 .home-labs-label {
