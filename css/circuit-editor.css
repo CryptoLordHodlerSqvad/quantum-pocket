@@ -23,6 +23,7 @@
 .circuit-cell { display: flex; align-items: center; justify-content: center; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); font-size: var(--fs-l); }
 .circuit-cell:not(.is-occupied) { touch-action: pan-y; }
 .circuit-cell.is-occupied { touch-action: none; border: 2px solid var(--line); }
+.circuit-cell.is-pending { border: 3px solid var(--accent); font-size: var(--fs-xl); font-weight: 700; }
 .circuit-cell.is-wire { background-image: linear-gradient(var(--text), var(--text)); background-size: 100% 2px; background-position: center; background-repeat: no-repeat; }
 .circuit-cell.is-control, .circuit-cell.is-target, .circuit-cell.is-swap { font-size: var(--fs-xl); font-weight: 700; background-image: radial-gradient(circle closest-side, var(--bg) 70%, transparent 72%), linear-gradient(var(--text), var(--text)); background-size: 100% 100%, 100% 2px; background-position: center; background-repeat: no-repeat; }
 .circuit-cell.wire-left { background-size: 100% 100%, 50% 2px; background-position: center, right center; }

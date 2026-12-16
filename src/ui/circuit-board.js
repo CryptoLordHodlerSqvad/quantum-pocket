@@ -64,12 +64,19 @@ function wireEnds(gate, col) {
   return [];
 }
 
+const isPendingCell = (state, row, col) => state.pending?.row === row && state.pending?.control === col;
+
+function pendingName(t, state, row, col) {
+  const content = t('circuit.control', { params: { piece: pieceName(t, state.pending.piece) } });
+  return t('circuit.cell', { params: { qubit: col + 1, step: row + 1, content } });
+}
+
 function cellClasses(state, circuit, row, col, gate) {
   const classes = [];
   if (isLit(state, row, col)) classes.push('is-lit');
   if (isSelected(state, circuit, gate)) classes.push('is-selected');
   if (gate === null && isWire(circuit, row, col)) classes.push('is-wire');
-  if (state.pending?.row === row && state.pending?.control === col) classes.push('is-pending');
+  if (isPendingCell(state, row, col)) classes.push('is-pending');
   return [...classes, ...gateClasses(gate, col), ...wireEnds(gate, col)];
 }
 
@@ -88,9 +95,10 @@ export function cellButton(doc, t, state, row, col, onCell) {
   const circuit = circuitOf(state);
   const gate = gateAt(circuit, row, col);
   const node = button(doc, 'circuit-cell', `cell-${row}-${col}`);
-  node.setAttribute('aria-label', cellLabel(t, circuit, row, col));
+  const pending = isPendingCell(state, row, col);
+  node.setAttribute('aria-label', pending ? pendingName(t, state, row, col) : cellLabel(t, circuit, row, col));
   node.classList.add(...cellClasses(state, circuit, row, col, gate));
-  node.textContent = glyph(t, gate, col);
+  node.textContent = pending ? '●' : glyph(t, gate, col);
   node.addEventListener('click', () => onCell(row, col));
   return node;
 }
