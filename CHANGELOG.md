@@ -8,6 +8,12 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+### Changed
+
+- The verdict names the hypothesis it judges ("Hypothesis by Max Planck, 1900") above its stamp, and your prediction sits apart under it, so a wrong prediction beside a stamp that holds no longer reads as a contradiction (#502).
+- The browser bar above the page takes the colour of the screen: paper, dark blue bench or dark plate, in light and dark theme (#503).
+- At explorer depth the hypothesis cards keep their source one tap away, behind "Show source" (#504).
+
 ## [0.10.0] - 2026-12-16
 
 ### Added
@@ -30,9 +36,6 @@ major when an old save no longer loads.
 
 ### Changed
 
-- The verdict names the hypothesis it judges ("Hypothesis by Max Planck, 1900") above its stamp, and your prediction sits apart under it, so a wrong prediction beside a stamp that holds no longer reads as a contradiction (#502).
-- The browser bar above the page takes the colour of the screen: paper, dark blue bench or dark plate, in light and dark theme (#503).
-- At explorer depth the hypothesis cards keep their source one tap away, behind "Show source" (#504).
 - "How it went" at explorer depth shows your prediction, one key fact and the open problem; the other facts and every source open with one tap on "Story and sources" (sources stay visible at enthusiast and researcher). The end screen opens with the arc from 1900 to 1986 and the questions still open, gives each chapter its verdict line, and counts hypotheses ruled out instead of "0 hypotheses did not hold" (#484, #485).
 - Look: the home and the chapter introduction wear the Story notebook: squared paper, years as ink stamps in a typewriter face, chapter cards on paper with Newsreader text; the card being played has a solid ink border, a finished one a solid grey border, one not yet played a dashed border, each with its label; light and dark (#373).
 - Look: the hypotheses and "How it went" wear the Story notebook in every chapter: cards on paper, a tested hypothesis with a dashed border and the same "Does not hold" stamp as the verdict, sources in the typewriter face; light and dark (#374).
