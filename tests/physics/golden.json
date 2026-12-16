@@ -1748,6 +1748,103 @@
         "relative": 0.05
       },
       "source": "random circuit, Porter-Thomas p(x) ~ exponential with mean 1/N, N = 2^n: on strings x sampled from p, the mean of N·p(x) is N Σ p² = 2N/(N + 1); a uniform sampler gives 1 (linear XEB 0); the plain mean over all strings is 1 by definition (Porter and Thomas 1956; Boixo et al. 2018; Arute et al. 2019). Statistical: tests compare in standard deviations"
+    },
+    "shor_code_recovered_fidelity": {
+      "value": 1,
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "Shor 9-qubit code, |0_L⟩ = (|000⟩ + |111⟩)^⊗3/2√2, |1_L⟩ = (|000⟩ − |111⟩)^⊗3/2√2: the stabilizers Z1Z2, Z2Z3, Z4Z5, Z5Z6, Z7Z8, Z8Z9, X1…X6, X4…X9 give a distinct syndrome for X on each qubit and for Z on each block, and Y = iXZ is both; correction restores α|0_L⟩ + β|1_L⟩ with fidelity 1 for each of the 27 single-qubit Pauli errors (Shor 1995; Nielsen and Chuang, sec. 10.2)"
+    },
+    "t2_from_t1_tphi": {
+      "cases": [
+        {
+          "t1": 2,
+          "t_phi": 4,
+          "value": 2
+        },
+        {
+          "t1": 1,
+          "t_phi": 2,
+          "value": 1
+        },
+        {
+          "t1": 3,
+          "t_phi": 1,
+          "value": 0.8571428571428571
+        }
+      ],
+      "unit": "same unit as t1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "amplitude damping (T₁) and pure dephasing (T_φ) together: the coherence ρ01 decays as e^(−t/2T₁) e^(−t/T_φ), so 1/T₂ = 1/(2T₁) + 1/T_φ and T₂ ≤ 2T₁ (Bloch 1946; Nielsen and Chuang, sec. 8.3.5 and 8.4)"
+    },
+    "t1_excited_population": {
+      "cases": [
+        {
+          "t1": 2,
+          "t": 1,
+          "value": 0.6065306597126334
+        },
+        {
+          "t1": 1,
+          "t": 3,
+          "value": 0.049787068367863944
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "amplitude damping with γ(t) = 1 − e^(−t/T₁) from |1⟩: Kraus E0 = diag(1, √(1 − γ)), E1 = √γ |0⟩⟨1|, so P1(t) = e^(−t/T₁) (Nielsen and Chuang, sec. 8.3.5)"
+    },
+    "ramsey_decay": {
+      "cases": [
+        {
+          "t1": 2,
+          "t_phi": 4,
+          "detuning": 0,
+          "t": 2,
+          "value": 0.6839397205857212
+        },
+        {
+          "t1": 1,
+          "t_phi": 2,
+          "detuning": 1,
+          "t": 1.5707963267948966,
+          "value": 0.5
+        },
+        {
+          "t1": 3,
+          "t_phi": 1,
+          "detuning": 1,
+          "t": 2.0943951023931953,
+          "value": 0.4782850716792857
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "absolute": 1e-12
+      },
+      "source": "Ramsey with two ideal π/2 pulses of the same phase (R_y(π/2)) on |0⟩ and free evolution t at detuning Δ under T₁ and T_φ: after the first pulse the Bloch vector is x = 1; free evolution gives x = e^(−t/T₂) cos Δt, z = 1 − e^(−t/T₁); the second pulse maps x to −z and z to x, so P1 = ½(1 + e^(−t/T₂) cos Δt), with no T₁ term beyond T₂ (Ramsey 1950; Nielsen and Chuang, sec. 7.7 and 8.3)"
+    },
+    "xeb_gate_fidelity_model": {
+      "cases": [
+        {
+          "n": 8,
+          "layers": 30,
+          "gates": 585,
+          "e": 0.0005,
+          "value": 0.7463406486802724
+        }
+      ],
+      "unit": "1",
+      "tolerance": {
+        "relative": 0.2
+      },
+      "source": "MODEL, not an exact result: the circuit of tests/helpers/random-circuit.js (2n single-qubit gates and the CZ pairs per layer: 30 layers on 8 qubits are 480 + 105 = 585 gates), each gate followed with probability e by a uniform non-identity Pauli on its qubits; the normalised linear XEB (mean of N·p_ideal(x) − 1 on noisy samples, divided by its ideal value N Σ p² − 1) is modelled as the product of gate fidelities (1 − e)^G (Boixo et al. 2018; Arute et al. 2019, eq. 3). The tolerance is the model's error, measured at about 5% to 18% for F between 0.3 and 0.6, not a statistical one"
     }
   }
 }
