@@ -102,8 +102,7 @@ export function expectedBeyond(chapter, formula) {
   return total(chapter) * rutherfordFractionBeyond(beyond, foilScale(chapter));
 }
 
-export function judge(chapter, hits, formula) {
-  const count = hits.filter((hit) => isBack(chapter, hit)).length;
+function verdictFor(chapter, count, formula) {
   const expected = expectedBeyond(chapter, formula);
   const log = thomsonLog10FractionBeyond(chapter.experiment.beyond.angle * DEG, compoundWidth(chapter));
   return Object.freeze({
@@ -114,6 +113,16 @@ export function judge(chapter, hits, formula) {
     zeros: count > 0 ? Math.round(Math.log10(count / total(chapter)) - log) : null,
     thomson: Math.round(-log),
   });
+}
+
+export function judge(chapter, hits, formula) {
+  const count = hits.filter((hit) => isBack(chapter, hit)).length;
+  return verdictFor(chapter, count, formula);
+}
+
+export function judgePoints(chapter, points, formula) {
+  const beyond = points.find((point) => point.x === chapter.experiment.beyond.angle);
+  return verdictFor(chapter, beyond ? beyond.count : 0, formula);
 }
 
 export function answer(chapter, hits) {
@@ -129,7 +138,7 @@ export const kind = Object.freeze({
   total,
   points,
   curve,
-  judge,
+  judge: judgePoints,
   domain: () => [0, CHART_MAX_DEG],
   range: () => LOG_RANGE,
   thumbKeys: Object.freeze({ x: 'ch03.thumbX', y: 'ch03.thumbY' }),
