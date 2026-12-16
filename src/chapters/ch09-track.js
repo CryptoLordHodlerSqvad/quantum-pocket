@@ -157,13 +157,18 @@ function spotsOn(arc, length, spacing) {
   return Array.from({ length: n + 1 }, (_, k) => arcPoint(arc, k * spacing));
 }
 
-export function droplets(chapter, seed) {
+function dropletSpots(chapter) {
   const { run, trackAboveCm } = chapter.experiment;
+  const lower = spotsOn(lowerArc(chapter), lowerLengthCm(chapter), run.dropletSpacingCm);
+  const upper = spotsOn(upperArc(chapter), trackAboveCm, run.dropletSpacingCm);
+  if (typeof chapter.experiment.electronEntersGaussCm === 'number') return [...upper.reverse(), ...lower];
+  return [...lower, ...upper];
+}
+
+export function droplets(chapter, seed) {
+  const { run } = chapter.experiment;
   const effects = createStream(seed, 'effects');
-  const spots = [
-    ...spotsOn(lowerArc(chapter), lowerLengthCm(chapter), run.dropletSpacingCm),
-    ...spotsOn(upperArc(chapter), trackAboveCm, run.dropletSpacingCm),
-  ];
+  const spots = dropletSpots(chapter);
   return Object.freeze(
     spots.map((p, j) => {
       const ev = effects.event(j);
