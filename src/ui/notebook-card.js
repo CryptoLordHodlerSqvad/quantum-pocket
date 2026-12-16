@@ -37,6 +37,12 @@ function sourceLine(doc, t, { authors, journal, volume, pages, year }) {
   return line(doc, 'chapter-source', t('notebook.card.source', { params }));
 }
 
+const SOURCE_FIELDS = ['authors', 'journal', 'volume', 'pages', 'year'];
+
+function samePaper(a, b) {
+  return SOURCE_FIELDS.every((field) => a[field] === b[field]);
+}
+
 export function formulaCard({ doc, t, chapter, depth }) {
   const key = `${chapter.id}.card.idea`;
   const idea = line(doc, 'notebook-card-idea', t(key, { depth: depth ?? DEPTHS[0] }));
@@ -50,7 +56,8 @@ export function formulaCard({ doc, t, chapter, depth }) {
   const inCard = formulaShown(depth, false);
   card.append(title, idea);
   if (inCard) card.append(block);
-  card.append(tested, sourceLine(doc, t, chapter.card.experiment), sourceLine(doc, t, chapter.card.source));
+  card.append(tested, sourceLine(doc, t, chapter.card.experiment));
+  if (!samePaper(chapter.card.experiment, chapter.card.source)) card.append(sourceLine(doc, t, chapter.card.source));
   if (!inCard && formulaShown(depth, true)) {
     card.append(moreButton({ doc, t, paragraph: idea, key, depth, formula: block }));
   }
