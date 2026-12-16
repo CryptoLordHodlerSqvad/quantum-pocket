@@ -9,6 +9,7 @@ const CIRCLE = /M\s*(-?[\d.]+)[ ,](-?[\d.]+)\s*A\s*([\d.]+)[ ,][\d.]+[ ,]0[ ,]1[
 const SEGMENT = /([MLH])([^A-Za-z]*)/g;
 const SLOT_EXEMPTIONS = new Map([
   ['ch02.schematic.tube', 'the vacuum tube encloses the detector and the sample'],
+  ['ch09.schematic.chamber', 'the front view of the chamber sits beside its side section'],
 ]);
 
 const chapters = readdirSync(new URL('../../data/chapters/', import.meta.url))
@@ -66,6 +67,30 @@ function slotProblems(chapter) {
   });
 }
 
+function segmentDistance([px, py], [ax, ay], [bx, by]) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+
+function boxEdges({ x, y, width, height }) {
+  const corners = [[x, y], [x + width, y], [x + width, y + height], [x, y + height]];
+  return corners.map((corner, i) => [corner, corners[(i + 1) % corners.length]]);
+}
+
+function edgeProblems(chapter) {
+  const boxes = Object.entries(chapter.schematic.slots);
+  return allParts(chapter).flatMap(({ key, callout }) =>
+    boxes.flatMap(([slot, box]) => {
+      const distance = Math.min(...boxEdges(box).map(([a, b]) => segmentDistance(callout, a, b)));
+      return distance < CALLOUT_R + CLEARANCE
+        ? [`${key} callout is ${distance.toFixed(1)} from the edge of slot ${slot}`]
+        : [];
+    }),
+  );
+}
+
 const oneInstrument = (parts, box) => ({
   instruments: [{ id: 'fake', slot: 'fake' }],
   schematic: { slots: { fake: box }, instruments: { fake: { parts } } },
@@ -82,6 +107,10 @@ for (const chapter of chapters) {
 
   test(`${chapter.id}: every part draws inside its instrument slot`, () => {
     assert.deepEqual(slotProblems(chapter), []);
+  });
+
+  test(`${chapter.id}: no callout sits on a slot edge`, () => {
+    assert.deepEqual(edgeProblems(chapter), []);
   });
 }
 
@@ -106,4 +135,16 @@ test('control: an x past the slot box is reported', () => {
   const problems = slotProblems(chapter);
   assert.ok(problems.length > 0);
   assert.match(problems[0], /fake\.wide draws x=150 outside slot fake/);
+});
+
+test('control: a callout on a slot edge is reported', () => {
+  const box = { x: 4, y: 18, width: 96, height: 200 };
+  const problems = edgeProblems(oneInstrument([{ key: 'fake.edge', callout: [100, 50], paths: [] }], box));
+  assert.ok(problems.length > 0);
+  assert.match(problems[0], /fake\.edge/);
+});
+
+test('control: a callout away from the slot edges is not reported', () => {
+  const box = { x: 4, y: 18, width: 96, height: 200 };
+  assert.deepEqual(edgeProblems(oneInstrument([{ key: 'fake.inside', callout: [50, 100], paths: [] }], box)), []);
 });
