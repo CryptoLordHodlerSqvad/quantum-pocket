@@ -290,7 +290,7 @@ live check, the reviewers and the merge rules above. `node tools/squad/runner.mj
 ## What reaches main, and when
 
 `dev` is where everything lands, and every push to `dev` deploys the preview on Pages
-(`https://cryptolordhodlersqvad.github.io/quantum-pocket/`). `main` receives only release pull requests: the first is v0.9.0, all eleven chapters playable, approved by the
-owner; v1.0 follows when its milestone's exit criteria hold and no bug issue is open. The release steps are in [release.md](release.md), the real-phone checks in
+(`https://cryptolordhodlersqvad.github.io/quantum-pocket/`). `main` receives only release pull requests: the first was v0.9.0, all eleven chapters playable, approved by the
+owner, the latest v0.10.0; v1.0 follows when its milestone's exit criteria hold and no bug issue is open. The release steps are in [release.md](release.md), the real-phone checks in
 [phone-checklist.md](phone-checklist.md). The release, the first `main` tag and the public link are the owner's
 decision.
