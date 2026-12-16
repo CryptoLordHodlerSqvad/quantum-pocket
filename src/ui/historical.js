@@ -1,6 +1,6 @@
 import { svgElement } from './chart.js';
 import { element } from './chapter-views.js';
-import { formatNumber } from '../i18n/format.js';
+import { formatList, formatNumber } from '../i18n/format.js';
 import { formatTimes } from './predict-axis.js';
 
 const MARK = 6;
@@ -80,29 +80,64 @@ export function drawHistorical(chart, points) {
   }
 }
 
-function legendParams(lang, { value, uncertainty, decimals, at, source }) {
-  const params = {
+function sourceParams({ authors, journal, pages, volume, year }) {
+  return { authors, journal, pages, volume: String(volume), year: String(year) };
+}
+
+function lineParams(lang, { value, decimals, at }) {
+  return {
     value: formatTimes(lang, value, decimals),
-    authors: source.authors,
-    journal: source.journal,
-    pages: source.pages,
-    volume: String(source.volume),
-    year: String(source.year),
     ...Object.fromEntries(Object.entries(at).map(([name, v]) => [name, formatNumber(lang, v)])),
   };
-  if (typeof uncertainty === 'number') params.error = formatTimes(lang, uncertainty, decimals);
+}
+
+function legendParams(lang, point) {
+  const params = { ...lineParams(lang, point), ...sourceParams(point.source) };
+  if (typeof point.uncertainty === 'number') {
+    params.error = formatTimes(lang, point.uncertainty, point.decimals);
+  }
   return params;
+}
+
+function groupBySource(points) {
+  const groups = new Map();
+  for (const point of points) {
+    const key = JSON.stringify(point.source);
+    groups.set(key, [...(groups.get(key) ?? []), point]);
+  }
+  return [...groups.values()];
+}
+
+function legendElement(doc, axis, text) {
+  const legend = element(doc, 'p', null, 'legend-historical');
+  legend.setAttribute('data-axis', axis);
+  legend.textContent = text;
+  return legend;
+}
+
+function pointLegend(doc, t, chapter, lang, depth, point) {
+  const text = t(`${chapter.id}.historical`, { depth, params: legendParams(lang, point) });
+  return legendElement(doc, point.axis, text);
+}
+
+function sourceLegend(doc, t, chapter, lang, depth, group) {
+  const [first] = group;
+  const lines = formatList(
+    lang,
+    group.map((point) => t(`${chapter.id}.historicalLine`, { depth, params: lineParams(lang, point) })),
+  );
+  const text = t(`${chapter.id}.historicalAll`, {
+    depth,
+    params: { ...sourceParams(first.source), lines },
+  });
+  return legendElement(doc, first.axis, text);
 }
 
 export function historicalLegends({ doc, t, chapter, points, depth }) {
   const lang = doc.documentElement.lang;
-  return points.map((point) => {
-    const legend = element(doc, 'p', null, 'legend-historical');
-    legend.setAttribute('data-axis', point.axis);
-    legend.textContent = t(`${chapter.id}.historical`, {
-      depth,
-      params: legendParams(lang, point),
-    });
-    return legend;
-  });
+  return groupBySource(points).map((group) =>
+    group.length === 1
+      ? pointLegend(doc, t, chapter, lang, depth, group[0])
+      : sourceLegend(doc, t, chapter, lang, depth, group),
+  );
 }

@@ -12,6 +12,6 @@
 .schematic-legend { margin: 0; padding-left: 2.2em; font-family: var(--font-mono); font-size: var(--fs-s); color: var(--text); overflow-wrap: anywhere; }
 #chapter .schematic-scale { margin: 0; font-family: var(--font-mono); font-size: var(--fs-s); color: var(--text-2); }
 #chapter .schematic-source { margin: 0; font-family: var(--font-mono); font-size: var(--fs-s); color: var(--text-2); }
-.bench-switch { display: flex; gap: 8px; }
-.bench-switch-btn { flex: 1 1 0; min-width: 0; min-height: 44px; font-family: var(--font-mono); color: var(--text); background: var(--surface); border: 2px dashed var(--line); overflow-wrap: anywhere; }
+.bench-switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.bench-switch-btn { flex: 1 1 0; min-width: min-content; min-height: 44px; font-family: var(--font-mono); color: var(--text); background: var(--surface); border: 2px dashed var(--line); }
 .bench-switch-btn[aria-pressed='true'] { color: var(--on-accent); background: var(--accent); border: 2px solid var(--accent); }

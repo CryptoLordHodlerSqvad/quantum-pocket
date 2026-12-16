@@ -120,8 +120,8 @@ describe('point-axis historical mark', () => {
     assert.equal(c10.getAttribute('data-axis'), 'y');
     assert.ok(c01.textContent.includes('"celsius":"1,250"'));
     assert.ok(c01.textContent.includes('"value":"1.246"'));
-    assert.ok(c04.textContent.includes('"upper":"3"'));
-    assert.ok(c04.textContent.includes('"value":"656.39"'));
+    assert.ok(c04.textContent.startsWith('ch04.historicalAll'));
+    assert.ok(c04.textContent.includes('656.39'));
   });
 
   test('theme draws the y-axis legend sample pointing left', async () => {
