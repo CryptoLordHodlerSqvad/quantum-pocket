@@ -1,0 +1,2 @@
+#chapter .chapter-verdict-of { font-size: var(--fs-s); color: var(--text-2); margin: 16px 0 0; text-transform: none; transform: none; }
+#chapter #chapter-outcome { margin-top: 16px; padding-left: 12px; border-left: 3px dashed var(--text-2); }

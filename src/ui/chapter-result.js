@@ -7,7 +7,7 @@ import { formatTimes, GUESS_DECIMALS } from './predict-axis.js';
 import { drawCurves } from './details/curve-draw.js';
 import { sameCurve, natureHeight } from './nature-rules.js';
 import { outcomeLine } from './outcome-line.js';
-import { stamp as stampOf } from './stamp.js';
+import { stamp as stampOf, verdictLabel } from './stamp.js';
 import { drawHistorical, historicalLegends, historicalPoints } from './historical.js';
 
 const MARK_HALF_SPAN = 90;
@@ -109,7 +109,7 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
     const wonder = element(doc, 'p');
     wonder.textContent = t(`${chapter.id}.wonder`);
     const more = moreButton({ doc, t, paragraph: wonder, key: `${chapter.id}.wonder`, depth: depth() });
-    view.append(stamp, ...(line ? [line] : []), wonder, more);
+    view.append(verdictLabel(doc, t, chosen), stamp, ...(line ? [line] : []), wonder, more);
     return view;
   }
   const stamp = stampOf(doc, t, false);
@@ -126,7 +126,7 @@ export function verdictView({ doc, t, chapter, chart, chosen, ghost, verdict, de
   hint.textContent = t(`${chapter.id}.hint.${chosen.id}`, {
     params: { sigmas: formatTimes(doc.documentElement.lang, verdict.sigmas, 0) },
   });
-  view.append(stamp, ...(line ? [line] : []), gap, hint);
+  view.append(verdictLabel(doc, t, chosen), stamp, ...(line ? [line] : []), gap, hint);
   return view;
 }
 
