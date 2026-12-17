@@ -29,7 +29,7 @@ async function storedProgress(page) {
 
 async function leaveGameWithEmptyStorage(page) {
   await page.goto('./package.json');
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('quantum-pocket.onboarding', 'done'); });
   await page.goto('./?seed=7');
   await waitForGame(page);
 }

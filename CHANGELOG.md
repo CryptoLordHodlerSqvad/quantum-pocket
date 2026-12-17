@@ -8,6 +8,12 @@ major when an old save no longer loads.
 
 ## [Unreleased]
 
+### Added
+
+- A first visit opens a short introduction (who you are, how a step works, how long a chapter takes) and a
+  guide that shows the controls of the first experiment one at a time; both can be skipped and reopened from
+  "How to play" on the home (#509).
+
 ### Changed
 
 - Chapter 11 replays its history in seven steps: Taylor's feeble light, the two detectors of 1956 on lamp light, the cascades of the 1970s, Orsay's window where the two sides almost never click together, single photons in the interferometer, the 1999 wave-plate bench, and the duality of visibility and path (#540).

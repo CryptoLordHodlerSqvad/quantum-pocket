@@ -304,5 +304,72 @@
   "circuit.opModexp": "per {param} alla x, mod {modulus}, qubit da {from} a {to}",
   "circuit.boardCaption": "Ogni riga è un passo. Il tempo scorre verso il basso.",
   "step.seriesHolds": "{person}: qui regge.",
-  "step.seriesFails": "{person}: qui non regge."
+  "step.seriesFails": "{person}: qui non regge.",
+  "action.howToPlay": "Come si gioca",
+  "action.skip": "Salta",
+  "action.gotIt": "Capito",
+  "action.skipGuide": "Salta la guida",
+  "intro.label": "Introduzione",
+  "intro.who.title": "Sei l'assistente",
+  "intro.who": {
+    "explorer": "Lavori nei laboratori dove è nata la fisica dei quanti, accanto alle persone che la scoprirono. Sai solo quello che sapevano loro, il giorno in cui ti affidano un compito.",
+    "enthusiast": "Lavori nei laboratori dove è nata la fisica dei quanti, accanto alle persone che la scoprirono. Sai solo quello che sapevano loro, il giorno in cui ti affidano un compito.",
+    "researcher": "Lavori nei laboratori dove è nata la fisica dei quanti, accanto alle persone che la scoprirono. Sai solo quello che sapevano loro, il giorno in cui ti affidano un compito."
+  },
+  "intro.loop.title": "Come si gioca",
+  "intro.loop": {
+    "explorer": "Ogni capitolo è una serie di esperimenti storici. In ognuno leggi il compito, a volte monti gli strumenti, scommetti se le misure seguiranno la legge alla prova, poi guardi i punti. Il taccuino raccoglie le pagine che sblocchi.",
+    "enthusiast": "Ogni capitolo è una serie di esperimenti storici. In ognuno leggi il compito, a volte monti gli strumenti, scommetti se le misure seguiranno la legge alla prova, poi guardi i punti. Il taccuino raccoglie le pagine che sblocchi.",
+    "researcher": "Ogni capitolo è una serie di esperimenti storici. In ognuno leggi il compito, a volte monti gli strumenti, scommetti se le misure seguiranno la legge alla prova, poi guardi i punti. Il taccuino raccoglie le pagine che sblocchi."
+  },
+  "intro.time.title": "Quanto dura",
+  "intro.time": {
+    "explorer": "Un capitolo si gioca in una decina di minuti. Puoi fermarti quando vuoi: il gioco ricorda dove sei arrivato. Nel primo esperimento una guida ti mostra i comandi uno alla volta.",
+    "enthusiast": "Un capitolo si gioca in una decina di minuti. Puoi fermarti quando vuoi: il gioco ricorda dove sei arrivato. Nel primo esperimento una guida ti mostra i comandi uno alla volta.",
+    "researcher": "Un capitolo si gioca in una decina di minuti. Puoi fermarti quando vuoi: il gioco ricorda dove sei arrivato. Nel primo esperimento una guida ti mostra i comandi uno alla volta."
+  },
+  "guide.label": "Guida",
+  "guide.start": "Questo pulsante apre il primo capitolo. Toccalo per cominciare.",
+  "guide.depth": {
+    "explorer": "Scegli quanto andare a fondo: Esploratore usa parole semplici, gli altri livelli aggiungono formule e dettagli. Puoi cambiare in ogni momento dal pulsante in alto a destra.",
+    "enthusiast": "Scegli quanto andare a fondo: Esploratore usa parole semplici, gli altri livelli aggiungono formule e dettagli. Puoi cambiare in ogni momento dal pulsante in alto a destra.",
+    "researcher": "Scegli quanto andare a fondo: Esploratore usa parole semplici, gli altri livelli aggiungono formule e dettagli. Puoi cambiare in ogni momento dal pulsante in alto a destra."
+  },
+  "guide.header": {
+    "explorer": "{notebook} raccoglie le pagine di storia che sblocchi giocando. {back} torna alla schermata precedente.",
+    "enthusiast": "{notebook} raccoglie le pagine di storia che sblocchi giocando. {back} torna alla schermata precedente.",
+    "researcher": "{notebook} raccoglie le pagine di storia che sblocchi giocando. {back} torna alla schermata precedente."
+  },
+  "guide.play": "Quando sei pronto, tocca qui: entri nel primo esperimento.",
+  "guide.task": {
+    "explorer": "Sei l'assistente di Paschen. Qui leggi il compito che ti dà, con il luogo e l'anno. Sai solo quello che si sapeva allora.",
+    "enthusiast": "Sei l'assistente di Paschen. Qui leggi il compito che ti dà, con il luogo e l'anno. Sai solo quello che si sapeva allora.",
+    "researcher": "Sei l'assistente di Paschen. Qui leggi il compito che ti dà, con il luogo e l'anno. Sai solo quello che si sapeva allora."
+  },
+  "guide.terms": "Le parole sottolineate si toccano: si apre una breve spiegazione.",
+  "guide.told": {
+    "explorer": "Questa etichetta vuol dire che la scena è ricostruita: nessun documento riporta queste parole.",
+    "enthusiast": "Questa etichetta vuol dire che la scena è ricostruita: nessun documento riporta queste parole.",
+    "researcher": "Questa etichetta vuol dire che la scena è ricostruita: nessun documento riporta queste parole."
+  },
+  "guide.chart": {
+    "explorer": "Nel grafico, più a destra il forno è più caldo, più in alto esce più luce. La linea è quanta luce prevede la legge di Wien a ogni temperatura.",
+    "enthusiast": "Nel grafico, più a destra il forno è più caldo, più in alto esce più luce. La linea è quanta luce prevede la legge di Wien a ogni temperatura.",
+    "researcher": "Nel grafico, più a destra il forno è più caldo, più in alto esce più luce. La linea è quanta luce prevede la legge di Wien a ogni temperatura."
+  },
+  "guide.bet": {
+    "explorer": "Ora scommetti: i punti misurati seguiranno la linea? Ogni risposta va bene, anche «{unknown}»: subito dopo vedrai le misure.",
+    "enthusiast": "Ora scommetti: i punti misurati seguiranno la linea? Ogni risposta va bene, anche «{unknown}»: subito dopo vedrai le misure.",
+    "researcher": "Ora scommetti: i punti misurati seguiranno la linea? Ogni risposta va bene, anche «{unknown}»: subito dopo vedrai le misure."
+  },
+  "guide.result": {
+    "explorer": "I punti sono le misure. Il timbro dice se la legge regge su questi punti; la frase sotto dice cosa ne concluse chi ti ha dato il compito.",
+    "enthusiast": "I punti sono le misure. Il timbro dice se la legge regge su questi punti; la frase sotto dice cosa ne concluse chi ti ha dato il compito.",
+    "researcher": "I punti sono le misure. Il timbro dice se la legge regge su questi punti; la frase sotto dice cosa ne concluse chi ti ha dato il compito."
+  },
+  "guide.next": {
+    "explorer": "«{next}» porta all'esperimento successivo. Da qui prosegui da solo: la guida si riapre da «{howToPlay}» nella schermata iniziale.",
+    "enthusiast": "«{next}» porta all'esperimento successivo. Da qui prosegui da solo: la guida si riapre da «{howToPlay}» nella schermata iniziale.",
+    "researcher": "«{next}» porta all'esperimento successivo. Da qui prosegui da solo: la guida si riapre da «{howToPlay}» nella schermata iniziale."
+  }
 }

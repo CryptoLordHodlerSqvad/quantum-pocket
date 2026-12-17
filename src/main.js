@@ -1,6 +1,7 @@
 import { REVISION } from 'three';
 import { createShell } from './ui/shell.js';
 import { createHome } from './ui/home.js';
+import { createOnboarding } from './ui/onboarding.js';
 import { createNavigator } from './ui/navigation.js';
 import { useManualTime } from './ui/chapter-clock.js';
 import { trackButtonHeight } from './ui/button-reserve.js';
@@ -46,12 +47,13 @@ let progress = loadProgress(storage);
 async function start() {
   const lang = settings.lang ?? pickLanguage(navigator.languages);
   applyLang(document, lang);
-  const [ui, names, registry, light, { rows: colours }] = await Promise.all([
+  const [ui, names, registry, light, { rows: colours }, guide] = await Promise.all([
     loadDictionaries(),
     loadOrbitalNames(),
     loadRegistry(),
     loadJson(new URL('../data/physics/light.json', import.meta.url)),
     loadJson(new URL('../data/physics/blackbody-colors.json', import.meta.url)),
+    loadJson(new URL('../data/guide.json', import.meta.url)),
   ]);
   const playable = registry.filter((entry) => !entry.coming);
   const active = playable.find((entry) => entry.id === (history.state?.chapter ?? progress.chapter)) ?? playable[0];
@@ -91,18 +93,7 @@ async function start() {
     }),
   };
   trackButtonHeight(document.getElementById('chapter-action'), document.getElementById('chapter'), ResizeObserver);
-  if (gl) {
-    screens.lab = createLabScreen({
-      doc: document,
-      t,
-      names,
-      scene: gl.scene,
-      camera: gl.camera,
-      requestRender: gl.requestRender,
-      canvas: shell.canvas,
-      seed,
-    });
-  }
+  if (gl) screens.lab = createLabScreen({ doc: document, t, names, scene: gl.scene, camera: gl.camera, requestRender: gl.requestRender, canvas: shell.canvas, seed });
   const savedChapter = () => snapshotOf(progress, CHAPTER);
   const home = createHome({
     doc: document,
@@ -121,8 +112,10 @@ async function start() {
     openEnd: () => openScreen('end'),
     openQubit: () => openScreen('qubit'),
     openLab: () => openScreen('lab'),
+    onHowToPlay: () => onboarding.replay(),
   });
   let current = null, reopening = false, held = false, reopenTarget, ending = false;
+  const onboarding = createOnboarding({ doc: document, t, storage, guide, reducedMotion: () => motion.reduced(), place: () => ({ screen: current ?? 'home', chapter: CHAPTER, ...(current === 'chapter' ? screens.chapter.state() : {}) }) });
   function save() {
     if (current !== 'chapter' || held) return;
     const snapshot = screens.chapter.snapshot();
@@ -183,6 +176,7 @@ async function start() {
   installGameHook({ win: window, revision: REVISION, shell, screens, current: () => current, gl, useManualTime });
 
   showShell();
+  onboarding.start();
   if (resume) openScreen('chapter', savedChapter());
   watchThemeColor(document, window);
 }

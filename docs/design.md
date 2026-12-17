@@ -19,6 +19,25 @@ First play of a chapter: 8-12 minutes, in **three stages** of 2-4 minutes. A sta
 stage ends at a natural resume point: the screen says where you are ("Stage 2 of 3: the bench") and the main
 button offers the next stage.
 
+### Onboarding (#509)
+
+A first-time player is told who they are and what each control does before they need it.
+
+- **Intro.** On the first visit a dialog over the home: three short pages (you are the assistant of the people of
+  the time and know only what they knew; the loop of a step; a chapter takes about ten minutes and the game
+  remembers where you are). "Skip" on every page. "How to play" on the home opens it again and restarts the guide.
+- **Guide.** Chapter 1, from the home button to the end of step 1 (`paschen`): one bubble at a time, one sentence
+  about one control, that control outlined. Entries are data (`data/guide.json`), each keyed on screen, stage, step
+  id, phase and a control selector by id or data attribute, never on a position. An entry whose control is not on
+  screen is passed over. An entry ends when its control is tapped (`until: tap`) or with "Got it" (`until: ack`);
+  the controls of later entries on the same screen stay hidden until then. Placeholders in a guide text name label
+  keys (`params`), so a quoted label is never copied. The guide ends by itself at the step 1 "Next", and "Skip the
+  guide" ends it at once.
+- **Rules.** Mechanics only: no text of the intro or the guide says which law holds or how the points will fall.
+- **State.** `quantum-pocket.onboarding` in localStorage: absent (new player: intro, then guide), `guide` (intro
+  seen, guide running), `done`. A returning player sees neither again unless they tap "How to play". The e2e
+  config starts every context with `done`; the onboarding spec starts with empty storage.
+
 ### Historical steps (#507, replaces Screens 2, 4 and 5 for a chapter whose data has `steps`)
 
 The owner, 16/12/2026: "If we have to retrace the history, let us really do it: if earlier there were experiments
