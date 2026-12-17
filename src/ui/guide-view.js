@@ -47,11 +47,21 @@ export function createGuideView({ doc, t, guide, place, reducedMotion, onFinish 
     return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
   }
 
+  function union(rects) {
+    return {
+      left: Math.min(...rects.map((rect) => rect.left)),
+      right: Math.max(...rects.map((rect) => rect.right)),
+      top: Math.min(...rects.map((rect) => rect.top)),
+      bottom: Math.max(...rects.map((rect) => rect.bottom)),
+    };
+  }
+
   function dock() {
     delete aside.dataset.dock;
     if (entry === null) return;
-    const bubble = aside.getBoundingClientRect();
-    const hit = shown(entry.control).some((node) => overlaps(node.getBoundingClientRect(), bubble));
+    const targets = shown(entry.control).map((node) => node.getBoundingClientRect());
+    if (targets.length === 0) return;
+    const hit = overlaps(union(targets), aside.getBoundingClientRect());
     if (hit) aside.dataset.dock = 'top';
   }
 
@@ -62,7 +72,7 @@ export function createGuideView({ doc, t, guide, place, reducedMotion, onFinish 
     ok.hidden = current.until !== 'ack';
     aside.hidden = false;
     if (changed) {
-      shown(current.control)[0]?.scrollIntoView({ block: 'center', behavior: 'auto' });
+      shown(current.control)[0]?.scrollIntoView({ block: 'start', behavior: 'auto' });
     }
     requestAnimationFrame(dock);
   }
