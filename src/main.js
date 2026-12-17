@@ -115,7 +115,7 @@ async function start() {
     onHowToPlay: () => onboarding.replay(),
   });
   let current = null, reopening = false, held = false, reopenTarget, ending = false;
-  const onboarding = createOnboarding({ doc: document, t, storage, guide, place: () => ({ screen: current ?? 'home', chapter: CHAPTER, ...(current === 'chapter' ? screens.chapter.state() : {}) }) });
+  const onboarding = createOnboarding({ doc: document, t, storage, guide, reducedMotion: () => motion.reduced(), place: () => ({ screen: current ?? 'home', chapter: CHAPTER, ...(current === 'chapter' ? screens.chapter.state() : {}) }) });
   function save() {
     if (current !== 'chapter' || held) return;
     const snapshot = screens.chapter.snapshot();
