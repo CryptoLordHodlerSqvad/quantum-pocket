@@ -19,9 +19,11 @@ test('main action explores a finished chapter', () => {
   assert.equal(mainActionKey({ stage: 'history' }), 'action.explore');
 });
 
-test('home renders the labs row with the lab and qubit entries', () => {
+test('home renders the instrument rows through the timeline', () => {
   const home = read('../../src/ui/home.js');
-  for (const id of ['lab-entry', 'qubit-entry', 'home-labs']) assert.ok(home.includes(id), id);
+  const timeline = read('../../src/ui/timeline.js');
+  assert.ok(!home.includes('home-labs') && !home.includes('createLabs'));
+  for (const part of ['timeline-met', '-entry']) assert.ok(timeline.includes(part), part);
   assert.ok(!home.includes('hideMainAction'));
 });
 
@@ -35,8 +37,7 @@ test('shell menu is no longer a fixed overlay', () => {
   assert.ok(!rule.includes('position: fixed'));
 });
 
-test('home css stacks the menu and pushes the labs row to the bottom', () => {
+test('home css stacks the menu', () => {
   const home = read('../../css/home.css');
-  assert.ok(home.includes('#home-labs') && home.includes('margin-top: auto'));
   assert.ok(home.includes('#shell-menu') && home.includes('flex-direction: column'));
 });

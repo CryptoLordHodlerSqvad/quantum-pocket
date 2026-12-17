@@ -66,7 +66,7 @@ test('the home paper reaches the edges and the controls use the shared tokens', 
   assert.ok(shell.includes('min-height: 100svh'));
   assert.ok(shell.includes('var(--bottom-chrome)'));
   assert.ok(ruleOf(home, '#lang-toggle').includes('var(--radius)'));
-  assert.ok(ruleOf(home, '.home-labs-row button').includes('var(--radius)'));
+  assert.ok(ruleOf(timeline, '.timeline-met button').includes('var(--radius)'));
 });
 
 test('no hex colour in the home, timeline and details styles', () => {

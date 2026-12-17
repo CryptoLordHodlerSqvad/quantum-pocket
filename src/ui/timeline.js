@@ -1,5 +1,6 @@
 import { element, button } from './chapter-views.js';
 import { chapterStatus, snapshotOf, stepOf } from '../state/progress.js';
+import { metInstrument } from '../chapters/instruments.js';
 import { STEP_TOTAL } from './chapter-header.js';
 
 function textNode(doc, tag, className, text) {
@@ -58,6 +59,20 @@ function buildCard(doc, t, entry, id, onOpen) {
   return { chapterId: entry.id, card, question, status, segments };
 }
 
+function buildMetRow(doc, t, entry, instruments) {
+  const name = entry.chapter.meets;
+  const handler = instruments[name];
+  if (!handler) return null;
+  const row = element(doc, 'div', null, 'timeline-met');
+  row.hidden = true;
+  const label = element(doc, 'span', null, 'timeline-met-label');
+  label.textContent = t('timeline.met');
+  const action = button(doc, t(`action.${name}`), handler);
+  action.id = `${name}-entry`;
+  row.append(label, action);
+  return { chapter: entry.chapter, chapterId: entry.id, row };
+}
+
 function paint(view, state) {
   view.card.dataset.status = state.status;
   view.status.textContent = state.text;
@@ -69,7 +84,7 @@ function paint(view, state) {
   });
 }
 
-export function createTimeline({ doc, t, chapters, onOpen }) {
+export function createTimeline({ doc, t, chapters, onOpen, instruments = {} }) {
   const root = element(doc, 'div', 'timeline', 'timeline');
   const playable = chapters.filter((entry) => !entry.coming);
   const firstPlayableId = playable[0]?.id;
@@ -77,12 +92,18 @@ export function createTimeline({ doc, t, chapters, onOpen }) {
     buildCard(doc, t, entry, i === 0 ? 'chapter-entry' : `chapter-entry-${entry.id}`, onOpen),
   );
   const viewOf = new Map(views.map((view) => [view.chapterId, view]));
+  const metRows = playable.map((entry) => buildMetRow(doc, t, entry, instruments)).filter(Boolean);
+  const metOf = new Map(metRows.map((met) => [met.chapterId, met]));
   root.append(
-    ...chapters.flatMap((entry) =>
-      entry.coming
-        ? [textNode(doc, 'p', 'timeline-next', t('chapter.comingSoon'))]
-        : [textNode(doc, 'p', 'timeline-year', String(entry.chapter.year)), viewOf.get(entry.id).card],
-    ),
+    ...chapters.flatMap((entry) => {
+      if (entry.coming) return [textNode(doc, 'p', 'timeline-next', t('chapter.comingSoon'))];
+      const met = metOf.get(entry.id);
+      return [
+        textNode(doc, 'p', 'timeline-year', String(entry.chapter.year)),
+        viewOf.get(entry.id).card,
+        ...(met ? [met.row] : []),
+      ];
+    }),
   );
 
   const timeline = {
@@ -90,6 +111,9 @@ export function createTimeline({ doc, t, chapters, onOpen }) {
     update(snapshot, id = firstPlayableId, others = {}, guided = true) {
       const saved = { chapter: id, snapshot, others };
       views.forEach((view) => paint(view, stateOf(t, snapshotOf(saved, view.chapterId))));
+      metRows.forEach((met) => {
+        met.row.hidden = metInstrument(met.chapter, snapshotOf(saved, met.chapterId)) === null;
+      });
       if (views.length < 2) return;
       const picked = pickChapter(playable, snapshot, id, others).id;
       views.forEach((view, i) => {

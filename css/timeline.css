@@ -20,6 +20,11 @@ html:not(.lab-open) #app > #scene { display: none; }
 .timeline-step.done { background: var(--accent); }
 .timeline-step.current { background: color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: inset 0 0 0 1px var(--accent); }
 
+.timeline-met { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; }
+.timeline-met[hidden] { display: none; }
+.timeline-met-label { font-family: var(--font-mono); letter-spacing: 0.04em; font-size: 0.875rem; line-height: 1.43; font-weight: 600; color: var(--text-2); }
+.timeline-met button { min-width: 0; overflow-wrap: anywhere; min-height: 44px; border: 2px solid var(--accent); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); font-size: 1rem; font-weight: 600; padding: 0 16px; }
+
 .timeline-next { margin: 8px 0 0; padding: 8px 12px; border: 2px dotted var(--line); border-radius: var(--radius); background: var(--bg); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.43; color: var(--text-2); }
 
 #timeline .timeline-card.recommended { border: 2px solid var(--accent); box-shadow: var(--shadow-button); animation: timeline-breathe 3s ease-in-out 1; }
