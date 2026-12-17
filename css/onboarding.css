@@ -87,6 +87,11 @@
   display: none;
 }
 
+#guide[data-dock='top'] {
+  top: calc(env(safe-area-inset-top) + 16px);
+  bottom: auto;
+}
+
 #guide-text {
   margin: 0 0 16px;
   font-size: 1rem;

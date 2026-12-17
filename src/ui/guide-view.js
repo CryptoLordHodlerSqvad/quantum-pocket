@@ -43,6 +43,18 @@ export function createGuideView({ doc, t, guide, place, reducedMotion, onFinish 
     return t(`guide.${current.id}`, { params });
   }
 
+  function overlaps(a, b) {
+    return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  }
+
+  function dock() {
+    delete aside.dataset.dock;
+    if (entry === null) return;
+    const bubble = aside.getBoundingClientRect();
+    const hit = shown(entry.control).some((node) => overlaps(node.getBoundingClientRect(), bubble));
+    if (hit) aside.dataset.dock = 'top';
+  }
+
   function reveal(current, changed) {
     markAll(current.control, TARGET);
     for (const selector of laterControls(guide, place(), current)) markAll(selector, LATER);
@@ -50,8 +62,9 @@ export function createGuideView({ doc, t, guide, place, reducedMotion, onFinish 
     ok.hidden = current.until !== 'ack';
     aside.hidden = false;
     if (changed) {
-      shown(current.control)[0]?.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
+      shown(current.control)[0]?.scrollIntoView({ block: 'center', behavior: 'auto' });
     }
+    requestAnimationFrame(dock);
   }
 
   function sync() {
@@ -91,6 +104,8 @@ export function createGuideView({ doc, t, guide, place, reducedMotion, onFinish 
   new MutationObserver((records) => {
     if (records.some((record) => !aside.contains(record.target))) schedule();
   }).observe(doc.body, { childList: true, subtree: true });
+
+  doc.defaultView.addEventListener('resize', () => schedule());
 
   doc.addEventListener('click', (event) => {
     if (!running || entry?.until !== 'tap' || !event.target.closest(entry.control)) return;
