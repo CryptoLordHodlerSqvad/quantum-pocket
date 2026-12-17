@@ -175,8 +175,6 @@
   "ch01.step.bet.wrong": "You expected the opposite.",
   "ch01.step.bet.watched": "You chose to just watch.",
   "ch01.step.series": "{person}, {wavelength} micrometres",
-  "ch01.step.seriesHolds": "{person}: here the law holds.",
-  "ch01.step.seriesFails": "{person}: here the law does not hold.",
   "ch01.step.curve.wien": "Wien's law",
   "ch01.step.curve.rayleighJeans": "Rayleigh: proportional to temperature",
   "ch01.step.curve.planck": "Planck's formula",

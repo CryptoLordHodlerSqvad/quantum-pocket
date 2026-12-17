@@ -175,8 +175,6 @@
   "ch01.step.bet.wrong": "Avevi previsto il contrario.",
   "ch01.step.bet.watched": "Hai scelto di guardare e basta.",
   "ch01.step.series": "{person}, {wavelength} micrometri",
-  "ch01.step.seriesHolds": "{person}: qui la legge regge.",
-  "ch01.step.seriesFails": "{person}: qui la legge non regge.",
   "ch01.step.curve.wien": "Legge di Wien",
   "ch01.step.curve.rayleighJeans": "Rayleigh: proporzionale alla temperatura",
   "ch01.step.curve.planck": "Formula di Planck",

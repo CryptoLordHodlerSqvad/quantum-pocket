@@ -302,5 +302,7 @@
   "circuit.opPhase": "fase controllata {phi} rad, controllo qubit {control}, bersaglio qubit {target}",
   "circuit.opMark": "cambio di segno dell'ingresso {param} sui qubit da {from} a {to}",
   "circuit.opModexp": "per {param} alla x, mod {modulus}, qubit da {from} a {to}",
-  "circuit.boardCaption": "Ogni riga è un passo. Il tempo scorre verso il basso."
+  "circuit.boardCaption": "Ogni riga è un passo. Il tempo scorre verso il basso.",
+  "step.seriesHolds": "{person}: qui regge.",
+  "step.seriesFails": "{person}: qui non regge."
 }
