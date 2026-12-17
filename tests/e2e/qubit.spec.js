@@ -8,11 +8,15 @@ import {
 } from './helpers/page-checks.js';
 import { binomialSigma, expectWithinSigma } from '../helpers/stats.js';
 import { screen } from './helpers/game.js';
+import { seedMet } from './helpers/met.js';
+
+test.beforeEach(({ page }) => seedMet(page));
 
 const HUNDRED = /Measure a hundred|Misura cento/;
 const RESET = /Reset|Azzera/;
 
 async function openQubit(page) {
+  await page.locator('#qubit-entry').scrollIntoViewIfNeeded();
   await page.tap('#qubit-entry');
   await expect.poll(async () => (await screen(page)).screen).toBe('qubit');
 }
@@ -75,6 +79,7 @@ test('the same seed gives the same counts', async ({ browser }) => {
     const context = await browser.newContext();
     const page = await context.newPage();
     const errors = trackConsoleErrors(page);
+    await seedMet(page);
     await page.goto('./?seed=7');
     await openQubit(page);
     await page.locator('#qubit button[data-gate="H"]').tap();

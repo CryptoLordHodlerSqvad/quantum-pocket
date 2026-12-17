@@ -5,6 +5,7 @@ import {
   trackConsoleErrors,
 } from './helpers/page-checks.js';
 import { screen, expectStage } from './helpers/game.js';
+import { seedMet } from './helpers/met.js';
 
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
 
@@ -33,19 +34,20 @@ test('timeline: the home shows the chapter card with year, question and a new st
   await expect(page.locator('#chapter-entry .timeline-question')).not.toBeEmpty();
   await expect(page.locator('.timeline-next')).toHaveCount(comingCount());
 
+  await expect(page.locator('#qubit-entry')).toBeHidden();
   const card = await boxOf(page, '#chapter-entry');
-  const qubit = await boxOf(page, '#qubit-entry');
-  expect(card.bottom).toBeLessThanOrEqual(qubit.top);
   expect(card.height).toBeGreaterThanOrEqual(44);
   expectNoConsoleErrors(errors);
 });
 
 test('timeline: the canvas is hidden on the home and visible in the lab', async ({ page }) => {
   const errors = trackConsoleErrors(page);
+  await seedMet(page);
   await page.goto('./?seed=7');
   expect(await sceneVisibility(page)).toBe('none');
 
   test.skip((await page.locator('#lab-entry').count()) === 0, 'no orbital lab entry on this build');
+  await page.locator('#lab-entry').scrollIntoViewIfNeeded();
   await page.tap('#lab-entry');
   await expect.poll(() => sceneVisibility(page)).not.toBe('none');
   expectNoConsoleErrors(errors);
