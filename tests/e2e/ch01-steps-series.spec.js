@@ -54,8 +54,6 @@ async function playRubensKurlbaum(page) {
   await expectStage(page, 'verdict');
   await page.tap('#chapter-action');
   await expectStage(page, 'hypotheses');
-  await page.tap('[data-bet="no"]');
-  await page.tap('#step-next');
 }
 
 test.setTimeout(120000);
@@ -65,7 +63,7 @@ test('each overlay stamp gets a verdict sentence naming its series', async ({ pa
   await startSteps(page);
   const lang = (await page.evaluate(() => document.documentElement.lang)).slice(0, 2);
   const texts = readTexts(lang);
-  const verdict = (key, id) => texts[`ch01.step.${key}`].replace('{person}', personOf(chapter, id));
+  const verdict = (key, id) => texts[`step.${key}`].replace('{person}', personOf(chapter, id));
 
   await expect.poll(() => stepId(page)).toBe('paschen');
   await playPaschen(page);

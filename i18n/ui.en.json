@@ -303,6 +303,8 @@
   "circuit.opMark": "sign flip of input {param} on qubits {from} to {to}",
   "circuit.opModexp": "times {param} to the x, mod {modulus}, qubits {from} to {to}",
   "circuit.boardCaption": "Each row is one step. Time runs downwards.",
+  "step.seriesHolds": "{person}: here it holds.",
+  "step.seriesFails": "{person}: here it does not hold.",
   "action.howToPlay": "How to play",
   "action.skip": "Skip",
   "action.gotIt": "Got it",

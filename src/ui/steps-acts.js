@@ -126,7 +126,7 @@ function seriesNodes(act, run) {
   if (s.phase === 'result') {
     drawLaw(chart, run);
     nodes.push(legendNode(act), stamp(doc, t, run.holds));
-    nodes.push(textElement(doc, 'p', null, t(`${chapter.id}.step.${run.holds ? 'seriesHolds' : 'seriesFails'}`, {
+    nodes.push(textElement(doc, 'p', null, t(`step.${run.holds ? 'seriesHolds' : 'seriesFails'}`, {
       params: { person: run.person },
     }), 'step-series-verdict'));
   }
