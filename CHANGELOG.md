@@ -16,6 +16,7 @@ major when an old save no longer loads.
 
 ### Changed
 
+- The orbital and qubit labs are no longer a section at the bottom of the home: each is an instrument met in the story. The qubit appears in a today note at the end of chapter 5 (Stern and Gerlach), the orbitals at the end of chapter 8, and the home lists each one next to its chapter once that chapter is finished (#534).
 - Chapter 11 replays its history in seven steps: Taylor's feeble light, the two detectors of 1956 on lamp light, the cascades of the 1970s, Orsay's window where the two sides almost never click together, single photons in the interferometer, the 1999 wave-plate bench, and the duality of visibility and path (#540).
 - Chapter 10 replays the Bell tests in eight steps: Einstein, Podolsky and Rosen, Wu and Shaknov's annihilation photons, Bell's limit, Freedman and Clauser's 1972 run played with their real polarizers, Holt and Pipkin's contrary result and the 1976 repeats shown as data from the papers, the Orsay bench and the switches of December 1982. The verdict no longer says Bell's hypothesis fails (#541, #512).
 - Chapter 9 replays its history in five steps: Dirac's holes read as protons, a 1931 track where a negative particle going down and a positive going up fit the same curve, the lead plate that slows an electron, the photograph of 2 August 1932, and the fifteen tracks of 1933 (#537).

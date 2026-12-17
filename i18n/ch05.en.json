@@ -256,6 +256,7 @@
     "researcher": "After the Göttingen meeting the round aperture is replaced by a slit; the exposure lasts eight hours along a knife-edge magnet. Classical precession gives a continuous band; Bohr's theory, which excludes the perpendicular orientation, two beams; with that orientation allowed, three, the central one undeflected. Mount the apparatus."
   },
   "ch05.step.february.go": "To the bench",
+  "ch05.step.today": "How we see it today",
   "ch05.step.reply.place": "Copenhagen, 1922",
   "ch05.step.reply.task": {
     "explorer": "Gerlach mails Bohr a postcard with two photographs of the glass: without the field and with it.",
@@ -266,5 +267,10 @@
     "explorer": "Bohr writes back with one question: are the atoms really only along the field or against it, never sideways? On the glass no atom went straight. Why only two, nobody can say yet.",
     "enthusiast": "Bohr answers with a question: are the atoms only parallel or opposed to the field, never across it? The middle of the plate is empty. Why there are only two directions, and how the atoms line up so fast, nobody in 1922 can explain.",
     "researcher": "Bohr replies asking whether the atoms are only parallel or opposed to the field, never perpendicular. No undeflected atom is on the plate. Why two projections, and how the atoms align without collisions, stays open in 1922."
+  },
+  "ch05.step.reply.today": {
+    "explorer": "Today the two traces have a name: *spin*. Along any field you choose, the silver atom gives one of two results, never a third. A system like this is called a qubit: its lab is now on the home screen.",
+    "enthusiast": "Today the two traces are read as the *spin* of the outer electron of silver: measured along any direction, it gives one of two values, never a third. A quantum system with exactly two outcomes is a qubit, the unit of quantum computers. Its lab is now on the home screen.",
+    "researcher": "Today the splitting is read as the *spin* of the unpaired outer electron of silver (Uhlenbeck and Goudsmit, 1925): along any axis, exactly two projections. A two-level quantum system is a qubit, the unit of quantum information; its lab is now on the home screen."
   }
 }

@@ -182,6 +182,7 @@
   "timeline.done": "Finished",
   "timeline.at": "Stage {n} of {total}: {name}",
   "timeline.again": "Again, stage {n} of {total}: {name}",
+  "timeline.met": "Instrument met",
   "intro.known": "Taken as known here: {idea}. It is shown in",
   "intro.knownOpen": "Open the chapter {title}",
   "home.order": "Play in order: the chapters follow the ideas, not the calendar.",

@@ -182,6 +182,7 @@
   "timeline.done": "Finito",
   "timeline.at": "Tappa {n} di {total}: {name}",
   "timeline.again": "Di nuovo, tappa {n} di {total}: {name}",
+  "timeline.met": "Strumento incontrato",
   "intro.known": "Qui si dà per noto: {idea}. Si vede in",
   "intro.knownOpen": "Apri il capitolo {title}",
   "home.order": "Gioca in ordine: i capitoli seguono le idee, non il calendario.",

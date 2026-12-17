@@ -76,6 +76,7 @@
       "note": "the detector of chapter 3; a silver atom at 543 m/s carries 0.165 eV against several MeV of an alpha particle (reviewer's computation, standard physics): no flash. The article collects the atoms on glass"
     }
   ],
+  "meets": "qubit",
   "hypotheses": [
     {
       "id": "classical",
@@ -676,6 +677,7 @@
       "person": "Niels Bohr",
       "year": 1922,
       "act": "scene",
+      "today": true,
       "source": "Friedrich & Herschbach, Physics Today 56(12), 53-59 (2003), fig. 4 and p. 56",
       "grade": "documented",
       "note": "postcard of 8 February 1922 with the two photographs; Bohr asks back whether the atoms are only parallel or opposed to the field, never perpendicular (FH03, as in anecdote postcard). The date of Bohr's reply is not read: the place is Copenhagen, the year 1922. Spin stays in the history epilogue (today)"
