@@ -2,11 +2,12 @@ export const ONBOARDING_KEY = 'quantum-pocket.onboarding';
 export const ONBOARDING = Object.freeze(['guide', 'done']);
 
 export function loadOnboarding(storage) {
+  if (storage == null) return 'done';
   try {
     const value = storage.getItem(ONBOARDING_KEY);
     return ONBOARDING.includes(value) ? value : null;
   } catch {
-    return null;
+    return 'done';
   }
 }
 

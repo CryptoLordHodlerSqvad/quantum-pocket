@@ -41,10 +41,15 @@ test('saving a value outside the onboarding states throws a RangeError', () => {
   assert.throws(() => saveOnboarding(fakeStorage(), 'x'), RangeError);
 });
 
-test('a storage that throws on read loads as null', () => {
-  assert.equal(loadOnboarding(throwing), null);
+test('a storage that throws on read loads as done', () => {
+  assert.equal(loadOnboarding(throwing), 'done');
 });
 
 test('a storage that throws on write does not throw', () => {
   assert.doesNotThrow(() => saveOnboarding(throwing, 'done'));
+});
+
+test('a missing storage (null or undefined) loads as done', () => {
+  assert.equal(loadOnboarding(null), 'done');
+  assert.equal(loadOnboarding(undefined), 'done');
 });
