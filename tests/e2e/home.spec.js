@@ -50,13 +50,13 @@ test('home: first start shows the start action above the labs and opens the read
   const dictionary = await mainActionText(page);
   await expect(page.locator('#main-action')).toHaveText(chapterAction(dictionary, 'action.start', 1900));
 
-  await page.locator('#home-labs').scrollIntoViewIfNeeded();
+  await expect(page.locator('#home-labs')).toHaveCount(0);
+  await expect(page.locator('#lab-entry')).toBeHidden();
+  await expect(page.locator('#qubit-entry')).toBeHidden();
   await page.evaluate(() => document.scrollingElement.scrollTo(0, document.scrollingElement.scrollHeight));
-  const labs = await boxOf(page, '#home-labs');
   const action = await boxOf(page, '#main-action');
   const card = await boxOf(page, '#chapter-entry');
-  expect(labs.bottom).toBeLessThanOrEqual(action.top - 8);
-  expect(card.bottom).toBeLessThanOrEqual(labs.top);
+  expect(card.bottom).toBeLessThanOrEqual(action.top - 8);
 
   await expectNoAxeViolations(page);
   await expectTargetsAtLeast(page);

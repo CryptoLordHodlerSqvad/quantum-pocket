@@ -2,6 +2,7 @@ import { SLOTS } from '../game/bench.js';
 import { checkCharacters } from './characters.js';
 import { checkCard } from './schema-card.js';
 import { checkSteps, checkStepRef } from './schema-steps.js';
+import { INSTRUMENTS } from './instruments.js';
 import {
   GRADES,
   at,
@@ -167,6 +168,7 @@ export function validateChapter(chapter, dictionaries) {
     ...checkItem('intro', node.intro),
     ...checkItem('problem', node.problem),
     ...checkList('instruments', node.instruments, checkInstrument, 1),
+    ...(node.meets === undefined ? [] : check('meets', node.meets, (value) => INSTRUMENTS.includes(value))),
     ...(node.formulas === undefined ? [] : checkList('formulas', node.formulas, checkFormula, 1)),
     ...checkList('hypotheses', node.hypotheses, checkHypothesis(formulaIds), 2),
     ...checkPrediction(node.prediction, hypothesisIds),

@@ -8,6 +8,7 @@ import {
 } from './helpers/page-checks.js';
 import { screen, expectStage } from './helpers/game.js';
 import { shown } from './helpers/terms.js';
+import { seedMet } from './helpers/met.js';
 
 function chapterTexts(lang) {
   const url = new URL(`../../i18n/ch01.${lang}.json`, import.meta.url);
@@ -86,8 +87,9 @@ test('going back with the depth panel open closes it with the chapter', async ({
 
 test('the qubit screen follows the depth chosen in the chapter', async ({ page }) => {
   const errors = trackConsoleErrors(page);
+  await seedMet(page);
   await page.goto('./?seed=7');
-  const lang = await openChapter(page);
+  const [, lang] = await Promise.all([page.waitForEvent('load'), openChapter(page)]);
   const ui = uiTexts(lang);
 
   await page.tap('[data-depth="researcher"]');
@@ -95,6 +97,7 @@ test('the qubit screen follows the depth chosen in the chapter', async ({ page }
   await page.goBack();
   await expect.poll(async () => (await screen(page)).screen).toBe('shell');
 
+  await page.locator('#qubit-entry').scrollIntoViewIfNeeded();
   await page.tap('#qubit-entry');
   await expect.poll(async () => (await screen(page)).screen).toBe('qubit');
   await expect(page.locator('#qubit-explain')).toHaveText(ui['qubit.explain'].researcher);

@@ -1,8 +1,12 @@
 import { test, expect } from './helpers/cards-test.js';
 import { expectNoConsoleErrors, trackConsoleErrors } from './helpers/page-checks.js';
 import { screen } from './helpers/game.js';
+import { seedMet } from './helpers/met.js';
+
+test.beforeEach(({ page }) => seedMet(page));
 
 async function openLab(page) {
+  await page.locator('#lab-entry').scrollIntoViewIfNeeded();
   await page.tap('#lab-entry');
   await expect.poll(async () => (await screen(page)).screen).toBe('lab');
 }

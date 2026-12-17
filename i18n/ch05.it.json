@@ -256,6 +256,7 @@
     "researcher": "Dopo l'incontro di Gottinga il diaframma rotondo è sostituito da una fessura; l'esposizione dura otto ore lungo un magnete a lama. La precessione classica dà una banda continua; la teoria di Bohr, che esclude l'orientamento perpendicolare, due fasci; con quell'orientamento permesso, tre, quello centrale non deviato. Monta l'apparato."
   },
   "ch05.step.february.go": "Al banco",
+  "ch05.step.today": "Come lo vediamo oggi",
   "ch05.step.reply.place": "Copenaghen, 1922",
   "ch05.step.reply.task": {
     "explorer": "Gerlach spedisce a Bohr una cartolina con due fotografie del vetro: senza campo e con il campo.",
@@ -266,5 +267,10 @@
     "explorer": "Bohr risponde con una domanda: gli atomi stanno davvero solo lungo il campo o contro, mai di traverso? Sul vetro nessun atomo è andato dritto. Perché solo due, nessuno sa ancora dirlo.",
     "enthusiast": "Bohr risponde con una domanda: gli atomi sono solo paralleli o opposti al campo, mai di traverso? Il centro della lastra è vuoto. Perché le direzioni siano solo due, e come gli atomi si allineino così in fretta, nel 1922 nessuno sa spiegarlo.",
     "researcher": "Bohr risponde chiedendo se gli atomi siano solo paralleli o opposti al campo, mai perpendicolari. Sulla lastra non c'è alcun atomo indeflesso. Perché due proiezioni, e come gli atomi si allineino senza urti, resta aperto nel 1922."
+  },
+  "ch05.step.reply.today": {
+    "explorer": "Oggi le due tracce hanno un nome: lo *spin*. Lungo qualunque campo scelto, l'atomo d'argento dà uno di due risultati, mai un terzo. Un sistema così si chiama qubit: il suo laboratorio ora è nella schermata iniziale.",
+    "enthusiast": "Oggi le due tracce si leggono come lo *spin* dell'elettrone esterno dell'argento: misurato lungo qualunque direzione, dà uno di due valori, mai un terzo. Un sistema quantistico con esattamente due esiti è un qubit, l'unità dei computer quantistici. Il suo laboratorio ora è nella schermata iniziale.",
+    "researcher": "Oggi la separazione si legge come lo *spin* dell'elettrone esterno spaiato dell'argento (Uhlenbeck e Goudsmit, 1925): lungo qualunque asse, esattamente due proiezioni. Un sistema quantistico a due livelli è un qubit, l'unità dell'informazione quantistica; il suo laboratorio ora è nella schermata iniziale."
   }
 }

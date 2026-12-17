@@ -102,7 +102,7 @@ async function start() {
     lang,
     chooseLang,
     shell,
-    hasLab: Boolean(screens.lab),
+    instruments: { qubit: () => openScreen('qubit'), lab: screens.lab ? () => openScreen('lab') : null },
     depth: () => settings.depth ?? 'explorer',
     openChapter: (id) => {
       if (id !== CHAPTER) return switchChapter(id);
@@ -110,8 +110,6 @@ async function start() {
       openScreen('chapter', saved?.stage === 'history' ? { ...saved, stage: 'explore', finished: true } : saved);
     },
     openEnd: () => openScreen('end'),
-    openQubit: () => openScreen('qubit'),
-    openLab: () => openScreen('lab'),
     onHowToPlay: () => onboarding.replay(),
   });
   let current = null, reopening = false, held = false, reopenTarget, ending = false;

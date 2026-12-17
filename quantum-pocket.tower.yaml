@@ -35,7 +35,7 @@ layers:
         label: Linea del tempo
         runtime: telefono
         status: planned
-        description: "La home (#248): lingua, linea del tempo dal registro (#249: una carta per capitolo giocabile, «arriva presto» per quelli in arrivo), Laboratori, tasto principale come la carta (Inizia, Riprendi, Esplora; con due capitoli «Riprendi: 1900»). Con due capitoli il consigliato ha il bordo acceso e respira una volta; domanda grigia finché il precedente non è finito. Un altro capitolo si apre ricaricando."
+        description: "La home (#248): lingua, linea del tempo dal registro (#249: una carta per capitolo giocabile, «arriva presto» per quelli in arrivo), sotto la carta di un capitolo finito lo strumento incontrato lì (#534: Qubit al capitolo 5, Orbitali al capitolo 8; campo `meets` del capitolo), tasto principale come la carta (Inizia, Riprendi, Esplora; con due capitoli «Riprendi: 1900»). Con due capitoli il consigliato ha il bordo acceso e respira una volta; domanda grigia finché il precedente non è finito. Un altro capitolo si apre ricaricando."
         files:
           - { path: src/ui/timeline.js, optional: true }
           - { path: src/ui/home.js, optional: true }

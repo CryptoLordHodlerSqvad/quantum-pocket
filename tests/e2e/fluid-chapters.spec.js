@@ -8,6 +8,7 @@ import {
 import { screen, expectStage, waitForGame } from './helpers/game.js';
 import { advance } from './helpers/explore.js';
 import { CHAPTERS, openExplore, openNature, seedSnapshot } from './helpers/plate.js';
+import { seedMet } from './helpers/met.js';
 
 test.use({ viewport: { width: 390, height: 700 }, hasTouch: true });
 
@@ -43,8 +44,10 @@ test('chapter 6 bench shows whole names', async ({ page }) => {
 
 test('the lab reflows', async ({ page }) => {
   const errors = trackConsoleErrors(page);
+  await seedMet(page);
   await page.goto('./?seed=7');
   await waitForGame(page);
+  await page.locator('#lab-entry').scrollIntoViewIfNeeded();
   await page.tap('#lab-entry');
   await expect.poll(async () => (await screen(page)).screen).toBe('lab');
   await expectFluid(page, SOME_SIZES);

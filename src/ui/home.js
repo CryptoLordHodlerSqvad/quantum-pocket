@@ -47,24 +47,6 @@ export function mainActionKey(snapshot) {
   return status === 'done' ? 'action.explore' : 'action.resume';
 }
 
-function createLabs({ doc, t, hasLab, openQubit, openLab }) {
-  const section = element(doc, 'section', 'home-labs');
-  const label = element(doc, 'p', 'home-labs-label', 'home-labs-label');
-  label.textContent = t('home.labs');
-  section.setAttribute('aria-labelledby', 'home-labs-label');
-  const row = element(doc, 'div', null, 'home-labs-row');
-  if (hasLab) row.append(labButton(doc, t('action.lab'), openLab, 'lab-entry'));
-  row.append(labButton(doc, t('action.qubit'), openQubit, 'qubit-entry'));
-  section.append(label, row);
-  return section;
-}
-
-function labButton(doc, label, onTap, id) {
-  const node = button(doc, label, onTap);
-  node.id = id;
-  return node;
-}
-
 export function mainActionOf({ t, playable, snapshot, id, others = {} }) {
   const target = pickChapter(playable, snapshot, id, others);
   if (!target) return null;
@@ -76,10 +58,10 @@ export function mainActionOf({ t, playable, snapshot, id, others = {} }) {
   return { id: target.id, label };
 }
 
-export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, openChapter, openEnd, openQubit, openLab, onHowToPlay, depth }) {
+export function createHome({ doc, t, chapters, lang, chooseLang, shell, instruments, openChapter, openEnd, onHowToPlay, depth }) {
   const menu = createShellMenu(doc, []);
   const playable = chapters.filter((entry) => !entry.coming);
-  const timeline = createTimeline({ doc, t, chapters, onOpen: openChapter });
+  const timeline = createTimeline({ doc, t, chapters, onOpen: openChapter, instruments });
   const journey = button(doc, t('action.journey'), () => openEnd());
   journey.id = 'journey-entry';
   const what = element(doc, 'p', 'home-what');
@@ -98,7 +80,6 @@ export function createHome({ doc, t, chapters, lang, chooseLang, shell, hasLab, 
     order,
     story,
     timeline.element,
-    createLabs({ doc, t, hasLab, openQubit, openLab }),
   );
 
   function show(progress) {
