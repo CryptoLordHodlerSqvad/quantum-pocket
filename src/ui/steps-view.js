@@ -84,7 +84,7 @@ export function createSteps({ doc, t, chapter, seed, depth, tried, onTest, onSte
   }
 
   function restore(saved) {
-    index = saved.step ?? 0;
+    index = Math.min(Math.max(Number.isInteger(saved.step) ? saved.step : 0, 0), steps.length - 1);
     s.chosen = { ...(saved.chosen ?? {}) };
     fresh();
   }

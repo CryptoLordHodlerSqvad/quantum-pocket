@@ -60,9 +60,9 @@
   "chapter.points.other": "{count} points measured out of {total}",
   "chapter.axisX": "Temperature in °C",
   "chapter.axisY": {
-    "explorer": "Light relative to {reference} °C",
-    "enthusiast": "Signal relative to {reference} °C",
-    "researcher": "Signal relative to {reference} °C"
+    "explorer": "Light: how many times that at {reference} °C",
+    "enthusiast": "Signal: how many times that at {reference} °C",
+    "researcher": "Signal: how many times that at {reference} °C"
   },
   "chapter.thumbX": "Temperature",
   "chapter.thumbY": "Light",
@@ -302,5 +302,7 @@
   "circuit.opPhase": "controlled phase {phi} rad, control qubit {control}, target qubit {target}",
   "circuit.opMark": "sign flip of input {param} on qubits {from} to {to}",
   "circuit.opModexp": "times {param} to the x, mod {modulus}, qubits {from} to {to}",
-  "circuit.boardCaption": "Each row is one step. Time runs downwards."
+  "circuit.boardCaption": "Each row is one step. Time runs downwards.",
+  "step.seriesHolds": "{person}: here it holds.",
+  "step.seriesFails": "{person}: here it does not hold."
 }

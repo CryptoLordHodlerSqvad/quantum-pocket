@@ -5,6 +5,8 @@
   "term.farInfrared.text": "Light with waves far longer than red light's, invisible to the eye. Every warm object gives off some of it.",
   "term.infrared.word": "infrared",
   "term.infrared.text": "Light with waves longer than red light's, invisible to the eye. We feel it on the skin as warmth.",
+  "term.micrometre.word": "micrometre|micrometres",
+  "term.micrometre.text": "A thousandth of a millimetre. Here it measures how long a light wave is: red lies below one micrometre, infrared goes beyond.",
   "term.classicalPhysics.word": "classical physics",
   "term.classicalPhysics.text": "The physics known before quanta: Newton's mechanics and Maxwell's theory of electricity, magnetism and light.",
   "term.frequency.word": "frequency|frequencies",

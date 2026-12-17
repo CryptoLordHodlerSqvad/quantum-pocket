@@ -167,14 +167,14 @@
     "enthusiast": "Misurato nel {year} da {authors}: {value} volte il segnale a 1000 °C, a {celsius} °C ({journal} {volume}, {pages})",
     "researcher": "{authors}, {journal} {volume}, {pages} ({year}), tabella II: {value} a {celsius} °C, sulla scala fissata a 1000 °C, incertezza non pubblicata"
   },
-  "ch01.step.count": "Passo {n} di {total}",
+  "ch01.step.count": "La prova, esperimento {n} di {total}",
   "ch01.step.bet.yes": "Sì, la seguiranno",
   "ch01.step.bet.no": "No, se ne staccheranno",
   "ch01.step.bet.unknown": "Non lo so",
   "ch01.step.bet.right": "Avevi previsto bene.",
   "ch01.step.bet.wrong": "Avevi previsto il contrario.",
   "ch01.step.bet.watched": "Hai scelto di guardare e basta.",
-  "ch01.step.series": "{person}, {wavelength} μm",
+  "ch01.step.series": "{person}, {wavelength} micrometri",
   "ch01.step.curve.wien": "Legge di Wien",
   "ch01.step.curve.rayleighJeans": "Rayleigh: proporzionale alla temperatura",
   "ch01.step.curve.planck": "Formula di Planck",
@@ -198,8 +198,8 @@
     "enthusiast": "Lummer e Pringsheim vogliono spingere la prova: «Le misure di Paschen stanno a lunghezze d'onda corte. Scegli dove misurare, anche molto più in là nell'infrarosso: lì il prodotto tra lunghezza d'onda e temperatura cresce, e una legge sbagliata si vedrebbe.»",
     "researcher": "Lummer e Pringsheim: «Per tenere i dati sulla formula di Wien, c dovrebbe essere una costante. Misuriamo isocromatiche anche a lunghezze d'onda grandi, dove λT cresce.» Le lunghezze d'onda sono le loro; le temperature sono ricostruite."
   },
-  "ch01.step.lummerPringsheim.ask": "A quale lunghezza d'onda misuri?",
-  "ch01.step.lummerPringsheim.option": "{wavelength} μm",
+  "ch01.step.lummerPringsheim.ask": "A quale *lunghezza d'onda* misuri? Si conta in *micrometri*.",
+  "ch01.step.lummerPringsheim.option": "{wavelength} micrometri",
   "ch01.step.lummerPringsheim.holds": "Qui la legge di Wien regge ancora. Lummer: «Proviamo più lontano.»",
   "ch01.step.lummerPringsheim.fails": {
     "explorer": "Più lontano nell'infrarosso i punti si staccano dalla curva di Wien. Lummer e Pringsheim non hanno ancora una legge da mettere al suo posto.",

@@ -59,13 +59,13 @@ test('card-flow specs import test and expect from the helper', () => {
   }
 });
 
-test('only the chapter 1 steps spec and helper-backed specs use the helper', () => {
+test('only the chapter 1 steps specs and helper-backed specs use the helper', () => {
   const HELPER = "from './helpers/cards-test.js'";
   const PLAYWRIGHT_TEST = /import \{[^}]*\btest\b[^}]*\} from '@playwright\/test'/;
   const specs = readdirSync(new URL('../../tests/e2e/', import.meta.url)).filter((file) => file.endsWith('.spec.js'));
   for (const file of specs) {
     const source = readRepo(`tests/e2e/${file}`);
-    if (file.endsWith('-steps.spec.js')) {
+    if (file.endsWith('-steps.spec.js') || file.startsWith('ch01-steps')) {
       assert.ok(!source.includes(HELPER), `${file} must not import from the helper`);
     } else if (!source.includes(HELPER)) {
       assert.ok(!PLAYWRIGHT_TEST.test(source), `${file} must not import test from @playwright/test`);
